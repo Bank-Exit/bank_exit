@@ -1,0 +1,16 @@
+<%# locals: (report_url:, icon_klass: "w-6 h-6") %>
+
+<div class="flex items-center gap-2">
+  <%= link_to report_url,
+              title: t('articles.reports.report_me.title'),
+              class: 'btn btn-circle btn-error btn-soft',
+              data: {
+                turbo_stream: true,
+                controller: 'hotkey',
+                action: 'keydown.w@document->hotkey#click',
+              } do %>
+    <%= lucide_icon 'bug', class: icon_klass %>
+  <% end %>
+
+  <%= hotkey_label('w', size: 'xs') %>
+</div>

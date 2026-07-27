@@ -18,7 +18,7 @@ set_meta_tags og: { image: image },
     <div class="absolute top-3 right-3">
       <% content_for(:dropdown_menu) do %>
         <li>
-          <%= render 'application/actions/share_by_email',
+          <%= render 'application/actions/share_me',
                      subject: t('merchants.show.share_by_email.subject', name: @directory.name),
                      body: t('merchants.show.share_by_email.body', link: directory_url(@directory)),
                      label_value: t('share_by_email'),

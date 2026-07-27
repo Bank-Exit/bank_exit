@@ -71,7 +71,11 @@ Rails.application.routes.draw do
     get '/map/fetch_markers', to: 'maps#fetch_markers'
     get '/map/merchants(.:format)', to: 'maps#export_merchants', as: :export_merchants
 
-    resources :projects, only: %i[index show]
+    concern :reportable do
+      resource :report, only: %i[new create], module: :articles
+    end
+
+    resources :projects, only: %i[index show], concerns: :reportable
 
     resources :merchant_proposals, only: %i[index new create]
 
@@ -106,12 +110,8 @@ Rails.application.routes.draw do
     resources :media, only: %i[index]
     resources :contacts, only: %i[show]
 
-    resources :blogs, only: %i[index show]
-    resources :tutorials, only: %i[index show] do
-      scope module: :tutorials do
-        resource :report, only: %i[new create]
-      end
-    end
+    resources :blogs, only: %i[index show], concerns: :reportable
+    resources :tutorials, only: %i[index show], concerns: :reportable
 
     resource :search, only: :show
 

@@ -64,6 +64,17 @@ fr:
       prev_article: Article précédent
       next_article: Article suivant
 
+    reports:
+      report_me:
+        title: Signaler une anomalie sur ce contenu
+
+      create:
+        notice: Le signalement de l'anomalie a bien été transmis au Collectif
+
+      modal:
+        introduction: Veuillez décrire les anomalies ou les problèmes que vous avez identifiés dans ce contenu. Un ticket sera automatiquement créé sur GitHub afin que notre équipe puisse les examiner et les corriger si nécessaire.
+        submit: Signaler l'anomalie
+
   blogs:
     index:
       title: Le blog
@@ -96,9 +107,6 @@ fr:
       subject: "[Sortie de Banque] Tutoriel %{title}"
       body: "Viens découvrir ce tutoriel sur le site du Collectif Sortie de Banque: %{link}"
       tutorial_might_be_outdated: Cet tutoriel a été écrit il y a maintenant plus de deux ans. Le monde de la technologie évoluant vite, certaines informations peuvent ne plus être identiques aux nouvelles versions des logiciels ou applications présentées.
-
-      report_a_fault:
-        title: Signaler une anomalie sur le tutoriel
 
     documentation_embed_map:
       show:
@@ -144,14 +152,6 @@ fr:
       show:
         image_caption: Interface du noeud
         video_caption: Tutoriel vidéo EasyMonerod
-
-    reports:
-      create:
-        notice: Le signalement de l'anomalie a bien été transmis au Collectif
-
-      modal:
-        introduction: Veuillez indiquer les anomalies que vous avez identifiées sur le tutoriel. Une issue sera automatiquement créée sur Github pour que les développeurs puissent analyser et corriger l'anomalie.
-        submit: Signaler l'anomalie
 
     accounting:
       accounting_download:

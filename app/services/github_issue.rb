@@ -41,6 +41,12 @@ class GithubIssue < ApplicationService
     text.to_s.lines(chomp: true).map { "> #{it}" }.join("\n")
   end
 
+  # Route helpers to build links to the website in the issue body,
+  # called explicitly rather than included in the service.
+  def routes
+    Rails.application.routes.url_helpers
+  end
+
   def language_label
     I18n.t(I18n.locale, scope: 'languages', locale: :en)
   end

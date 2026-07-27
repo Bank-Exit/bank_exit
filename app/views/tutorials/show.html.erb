@@ -5,26 +5,12 @@ set_meta_tags og: { type: 'article', image: image },
 
 <% content_for :header_actions do %>
   <div class="flex items-center justify-center gap-5 print:hidden">
-    <%= render 'application/actions/share_by_email',
+    <%= render 'application/actions/share_me',
                subject: t('.subject', title: @tutorial.title),
                body: t('.body', link: tutorial_url(@tutorial.identifier)) %>
 
     <%= render 'application/actions/print_me' %>
-
-    <div class="flex items-center gap-2">
-      <%= link_to new_tutorial_report_path(@tutorial.identifier),
-                  title: t('.report_a_fault.title'),
-                  class: 'btn btn-circle btn-error',
-                  data: {
-                    turbo_stream: true,
-                    controller: 'hotkey',
-                    action: 'keydown.w@document->hotkey#click',
-                  } do %>
-        <%= lucide_icon 'bug', class: 'w-6 h-6' %>
-      <% end %>
-
-      <%= hotkey_label('w', size: 'xs') %>
-    </div>
+    <%= render 'application/actions/report_me', report_url: new_polymorphic_path([@tutorial, :report]) %>
   </div>
 <% end %>
 

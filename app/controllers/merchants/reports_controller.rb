@@ -1,5 +1,7 @@
 module Merchants
   class ReportsController < PublicController
+    include GithubIssueReportable
+
     before_action :set_merchant
 
     # @route GET /fr/merchants/:merchant_id/report/new {locale: "fr"} (new_merchant_report_fr)
@@ -28,10 +30,7 @@ module Merchants
         flash.now[:notice] = t('.notice')
         head :ok
       elsif @merchant_report.valid?
-        if FeatureFlag.enabled?(:github)
-          # Only call the Github API issue in production
-          MerchantReportIssue.call(@merchant, @merchant_report)
-        end
+        open_github_issue(MerchantReportIssue, @merchant, @merchant_report)
 
         MerchantMailer
           .with(merchant: @merchant.object, description: description)
@@ -42,10 +41,6 @@ module Merchants
       else
         render :new, status: :unprocessable_content
       end
-    rescue GithubAPI::Error => e
-      Rails.logger.error { "[#{self.class}] #{e.message}" }
-      flash.now[:alert] = e.message
-      render status: :unprocessable_content
     end
 
     private

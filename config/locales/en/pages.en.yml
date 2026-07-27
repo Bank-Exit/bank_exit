@@ -63,6 +63,17 @@ en:
       prev_article: Previous article
       next_article: Next article
 
+    reports:
+      report_me:
+        title: Report an anomaly on this content
+
+      create:
+        notice: The anomaly report has been successfully sent to the Collective
+
+      modal:
+        introduction: Please describe any issues or anomalies you have identified in this content. A GitHub issue will be created automatically so our team can review and address them if necessary.
+        submit: Report the anomaly
+
   blogs:
     index:
       title: Blog
@@ -95,9 +106,6 @@ en:
       subject: "[Bank-Exit] Tutorial %{title}"
       body: "Discover this tutorial on the Bank-Exit collective webpage: %{link}"
       tutorial_might_be_outdated: This tutorial was written over two years ago. As the world of technology evolves rapidly, some information may no longer be identical to new versions of the software or applications presented.
-
-      report_a_fault:
-        title: Report an anomaly on the tutorial
 
     documentation_embed_map:
       show:
@@ -143,14 +151,6 @@ en:
       show:
         image_caption: Node interface
         video_caption: EasyMonerod video tutorial
-
-    reports:
-      create:
-        notice: The anomaly report has been successfully sent to the Collective
-
-      modal:
-        introduction: Please report any bugs you identified in the tutorial. An issue will be automatically created on Github so developers can analyze and fix the bug.
-        submit: Report the anomaly
 
     accounting:
       accounting_download:

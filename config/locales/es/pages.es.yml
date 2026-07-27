@@ -63,6 +63,17 @@ es:
       prev_article: Artículo anterior
       next_article: Artículo siguiente
 
+    reports:
+      report_me:
+        title: Reportar una anomalía en este contenido
+
+      create:
+        notice: El informe de anomalía se ha enviado correctamente al Colectivo
+
+      modal:
+        introduction: Describa los problemas o anomalías que haya identificado en este contenido. Se creará automáticamente una incidencia en GitHub para que nuestro equipo pueda revisarla y corregirla si es necesario.
+        submit: Reportar la anomalía
+
   blogs:
     index:
       title: El blog
@@ -95,9 +106,6 @@ es:
       subject: "[Bank-Exit] Tutorial %{title}"
       body: "Consulte este tutorial en el sitio web del colectivo Bank-Exit: %{link}"
       tutorial_might_be_outdated: Este tutorial se escribió hace más de dos años. Dado que el mundo de la tecnología evoluciona rápidamente, es posible que parte de la información ya no sea idéntica a las nuevas versiones del software o las aplicaciones presentadas.
-
-      report_a_fault:
-        title: Reportar una anomalía en el tutorial
 
     documentation_embed_map:
       show:
@@ -135,22 +143,6 @@ es:
           clusters: Agrupa los marcadores cercanos en clústeres para reducir la cantidad de elementos mostrados
           clusters_warning: Puede ralentizar el navegador si hay muchos marcadores para mostrar
           attribution: Muestra las menciones del Colectivo en la parte inferior derecha del mapa.
-
-    cryptopayment_for_business:
-      show:
-        caption: Puesta en marcha completa de los pagos con Monero y Bitcoin para su negocio
-    monero_node_easymonerod:
-      show:
-        image_caption: Interfaz del nodo
-        video_caption: Tutorial en vídeo de EasyMonerod
-
-    reports:
-      create:
-        notice: El informe de anomalía se ha enviado correctamente al Colectivo
-
-      modal:
-        introduction: Por favor indique las anomalías que identificó en el tutorial. Se creará automáticamente un problema en Github para que los desarrolladores analicen y solucionen el error.
-        submit: Reportar la anomalía
 
     accounting:
       accounting_download:

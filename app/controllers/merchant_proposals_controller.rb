@@ -1,4 +1,6 @@
 class MerchantProposalsController < PublicController
+  include GithubIssueReportable
+
   before_action :set_faqs, only: :new
 
   add_breadcrumb proc { I18n.t('application.header.home') }, :root_path
@@ -38,10 +40,7 @@ class MerchantProposalsController < PublicController
     if spam?(@merchant_proposal.nickname)
       redirect_to maps_path, notice: t('.notice')
     elsif @merchant_proposal.valid?
-      if FeatureFlag.enabled?(:github)
-        # Only call the Github API issue in production
-        MerchantProposalIssue.call(@merchant_proposal)
-      end
+      open_github_issue(MerchantProposalIssue, @merchant_proposal)
 
       MerchantMailer
         .with(
@@ -57,12 +56,14 @@ class MerchantProposalsController < PublicController
 
       render :new, status: :unprocessable_content
     end
-  rescue GithubAPI::Error => e
-    Rails.logger.error { "[#{self.class}] #{e.message}" }
-    redirect_to maps_path, alert: e.message
   end
 
   private
+
+  def github_issue_failed(error)
+    Rails.logger.error { "[#{self.class}] #{error.message}" }
+    redirect_to maps_path, alert: error.message
+  end
 
   def merchant_proposal_params
     params.expect(merchant_proposal: [

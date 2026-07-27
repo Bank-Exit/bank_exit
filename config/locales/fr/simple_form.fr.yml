@@ -57,7 +57,7 @@ fr:
       category:
         other: Autre catégorie (préciser)
 
-      tutorial_report:
+      article_report:
         title: Titre
         description: Description
 
@@ -127,9 +127,9 @@ fr:
         latitude: "46.232192999999995"
         longitude: "2.209666999999996"
 
-      tutorial_report:
+      article_report:
         title: Titre clair et concis de l'anomalie
-        description: Décrivez clairement la ou les anomalies que vous avez rencontrées en lisant le tutoriel.
+        description: Décrivez clairement la ou les anomalies que vous avez rencontrées en lisant l'article.
 
       merchant_report:
         description: Description de l'anomalie

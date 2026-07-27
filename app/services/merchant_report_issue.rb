@@ -1,6 +1,4 @@
 class MerchantReportIssue < GithubIssue
-  include Rails.application.routes.url_helpers
-
   attr_reader :merchant, :merchant_report
 
   def initialize(merchant, merchant_report)
@@ -22,7 +20,7 @@ class MerchantReportIssue < GithubIssue
 
       ---
 
-      - Merchant on Bank-Exit: #{merchant_en_url(merchant)}
+      - Merchant on Bank-Exit: #{routes.merchant_en_url(merchant)}
       - Merchant on OpenStreetMap: #{merchant.osm_link}
 
       #{FOOTER}

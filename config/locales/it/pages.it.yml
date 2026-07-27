@@ -63,6 +63,17 @@ it:
       prev_article: Articolo precedente
       next_article: Articolo successivo
 
+    reports:
+      report_me:
+        title: Segnala un’anomalia in questo contenuto
+
+      create:
+        notice: La segnalazione dell’anomalia è stata inviata con successo al Collettivo
+
+      modal:
+        introduction: Descrivi eventuali problemi o anomalie che hai individuato in questo contenuto. Verrà creato automaticamente un ticket su GitHub affinché il nostro team possa esaminarlo e correggerlo, se necessario.
+        submit: Segnala l’anomalia
+
   blogs:
     index:
       title: Blog
@@ -95,9 +106,6 @@ it:
       subject: "[Collettivo Bank-Exit] Tutorial %{title}"
       body: "Scopri questo tutorial sul sito del Collettivo Bank-Exit: %{link}"
       tutorial_might_be_outdated: Questo tutorial è stato scritto oltre due anni fa. Poiché il mondo della tecnologia evolve rapidamente, alcune informazioni potrebbero non essere più aggiornate rispetto alle nuove versioni dei software o applicazioni presentate.
-
-      report_a_fault:
-        title: Segnala un’anomalia nel tutorial
 
     documentation_embed_map:
       show:
@@ -135,22 +143,6 @@ it:
           clusters: Raggruppa i marker vicini in cluster per ridurre il numero di elementi visualizzati
           clusters_warning: Potrebbe rallentare il browser se ci sono molti marker da mostrare
           attribution: Mostra le menzioni del Collettivo in basso a destra sulla mappa
-
-    cryptopayment_for_business:
-      show:
-        caption: Configurazione completa dei pagamenti Monero e Bitcoin per la tua attività
-    monero_node_easymonerod:
-      show:
-        image_caption: Interfaccia del nodo
-        video_caption: Video tutorial EasyMonerod
-
-    reports:
-      create:
-        notice: La segnalazione dell’anomalia è stata inviata con successo al Collettivo
-
-      modal:
-        introduction: Segnala eventuali bug individuati nel tutorial. Sarà creato automaticamente un issue su Github così gli sviluppatori potranno analizzarlo e correggerlo.
-        submit: Segnala l’anomalia
 
     accounting:
       accounting_download:

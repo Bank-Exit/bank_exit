@@ -1,14 +1,19 @@
-<%# locals: (tutorial:, tutorial_report:) %>
+<%# locals: (article_report:) %>
 
-<% i18n_scope = 'tutorials.reports.modal' %>
+<% i18n_scope = 'articles.reports.modal' %>
+<% article = article_report.article %>
 
 <% content_for(:modal_title) do %>
-  <%= tutorial.title %>
+  <%= article.title %>
+
+  <span class="badge badge-primary ml-1">
+    <%= article.class.model_name.human %>
+  </span>
 <% end %>
 
 <%= render_modal auto_open: true do %>
-  <%= simple_form_for tutorial_report,
-                      url: tutorial_report_path(tutorial.identifier),
+  <%= simple_form_for article_report,
+                      url: polymorphic_path([article, :report]),
                       method: :post,
                       html: { class: 'space-y-2 px-1' } do |f| %>
     <div class="alert alert-info alert-soft">

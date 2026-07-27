@@ -63,6 +63,17 @@ de:
       prev_article: Vorheriger Artikel
       next_article: Nächster Artikel
 
+    reports:
+      report_me:
+        title: Eine Anomalie in diesem Inhalt melden
+
+      create:
+        notice: Der Anomaliebericht wurde erfolgreich an das Kollektiv gesendet
+
+      modal:
+        introduction: Bitte beschreiben Sie alle Probleme oder Unstimmigkeiten, die Sie in diesem Inhalt festgestellt haben. Es wird automatisch ein GitHub-Issue erstellt, damit unser Team diese prüfen und gegebenenfalls beheben kann.
+        submit: Fehler melden
+
   blogs:
     index:
       title: Blog
@@ -95,9 +106,6 @@ de:
       subject: "[Bank-Exit] Tutorial %{title}"
       body: "Entdecke dieses Tutorial auf der Bank-Exit Kollektiv-Webseite: %{link}"
       tutorial_might_be_outdated: Dieses Tutorial wurde vor über zwei Jahren verfasst. Da sich die Welt der Technologie schnell entwickelt, könnten einige Informationen nicht mehr mit den neuen Versionen der vorgestellten Software oder Anwendungen übereinstimmen.
-
-      report_a_fault:
-        title: Melde eine Anomalie im Tutorial
 
     documentation_embed_map:
       show:
@@ -135,22 +143,6 @@ de:
           clusters: Gruppiert nahegelegene Marker, um die Anzeige zu optimieren
           clusters_warning: Kann den Browser verlangsamen, wenn viele Marker vorhanden sind
           attribution: Zeigt das Kollektiv-Branding unten rechts auf der Karte an
-
-    cryptopayment_for_business:
-      show:
-        caption: Komplette Einrichtung von Monero- und Bitcoin-Zahlungen für dein Geschäft
-    monero_node_easymonerod:
-      show:
-        image_caption: Oberfläche des Nodes
-        video_caption: EasyMonerod-Videoanleitung
-
-    reports:
-      create:
-        notice: Der Anomaliebericht wurde erfolgreich an das Kollektiv gesendet
-
-      modal:
-        introduction: Bitte melde alle Fehler, die du im Tutorial gefunden hast. Ein Problem wird automatisch auf Github erstellt, damit Entwickler den Fehler analysieren und beheben können.
-        submit: Fehler melden
 
     accounting:
       accounting_download:
