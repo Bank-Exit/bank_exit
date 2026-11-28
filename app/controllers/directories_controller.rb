@@ -30,9 +30,8 @@ class DirectoriesController < PublicController
     directories = directories.includes(:contact_ways) if session[:directories_display] == 'table'
     directories = directories.includes(:text_translations, :banner_attachment) if session[:directories_display] == 'grid'
 
-    directories = DirectoryDecorator.wrap(directories.uniq)
-
-    @pagy, @directories = pagy(:offset, directories)
+    @pagy, directories = pagy(:offset, directories.distinct)
+    @directories = DirectoryDecorator.wrap(directories)
     @directories_spotlight = Directory.enabled.spotlights.includes(:logo_attachment, :string_translations).shuffle
 
     set_meta_tags canonical: directories_url
