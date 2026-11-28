@@ -47,7 +47,7 @@ class Directory < ApplicationRecord
   scope :by_category, ->(category) { where(category: category) }
   scope :by_coins, lambda { |coins|
     # Handle BTC onchain and Lightning in a similar way
-    coins <<= 'lightning' if coins.include?('bitcoin')
+    coins += ['lightning'] if coins.include?('bitcoin')
     joins(:coin_wallets).merge(CoinWallet.enabled).where(coin_wallets: { coin: coins })
   }
 
