@@ -15,8 +15,8 @@
   })();
 </script>
 
-<div data-controller="snowflakes">
-  <div class="snow" aria-hidden="true" data-snowflakes-target="snow">
+<div data-snowflakes>
+  <div class="snow" aria-hidden="true">
     <div class="snow__layer">
       <div class="snow__fall"></div>
     </div>
@@ -40,8 +40,7 @@
     <input
       id="snowflakes-toggler"
       type="checkbox"
-      data-snowflakes-target="input"
-      data-action="click->snowflakes#switch"
+      data-snowflakes-toggle
     >
 
     <span class="swap-on">
@@ -58,10 +57,10 @@
 
 <script nonce="<%= request.content_security_policy_nonce %>">
   document.addEventListener("turbo:load", () => {
-    const controllers = document.querySelectorAll('[data-controller="snowflakes"]');
+    const components = document.querySelectorAll("[data-snowflakes]");
 
-    controllers.forEach((controller) => {
-      const input = controller.querySelector('[data-snowflakes-target="input"]');
+    components.forEach((component) => {
+      const input = component.querySelector("[data-snowflakes-toggle]");
       if (!input) return;
 
       const saved = localStorage.getItem("with-snowflakes") ?? "true";

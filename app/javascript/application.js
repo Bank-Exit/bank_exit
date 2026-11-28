@@ -8,27 +8,25 @@ import "Chart.bundle";
 
 // @see https://gorails.com/episodes/custom-hotwire-turbo-confirm-modals
 Turbo.config.forms.confirm = (message, _element) => {
-  let dialog = document.getElementById("turbo-confirm");
+  const dialog = document.getElementById("turbo-confirm");
 
-  const $body = dialog.querySelector(".body");
-  $body.classList.add("text-center");
-  $body.innerHTML = message;
+  const body = dialog.querySelector(".body");
+  body.classList.add("text-center");
+  body.innerHTML = message;
 
   dialog.showModal();
 
-  return new Promise((resolve, _reject) => {
+  return new Promise((resolve) => {
     dialog.addEventListener(
       "close",
-      () => {
-        resolve(dialog.returnValue == "confirm");
-      },
+      () => resolve(dialog.returnValue === "confirm"),
       { once: true },
     );
   });
 };
 
-window.addEventListener("click", function (e) {
-  document.querySelectorAll(".dropdown").forEach(function (dropdown) {
+window.addEventListener("click", (e) => {
+  document.querySelectorAll(".dropdown").forEach((dropdown) => {
     if (!dropdown.contains(e.target)) {
       // Click was outside the dropdown, close it
       dropdown.open = false;
@@ -39,12 +37,11 @@ window.addEventListener("click", function (e) {
 // After a Turbo navigation, <track> subtitles often disappear because
 // the <video> element persists in memory. Cloning it forces the browser
 // to re-parse the <track> elements and reload subtitles properly.
-document.addEventListener("turbo:render", (_e) => {
+document.addEventListener("turbo:render", () => {
   const video = document.querySelector("video[data-reload-subtitles]");
   if (!video) return;
 
-  const clone = video.cloneNode(true);
-  video.parentNode.replaceChild(clone, video);
+  video.replaceWith(video.cloneNode(true));
 });
 
 // PWA activation

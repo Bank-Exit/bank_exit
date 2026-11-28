@@ -6,9 +6,9 @@ export default class extends Controller {
   addAssociation(e) {
     e.preventDefault();
 
-    var content = this.templateTarget.innerHTML.replace(
-      /TEMPLATE_RECORD/g,
-      new Date().valueOf(),
+    const content = this.templateTarget.innerHTML.replaceAll(
+      "TEMPLATE_RECORD",
+      Date.now().toString(),
     );
     this.addItemTarget.insertAdjacentHTML("beforebegin", content);
   }
@@ -16,7 +16,7 @@ export default class extends Controller {
   removeAssociation(e) {
     e.preventDefault();
 
-    let item = e.target.closest(".nested-fields");
+    const item = e.target.closest(".nested-fields");
     item.querySelector("input[name*='_destroy']").value = 1;
     item.classList.add("hidden");
   }

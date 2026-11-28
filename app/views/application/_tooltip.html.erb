@@ -1,13 +1,29 @@
-<%#
-  .tooltip-primary, .tooltip-secondary
-  .tooltip-success, .tooltip-info, .tooltip-warning
-  .tooltip-error, tooltip-neutral, .tooltip-accent
-  .tooltip-top, .tooltip-bottom, .tooltip-left, .tooltip-right
+<%# locals: (text:, position: nil, mode: nil, lucide_ikon: nil) %>
+
+<%
+  # Full class names are listed so that Tailwind can detect them.
+  position_class = {
+    top: "tooltip-top",
+    bottom: "tooltip-bottom",
+    left: "tooltip-left",
+    right: "tooltip-right"
+  }[position&.to_sym]
+
+  mode_class = {
+    primary: "tooltip-primary",
+    secondary: "tooltip-secondary",
+    accent: "tooltip-accent",
+    neutral: "tooltip-neutral",
+    info: "tooltip-info",
+    success: "tooltip-success",
+    warning: "tooltip-warning",
+    error: "tooltip-error"
+  }[mode&.to_sym]
+
+  icon = lucide_ikon.presence || "info"
 %>
 
-<% icon = local_assigns[:lucide_ikon].presence || 'info' %>
-
-<div class="tooltip tooltip-primary<%= " tooltip-#{position}" if defined?(position) %><%= " tooltip-#{mode}" if defined?(mode) %>">
+<div class="<%= class_names("tooltip tooltip-primary", position_class, mode_class) %>">
   <div class="tooltip-content p-2">
     <%== text %>
   </div>
