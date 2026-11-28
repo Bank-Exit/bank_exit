@@ -234,13 +234,23 @@ mark {
     }
 }
 
-abbr[title] {
-    @apply no-underline lg:underline lg:decoration-dotted lg:after:content-[""];
-}
+/*
+ * Tailwind preflight already underlines `abbr[title]` with dots. On small
+ * screens, where hovering is not possible, the title is displayed inline.
+ */
+@layer base {
+    abbr[title] {
+        @apply lg:cursor-help;
 
-abbr[title]::after {
-    @apply italic opacity-40;
-    content: " [" attr(title) "]";
+        @variant max-lg {
+            @apply no-underline;
+
+            &::after {
+                @apply italic opacity-40;
+                content: " [" attr(title) "]";
+            }
+        }
+    }
 }
 
 #faq a,
