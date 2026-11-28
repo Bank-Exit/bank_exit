@@ -23,4 +23,4 @@ pin 'chartkick', to: 'chartkick.js', preload: :application
 pin 'Chart.bundle', to: 'Chart.bundle.js', preload: :application
 
 pin 'sortablejs', to: 'https://ga.jspm.io/npm:sortablejs@1.15.7/modular/sortable.core.esm.js', preload: :application
-pin 'mermaid', to: 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs', preload: :application
+pin 'pele', to: 'https://cdn.jsdelivr.net/npm/pele@1.13.0/dist/pele.js', preload: :application
