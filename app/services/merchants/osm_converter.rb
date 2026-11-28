@@ -60,7 +60,7 @@ module Merchants
 
     def set_social_contact_keys
       SOCIAL_NETWORKS.each do |social|
-        next unless merchant_proposal.send("contact_#{social}")
+        next unless merchant_proposal.public_send("contact_#{social}")
 
         @data << ["contact:#{social}", send("contact_#{social}_url")]
       end
@@ -106,10 +106,7 @@ module Merchants
 
     SOCIAL_NETWORKS.each do |social|
       define_method "contact_#{social}_url" do
-        SocialUrlPrefixer.call(
-          social == :twitter ? :x : social,
-          merchant_proposal.send("contact_#{social}")
-        )
+        SocialUrlPrefixer.call(social, merchant_proposal.public_send("contact_#{social}"))
       end
     end
 

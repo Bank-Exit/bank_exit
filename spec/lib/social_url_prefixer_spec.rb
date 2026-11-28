@@ -102,11 +102,26 @@ RSpec.describe SocialUrlPrefixer do
       end
     end
 
-    describe 'twitter to x.com migration' do
-      let(:platform) { 'x' }
-      let(:value) { 'twitter.com/osmfr' }
+    describe 'twitter platform alias' do
+      let(:platform) { :twitter }
 
-      it { is_expected.to eq('https://x.com/osmfr') }
+      context 'with a handle' do
+        let(:value) { '@osmfr' }
+
+        it { is_expected.to eq('https://x.com/osmfr') }
+      end
+
+      describe 'without http protocol' do
+        let(:value) { 'twitter.com/osmfr?utm_source=foo' }
+
+        it { is_expected.to eq('https://x.com/osmfr') }
+      end
+
+      context 'with a twitter.com URL' do
+        let(:value) { 'https://twitter.com/osmfr?utm_source=foo' }
+
+        it { is_expected.to eq('https://x.com/osmfr') }
+      end
     end
 
     describe 'youtube and youtu.be normalization' do
@@ -151,7 +166,7 @@ RSpec.describe SocialUrlPrefixer do
   describe '.known_domains' do
     subject(:domains) { described_class.known_domains }
 
-    it 'includes all SOCIAL_PREFIXES and EXTRA_DOMAINS' do
+    it 'includes prefix, other and legacy hosts of PLATFORMS' do
       expect(domains).to include(
         'facebook.com',
         'x.com',

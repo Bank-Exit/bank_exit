@@ -1,119 +1,132 @@
-# A service that normalizes and cleans social media URLs.
+# Normalizes a social network contact (handle or URL) for a given platform.
 #
-# Features:
-# - Adds https:// if missing
-# - Removes all unnecessary query parameters
-# - Keeps essential parameters for specific networks
-# - Rewrites twitter.com → x.com
-# - Session and Signal are kept as plain handles, no URL generation
+#   SocialUrlPrefixer.call(:instagram, '@osm')                        # => "https://instagram.com/osm"
+#   SocialUrlPrefixer.call(:twitter, 'twitter.com/osm?utm_source=x')  # => "https://x.com/osm"
+#   SocialUrlPrefixer.call(:signal, '+33612345678?foo=bar')           # => "+33612345678"
 #
+# A plain handle is turned into a profile URL using the platform prefix.
+# An URL is forced to https, cleaned from its query parameters (except
+# essential ones) and moved to the current host of its platform.
 class SocialUrlPrefixer
-  SOCIAL_PREFIXES = {
-    'facebook' => 'https://facebook.com/',
-    'x' => 'https://x.com/',
-    'instagram' => 'https://instagram.com/',
-    'youtube' => 'https://youtube.com/',
-    'tiktok' => 'https://tiktok.com/@',
-    'telegram' => 'https://t.me/',
-    'matrix' => 'https://matrix.to/#/',
-    'jabber' => 'xmpp:',
-    'linkedin' => 'https://linkedin.com/in/',
-    'tripadvisor' => 'https://tripadvisor.com/Profile/',
-    'odysee' => 'https://odysee.com/@',
-    'crowdbunker' => 'https://crowdbunker.com/@',
-    'francelibretv' => 'https://francelibre.tv/@',
-    'nostr' => 'https://njump.to/'
+  # Single source of truth for platforms specificities:
+  #
+  # - prefix:       prepended to a plain handle to build the profile URL
+  # - params:       query parameters kept when cleaning an URL
+  # - other_hosts:  other hosts belonging to the platform, kept as is
+  # - legacy_hosts: former hosts of the platform, rewritten to the prefix host
+  # - aliases:      former platform names (e.g. OSM tags, contact roles)
+  # - handle_only:  value is never converted to an URL
+  PLATFORMS = {
+    'facebook' => { prefix: 'https://facebook.com/', params: %w[id] },
+    'x' => { prefix: 'https://x.com/', aliases: %w[twitter], legacy_hosts: %w[twitter.com] },
+    'instagram' => { prefix: 'https://instagram.com/' },
+    'youtube' => { prefix: 'https://youtube.com/', params: %w[v], other_hosts: %w[youtu.be] },
+    'tiktok' => { prefix: 'https://tiktok.com/@' },
+    'telegram' => { prefix: 'https://t.me/' },
+    'matrix' => { prefix: 'https://matrix.to/#/' },
+    'jabber' => { prefix: 'xmpp:' },
+    'linkedin' => { prefix: 'https://linkedin.com/in/' },
+    'tripadvisor' => { prefix: 'https://tripadvisor.com/Profile/' },
+    'odysee' => { prefix: 'https://odysee.com/@' },
+    'crowdbunker' => { prefix: 'https://crowdbunker.com/@' },
+    'francelibretv' => { prefix: 'https://francelibre.tv/@' },
+    'nostr' => { prefix: 'https://njump.to/' },
+    'session' => { handle_only: true },
+    'signal' => { handle_only: true }
   }.freeze
 
-  EXTRA_DOMAINS = {
-    'youtube' => %w[youtu.be],
-    'x' => %w[twitter.com]
-  }.freeze
+  URL_SCHEME = %r{\A(https?:)?//}
 
-  ESSENTIAL_PARAMS = {
-    'facebook' => %w[id],
-    'youtube' => %w[v]
-  }.freeze
+  class << self
+    # @param platform [String, Symbol] platform name or alias (e.g. :twitter)
+    # @param value [String] a handle or an URL
+    # @return [String, nil] nil when value is blank
+    def call(platform, value)
+      return if value.blank?
 
-  def self.call(platform, value)
-    return if value.blank?
+      config = config_for(platform)
+      value = value.to_s.strip
 
-    platform = platform.to_s.downcase
-    value    = value.to_s.strip
+      return clean_handle(value) if config[:handle_only]
+      return normalize_url(value, config) if url_like?(value)
 
-    # Special: Session and Signal are always plain handles
-    return clean_handle(value) if %w[session signal].include?(platform)
-
-    prefix = SOCIAL_PREFIXES[platform]
-
-    # Already a URL
-    return normalize_existing_url(platform, value) if url_like?(value)
-
-    # Plain handle
-    handle = clean_handle(value)
-    return "#{prefix}#{handle}" if prefix
-
-    handle
-  end
-
-  def self.clean_handle(value)
-    value = value.strip.delete_prefix('@')
-    # remove any GET parameters or fragments
-    value.split(/[?#]/).first
-  end
-
-  def self.url_like?(value)
-    return false if value.blank?
-    return true if %r{^(https?:)?//}.match?(value)
-
-    known_domains.any? { value.downcase.include?(it) }
-  end
-
-  def self.known_domains
-    @known_domains ||= begin
-      domains = SOCIAL_PREFIXES.values.filter_map do |prefix|
-        URI(prefix).host
-      rescue URI::InvalidURIError
-        nil
-      end
-      domains.concat(EXTRA_DOMAINS.values.flatten)
-      domains.compact.uniq
+      "#{config[:prefix]}#{clean_handle(value)}"
     end
-  end
 
-  def self.normalize_existing_url(platform, url)
-    url = "https://#{url}" unless %r{^(https?:)?//}.match?(url)
-    uri = begin
+    def url_like?(value)
+      return false if value.blank?
+      return true if URL_SCHEME.match?(value)
+
+      known_domains.any? { value.downcase.include?(it) }
+    end
+
+    # Hosts of every platform, used to detect an URL without scheme.
+    def known_domains
+      @known_domains ||= PLATFORMS.values.flat_map do |config|
+        [prefix_host(config), *config[:other_hosts], *config[:legacy_hosts]]
+      end.compact.uniq
+    end
+
+    private
+
+    def config_for(platform)
+      name = platform.to_s.downcase
+
+      PLATFORMS.fetch(aliases.fetch(name, name), {})
+    end
+
+    def normalize_url(url, config)
+      url = "https://#{url}" unless URL_SCHEME.match?(url)
+      uri = parse_uri(url)
+      return url unless uri&.host
+
+      base = "https://#{current_host(uri.host)}#{uri.path.delete_suffix('/')}"
+      query = essential_query(uri, config[:params])
+
+      query.empty? ? base : "#{base}?#{query}"
+    end
+
+    def clean_handle(value)
+      # Remove leading "@" and any GET parameters or fragments
+      value.strip.delete_prefix('@').split(/[?#]/).first
+    end
+
+    def essential_query(uri, params)
+      return '' if params.blank?
+
+      CGI.parse(uri.query.to_s)
+         .slice(*params)
+         .map { |key, values| "#{key}=#{values.first}" }
+         .join('&')
+    end
+
+    def parse_uri(url)
       URI.parse(url)
-    rescue StandardError
+    rescue URI::Error
       nil
     end
-    return url unless uri&.host
 
-    # Rewrite Twitter → X
-    uri.host = 'x.com' if uri.host == 'twitter.com'
-
-    case platform
-    when 'facebook', 'youtube'
-      clean_url_with_essential_params(platform, uri)
-    else
-      # Generic networks: remove query parameters
-      path = uri.path.sub(%r{/$}, '')
-      "https://#{uri.host}#{path}"
+    def prefix_host(config)
+      parse_uri(config[:prefix])&.host if config[:prefix]
     end
-  end
 
-  def self.clean_url_with_essential_params(platform, uri)
-    essential = ESSENTIAL_PARAMS[platform] || []
-    params    = CGI.parse(uri.query.to_s)
-    filtered  = params.slice(*essential)
+    # e.g. "twitter.com" => "x.com"
+    def current_host(host)
+      legacy_hosts.fetch(host, host)
+    end
 
-    query_str = filtered.map { |k, v| "#{k}=#{v.first}" }.join('&')
-    host      = uri.host
-    path      = uri.path.sub(%r{/$}, '')
+    # e.g. { "twitter" => "x" }
+    def aliases
+      @aliases ||= PLATFORMS.each_with_object({}) do |(name, config), result|
+        config[:aliases]&.each { result[it] = name }
+      end
+    end
 
-    result = "https://#{host}#{path}"
-    result += "?#{query_str}" unless query_str.empty?
-    result
+    # e.g. { "twitter.com" => "x.com" }
+    def legacy_hosts
+      @legacy_hosts ||= PLATFORMS.each_value.with_object({}) do |config, result|
+        config[:legacy_hosts]&.each { result[it] = prefix_host(config) }
+      end
+    end
   end
 end
