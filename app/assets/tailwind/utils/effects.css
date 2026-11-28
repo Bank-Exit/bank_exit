@@ -1,0 +1,14 @@
+/* Card raising on hover, used on merchants, projects and tutorials lists. */
+@utility card-lift {
+    @apply bg-base-200 shadow-sm transition-all!;
+
+    &:hover {
+        @apply bg-primary text-neutral;
+    }
+
+    @variant motion-safe {
+        &:hover {
+            @apply -translate-y-2;
+        }
+    }
+}

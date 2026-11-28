@@ -1,0 +1,5 @@
+/* Chartjs does not support dark mode. Background is
+forced to white to make texts readables */
+.chart canvas {
+    @apply bg-white rounded-lg p-3;
+}

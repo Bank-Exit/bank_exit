@@ -1,0 +1,30 @@
+/*
+ * Coin variants of DaisyUI `btn` and `badge` components.
+ * Colors are defined as theme variables in application.css.
+ */
+@layer components {
+    .btn.btn-bitcoin {
+        --btn-color: var(--color-bitcoin);
+        --btn-fg: #ffffff !important;
+    }
+
+    .btn.btn-monero {
+        --btn-color: var(--color-monero);
+        --btn-fg: #ffffff !important;
+    }
+
+    .badge.badge-bitcoin {
+        --badge-color: var(--color-bitcoin);
+        --badge-fg: #ffffff !important;
+    }
+
+    .badge.badge-monero {
+        --badge-color: var(--color-monero);
+        --badge-fg: #ffffff !important;
+    }
+
+    .badge.badge-june {
+        --badge-color: var(--color-june);
+        --badge-fg: #333333 !important;
+    }
+}

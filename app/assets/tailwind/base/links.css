@@ -1,0 +1,35 @@
+a:not(.btn, .badge, .menu a, .card):hover,
+.alert-info a:not(.btn),
+.highlight-link a,
+#faq a {
+    color: var(--color-primary);
+}
+
+#faq a,
+#article a:not(.btn) {
+    @apply underline decoration-dotted;
+}
+
+/* External link icon (Lucide "square-arrow-out-up-right") */
+a[target="_blank"]:not(.no-blank-icon, .anchor, .card):not(:has(img)) {
+    &:after {
+        content: " ";
+        display: inline-block;
+
+        width: 1em;
+        height: 1em;
+
+        margin-left: 0.2em;
+        vertical-align: -0.15em;
+
+        background-color: currentColor;
+        mask-image: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGNsYXNzPSJsdWNpZGUgbHVjaWRlLXNxdWFyZS1hcnJvdy1vdXQtdXAtcmlnaHQtaWNvbiBsdWNpZGUtc3F1YXJlLWFycm93LW91dC11cC1yaWdodCI+PHBhdGggZD0iTTIxIDEzdjZhMiAyIDAgMCAxLTIgMkg1YTIgMiAwIDAgMS0yLTJWNWEyIDIgMCAwIDEgMi0yaDYiLz48cGF0aCBkPSJtMjEgMy05IDkiLz48cGF0aCBkPSJNMTUgM2g2djYiLz48L3N2Zz4=);
+        mask-repeat: no-repeat;
+        mask-position: center;
+        mask-size: 80% 80%;
+    }
+
+    &:hover:after {
+        background-color: currentColor;
+    }
+}

@@ -4,16 +4,39 @@
 
 @plugin "@tailwindcss/typography";
 
+/* Base: native HTML elements */
+@import "./base/elements.css";
+@import "./base/links.css";
+@import "./base/print.css";
+
+/* Utilities */
 @import "./utils/backgrounds.css";
+@import "./utils/effects.css";
+@import "./utils/layout.css";
+@import "./utils/visibility.css";
+
+/* Components */
 @import "./components/megamenu.css";
 @import "./components/markdown.css";
 @import "./components/mermaid.css";
 @import "./components/map.css";
 @import "./components/kyc-badges.css";
+@import "./components/coins.css";
+@import "./components/daisyui-overrides.css";
+@import "./components/article.css";
+@import "./components/charts.css";
+@import "./components/flashes.css";
+@import "./components/json.css";
+@import "./components/shortcuts.css";
 
 @theme {
     --breakpoint-xs: 35rem;
     --map-road-color: #3388ff;
+
+    /* Generates `bg-bitcoin`, `text-bitcoin`, `border-bitcoin`, ... */
+    --color-bitcoin: #f7931a;
+    --color-monero: #ff6600;
+    --color-june: #f8ed5a;
 }
 
 @plugin "./daisyui.mjs" {
@@ -21,8 +44,7 @@
         bumblebee --default,
         dracula --prefersdark;
 
-    /* See https://github.com/saadeghi/daisyui/issues/3882#issuecomment-3382480890 */
-    exclude: diff, properties;
+    exclude: diff;
 }
 
 @plugin "./daisyui-theme.mjs" {
@@ -49,318 +71,4 @@
     --size-field: 0.25rem;
     --border: 1px;
     --depth: 0.5;
-}
-
-@layer components {
-    .btn.btn-bitcoin {
-        --btn-color: #f7931a;
-        --btn-fg: #ffffff !important;
-    }
-
-    .btn.btn-monero {
-        --btn-color: #ff6600;
-        --btn-fg: #ffffff !important;
-    }
-
-    .badge.badge-bitcoin {
-        --badge-color: #f7931a;
-        --badge-fg: #ffffff !important;
-    }
-
-    .badge.badge-monero {
-        --badge-color: #ff6600;
-        --badge-fg: #ffffff !important;
-    }
-
-    .badge.badge-june {
-        --badge-color: #f8ed5a;
-        --badge-fg: #333333 !important;
-    }
-}
-
-@layer utilities {
-    .bg-bitcoin {
-        background-color: #f7931a;
-    }
-
-    .bg-monero {
-        background-color: #ff6600;
-    }
-
-    .bg-june {
-        background-color: #f8ed5a;
-    }
-}
-
-@utility js-only {
-    html:not(.js) & {
-        display: none;
-    }
-}
-
-@utility hide-on-touch {
-    @media (hover: none), (pointer: coarse) {
-        display: none;
-    }
-}
-
-@utility fieldset-legend {
-    @apply cursor-pointer;
-    padding-block: 0;
-    margin-bottom: 0;
-}
-
-@utility hero-overlay {
-    @apply bg-base-100/70;
-}
-
-@utility hero-content {
-    @apply py-12 text-center print:py-0;
-}
-
-@utility table-wrapper {
-    @apply overflow-x-auto;
-}
-
-@utility table {
-    @apply w-full;
-}
-
-@utility collapse {
-    @apply border border-base-content/10;
-}
-
-@utility card {
-    .card-figure {
-        @apply absolute inset-0 rounded-box;
-
-        img {
-            @apply w-full h-full object-cover;
-        }
-    }
-}
-
-@utility dropdown {
-    @apply rounded-box bg-base-100 border
-    border-base-content/10;
-}
-
-@utility checkbox {
-    &:focus-visible {
-        --input-color: var(--color-base-content);
-    }
-}
-
-@utility loading-3xl {
-    width: calc(var(--size-selector, 0.25rem) * 16);
-}
-
-@utility alert-vertical {
-    @apply text-left justify-start place-items-start;
-}
-
-@layer utilities {
-    .shortcut-hint,
-    .shortcut-hint-group {
-        display: none;
-    }
-
-    .has-shortcuts .shortcut-hint-group {
-        display: flex;
-    }
-
-    #modal_help .shortcut-hint,
-    .has-shortcuts .shortcut-hint {
-        display: inline-flex;
-    }
-}
-
-@layer components {
-    .absolute-center {
-        @apply absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2;
-    }
-}
-
-.image-full > figure img {
-    @apply brightness-40;
-}
-
-a {
-    @apply motion-safe:transition-colors;
-}
-
-a:not(.btn, .badge, .menu a, .card):hover,
-.alert-info a:not(.btn),
-.highlight-link a,
-#faq a {
-    color: var(--color-primary);
-}
-
-a[target="_blank"]:not(.no-blank-icon, .anchor, .card):not(:has(img)) {
-    &:after {
-        content: " ";
-        display: inline-block;
-
-        width: 1em;
-        height: 1em;
-
-        margin-left: 0.2em;
-        vertical-align: -0.15em;
-
-        background-color: currentColor;
-        mask-image: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGNsYXNzPSJsdWNpZGUgbHVjaWRlLXNxdWFyZS1hcnJvdy1vdXQtdXAtcmlnaHQtaWNvbiBsdWNpZGUtc3F1YXJlLWFycm93LW91dC11cC1yaWdodCI+PHBhdGggZD0iTTIxIDEzdjZhMiAyIDAgMCAxLTIgMkg1YTIgMiAwIDAgMS0yLTJWNWEyIDIgMCAwIDEgMi0yaDYiLz48cGF0aCBkPSJtMjEgMy05IDkiLz48cGF0aCBkPSJNMTUgM2g2djYiLz48L3N2Zz4=);
-        mask-repeat: no-repeat;
-        mask-position: center;
-        mask-size: 80% 80%;
-    }
-
-    &:hover:after {
-        background-color: currentColor;
-    }
-}
-
-mark {
-    @apply bg-primary text-primary-content rounded-sm;
-}
-
-@media print {
-    #map {
-        page-break-before: always;
-    }
-
-    a[target="_blank"]::after {
-        display: none !important;
-        content: none !important;
-    }
-}
-
-/*
- * Tailwind preflight already underlines `abbr[title]` with dots. On small
- * screens, where hovering is not possible, the title is displayed inline.
- */
-@layer base {
-    abbr[title] {
-        @apply lg:cursor-help;
-
-        @variant max-lg {
-            @apply no-underline;
-
-            &::after {
-                @apply italic opacity-40;
-                content: " [" attr(title) "]";
-            }
-        }
-    }
-}
-
-#faq a,
-#article a:not(.btn) {
-    @apply underline decoration-dotted;
-}
-
-.article-body {
-    @apply mx-auto space-y-5 py-5 px-5 xl:px-0;
-}
-
-[disabled] {
-    @apply border-base-content/20;
-}
-
-#flashes {
-    @apply space-y-2;
-}
-
-/* Patch broken DaisyUi component */
-.collapse-menu-title {
-    @apply font-semibold text-base-content/40;
-    @apply group-has-hover:menu-active group-has-hover:text-neutral-content;
-}
-
-/* Chartjs does not support dark mode. Background is
-forced to white to make texts readables */
-.chart canvas {
-    @apply bg-white rounded-lg p-3;
-}
-
-.scrollbar-hide {
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-}
-
-.scrollbar-hide::-webkit-scrollbar {
-    display: none;
-}
-
-.scrollable-url {
-    overflow-x: auto !important;
-    white-space: nowrap !important;
-    width: 100% !important;
-    text-overflow: clip !important;
-    max-width: 100%;
-}
-
-.json-colorized {
-    @apply text-sm text-pretty;
-
-    a {
-        @apply underline;
-    }
-}
-
-.json-diff {
-    @apply will-change-transform overflow-x-auto font-mono text-sm;
-
-    a {
-        @apply underline;
-    }
-
-    li {
-        @apply flex whitespace-pre break-all text-pretty!;
-
-        .symbol {
-            @apply mx-2;
-        }
-
-        del,
-        ins,
-        .unchanged {
-            @apply w-full no-underline;
-        }
-
-        del {
-            @apply bg-error/20 text-error;
-        }
-
-        ins {
-            @apply bg-success/20 text-success;
-        }
-    }
-}
-
-@property --aura-angle {
-    syntax: "<angle>";
-    inherits: false;
-    initial-value: 0deg;
-}
-
-@layer utilities {
-    .card-lift {
-        @apply bg-base-200 shadow-sm transition-all!;
-    }
-
-    .card-lift:hover {
-        @apply bg-primary text-neutral;
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-        .card-lift:hover {
-            @apply -translate-y-2;
-        }
-    }
-}
-
-@utility avatar-group {
-    .avatar {
-        border: 2px solid var(--color-base-100);
-    }
 }

@@ -1,0 +1,16 @@
+/* Keyboard shortcut hints, displayed only when shortcuts are enabled. */
+@layer utilities {
+    .shortcut-hint,
+    .shortcut-hint-group {
+        display: none;
+    }
+
+    .has-shortcuts .shortcut-hint-group {
+        display: flex;
+    }
+
+    #modal_help .shortcut-hint,
+    .has-shortcuts .shortcut-hint {
+        display: inline-flex;
+    }
+}

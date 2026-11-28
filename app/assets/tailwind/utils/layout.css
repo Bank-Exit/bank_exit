@@ -1,0 +1,15 @@
+@utility table-wrapper {
+    @apply overflow-x-auto;
+}
+
+@utility absolute-center {
+    @apply absolute top-1/2 left-1/2 -translate-1/2;
+}
+
+.scrollable-url {
+    overflow-x: auto !important;
+    white-space: nowrap !important;
+    width: 100% !important;
+    text-overflow: clip !important;
+    max-width: 100%;
+}

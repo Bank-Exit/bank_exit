@@ -1,0 +1,32 @@
+/* Default styles for native HTML elements. */
+
+a {
+    @apply motion-safe:transition-colors;
+}
+
+mark {
+    @apply bg-primary text-primary-content rounded-sm;
+}
+
+[disabled] {
+    @apply border-base-content/20;
+}
+
+/*
+ * Tailwind preflight already underlines `abbr[title]` with dots. On small
+ * screens, where hovering is not possible, the title is displayed inline.
+ */
+@layer base {
+    abbr[title] {
+        @apply lg:cursor-help;
+
+        @variant max-lg {
+            @apply no-underline;
+
+            &::after {
+                @apply italic opacity-40;
+                content: " [" attr(title) "]";
+            }
+        }
+    }
+}

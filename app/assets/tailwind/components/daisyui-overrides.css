@@ -1,0 +1,72 @@
+/*
+ * Customizations of DaisyUI components.
+ *
+ * Declaring an `@utility` with the same name as a DaisyUI component
+ * extends it, and lets the customization be used with variants.
+ */
+
+@utility fieldset-legend {
+    @apply cursor-pointer;
+    padding-block: 0;
+    margin-bottom: 0;
+}
+
+@utility hero-overlay {
+    @apply bg-base-100/70;
+}
+
+@utility hero-content {
+    @apply py-12 text-center print:py-0;
+}
+
+@utility table {
+    @apply w-full;
+}
+
+@utility collapse {
+    @apply border border-base-content/10;
+}
+
+@utility card {
+    .card-figure {
+        @apply absolute inset-0 rounded-box;
+
+        img {
+            @apply w-full h-full object-cover;
+        }
+    }
+}
+
+@utility dropdown {
+    @apply rounded-box bg-base-100 border border-base-content/10;
+}
+
+@utility checkbox {
+    &:focus-visible {
+        --input-color: var(--color-base-content);
+    }
+}
+
+@utility loading-3xl {
+    width: calc(var(--size-selector, 0.25rem) * 16);
+}
+
+@utility alert-vertical {
+    @apply text-left justify-start place-items-start;
+}
+
+@utility avatar-group {
+    .avatar {
+        border: 2px solid var(--color-base-100);
+    }
+}
+
+.image-full > figure img {
+    @apply brightness-40;
+}
+
+/* Patch broken DaisyUi component */
+.collapse-menu-title {
+    @apply font-semibold text-base-content/40;
+    @apply group-has-hover:menu-active group-has-hover:text-neutral-content;
+}

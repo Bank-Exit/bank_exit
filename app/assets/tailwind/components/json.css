@@ -1,0 +1,37 @@
+.json-colorized {
+    @apply text-sm text-pretty;
+
+    a {
+        @apply underline;
+    }
+}
+
+.json-diff {
+    @apply will-change-transform overflow-x-auto font-mono text-sm;
+
+    a {
+        @apply underline;
+    }
+
+    li {
+        @apply flex whitespace-pre break-all text-pretty!;
+
+        .symbol {
+            @apply mx-2;
+        }
+
+        del,
+        ins,
+        .unchanged {
+            @apply w-full no-underline;
+        }
+
+        del {
+            @apply bg-error/20 text-error;
+        }
+
+        ins {
+            @apply bg-success/20 text-success;
+        }
+    }
+}

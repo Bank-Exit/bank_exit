@@ -1,0 +1,20 @@
+@utility js-only {
+    html:not(.js) & {
+        display: none;
+    }
+}
+
+@utility hide-on-touch {
+    @media (hover: none), (pointer: coarse) {
+        display: none;
+    }
+}
+
+@utility scrollbar-hide {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}

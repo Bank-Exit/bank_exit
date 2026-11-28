@@ -1,0 +1,10 @@
+@media print {
+    #map {
+        page-break-before: always;
+    }
+
+    a[target="_blank"]::after {
+        display: none !important;
+        content: none !important;
+    }
+}
