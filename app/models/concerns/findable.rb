@@ -5,39 +5,14 @@ module Findable
 
   included do
     attribute :missing_content_for_locale, :boolean, default: false
+  end
 
-    def self.all(decorate: false)
-      folder = name.underscore.pluralize.downcase
+  class_methods do
+    def all(decorate: false)
+      rows_for(I18n.locale).map do |cached_row|
+        # Duplicate cached rows so that records never share mutable state.
+        row = cached_row.deep_dup
 
-      default_data = YAML.load_file(
-        "db/yaml/#{I18n.default_locale}/#{folder}.#{I18n.default_locale}.yml",
-        permitted_classes: [Date]
-      )
-
-      data = begin
-        YAML.load_file(
-          "db/yaml/#{I18n.locale}/#{folder}.#{I18n.locale}.yml",
-          permitted_classes: [Date]
-        )
-      rescue Errno::ENOENT
-        default_data.map do |d_data|
-          d_data['missing_content_for_locale'] = true
-          d_data
-        end
-      end
-
-      # Inject missing content from default locale if contents
-      # are not all present.
-      if I18n.locale != I18n.default_locale
-        default_data.each do |d_data|
-          next if data.any? { it['identifier'] == d_data['identifier'] }
-
-          d_data['missing_content_for_locale'] = true
-          data << d_data
-        end
-      end
-
-      data.map do |row|
         if decorate
           decorator = "#{name}Decorator".constantize
           decorator.new(new(row))
@@ -47,7 +22,7 @@ module Findable
       end
     end
 
-    def self.find(identifier, decorate: false)
+    def find(identifier, decorate: false)
       record = all(decorate: decorate).find { it.identifier == identifier }
 
       raise ActiveRecord::RecordNotFound unless record
@@ -55,12 +30,12 @@ module Findable
       record
     end
 
-    def self.where(identifiers, decorate: false)
+    def where(identifiers, decorate: false)
       all(decorate: decorate)
         .select { it.identifier.in?(identifiers) }
     end
 
-    def self.by_query(query)
+    def by_query(query)
       regex = /#{Regexp.escape(query)}/i
       helpers = ActionController::Base.helpers
 
@@ -70,7 +45,7 @@ module Findable
       end
     end
 
-    def self.neighbors(record, decorate: false)
+    def neighbors(record, decorate: false)
       records = all(decorate: decorate)
       index = records.index { it.identifier == record.identifier }
 
@@ -80,6 +55,49 @@ module Findable
         index.positive? ? records[index - 1] : nil,
         index < records.length - 1 ? records[index + 1] : nil
       ]
+    end
+
+    private
+
+    # Parsed YAML rows are cached per class and per locale, as these files
+    # only change on deploy. The cache is skipped when code reloading is
+    # enabled so that YAML edits are picked up in development.
+    def rows_for(locale)
+      return load_rows_for(locale) if Rails.application.config.enable_reloading
+
+      @rows_by_locale ||= Concurrent::Map.new
+      @rows_by_locale.compute_if_absent(locale) { load_rows_for(locale).freeze }
+    end
+
+    def load_rows_for(locale)
+      default_data = load_yaml_for(I18n.default_locale)
+      return default_data if locale == I18n.default_locale
+
+      missing_row = ->(row) { row.merge('missing_content_for_locale' => true) }
+
+      data = load_optional_yaml_for(locale)
+      return default_data.map(&missing_row) if data.nil?
+
+      # Inject missing content from default locale if contents
+      # are not all present.
+      identifiers = data.pluck('identifier')
+      data + default_data.reject { it['identifier'].in?(identifiers) }.map(&missing_row)
+    end
+
+    # @return [Array<Hash>, nil] nil when there is no file for this locale
+    def load_optional_yaml_for(locale)
+      load_yaml_for(locale)
+    rescue Errno::ENOENT
+      nil
+    end
+
+    def load_yaml_for(locale)
+      folder = name.underscore.pluralize.downcase
+
+      YAML.load_file(
+        "db/yaml/#{locale}/#{folder}.#{locale}.yml",
+        permitted_classes: [Date]
+      )
     end
   end
 end
