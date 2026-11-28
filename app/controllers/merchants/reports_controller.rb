@@ -55,11 +55,7 @@ module Merchants
     end
 
     def set_merchant
-      @merchant = Merchant.find_by!(identifier: merchant_id).decorate
-    end
-
-    def merchant_id
-      params.expect(:merchant_id).split('-').first
+      @merchant = Merchant.find_by_param!(params.expect(:merchant_id)).decorate
     end
 
     def description

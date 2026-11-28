@@ -59,7 +59,7 @@ class MerchantsController < PublicController
   private
 
   def set_merchant
-    @merchant = Merchant.find_by!(identifier: merchant_id).decorate
+    @merchant = Merchant.find_by_param!(params.expect(:id)).decorate
 
     if @merchant.deleted? && !debug_mode?
       flash[:alert] = t('.alert')
@@ -70,10 +70,6 @@ class MerchantsController < PublicController
     # merchants URLs have been removed by using a permanent
     # redirection to the map page.
     redirect_to maps_path, status: :moved_permanently
-  end
-
-  def merchant_id
-    params.expect(:id).split('-').first
   end
 
   def debug_mode?

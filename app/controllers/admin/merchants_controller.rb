@@ -130,7 +130,7 @@ module Admin
     end
 
     def set_merchant
-      @merchant = Merchant.find_by!(identifier: merchant_id).decorate
+      @merchant = Merchant.find_by_param!(params.expect(:id)).decorate
     end
 
     def query
@@ -155,10 +155,6 @@ module Admin
 
     def show_deleted?
       params[:show_deleted] == 'true'
-    end
-
-    def merchant_id
-      params.expect(:id).split('-').first
     end
   end
 end

@@ -34,6 +34,14 @@ class Merchant < ApplicationRecord
   scope :no_kyc, -> { where(ask_kyc: false) }
   scope :not_atms, -> { where.not(category: :atm).or(where(category: nil)) }
 
+  # Finds a merchant from a {#to_param} value (`<identifier>-<slug>`).
+  #
+  # @param param [String] e.g. "node12345-my-shop"
+  # @raise [ActiveRecord::RecordNotFound]
+  def self.find_by_param!(param)
+    find_by!(identifier: param.to_s.split('-').first)
+  end
+
   def to_param
     [identifier, slug].compact_blank.join('-')
   end

@@ -32,6 +32,10 @@ Naming/VariableNumber:
   CheckSymbols: false
   CheckMethodNames: false
 
+Rails/DynamicFindBy:
+  AllowedMethods:
+    - find_by_param!
+
 # This cop checks that environments called with Rails.env predicates exist.
 Rails/UnknownEnv:
   Environments:

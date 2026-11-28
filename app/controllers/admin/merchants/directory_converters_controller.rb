@@ -22,11 +22,7 @@ module Admin
       private
 
       def set_merchant
-        @merchant = Merchant.find_by!(identifier: merchant_id)
-      end
-
-      def merchant_id
-        params.expect(:id).split('-').first
+        @merchant = Merchant.find_by_param!(params.expect(:id))
       end
     end
   end
