@@ -186,9 +186,7 @@ class MerchantData
       mobile contact:mobile phone:mobile
     ]
 
-    value = keys.lazy
-                .map { |k| properties[k] }
-                .find(&:present?)
+    value = properties.values_at(*keys).find(&:present?)
 
     return unless value
 

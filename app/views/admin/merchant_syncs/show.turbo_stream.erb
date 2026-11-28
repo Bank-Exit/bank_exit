@@ -139,7 +139,7 @@
             <% end %>
           </details>
         <% end %>
-        <% if @merchant_sync.payload_countries.count > 0 %>
+        <% if @merchant_sync.payload_countries.any? %>
           <details class="collapse collapse-arrow bg-base-200 border border-base-300">
             <summary class="collapse-title font-semibold">
               <span class="status"></span>

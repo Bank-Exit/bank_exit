@@ -55,7 +55,7 @@
         <% end %>
       <% end %>
 
-      <% if pagy.count > 0 %>
+      <% if pagy.count.positive? %>
         <%= button_to export_merchants_path(format: :gpx, **request.query_parameters),
                     class: "btn btn-circle btn-sm btn-info no-blank-icon",
                     target: :_blank,
