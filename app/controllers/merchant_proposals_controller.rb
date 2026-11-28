@@ -83,8 +83,6 @@ class MerchantProposalsController < PublicController
   end
 
   def set_faqs
-    @faqs = FAQ.all.select do |faq|
-      'kyc'.in?(faq.categories)
-    end
+    @faqs = FAQ.by_category('kyc')
   end
 end

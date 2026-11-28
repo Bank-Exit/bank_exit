@@ -151,8 +151,6 @@ class DirectoriesController < PublicController
   end
 
   def set_faqs
-    @faqs = FAQ.all.select do |faq|
-      'directory'.in?(faq.categories)
-    end
+    @faqs = FAQ.by_category('directory')
   end
 end

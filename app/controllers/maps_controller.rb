@@ -49,9 +49,7 @@ class MapsController < PublicController
         @all_coins = Coin.all(decorate: true)
         @merchant_sync = MerchantSync.success.last
 
-        @faqs = FAQ.all.select do |faq|
-          FAQ_CATEGORY.in?(faq.categories)
-        end
+        @faqs = FAQ.by_category(FAQ_CATEGORY)
 
         @directory_friends = DirectoryFriend.all
 

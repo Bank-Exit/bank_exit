@@ -9,4 +9,10 @@ class FAQ
   attribute :identifier, :string
 
   attr_accessor :content, :categories, :answer
+
+  # @param category [String] e.g. "merchant", "directory", "kyc", "map"
+  # @return [Array<FAQ>]
+  def self.by_category(category)
+    all.select { Array(it.categories).include?(category) }
+  end
 end

@@ -19,9 +19,7 @@ class MerchantsController < PublicController
   # @route GET /en/merchants/:id {locale: "en"} (merchant_en)
   # @route GET /merchants/:id
   def show
-    @faqs = FAQ.all.select do |faq|
-      faq.categories.include?('merchant')
-    end
+    @faqs = FAQ.by_category('merchant')
 
     add_breadcrumb @merchant.name
 
