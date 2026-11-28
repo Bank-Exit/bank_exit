@@ -22,18 +22,6 @@ class Article < StaticContent
     content_origin == 'human'
   end
 
-  def transcript?
-    content_origin == 'transcript'
-  end
-
-  def ai_assisted?
-    content_origin == 'ai_assisted'
-  end
-
-  def ai_generated?
-    content_origin == 'ai_generated'
-  end
-
   def level
     return nil unless model[:level]
 

@@ -1,6 +1,5 @@
 module Merchandable
   extend ActiveSupport::Concern
-  include MerchantsHelper
 
   private
 

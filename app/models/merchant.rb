@@ -2,8 +2,6 @@ class Merchant < ApplicationRecord
   include Deletable
   include WithLogoAndBanner
 
-  attr_accessor :with_comments
-
   has_one :directory, dependent: :nullify
   has_many :comments, as: :commentable, dependent: :destroy
 

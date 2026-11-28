@@ -2,6 +2,10 @@
 import "@hotwired/turbo-rails";
 import "controllers";
 
+// Required by Chartkick Ruby helpers (`line_chart`, `pie_chart`...)
+import "chartkick";
+import "Chart.bundle";
+
 // @see https://gorails.com/episodes/custom-hotwire-turbo-confirm-modals
 Turbo.config.forms.confirm = (message, _element) => {
   let dialog = document.getElementById("turbo-confirm");

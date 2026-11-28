@@ -18,23 +18,4 @@ module GithubHelper
   rescue StandardError => e
     { error: true, message: e.message }
   end
-
-  # simplecov:disable
-  # Feature is disabled for now
-  def last_short_commit_id
-    last_long_commit_id.first(7)
-  end
-
-  def last_long_commit_id
-    ENV.fetch('GIT_LAST_COMMIT_ID', `git rev-parse HEAD`)
-  rescue StandardError
-    'Error'
-  end
-
-  def deployed_branch
-    ENV.fetch('GIT_DEPLOYED_BRANCH', `git branch --show-current`).strip
-  rescue StandardError
-    'Error'
-  end
-  # simplecov:enable
 end
