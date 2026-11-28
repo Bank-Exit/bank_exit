@@ -60,7 +60,7 @@ class Directory < ApplicationRecord
   end
 
   def slug
-    name.parameterize
+    name.to_s.parameterize
   end
 end
 

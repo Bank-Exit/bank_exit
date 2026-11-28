@@ -61,22 +61,12 @@ class Merchant < ApplicationRecord
 
     directory.build_address(label: full_address) if full_address.present?
 
-    if coins.present?
-      coins.each do |coin|
-        directory.coin_wallets.new(coin: coin)
-      end
+    Array(coins).each do |coin|
+      directory.coin_wallets.new(coin: coin)
     end
 
-    traditional_contacts.each do |name, value|
-      directory.contact_ways.new(
-        role: name, value: value
-      )
-    end
-
-    social_links.each do |name, link|
-      directory.contact_ways.new(
-        role: name, value: link
-      )
+    all_contacts.each do |role, value|
+      directory.contact_ways.new(role: role, value: value)
     end
 
     # Merchants can miss required fields for a `Directory` entry
