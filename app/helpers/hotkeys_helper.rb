@@ -1,20 +1,27 @@
 module HotkeysHelper
+  # Full class names are listed so that Tailwind can detect them.
+  HOTKEY_SIZES = {
+    'xs' => { kbd: 'kbd-xs', text: 'text-xs' },
+    'sm' => { kbd: 'kbd-sm', text: 'text-sm' }
+  }.freeze
+
+  # Keys are joined with non-breaking spaces: "Ctrl + K".
+  HOTKEY_SEPARATOR = ' + '.freeze
+
   def hotkey_label(hotkey, size: 'sm')
-    kbd_size = case size
-               when 'xs' then 'kbd-xs'
-               when 'sm' then 'kbd-sm'
-               end
+    sizes = HOTKEY_SIZES.fetch(size, {})
 
-    klass = "shortcut-hint #{kbd_size} print:hidden hide-on-touch max-sm:hidden js-only"
-
-    content_tag :span, class: "#{klass} text-#{size}" do
-      if hotkey.is_a?(Array)
-        hotkey.map do |key|
-          tag.kbd(key.capitalize, class: "kbd #{kbd_size}")
-        end.join('&nbsp;+&nbsp;').html_safe # rubocop:disable Rails/OutputSafety
-      else
-        tag.kbd(hotkey.capitalize, class: "kbd #{kbd_size}").html_safe # rubocop:disable Rails/OutputSafety
-      end
+    keys = Array(hotkey).map do |key|
+      tag.kbd(key.capitalize, class: class_names('kbd', sizes[:kbd]))
     end
+
+    tag.span(
+      safe_join(keys, HOTKEY_SEPARATOR),
+      class: class_names(
+        'shortcut-hint print:hidden hide-on-touch max-sm:hidden js-only',
+        sizes[:kbd],
+        sizes[:text]
+      )
+    )
   end
 end

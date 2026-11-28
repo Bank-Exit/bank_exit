@@ -5,7 +5,7 @@
 <nav class="list bg-base-100 max-h-[62svh] overflow-y-auto p-2">
   <% if projects.present? %>
     <div class="p-2 text-xs opacity-60 tracking-wide">
-      <%== human_count(Project, projects.count) %>
+      <%= human_count(Project, projects.count) %>
     </div>
     <% projects.each do |project| %>
       <%= link_to project_path(project, q: query), class: list_item_class, data: { turbo_frame: :_top } do %>
@@ -36,7 +36,7 @@
 
   <% if tutorials.present? %>
     <div class="p-2 text-xs opacity-60 tracking-wide">
-      <%== human_count(Tutorial, tutorials.count) %>
+      <%= human_count(Tutorial, tutorials.count) %>
     </div>
     <% tutorials.each do |tutorial| %>
       <%= link_to tutorial_path(tutorial, q: query), class: list_item_class, data: { turbo_frame: :_top } do %>
@@ -73,7 +73,7 @@
 
   <% if blogs.present? %>
     <div class="p-2 text-xs opacity-60 tracking-wide">
-      <%== human_count(Blog, blogs.count) %>
+      <%= human_count(Blog, blogs.count) %>
     </div>
     <% blogs.each do |blog| %>
       <%= link_to blog_path(blog, q: query), class: list_item_class, data: { turbo_frame: :_top } do %>
@@ -110,7 +110,7 @@
 
   <% if directories.present? %>
     <div class="p-2 text-xs opacity-60 tracking-wide">
-      <%== human_count(Directory, directories.count) %>
+      <%= human_count(Directory, directories.count) %>
     </div>
     <% directories.each do |directory| %>
       <%= link_to directory_path(directory, q: query), class: list_item_class, data: { turbo_frame: :_top } do %>
@@ -142,7 +142,7 @@
 
   <% if merchants.any? %>
     <div class="p-2 text-xs opacity-60 tracking-wide">
-      <%== human_count(Merchant, pagy.count) %>
+      <%= human_count(Merchant, pagy.count) %>
     </div>
     <% merchants.each do |merchant| %>
       <%= link_to merchant_path(merchant), class: list_item_class, data: { turbo_frame: :_top } do %>

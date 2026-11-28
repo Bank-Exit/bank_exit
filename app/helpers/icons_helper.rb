@@ -11,10 +11,6 @@ module IconsHelper
       type_class = 'status-success'
     end
 
-    content_tag(
-      :div, icon,
-      class: "#{base_class} #{type_class}",
-      aria: { label: 'status' }
-    )
+    tag.div(icon, class: [base_class, type_class], aria: { label: 'status' })
   end
 end

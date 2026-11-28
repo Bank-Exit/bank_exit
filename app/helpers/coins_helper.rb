@@ -9,7 +9,7 @@ module CoinsHelper
 
     return value unless coin.ticker?
 
-    value + content_tag(:span, " (#{coin.ticker})", class: 'opacity-60')
+    value + tag.span(" (#{coin.ticker})", class: 'opacity-60')
   end
 
   def icon_by_coin(coin)
@@ -21,31 +21,26 @@ module CoinsHelper
     end
   end
 
-  def group_coins_list(coins, with_logo: true, with_name: false, size: 'w-12', class: nil, &)
-    content_tag(:div, class: ['avatar-group', '-space-x-2', binding.local_variable_get(:class)].compact.join(' ')) do
-      items = coins.map do |coin|
-        name = coin.to_s.capitalize
+  # @param html_options [Hash] extra HTML attributes, `class:` is merged
+  def group_coins_list(coins, with_logo: true, size: 'w-12', **html_options, &)
+    items = coins.map do |coin|
+      name = coin.to_s.capitalize
 
-        content_tag(:div, class: 'avatar', title: name) do
-          content_tag(:div, class: size) do
-            if with_logo
-              image_tag(icon_by_coin(coin), alt: name)
-            else
-              name
-            end
-          end
+      tag.div(class: 'avatar', title: name) do
+        tag.div(class: size) do
+          with_logo ? image_tag(icon_by_coin(coin), alt: name) : name
         end
       end
-
-      if block_given?
-        content_tag(:div, class: 'avatar', title: 'Logo') do
-          content_tag(:div, class: size) do
-            items << capture(&)
-          end
-        end
-      end
-      safe_join(items)
     end
+
+    # The block content (e.g. a KYC badge) is appended as is to the list.
+    items << capture(&) if block_given?
+
+    tag.div(
+      safe_join(items),
+      **html_options,
+      class: class_names('avatar-group -space-x-2', html_options[:class])
+    )
   end
 
   def highlight_address(address)
@@ -53,11 +48,11 @@ module CoinsHelper
 
     return address if address.length <= chars_to_highlight * 2
 
-    first_part = address[0, chars_to_highlight]
-    last_part = address[-chars_to_highlight, chars_to_highlight]
-    middle_part = address[chars_to_highlight...-chars_to_highlight]
-
-    "<span class='text-primary mr-1'>#{first_part}</span>#{middle_part}<span class='text-primary ml-1'>#{last_part}</span>"
+    safe_join([
+                tag.span(address[0, chars_to_highlight], class: 'text-primary mr-1'),
+                address[chars_to_highlight...-chars_to_highlight],
+                tag.span(address[-chars_to_highlight, chars_to_highlight], class: 'text-primary ml-1')
+              ])
   end
 
   def coin_link_address_with_protocol(coin, address)
@@ -83,9 +78,9 @@ module CoinsHelper
     )
 
     if show_logo
-      content_tag(:div, class: 'relative') do
+      tag.div(class: 'relative') do
         concat raw(svg) # rubocop:disable Rails/OutputSafety
-        concat image_tag(icon_by_coin(coin_wallet.coin), class: 'absolute-center w-12 h-12') if show_logo
+        concat image_tag(icon_by_coin(coin_wallet.coin), class: 'absolute-center w-12 h-12')
       end
     else
       raw(svg) # rubocop:disable Rails/OutputSafety
@@ -93,10 +88,8 @@ module CoinsHelper
   end
 
   def lightning_logo(size: 'w-8', contact_less: false, striped: false)
-    content_tag(:div, class: 'avatar') do
-      content_tag(:div,
-                  class: "#{size} relative",
-                  title: striped ? I18n.t('no_ln') : 'Lightning Network') do
+    tag.div(class: 'avatar') do
+      tag.div(class: "#{size} relative", title: striped ? I18n.t('no_ln') : 'Lightning Network') do
         elements = if contact_less
                      [
                        image_tag('coins/logo-contact_less.svg', alt: 'Logo Lightning Contactless', class: 'bg-white')

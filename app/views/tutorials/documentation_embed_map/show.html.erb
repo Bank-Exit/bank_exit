@@ -3,8 +3,8 @@
 <div class="space-y-6">
   <div>
     <%= t('.integration_description_html',
-          url: content_tag(:span, class: 'badge badge-sm badge-info') { 'URL' },
-          iframe: content_tag(:span, class: 'badge badge-sm badge-info') { '<iframe>' }) %>
+          url: tag.span('URL', class: 'badge badge-sm badge-info'),
+          iframe: tag.span('<iframe>', class: 'badge badge-sm badge-info')) %>
   </div>
 
   <div class="space-y-5" data-controller="map--embed-generator">

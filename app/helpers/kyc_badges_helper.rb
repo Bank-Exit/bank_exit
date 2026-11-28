@@ -39,18 +39,10 @@ module KYCBadgesHelper
       '2xl': 'kyc-badge-2xl'
     }.fetch(badge_class.to_sym) { raise ArgumentError, "Unknown badge size: #{badge_class}" }
 
-    content_tag(:div, class: 'avatar', title: title) do
-      content_tag(:div, class: ['kyc-badge', size_class, color].join(' ')) do
+    tag.div(class: 'avatar', title: title) do
+      tag.div(class: ['kyc-badge', size_class, color]) do
         elements = [label]
-
-        if with_strike
-          elements << content_tag(
-            :span,
-            '',
-            class: 'kyc-badge-strike',
-            aria: { hidden: true }
-          )
-        end
+        elements << tag.span(class: 'kyc-badge-strike', aria: { hidden: true }) if with_strike
 
         safe_join(elements)
       end

@@ -12,12 +12,12 @@ module ApplicationHelper
   end
 
   def select_options_for(klass, enum_name)
-    enum = klass.send(enum_name)
+    enum = klass.public_send(enum_name)
     enum.keys.map { |k| [klass.human_enum_name(enum_name, k), k] }
   end
 
   def human_count(record_class, count)
-    "#{content_tag(:strong, number_with_delimiter(count))} #{record_class.model_name.human(count: count)}"
+    safe_join([tag.strong(number_with_delimiter(count)), record_class.model_name.human(count: count)], ' ')
   end
 
   def map_referer_path
@@ -35,16 +35,9 @@ module ApplicationHelper
   # is not linked to a flag directly.
   def emoji_by_locale(locale)
     locale = locale.to_s.upcase
+    country = { 'EN' => 'GB' }.fetch(locale, locale)
 
-    country = case locale
-              when 'EN' then 'GB'
-              else
-                locale
-              end
-
-    ISO3166::Country[country].emoji_flag
-  rescue StandardError
-    nil
+    ISO3166::Country[country]&.emoji_flag
   end
 
   def clean_url(value)
@@ -97,7 +90,7 @@ module ApplicationHelper
 
     inner_html = safe_join(sources_html + tracks_html)
 
-    content_tag(:video, inner_html, **)
+    tag.video(inner_html, **)
   end
 
   def i18n_resource_name
@@ -107,7 +100,7 @@ module ApplicationHelper
   end
 
   def video_embed(video)
-    content_tag(:figure) do
+    tag.figure do
       iframe = tag.iframe(
         nil,
         src: video[:url],
@@ -115,10 +108,10 @@ module ApplicationHelper
         title: 'Video iframe'
       )
 
-      caption = content_tag(:figcaption, class: 'text-center') do
+      caption = tag.figcaption(class: 'text-center') do
         safe_join([
-          content_tag(:span, video[:title], class: 'italic'),
-          (content_tag(:span, l(video[:created_at].to_date), class: 'badge badge-primary badge-sm ml-1') if video[:created_at]),
+          tag.span(video[:title], class: 'italic'),
+          (tag.span(l(video[:created_at].to_date), class: 'badge badge-primary badge-sm ml-1') if video[:created_at]),
           tag.br,
           link_to(video[:url], video[:url], target: '_blank', rel: 'noopener', class: 'link link-primary')
         ].compact)

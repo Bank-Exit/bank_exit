@@ -174,9 +174,9 @@
       </td>
 
       <td>
-        <%== %w[bitcoin monero june silver gold].map { |coin|
-              content_tag(:span, coin, class: 'badge badge-info badge-sm')
-            }.join(', ') %>
+        <%= safe_join(%w[bitcoin monero june silver gold].map { |coin|
+              tag.span(coin, class: 'badge badge-info badge-sm')
+            }, ', ') %>
       </td>
 
       <td>

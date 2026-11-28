@@ -10,8 +10,7 @@ actions = class_names(
   extra_action
 ) %>
 
-<%= content_tag :div,
-  class: css_classes,
+<%= tag.div class: css_classes,
   title: attr_title.presence || t("copy_to_clipboard"),
   data: {
     controller: "clipboard",
