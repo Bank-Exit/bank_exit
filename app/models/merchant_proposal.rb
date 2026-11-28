@@ -8,6 +8,14 @@ class MerchantProposal
     contact_less gold silver
   ].freeze
 
+  CONTACT_ATTRIBUTES = %i[
+    contact_facebook contact_twitter contact_telegram
+    contact_signal contact_session contact_odysee
+    contact_crowdbunker contact_francelibretv contact_tripadvisor
+    contact_matrix contact_jabber contact_youtube
+    contact_linkedin contact_instagram contact_tiktok
+  ].freeze
+
   captcha :nickname
 
   attribute :name, :string
@@ -33,21 +41,7 @@ class MerchantProposal
   attribute :coins, default: -> { [] }
   attribute :ask_kyc, :boolean
 
-  attribute :contact_facebook, :string
-  attribute :contact_twitter, :string
-  attribute :contact_telegram, :string
-  attribute :contact_signal, :string
-  attribute :contact_session, :string
-  attribute :contact_odysee, :string
-  attribute :contact_crowdbunker, :string
-  attribute :contact_francelibretv, :string
-  attribute :contact_tripadvisor, :string
-  attribute :contact_matrix, :string
-  attribute :contact_jabber, :string
-  attribute :contact_youtube, :string
-  attribute :contact_linkedin, :string
-  attribute :contact_instagram, :string
-  attribute :contact_tiktok, :string
+  CONTACT_ATTRIBUTES.each { attribute it, :string }
 
   validates :name, presence: true
   validates :street, presence: true
