@@ -7,12 +7,15 @@ class Merchant < ApplicationRecord
   has_one :directory, dependent: :nullify
   has_many :comments, as: :commentable, dependent: :destroy
 
+  SEARCHABLE_COLUMNS = %i[name description full_address category].freeze
+
   scope :by_query, lambda { |query|
-    where('merchants.name LIKE :query', query: "%#{query}%")
-      .or(where('merchants.description LIKE :query', query: "%#{query}%"))
-      .or(where('merchants.full_address LIKE :query', query: "%#{query}%"))
-      .or(where('merchants.category LIKE :query', query: "%#{query}%"))
-      .or(where(identifier: query))
+    # A blank query matches every merchant (e.g. `/search` without params).
+    pattern = "%#{sanitize_sql_like(query.to_s)}%"
+
+    SEARCHABLE_COLUMNS
+      .map { |column| where(arel_table[column].matches(pattern, '\\')) }
+      .reduce(where(identifier: query), :or)
   }
 
   scope :by_category, ->(category) { where(category: category) }
