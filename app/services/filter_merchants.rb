@@ -1,4 +1,9 @@
 class FilterMerchants < ApplicationService
+  # Coins whose name matches a `Merchant` scope. Bitcoin is handled
+  # separately as it depends on the `onchain_only` option.
+  COIN_SCOPES = %w[monero june silver gold].freeze
+  private_constant :COIN_SCOPES
+
   attr_reader :initial_scope, :query, :category,
               :country, :continent, :coins,
               :delivery, :no_kyc, :with_atms,
@@ -44,53 +49,19 @@ class FilterMerchants < ApplicationService
     @merchants = @merchants.not_atms unless with_atms
     @merchants = @merchants.merge(Merchant.onchain_only) if onchain_only
 
-    return @merchants unless bitcoin? || monero? || june? || silver? || gold?
+    scopes = coin_scopes
+    return @merchants if scopes.empty?
 
-    bitcoin_scope =
-      if bitcoin?
-        if onchain_only
-          Merchant.merge(Merchant.bitcoin_onchain)
-        else
-          Merchant.merge(Merchant.bitcoin)
-        end
-      else
-        Merchant.none
-      end
-
-    @merchants.and(
-      Merchant.none.or(
-        bitcoin_scope
-      ).or(
-        monero? ? Merchant.merge(Merchant.monero) : Merchant.none
-      ).or(
-        june? ? Merchant.merge(Merchant.june) : Merchant.none
-      ).or(
-        silver? ? Merchant.merge(Merchant.silver) : Merchant.none
-      ).or(
-        gold? ? Merchant.merge(Merchant.gold) : Merchant.none
-      )
-    )
+    # Merchants accepting at least one of the selected coins.
+    @merchants.and(scopes.reduce(:or))
   end
 
   private
 
-  def bitcoin?
-    coins.include?('bitcoin')
-  end
+  def coin_scopes
+    scopes = (COIN_SCOPES & coins).map { Merchant.public_send(it) }
+    return scopes unless coins.include?('bitcoin')
 
-  def monero?
-    coins.include?('monero')
-  end
-
-  def june?
-    coins.include?('june')
-  end
-
-  def silver?
-    coins.include?('silver')
-  end
-
-  def gold?
-    coins.include?('gold')
+    [onchain_only ? Merchant.bitcoin_onchain : Merchant.bitcoin, *scopes]
   end
 end
