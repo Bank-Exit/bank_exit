@@ -59,7 +59,7 @@ class MerchantSync < ApplicationRecord
 
     all.select do |merchant_sync|
       payloads.each do |payload|
-        ids << merchant_sync.id if merchant_sync.send(payload).to_s.downcase.include?(query)
+        ids << merchant_sync.id if merchant_sync.public_send(payload).to_s.downcase.include?(query)
       end
     end
 
@@ -152,11 +152,11 @@ class MerchantSync < ApplicationRecord
       payload_soft_deleted_merchants
       payload_countries
     ].each do |field|
-      value = send(field)
+      value = public_send(field)
       next unless value.is_a?(String)
 
       begin
-        send("#{field}=", JSON.parse(value))
+        public_send("#{field}=", JSON.parse(value))
       rescue JSON::ParserError
         errors.add(field, 'is not a valid JSON')
       end
@@ -168,11 +168,11 @@ class MerchantSync < ApplicationRecord
       payload_event
       payload_response
     ].each do |field|
-      value = nostr_event.send(field)
+      value = nostr_event.public_send(field)
       next unless value.is_a?(String)
 
       begin
-        nostr_event.send("#{field}=", JSON.parse(value))
+        nostr_event.public_send("#{field}=", JSON.parse(value))
       rescue JSON::ParserError
         nostr_event.errors.add(field, 'is not a valid JSON')
       end
