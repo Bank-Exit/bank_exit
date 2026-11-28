@@ -41,15 +41,7 @@ class ContactWay < ApplicationRecord
   private
 
   def prefix_social_networks
-    self.value = prefixer.send("contact_#{role}").presence || value
-  rescue StandardError
-    nil
-  end
-
-  def prefixer
-    SocialNetworksPrefixer.new(
-      "contact:#{role}": value
-    )
+    self.value = SocialUrlPrefixer.call(role, value).presence || value
   end
 
   def social_network?
