@@ -15,5 +15,6 @@ class MerchantSocialContactBlueprint < Blueprinter::Base
     field :contact_odysee, name: :odysee
     field :contact_crowdbunker, name: :crowdbunker
     field :contact_francelibretv, name: :francelibretv
+    field :contact_nostr, name: :nostr
   end
 end

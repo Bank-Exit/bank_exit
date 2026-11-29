@@ -18,6 +18,7 @@ RSpec.describe MerchantBlueprint do
            description: 'Lorem ipsum !',
            coins: %w[bitcoin monero],
            contact_odysee: 'https://www.odysee.com/FooBar',
+           contact_nostr: 'https://njump.to/npub1foobar',
            last_survey_on: '2025-09-25',
            opening_hours: '*',
            website: 'https://foobar.baz',
@@ -47,7 +48,8 @@ RSpec.describe MerchantBlueprint do
         country: 'FR'
       },
       social_contacts: {
-        odysee: 'https://www.odysee.com/FooBar'
+        odysee: 'https://www.odysee.com/FooBar',
+        nostr: 'https://njump.to/npub1foobar'
       }
     )
   end

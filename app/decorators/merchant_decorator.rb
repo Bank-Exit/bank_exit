@@ -51,7 +51,7 @@ class MerchantDecorator < ProfesionalDecorator
       contact_jabber? || contact_telegram? || contact_facebook? ||
       contact_instagram? || contact_twitter? || contact_youtube? ||
       contact_tiktok? || contact_linkedin? || contact_tripadvisor? || contact_odysee? ||
-      contact_crowdbunker? || contact_francelibretv?
+      contact_crowdbunker? || contact_francelibretv? || contact_nostr?
   end
 
   def opening_hours_sentences
@@ -85,6 +85,7 @@ class MerchantDecorator < ProfesionalDecorator
       contact_tiktok,
       contact_linkedin,
       contact_tripadvisor,
+      contact_nostr,
       osm_link
     ].compact_blank
   end

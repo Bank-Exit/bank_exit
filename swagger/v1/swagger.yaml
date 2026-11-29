@@ -202,6 +202,11 @@ components:
                   nullable: true
                   format: uri
                   example: https://tripadvisor.com/examplemerchant
+                nostr:
+                  type: string
+                  nullable: true
+                  format: uri
+                  example: https://njump.to/npub1examplemerchant
     merchant_show_response:
       type: object
       required:

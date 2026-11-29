@@ -161,4 +161,16 @@ RSpec.describe MerchantDecorator do
       it { is_expected.to eq :hard }
     end
   end
+
+  context 'when merchant only has a Nostr contact' do
+    let(:merchant) { build :merchant, contact_nostr: 'https://njump.to/npub1foobar' }
+
+    describe '#social_networks?' do
+      it { expect(decorator.social_networks?).to be true }
+    end
+
+    describe '#all_links' do
+      it { expect(decorator.all_links).to include('https://njump.to/npub1foobar') }
+    end
+  end
 end

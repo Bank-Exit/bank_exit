@@ -180,3 +180,8 @@ properties:
             nullable: true
             format: uri
             example: "https://tripadvisor.com/examplemerchant"
+          nostr:
+            type: string
+            nullable: true
+            format: uri
+            example: "https://njump.to/npub1examplemerchant"
