@@ -5,10 +5,9 @@ module APIResponder
     include Pagy::Method
   end
 
+  # @param collection [ActiveRecord::Relation]
   def render_collection(collection, pagy:, blueprint: nil, type: nil, **)
-    resource_class = collection.class.to_s.split('::').first.constantize
-
-    raise ArgumentError, 'Cannot infer type and blueprint from empty collection' if resource_class.nil? && (blueprint.nil? || type.nil?)
+    resource_class = collection.model
 
     blueprint ||= default_blueprint_for(resource_class)
     type      ||= default_type_for(resource_class)
@@ -36,11 +35,14 @@ module APIResponder
 
   private
 
+  # The `id` is the one exposed by the blueprint `identifier`.
   def serialize_resource(record, blueprint, type:, **)
+    attributes = blueprint.render_as_hash(record, **)
+
     {
-      id: record.is_a?(Merchant) ? record.identifier : record.id,
+      id: attributes[:id],
       type: type.to_s,
-      attributes: blueprint.render_as_hash(record, **)
+      attributes: attributes
     }
   end
 
