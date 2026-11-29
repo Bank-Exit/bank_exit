@@ -243,7 +243,10 @@ module SEOHelper
 
       json[:review] = []
 
-      merchant.comments.each do |comment|
+      comments = merchant.comments.to_a
+      worst_rating, best_rating = comments.map(&:rating).minmax
+
+      comments.each do |comment|
         json[:review] << {
           '@type': 'Review',
           author: {
@@ -255,9 +258,9 @@ module SEOHelper
           reviewBody: comment.content,
           reviewRating: {
             '@type': 'Rating',
-            bestRating: merchant.comments.maximum(:rating),
+            bestRating: best_rating,
             ratingValue: comment.rating,
-            worstRating: merchant.comments.minimum(:rating)
+            worstRating: worst_rating
           }
         }
       end
