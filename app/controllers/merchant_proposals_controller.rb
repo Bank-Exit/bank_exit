@@ -57,7 +57,8 @@ class MerchantProposalsController < PublicController
 
       render :new, status: :unprocessable_content
     end
-  rescue StandardError => e
+  rescue GithubAPI::Error => e
+    Rails.logger.error { "[#{self.class}] #{e.message}" }
     redirect_to maps_path, alert: e.message
   end
 

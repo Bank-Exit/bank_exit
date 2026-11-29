@@ -1,6 +1,9 @@
 class GithubAPI
   include HTTParty
 
+  # Raised when GitHub answers with an error status.
+  class Error < StandardError; end
+
   base_uri 'https://api.github.com'
 
   def create_issue!(title:, body: nil, labels: [])
@@ -16,7 +19,7 @@ class GithubAPI
 
     return response if response.success?
 
-    raise StandardError, "Github API error: #{response['message']}"
+    raise Error, "Github API error: #{response['message']}"
   end
 
   def update_issue!(id, title: nil, body: nil, labels: [])
@@ -33,7 +36,7 @@ class GithubAPI
 
     return response if response.success?
 
-    raise StandardError, "Github API error: #{response['message']}"
+    raise Error, "Github API error: #{response['message']}"
   end
 
   def get_last_tag!
@@ -43,7 +46,7 @@ class GithubAPI
         headers: headers
       )
 
-      raise StandardError, "[Github API error] #{response['message']}" unless response.success?
+      raise Error, "[Github API error] #{response['message']}" unless response.success?
 
       response.parsed_response
     end

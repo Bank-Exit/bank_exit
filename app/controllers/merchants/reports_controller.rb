@@ -42,7 +42,8 @@ module Merchants
       else
         render :new, status: :unprocessable_content
       end
-    rescue StandardError => e
+    rescue GithubAPI::Error => e
+      Rails.logger.error { "[#{self.class}] #{e.message}" }
       flash.now[:alert] = e.message
       render status: :unprocessable_content
     end
