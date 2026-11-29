@@ -187,25 +187,32 @@ class FetchMerchants < ApplicationService
 
       added_merchants = Merchant.where(created_at: @merchant_sync.started_at..ended_at)
       soft_deleted_merchants = Merchant.where(deleted_at: @merchant_sync.started_at..ended_at)
-      updated_merchants = Merchant.where(updated_at: @merchant_sync.started_at..ended_at).where.not(id: [added_merchants.ids, soft_deleted_merchants.ids].flatten)
+      updated_merchants = Merchant.where(updated_at: @merchant_sync.started_at..ended_at)
+                                  .where.not(id: added_merchants)
+                                  .where.not(id: soft_deleted_merchants)
 
-      if updated_merchants.any?
-        updated_ids = updated_merchants.pluck(:original_identifier)
+      # Only load the needed columns, once per relation.
+      added_features = added_merchants.pluck(:raw_feature)
+      soft_deleted_features = soft_deleted_merchants.pluck(:raw_feature)
+      updated_rows = updated_merchants.pluck(:original_identifier, :raw_feature)
+
+      if updated_rows.any?
+        updated_ids = updated_rows.to_set(&:first)
         features_previously_was = @current_features.select do |feature|
-          feature['id'].in?(updated_ids)
+          updated_ids.include?(feature['id'])
         end
 
         @merchant_sync.payload_before_updated_merchants = features_previously_was
-        @merchant_sync.payload_updated_merchants = updated_merchants.map(&:raw_feature)
+        @merchant_sync.payload_updated_merchants = updated_rows.map(&:last)
       end
 
       @merchant_sync.update!(
-        added_merchants_count: added_merchants.count,
-        updated_merchants_count: updated_merchants.count,
-        soft_deleted_merchants_count: soft_deleted_merchants.count,
+        added_merchants_count: added_features.size,
+        updated_merchants_count: updated_rows.size,
+        soft_deleted_merchants_count: soft_deleted_features.size,
 
-        payload_added_merchants: added_merchants.map(&:raw_feature),
-        payload_soft_deleted_merchants: soft_deleted_merchants.map(&:raw_feature)
+        payload_added_merchants: added_features,
+        payload_soft_deleted_merchants: soft_deleted_features
       )
 
       diff_change_step.success!
@@ -263,7 +270,7 @@ class FetchMerchants < ApplicationService
       'key LIKE ? OR key LIKE ? OR key LIKE ?',
       merchants_cache, statistics_concern, statistics_views
     )
-    records.each(&:destroy)
+    records.delete_all
   end
   # simplecov:enable
 
