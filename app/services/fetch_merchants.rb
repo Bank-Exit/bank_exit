@@ -183,7 +183,7 @@ class FetchMerchants < ApplicationService
   def upsert_merchants_to_database(geojson)
     rows = geojson['features']
     data = rows.map do |feature|
-      MerchantData.new(feature).json
+      Merchants::FeatureMapper.new(feature).to_h
     end.compact_blank
 
     Merchant.upsert_all(data, unique_by: :identifier)

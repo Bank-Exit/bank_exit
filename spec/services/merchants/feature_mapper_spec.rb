@@ -1,7 +1,7 @@
 require 'rails_helper'
 
-RSpec.describe MerchantData do
-  subject(:json) { described_class.new(twicked_feature.as_json).json }
+RSpec.describe Merchants::FeatureMapper do
+  subject(:attributes) { described_class.new(twicked_feature.as_json).to_h }
 
   let(:feature) do
     {
