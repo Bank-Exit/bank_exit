@@ -135,7 +135,7 @@
           <% end %>
         </div>
 
-        <%= group_coins_list(directory.coin_wallets.enabled.map(&:coin), size: 'w-5') %>
+        <%= group_coins_list(directory.enabled_coin_wallets.map(&:coin), size: 'w-5') %>
       <% end %>
     <% end %>
   <% end %>

@@ -18,8 +18,8 @@ class SearchesController < PublicController
         @query_projects = ProjectDecorator.wrap(projects)
       end
 
-      directories_filter = Directories::Filter.call(query: query)
-      @directories = DirectoryDecorator.wrap(directories_filter)
+      directories = Directories::Filter.call(query: query).preload(:enabled_coin_wallets)
+      @directories = DirectoryDecorator.wrap(directories)
     end
 
     @pagy, merchants = pagy(Merchant.available.by_query(query).with_attached_logo.order(last_survey_on: :desc), limit: 32)

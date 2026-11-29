@@ -26,9 +26,12 @@ class DirectoriesController < PublicController
 
     @my_geocoder = directories_filter.geocoder_ip if around_me?
 
-    directories = directories.includes(:string_translations, :logo_attachment, :coin_wallets)
-    directories = directories.includes(:contact_ways) if session[:directories_display] == 'table'
-    directories = directories.includes(:text_translations, :banner_attachment) if session[:directories_display] == 'grid'
+    # Translations and logo are already loaded by `Directories::Filter`.
+    # `preload` rather than `includes`: the filter uses `eager_load`, which
+    # would turn every `includes` into an extra `JOIN`.
+    directories = directories.preload(:enabled_coin_wallets, :enabled_delivery_zones)
+    directories = directories.preload(:contact_ways) if session[:directories_display] == 'table'
+    directories = directories.preload(:enabled_contact_ways, banner_attachment: :blob) if session[:directories_display] == 'grid'
 
     @pagy, directories = pagy(:offset, directories.distinct)
     @directories = DirectoryDecorator.wrap(directories)
