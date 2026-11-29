@@ -16,7 +16,6 @@ module Admin
       session[:admin_merchant_referer_url] = request.url
 
       @dashboard_presenter = Admin::DashboardPresenter.new
-      @merchants_statistics = @dashboard_presenter.merchants_statistics
 
       merchants = Merchant.order(updated_at: :asc)
 
@@ -28,7 +27,8 @@ module Admin
         coins: coins,
         with_atms: true
       )
-      merchants = merchants.where.associated(:comments) if with_comments?
+      # Rely on the counter cache to avoid a `JOIN` (and its `DISTINCT`).
+      merchants = merchants.where(comments_count: 1..) if with_comments?
 
       merchants = if show_deleted?
                     merchants.deleted.reorder(deleted_at: :desc)
@@ -38,7 +38,7 @@ module Admin
 
       @merchant_sync = MerchantSync.sync.last
 
-      @pagy, merchants = pagy(:offset, merchants.distinct)
+      @pagy, merchants = pagy(:offset, merchants.with_attached_logo)
       @merchants = MerchantDecorator.wrap(merchants)
     end
 
