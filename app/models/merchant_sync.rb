@@ -46,24 +46,19 @@ class MerchantSync < ApplicationRecord
     end
   end
 
+  SEARCHABLE_PAYLOADS = %i[
+    payload_added_merchants
+    payload_before_updated_merchants
+    payload_updated_merchants
+    payload_soft_deleted_merchants
+  ].freeze
+
+  # Searches the query in the JSON payloads, directly in SQL.
   def self.by_query(query)
-    ids = Set.new
-    query = query.downcase
+    # Quoted as plain text: the JSON column type would otherwise encode it.
+    pattern = Arel::Nodes.build_quoted("%#{sanitize_sql_like(query.to_s)}%")
 
-    payloads = %i[
-      payload_added_merchants
-      payload_before_updated_merchants
-      payload_updated_merchants
-      payload_soft_deleted_merchants
-    ]
-
-    all.select do |merchant_sync|
-      payloads.each do |payload|
-        ids << merchant_sync.id if merchant_sync.public_send(payload).to_s.downcase.include?(query)
-      end
-    end
-
-    where(id: ids.to_a)
+    where(SEARCHABLE_PAYLOADS.map { arel_table[it].matches(pattern, '\\') }.reduce(:or))
   end
 
   def mark_as_success!
