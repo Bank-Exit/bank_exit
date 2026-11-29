@@ -9,7 +9,8 @@ class ApplicationDecorator < SimpleDelegator
     __getobj__
   end
 
+  # Ignores sub-second differences between both timestamps on creation.
   def updated?
-    created_at.strftime('%Y-%m-%d %H:%M:%s') != updated_at.strftime('%Y-%m-%d %H:%M:%s')
+    updated_at.to_i != created_at.to_i
   end
 end
