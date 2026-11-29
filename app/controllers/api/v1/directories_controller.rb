@@ -11,7 +11,15 @@ module API
       # @route GET /api/v1/directories {format: :json}
       def index
         directories_filter = Directories::Filter.call(**directory_params)
-        pagy, directories = pagy(directories_filter.by_position, limit: per_page)
+        # `preload` rather than `includes`: the filter already uses `eager_load`,
+        # which would turn every `includes` into an extra `JOIN`.
+        directories = directories_filter.by_position.preload(
+          :enabled_coin_wallets, :enabled_contact_ways, :enabled_delivery_zones,
+          banner_attachment: :blob
+        )
+        directories = directories.preload(:available_comments) if with_comments?
+
+        pagy, directories = pagy(directories, limit: per_page)
 
         args = with_comments? ? { view: :with_comments } : {}
 

@@ -17,6 +17,19 @@ class Directory < ApplicationRecord
   has_many :weblinks, as: :weblinkable, dependent: :destroy
   has_many :comments, as: :commentable, dependent: :destroy
 
+  # Read-only subsets, meant to be preloaded. Their destruction is
+  # already handled by the main associations above.
+  with_options dependent: nil do
+    has_many :enabled_coin_wallets, -> { enabled },
+             as: :walletable, class_name: 'CoinWallet', inverse_of: :walletable
+    has_many :enabled_contact_ways, -> { enabled },
+             as: :contactable, class_name: 'ContactWay', inverse_of: :contactable
+    has_many :enabled_delivery_zones, -> { enabled },
+             as: :deliverable, class_name: 'DeliveryZone', inverse_of: :deliverable
+    has_many :available_comments, -> { available },
+             as: :commentable, class_name: 'Comment', inverse_of: :commentable
+  end
+
   accepts_nested_attributes_for :address, reject_if: :all_blank
   accepts_nested_attributes_for :coin_wallets, allow_destroy: true, reject_if: :all_blank
   accepts_nested_attributes_for :contact_ways, allow_destroy: true

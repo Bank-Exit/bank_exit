@@ -28,25 +28,17 @@ class DirectoryBlueprint < Blueprinter::Base
 
   association :coin_wallets,
               name: :coins,
-              blueprint: CoinWalletBlueprint do |directory|
-    directory.coin_wallets.enabled
-  end
+              blueprint: CoinWalletBlueprint, &:enabled_coin_wallets
 
   association :contact_ways,
               name: :contacts,
-              blueprint: ContactWayBlueprint do |directory|
-    directory.contact_ways.enabled
-  end
+              blueprint: ContactWayBlueprint, &:enabled_contact_ways
 
   association :delivery_zones,
-              blueprint: DeliveryZoneBlueprint do |directory|
-    directory.delivery_zones.enabled
-  end
+              blueprint: DeliveryZoneBlueprint, &:enabled_delivery_zones
 
   view :with_comments do
     association :comments,
-                blueprint: CommentBlueprint do |directory|
-      directory.comments.available
-    end
+                blueprint: CommentBlueprint, &:available_comments
   end
 end
