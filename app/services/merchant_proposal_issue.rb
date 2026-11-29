@@ -1,16 +1,8 @@
-class MerchantProposalIssue < ApplicationService
+class MerchantProposalIssue < GithubIssue
   attr_reader :merchant_proposal
 
   def initialize(merchant_proposal)
     @merchant_proposal = merchant_proposal.decorate
-  end
-
-  def call
-    GithubAPI.new.create_issue!(
-      title: title,
-      body: body,
-      labels: labels
-    )
   end
 
   private
@@ -47,15 +39,11 @@ class MerchantProposalIssue < ApplicationService
 
       ---
 
-      *Note: this issue has been automatically opened from bank-exit website using the Github API.*
+      #{FOOTER}
     MARKDOWN
   end
 
   def labels
-    [
-      'merchant',
-      'proposal',
-      I18n.t(I18n.locale, scope: 'languages', locale: :en)
-    ]
+    %w[merchant proposal]
   end
 end
