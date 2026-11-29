@@ -44,6 +44,18 @@ class Merchant < ApplicationRecord
   scope :no_kyc, -> { where(ask_kyc: false) }
   scope :not_atms, -> { where.not(category: :atm).or(where(category: nil)) }
 
+  # Sorted country codes of the available merchants.
+  #
+  # Cached under the `MERCHANTS_FILTER` prefix, so that {FetchMerchants}
+  # invalidates it after each synchronization.
+  #
+  # @return [Array<String>]
+  def self.available_countries
+    Rails.cache.fetch('MERCHANTS_FILTER:countries', expires_in: 6.hours) do
+      available.where.not(country: [nil, '']).distinct.order(:country).pluck(:country)
+    end
+  end
+
   # Finds a merchant from a {#to_param} value (`<identifier>-<slug>`).
   #
   # @param param [String] e.g. "node12345-my-shop"

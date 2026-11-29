@@ -78,6 +78,20 @@ RSpec.describe Merchant do
     it { is_expected.to contain_exactly(merchant) }
   end
 
+  describe '.available_countries' do
+    subject { described_class.available_countries }
+
+    before do
+      create :merchant, country: 'FR'
+      create :merchant, country: 'FR'
+      create :merchant, country: 'CH'
+      create :merchant, country: nil
+      create :merchant, :deleted, country: 'DE'
+    end
+
+    it { is_expected.to eq %w[CH FR] }
+  end
+
   describe '.bitcoin' do
     subject { described_class.bitcoin }
 

@@ -107,7 +107,7 @@
 
       <td class="block w-max">
         <div class="grid grid-cols-6 gap-2">
-          <% Merchant.available.pluck(:country).uniq.compact_blank.sort.each do |country| %>
+          <% Merchant.available_countries.each do |country| %>
             <div
               class="tooltip tooltip-bottom"
               data-tip="<%= formatted_country(country.to_sym) %>"

@@ -32,7 +32,7 @@
         label: false,
         format: :with_flag,
         priority: %w[GB FR DE ES IT],
-        only: Merchant.pluck(:country).uniq,
+        only: Merchant.available_countries,
         selected: params[:country],
         include_blank: :translate,
         input_html: {
