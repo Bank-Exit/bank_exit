@@ -682,6 +682,8 @@ paths:
             - monero
             - bitcoin
             - june
+            - silver
+            - gold
         description: Filters results by coins
       - in: query
         name: city
@@ -1042,6 +1044,7 @@ paths:
           - ZA
           - ZM
           - ZW
+          - XK
         description: Filters results by delivery zone country (ISO 3166-1 alpha-2
           code)
       - in: query
@@ -1079,8 +1082,11 @@ paths:
         required: false
         schema:
           type: integer
-          default: 15
-        description: Per page value
+          default: 20
+          minimum: 1
+          maximum: 100
+        description: Per page value (maximum 100, higher values are capped, zero or
+          negative values fall back to the default)
       responses:
         '200':
           description: Found directories
@@ -1190,6 +1196,8 @@ paths:
             - monero
             - bitcoin
             - june
+            - silver
+            - gold
         description: Filters results by coins
       - in: query
         name: country
@@ -1445,6 +1453,7 @@ paths:
           - ZA
           - ZM
           - ZW
+          - XK
         description: Filters results by country (ISO 3166-1 alpha-2 code)
       - in: query
         name: continent
@@ -1480,8 +1489,11 @@ paths:
         required: false
         schema:
           type: integer
-          default: 15
-        description: Per page value
+          default: 20
+          minimum: 1
+          maximum: 100
+        description: Per page value (maximum 100, higher values are capped, zero or
+          negative values fall back to the default)
       responses:
         '200':
           description: successful

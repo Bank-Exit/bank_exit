@@ -28,8 +28,11 @@ RSpec.shared_context 'with pagination parameter' do
               required: false,
               schema: {
                 type: :integer,
-                default: Pagy::DEFAULT[:limit]
+                default: Pagy::DEFAULT[:limit],
+                minimum: 1,
+                maximum: API::BaseController::MAX_PER_PAGE
               },
-              description: 'Per page value'
+              description: "Per page value (maximum #{API::BaseController::MAX_PER_PAGE}, " \
+                           'higher values are capped, zero or negative values fall back to the default)'
   end
 end

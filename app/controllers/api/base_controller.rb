@@ -5,6 +5,8 @@ module API
     include Renderer
     include APIResponder
 
+    MAX_PER_PAGE = 100
+
     rescue_from ActiveRecord::RecordNotFound, with: :render_not_found
 
     before_action :authenticate
@@ -21,7 +23,9 @@ module API
     end
 
     def per_page
-      per <= 0 ? Pagy::OPTIONS[:limit] : per
+      return Pagy::OPTIONS[:limit] unless per.positive?
+
+      [per, MAX_PER_PAGE].min
     end
 
     def with_comments?
