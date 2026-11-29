@@ -93,7 +93,9 @@ class MapsController < PublicController
 
     respond_to do |format|
       format.gpx do
-        response.headers['Content-Disposition'] = "attachment; filename=#{filename}.gpx"
+        response.headers['Content-Disposition'] = ActionDispatch::Http::ContentDisposition.format(
+          disposition: 'attachment', filename: "#{filename}.gpx"
+        )
         render layout: false
       end
     end
