@@ -232,4 +232,34 @@ RSpec.describe 'Comments' do
       end
     end
   end
+
+  context 'when merchant param contains a slug' do
+    let(:params) { { comment: { content: 'Foobar', rating: 4, affidavit: '1' } } }
+
+    describe 'POST /en/merchants/:merchant_id/comments' do
+      subject(:action) do
+        post "/en/merchants/#{merchant_id}/comments", params: params, as: :turbo_stream
+      end
+
+      context 'when a slug part matches another merchant identifier' do
+        # Created first, so that an `IN (...)` lookup would return it.
+        let!(:other_merchant) { create :merchant, identifier: '1990' }
+        let!(:merchant) { create :merchant, identifier: '58062559', name: 'Bakery 1990' }
+        let(:merchant_id) { merchant.to_param }
+
+        before { action }
+
+        it { expect(merchant.comments.count).to eq(1) }
+        it { expect(other_merchant.comments.count).to eq(0) }
+      end
+
+      context 'when merchant does not exist' do
+        let(:merchant_id) { 'unknown-merchant' }
+
+        before { action }
+
+        it { expect(response).to have_http_status :not_found }
+      end
+    end
+  end
 end
