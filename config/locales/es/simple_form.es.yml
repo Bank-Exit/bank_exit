@@ -108,6 +108,7 @@ es:
         contact_odysee: Su identificador o URL pública de Odysee
         contact_crowdbunker: Su identificador o URL pública de Crowdbunker
         contact_francelibretv: Su identificador o URL pública de FranceLibre.tv
+        contact_nostr: Su clave pública Nostr (npub) o URL pública
         delivery_zone: ES, Madrid, EU, Mundo
         proposition_from: johndoe@example.com
 

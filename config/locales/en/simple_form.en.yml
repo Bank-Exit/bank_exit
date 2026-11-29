@@ -112,6 +112,7 @@ en:
         contact_odysee: Your public Odysee identifier or URL
         contact_crowdbunker: Your public Crowdbunker identifier or URL
         contact_francelibretv: Your public FranceLibre.tv identifier or URL
+        contact_nostr: Your public Nostr key (npub) or URL
         delivery_zone: UK, London, EU, World
         proposition_from: johndoe@example.com
 

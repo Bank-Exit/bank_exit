@@ -108,6 +108,7 @@ it:
         contact_odysee: Il tuo identificatore pubblico Odysee o URL
         contact_crowdbunker: Il tuo identificatore pubblico Crowdbunker o URL
         contact_francelibretv: Il tuo identificatore pubblico FranceLibre.tv o URL
+        contact_nostr: La tua chiave pubblica Nostr (npub) o URL
         delivery_zone: IT, Roma, UE, Mondo
         proposition_from: mariorossi@example.com
 

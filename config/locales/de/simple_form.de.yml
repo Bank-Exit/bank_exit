@@ -107,6 +107,7 @@ de:
         contact_odysee: Deine öffentliche Odysee-ID oder URL
         contact_crowdbunker: Deine öffentliche Crowdbunker-ID oder URL
         contact_francelibretv: Deine öffentliche FranceLibre.tv-ID oder URL
+        contact_nostr: Dein öffentlicher Nostr-Schlüssel (npub) oder URL
         delivery_zone: DE, Berlin, EU, Welt
         proposition_from: max.mustermann@example.com
 

@@ -34,6 +34,7 @@ merchant_attributes: &merchant_attributes
   contact_tiktok: Kontakt über TikTok
   contact_linkedin: Kontakt über LinkedIn
   contact_tripadvisor: Kontakt über Tripadvisor
+  contact_nostr: Kontakt über Nostr
 
   delivery: Lieferung nach Hause?
   delivery_zone: Liefergebiet

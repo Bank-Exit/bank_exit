@@ -3,7 +3,7 @@ module Merchants
     SOCIAL_NETWORKS = %i[
       facebook twitter instagram youtube tiktok
       telegram matrix jabber linkedin tripadvisor
-      odysee crowdbunker francelibretv
+      odysee crowdbunker francelibretv nostr
     ].freeze
 
     attr_reader :merchant_proposal

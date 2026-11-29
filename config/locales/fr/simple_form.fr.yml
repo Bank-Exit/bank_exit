@@ -116,6 +116,7 @@ fr:
         contact_odysee: Votre identifiant ou URL publique Odysee
         contact_crowdbunker: Votre identifiant ou URL publique Crowdbunker
         contact_francelibretv: Votre identifiant ou URL publique FranceLibre.tv
+        contact_nostr: Votre clé publique Nostr (npub) ou URL publique
         delivery_zone: FR, Lyon, 75000, EU, Monde
         proposition_from: johndoe@example.com
 

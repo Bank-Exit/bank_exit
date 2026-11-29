@@ -39,6 +39,7 @@ merchant_attributes: &merchant_attributes
   contact_odysee: Contact Odysée
   contact_crowdbunker: Contact Crowdbunker
   contact_francelibretv: Contact FranceLibre.tv
+  contact_nostr: Contact Nostr
 
   delivery: Livraison à domicile ?
   delivery_zone: Lieux de livraison

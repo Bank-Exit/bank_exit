@@ -53,6 +53,24 @@ RSpec.describe Merchants::OSMConverter do
       TEXT
     end
 
+    describe '[contact:nostr]' do
+      let(:merchant_proposal) do
+        build_stubbed :merchant_proposal, contact_nostr: contact_nostr
+      end
+
+      context 'when value is blank' do
+        let(:contact_nostr) { nil }
+
+        it { is_expected.not_to match 'contact:nostr' }
+      end
+
+      context 'when value is a npub' do
+        let(:contact_nostr) { 'npub1foobar' }
+
+        it { is_expected.to match 'contact:nostr=https://njump.to/npub1foobar' }
+      end
+    end
+
     describe '[payment:kyc]' do
       let(:merchant_proposal) do
         build_stubbed :merchant_proposal, ask_kyc: ask_kyc

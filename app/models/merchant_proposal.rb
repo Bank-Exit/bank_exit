@@ -8,8 +8,7 @@ class MerchantProposal
     contact_less gold silver
   ].freeze
 
-  # Nostr is not proposable yet: the form and its translations lack the field.
-  CONTACT_ATTRIBUTES = (Merchant::SOCIAL_NETWORKS - %i[nostr]).map { :"contact_#{it}" }.freeze
+  CONTACT_ATTRIBUTES = Merchant::SOCIAL_NETWORKS.map { :"contact_#{it}" }.freeze
 
   captcha :nickname
 
