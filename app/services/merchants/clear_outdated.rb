@@ -2,6 +2,8 @@ module Merchants
   # This service is responsible to remove soft deleted
   # merchants from database after a determined time.
   class ClearOutdated < ApplicationService
+    include Mixin::SyncSteppable
+
     DELTA_TIME = 14.days
 
     attr_reader :instigator
@@ -22,29 +24,18 @@ module Merchants
     end
 
     def call
-      fetch_step = @merchant_sync.merchant_sync_steps.create!(step: :fetch_outdated)
-
-      soft_deleted_merchants_count = outdated_merchants.count
-      payload_soft_deleted_merchants = outdated_merchants.map(&:raw_feature)
-
-      fetch_step.success!
-
-      clearing_step = @merchant_sync.merchant_sync_steps.create!(step: :clear_outdated)
-
-      begin
-        outdated_merchants.destroy_all
-        clearing_step.success!
-      rescue StandardError => e
-        clearing_step.mark_as_fail(e)
-        raise e
+      payload_soft_deleted_merchants = run_step(:fetch_outdated, critical: true) do
+        outdated_merchants.map(&:raw_feature)
       end
+
+      run_step(:clear_outdated, critical: true) { outdated_merchants.destroy_all }
 
       @merchant_sync.merchant_sync_steps.create!(step: :end_of_clear, status: :success)
 
       @merchant_sync.update!(
         status: :success,
         ended_at: Time.current,
-        soft_deleted_merchants_count: soft_deleted_merchants_count,
+        soft_deleted_merchants_count: payload_soft_deleted_merchants.size,
         payload_soft_deleted_merchants: payload_soft_deleted_merchants
       )
     rescue StandardError => _e

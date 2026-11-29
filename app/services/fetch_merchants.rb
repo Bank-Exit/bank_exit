@@ -4,6 +4,7 @@ require 'retry'
 # the Overpass API.
 class FetchMerchants < ApplicationService
   include Rails.application.routes.url_helpers
+  include Mixin::SyncSteppable
 
   RETRYABLE_ERRORS = [HTTParty::Error, Timeout::Error].freeze
 
@@ -86,106 +87,56 @@ class FetchMerchants < ApplicationService
     end
   end
 
+  # Critical steps: the sync stops when they fail.
+
   def overpass_api_step
-    overpass_api_step = @merchant_sync.merchant_sync_steps.create!(step: :overpass_api)
-
-    begin
-      response = Retry.on(*RETRYABLE_ERRORS) do
-        OverpassAPI.new.fetch_merchants
-      end
-
-      overpass_api_step.success!
-      response
-    rescue StandardError => e
-      overpass_api_step.mark_as_fail(e)
-      raise e
+    run_step(:overpass_api, critical: true) do
+      Retry.on(*RETRYABLE_ERRORS) { OverpassAPI.new.fetch_merchants }
     end
   end
 
   def convert_to_geojson_step(response)
-    convert_to_geojson_step = @merchant_sync.merchant_sync_steps.create!(step: :convert_to_geojson)
-
-    begin
+    run_step(:convert_to_geojson, critical: true) do
       geojson = JSONToGeoJSON.call(response.parsed_response)
-      geojson_merchant_ids = geojson['features'].pluck('id')
 
-      convert_to_geojson_step.success!
-      [geojson, geojson_merchant_ids]
-    rescue StandardError => e
-      convert_to_geojson_step.mark_as_fail(e)
-      raise e
+      [geojson, geojson['features'].pluck('id')]
     end
   end
 
   def save_data_step(geojson)
-    save_data_step = @merchant_sync.merchant_sync_steps.create!(step: :save_data)
-
-    begin
-      upsert_merchants_to_database(geojson)
-      save_data_step.success!
-    rescue StandardError => e
-      save_data_step.mark_as_fail(e)
-      raise e
-    end
+    run_step(:save_data, critical: true) { upsert_merchants_to_database(geojson) }
   end
 
   def attach_json_step(geojson)
-    attach_json_step = @merchant_sync.merchant_sync_steps.create!(step: :attach_json)
-
-    begin
+    run_step(:attach_json, critical: true) do
       @merchant_sync.raw_json.attach(
         io: StringIO.new(geojson.to_s),
         filename: "overpass_merchants_#{Time.current.to_fs(:number)}.json",
         content_type: 'application/json'
       )
-
-      attach_json_step.success!
-    rescue StandardError => e
-      attach_json_step.mark_as_fail(e)
-      raise e
     end
   end
 
-  def notify_github_step(geojson_merchant_ids)
-    notify_github_step = @merchant_sync.merchant_sync_steps.create!(step: :notify_github)
+  # Non critical steps: the sync goes on when they fail.
 
-    begin
+  def notify_github_step(geojson_merchant_ids)
+    run_step(:notify_github) do
       I18n.with_locale(I18n.default_locale) do
         Merchants::CheckAndReportRemovedOnOSM.call(geojson_merchant_ids)
       end
-      notify_github_step.success!
-    rescue StandardError => e
-      notify_github_step.mark_as_fail(e)
     end
   end
 
   def reactivate_disabled_step(geojson_merchant_ids)
-    reactivate_disabled_step = @merchant_sync.merchant_sync_steps.create!(step: :reactivate_disabled)
-
-    begin
-      Merchants::CheckAndReactivate.call(geojson_merchant_ids)
-      reactivate_disabled_step.success!
-    rescue StandardError => e
-      reactivate_disabled_step.mark_as_fail(e)
-    end
+    run_step(:reactivate_disabled) { Merchants::CheckAndReactivate.call(geojson_merchant_ids) }
   end
 
   def assign_country_step
-    assign_country_step = @merchant_sync.merchant_sync_steps.create!(step: :assign_country)
-
-    begin
-      countries = Merchants::AssignCountry.call
-      assign_country_step.success!
-      countries
-    rescue StandardError => e
-      assign_country_step.mark_as_fail(e)
-    end
+    run_step(:assign_country) { Merchants::AssignCountry.call }
   end
 
   def diff_change_step
-    diff_change_step = @merchant_sync.merchant_sync_steps.create!(step: :diff_change)
-
-    begin
+    run_step(:diff_change) do
       ended_at = Time.current
 
       added_merchants = Merchant.where(created_at: @merchant_sync.started_at..ended_at)
@@ -217,36 +168,18 @@ class FetchMerchants < ApplicationService
         payload_added_merchants: added_features,
         payload_soft_deleted_merchants: soft_deleted_features
       )
-
-      diff_change_step.success!
-    rescue StandardError => e
-      diff_change_step.mark_as_fail(e)
     end
   end
 
   def purge_old_attachments_step
-    purge_old_attachments_step = @merchant_sync.merchant_sync_steps.create!(step: :purge_old_attachments)
-
-    begin
-      @merchant_sync.purge_all_attachments_not_self
-      purge_old_attachments_step.success!
-    rescue StandardError => e
-      purge_old_attachments_step.mark_as_fail(e)
-    end
+    run_step(:purge_old_attachments) { @merchant_sync.purge_all_attachments_not_self }
   end
 
   def publish_to_nostr_step
-    publish_to_nostr_step = @merchant_sync.merchant_sync_steps.create!(step: :publish_to_nostr)
-
-    begin
+    run_step(:publish_to_nostr) do
       I18n.with_locale(I18n.default_locale) do
-        NostrPublisher.call(
-          @merchant_sync, identifier: SecureRandom.uuid
-        )
+        NostrPublisher.call(@merchant_sync, identifier: SecureRandom.uuid)
       end
-      publish_to_nostr_step.success!
-    rescue StandardError => e
-      publish_to_nostr_step.mark_as_fail(e)
     end
   end
 
