@@ -1,0 +1,15 @@
+es:
+  merchant_mailer:
+    send_new_merchant:
+      subject: "[Bank-Exit] Propuesta para añadir un nuevo comerciante al mapa"
+
+    send_report_merchant:
+      subject: "[Bank-Exit] Reporte de una anomalía en la ficha de un comerciante"
+
+  directory_mailer:
+    send_new_directory:
+      subject: "[Bank-Exit] Propuesta para añadir una nueva entrada al directorio del sitio"
+
+  comment_mailer:
+    send_report_comment:
+      subject: "[Bank-Exit] Reporte de un comentario en la ficha de un comerciante"

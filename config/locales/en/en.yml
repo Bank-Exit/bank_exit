@@ -9,12 +9,10 @@ en:
   address: Address
   description: Description
   contact: Contact
-  weblinks: Sources
   other: Other
   add: Add
   see: See
   report: Report
-  breadcrumb: Breadcrumb
   details: Details
   link: Link
   spotlight: Spotlight
@@ -33,19 +31,14 @@ en:
   refresh: Refresh
   help: Help
   about: About
-  menu: Menu
   learn_more: Learn more
   unknown: Unknown
 
   table_of_contents: Table of contents
 
-  display_map: Map
   display_grid: Grid
   display_table: Table
 
-  download: Download
-  video_tutorial: Video tutorial
-  useful_links: Useful links
   coin: Coin
 
   enabled: Enabled
@@ -86,8 +79,6 @@ en:
   sa: saturday
   su: sunday
 
-  today: Today
-  yesterday: Yesterday
   month: month(s)
   day: day(s)
   hour: hour(s)
@@ -125,6 +116,8 @@ en:
         create: Report this comment
       directory:
         suggest: Suggest this entry
+        create: Create the directory entry
+        update: Update the directory entry
       session:
         submit: Sign in
 

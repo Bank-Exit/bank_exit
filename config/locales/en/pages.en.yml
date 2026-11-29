@@ -1,16 +1,3 @@
-payment_methods_accepted: &payment_methods_accepted
-  bitcoin_accepted: Bitcoin accepted
-  monero_accepted: Monero accepted
-  lightning_accepted: Bitcoin Lightning accepted
-  contact_less_accepted: Contactless accepted
-  june_accepted: June accepted
-payment_methods_not_accepted: &payment_methods_not_accepted
-  bitcoin_not_accepted: Bitcoin not accepted
-  monero_not_accepted: Monero not accepted
-  lightning_not_accepted: Bitcoin Lightning not accepted
-  contact_less_not_accepted: Paiement sans contact not accepted
-  june_not_accepted: June not accepted
-
 en:
   pundit:
     default: You do not have permission to access this page
@@ -49,21 +36,9 @@ en:
       title: Look for a content
       subtitle: Access content tailored to your profile and level
 
-    cbdc:
-      title: Digital €uro "Cash+"
-      body:
-        - The digital €uro "Cash+" is a project of the <abbr title="European Central Bank">ECB</abbr> intended for use by European Union countries.
-        - The Collective warns that this project appears to aim to eliminate the last exchanges of physical currency, thus allowing authorities total surveillance of financial transactions. This could be a step towards the establishment of a single, state-controlled payment system (dystopia).
-        - The preparation phase is scheduled to end in October 2025, with a planned launch before 2030.
-      more_about: Learn more about the digital €uro "Cash+"
-
     coins:
       title: Money and coins
       headline: The collective presents the following means of exchange, whose shared characteristics include a certain degree of decentralization and, depending on their nature, trace resistance.
-
-    tutorials:
-      title: Important tutorials
-      see_all_tutorials: See all tutorials
 
     statistics:
       see_all_statistics: See all statistics
@@ -119,7 +94,6 @@ en:
     show:
       subject: "[Bank-Exit] Tutorial %{title}"
       body: "Discover this tutorial on the Bank-Exit collective webpage: %{link}"
-      pending_redaction: Tutorial pending redaction
       tutorial_might_be_outdated: This tutorial was written over two years ago. As the world of technology evolves rapidly, some information may no longer be identical to new versions of the software or applications presented.
 
       report_a_fault:
@@ -133,7 +107,6 @@ en:
         url_to_embed: Copy embed URL link
         iframe_to_embed: Copy embed <iframe>
         parameters: Parameters
-        examples: Examples
 
         generator:
           title: Automatic Generator
@@ -206,7 +179,6 @@ en:
       title: Local groups
       headline: "Here's a list of local groups: join the one nearest you or ask to create your own (on Session)!"
       no_link_yet: Link coming soon...
-      info_markers: Click on a map marker to display the updated Telegram group link.
 
   risks:
     index:
@@ -230,8 +202,6 @@ en:
     index:
       title: Projects
       headline: The Collective presents various projects related to the everyday and sovereign use of Bitcoin and Monero.
-    show:
-      website_homepage: Website homepage
 
   maps:
     index:
@@ -258,10 +228,6 @@ en:
 
     merchants_filters_form:
       clear_search_query: Clear search query
-      clear_search_category: Clear search category
-      clear_search_coins: Clear search coins
-      clear_search_country: Clear search country
-      clear_search_continent: Clear search continent
 
     dropdown_map_actions:
       map_title: Map
@@ -273,7 +239,6 @@ en:
       import_gpx_to_comaps: Import in CoMaps
 
       refresh_confirm_html: Are you sure you want to refresh merchants ? <br /> Please be patient, it could take several minutes.
-      refresh: Refresh merchants data
       view_in_admin: View in admin
 
     directory_friends:
@@ -305,10 +270,6 @@ en:
       last_survey_unknown: Last check date not specified
 
     show:
-      <<: *payment_methods_accepted
-
-      back_to_map: Back to map
-      website: Website
       home_delivery: Home delivery
       itinerary_title: Itinerary
       last_survey_warning_html: This merchant has not been verified since <span title="%{raw_date}">%{date}</span>. The information provided may no longer match.
@@ -319,9 +280,6 @@ en:
       share_by_email:
         subject: "[Bank-Exit] Merchant %{name}"
         body: "Discover this merchant on the Bank-Exit collective webpage: %{link}"
-
-      comments:
-        title: Publish a comment
 
       report_a_fault:
         title: Report an anomaly
@@ -352,19 +310,13 @@ en:
 
     popups:
       show:
-        <<:
-          - *payment_methods_accepted
-          - *payment_methods_not_accepted
         payment_methods: Methods of payment
         notes_and_comments: Notes and comments
         home_delivery: Home delivery
-        last_survey_on: Last survey on %{date}
-        view_on_osm: View on OpenStreetMap
 
     reports:
       create:
         notice: The report of the anomaly has been sent to the Collectif
-        alert: The description must be filled in
 
       modal:
         introduction_html: Please indicate the anomalies you have identified on the merchant's profile. An issue will be opened on Github so the Collective can analyze the request.
@@ -449,8 +401,6 @@ en:
 
     show:
       title: Directory
-    directory:
-      pending_link: Pending link
     filters:
       tooltip_geocoder_ip_html:
         - <p>To deduce your geolocation from your IP address, Bank-Exit uses the external webservice <b>https://ip-api.com</b> by transmitting your IP address <b>in plain text</b> (not encrypted).</p>

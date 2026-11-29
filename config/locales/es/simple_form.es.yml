@@ -38,6 +38,7 @@ es:
         delivery: Con entrega a domicilio
         no_kyc_html: <span>No pida un <abbr title="Know Your Customer">KYC</abbr></span>
         with_atms_html: Incluir <abbr title="Automated Teller Machine (máquina de cajero automatizado)">ATMs</abbr> ?
+        order_by_survey: Ordenar por fecha de verificación
         category:
           all: Todas las categorías
           craft: Artesanía
@@ -60,11 +61,18 @@ es:
         title: Título
         description: Descripción
 
+      merchant:
+        remove_logo: Eliminar el logo
+        remove_banner: Eliminar el banner
+
       merchant_report:
         description: Descripción
 
       comment:
         affidavit: Certifico por mi honor que he tenido la experiencia indicada con este comerciante
+
+      announcement:
+        remove_picture: ¿Eliminar la imagen?
 
       ecosystem_item:
         remove_picture: ¿Eliminar la imagen?
@@ -116,6 +124,9 @@ es:
         postcode: 28009
         city: Madrid
 
+        latitude: "46.232192999999995"
+        longitude: "2.209666999999996"
+
       tutorial_report:
         title: Título claro y conciso de la anomalía
         description: Describe claramente la(s) anomalía(s) que encontraste al leer el tutorial.
@@ -136,6 +147,9 @@ es:
       weblinks:
         url: "https://website.com/mi/super/pagina"
         title: Título de la página
+
+      merchant_sync:
+        query: Buscar por palabras clave o ID en los datos de OpenStreetMap
 
     prompts:
       questions:
@@ -161,8 +175,12 @@ es:
         around_me: Resultados determinados a partir de su dirección IP
 
       merchant_proposal:
+        email: Correo electrónico público visible para todos
         ask_kyc: Marca si el comerciante requiere una validación de identidad para pagar
         proposition_from: Proporcione su dirección de correo electrónico si desea mantenerse informado sobre el procesamiento de este comerciante.
+
+        latitude: Indique la latitud si la conoce
+        longitude: Indique la longitud si la conoce
 
       itinerary:
         my_address: Su ubicación no queda registrada en el servidor
@@ -174,9 +192,19 @@ es:
         spotlight: Si está marcado, esta entrada se destacará en la parte superior de la página del directorio
         address:
           label: Déjelo en blanco o proporcione una dirección aproximada para proteger el anonimato del comerciante.<br /> Esta información es utilizada por la función "A mi alrededor" e influye en la relevancia de los resultados geolocalizados según la latitud y la longitud.
+        proposition_from: Indique un correo electrónico privado o anónimo si desea ser informado de la incorporación de esta entrada del directorio. Su correo electrónico no se utilizará para ningún otro fin.
 
       weblinks:
         title: Déjelo en blanco para mostrar la URL o especificar un título fácil de entender.
+
+      announcement:
+        description: Contenido del anuncio. Puede incluir etiquetas HTML.
+        picture: Imagen ilustrativa del anuncio (preferiblemente en formato cuadrado). <b>⚠️ JPEG o PNG de menos de 1MB</b>
+        locale: Como el área de administración aún no está internacionalizada, debe seleccionar el idioma en el que aparecerá el anuncio. Recuerde crear el anuncio para cada idioma necesario, por ahora no hay respaldo al idioma predeterminado.
+        mode: Seleccione el modo del anuncio para definir su estilo visual (color del tema por defecto, verde para éxito, azul para información, naranja para advertencia y rojo para alerta).
+        link_to_visit: Especifique el enlace del botón "Ver" del anuncio. Puede ser un enlace externo o interno, relativo o absoluto.
+        published_at: Fecha y hora a partir de la cual el anuncio será visible en el sitio. Déjelo en blanco para que aparezca inmediatamente
+        unpublished_at: Fecha y hora a partir de la cual el anuncio se ocultará del sitio. Dejar este campo vacío significa que tendrá que desactivarlo manualmente.
 
     include_blanks:
       defaults:

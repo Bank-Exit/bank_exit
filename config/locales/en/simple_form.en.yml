@@ -17,6 +17,7 @@ en:
         gestureHandling: GestureHandling
         fitBounds: FitBounds
         attribution: Attribution
+        with_comments: With comments
 
         query: Search
         category: Category
@@ -69,6 +70,9 @@ en:
 
       comment:
         affidavit: I hereby certify that I have had the indicated experience with this merchant
+
+      announcement:
+        remove_picture: Remove the picture?
 
       ecosystem_item:
         remove_picture: Remove the picture?
@@ -192,6 +196,15 @@ en:
 
       weblinks:
         title: Leave blank to display the URL or specify a human-friendly title
+
+      announcement:
+        description: Announcement content. May include HTML tags.
+        picture: Illustration picture of the announcement (square format preferred). <b>⚠️ JPEG or PNG under 1MB</b>
+        locale: As the admin area is not internationalized yet, you must select the language in which the announcement will appear. Remember to create the announcement for each required locale, there is no fallback to the default locale for now.
+        mode: Select the announcement mode to define its visual style (theme color for default, green for success, blue for info, orange for warning and red for alert).
+        link_to_visit: Specify the link of the announcement "See" button. It can be an external or internal link, relative or absolute.
+        published_at: Date and time from which the announcement will be visible on the site. Leave blank for it to appear immediately
+        unpublished_at: Date and time from which the announcement will be hidden from the site. Leaving this field blank means you will have to disable it manually.
 
     include_blanks:
       defaults:

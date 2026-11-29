@@ -2,7 +2,6 @@ en:
   application:
     nav:
       admin_area: Admin area
-      back_to_my_account: Back to my real account
 
     header:
       bank_exit: Bank-Exit
@@ -20,7 +19,6 @@ en:
       faq: Frequently Asked Questions (FAQ)
       contact: Contact
       pros: Pros
-      freedom_grocers: Freedom Grocers
       access_map: Access the map
 
     search:
@@ -72,8 +70,6 @@ en:
       go_to_directory_local: Go to directory
       go_to_directory_local_subtitle: (from the map)
 
-      map_view: Display data as a map
-      map_view_subtitle: (on the map page)
       table_view: Display data as a table
       table_view_subtitle: (on the map and directory pages)
       grid_view: Display data as a grid

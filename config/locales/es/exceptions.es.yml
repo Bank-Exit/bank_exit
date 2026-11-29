@@ -4,6 +4,11 @@ es:
       unauthorized_token: Token de autenticación inválido o ausente.
       forbidden_token: Acceso prohibido para este token.
 
+    nostr_errors:
+      missing_private_key: Se debe configurar una clave privada en la variable de entorno `NOSTR_PRIVATE_KEY` para publicar en Nostr.
+      missing_relay_url: Se debe configurar una URL de relé en la variable de entorno `NOSTR_RELAY_URL` para publicar en Nostr.
+      publication_error: La nota no se pudo publicar en ningún relé de Nostr.
+
     merchant:
       not_found: El comerciante solicitado no existe
     directory:

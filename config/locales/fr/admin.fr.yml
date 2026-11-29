@@ -115,14 +115,8 @@ fr:
         destroy_confirm: Voulez-vous supprimer cette entrée de l'annuaire ?
 
     ecosystem_items:
-      index:
-        title: L'écosystème Monero
-      new:
-        title: Ajouter un élément dans l'écosystème
       create:
         notice: L'élément de l'écosystème a bien été créé
-      edit:
-        title: Modifier un élément de l'écosystème
       update:
         notice: L'élément de l'écosystème a bien été modifié
       destroy:
@@ -200,8 +194,6 @@ fr:
           notice: Le commerçant a bien été réactivé
 
     merchant_syncs:
-      index:
-        new_merchants: Nouveaux commerçants
       edit:
         title: Modifier Synchronisation commerçants
       update:
@@ -252,7 +244,6 @@ fr:
 
         back_to_home: Retour à l'accueil
         back_to_map: Retour à la carte
-        back_to_directory: Retour à l'annuaire
       navbar:
         edit_my_profile: Modifier mon profil
 

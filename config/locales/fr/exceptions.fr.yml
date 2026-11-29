@@ -4,6 +4,11 @@ fr:
       unauthorized_token: Jeton d'authentification invalide ou manquant.
       forbidden_token: Accès interdit pour ce jeton.
 
+    nostr_errors:
+      missing_private_key: Une clé privée doit être configurée dans la variable d'environnement `NOSTR_PRIVATE_KEY` pour publier sur Nostr.
+      missing_relay_url: Une URL de relais doit être configurée dans la variable d'environnement `NOSTR_RELAY_URL` pour publier sur Nostr.
+      publication_error: La note n'a pu être publiée sur aucun relais Nostr.
+
     merchant:
       not_found: Le commerçant demandé n'existe pas
     directory:

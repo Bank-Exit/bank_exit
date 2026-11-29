@@ -21,24 +21,24 @@ de:
       actions:
         destroy_confirm: Möchten Sie diese Ankündigung löschen?
 
-      api_tokens:
-        index:
-          title: API-Schlüssel
-        new:
-          title: API-Schlüssel hinzufügen
-        create:
-          notice: Der API-Schlüssel wurde erfolgreich erstellt
-        edit:
-          title: API-Schlüssel bearbeiten
-        update:
-          notice: Der API-Schlüssel wurde erfolgreich aktualisiert
-        destroy:
-          notice: Der API-Schlüssel wurde erfolgreich gelöscht
+    api_tokens:
+      index:
+        title: API-Schlüssel
+      new:
+        title: API-Schlüssel hinzufügen
+      create:
+        notice: Der API-Schlüssel wurde erfolgreich erstellt
+      edit:
+        title: API-Schlüssel bearbeiten
+      update:
+        notice: Der API-Schlüssel wurde erfolgreich aktualisiert
+      destroy:
+        notice: Der API-Schlüssel wurde erfolgreich gelöscht
 
-        api_tokens:
-          empty_results: Es gibt keine API-Schlüssel anzuzeigen
-        actions:
-          destroy_confirm: Möchten Sie diesen API-Schlüssel löschen? <br /> ⚠️ Diese Aktion verhindert die zukünftige Nutzung dieses Tokens für API-Aufrufe.
+      api_tokens:
+        empty_results: Es gibt keine API-Schlüssel anzuzeigen
+      actions:
+        destroy_confirm: Möchten Sie diesen API-Schlüssel löschen? <br /> ⚠️ Diese Aktion verhindert die zukünftige Nutzung dieses Tokens für API-Aufrufe.
 
     comments:
       index:
@@ -115,14 +115,8 @@ de:
         destroy_confirm: Möchten Sie diesen Verzeichniseintrag löschen?
 
     ecosystem_items:
-      index:
-        title: Das Monero-Ökosystem
-      new:
-        title: Element zum Ökosystem hinzufügen
       create:
         notice: Das Ökosystemelement wurde erfolgreich erstellt
-      edit:
-        title: Ökosystemelement bearbeiten
       update:
         notice: Das Ökosystemelement wurde erfolgreich aktualisiert
       destroy:
@@ -137,6 +131,7 @@ de:
       index:
         title: Händler
         title_for_disabled: Deaktivierte Händler
+        history: Verlauf
 
       edit:
         title: Händler bearbeiten
@@ -157,10 +152,14 @@ de:
           Es liegt daher am Kollektiv, diese Änderungen zu überprüfen und zu bestätigen, ob der Händler von der Karte entfernt oder reaktiviert werden soll (standardmäßig wird der Händler als "soft gelöscht" markiert, was bedeutet, dass er in der Datenbank bleibt, aber nicht mehr auf der Karte oder in den Suchergebnissen sichtbar ist).
 
           Beachten Sie, dass wenn der Händler als legitim bestätigt und auf Bank-Exit reaktiviert wird, er bei jeder Datenaktualisierung erneut als <span class="badge badge-sm badge-error">Deaktiviert</span> markiert wird, solange die Quelle auf OSM nicht korrigiert wurde, da der Algorithmus OSM als wahre Quelle betrachtet.
+        next_recurring_sync_at: Nächste Synchronisierung
+        next_recurring_clean_at: Nächste Bereinigung
 
       merchant_sync_stat:
         last_update: Letzte Aktualisierung
         there_is: Es gibt %{time}
+        assign_countries: Länder zuweisen
+        assign_countries_confirm_html: Sind Sie sicher, dass Sie den Händlern die fehlenden Länder zuweisen möchten?
 
       actions:
         merchant_admin_page: Admin-Profil
@@ -170,6 +169,10 @@ de:
         convert_to_directory_confirm_html: Möchten Sie diesen Händler umwandeln und zum Verzeichnis hinzufügen?<br />(Der Händler auf der Karte wird nicht geändert)
         reactivate_confirm: Möchten Sie diesen Händler reaktivieren, um ihn wieder auf der Karte zu referenzieren?
         destroy_confirm_html: Möchten Sie diesen Händler löschen?<br /> ⚠️ Er wird nicht mehr auf der Karte aufgeführt.
+
+      assign_countries:
+        create:
+          notice: Die Händler werden gerade verarbeitet, um ihnen ein Land zuzuweisen
 
       batch_actions:
         update:
@@ -189,6 +192,20 @@ de:
       reactivates:
         create:
           notice: Der Händler wurde erfolgreich reaktiviert
+
+    merchant_syncs:
+      edit:
+        title: Händler-Synchronisierung bearbeiten
+      update:
+        notice: MerchantSync wurde erfolgreich aktualisiert
+      destroy:
+        notice: MerchantSync wurde erfolgreich gelöscht
+      merchant_syncs:
+        empty_results: Es gibt keinen Verlauf anzuzeigen
+      actions:
+        see_on_nostr: Veröffentlichung auf Nostr ansehen
+        publish_on_nostr: Auf Nostr veröffentlichen
+        create_confirm: Möchten Sie die neuen Händler auf Nostr veröffentlichen?
 
     profiles:
       edit:
@@ -219,9 +236,14 @@ de:
       sidebar:
         title: Bank-Exit
         subtitle: Admin
+
+        general: Allgemein
+        api: API
+        monitoring: Überwachung
+        public: Öffentlich
+
         back_to_home: Zurück zur Startseite
         back_to_map: Zurück zur Karte
-        back_to_directory: Zurück zum Verzeichnis
       navbar:
         edit_my_profile: Mein Profil bearbeiten
 
@@ -230,3 +252,7 @@ de:
 
       merchants_disabled: Deaktivierte Händler
       comments_disabled: Deaktivierte Kommentare
+
+    nostr_events:
+      create:
+        notice: Die Notiz wurde erfolgreich auf Nostr veröffentlicht

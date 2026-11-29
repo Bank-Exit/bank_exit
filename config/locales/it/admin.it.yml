@@ -115,14 +115,8 @@ it:
         destroy_confirm: Vuoi eliminare questa voce della directory?
 
     ecosystem_items:
-      index:
-        title: L'ecosistema Monero
-      new:
-        title: Aggiungi un elemento all'ecosistema
       create:
         notice: L'elemento dell'ecosistema è stato creato con successo
-      edit:
-        title: Modifica un elemento dell'ecosistema
       update:
         notice: L'elemento dell'ecosistema è stato aggiornato con successo
       destroy:
@@ -137,6 +131,7 @@ it:
       index:
         title: Commercianti
         title_for_disabled: Commercianti disabilitati
+        history: Cronologia
 
       edit:
         title: Modifica commerciante
@@ -157,10 +152,14 @@ it:
           Spetta quindi al Collettivo rivedere queste modifiche e confermare se il commerciante debba essere rimosso dalla mappa o riattivato (di default, il commerciante è contrassegnato come "soft deleted", il che significa che rimane nel database ma non è più visibile sulla mappa o nei risultati di ricerca).
 
           Nota che se il commerciante viene confermato come legittimo e riattivato su Bank-Exit, diventerà di nuovo <span class="badge badge-sm badge-error">Disabilitato</span> ad ogni aggiornamento dei dati finché la fonte non sarà corretta su OSM, poiché l'algoritmo considera OSM come fonte di verità.
+        next_recurring_sync_at: Prossima sincronizzazione
+        next_recurring_clean_at: Prossima pulizia
 
       merchant_sync_stat:
         last_update: Ultimo aggiornamento
         there_is: Ci sono %{time}
+        assign_countries: Assegna i paesi
+        assign_countries_confirm_html: Sei sicuro di voler assegnare i paesi mancanti ai commercianti?
 
       actions:
         merchant_admin_page: Profilo admin
@@ -170,6 +169,10 @@ it:
         convert_to_directory_confirm_html: Vuoi convertire questo commerciante e aggiungerlo alla directory?<br />(il commerciante sulla mappa non sarà modificato)
         reactivate_confirm: Vuoi riattivare questo commerciante per referenziarlo di nuovo sulla mappa?
         destroy_confirm_html: Vuoi eliminare questo commerciante?<br /> ⚠️ Non sarà più elencato sulla mappa.
+
+      assign_countries:
+        create:
+          notice: I commercianti sono in fase di elaborazione per assegnare loro un paese
 
       batch_actions:
         update:
@@ -189,6 +192,20 @@ it:
       reactivates:
         create:
           notice: Il commerciante è stato riattivato con successo
+
+    merchant_syncs:
+      edit:
+        title: Modifica sincronizzazione commercianti
+      update:
+        notice: MerchantSync è stato aggiornato con successo
+      destroy:
+        notice: MerchantSync è stato eliminato con successo
+      merchant_syncs:
+        empty_results: Non c'è nessuna cronologia da visualizzare
+      actions:
+        see_on_nostr: Vedi la pubblicazione su Nostr
+        publish_on_nostr: Pubblica su Nostr
+        create_confirm: Vuoi pubblicare i nuovi commercianti su Nostr?
 
     profiles:
       edit:
@@ -219,9 +236,14 @@ it:
       sidebar:
         title: Bank-Exit
         subtitle: Admin
+
+        general: Generale
+        api: API
+        monitoring: Monitoraggio
+        public: Pubblico
+
         back_to_home: Torna alla home
         back_to_map: Torna alla mappa
-        back_to_directory: Torna alla directory
       navbar:
         edit_my_profile: Modifica il mio profilo
 
@@ -230,3 +252,7 @@ it:
 
       merchants_disabled: Commercianti disabilitati
       comments_disabled: Commenti disabilitati
+
+    nostr_events:
+      create:
+        notice: La nota è stata pubblicata con successo su Nostr

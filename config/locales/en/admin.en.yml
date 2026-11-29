@@ -115,14 +115,8 @@ en:
         destroy_confirm: Do you want to delete this directory entry?
 
     ecosystem_items:
-      index:
-        title: The Monero Ecosystem
-      new:
-        title: Add an item to the ecosystem
       create:
         notice: The ecosystem item was successfully created
-      edit:
-        title: Edit an ecosystem item
       update:
         notice: The ecosystem item was successfully updated
       destroy:
@@ -200,8 +194,6 @@ en:
           notice: The merchant was successfully reactivated
 
     merchant_syncs:
-      index:
-        new_merchants: New merchants
       edit:
         title: Edit MerchantSync
       update:
@@ -252,7 +244,6 @@ en:
 
         back_to_home: Back to home
         back_to_map: Back to map
-        back_to_directory: Back to directory
       navbar:
         edit_my_profile: Edit my profile
 

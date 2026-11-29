@@ -1,6 +1,8 @@
 merchant_attributes: &merchant_attributes
   name: Nombre de empresa
   category: Categoría
+  logo: Logo
+  banner: Banner
   street: Nombre de la calle
   postcode: Código postal
   city: Ciudad
@@ -69,6 +71,8 @@ es:
         <<: *merchant_attributes
         other_category: Otra categoría
         proposition_from: Correo electrónico de seguimiento (opcional)
+        latitude: Latitud
+        longitude: Longitud
 
   activerecord:
     models:
@@ -100,6 +104,7 @@ es:
       ecosystem_item:
         one: Elemento del ecosistema
         other: Elementos del ecosistema
+      merchant_sync: Sincronización de comerciantes
 
     attributes:
       merchant:
@@ -109,6 +114,8 @@ es:
       comment:
         content: Commentario
         rating: Nota
+        created_at: Fecha de creación
+        updated_at: Fecha de reporte
         pseudonym: Seudónimo
 
         flag_reasons:
@@ -133,6 +140,7 @@ es:
           lightning: Bitcoin Lightning
 
       contact_way:
+        enabled: ¿Activado?
         role: Tipo
         value: Valor
         roles:
@@ -174,8 +182,11 @@ es:
         coins: Monedas
         contact_ways: Medio de contacto
         weblinks: Enlaces web
+        proposition_from: Correo electrónico de seguimiento (opcional)
+        position: Posición
 
       delivery_zone:
+        enabled: ¿Activado?
         mode: Área
         value: Valor
 
@@ -237,3 +248,26 @@ es:
           admin: Administrador
           publisher: Editor
           moderator: Moderador
+
+      merchant_sync:
+        started_at: Iniciado el
+        ended_at: Terminado el
+        added_merchants_count: Añadidos
+        updated_merchants_count: Modificados
+        soft_deleted_merchants_count: Desactivados
+        hard_deleted_merchants_count: Eliminados
+        payload_countries: Payload de países
+        mode: Modo
+        modes:
+          sync: Sincronización
+          clear: Limpieza periódica
+        status: Estado
+        statuses:
+          pending: En curso
+          success: Éxito
+          error: Error
+          success_with_error: Éxito (!)
+        instigator: Iniciador
+        instigators:
+          manual: Manual
+          task: Tarea

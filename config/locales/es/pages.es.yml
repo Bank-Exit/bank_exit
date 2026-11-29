@@ -1,16 +1,3 @@
-payment_methods_accepted: &payment_methods_accepted
-  bitcoin_accepted: Bitcoin aceptado
-  monero_accepted: Monero aceptado
-  lightning_accepted: Bitcoin Lightning aceptado
-  contact_less_accepted: Pago sin contacto aceptado
-  june_accepted: June aceptado
-payment_methods_not_accepted: &payment_methods_not_accepted
-  bitcoin_not_accepted: Bitcoin no aceptado
-  monero_not_accepted: Monero no aceptado
-  lightning_not_accepted: Bitcoin Lightning no aceptado
-  contact_less_not_accepted: Pago sin contacto no aceptado
-  june_not_accepted: June no aceptado
-
 es:
   pundit:
     default: No tienes permiso para acceder a esta página
@@ -49,21 +36,9 @@ es:
       title: Buscar a un contenido
       subtitle: Accede directamente al contenido adaptado a tu perfil y nivel
 
-    cbdc:
-      title: €uro digital "Cash+"
-      body:
-        - El €uro digital "Cash+" es un proyecto del <abbr title="Banco Central Europeo">BCE</abbr> destinado a ser utilizado por los países de la Unión Europea.
-        - El Colectivo advierte contra este proyecto que parece pretender eliminar los últimos intercambios de moneda física, permitiendo así a las autoridades una vigilancia total de las transacciones financieras. Esto podría ser un paso hacia el establecimiento de un sistema de pago único controlado por el Estado (distopía).
-        - La fase de preparación debe finalizar en octubre de 2025 para un lanzamiento previsto antes de 2030.
-      more_about: Descubre más sobre el €uro digital «Cash+»
-
     coins:
       title: Las monedas
       headline: El colectivo presenta los siguientes medios de intercambio, cuyas características comunes incluyen un cierto grado de descentralización y, según su naturaleza, de intrazabilidad.
-
-    tutorials:
-      title: Los tutoriales importantes
-      see_all_tutorials: Ver todos los tutoriales
 
     statistics:
       see_all_statistics: Ver todas las estadísticas
@@ -119,7 +94,6 @@ es:
     show:
       subject: "[Bank-Exit] Tutorial %{title}"
       body: "Consulte este tutorial en el sitio web del colectivo Bank-Exit: %{link}"
-      pending_redaction: Tutorial en preparación
       tutorial_might_be_outdated: Este tutorial se escribió hace más de dos años. Dado que el mundo de la tecnología evoluciona rápidamente, es posible que parte de la información ya no sea idéntica a las nuevas versiones del software o las aplicaciones presentadas.
 
       report_a_fault:
@@ -133,7 +107,6 @@ es:
         url_to_embed: Copiar URL de inserción
         iframe_to_embed: Copiar el <iframe> de inserción
         parameters: Parámetros
-        examples: Ejemplos
 
         generator:
           title: Generador automático
@@ -162,6 +135,14 @@ es:
           clusters: Agrupa los marcadores cercanos en clústeres para reducir la cantidad de elementos mostrados
           clusters_warning: Puede ralentizar el navegador si hay muchos marcadores para mostrar
           attribution: Muestra las menciones del Colectivo en la parte inferior derecha del mapa.
+
+    cryptopayment_for_business:
+      show:
+        caption: Puesta en marcha completa de los pagos con Monero y Bitcoin para su negocio
+    monero_node_easymonerod:
+      show:
+        image_caption: Interfaz del nodo
+        video_caption: Tutorial en vídeo de EasyMonerod
 
     reports:
       create:
@@ -216,14 +197,11 @@ es:
       title: Los grupos locales
       headline: "Aquí tienes la lista de grupos locales: únete al más cercano o pide crear el tuyo propio (en Sesión)."
       no_link_yet: Enlace disponible próximamente...
-      info_markers: Haz clic en un marcador del mapa para mostrar el enlace actualizado del grupo de Telegram.
 
   projects:
     index:
       title: Los proyectos
       headline: El Colectivo presenta diversos proyectos relacionados con los usos cotidianos y soberanos de Bitcoin y Monero.
-    show:
-      website_homepage: Página de inicio
 
   maps:
     index:
@@ -238,14 +216,18 @@ es:
       expand_map: Ampliar el mapa
       collapse_map: Reducir el mapa
 
+    export_merchants:
+      description: Puntos de venta que aceptan criptomonedas (exportación Bank-Exit)
+
     merchants:
       suggest_merchant: Sugerir un comerciante
 
+    merchants_filters:
+      export_as_gpx: Descargar los comerciantes (máx. 1000)
+      export_as_gpx_confirm: "¿Desea exportar los comerciantes de la búsqueda? <br /> <span class='text-sm'>(<strong>Nota</strong>: solo los 1.000 primeros resultados se incluyen en el archivo)</span>"
+
     merchants_filters_form:
       clear_search_query: Borrar búsqueda
-      clear_search_category: Borrar categoría
-      clear_search_country: Borrar país
-      clear_search_continent: Borrar continente
 
     dropdown_map_actions:
       map_title: El mapa
@@ -254,8 +236,9 @@ es:
       map_gesture_handling: Bloquear el desplazamiento
       help_embed: Documentación de la inserción
 
+      import_gpx_to_comaps: Importar en CoMaps
+
       refresh_confirm_html: ¿Quieres actualizar la lista de comerciantes? <br /> Por favor tenga paciencia, esto puede tardar unos minutos.
-      refresh: Refrescar a los comerciantes
       view_in_admin: Ver en el admin
 
     directory_friends:
@@ -287,20 +270,16 @@ es:
       last_survey_unknown: Fecha de verificación desconocida
 
     show:
-      <<: *payment_methods_accepted
-
-      back_to_map: Volver al mapa
-      website: Sitio web
       home_delivery: Entrega a domicilio
       itinerary_title: Itinerario
+      last_survey_warning_html: Este comerciante no ha sido verificado desde <span title="%{raw_date}">%{date}</span>. Es posible que la información indicada ya no corresponda.
       view_on_osm: Abrir en OpenStreetMap
+      soft_deleted_warning: Este comerciante fue marcado como pre-eliminado el %{date}. Ya no aparecerá en los resultados de búsqueda mientras no haya sido reactivado o eliminado definitivamente.
+      alert: Este comerciante ya no está disponible porque ha sido marcado como pre-eliminado.
 
       share_by_email:
         subject: "[Bank-Exit] Comerciante %{name}"
         body: "Ven a descubrir a este comerciante en el sitio web colectivo Sortie de Banque: %{link}"
-
-      comments:
-        title: Publicar un comentario
 
       report_a_fault:
         title: Reportar una anomalía en el comercio
@@ -331,18 +310,13 @@ es:
 
     popups:
       show:
-        <<:
-          - *payment_methods_accepted
-          - *payment_methods_not_accepted
         payment_methods: Métodos de pago
+        notes_and_comments: Notas y comentarios
         home_delivery: Entrega a domicilio
-        last_survey_on: Última actualización el %{date}
-        view_on_osm: Abrir en OpenStreetMap
 
     reports:
       create:
         notice: El informe de anomalía se ha enviado correctamente al Colectivo
-        alert: La descripción debe ser completada
 
       modal:
         introduction_html: Por favor indique las anomalías que ha identificado en el perfil del comerciante. Se abrirá un issue en Github para que el Colectivo pueda analizar la solicitud.
@@ -386,6 +360,11 @@ es:
       local_groups_label: "%{count} pequeños grupos locales"
       workshop_caption: Taller práctico de Monero y Bitcoin impartido por Pierre
 
+  ecosystems:
+    show:
+      title: El ecosistema Monero
+      description: Sumérjase en el universo de Monero y descubra los proyectos que lo hacen único. Desde herramientas cotidianas hasta grandes innovaciones, explore un ecosistema dedicado a la privacidad.
+
   contacts:
     contact:
       pgp_key: Clave PGP
@@ -396,6 +375,9 @@ es:
   directories:
     index:
       new_entry_title: Sugerir una entrada
+      headline_directory_explanation: Para todas las ventas en línea y para los comercios que no tienen tienda física o local.
+      headline_directory_physical_merchants_html: De lo contrario, consulte el mapa de %{link}.
+      physical_merchants: Comercios físicos
 
     new:
       title: Propuesta de una entrada en el directorio
@@ -419,8 +401,6 @@ es:
 
     show:
       title: Anuario
-    directory:
-      pending_link: Enlace disponible próximamente
     filters:
       tooltip_geocoder_ip_html:
         - <p>Para deducir su geolocalización a partir de su dirección IP, Bank-Exit utiliza el servicio web externo <b>https://ip-api.com</b> transmitiendo su dirección IP <b>en texto plano</b> (no cifrada).</p>
@@ -442,6 +422,7 @@ es:
       june_by_country_title: Comercios que aceptan June por país
       merchants_by_categories_title: Comercios por categorías esenciales
       merchants_and_coins_title: Comercios y monedas aceptadas
+      merchants_and_coins_in_france_title: Monedas aceptadas en Francia
       merchants_west_european_title: Comercios en Europa Occidental
 
     weekly_merchants_table:

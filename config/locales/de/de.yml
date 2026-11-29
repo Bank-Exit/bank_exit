@@ -9,12 +9,10 @@ de:
   address: Adresse
   description: Beschreibung
   contact: Kontakt
-  weblinks: Quellen
   other: Sonstiges
   add: Hinzufügen
   see: Ansehen
   report: Melden
-  breadcrumb: Navigationspfad
   details: Details
   link: Link
   spotlight: Im Rampenlicht
@@ -33,28 +31,31 @@ de:
   refresh: Aktualisieren
   help: Hilfe
   about: Über
-  menu: Menü
   learn_more: Mehr erfahren
+  unknown: Unbekannt
 
   table_of_contents: Inhaltsverzeichnis
 
   display_grid: Raster
   display_table: Tabelle
 
-  download: Herunterladen
-  video_tutorial: Videoanleitung
-  useful_links: Nützliche Links
   coin: Coin
 
   enabled: Aktiviert
   disabled: Deaktiviert
+  unspecified: Nicht angegeben
+  no_kyc: Ohne KYC
+  no_ln: Ohne LN
 
   added_on: Hinzugefügt vor %{date}
   updated_on: Aktualisiert vor %{date}
 
   copy_to_clipboard: In die Zwischenablage kopieren
+  copy_url_to_clipboard: URL in die Zwischenablage kopieren
 
   empty_results: Keine Ergebnisse vorhanden
+
+  destroy_confirm: Sind Sie sicher, dass Sie dieses Element löschen möchten?
 
   opening_hours:
     by_appointment: Nach Vereinbarung
@@ -78,8 +79,6 @@ de:
   sa: Samstag
   su: Sonntag
 
-  today: Heute
-  yesterday: Gestern
   month: Monat(e)
   day: Tag(e)
   hour: Stunde(n)
@@ -117,6 +116,8 @@ de:
         create: Kommentar melden
       directory:
         suggest: Eintrag vorschlagen
+        create: Verzeichniseintrag erstellen
+        update: Verzeichniseintrag aktualisieren
       session:
         submit: Anmelden
 

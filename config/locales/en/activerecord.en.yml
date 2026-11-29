@@ -36,6 +36,9 @@ merchant_attributes: &merchant_attributes
   contact_tiktok: Tiktok Contact
   contact_linkedin: Linkedin Contact
   contact_tripadvisor: Tripadvisor Contact
+  contact_odysee: Odysee Contact
+  contact_crowdbunker: Crowdbunker Contact
+  contact_francelibretv: FranceLibre.tv Contact
   contact_nostr: Nostr Contact
 
   delivery: Home delivery ?
@@ -111,6 +114,8 @@ en:
       comment:
         content: Comment
         rating: Rating
+        created_at: Creation date
+        updated_at: Report date
         pseudonym: Pseudonym
 
         flag_reasons:
@@ -135,6 +140,7 @@ en:
           lightning: Bitcoin Lightning
 
       contact_way:
+        enabled: Enabled ?
         role: Type
         value: Value
         roles:
@@ -177,8 +183,10 @@ en:
         contact_ways: Contact method
         weblinks: Web links
         proposition_from: Follow-up email (optional)
+        position: Position
 
       delivery_zone:
+        enabled: Enabled ?
         mode: Zone
         value: Value
 
@@ -200,6 +208,13 @@ en:
         label: Approximate address of the "merchant"
 
       announcement:
+        title: Title
+        picture: Picture
+        published_at: Published on
+        unpublished_at: Unpublished on
+        link_to_visit: Link to visit
+        enabled: Enabled ?
+        mode: Mode
         modes:
           default: Default
           info: Information
@@ -208,6 +223,10 @@ en:
           error: Alert !
 
       ecosystem_item:
+        name: Name
+        description: Description
+        picture: Picture
+        url: Link
         enabled: Enabled ?
 
       api_token:
@@ -221,6 +240,7 @@ en:
       user:
         email_address: Email address
         password: Password
+        password_confirmation: Password confirmation
         enabled: Enabled ?
         role: Role
         roles:

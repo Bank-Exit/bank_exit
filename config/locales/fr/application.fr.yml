@@ -2,7 +2,6 @@ fr:
   application:
     nav:
       admin_area: Espace admin
-      back_to_my_account: Retour à mon vrai compte
 
     header:
       collectif: Collectif
@@ -20,7 +19,6 @@ fr:
       faq: Foire Aux Questions (FAQ)
       contact: Contact
       pros: Pros
-      freedom_grocers: L'épicerie Libre
       access_map: Accéder à la carte
 
     search:
@@ -72,8 +70,6 @@ fr:
       go_to_directory_local: Accéder à l'annuaire
       go_to_directory_local_subtitle: (depuis la carte)
 
-      map_view: Afficher les données sous forme de carte
-      map_view_subtitle: (sur la page carte)
       table_view: Afficher les données sous forme de tableau
       table_view_subtitle: (sur la page carte et annuaire)
       grid_view: Afficher les données sous forme de grille

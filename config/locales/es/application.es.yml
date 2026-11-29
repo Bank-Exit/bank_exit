@@ -1,5 +1,8 @@
 es:
   application:
+    nav:
+      admin_area: Área de administración
+
     header:
       collectif: Colectivo
       bank_exit: Bank-Exit
@@ -16,7 +19,6 @@ es:
       faq: Preguntas más frecuentes (FAQ)
       contact: Contacto
       pros: Pros
-      freedom_grocers: La Tienda Libre
       access_map: Acceder al mapa
 
     search:
@@ -68,8 +70,6 @@ es:
       go_to_directory_local: Ir al directorio
       go_to_directory_local_subtitle: (desde el mapa)
 
-      map_view: Mostrar los datos como mapa
-      map_view_subtitle: (en la página del mapa)
       table_view: Mostrar los datos como tabla
       table_view_subtitle: (en las páginas del mapa y del directorio)
       grid_view: Mostrar los datos como cuadrícula

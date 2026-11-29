@@ -1,5 +1,8 @@
 de:
   application:
+    nav:
+      admin_area: Adminbereich
+
     header:
       collectif: Kollektiv
       bank_exit: Bank-Exit
@@ -16,7 +19,6 @@ de:
       faq: Häufig gestellte Fragen (FAQ)
       contact: Kontakt
       pros: Profis
-      freedom_grocers: Freiheits-Lebensmittel
       access_map: Auf die Karte zugreifen
 
     search:
@@ -68,8 +70,6 @@ de:
       go_to_directory_local: Zum Verzeichnis
       go_to_directory_local_subtitle: (von der Karte aus)
 
-      map_view: Daten als Karte anzeigen
-      map_view_subtitle: (auf der Kartenseite)
       table_view: Daten als Tabelle anzeigen
       table_view_subtitle: (auf der Karten- und Verzeichnisseite)
       grid_view: Daten als Raster anzeigen

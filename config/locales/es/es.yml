@@ -9,12 +9,10 @@ es:
   address: Dirección
   description: Descripción
   contact: Contacto
-  weblinks: Fuentes
   other: Otro
   add: Añadir
   see: Ver
   report: Señalar
-  breadcrumb: Breadcrumb
   details: Detalles
   link: Enlace
   spotlight: Destacado
@@ -33,28 +31,31 @@ es:
   refresh: Refrescar
   help: Ayuda
   about: Acerca de
-  menu: Menú
   learn_more: Más información
+  unknown: Desconocido
 
   table_of_contents: Índice
 
   display_grid: Cuadrícula
   display_table: Tabla
 
-  download: Descargar
-  video_tutorial: Tutorial en vídeo
-  useful_links: Enlaces útiles
   coin: Moneda
 
   enabled: Activado
   disabled: Desactivado
+  unspecified: No especificado
+  no_kyc: Sin KYC
+  no_ln: Sin LN
 
   added_on: Añadido hace %{date}
   updated_on: Actualizado hace %{date}
 
   copy_to_clipboard: Copiar al portapapeles
+  copy_url_to_clipboard: Copiar la URL al portapapeles
 
   empty_results: No hay resultados
+
+  destroy_confirm: ¿Está seguro de que desea eliminar este elemento?
 
   opening_hours:
     by_appointment: Con cita previa
@@ -78,8 +79,6 @@ es:
   sa: sábado
   su: domingo
 
-  today: Hoy
-  yesterday: Ayer
   month: mes(es)
   day: día(s)
   hour: hora(s)
@@ -113,6 +112,8 @@ es:
         create: Señalar este comentario
       directory:
         suggest: Sugerir esta entrada
+        create: Crear la entrada en el directorio
+        update: Modificar la entrada en el directorio
       session:
         submit: Iniciar sesión
 

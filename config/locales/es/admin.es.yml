@@ -115,14 +115,8 @@ es:
         destroy_confirm: ¿Desea eliminar esta entrada del directorio?
 
     ecosystem_items:
-      index:
-        title: El ecosistema de Monero
-      new:
-        title: Añadir un elemento al ecosistema
       create:
         notice: El elemento del ecosistema se ha creado correctamente
-      edit:
-        title: Editar un elemento del ecosistema
       update:
         notice: El elemento del ecosistema se ha actualizado correctamente
       destroy:
@@ -137,6 +131,7 @@ es:
       index:
         title: Los comerciantes
         title_for_disabled: Comerciantes deshabilitados
+        history: Historial
 
       edit:
         title: Editar el comerciante
@@ -157,10 +152,14 @@ es:
           Corresponde entonces al Colectivo revisar estos cambios y confirmar si el comerciante debe ser eliminado del mapa o reactivado (por defecto, el comerciante pasa a estar "soft deleted", lo que significa que sigue en la base de datos pero ya no es visible en el mapa ni en la búsqueda).
 
           Cabe señalar que si el comerciante es confirmado como legítimo y reactivado en Bank-Exit, volverá a aparecer como <span class="badge badge-sm badge-error">Deshabilitado</span> en cada actualización de datos mientras la fuente no haya sido corregida en OSM, ya que el algoritmo considera que la "verdad" proviene de OSM.
+        next_recurring_sync_at: Próxima sincronización
+        next_recurring_clean_at: Próxima limpieza
 
       merchant_sync_stat:
         last_update: Última actualización
         there_is: Hace %{time}
+        assign_countries: Asignar los países
+        assign_countries_confirm_html: ¿Está seguro de que desea asignar los países faltantes a los comerciantes?
 
       actions:
         merchant_admin_page: Ficha admin
@@ -170,6 +169,10 @@ es:
         convert_to_directory_confirm_html: ¿Desea convertir este comerciante e integrarlo en el directorio?<br />(el comerciante del mapa no será modificado)
         reactivate_confirm: ¿Desea reactivar este comerciante para volver a referenciarlo en el mapa?
         destroy_confirm_html: ¿Desea eliminar este comerciante?<br /> ⚠️ Ya no aparecerá en el mapa.
+
+      assign_countries:
+        create:
+          notice: Los comerciantes se están procesando para asignarles un país
 
       batch_actions:
         update:
@@ -189,6 +192,20 @@ es:
       reactivates:
         create:
           notice: El comerciante ha sido reactivado correctamente
+
+    merchant_syncs:
+      edit:
+        title: Editar la sincronización de comerciantes
+      update:
+        notice: MerchantSync se ha modificado correctamente
+      destroy:
+        notice: MerchantSync se ha eliminado correctamente
+      merchant_syncs:
+        empty_results: No hay historial para mostrar
+      actions:
+        see_on_nostr: Ver la publicación en Nostr
+        publish_on_nostr: Publicar en Nostr
+        create_confirm: ¿Desea publicar los nuevos comerciantes en Nostr?
 
     profiles:
       edit:
@@ -219,9 +236,14 @@ es:
       sidebar:
         title: Salida del Banco
         subtitle: Admin
+
+        general: General
+        api: API
+        monitoring: Supervisión
+        public: Público
+
         back_to_home: Volver al inicio
         back_to_map: Volver al mapa
-        back_to_directory: Volver al directorio
       navbar:
         edit_my_profile: Editar mi perfil
 
@@ -230,3 +252,7 @@ es:
 
       merchants_disabled: Comerciantes deshabilitados
       comments_disabled: Comentarios reportados
+
+    nostr_events:
+      create:
+        notice: La nota se ha publicado correctamente en Nostr

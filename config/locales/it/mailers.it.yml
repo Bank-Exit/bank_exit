@@ -6,6 +6,10 @@ it:
     send_report_merchant:
       subject: "[Bank-Exit] Segnalazione di un problema sul profilo di un commerciante"
 
+  directory_mailer:
+    send_new_directory:
+      subject: "[Bank-Exit] Suggerimento per aggiungere una nuova voce alla directory del sito"
+
   comment_mailer:
     send_report_comment:
       subject: "[Bank-Exit] Segnalazione di un commento su un profilo commerciante"

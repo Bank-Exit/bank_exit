@@ -1,6 +1,8 @@
 merchant_attributes: &merchant_attributes
   name: Nome dell'azienda
   category: Categoria
+  logo: Logo
+  banner: Banner
   street: Via
   postcode: CAP
   city: Città
@@ -34,6 +36,9 @@ merchant_attributes: &merchant_attributes
   contact_tiktok: Contatto TikTok
   contact_linkedin: Contatto LinkedIn
   contact_tripadvisor: Contatto Tripadvisor
+  contact_odysee: Contatto Odysee
+  contact_crowdbunker: Contatto Crowdbunker
+  contact_francelibretv: Contatto FranceLibre.tv
   contact_nostr: Contatto Nostr
 
   delivery: Consegna a domicilio?
@@ -66,6 +71,8 @@ it:
         <<: *merchant_attributes
         other_category: Altra categoria
         proposition_from: Email di contatto (facoltativa)
+        latitude: Latitudine
+        longitude: Longitudine
 
   activerecord:
     models:
@@ -97,6 +104,7 @@ it:
       ecosystem_item:
         one: Elemento dell'ecosistema
         other: Elementi dell'ecosistema
+      merchant_sync: Sincronizzazione commercianti
 
     attributes:
       merchant:
@@ -106,6 +114,8 @@ it:
       comment:
         content: Commento
         rating: Valutazione
+        created_at: Data di creazione
+        updated_at: Data di segnalazione
         pseudonym: Pseudonimo
 
         flag_reasons:
@@ -130,6 +140,7 @@ it:
           lightning: Bitcoin Lightning
 
       contact_way:
+        enabled: Attivo?
         role: Tipo
         value: Valore
         roles:
@@ -158,6 +169,8 @@ it:
       directory:
         name: Nome
         description: Descrizione
+        name_en: Nome
+        description_en: Descrizione
         delivery_zone: Zona di consegna
         enabled: Attivo?
         spotlight: In evidenza?
@@ -169,8 +182,11 @@ it:
         coins: Monete
         contact_ways: Metodi di contatto
         weblinks: Link web
+        proposition_from: Email di contatto (facoltativa)
+        position: Posizione
 
       delivery_zone:
+        enabled: Attivo?
         mode: Zona
         value: Valore
 
@@ -232,3 +248,26 @@ it:
           admin: Amministratore
           publisher: Editore
           moderator: Moderatore
+
+      merchant_sync:
+        started_at: Avviato il
+        ended_at: Terminato il
+        added_merchants_count: Aggiunti
+        updated_merchants_count: Modificati
+        soft_deleted_merchants_count: Disattivati
+        hard_deleted_merchants_count: Eliminati
+        payload_countries: Payload dei paesi
+        mode: Modalità
+        modes:
+          sync: Sincronizzazione
+          clear: Pulizia periodica
+        status: Stato
+        statuses:
+          pending: In corso
+          success: Successo
+          error: Errore
+          success_with_error: Successo (!)
+        instigator: Promotore
+        instigators:
+          manual: Manuale
+          task: Attività

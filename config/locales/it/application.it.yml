@@ -1,5 +1,8 @@
 it:
   application:
+    nav:
+      admin_area: Area amministrazione
+
     header:
       collectif: Collettivo
       bank_exit: Bank-Exit
@@ -16,7 +19,6 @@ it:
       faq: Domande Frequenti (FAQ)
       contact: Contatto
       pros: Professionisti
-      freedom_grocers: Alimentari Libero
       access_map: Accedere alla mappa
 
     search:
@@ -68,8 +70,6 @@ it:
       go_to_directory_local: Vai all'elenco
       go_to_directory_local_subtitle: (dalla mappa)
 
-      map_view: Visualizza i dati come mappa
-      map_view_subtitle: (nella pagina della mappa)
       table_view: Visualizza i dati come tabella
       table_view_subtitle: (nelle pagine della mappa e dell'elenco)
       grid_view: Visualizza i dati come griglia

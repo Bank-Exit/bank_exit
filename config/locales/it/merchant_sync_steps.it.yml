@@ -1,0 +1,19 @@
+it:
+  merchant_sync_steps:
+    init: Inizio della sincronizzazione
+    overpass_api: Chiamata all'API Overpass per recuperare i commercianti
+    convert_to_geojson: Conversione da JSON a GeoJSON
+    save_data: Salvataggio dei dati nel database
+    attach_json: Allegato del file GeoJSON
+    notify_github: Verifica e notifica all'API di GitHub dei commercianti eliminati
+    reactivate_disabled: Riattivazione dei commercianti disattivati (soft delete)
+    assign_country: Assegnazione dei paesi ai commercianti
+    diff_change: Verifica delle differenze tra i vecchi e i nuovi commercianti
+    purge_old_attachments: Eliminazione dei vecchi file GeoJSON
+    publish_to_nostr: Pubblicazione su Nostr come kind 30023
+    end_of_sync: Fine della sincronizzazione
+
+    init_clear: Inizio della pulizia
+    fetch_outdated: Recupero dei commercianti che hanno superato il periodo di tolleranza
+    clear_outdated: Pulizia dei commercianti
+    end_of_clear: Fine della pulizia

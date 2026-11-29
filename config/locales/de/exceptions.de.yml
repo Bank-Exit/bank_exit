@@ -4,6 +4,11 @@ de:
       unauthorized_token: Ungültiges oder fehlendes Authentifizierungstoken.
       forbidden_token: Zugriff für dieses Token verboten.
 
+    nostr_errors:
+      missing_private_key: Ein privater Schlüssel muss in der Umgebungsvariable `NOSTR_PRIVATE_KEY` konfiguriert sein, um auf Nostr zu veröffentlichen.
+      missing_relay_url: Eine Relay-URL muss in der Umgebungsvariable `NOSTR_RELAY_URL` konfiguriert sein, um auf Nostr zu veröffentlichen.
+      publication_error: Die Notiz konnte auf keinem Nostr-Relay veröffentlicht werden.
+
     merchant:
       not_found: Der angeforderte Händler existiert nicht
     directory:

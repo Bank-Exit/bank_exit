@@ -83,7 +83,7 @@ de:
     # Unterkünfte
     hotel: Hotel
     guest_house: Pension
-    bed_and_breakfast: Bed & Breakfast
+    bed and breakfast: Bed & Breakfast
     apartment: Ferienwohnung
     motel: Motel
     chalet: Chalet
@@ -106,7 +106,7 @@ de:
     dancing_school: Tanzschule
     gallery: Galerie
     tourism: Tourismusbüro
-    concept_store: Concept Store
+    concept store: Concept Store
 
     # Sonstiges
     motorcycle: Motorrad
@@ -151,7 +151,7 @@ de:
     free_flying: Freiflug
 
     # Neu hinzugefügt
-    hospitality_supplies: Gastronomiebedarf
+    Hospitality Supplies: Gastronomiebedarf
     accountant: Buchhalter
     agency: Agentur
     agrarian: Agrarwirtschaft
@@ -160,7 +160,7 @@ de:
     alternative: Alternativmedizin
     animal_boarding: Tierpension
     animal_breeding: Tierzucht
-    animal_portraits: Tierporträts
+    animal_protraits: Tierporträts
     antiques: Antiquitäten
     art: Kunst
     arts_centre: Kulturzentrum

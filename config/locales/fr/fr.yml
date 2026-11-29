@@ -9,12 +9,10 @@ fr:
   address: Adresse
   description: Description
   contact: Contact
-  weblinks: Sources
   other: Autre
   add: Ajouter
   see: Voir
   report: Signaler
-  breadcrumb: Fil d'ariane
   details: Détails
   link: Lien
   spotlight: En vedette
@@ -33,19 +31,14 @@ fr:
   refresh: Rafraîchir
   help: Aide
   about: A propos
-  menu: Menu
   learn_more: En savoir plus
   unknown: Inconnu
 
   table_of_contents: Sommaire
 
-  display_map: Carte
   display_grid: Grille
   display_table: Tableau
 
-  download: Télécharger
-  video_tutorial: Tutoriel vidéo
-  useful_links: Liens utiles
   coin: Pièce
 
   enabled: Activé
@@ -86,8 +79,6 @@ fr:
   sa: samedi
   su: dimanche
 
-  today: Aujourd'hui
-  yesterday: Hier
   month: mois
   day: jour(s)
   hour: heure(s)

@@ -17,6 +17,7 @@ it:
         gestureHandling: Gestione dei gesti ((gestureHandling)
         fitBounds: Adatta ai limiti (fitBounds)
         attribution: Attribuzione (attribution)
+        with_comments: Con commenti
 
         query: Ricerca
         category: Categoria
@@ -38,6 +39,7 @@ it:
         delivery: Con consegna a domicilio
         no_kyc_html: <span>Non richiedere <abbr title="Know Your Customer">KYC</abbr></span>
         with_atms_html: Includi <abbr title="Automated Teller Machine">ATM (bancomat)</abbr> ?
+        order_by_survey: Ordina per data di verifica
         category:
           all: Tutte le categorie
           craft: Artigianato
@@ -60,11 +62,18 @@ it:
         title: Titolo
         description: Descrizione
 
+      merchant:
+        remove_logo: Rimuovi il logo
+        remove_banner: Rimuovi il banner
+
       merchant_report:
         description: Descrizione
 
       comment:
         affidavit: Dichiaro di aver avuto l’esperienza indicata con questo commerciante
+
+      announcement:
+        remove_picture: Rimuovere l'immagine?
 
       ecosystem_item:
         remove_picture: Rimuovere l'immagine?
@@ -116,6 +125,9 @@ it:
         postcode: "00100"
         city: Roma
 
+        latitude: "46.232192999999995"
+        longitude: "2.209666999999996"
+
       tutorial_report:
         title: Titolo chiaro e conciso dell’anomalia
         description: Descrivi chiaramente l’anomalia o le anomalie riscontrate durante la lettura del tutorial.
@@ -136,6 +148,9 @@ it:
       weblinks:
         url: "https://sito.com/la/mia/pagina"
         title: Titolo della pagina web
+
+      merchant_sync:
+        query: Cerca per parole chiave o ID nei dati di OpenStreetMap
 
     prompts:
       questions:
@@ -161,8 +176,12 @@ it:
         around_me: Risultati determinati dal tuo indirizzo IP
 
       merchant_proposal:
+        email: Email pubblica visibile a tutti
         ask_kyc: Verifica se il commerciante richiede l'identificazione per accettare pagamenti
         proposition_from: Inserisci la tua email se desideri essere informato sullo stato di elaborazione di questo commerciante
+
+        latitude: Indica la latitudine se la conosci
+        longitude: Indica la longitudine se la conosci
 
       itinerary:
         my_address: La tua posizione non è memorizzata sul server
@@ -174,9 +193,19 @@ it:
         spotlight: Se selezionato, questa voce verrà evidenziata in cima alla pagina della directory
         address:
           label: Lascia vuoto o inserisci un indirizzo approssimativo per proteggere l’anonimato del commerciante.<br />Questa informazione viene utilizzata dalla funzione "Intorno a me" e influenza la rilevanza dei risultati geolocalizzati in base a latitudine e longitudine.
+        proposition_from: Indica un'email privata o anonima se desideri essere informato dell'aggiunta di questa voce della directory. La tua email non sarà utilizzata per nessun altro scopo.
 
       weblinks:
         title: Lascia vuoto per mostrare l’URL oppure specifica un titolo leggibile
+
+      announcement:
+        description: Contenuto dell'annuncio. Può includere tag HTML.
+        picture: Immagine illustrativa dell'annuncio (formato quadrato preferito). <b>⚠️ JPEG o PNG inferiore a 1MB</b>
+        locale: Poiché l'area di amministrazione non è ancora internazionalizzata, devi selezionare la lingua in cui apparirà l'annuncio. Ricorda di creare l'annuncio per ogni lingua necessaria, per ora non esiste un fallback sulla lingua predefinita.
+        mode: Seleziona la modalità dell'annuncio per definirne lo stile visivo (colore del tema per predefinito, verde per successo, blu per info, arancione per avviso e rosso per allerta).
+        link_to_visit: Specifica il link del pulsante "Vedi" dell'annuncio. Può essere un link esterno o interno, relativo o assoluto.
+        published_at: Data e ora a partire dalle quali l'annuncio sarà visibile sul sito. Lascia vuoto per farlo apparire immediatamente
+        unpublished_at: Data e ora a partire dalle quali l'annuncio sarà nascosto dal sito. Lasciare vuoto questo campo significa che dovrai disattivarlo manualmente.
 
     include_blanks:
       defaults:

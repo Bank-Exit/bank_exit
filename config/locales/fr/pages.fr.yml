@@ -1,16 +1,3 @@
-payment_methods_accepted: &payment_methods_accepted
-  bitcoin_accepted: Bitcoin accepté
-  monero_accepted: Monero accepté
-  lightning_accepted: Bitcoin Lightning accepté
-  contact_less_accepted: Paiement sans contact accepté
-  june_accepted: June accepté
-payment_methods_not_accepted: &payment_methods_not_accepted
-  bitcoin_not_accepted: Bitcoin non accepté
-  monero_not_accepted: Monero non accepté
-  lightning_not_accepted: Bitcoin Lightning non accepté
-  contact_less_not_accepted: Paiement sans contact non accepté
-  june_not_accepted: June non accepté
-
 fr:
   pundit:
     default: Vous n'avez pas l'autorisation d'accéder à cette page
@@ -50,21 +37,9 @@ fr:
       title: Rechercher un contenu
       subtitle: Accéder directement au contenu correspondant à votre profil et votre niveau
 
-    cbdc:
-      title: €uro numérique "Cash+"
-      body:
-        - L'€uro numérique "Cash+" est un projet de la <abbr title="Banque Centrale Européenne">BCE</abbr> destiné à être utilisé par les pays de l'Union Européenne.
-        - Le Collectif alerte sur ce projet qui semble viser à supprimer les derniers échanges de monnaie physique, permettant ainsi aux autorités une surveillance totale des transactions financières. Cela pourrait être un pas vers l'instauration d'un système de paiement unique et contrôlé par l'État (dystopie).
-        - La phase de préparation doit se terminer en Octobre 2025 pour un lancement prévu avant 2030.
-      more_about: En savoir plus sur l'€uro numérique "Cash+"
-
     coins:
       title: Les monnaies
       headline: Le Collectif présente les moyens d'échange suivants, dont les propriétés communes incluent un certain degré de décentralisation et, selon leur nature, d'intraçabilité.
-
-    tutorials:
-      title: Les tutoriels importants
-      see_all_tutorials: Voir tous les tutoriels
 
     statistics:
       see_all_statistics: Voir toutes les statistiques
@@ -120,7 +95,6 @@ fr:
     show:
       subject: "[Sortie de Banque] Tutoriel %{title}"
       body: "Viens découvrir ce tutoriel sur le site du Collectif Sortie de Banque: %{link}"
-      pending_redaction: Tutoriel en cours de rédaction
       tutorial_might_be_outdated: Cet tutoriel a été écrit il y a maintenant plus de deux ans. Le monde de la technologie évoluant vite, certaines informations peuvent ne plus être identiques aux nouvelles versions des logiciels ou applications présentées.
 
       report_a_fault:
@@ -134,7 +108,6 @@ fr:
         url_to_embed: Copier l'URL d'intégration
         iframe_to_embed: Copier l'<iframe> d'intégration
         parameters: Paramètres
-        examples: Exemples
 
         generator:
           title: Générateur automatique
@@ -225,14 +198,11 @@ fr:
       title: Les groupes locaux
       headline: "Voici la liste des groupes locaux: rejoignez le plus proche de chez-vous ou demandez pour créer le votre (sur Session) !"
       no_link_yet: Lien à venir...
-      info_markers: Cliquez sur un marker de la carte pour afficher le lien du groupe Telegram à jour.
 
   projects:
     index:
       title: Les projets
       headline: Le Collectif présente différents projets liés aux usages quotidiens et souverains de Bitcoin et Monero.
-    show:
-      website_homepage: Page d'accueil du site
 
   maps:
     index:
@@ -259,10 +229,6 @@ fr:
 
     merchants_filters_form:
       clear_search_query: Effacer la recherche
-      clear_search_category: Effacer la catégorie
-      clear_search_coins: Effacer les monnaies
-      clear_search_country: Effacer le pays
-      clear_search_continent: Effacer le continent
 
     dropdown_map_actions:
       map_title: La carte
@@ -274,7 +240,6 @@ fr:
       import_gpx_to_comaps: Importer dans CoMaps
 
       refresh_confirm_html: Voulez-vous rafraîchir la liste des commerçants ? <br /> Soyez patient, cela peut prendre quelques minutes.
-      refresh: Rafraîchir les commerçants
       view_in_admin: Voir dans l'admin
 
     directory_friends:
@@ -306,10 +271,6 @@ fr:
       last_survey_unknown: Date de vérification inconnue
 
     show:
-      <<: *payment_methods_accepted
-
-      back_to_map: Retour à la carte
-      website: Site internet
       home_delivery: Livraison à domicile
       itinerary_title: Itinéraire
       last_survey_warning_html: Ce commerçant n'a pas été vérifié depuis <span title="%{raw_date}">%{date}</span>. Les informations indiquées peuvent ne plus correspondre.
@@ -320,9 +281,6 @@ fr:
       share_by_email:
         subject: "[Sortie de Banque] Commerçant %{name}"
         body: "Viens découvrir ce commerçant sur le site du Collectif Sortie de Banque: %{link}"
-
-      comments:
-        title: Publier un commentaire
 
       report_a_fault:
         title: Signaler une anomalie
@@ -353,19 +311,13 @@ fr:
 
     popups:
       show:
-        <<:
-          - *payment_methods_accepted
-          - *payment_methods_not_accepted
         payment_methods: Moyens de paiement
         notes_and_comments: Notes et commentaires
         home_delivery: Livraison à domicile
-        last_survey_on: Dernière actualisation il y a %{date}
-        view_on_osm: Ouvrir sur OpenStreetMap
 
     reports:
       create:
         notice: Le signalement de l'anomalie a bien été transmis au Collectif
-        alert: La description doit être remplie
 
       modal:
         introduction_html: Veuillez indiquer les anomalies que vous avez identifiées sur la fiche du commerçant. Une issue sera ouverte sur Github pour que le Collectif puisse analyser la demande.
@@ -450,8 +402,6 @@ fr:
 
     show:
       title: Annuaire
-    directory:
-      pending_link: Lien à venir
     filters:
       tooltip_geocoder_ip_html:
         - <p>Pour déduire votre géolocalisation à partir de votre adresse IP, Sortie de Banque fait appel au webservice externe <b>https://ip-api.com</b> en transmettant votre adresse IP <b>en clair</b> (non chiffrée).</p>

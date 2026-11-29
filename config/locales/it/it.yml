@@ -9,12 +9,10 @@ it:
   address: Indirizzo
   description: Descrizione
   contact: Contatto
-  weblinks: Fonti
   other: Altro
   add: Aggiungi
   see: Vedi
   report: Segnala
-  breadcrumb: Percorso di navigazione
   details: Dettagli
   link: Link
   spotlight: In evidenza
@@ -33,28 +31,31 @@ it:
   refresh: Aggiorna
   help: Aiuto
   about: Informazioni
-  menu: Menu
   learn_more: Scopri di più
+  unknown: Sconosciuto
 
   table_of_contents: Indice
 
   display_grid: Griglia
   display_table: Tabella
 
-  download: Scarica
-  video_tutorial: Video tutorial
-  useful_links: Link utili
   coin: Moneta
 
   enabled: Abilitato
   disabled: Disabilitato
+  unspecified: Non specificato
+  no_kyc: Senza KYC
+  no_ln: Senza LN
 
   added_on: Aggiunto %{date} fa
   updated_on: Aggiornato %{date} fa
 
   copy_to_clipboard: Copia negli appunti
+  copy_url_to_clipboard: Copia l'URL negli appunti
 
   empty_results: Nessun risultato
+
+  destroy_confirm: Sei sicuro di voler eliminare questo elemento?
 
   opening_hours:
     by_appointment: Su appuntamento
@@ -78,8 +79,6 @@ it:
   sa: sabato
   su: domenica
 
-  today: Oggi
-  yesterday: Ieri
   month: mese(i)
   day: giorno(i)
   hour: ora(e)
@@ -117,6 +116,8 @@ it:
         create: Segnala questo commento
       directory:
         suggest: Suggerisci questa voce
+        create: Crea la voce nella directory
+        update: Modifica la voce nella directory
       session:
         submit: Accedi
 

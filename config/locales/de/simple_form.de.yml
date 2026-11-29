@@ -17,6 +17,7 @@ de:
         gestureHandling: Gestensteuerung  (gestureHandling)
         fitBounds: Bereich anpassen (fitBounds)
         attribution: Quellenangabe (attribution)
+        with_comments: Mit Kommentaren
 
         query: Suche
         category: Kategorie
@@ -37,6 +38,7 @@ de:
         delivery: Mit Hauszustellung
         no_kyc_html: <span>Keine <abbr title="Know Your Customer">KYC</abbr> erforderlich</span>
         with_atms_html: Inkludiere <abbr title="Automated Teller Machine">Geldautomaten</abbr> ?
+        order_by_survey: Nach Prüfdatum sortieren
         category:
           all: Alle Einzelhandelskategorien
           craft: Handwerk
@@ -59,11 +61,18 @@ de:
         title: Titel
         description: Beschreibung
 
+      merchant:
+        remove_logo: Logo entfernen
+        remove_banner: Banner entfernen
+
       merchant_report:
         description: Beschreibung
 
       comment:
         affidavit: Hiermit bestätige ich, die angegebene Erfahrung mit diesem Händler gemacht zu haben.
+
+      announcement:
+        remove_picture: Bild entfernen?
 
       ecosystem_item:
         remove_picture: Bild entfernen?
@@ -115,6 +124,9 @@ de:
         postcode: 10115
         city: Berlin
 
+        latitude: "46.232192999999995"
+        longitude: "2.209666999999996"
+
       tutorial_report:
         title: Klarer und prägnanter Titel der Anomalie
         description: Beschreibe deutlich die Anomalie(n), die du im Tutorial bemerkt hast.
@@ -135,6 +147,9 @@ de:
       weblinks:
         url: "https://webseite.de/meine/super/seite"
         title: Titel der Webseite
+
+      merchant_sync:
+        query: Suche nach Stichwörtern oder ID in den OpenStreetMap-Daten
 
     prompts:
       questions:
@@ -160,8 +175,12 @@ de:
         around_me: Ergebnisse basieren auf deiner IP-Adresse
 
       merchant_proposal:
+        email: Öffentliche E-Mail, für alle sichtbar
         ask_kyc: Prüfen, ob der Händler eine Identitätsprüfung verlangt
         proposition_from: Bitte gib deine E-Mail-Adresse an, wenn du über die Bearbeitung informiert werden möchtest.
+
+        latitude: Gib den Breitengrad an, falls du ihn kennst
+        longitude: Gib den Längengrad an, falls du ihn kennst
 
       itinerary:
         my_address: Dein Standort wird nicht auf dem Server gespeichert
@@ -173,9 +192,19 @@ de:
         spotlight: Wenn ausgewählt, wird dieser Eintrag oben auf der Verzeichnisseite hervorgehoben
         address:
           label: Lass das Feld leer oder gib eine ungefähre Adresse an, um die Anonymität des Händlers zu schützen.<br />Diese Info wird für die Funktion „In meiner Nähe“ verwendet und beeinflusst die Relevanz der Ergebnisse nach Breiten- und Längengrad.
+        proposition_from: Gib eine private oder anonyme E-Mail-Adresse an, wenn du über die Aufnahme dieses Verzeichniseintrags informiert werden möchtest. Deine E-Mail-Adresse wird für keinen anderen Zweck verwendet.
 
       weblinks:
         title: Leer lassen, um die URL anzuzeigen oder einen benutzerfreundlichen Titel angeben
+
+      announcement:
+        description: Inhalt der Ankündigung. Kann HTML-Tags enthalten.
+        picture: Illustrationsbild der Ankündigung (quadratisches Format bevorzugt). <b>⚠️ JPEG oder PNG unter 1MB</b>
+        locale: Da der Adminbereich noch nicht internationalisiert ist, musst du die Sprache auswählen, in der die Ankündigung erscheint. Denke daran, die Ankündigung für jede benötigte Sprache zu erstellen, es gibt derzeit keinen Fallback auf die Standardsprache.
+        mode: Wähle den Modus der Ankündigung, um ihren visuellen Stil festzulegen (Themenfarbe für Standard, Grün für Erfolg, Blau für Info, Orange für Warnung und Rot für Alarm).
+        link_to_visit: Gib den Link des „Ansehen“-Buttons der Ankündigung an. Es kann ein externer oder interner, relativer oder absoluter Link sein.
+        published_at: Datum und Uhrzeit, ab der die Ankündigung auf der Website sichtbar ist. Leer lassen, damit sie sofort erscheint
+        unpublished_at: Datum und Uhrzeit, ab der die Ankündigung von der Website ausgeblendet wird. Bleibt dieses Feld leer, musst du sie manuell deaktivieren.
 
     include_blanks:
       defaults:
