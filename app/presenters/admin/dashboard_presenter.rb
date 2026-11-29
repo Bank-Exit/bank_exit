@@ -5,13 +5,9 @@ module Admin
     private
 
     def today_merchants
-      scope = base_merchants.where(
+      base_merchants.where(
         created_at: today.beginning_of_day..today
-      )
-
-      MerchantDecorator
-        .wrap(scope)
-        .map(&:to_osm_map)
+      ).count
     end
   end
 end

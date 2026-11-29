@@ -65,14 +65,19 @@ class StatisticsPresenter < ApplicationPresenter
     base_merchants.count
   end
 
+  # Statistics are cached: they must hold values, not lazy relations
+  # that would run their query again on each rendering.
+
   def today_merchants
     base_merchants
       .where(created_at: today.all_day)
+      .count
   end
 
   def yesterday_merchants
     base_merchants
       .where(created_at: yesterday.all_day)
+      .count
   end
 
   def merchants_two_weeks_range
@@ -85,11 +90,11 @@ class StatisticsPresenter < ApplicationPresenter
   end
 
   def merchants_monero_in_france
-    @merchants_monero_in_france ||= base_merchants.monero.by_country('FR')
+    monero_in_france_scope.count
   end
 
   def merchants_monero_in_france_by_week
-    merchants_monero_in_france.group_by_week(:created_at, range: 2.months.ago..Time.current).count.map do |k, v|
+    monero_in_france_scope.group_by_week(:created_at, range: 2.months.ago..Time.current).count.map do |k, v|
       [I18n.l(k, format: :short), v]
     end
   end
@@ -139,17 +144,21 @@ class StatisticsPresenter < ApplicationPresenter
   )
     range = range_start..range_end
 
+    # A single grouped query for the whole area, e.g. `{ ['FR', date] => 3 }`
+    counts = base_merchants
+             .where(country: area)
+             .group(:country)
+             .group_by_day(:created_at, range: range, series: false)
+             .count
+
+    # Zeros are filled in for every country and day, even without any merchant.
+    days = range_start.to_date..range_end.to_date
+
     area.each_with_object({}) do |country, hash|
       label = CountryPresenter.new(country).label_with_flag
-      base_merchants
-        .where(country: country)
-        .where(created_at: range)
-        .group_by_day(:created_at, range: range)
-        .count
-        .map do |date, count|
-        hash[
-          [label, I18n.l(date, format: :short)]
-        ] = count
+
+      days.each do |day|
+        hash[[label, I18n.l(day, format: :short)]] = counts.fetch([country, day], 0)
       end
     end
   end
@@ -175,15 +184,15 @@ class StatisticsPresenter < ApplicationPresenter
   end
 
   def merchants_bitcoin_world
-    base_merchants.bitcoin
+    base_merchants.bitcoin.count
   end
 
   def merchants_monero_world
-    base_merchants.monero
+    base_merchants.monero.count
   end
 
   def merchants_june_world
-    base_merchants.june
+    base_merchants.june.count
   end
 
   def merchants_coins
@@ -208,18 +217,22 @@ class StatisticsPresenter < ApplicationPresenter
   end
 
   def directories_enabled
-    Directory.enabled
+    Directory.enabled.count
   end
 
   def directories_by_day
-    directories_enabled
-      .group_by_day(
-        :created_at,
-        range: 1.month.ago..Date.current
-      )
-      .count.map do |k, v|
-        [I18n.l(k, format: :short), v]
-      end
+    Directory.enabled
+             .group_by_day(
+               :created_at,
+               range: 1.month.ago..Date.current
+             )
+             .count.map do |k, v|
+      [I18n.l(k, format: :short), v]
+    end
+  end
+
+  def monero_in_france_scope
+    base_merchants.monero.by_country('FR')
   end
 
   def base_merchants

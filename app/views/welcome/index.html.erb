@@ -360,7 +360,7 @@
 
       <div class="stat bg-base-200 rounded-box">
         <div class="stat-value">
-          <%= number_with_delimiter(@coins_statistics[:bitcoin_world].count) %>
+          <%= number_with_delimiter(@coins_statistics[:bitcoin_world]) %>
         </div>
 
         <div class="stat-title">
@@ -370,7 +370,7 @@
 
       <div class="stat bg-base-200 rounded-box">
         <div class="stat-value">
-          <%= number_with_delimiter(@coins_statistics[:monero_world].count) %>
+          <%= number_with_delimiter(@coins_statistics[:monero_world]) %>
         </div>
 
         <div class="stat-title">
@@ -379,7 +379,7 @@
       </div>
 
       <div class="stat bg-base-200 rounded-box">
-        <% directories_count = @directories_statistics[:enabled].count %>
+        <% directories_count = @directories_statistics[:enabled] %>
 
         <div class="stat-value">
           <%= number_with_delimiter(directories_count) %>

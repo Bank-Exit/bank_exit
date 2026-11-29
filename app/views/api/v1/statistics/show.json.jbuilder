@@ -1,14 +1,14 @@
 json.data do
   json.merchants do
     json.totals do
-      json.bitcoin @coins_statistics[:bitcoin_world].count
-      json.monero @coins_statistics[:monero_world].count
-      json.june @coins_statistics[:june_world].count
+      json.bitcoin @coins_statistics[:bitcoin_world]
+      json.monero @coins_statistics[:monero_world]
+      json.june @coins_statistics[:june_world]
     end
 
     json.new do
-      json.today @merchants_statistics[:today].count
-      json.yesterday @merchants_statistics[:yesterday].count
+      json.today @merchants_statistics[:today]
+      json.yesterday @merchants_statistics[:yesterday]
     end
 
     json.last_update @last_checked_at
@@ -24,7 +24,7 @@ json.data do
   end
 
   json.directories do
-    json.total_count @directories_statistics[:enabled].count
+    json.total_count @directories_statistics[:enabled]
   end
 end
 
