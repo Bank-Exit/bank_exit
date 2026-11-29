@@ -5,9 +5,7 @@ require 'retry'
 class FetchMerchants < ApplicationService
   include Rails.application.routes.url_helpers
 
-  RETRYABLE_ERRORS = [
-    HTTParty::Error, Timeout, Net::OpenTimeout, Net::ReadTimeout
-  ].freeze
+  RETRYABLE_ERRORS = [HTTParty::Error, Timeout::Error].freeze
 
   attr_reader :instigator, :skip_countries
 
@@ -61,10 +59,17 @@ class FetchMerchants < ApplicationService
     Merchant.broadcast_flash(:alert, e.message)
   end
 
+  # The cache is always invalidated, as data may have been saved
+  # before a failing step.
   def finish
     invalidate_cache
+    broadcast_success unless @merchant_sync.error?
+  end
 
-    # Broadcast with message scoped by locale
+  private
+
+  # Broadcast with message scoped by locale
+  def broadcast_success
     I18n.available_locales.each do |locale|
       I18n.with_locale(locale) do
         message = I18n.t(
@@ -80,8 +85,6 @@ class FetchMerchants < ApplicationService
       end
     end
   end
-
-  private
 
   def overpass_api_step
     overpass_api_step = @merchant_sync.merchant_sync_steps.create!(step: :overpass_api)

@@ -25,6 +25,16 @@ RSpec.describe FetchMerchants do
       it { expect { call }.not_to(change(Merchant, :count)) }
       it { expect { call }.to have_broadcasted_to(:flashes) }
 
+      describe 'flash messages' do
+        before do
+          allow(Merchant).to receive(:broadcast_flash)
+          call
+        end
+
+        it { expect(Merchant).to have_received(:broadcast_flash).with(:alert, any_args) }
+        it { expect(Merchant).not_to have_received(:broadcast_flash).with(:notice, any_args) }
+      end
+
       describe 'status' do
         before { call }
 
@@ -33,8 +43,29 @@ RSpec.describe FetchMerchants do
       end
     end
 
+    context 'when timeout errors are retried' do
+      before do
+        stub_request(:get, /overpass-api.de/)
+          .to_raise(Net::ReadTimeout).then
+          .to_return_json(body: File.read('spec/fixtures/files/overpass_api_response.json'))
+        call
+      end
+
+      it { expect(merchant_sync_step.status).to eq 'success' }
+      it { expect(Merchant.count).to eq 3 }
+    end
+
     context 'when success' do
       it { expect { call }.to change(Merchant, :count).by(3) }
+
+      describe 'flash messages' do
+        before do
+          allow(Merchant).to receive(:broadcast_flash)
+          call
+        end
+
+        it { expect(Merchant).to have_received(:broadcast_flash).with(:notice, any_args).at_least(:once) }
+      end
 
       describe 'status' do
         before { call }
