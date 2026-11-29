@@ -5,8 +5,11 @@ module Merchandable
 
   private
 
-  def filtered_merchants
-    FilterMerchants.call(
+  # Controllers customize the criteria by overriding the readers below.
+  #
+  # @return [MerchantSearchCriteria]
+  def search_criteria
+    @search_criteria ||= MerchantSearchCriteria.new(
       query: query,
       category: category,
       country: country,
@@ -20,6 +23,10 @@ module Merchandable
     )
   end
 
+  def filtered_merchants
+    FilterMerchants.call(**search_criteria.to_h)
+  end
+
   # Ordered ids of the merchants matching the current filters.
   #
   # Ids are plucked before being cached: caching the relation itself
@@ -28,7 +35,7 @@ module Merchandable
   # @return [Array<Integer>]
   def merchant_ids
     @merchant_ids ||= Rails.cache.fetch(
-      "#{merchants_cache_key}:ids",
+      "#{search_criteria.cache_key}:ids",
       expires_in: CACHE_EXPIRES_IN
     ) do
       filtered_merchants.ids
@@ -37,7 +44,7 @@ module Merchandable
 
   def merchants_markers
     @merchants_markers ||= Rails.cache.fetch(
-      "#{I18n.locale}:#{merchants_cache_key}:json",
+      "#{I18n.locale}:#{search_criteria.cache_key}:json",
       expires_in: CACHE_EXPIRES_IN
     ) do
       # Markers order does not matter, skip the useless `ORDER BY`.
@@ -79,21 +86,5 @@ module Merchandable
 
   def order_by_survey?
     false
-  end
-
-  def merchants_cache_key
-    @merchants_cache_key ||= [
-      'MERCHANTS_FILTER',
-      ("query=#{query}" if query.present?),
-      ("category=#{category}" if category.present?),
-      ("country=#{country}" if country.present?),
-      ("continent=#{continent}" if continent.present?),
-      ("coins=#{coins.join('-')}" if coins.any?),
-      "onchain_only=#{onchain_only? || false}",
-      "delivery=#{delivery? || false}",
-      "no-kyc=#{no_kyc? || 'undefined'}",
-      "atms=#{with_atms? || false}",
-      "order-survey=#{order_by_survey? || false}"
-    ].compact.join(':')
   end
 end
