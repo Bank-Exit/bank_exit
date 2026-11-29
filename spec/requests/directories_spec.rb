@@ -56,6 +56,40 @@ RSpec.describe 'Directories' do
     end
   end
 
+  describe 'GET /en/directories with a display mode' do
+    before do
+      directory = directories.first
+      create :coin_wallet, :bitcoin, walletable: directory
+      create :contact_way, :twitter, contactable: directory
+      create :delivery_zone, :department_75, deliverable: directory
+    end
+
+    %w[grid table].each do |display|
+      context "when display mode is #{display}" do
+        before { get '/en/directories', params: { display: display } }
+
+        it { expect(response).to have_http_status :ok }
+        it { expect(session[:directories_display]).to eq display }
+      end
+    end
+
+    context 'when display mode is unknown' do
+      before { get '/en/directories', params: { display: 'unknown' } }
+
+      it { expect(response).to have_http_status :ok }
+      it { expect(session[:directories_display]).to eq 'grid' }
+    end
+
+    context 'when display mode is unknown after a valid one' do
+      before do
+        get '/en/directories', params: { display: 'table' }
+        get '/en/directories', params: { display: 'unknown' }
+      end
+
+      it { expect(session[:directories_display]).to eq 'table' }
+    end
+  end
+
   describe 'POST /en/directories' do
     subject(:action) { post path, params: params }
 

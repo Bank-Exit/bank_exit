@@ -1,4 +1,6 @@
 class DirectoriesController < PublicController
+  include PageDisplayable
+
   before_action :set_directory, only: :show
   before_action :set_faqs, only: %i[index new show]
 
@@ -15,11 +17,7 @@ class DirectoriesController < PublicController
   # @route GET /directories
   def index
     session[:directories_referer_url] = clean_url(request.url)
-    if params[:display].present?
-      session[:directories_display] = params[:display]
-    else
-      session[:directories_display] ||= 'grid'
-    end
+    remember_page_display(:directories_display, params[:display])
 
     directories_filter = Directories::Filter.new(**filter_params, ip: request.remote_ip)
     directories = directories_filter.call

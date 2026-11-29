@@ -1,5 +1,6 @@
 class MapsController < PublicController
   include Merchandable
+  include PageDisplayable
 
   FAQ_CATEGORY = 'map'.freeze
 
@@ -179,10 +180,6 @@ class MapsController < PublicController
   end
 
   def set_page_display
-    if map_params[:display].in?(%w[table grid])
-      session[:merchants_display] = map_params[:display]
-    else
-      session[:merchants_display] ||= 'grid'
-    end
+    remember_page_display(:merchants_display, map_params[:display])
   end
 end
