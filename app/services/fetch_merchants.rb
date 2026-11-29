@@ -14,7 +14,8 @@ class FetchMerchants < ApplicationService
     @instigator = instigator
     @skip_countries = skip_countries
 
-    @current_features = Merchant.pluck(:raw_feature)
+    # Snapshot taken before the sync, indexed by OSM id.
+    @current_features = Merchant.pluck(:original_identifier, :raw_feature).to_h
   end
 
   def prepare
@@ -151,12 +152,7 @@ class FetchMerchants < ApplicationService
       updated_rows = updated_merchants.pluck(:original_identifier, :raw_feature)
 
       if updated_rows.any?
-        updated_ids = updated_rows.to_set(&:first)
-        features_previously_was = @current_features.select do |feature|
-          updated_ids.include?(feature['id'])
-        end
-
-        @merchant_sync.payload_before_updated_merchants = features_previously_was
+        @merchant_sync.payload_before_updated_merchants = @current_features.values_at(*updated_rows.map(&:first)).compact
         @merchant_sync.payload_updated_merchants = updated_rows.map(&:last)
       end
 
