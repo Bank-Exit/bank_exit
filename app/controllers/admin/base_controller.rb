@@ -21,6 +21,16 @@ module Admin
       @bell_counter[:flagged_comments] = Comment.flagged.any?
     end
 
+    # Permitted Mobility attributes for every available locale.
+    #
+    # @example
+    #   localized_attributes(:name) #=> [:name_fr, :name_es, ..., :name_en]
+    def localized_attributes(*attributes)
+      I18n.available_locales.flat_map do |locale|
+        attributes.map { :"#{it}_#{Mobility.normalize_locale(locale)}" }
+      end
+    end
+
     def should_redirect_to_localized_path?
       false
     end

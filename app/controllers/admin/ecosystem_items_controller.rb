@@ -103,16 +103,10 @@ module Admin
     private
 
     def ecosystem_item_params
-      translated_params = I18n.available_locales.map do |l|
-        [
-          :"name_#{Mobility.normalize_locale(l)}",
-          :"description_#{Mobility.normalize_locale(l)}"
-        ]
-      end.flatten
-
-      params.expect(ecosystem_item: %i[
-        url enabled picture remove_picture
-      ].push(translated_params))
+      params.expect(ecosystem_item: [
+                      :url, :enabled, :picture, :remove_picture,
+                      *localized_attributes(:name, :description)
+                    ])
     end
 
     def set_ecosystem_item
