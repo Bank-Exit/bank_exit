@@ -11,6 +11,14 @@ class Merchant < ApplicationRecord
 
   SEARCHABLE_COLUMNS = %i[name description full_address category].freeze
 
+  # Social networks stored in `contact_<network>` columns, in display order.
+  SOCIAL_NETWORKS = %i[
+    session signal matrix jabber telegram
+    facebook instagram twitter youtube odysee
+    crowdbunker francelibretv tiktok linkedin
+    tripadvisor nostr
+  ].freeze
+
   scope :by_query, lambda { |query|
     # A blank query matches every merchant (e.g. `/search` without params).
     pattern = "%#{sanitize_sql_like(query.to_s)}%"
@@ -80,6 +88,11 @@ class Merchant < ApplicationRecord
     traditional_contacts.merge(social_links)
   end
 
+  # @return [Hash{Symbol => String}] filled social networks, e.g. `{ nostr: "https://..." }`
+  def social_links
+    SOCIAL_NETWORKS.index_with { public_send(:"contact_#{it}") }.compact_blank
+  end
+
   private
 
   def traditional_contacts
@@ -87,27 +100,6 @@ class Merchant < ApplicationRecord
       phone: phone,
       email: email,
       website: website
-    }.compact_blank
-  end
-
-  def social_links
-    {
-      session: contact_session,
-      signal: contact_signal,
-      matrix: contact_matrix,
-      jabber: contact_jabber,
-      telegram: contact_telegram,
-      facebook: contact_facebook,
-      instagram: contact_instagram,
-      twitter: contact_twitter,
-      youtube: contact_youtube,
-      odysee: contact_odysee,
-      crowdbunker: contact_crowdbunker,
-      francelibretv: contact_francelibretv,
-      tiktok: contact_tiktok,
-      linkedin: contact_linkedin,
-      tripadvisor: contact_tripadvisor,
-      nostr: contact_nostr
     }.compact_blank
   end
 end

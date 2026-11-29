@@ -1,6 +1,19 @@
 # This class acts as a mapper between json API data and
 # project database structure.
 class MerchantData
+  # Stored coin name => predicate. Order matters: it is kept in
+  # the `coins` column and compared when diffing merchant syncs.
+  COIN_PREDICATES = {
+    'bitcoin' => :bitcoin?,
+    'lightning' => :lightning?,
+    'lightning_contactless' => :contact_less?,
+    'monero' => :monero?,
+    'june' => :june?,
+    'silver' => :silver?,
+    'gold' => :gold?
+  }.freeze
+  private_constant :COIN_PREDICATES
+
   attr_reader :feature
 
   def initialize(feature)
@@ -40,24 +53,7 @@ class MerchantData
       latitude: latitude,
       longitude: longitude,
 
-      # Social networks
-
-      contact_session: SocialUrlPrefixer.call(:session, properties['contact:session']),
-      contact_signal: SocialUrlPrefixer.call(:signal, properties['contact:signal']),
-      contact_matrix: SocialUrlPrefixer.call(:matrix, properties['contact:matrix']),
-      contact_jabber: SocialUrlPrefixer.call(:jabber, properties['contact:jabber']),
-      contact_telegram: SocialUrlPrefixer.call(:telegram, properties['contact:telegram']),
-      contact_facebook: SocialUrlPrefixer.call(:facebook, properties['contact:facebook']),
-      contact_instagram: SocialUrlPrefixer.call(:instagram, properties['contact:instagram']),
-      contact_twitter: SocialUrlPrefixer.call(:twitter, properties['contact:twitter'] || properties['contact:x']),
-      contact_youtube: SocialUrlPrefixer.call(:youtube, properties['contact:youtube']),
-      contact_tiktok: SocialUrlPrefixer.call(:tiktok, properties['contact:tiktok']),
-      contact_linkedin: SocialUrlPrefixer.call(:linkedin, properties['contact:linkedin']),
-      contact_tripadvisor: SocialUrlPrefixer.call(:tripadvisor, properties['contact:tripadvisor']),
-      contact_odysee: SocialUrlPrefixer.call(:odysee, properties['contact:odysee']),
-      contact_crowdbunker: SocialUrlPrefixer.call(:crowdbunker, properties['contact:crowdbunker']),
-      contact_francelibretv: SocialUrlPrefixer.call(:francelibretv, properties['contact:francelibretv']),
-      contact_nostr: SocialUrlPrefixer.call(:nostr, properties['contact:nostr']),
+      **social_contacts,
 
       ask_kyc: ask_kyc,
 
@@ -193,20 +189,25 @@ class MerchantData
     value.split(';').first
   end
 
+  # Social networks
+
+  # @return [Hash{Symbol => String, nil}] e.g. `{ contact_nostr: "https://...", ... }`
+  def social_contacts
+    Merchant::SOCIAL_NETWORKS.to_h do |network|
+      [:"contact_#{network}", SocialUrlPrefixer.call(network, social_contact_value(network))]
+    end
+  end
+
+  def social_contact_value(network)
+    value = properties["contact:#{network}"]
+    # X was formerly named Twitter on OSM.
+    network == :twitter ? value || properties['contact:x'] : value
+  end
+
   # Coins
 
   def coins
-    [].tap do |array|
-      # Bitcoin related
-      array << 'bitcoin' if bitcoin?
-      array << 'lightning' if lightning?
-      array << 'lightning_contactless' if contact_less?
-
-      array << 'monero' if monero?
-      array << 'june' if june?
-      array << 'silver' if silver?
-      array << 'gold' if gold?
-    end
+    COIN_PREDICATES.filter_map { |coin, predicate| coin if send(predicate) }
   end
 
   def bitcoin?

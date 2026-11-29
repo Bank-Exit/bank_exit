@@ -8,6 +8,17 @@ class MerchantDecorator < ProfesionalDecorator
     june: 'G1'
   }.freeze
 
+  # Merchant predicate => `Coin` identifier.
+  COIN_IDENTIFIERS = {
+    monero?: 'monero',
+    june?: 'june',
+    bitcoin?: 'bitcoin',
+    lightning?: 'bitcoin-lightning-network',
+    contact_less?: 'bitcoin-lightning-network-contactless',
+    silver?: 'silver',
+    gold?: 'gold'
+  }.freeze
+
   def friendly_category
     return I18n.t('unknown') if category.blank?
 
@@ -47,11 +58,7 @@ class MerchantDecorator < ProfesionalDecorator
   end
 
   def social_networks?
-    contact_session? || contact_signal? || contact_matrix? ||
-      contact_jabber? || contact_telegram? || contact_facebook? ||
-      contact_instagram? || contact_twitter? || contact_youtube? ||
-      contact_tiktok? || contact_linkedin? || contact_tripadvisor? || contact_odysee? ||
-      contact_crowdbunker? || contact_francelibretv? || contact_nostr?
+    social_links.any?
   end
 
   def opening_hours_sentences
@@ -69,25 +76,7 @@ class MerchantDecorator < ProfesionalDecorator
   end
 
   def all_links
-    [
-      contact_session,
-      contact_signal,
-      contact_matrix,
-      contact_jabber,
-      contact_telegram,
-      contact_facebook,
-      contact_instagram,
-      contact_twitter,
-      contact_youtube,
-      contact_odysee,
-      contact_crowdbunker,
-      contact_francelibretv,
-      contact_tiktok,
-      contact_linkedin,
-      contact_tripadvisor,
-      contact_nostr,
-      osm_link
-    ].compact_blank
+    [*social_links.values, osm_link]
   end
 
   def to_osm_map
@@ -120,15 +109,8 @@ class MerchantDecorator < ProfesionalDecorator
   end
 
   def pretty_coins
-    values = []
-    values << 'monero' if monero?
-    values << 'june' if june?
-    values << 'bitcoin' if bitcoin?
-    values << 'bitcoin-lightning-network' if lightning?
-    values << 'bitcoin-lightning-network-contactless' if contact_less?
-    values << 'silver' if silver?
-    values << 'gold' if gold?
+    identifiers = COIN_IDENTIFIERS.filter_map { |predicate, identifier| identifier if public_send(predicate) }
 
-    Coin.where(values, decorate: true)
+    Coin.where(identifiers, decorate: true)
   end
 end
