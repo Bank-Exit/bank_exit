@@ -35,11 +35,7 @@ class MerchantProposalsController < PublicController
   def create
     @merchant_proposal = MerchantProposal.new(merchant_proposal_params)
 
-    if @merchant_proposal.nickname.present?
-      # Captcha used to trick a spammer making him to think
-      # that email has actually been sent.
-      Rails.logger.warn { "Spam detected nickname: #{@merchant_proposal.nickname}" }
-
+    if spam?(@merchant_proposal.nickname)
       redirect_to maps_path, notice: t('.notice')
     elsif @merchant_proposal.valid?
       if FeatureFlag.enabled?(:github)

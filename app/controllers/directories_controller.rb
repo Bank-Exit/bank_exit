@@ -80,11 +80,7 @@ class DirectoriesController < PublicController
       directory.enabled = false
     end
 
-    if @directory.nickname.present?
-      # Captcha used to trick a spammer making him to think
-      # that email has actually been sent.
-      Rails.logger.warn { "Spam detected nickname: #{@directory.nickname}" }
-
+    if spam?(@directory.nickname)
       redirect_to directories_path, notice: t('.notice')
     elsif @directory.save
       DirectoryMailer

@@ -24,8 +24,7 @@ module Tutorials
     def create
       @tutorial_report = TutorialReport.new(tutorial_report_params)
 
-      if bot?
-        # Prank bot with a 200
+      if spam?(tutorial_report_params[:nickname])
         flash.now[:notice] = t('.notice')
         head :ok
       elsif @tutorial_report.valid?
@@ -51,10 +50,6 @@ module Tutorials
 
     def set_tutorial
       @tutorial = Tutorial.find(params.expect(:tutorial_id))
-    end
-
-    def bot?
-      tutorial_report_params[:nickname].present?
     end
   end
 end

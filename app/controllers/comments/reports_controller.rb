@@ -38,8 +38,7 @@ module Comments
 
       @comment_report = CommentReport.new(comment_report_params)
 
-      if bot?
-        # Prank bot with a 200
+      if spam?(comment_report_params[:nickname])
         flash.now[:notice] = t('.notice')
         head :ok
       elsif @comment_report.valid?
@@ -84,10 +83,6 @@ module Comments
 
     def description
       comment_report_params[:description]
-    end
-
-    def bot?
-      comment_report_params[:nickname].present?
     end
   end
 end

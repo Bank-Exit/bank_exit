@@ -4,6 +4,7 @@ class PublicController < ApplicationController
   include Localizable
   include Analyticable
   include Themable
+  include SpamTrap
 
   before_action :set_projects
   before_action :set_contacts

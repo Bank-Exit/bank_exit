@@ -65,8 +65,7 @@ class CommentsController < PublicController
     end
     @comment = @comment.decorate
 
-    if @comment.nickname.present?
-      # Prank bot with a 200
+    if spam?(@comment.nickname)
       flash.now[:notice] = t('.notice')
       head :ok
     elsif @comment.save

@@ -24,8 +24,7 @@ module Merchants
     def create
       @merchant_report = MerchantReport.new(merchant_report_params)
 
-      if bot?
-        # Prank bot with a 200
+      if spam?(merchant_report_params[:nickname])
         flash.now[:notice] = t('.notice')
         head :ok
       elsif @merchant_report.valid?
@@ -60,10 +59,6 @@ module Merchants
 
     def description
       merchant_report_params[:description]
-    end
-
-    def bot?
-      merchant_report_params[:nickname].present?
     end
   end
 end
