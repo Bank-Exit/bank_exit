@@ -149,6 +149,12 @@ RSpec.describe MerchantDecorator do
       it { is_expected.to eq :soft }
     end
 
+    context 'when #last_survey_on is exactly 2 years ago' do
+      let(:last_survey_on) { 2.years.ago.to_date }
+
+      it { is_expected.to eq :soft }
+    end
+
     context 'when #last_survey_on is between 2 and 3 years ago' do
       let(:last_survey_on) { 30.months.ago }
 

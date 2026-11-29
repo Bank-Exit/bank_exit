@@ -19,6 +19,11 @@ class MerchantDecorator < ProfesionalDecorator
     gold?: 'gold'
   }.freeze
 
+  # Age of the last survey from which a merchant is considered
+  # outdated, see `#outdated_level`.
+  MEDIUM_OUTDATED_AFTER = 2.years
+  HARD_OUTDATED_AFTER = 3.years
+
   def friendly_category
     return I18n.t('unknown') if category.blank?
 
@@ -90,21 +95,17 @@ class MerchantDecorator < ProfesionalDecorator
   end
 
   def might_be_outdated?
-    return false unless object.last_survey_on
-
-    last_survey_on.before?(3.years.ago)
+    outdated_level == :hard
   end
 
+  # @return [Symbol] :unknown, :soft, :medium or :hard
   def outdated_level
     return :unknown unless object.last_survey_on
 
-    delta_days = (Date.current - object.last_survey_on).to_i
-
-    case delta_days
-    when 0..730 then :soft # 0 => 2 years
-    when 730..1095 then :medium # 2 years => 3 years
-    else
-      :hard # over 3 years
+    case object.last_survey_on.to_date
+    when MEDIUM_OUTDATED_AFTER.ago.to_date.. then :soft
+    when HARD_OUTDATED_AFTER.ago.to_date.. then :medium
+    else :hard
     end
   end
 
