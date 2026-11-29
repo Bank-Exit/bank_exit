@@ -12,9 +12,12 @@ module API
       # @route GET /en/api/v1/merchants {format: :json, locale: "en"} (api_v1_merchants_en)
       # @route GET /api/v1/merchants {format: :json}
       def index
-        pagy, page_ids = pagy(:offset, merchant_ids.ids, limit: per_page)
+        pagy, page_ids = pagy(:offset, merchant_ids, limit: per_page)
 
-        merchants = Merchant.where(id: page_ids).in_order_of(:id, page_ids || [])
+        merchants = Merchant.in_order_of(:id, page_ids)
+                            .with_attached_logo
+                            .with_attached_banner
+        merchants = merchants.preload(:available_comments) if with_comments?
 
         args = with_comments? ? { view: :with_comments } : {}
 

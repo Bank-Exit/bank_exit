@@ -1,36 +1,49 @@
 module Merchandable
   extend ActiveSupport::Concern
 
+  CACHE_EXPIRES_IN = 6.hours
+
   private
 
+  def filtered_merchants
+    FilterMerchants.call(
+      query: query,
+      category: category,
+      country: country,
+      continent: continent,
+      coins: coins,
+      onchain_only: onchain_only?,
+      delivery: delivery?,
+      no_kyc: no_kyc?,
+      with_atms: with_atms?,
+      order_by_survey: order_by_survey?
+    )
+  end
+
+  # Ordered ids of the merchants matching the current filters.
+  #
+  # Ids are plucked before being cached: caching the relation itself
+  # would only store the query, which would then run on every request.
+  #
+  # @return [Array<Integer>]
   def merchant_ids
     @merchant_ids ||= Rails.cache.fetch(
       "#{merchants_cache_key}:ids",
-      expires_in: 6.hours
+      expires_in: CACHE_EXPIRES_IN
     ) do
-      FilterMerchants.call(
-        query: query,
-        category: category,
-        country: country,
-        continent: continent,
-        coins: coins,
-        onchain_only: onchain_only?,
-        delivery: delivery?,
-        no_kyc: no_kyc?,
-        with_atms: with_atms?,
-        order_by_survey: order_by_survey?
-      ).select(:id)
+      filtered_merchants.ids
     end
   end
 
   def merchants_markers
     @merchants_markers ||= Rails.cache.fetch(
       "#{I18n.locale}:#{merchants_cache_key}:json",
-      expires_in: 6.hours
+      expires_in: CACHE_EXPIRES_IN
     ) do
-      merchants = Merchant
+      # Markers order does not matter, skip the useless `ORDER BY`.
+      merchants = filtered_merchants
+                  .unscope(:order)
                   .select(:identifier, :icon, :latitude, :longitude, :coins)
-                  .where(id: merchant_ids)
 
       MerchantDecorator.wrap(merchants).map(&:to_osm_map)
     end

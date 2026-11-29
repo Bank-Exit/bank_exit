@@ -4,6 +4,10 @@ class Merchant < ApplicationRecord
 
   has_one :directory, dependent: :nullify
   has_many :comments, as: :commentable, dependent: :destroy
+  # Read-only subset of `comments`, which already handles their destruction.
+  has_many :available_comments, -> { available },
+           as: :commentable, class_name: 'Comment',
+           inverse_of: :commentable, dependent: nil
 
   SEARCHABLE_COLUMNS = %i[name description full_address category].freeze
 

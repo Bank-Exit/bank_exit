@@ -38,11 +38,11 @@ class MapsController < PublicController
     session[:map_referer_url] = clean_url(request.url)
     session[:include_atms] = map_params[:include_atms] == '1' if request.format.turbo_stream?
 
-    @pagy, page_ids = pagy(:offset, merchant_ids.ids, limit: 32)
+    @pagy, page_ids = pagy(:offset, merchant_ids, limit: 32)
 
-    merchants = Merchant.where(id: page_ids).in_order_of(:id, page_ids || []).includes(:banner_attachment)
-
-    @merchants = MerchantDecorator.wrap(merchants)
+    @merchants = MerchantDecorator.wrap(
+      Merchant.in_order_of(:id, page_ids).with_attached_banner
+    )
 
     respond_to do |format|
       format.html do
@@ -83,7 +83,7 @@ class MapsController < PublicController
   def export_merchants
     # Limit to 1000 for now as endpoint is getting slower to respond
     @merchants = MerchantDecorator.wrap(
-      Merchant.where(id: merchant_ids).limit(1_000)
+      Merchant.where(id: merchant_ids.first(1_000))
     )
 
     filename = helpers.merchant_metadata_filename(

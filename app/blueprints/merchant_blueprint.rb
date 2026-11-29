@@ -41,8 +41,6 @@ class MerchantBlueprint < Blueprinter::Base
 
   view :with_comments do
     association :comments,
-                blueprint: CommentBlueprint do |merchant|
-      merchant.comments.available
-    end
+                blueprint: CommentBlueprint, &:available_comments
   end
 end
