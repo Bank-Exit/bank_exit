@@ -79,7 +79,7 @@ module API
       end
 
       def with_atms?
-        merchant_params[:with_atms]
+        merchant_params[:with_atms] == 'true'
       end
 
       def per
