@@ -85,6 +85,14 @@ RSpec.describe NostrPublisher do
               relay: 'wss://lorem.ipsum'
             )
         end
+
+        it 'publishes the same signed event on every relay', :aggregate_failures do
+          call
+
+          expect(client).to have_received(:sign).once
+          expect(client).to have_received(:publish_and_wait).with(published_event.event, close_on_finish: true).twice
+          expect(merchant_sync.nostr_event.payload_event).to eq published_event.event.as_json
+        end
       end
     end
 

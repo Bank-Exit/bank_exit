@@ -21,21 +21,18 @@ class NostrPublisher < ApplicationService
     @nostr_event = merchant_sync.nostr_event || merchant_sync.create_nostr_event!(identifier: identifier)
 
     relays.each do |relay|
-      @client = Nostr::Client.new(
+      client = Nostr::Client.new(
         private_key: private_key,
         relay: relay
       )
 
-      @event = Nostr::Event.new(
-        kind: 30_023, # Long-form Content
-        pubkey: @client.public_key,
-        tags: tags,
-        content: content
-      )
+      # Built and signed once, before connecting, so that every relay
+      # receives the same event, whose identifier matches the stored
+      # `payload_event`. Signing only relies on the private key.
+      @event ||= client.sign(build_event(client.public_key))
 
-      @client.connect
-      @event = @client.sign(@event)
-      response = @client.publish_and_wait(@event, close_on_finish: true)
+      client.connect
+      response = client.publish_and_wait(@event, close_on_finish: true)
 
       @responses << response
     rescue StandardError => e
@@ -65,6 +62,15 @@ class NostrPublisher < ApplicationService
   def validate!
     raise NostrErrors::MissingPrivateKey unless private_key
     raise NostrErrors::MissingRelayUrl if relays.blank?
+  end
+
+  def build_event(pubkey)
+    Nostr::Event.new(
+      kind: 30_023, # Long-form Content
+      pubkey: pubkey,
+      tags: tags,
+      content: content
+    )
   end
 
   def tags
