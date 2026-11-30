@@ -34,6 +34,11 @@ class NostrPublisher < ApplicationService
       client.connect
       response = client.publish_and_wait(@event, close_on_finish: true)
 
+      # `publish_and_wait` returns `false` or `nil` when the event could
+      # not be sent or acknowledged, and relays may reject it with an
+      # `OK` message whose `success` is false.
+      raise "Relay #{relay} did not accept the event: #{response.try(:message).presence || 'no response'}" unless response.try(:success)
+
       @responses << response
     rescue StandardError => e
       Rails.logger.tagged('NostrPublisher') do
@@ -44,7 +49,7 @@ class NostrPublisher < ApplicationService
       next
     end
 
-    raise NostrErrors::PublicationError, @errors.join if @responses.blank?
+    raise NostrErrors::PublicationError, @errors.join(' | ') if @responses.blank?
 
     response = @responses.first
 

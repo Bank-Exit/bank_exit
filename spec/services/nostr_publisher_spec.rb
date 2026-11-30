@@ -128,6 +128,39 @@ RSpec.describe NostrPublisher do
         it { expect { call }.to raise_error(NostrErrors::PublicationError) }
       end
 
+      context 'when relay does not acknowledge the event' do
+        before { allow(client).to receive(:publish_and_wait).and_return(nil) }
+
+        it { expect { call }.to raise_error(NostrErrors::PublicationError, /no response/) }
+      end
+
+      context 'when relay rejects the event' do
+        before do
+          allow(client).to receive(:publish_and_wait).and_return(
+            ParsedData.new(type: 'OK', event_id: '1234567890', success: false, message: 'blocked: spam')
+          )
+        end
+
+        it { expect { call }.to raise_error(NostrErrors::PublicationError, /blocked: spam/) }
+      end
+
+      context 'when the first relay rejects the event and the second accepts it' do
+        let(:relays) { ['wss://foobar.test', 'wss://lorem.ipsum'] }
+
+        before do
+          allow(client).to receive(:publish_and_wait).and_return(
+            ParsedData.new(type: 'OK', event_id: '1234567890', success: false, message: 'blocked: spam'),
+            ParsedData.new(type: 'OK', event_id: '1234567890', success: true, message: '')
+          )
+          call
+        end
+
+        it 'stores the accepted response', :aggregate_failures do
+          expect(merchant_sync.nostr_event.event_identifier).to eq '1234567890'
+          expect(merchant_sync.nostr_event.payload_response.dig('data', 'success')).to be true
+        end
+      end
+
       context 'when relays does not hang' do
         before { call }
 
