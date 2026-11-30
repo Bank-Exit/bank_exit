@@ -30,7 +30,10 @@ export default class MapBaseController extends Controller {
     };
 
     this.markers = [];
-    this.popup = new Popup({ offset: [0, -43] });
+    // Leaflet closes popups on the map `preclick`, which is also fired
+    // before the marker `click`: the marker could then never toggle its
+    // popup. Clicks on the map close it instead, see `_initMap`.
+    this.popup = new Popup({ offset: [0, -43], closeOnClick: false });
   }
 
   disconnect() {
@@ -70,6 +73,9 @@ export default class MapBaseController extends Controller {
       } catch {}
     }
 
+    // Markers clicks do not bubble to the map.
+    this.map.on("click", () => this.popup.close());
+
     new ZoomControl({ position: "topright" }).addTo(this.map);
     new TileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       attribution: false,
@@ -98,15 +104,21 @@ export default class MapBaseController extends Controller {
   async loadPopupContent({ sourceTarget }) {
     const merchant = sourceTarget.options.merchant;
 
-    this.popup = new Popup({ offset: [0, -43] });
-
     if (this.popup.isOpen()) {
-      return false;
+      this.popup.close();
+
+      // Clicking the marker of the displayed popup only closes it.
+      if (this.popupMerchant === merchant) {
+        return false;
+      }
     }
+
+    this.popupMerchant = merchant;
 
     const response = await get(merchant.popup_path);
 
-    if (response.ok) {
+    // Ignore the response when another marker was clicked meanwhile.
+    if (response.ok && this.popupMerchant === merchant) {
       const body = await response.html;
 
       this.popup
