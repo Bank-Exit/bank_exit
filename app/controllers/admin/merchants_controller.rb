@@ -13,6 +13,8 @@ module Admin
     # @route GET /en/admin/merchants {locale: "en"} (admin_merchants_en)
     # @route GET /admin/merchants
     def index
+      authorize!
+
       session[:admin_merchant_referer_url] = request.url
 
       @dashboard_presenter = Admin::DashboardPresenter.new

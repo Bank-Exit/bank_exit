@@ -34,26 +34,6 @@ class MerchantsController < PublicController
     request.variant = :banner
   end
 
-  # @route POST /fr/merchants/refresh {locale: "fr"} (refresh_merchants_fr)
-  # @route POST /es/merchants/refresh {locale: "es"} (refresh_merchants_es)
-  # @route POST /de/merchants/refresh {locale: "de"} (refresh_merchants_de)
-  # @route POST /it/merchants/refresh {locale: "it"} (refresh_merchants_it)
-  # @route POST /en/merchants/refresh {locale: "en"} (refresh_merchants_en)
-  # @route POST /merchants/refresh
-  def refresh
-    respond_to do |format|
-      format.turbo_stream do
-        @merchant_sync = MerchantSync.create!(
-          instigator: :manual,
-          status: :pending,
-          started_at: Time.current
-        )
-        FetchMerchants.call_later(:manual)
-        flash.now[:notice] = t('.notice')
-      end
-    end
-  end
-
   private
 
   def set_merchant

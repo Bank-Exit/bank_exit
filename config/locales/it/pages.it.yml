@@ -294,7 +294,6 @@ it:
         routing_details: Dettagli del percorso
 
     refresh:
-      notice: L’elenco dei commercianti è in fase di aggiornamento. Attendere, un messaggio ti informerà al completamento.
       refresh_success:
         zero: La sincronizzazione è completata.
         one: 'La sincronizzazione è completata, <strong>1</strong> nuovo commerciante è stato aggiunto alla <a href="%{link}">mappa</a> 🎉'

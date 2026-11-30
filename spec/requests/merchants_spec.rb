@@ -115,18 +115,12 @@ RSpec.describe 'Merchants' do
     end
   end
 
-  describe 'GET /en/merchants/refresh.turbo_stream' do
+  # The synchronization is triggered from the back-office only,
+  # see `Admin::Merchants::RefreshesController`.
+  describe 'POST /en/merchants/refresh.turbo_stream' do
     subject(:action) { post '/en/merchants/refresh', as: :turbo_stream }
 
-    before { stub_overpass_request_success }
-
-    it { expect { action }.to have_enqueued_job(CallableJob).with('FetchMerchants', :manual) }
-
-    describe '[HTTP status]' do
-      before { action }
-
-      it { expect(response).to have_http_status :ok }
-      it { expect(flash[:notice]).to eq I18n.t('merchants.refresh.notice') }
-    end
+    it { expect { action }.not_to have_enqueued_job(CallableJob) }
+    it { expect { action }.not_to change(MerchantSync, :count) }
   end
 end

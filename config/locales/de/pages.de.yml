@@ -294,7 +294,6 @@ de:
         routing_details: Routeninformationen
 
     refresh:
-      notice: Die Händlerliste wird gerade aktualisiert. Bitte warte, eine Nachricht informiert dich, sobald der Vorgang abgeschlossen ist.
       refresh_success:
         zero: Die Synchronisierung ist abgeschlossen.
         one: 'Die Synchronisierung ist abgeschlossen, <strong>1</strong> neuer Händler wurde zur <a href="%{link}">Karte</a> hinzugefügt 🎉'

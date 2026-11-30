@@ -193,6 +193,10 @@ es:
         create:
           notice: El comerciante ha sido reactivado correctamente
 
+      refreshes:
+        create:
+          notice: La lista de comerciantes se está actualizando actualmente. Por favor espere, un mensaje le informará tan pronto como esto se complete.
+
     merchant_syncs:
       edit:
         title: Editar la sincronización de comerciantes

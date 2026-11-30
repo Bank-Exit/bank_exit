@@ -303,7 +303,6 @@ fr:
         routing_details: Détails du trajet (en anglais)
 
     refresh:
-      notice: La liste des commerçants est en cours de rafraîchissement. Veuillez patienter, un message vous informera dès que cela sera terminé.
       refresh_success:
         zero: La synchronisation est terminée.
         one: 'La synchronisation est terminée, <strong>1</strong> nouveau commerçant a été référencé sur <a href="%{link}">la carte</a> 🎉'

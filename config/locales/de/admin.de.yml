@@ -193,6 +193,10 @@ de:
         create:
           notice: Der Händler wurde erfolgreich reaktiviert
 
+      refreshes:
+        create:
+          notice: Die Händlerliste wird gerade aktualisiert. Bitte warte, eine Nachricht informiert dich, sobald der Vorgang abgeschlossen ist.
+
     merchant_syncs:
       edit:
         title: Händler-Synchronisierung bearbeiten

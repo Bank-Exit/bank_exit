@@ -302,7 +302,6 @@ en:
         routing_details: Routing details
 
     refresh:
-      notice: The merchant list is currently being refreshed. Please wait, a message will inform you as soon as this is complete.
       refresh_success:
         zero: Synchronization is complete.
         one: 'Synchronization is complete, <strong>1</strong> new merchant has been added to <a href="%{link}">the map</a> 🎉'

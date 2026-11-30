@@ -193,6 +193,10 @@ fr:
         create:
           notice: Le commerçant a bien été réactivé
 
+      refreshes:
+        create:
+          notice: La liste des commerçants est en cours de rafraîchissement. Veuillez patienter, un message vous informera dès que cela sera terminé.
+
     merchant_syncs:
       edit:
         title: Modifier Synchronisation commerçants

@@ -193,6 +193,10 @@ it:
         create:
           notice: Il commerciante è stato riattivato con successo
 
+      refreshes:
+        create:
+          notice: L’elenco dei commercianti è in fase di aggiornamento. Attendere, un messaggio ti informerà al completamento.
+
     merchant_syncs:
       edit:
         title: Modifica sincronizzazione commercianti

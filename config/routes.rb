@@ -88,8 +88,6 @@ Rails.application.routes.draw do
     end
 
     resources :merchants, only: %i[index show], concerns: :commentable do
-      post :refresh, on: :collection
-
       scope module: :merchants do
         resource :popup, only: :show
         resource :itinerary, only: %i[new create]
@@ -147,6 +145,7 @@ Rails.application.routes.draw do
           collection do
             resource :assign_countries, only: %i[create], as: :merchants_assign_countries
             resource :batch_actions, only: %i[update destroy], as: :merchants_batch_actions
+            resource :refresh, only: %i[create], as: :merchants_refresh
           end
         end
       end

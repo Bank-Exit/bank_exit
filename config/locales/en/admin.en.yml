@@ -193,6 +193,10 @@ en:
         create:
           notice: The merchant was successfully reactivated
 
+      refreshes:
+        create:
+          notice: The merchant list is currently being refreshed. Please wait, a message will inform you as soon as this is complete.
+
     merchant_syncs:
       edit:
         title: Edit MerchantSync
