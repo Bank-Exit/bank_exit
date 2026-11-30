@@ -1,7 +1,9 @@
 module Statisticable
-  include ActiveSupport::Concern
+  extend ActiveSupport::Concern
 
   CACHE_EXPIRES_IN = 6.hours
+
+  private
 
   def set_statistics
     @statistics_presenter = StatisticsPresenter.new(include_atms: include_atms?)
@@ -41,8 +43,6 @@ module Statisticable
       @statistics_presenter.directories_statistics
     end
   end
-
-  private
 
   def cache_key_suffix
     "locale=#{I18n.locale}:with_atms=#{include_atms?}"
