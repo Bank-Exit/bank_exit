@@ -21,7 +21,6 @@ it:
     pharmacy: Farmacia
     psychiatry: Psicologo
     orthopaedics: Ortopedico
-    physiotherapist: Fisioterapista
     sophrologist: Sofrologo
     traditional_chinese_medicine: Medicina tradizionale cinese
     naturopathy: Naturopatia
@@ -146,7 +145,6 @@ it:
     watchmaker: Orologiaio
     winery: Cantina vinicola
     archery: Tiro con l'arco
-    10pin: Bowling
     fitness: Fitness
     free_flying: Volo libero
 
@@ -222,7 +220,6 @@ it:
     electrical: Elettricità
     embroiderer: Ricamatore
     energy: Energia
-    energy_supplier: Fornitore di energia
     engineer: Ingegnere
     equestrian: Equitazione
     equipment_rental: Noleggio attrezzature
@@ -259,7 +256,6 @@ it:
     industrial_supplies: Forniture industriali
     insurance: Assicurazioni
     interior_decoration: Arredamento d'interni
-    internet_marketing_company_office: Marketing online
     key_cutter: Duplica chiavi
     kiosk: Chiosco
     kitchen: Cucina
@@ -330,7 +326,6 @@ it:
     shooting: Riprese video
     signmaker: Creatore di insegne
     skate_shop: Negozio di skateboard
-    skateboard: Skateboard
     skiing: Sci
     solar_panels: Pannelli solari
     speech_therapist: Logopedista
@@ -378,6 +373,373 @@ it:
     "yes": Categoria sconosciuta
     yoga: Yoga
     dressmaker: Sartoria
+
+    # New batch 30/11/26
+    3D_printing_materials: Materiali per stampa 3D
+    3d_printing: Stampa 3D
+    IT Security Services: Sicurezza informatica
+    Wall Paper: Carta da parati
+    aborist: Arboricoltore
+    acupuncture: Agopuntura
+    adult_gaming_centre: Sala giochi per adulti
+    adventure_park: Parco avventura
+    aerodrome: Aerodromo
+    aerospace: Aerospaziale
+    aesthetician: Estetista
+    air_filtration: Filtrazione dell'aria
+    amusement_arcade: Sala giochi
+    amusement_ride: Giostra
+    anaesthetics: Anestesia
+    animal: Servizi per animali
+    animal_shelter: Rifugio per animali
+    apothecary: Speziale
+    applied_kinesiology: Kinesiologia applicata
+    aquarium: Acquario
+    arborist: Arboricoltore
+    artist: Artista
+    audiologist: Audioprotesista
+    audiovisual_production: Produzione audiovisiva
+    axe_throwing: Lancio dell'ascia
+    ayurveda: Ayurveda
+    b12_injection: Iniezione di vitamina B12
+    baby_goods: Articoli per neonati
+    bail_bond_agent: Agente di cauzioni
+    baseball: Baseball
+    beach_resort: Stabilimento balneare
+    beachvolleyball: Beach volley
+    beauty_supply: Forniture per estetica
+    biology: Biologia
+    bitcoin_community_house: Casa comunitaria Bitcoin
+    bitcoin_education: Formazione Bitcoin
+    bitcoin_exchange: Cambio bitcoin
+    boat: Barche
+    boat_repair: Riparazione barche
+    boatbuilder: Costruttore di barche
+    body: Cura del corpo
+    body_therapy: Terapia corporea
+    bodybuilding: Culturismo
+    boules: Bocce
+    bowls: Bocce su prato
+    brewing_supplies: Forniture per birrificazione
+    bubble_soccer: Bubble football
+    building_materials: Materiali edili
+    bumper_car: Autoscontro
+    bus_station: Stazione degli autobus
+    business_center: Centro affari
+    cabinet_maker: Ebanista
+    calisthenics: Calisthenics
+    candlemaker: Fabbricante di candele
+    canoe_hire: Noleggio canoe
+    canyoning: Torrentismo
+    car_alarm: Antifurti auto
+    car_pooling: Car pooling
+    car_service: Assistenza auto
+    caravan_site: Area camper
+    cardiology: Cardiologia
+    carousel: Carosello
+    carpet_cleaner: Pulizia tappeti
+    carpet_layer: Posatore di moquette
+    casino: Casinò
+    catalogue: Vendita per catalogo
+    ceramics: Ceramiche
+    charity: Negozio dell'usato solidale
+    chess: Scacchi
+    child_&_adolescent_therapy: Terapia dell'età evolutiva
+    chimney_sweeper: Spazzacamino
+    christmas: Negozio di Natale
+    cider_mill: Sidreria
+    cinema: Cinema
+    cleaning_supplies: Prodotti per la pulizia
+    climbing: Arrampicata
+    climbing_adventure: Percorso acrobatico
+    clinical_pathology: Patologia clinica
+    clockmaker: Orologiaio da parete
+    clothes_mending: Riparazioni sartoriali
+    clínica_médica_de_exames: Clinica per esami medici
+    coach: Coach
+    coaching: Coaching
+    comidas_da_regiao: Cucina regionale
+    computer_repair: Riparazione computer
+    concrete polishing: Levigatura del cemento
+    contractor: Appaltatore
+    corporate_cleaning: Pulizie aziendali
+    counselling: Counseling
+    country_store: Emporio di campagna
+    courier: Corriere
+    craft: Artigiano
+    craniosacral_therapy: Terapia craniosacrale
+    creative: Servizi creativi
+    crossfit: CrossFit
+    cyber: Cybersicurezza
+    dairy: Latteria
+    dark_therapy: Terapia del buio
+    data_recovery: Recupero dati
+    dental_technician: Odontotecnico
+    department_store: Grande magazzino
+    depth: Psicologia del profondo
+    dermatology: Dermatologia
+    desenvolvimento_de_sistemas_e_soluções: Sviluppo software
+    designer: Designer
+    dessert: Dessert
+    digital_dentistry: Odontoiatria digitale
+    disc_golf: Disc golf
+    discount: Discount
+    dog: Servizi per cani
+    dog_park: Area cani
+    drinking_water: Acqua potabile
+    drone_spares_sales_service: Vendita e riparazione droni
+    duty_free: Duty free
+    e-foil_experience: Esperienza e-foil
+    eggs: Uova
+    electrolysis: Elettrocoagulazione
+    employment_agency: Agenzia per il lavoro
+    endocrinology: Endocrinologia
+    endodontia: Endodonzia
+    engraver: Incisore
+    escape_game: Escape room
+    esoteric: Esoterismo
+    especialista_em_dor: Specialista del dolore
+    estetica_avanzada: Estetica avanzata
+    event_equipment: Attrezzature per eventi
+    excavation: Scavi
+    exhibition_centre: Centro espositivo
+    fabric: Tessuti
+    fashion_accessories: Accessori moda
+    fence_maker: Installatore di recinzioni
+    fencing: Scherma
+    fertility: Fertilità
+    fishing: Pesca
+    fisioterapia_animal: Fisioterapia veterinaria
+    floatation_therapy: Floating
+    floorer: Posatore di pavimenti
+    flooring: Pavimenti
+    food_court: Area ristorazione
+    foundation: Fondazione
+    fruit: Frutta
+    futsal: Calcio a 5
+    garden: Giardino
+    garden_furniture: Mobili da giardino
+    garden_machinery: Macchine da giardino
+    gastroenterology: Gastroenterologia
+    geodesist: Geodeta
+    geriatrics: Geriatria
+    ginnastica_posturale: Ginnastica posturale
+    goldsmith: Orafo
+    government: Pubblica amministrazione
+    groundskeeping: Manutenzione del verde
+    gun: Armeria
+    gymnastics: Ginnastica
+    hackerspace: Hackerspace
+    haematology: Ematologia
+    hairdresser_supply: Forniture per parrucchieri
+    handyman: Tuttofare
+    hangar: Hangar
+    haunted_house: Casa stregata
+    headshop: Headshop
+    healer: Guaritore
+    health_and_wellness: Salute e benessere
+    healthy_movement: Movimento salutare
+    hearing_aids: Apparecchi acustici
+    home_shop: Negozio in casa
+    homeopathy: Omeopatia
+    hookah_lounge: Narghilè lounge
+    horse_riding: Passeggiate a cavallo
+    hospice: Hospice
+    hospital: Ospedale
+    household_linen: Biancheria per la casa
+    hunting: Caccia
+    hydrotherapy: Idroterapia
+    ice_hockey: Hockey su ghiaccio
+    implantology: Implantologia dentale
+    indoor_play: Area giochi al coperto
+    industrial_design: Design industriale
+    information: Informazioni
+    installation_service: Servizio di installazione
+    insulation: Isolamento
+    intensive: Terapia intensiva
+    interior_designer: Interior designer
+    internal: Medicina interna
+    internet_cafe: Internet café
+    iridology: Iridologia
+    jiu-jitsu: Jiu-jitsu
+    joiner: Serramentista
+    karaoke_box: Karaoke
+    karate: Karate
+    karting: Kart
+    kickboxing: Kickboxing
+    kinesitherapy: Chinesiterapia
+    laboratory: Laboratorio di analisi
+    lapidary: Lapidario
+    laser_tag: Laser tag
+    leadership_coaching: Coaching di leadership
+    library: Biblioteca
+    logistics: Logistica
+    lottery: Lotteria
+    love_hotel: Love hotel
+    luggage_locker: Deposito bagagli
+    magic: Magia
+    magnetic_therapy: Magnetoterapia
+    mall: Centro commerciale
+    manual_therapy: Terapia manuale
+    marina: Porto turistico
+    martial_arts: Arti marziali
+    medicina_estetica: Medicina estetica
+    medicina_integrativa: Medicina integrativa
+    mentalcoach: Mental coach
+    metal_works: Lavorazione dei metalli
+    military_surplus: Surplus militare
+    miller: Mugnaio
+    miniature_golf: Minigolf
+    mobile_phone_accessories: Accessori per cellulari
+    modelling: Agenzia di modelle
+    money_lender: Prestatore
+    motorcycle_parts: Ricambi moto
+    motorcycle_repair: Riparazione moto
+    muay_thai: Muay thai
+    museum: Museo
+    nail_salon: Centro unghie
+    nature_reserve: Riserva naturale
+    neurology: Neurologia
+    neuropsychotherapist: Neuropsicoterapeuta
+    neurosurgery: Neurochirurgia
+    nuts: Frutta secca
+    oil: Oli
+    oil_mill: Frantoio
+    oncology: Oncologia
+    optometry: Optometria
+    otolaryngology: Otorinolaringoiatria
+    outdoor: Attrezzatura outdoor
+    padel: Padel
+    paediatrics: Pediatria
+    paintball: Paintball
+    parcel_locker: Locker per pacchi
+    park: Parco
+    parkour: Parkour
+    personal_service: Servizi alla persona
+    personal_trainer: Personal trainer
+    pet_training: Addestramento animali
+    pharmacology: Farmacologia
+    photo_booth: Cabina fototessere
+    physiatry: Fisiatria
+    physical_bitcion_private_keys: Chiavi Bitcoin fisiche
+    physician: Medico
+    piano_tuner: Accordatore di pianoforti
+    pickleball: Pickleball
+    piercing: Piercing
+    place_of_worship: Luogo di culto
+    plano_de_saúde: Assicurazione sanitaria
+    podiatry: Podologia
+    political_party: Partito politico
+    pool_builder: Costruttore di piscine
+    pool_maintenance: Manutenzione piscine
+    post_depot: Centro di smistamento postale
+    prep_school: Scuola preparatoria
+    printmaker: Incisore d'arte
+    proctology: Proctologia
+    produção_de_conteúdo_e_tecnologia: Produzione di contenuti
+    property_management: Gestione immobiliare
+    psychic: Sensitivo
+    psychology: Psicologia
+    publisher: Casa editrice
+    pulmonology: Pneumologia
+    pyrography: Pirografia
+    pyrotechnics: Fuochi d'artificio
+    radiology: Radiologia
+    rage_room: Rage room
+    rc_car: Auto radiocomandate
+    reception_desk: Reception
+    recycling: Riciclaggio
+    religion: Religione
+    representenção_de_vendas_de_colchoẽs: Vendita di materassi
+    research: Ricerca
+    resort: Resort
+    restoration: Restauro
+    retail: Commercio al dettaglio
+    rice: Riso
+    rolfing: Rolfing
+    roller_skating: Pattinaggio a rotelle
+    runway: Pista di atterraggio
+    sailing: Vela
+    sailmaker: Velaio
+    sanitation: Igiene ambientale
+    sauna: Sauna
+    saw_sharpening: Affilatura seghe
+    science_centre: Centro della scienza
+    scooter: Scooter
+    scrap_metal_art: Arte con rottami
+    scuba_diving: Immersioni
+    second_hand_cd_sales: CD usati
+    servicios: Servizi
+    sewing: Cucito
+    sexology: Sessuologia
+    sharpening: Affilatura
+    shelter: Rifugio
+    shipping: Spedizioni
+    shoe_repair: Riparazione scarpe
+    shoe_shine: Lustrascarpe
+    shoemaker: Calzolaio
+    shop: Negozio
+    shutter: Tapparelle
+    signs: Insegne
+    skydiving: Caduta libera
+    snack: Snack bar
+    social_facility: Struttura sociale
+    softball: Softball
+    software_company: Azienda di software
+    som_automotivo: Autoradio
+    spa: Spa
+    sport_school: Scuola sportiva
+    sporting_goods_store: Articoli sportivi
+    sports_centre: Centro sportivo
+    sports_hall: Palazzetto dello sport
+    sports_medicine: Medicina dello sport
+    sports_rehabilitation: Riabilitazione sportiva
+    squash: Squash
+    stairs: Scale
+    storage_rental: Noleggio magazzini
+    store: Bottega
+    street_vendor: Venditore ambulante
+    stripclub: Strip club
+    student_accommodation: Alloggio per studenti
+    surfboards_shaper_and_repair: Costruzione e riparazione tavole da surf
+    table_tennis: Tennis da tavolo
+    tiles: Piastrelle
+    tools: Utensili
+    tours: Visite guidate
+    towing: Carro attrezzi
+    track: Pista di atletica
+    trailer_park: Parco roulotte
+    training: Formazione
+    trampoline_park: Parco trampolini
+    transplant: Trapianti
+    transport: Trasporti
+    tratamento_do_ronco: Trattamento del russamento
+    treecare_service: Cura degli alberi
+    trophy: Trofei
+    ultrasound: Ecografia
+    urology: Urologia
+    vaccination: Vaccinazione
+    vacuum_cleaner: Aspirapolvere
+    vehicle_inspection: Revisione auto
+    veterinary_pharmacy: Farmacia veterinaria
+    video: Video
+    virtual_assistant_office: Assistente virtuale
+    water: Acqua
+    water_park: Parco acquatico
+    water_utility: Servizio idrico
+    water_well_drilling: Perforazione pozzi
+    weapons: Armi
+    weight_loss: Dimagrimento
+    welder: Saldatore
+    wellness_centre: Centro benessere
+    wholesale: Ingrosso
+    wigs: Parrucche
+    window_blind: Veneziane
+    windsurfing: Windsurf
+    womens_health: Salute femminile
+    wood: Legno
+    woodworker: Lavorazione del legno
+    zoo: Zoo
 
   directories_categories:
     food: 🍎 Cibo e bevande
