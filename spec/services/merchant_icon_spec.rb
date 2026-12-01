@@ -22,18 +22,6 @@ RSpec.describe MerchantIcon do
       it { is_expected.to eq 'local_cafe' }
     end
 
-    context 'when category is :café' do
-      let(:category) { 'café' }
-
-      it { is_expected.to eq 'local_cafe' }
-    end
-
-    context 'when category is :coffee' do
-      let(:category) { 'coffee' }
-
-      it { is_expected.to eq 'local_cafe' }
-    end
-
     context 'when category is :bar' do
       let(:category) { 'bar' }
 
@@ -54,12 +42,6 @@ RSpec.describe MerchantIcon do
 
     context 'when category is :grocery' do
       let(:category) { 'grocery' }
-
-      it { is_expected.to eq 'local_grocery_store' }
-    end
-
-    context 'when category is :convenience' do
-      let(:category) { 'convenience' }
 
       it { is_expected.to eq 'local_grocery_store' }
     end
@@ -160,12 +142,6 @@ RSpec.describe MerchantIcon do
       it { is_expected.to eq 'currency_exchange' }
     end
 
-    context 'when category is :bureau_de_change' do
-      let(:category) { 'bureau_de_change' }
-
-      it { is_expected.to eq 'currency_exchange' }
-    end
-
     context 'when category is :payment_terminal' do
       let(:category) { 'payment_terminal' }
 
@@ -192,12 +168,6 @@ RSpec.describe MerchantIcon do
 
     context 'when category is :"bed and breakfast"' do
       let(:category) { 'bed and breakfast' }
-
-      it { is_expected.to eq 'hotel' }
-    end
-
-    context 'when category is :hostel' do
-      let(:category) { 'hostel' }
 
       it { is_expected.to eq 'hotel' }
     end
@@ -244,12 +214,6 @@ RSpec.describe MerchantIcon do
       it { is_expected.to eq 'attractions' }
     end
 
-    context 'when category is :attraction' do
-      let(:category) { 'attraction' }
-
-      it { is_expected.to eq 'attractions' }
-    end
-
     context 'when category is :kindergarten' do
       let(:category) { 'kindergarten' }
 
@@ -274,8 +238,8 @@ RSpec.describe MerchantIcon do
       it { is_expected.to eq 'directions_car' }
     end
 
-    context 'when category is :informatique' do
-      let(:category) { 'informatique' }
+    context 'when category is :it' do
+      let(:category) { 'it' }
 
       it { is_expected.to eq 'computer' }
     end
@@ -368,6 +332,217 @@ RSpec.describe MerchantIcon do
       let(:category) { 'foobar' }
 
       it { is_expected.to eq 'local_activity' }
+    end
+
+    context 'when category is nil' do
+      let(:category) { nil }
+
+      it { is_expected.to eq 'local_activity' }
+    end
+
+    shared_examples 'a category with icon' do |category, icon|
+      it "returns #{icon} for #{category}" do
+        expect(described_class.call(category)).to eq icon
+      end
+    end
+
+    {
+      'food_court' => 'restaurant',
+      'snack' => 'fastfood',
+      'ice_cream' => 'icecream',
+      'biergarten' => 'local_bar',
+      'nightclub' => 'nightlife',
+      'brewery' => 'sports_bar',
+      'distillery' => 'liquor',
+      'winery' => 'wine_bar',
+      'beverages' => 'local_drink',
+      'tea' => 'emoji_food_beverage',
+      'drinking_water' => 'water_drop',
+      'seafood' => 'set_meal',
+      'chocolate' => 'bakery_dining',
+      'butcher' => 'local_grocery_store',
+      'honey' => 'hive',
+      'agrarian' => 'agriculture',
+      'kiosk' => 'storefront',
+      'mall' => 'local_mall',
+      'online_store' => 'shopping_cart',
+      'vending_machine' => 'local_convenience_store',
+      'second_hand' => 'sell',
+      'clothes' => 'checkroom',
+      'leather' => 'shopping_bag',
+      'jewelry' => 'diamond',
+      'watchmaker' => 'watch',
+      'gift' => 'redeem',
+      'party' => 'celebration',
+      'hobby' => 'toys',
+      'tobacco' => 'smoking_rooms',
+      'e-cigarette' => 'vaping_rooms',
+      'growshop' => 'grass',
+      'esoteric' => 'auto_awesome',
+      'construction_company' => 'construction',
+      'joiner' => 'carpenter',
+      'furniture' => 'chair',
+      'bed' => 'bed',
+      'bathroom_furnishing' => 'bathtub',
+      'appliance' => 'kitchen',
+      'lighting' => 'lightbulb',
+      'fireplace' => 'fireplace',
+      'curtain' => 'curtains',
+      'window_blind' => 'blinds',
+      'shutter' => 'roller_shades',
+      'window_construction' => 'window',
+      'doors' => 'door_front',
+      'stairs' => 'stairs',
+      'fence_maker' => 'fence',
+      'roofer' => 'roofing',
+      'painter' => 'format_paint',
+      'electrician' => 'electrical_services',
+      'solar_panels' => 'solar_power',
+      'plumber' => 'plumbing',
+      'hvac' => 'hvac',
+      'gas' => 'propane_tank',
+      'locksmith' => 'key',
+      'handyman' => 'handyman',
+      'tools' => 'hardware',
+      'architect' => 'architecture',
+      'cleaning' => 'cleaning_services',
+      'dry_cleaning' => 'dry_cleaning',
+      'pest_control' => 'pest_control',
+      'gardener' => 'yard',
+      'nature_reserve' => 'park',
+      'recycling' => 'recycling',
+      'storage_rental' => 'warehouse',
+      'orthodontics' => 'medical_services',
+      'cardiology' => 'medical_services',
+      'hospital' => 'local_hospital',
+      'pharmacy' => 'local_pharmacy',
+      'laboratory' => 'biotech',
+      'vaccination' => 'vaccines',
+      'hearing_aids' => 'hearing',
+      'midwife' => 'pregnant_woman',
+      'psychology' => 'psychology',
+      'physiotherapy' => 'accessibility_new',
+      'naturopathy' => 'healing',
+      'massage' => 'spa',
+      'sauna' => 'sauna',
+      'nutrition_counselling' => 'monitor_weight',
+      'nail_salon' => 'health_and_safety',
+      'hairdresser' => 'content_cut',
+      'tattoo' => 'brush',
+      'animal_shelter' => 'pets',
+      'pawnbroker' => 'currency_exchange',
+      'bitcoin' => 'currency_bitcoin',
+      'accountant' => 'account_balance',
+      'lawyer' => 'gavel',
+      'estate_agent' => 'real_estate_agent',
+      'consulting' => 'business_center',
+      'coworking_space' => 'workspaces',
+      'marketing' => 'campaign',
+      'association' => 'groups',
+      'charity' => 'volunteer_activism',
+      'private_investigator' => 'security',
+      'translator' => 'translate',
+      'event_planner' => 'event',
+      'trophy' => 'emoji_events',
+      'place_of_worship' => 'church',
+      'computer_repair' => 'computer',
+      'web_design' => 'web',
+      'electronics' => 'devices',
+      'hifi' => 'speaker',
+      'mobile_phone_accessories' => 'local_phone',
+      'photographer' => 'photo_camera',
+      'audiovisual_production' => 'videocam',
+      'video' => 'movie',
+      'copyshop' => 'print',
+      'signmaker' => 'signpost',
+      'publisher' => 'menu_book',
+      'newsagent' => 'newspaper',
+      'stationery' => 'edit_note',
+      'pottery' => 'palette',
+      'museum' => 'museum',
+      'cinema' => 'theaters',
+      'theatre' => 'theater_comedy',
+      'luthier' => 'music_note',
+      'piano_tuner' => 'piano',
+      'university' => 'school',
+      'research' => 'science',
+      'childcare' => 'child_friendly',
+      'escape_game' => 'attractions',
+      'lottery' => 'casino',
+      'ticket' => 'confirmation_number',
+      'travel_agency' => 'travel_explore',
+      'tours' => 'tour',
+      'sports_centre' => 'sports',
+      'crossfit' => 'fitness_center',
+      'yoga' => 'self_improvement',
+      'karate' => 'sports_martial_arts',
+      'futsal' => 'sports_soccer',
+      'padel' => 'sports_tennis',
+      'miniature_golf' => 'golf_course',
+      'softball' => 'sports_baseball',
+      'beachvolleyball' => 'sports_volleyball',
+      'ice_hockey' => 'sports_hockey',
+      'gymnastics' => 'sports_gymnastics',
+      'climbing' => 'hiking',
+      'running' => 'directions_run',
+      'skiing' => 'downhill_skiing',
+      'skate_shop' => 'skateboarding',
+      'roller_skating' => 'roller_skating',
+      'fishing' => 'phishing',
+      'swimming_pool' => 'pool',
+      'surf' => 'surfing',
+      'dive_centre' => 'scuba_diving',
+      'canoe' => 'kayaking',
+      'marina' => 'sailing',
+      'free_flying' => 'paragliding',
+      'aerodrome' => 'flight',
+      'resort' => 'hotel',
+      'caravan_site' => 'camping',
+      'shelter' => 'night_shelter',
+      'car_service' => 'car_repair',
+      'car' => 'directions_car',
+      'tyres' => 'tire_repair',
+      'car_wash' => 'local_car_wash',
+      'charging_station' => 'ev_station',
+      'fuel' => 'local_gas_station',
+      'parking' => 'local_parking',
+      'motorcycle' => 'two_wheeler',
+      'bicycle' => 'pedal_bike',
+      'taxi' => 'local_taxi',
+      'bus_station' => 'directions_bus',
+      'transport' => 'commute',
+      'courier' => 'local_shipping',
+      'post_office' => 'local_post_office',
+      'luggage_locker' => 'luggage'
+    }.each do |category, icon|
+      it_behaves_like 'a category with icon', category, icon
+    end
+  end
+
+  describe 'CATEGORIES_BY_ICON' do
+    let(:spritesheet_icons) do
+      Rails.public_path.join('map/spritesheet.svg').read.scan(/<symbol[^>]* id="([^"]+)"/).flatten
+    end
+
+    it 'only uses icons of the spritesheet' do
+      expect(described_class::CATEGORIES_BY_ICON.keys - spritesheet_icons).to be_empty
+    end
+
+    it 'maps each category to a single icon' do
+      duplicates = described_class::CATEGORIES_BY_ICON.values.flatten.tally.select { |_, count| count > 1 }
+
+      expect(duplicates.keys).to be_empty
+    end
+
+    it 'does not use categories merged by ExtractCategory' do
+      categories = described_class::CATEGORIES_BY_ICON.values.flatten
+
+      expect(categories & ExtractCategory::CATEGORIES_BY_ALIAS.keys).to be_empty
+    end
+
+    it 'only contains strings', :aggregate_failures do
+      expect(described_class::CATEGORIES_BY_ICON.keys).to all(be_a(String))
+      expect(described_class::CATEGORIES_BY_ICON.values.flatten).to all(be_a(String))
     end
   end
 end

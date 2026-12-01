@@ -1,0 +1,243 @@
+# Categories found on OpenStreetMap merged by `ExtractCategory` into
+# the category sharing the exact same meaning (spelling, language,
+# OpenStreetMap variant), before being stored on merchants.
+#
+# category:
+#   - alias
+
+# Food
+bakery:
+  - bake
+butcher:
+  - Butchery
+cafe:
+  - coffee
+  - café
+caterer:
+  - catering
+frozen_food:
+  - flash_frozen_healthy_food
+greengrocer:
+  - veggie stand
+grocery:
+  - convenience
+
+# Shops
+books:
+  - libreria_bookstore
+clothes:
+  - clothing
+  - roupas
+cosmetics:
+  - cosmetic
+  - cosmetic_skincare
+jewelry:
+  - jeweller
+  - jewellery
+laundry:
+  - liquid laundry detergent
+mobile_phone:
+  - reparaciónes de moviles y tablet
+music:
+  - musical_instrument
+online_store:
+  - online_shop
+  - onlineshop
+  - marketplace
+  - online store
+pet:
+  - pets
+pet_grooming:
+  - animal_grooming
+shoes:
+  - loja_de_tênis
+skate_shop:
+  - skateboard
+  - skate
+solar_panels:
+  - Solar energy equipment supplier
+stationery:
+  - papeleria
+tailor:
+  - fatos_por_medida
+textile_manufacturer:
+  - textile manufacturer
+tobacco:
+  - smoking
+
+# Craftsmen and services
+audiovisual_production:
+  - produções_audiovisuais
+  - produção_e_edição_áudio_visual
+construction_company:
+  - construction
+  - Construcao
+  - building construction
+consulting:
+  - consultant
+  - escritório_de_consultoria
+coworking_space:
+  - coworking
+embroiderer:
+  - stickerei
+  - embroidery
+energy:
+  - energy_supplier
+engineer:
+  - engineering
+estate_agent:
+  - real_estate_agency
+event_planner:
+  - event_management
+exchange:
+  - bureau_de_change
+financial_advisor:
+  - financial
+glaziery:
+  - glazier
+interior_decoration:
+  - interior_design
+it:
+  - informatique
+  - bit_consultoria_em_ti_e_dpo
+  - prestação_de_serviços_em_ti
+  - ti_-_serviços_de_manutenção
+lawyer:
+  - hub_jurídica
+marketing:
+  - digital_marketing_agency
+  - internet_marketing_company_office
+painter:
+  - paint
+printing:
+  - printer
+  - photocopy_and_printing
+  - printing_and_design
+  - imprenta_de_libros
+  - customised_printed_merchandise_and_designs
+sharpening:
+  - sharpening_services
+translator:
+  - tradutor
+transport:
+  - transportation
+travel_agency:
+  - travel_agent
+web_design:
+  - graphic_design
+  - web_dev_design
+window_construction:
+  - windows
+
+# Health
+aesthetician:
+  - esteticista
+  - aesthetic
+alternative:
+  - médecine_alternative
+beauty:
+  - beauty_center
+  - beauty_salon
+clinic:
+  - clínica_médica
+colonics:
+  - colon_hydrotherapy
+counselling:
+  - counseling
+  - counselling_therapy
+dentist:
+  - dentista
+  - paediatric_dentistry
+  - professional_tooth_cleaning
+  - dentistry
+  - odontologia
+  - clinica_odontologica
+  - dentista_implantodontista_lentes_de_contato
+doctor:
+  - doctors
+  - general
+herbalist:
+  - herbalism
+  - ervas_medicinais
+hypnosis:
+  - hypnotherapy
+  - hypnosis_&_hypnotherapy
+implantology:
+  - implantes_dentários
+  - implantodontia
+  - implantodontista
+  - cirurgia_implantes
+magnetizer:
+  - magnétiseur
+massage:
+  - massage_therapy
+  - masajes
+nutrition_counselling:
+  - nutricionista
+  - nutrionist
+occupational_therapist:
+  - terapia_ocupacional
+  - occupational
+optometry:
+  - optometrist
+physiotherapy:
+  - physiotherapie_praxis
+  - physiotherapist
+podiatry:
+  - podiatrist
+protesi:
+  - prótese
+psychiatry:
+  - psiquiatria_e_saude_mental_/_online
+psychology:
+  - psychologist
+  - psicologia
+  - psicología_clínica
+psychotherapist:
+  - psychotherapy
+speech_therapist:
+  - fonoaudiologia
+sports_rehabilitation:
+  - sports_rehab
+weight_loss:
+  - emagrecimento
+
+# Leisure and sports
+billiards:
+  - billard
+  - billards
+bowling:
+  - "10pin"
+  - bowling_alley
+equestrian:
+  - equastrian
+fitness:
+  - fitness_centre
+football:
+  - soccer
+golf:
+  - golf_course
+school:
+  - educational_institution
+skiing:
+  - ski
+sports_centre:
+  - sports_center
+surf:
+  - surfing
+  - kitesurfing
+  - kite_surfing
+swimming_pool:
+  - swimming
+theme_park:
+  - attraction
+trampoline_park:
+  - trampoline
+
+# Accommodation and vehicles
+apartment:
+  - apartments
+car_wash:
+  - lavação_de_carro
+hotel:
+  - hostel

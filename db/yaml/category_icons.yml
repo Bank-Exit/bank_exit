@@ -1,0 +1,894 @@
+# Icons of `public/map/spritesheet.svg` assigned by `MerchantIcon` to the
+# categories stored on merchants, grouped by theme. Categories are the
+# ones returned by `ExtractCategory`, so they must not be one of the
+# aliases of `category_aliases.yml`.
+#
+# icon:
+#   - category
+
+# Food and drinks
+agriculture:
+  - agrarian
+  - agricultural_engines
+  - miller
+  - oil_mill
+bakery_dining:
+  - pastry
+  - bakery
+  - confectionery
+  - chocolate
+emoji_food_beverage:
+  - tea
+fastfood:
+  - fast_food
+  - snack
+  - street_vendor
+hive:
+  - beekeeper
+  - honey
+icecream:
+  - ice_cream
+  - dessert
+liquor:
+  - distillery
+local_bar:
+  - bar
+  - pub
+  - biergarten
+  - hookah_lounge
+local_cafe:
+  - cafe
+  - internet_cafe
+local_drink:
+  - beverages
+local_grocery_store:
+  - supermarket
+  - grocery
+  - farm
+  - food
+  - deli
+  - cheese
+  - dairy
+  - eggs
+  - fruit
+  - greengrocer
+  - nuts
+  - rice
+  - spices
+  - pasta
+  - health_food
+  - frozen_food
+  - butcher
+  - country_store
+nightlife:
+  - nightclub
+  - stripclub
+  - karaoke_box
+  - dance
+restaurant:
+  - restaurant
+  - food_court
+  - caterer
+  - comidas_da_regiao
+set_meal:
+  - seafood
+sports_bar:
+  - brewery
+  - brewing_supplies
+  - cider_mill
+water_drop:
+  - water
+  - drinking_water
+wine_bar:
+  - alcohol
+  - wine
+  - winery
+  - vine
+
+# Shops
+auto_awesome:
+  - esoteric
+  - crystal
+  - psychic
+  - incense
+celebration:
+  - party
+  - balloon
+  - christmas
+  - pyrotechnics
+checkroom:
+  - clothes
+  - fashion_accessories
+  - tailor
+  - dressmaker
+  - clothes_mending
+  - sewing
+  - fabric
+  - embroiderer
+  - textile_manufacturer
+  - household_linen
+  - military_surplus
+diamond:
+  - jewelry
+  - earrings
+  - goldsmith
+  - lapidary
+games:
+  - games
+grass:
+  - cannabis
+  - growshop
+local_convenience_store:
+  - vending_machine
+local_florist:
+  - florist
+local_mall:
+  - mall
+  - department_store
+redeem:
+  - gift
+sell:
+  - second_hand
+  - second_hand_cd_sales
+  - antiques
+  - collector
+shopping_bag:
+  - bag
+  - leather
+shopping_cart:
+  - online_store
+smoking_rooms:
+  - tobacco
+  - headshop
+storefront:
+  - shop
+  - store
+  - retail
+  - kiosk
+  - trade
+  - general_trade
+  - wholesale
+  - variety_store
+  - discount
+  - duty_free
+  - catalogue
+  - home_shop
+  - concept store
+  - Hospitality Supplies
+toys:
+  - toys
+  - hobby
+  - model
+  - rc_car
+  - anime
+  - magic
+vaping_rooms:
+  - e-cigarette
+watch:
+  - watches
+  - watchmaker
+  - clockmaker
+
+# Home and craftsmen
+architecture:
+  - architect
+  - engineer
+  - surveyor
+  - geodesist
+  - industrial_design
+  - studio_tecnico
+bathtub:
+  - bathroom_furnishing
+bed:
+  - bed
+blinds:
+  - window_blind
+carpenter:
+  - carpenter
+  - cabinet_maker
+  - joiner
+  - woodworker
+  - wood
+chair:
+  - furniture
+  - carpet
+  - interior_decoration
+  - interior_designer
+  - Wall Paper
+  - houseware
+cleaning_services:
+  - cleaning
+  - cleaning_supplies
+  - corporate_cleaning
+  - carpet_cleaner
+  - chimney_sweeper
+  - sanitation
+construction:
+  - construction_company
+  - builder
+  - building_materials
+  - contractor
+  - excavation
+  - metal_construction
+  - metal_works
+  - welder
+  - blacksmith
+  - concrete polishing
+  - insulation
+  - plasterer
+  - tiler
+  - tiles
+  - floorer
+  - flooring
+  - parquet_layer
+  - carpet_layer
+  - stonemason
+  - glaziery
+  - water_well_drilling
+curtains:
+  - curtain
+door_front:
+  - doors
+dry_cleaning:
+  - dry_cleaning
+electrical_services:
+  - electrician
+  - electrical
+  - energy
+fence:
+  - fence_maker
+fireplace:
+  - fireplace
+format_paint:
+  - painter
+handyman:
+  - handyman
+  - craft
+  - repair
+  - restoration
+  - installation_service
+  - workshop
+  - sharpening
+  - saw_sharpening
+hardware:
+  - tools
+  - tool_hire
+  - doityourself
+  - rental
+  - equipment_rental
+  - industrial_supplies
+  - safety_equipment
+  - occupational_safety
+hvac:
+  - hvac
+  - air_filtration
+key:
+  - locksmith
+  - key_cutter
+kitchen:
+  - kitchen
+  - appliance
+  - vacuum_cleaner
+lightbulb:
+  - lighting
+local_laundry_service:
+  - laundry
+park:
+  - garden_centre
+  - park
+  - nature_reserve
+pest_control:
+  - pest_control
+plumbing:
+  - plumber
+  - water_filter
+  - water_utility
+propane_tank:
+  - gas
+recycling:
+  - recycling
+roller_shades:
+  - shutter
+roofing:
+  - roofer
+solar_power:
+  - solar_panels
+stairs:
+  - stairs
+warehouse:
+  - storage_rental
+window:
+  - window_construction
+yard:
+  - garden
+  - gardener
+  - garden_furniture
+  - garden_machinery
+  - groundskeeping
+  - arborist
+  - aborist
+  - treecare_service
+
+# Health
+accessibility_new:
+  - physiotherapy
+  - kinesitherapy
+  - osteopathy
+  - chiropractic
+  - manual_therapy
+  - rehabilitation
+  - sports_rehabilitation
+  - sports_medicine
+  - physiatry
+  - occupational_therapist
+  - speech_therapist
+  - podiatry
+  - orthopaedics
+  - rolfing
+  - craniosacral_therapy
+  - body
+  - body_therapy
+  - applied_kinesiology
+  - healthy_movement
+  - ginnastica_posturale
+biotech:
+  - laboratory
+  - clínica_médica_de_exames
+  - clinical_pathology
+  - radiology
+  - ultrasound
+  - substance_analysis_kits
+brush:
+  - tattoo
+  - piercing
+content_cut:
+  - hairdresser
+  - hairdresser_supply
+  - barber
+healing:
+  - alternative
+  - naturopathy
+  - homeopathy
+  - acupuncture
+  - ayurveda
+  - traditional_chinese_medicine
+  - herbalist
+  - iridology
+  - bioresonanz
+  - magnetic_therapy
+  - magnetizer
+  - healer
+  - natural_health_advice
+  - medicina_integrativa
+health_and_safety:
+  - beauty
+  - beauty_supply
+  - aesthetician
+  - estetica_avanzada
+  - medicina_estetica
+  - cosmetics
+  - perfumery
+  - nail_salon
+  - electrolysis
+  - wigs
+hearing:
+  - audiologist
+  - hearing_aids
+local_hospital:
+  - hospital
+  - clinic
+  - hospice
+local_pharmacy:
+  - pharmacy
+  - chemist
+  - apothecary
+  - pharmacology
+medical_services:
+  - doctor
+  - physician
+  - dentist
+  - digital_dentistry
+  - dental_technician
+  - dental_oral_maxillo_facial_surgery
+  - implantology
+  - orthodontics
+  - endodontia
+  - stomatology
+  - protesi
+  - optician
+  - optometry
+  - ophthalmology
+  - medical_supply
+  - anaesthetics
+  - cardiology
+  - dermatology
+  - endocrinology
+  - gastroenterology
+  - geriatrics
+  - haematology
+  - intensive
+  - internal
+  - neurology
+  - neurosurgery
+  - oncology
+  - otolaryngology
+  - paediatrics
+  - plastic_surgery
+  - proctology
+  - pulmonology
+  - surgery
+  - transplant
+  - urology
+  - especialista_em_dor
+  - plano_de_saúde
+  - tratamento_do_ronco
+  - b12_injection
+monitor_weight:
+  - nutrition_counselling
+  - nutrition_supplements
+  - weight_loss
+pets:
+  - veterinary
+  - veterinary_pharmacy
+  - pet
+  - dog
+  - animal
+  - animal_boarding
+  - animal_breeding
+  - animal_protraits
+  - animal_shelter
+  - pet_grooming
+  - pet_training
+  - fisioterapia_animal
+  - dog_park
+pregnant_woman:
+  - midwife
+  - fertility
+  - gynaecology
+  - womens_health
+psychology:
+  - psychology
+  - psychotherapist
+  - psychiatry
+  - counselling
+  - neuropsychotherapist
+  - relationship_therapist
+  - child_&_adolescent_therapy
+  - therapist
+  - hypnosis
+  - sexology
+  - sophrologist
+  - humanistic
+  - systemic
+  - behavior
+  - depth
+  - coach
+  - coaching
+  - mentalcoach
+  - leadership_coaching
+sauna:
+  - sauna
+spa:
+  - spa
+  - massage
+  - wellness_centre
+  - health_and_wellness
+  - floatation_therapy
+  - dark_therapy
+  - reflexology
+  - reiki
+  - hydrotherapy
+  - colonics
+vaccines:
+  - vaccination
+
+# Money and professional services
+account_balance:
+  - accountant
+  - tax_advisor
+  - financial_advisor
+  - insurance
+  - government
+atm:
+  - atm
+business_center:
+  - office
+  - company
+  - consulting
+  - agency
+  - business_center
+  - business_headquarters
+  - virtual_assistant_office
+  - employment_agency
+  - servicios
+  - personal_service
+  - representenção_de_vendas_de_colchoẽs
+campaign:
+  - marketing
+  - advertising_agency
+church:
+  - religion
+  - place_of_worship
+currency_bitcoin:
+  - bitcoin
+  - bitcoin_exchange
+  - bitcoin_community_house
+  - bitcoin_education
+  - physical_bitcion_private_keys
+  - backup_seguro_e_resistente_para_criptomoedas.
+currency_exchange:
+  - bank
+  - exchange
+  - payment_terminal
+  - payment_centre
+  - money_transfer
+  - money_lender
+  - gold_buyer
+  - pawnbroker
+emoji_events:
+  - trophy
+event:
+  - event_equipment
+  - event_planner
+  - events_venue
+  - exhibition_centre
+  - wedding_planner
+gavel:
+  - lawyer
+  - notary
+  - bail_bond_agent
+groups:
+  - association
+  - foundation
+  - ngo
+  - community_centre
+  - social_facility
+  - political_party
+real_estate_agent:
+  - estate_agent
+  - property_management
+security:
+  - security
+  - private_investigator
+translate:
+  - translator
+volunteer_activism:
+  - charity
+workspaces:
+  - coworking_space
+
+# Tech, media and printing
+camera:
+  - camera
+computer:
+  - it
+  - hardware
+  - computer
+  - computer_repair
+  - data_recovery
+  - cyber
+  - IT Security Services
+  - software_company
+  - hackerspace
+  - desenvolvimento_de_sistemas_e_soluções
+devices:
+  - electronics
+  - electronics_repair
+  - radiotechnics
+  - drone_spares_sales_service
+edit_note:
+  - stationery
+  - writer
+gamepad:
+  - video_games
+library_books:
+  - books
+  - library
+local_phone:
+  - mobile_phone
+  - mobile_phone_accessories
+  - telecommunication
+menu_book:
+  - publisher
+movie:
+  - video
+newspaper:
+  - newsagent
+  - newspaper
+photo:
+  - photo
+photo_camera:
+  - photographer
+  - photographic_laboratory
+  - photo_booth
+print:
+  - copyshop
+  - printing
+  - printmaker
+  - 3d_printing
+  - 3D_printing_materials
+signpost:
+  - signmaker
+  - signs
+speaker:
+  - hifi
+videocam:
+  - studio
+  - audiovisual_production
+  - produção_de_conteúdo_e_tecnologia
+web:
+  - web_design
+
+# Culture and education
+child_friendly:
+  - kindergarten
+  - childcare
+  - baby_goods
+museum:
+  - museum
+music_note:
+  - music
+  - luthier
+palette:
+  - art
+  - artist
+  - artwork
+  - gallery
+  - arts_centre
+  - atelier
+  - handicraft
+  - creative
+  - designer
+  - sculptor
+  - ceramics
+  - pottery
+  - glassblower
+  - pyrography
+  - engraver
+  - scrap_metal_art
+  - candlemaker
+  - candles
+  - frame
+piano:
+  - piano_tuner
+school:
+  - dancing_school
+  - school
+  - college
+  - university
+  - language_school
+  - music_school
+  - sport_school
+  - prep_school
+  - driving_school
+  - tutoring
+  - training
+science:
+  - research
+  - science_centre
+  - biology
+theater_comedy:
+  - theatre
+theaters:
+  - cinema
+
+# Leisure
+attractions:
+  - theme_park
+  - amusement_ride
+  - carousel
+  - bumper_car
+  - haunted_house
+  - water_park
+  - trampoline_park
+  - adventure_park
+  - indoor_play
+  - amusement_arcade
+  - adult_gaming_centre
+  - escape_game
+  - laser_tag
+  - paintball
+  - rage_room
+  - axe_throwing
+  - karting
+  - zoo
+  - aquarium
+casino:
+  - casino
+  - lottery
+confirmation_number:
+  - ticket
+tour:
+  - tours
+  - guide
+travel_explore:
+  - travel_agency
+  - information
+
+# Sports
+directions_run:
+  - running
+  - track
+downhill_skiing:
+  - skiing
+fitness_center:
+  - fitness
+  - crossfit
+  - bodybuilding
+  - calisthenics
+  - street_workout
+  - weightlifting
+  - personal_trainer
+flight:
+  - aerodrome
+  - hangar
+  - runway
+  - aerospace
+  - flight_school
+  - parachuting
+  - skydiving
+golf_course:
+  - golf
+  - miniature_golf
+  - disc_golf
+hiking:
+  - climbing
+  - climbing_adventure
+  - canyoning
+  - parkour
+  - outdoor
+kayaking:
+  - canoe
+  - canoe_hire
+paragliding:
+  - free_flying
+phishing:
+  - fishing
+pool:
+  - swimming_pool
+  - pool_builder
+  - pool_maintenance
+roller_skating:
+  - roller_skating
+sailing:
+  - boat
+  - boat_rental
+  - boat_repair
+  - boatbuilder
+  - marina
+  - sailing
+  - sailmaker
+scuba_diving:
+  - scuba_diving
+  - dive_centre
+self_improvement:
+  - yoga
+  - pilates
+skateboarding:
+  - skate_shop
+sports:
+  - sports
+  - sports_centre
+  - sports_hall
+  - sporting_goods_store
+  - multi
+  - bowling
+  - boules
+  - bowls
+  - billiards
+  - chess
+  - archery
+  - shooting
+  - fencing
+sports_baseball:
+  - baseball
+  - softball
+sports_gymnastics:
+  - gymnastics
+sports_hockey:
+  - ice_hockey
+sports_martial_arts:
+  - martial_arts
+  - karate
+  - kickboxing
+  - muay_thai
+  - jiu-jitsu
+  - boxing
+  - capoeira
+  - dojo
+sports_soccer:
+  - football
+  - futsal
+  - bubble_soccer
+sports_tennis:
+  - tennis
+  - table_tennis
+  - padel
+  - pickleball
+  - squash
+sports_volleyball:
+  - beachvolleyball
+surfing:
+  - surf
+  - surf_school
+  - surfboards_shaper_and_repair
+  - windsurfing
+  - water_sports
+  - e-foil_experience
+
+# Accommodation
+apartment:
+  - apartment
+camping:
+  - camp_site
+  - caravan_site
+  - trailer_park
+  - caravan
+chalet:
+  - chalet
+hotel:
+  - hotel
+  - guest_house
+  - bed and breakfast
+  - motel
+  - love_hotel
+  - resort
+  - beach_resort
+  - student_accommodation
+  - alpine_hut
+night_shelter:
+  - shelter
+
+# Vehicles and transport
+car_repair:
+  - car_repair
+  - car_parts
+  - car_service
+  - car_alarm
+  - towing
+  - vehicle_inspection
+  - window_tinting
+  - som_automotivo
+commute:
+  - transport
+  - car_pooling
+directions_bus:
+  - bus_station
+directions_car:
+  - car_rental
+  - car
+ev_station:
+  - charging_station
+local_car_wash:
+  - car_wash
+local_gas_station:
+  - fuel
+local_parking:
+  - parking
+local_post_office:
+  - post_office
+local_shipping:
+  - courier
+  - shipping
+  - logistics
+  - moving_company
+  - post_depot
+  - parcel_locker
+  - outpost
+local_taxi:
+  - taxi
+luggage:
+  - luggage_locker
+pedal_bike:
+  - bicycle
+  - bicycle_rental
+tire_repair:
+  - bicycle_repair_station
+  - tyres
+two_wheeler:
+  - motorcycle
+  - motorcycle_parts
+  - motorcycle_rental
+  - motorcycle_repair
+  - scooter
+  - electric_scooters
