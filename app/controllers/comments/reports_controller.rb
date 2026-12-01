@@ -65,15 +65,12 @@ module Comments
       @commentable = find_commentable
     end
 
+    # @raise [ActiveRecord::RecordNotFound]
     def find_commentable
-      klass = [Merchant, Directory].detect { params["#{it.name.underscore}_id"] }
-
-      case klass.to_s
-      when 'Merchant'
-        identifier = params.expect('merchant_id').split('-')
-        @commentable = klass.find_by!(identifier: identifier)
-      when 'Directory'
-        @commentable = klass.find(params.expect(:directory_id))
+      if params.key?(:merchant_id)
+        Merchant.find_by_param!(params.expect(:merchant_id))
+      else
+        Directory.find(params.expect(:directory_id))
       end
     end
 

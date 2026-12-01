@@ -18,6 +18,24 @@ RSpec.describe 'Comments::Reports' do
           it { expect(response).to have_http_status :ok }
         end
 
+        context 'when merchant is identified by its param' do
+          subject! do
+            get "/#{locale}/merchants/#{commentable.to_param}/comments/#{comment.id}/report/new",
+                as: :turbo_stream
+          end
+
+          it { expect(response).to have_http_status :ok }
+        end
+
+        context 'when merchant identifier is only in the slug part' do
+          subject! do
+            get "/#{locale}/merchants/unknown-#{commentable.identifier}/comments/#{comment.id}/report/new",
+                as: :turbo_stream
+          end
+
+          it { expect(response).to have_http_status :not_found }
+        end
+
         context 'when merchant does not exist' do
           subject! do
             get "/#{locale}/merchants/#{invalid_comment_id}/comments/#{invalid_comment_id}/report/new",
