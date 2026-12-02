@@ -25,8 +25,9 @@ class CallableJob < ApplicationJob
   queue_as :default
 
   # @param callable_name [String] the service class name
-  # @param * [Array<Object>] any service's parameters
-  def perform(callable_name, *)
-    callable_name.constantize.call(*)
+  # @param * [Array<Object>] any service's positional parameters
+  # @param ** [Hash] any service's keyword parameters
+  def perform(callable_name, *, **)
+    callable_name.constantize.call(*, **)
   end
 end
