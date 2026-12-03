@@ -27,14 +27,13 @@ export default class extends Controller {
   }
 
   disconnect() {
-    if (this.interval) {
-      clearInterval(this.interval);
-    }
+    clearInterval(this.interval);
+    cancelAnimationFrame(this.animationFrame);
   }
 
   #tick() {
     this.#update();
-    requestAnimationFrame(() => this.#tick());
+    this.animationFrame = requestAnimationFrame(() => this.#tick());
   }
 
   #update() {
