@@ -8,7 +8,7 @@ export default class MapItemController extends MapBaseController {
 
   connect() {
     super.connect();
-    super._initMap();
+    this.initMap();
 
     this.marker = this.buildMerchantMarker(this.merchantValue);
     this.marker.addTo(this.map);

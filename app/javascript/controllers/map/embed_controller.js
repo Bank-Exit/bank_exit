@@ -13,9 +13,9 @@ export default class MapEmbedController extends MapBaseController {
     this.showLoader();
     super.connect();
 
-    this.mapOptions["gestureHandling"] = this.gestureHandlingValue;
+    this.mapOptions.gestureHandling = this.gestureHandlingValue;
 
-    super._initMap();
+    this.initMap();
 
     if (this.useClustersValue) {
       this.markers = new MarkerClusterGroup({
@@ -29,27 +29,24 @@ export default class MapEmbedController extends MapBaseController {
     }
 
     try {
-      const body = await this.fetchMerchants();
+      const merchants = await this.fetchMerchants();
 
-      body.forEach((data) => {
-        this.markers.addLayer(this.buildMerchantMarker(data));
+      merchants.forEach((merchant) => {
+        this.markers.addLayer(this.buildMerchantMarker(merchant));
       });
 
       if (this.showAttributionValue) {
-        this.map.attributionControl.addAttribution(`${body.length} 📍`);
+        this.map.attributionControl.addAttribution(`${merchants.length} 📍`);
       }
 
       this.map.addLayer(this.markers);
 
       if (this.fitBoundsValue) {
-        this.map.fitBounds(this.markers.getBounds(), {
-          maxZoom: 15,
-        });
+        this.map.fitBounds(this.markers.getBounds(), { maxZoom: 15 });
       }
-
-      this.hideLoader();
     } catch (error) {
       console.error("Failed to load map data:", error);
+    } finally {
       this.hideLoader();
     }
   }

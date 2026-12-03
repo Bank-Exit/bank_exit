@@ -12,22 +12,21 @@ export default class MapController extends MapBaseController {
   };
 
   connect() {
-    const [_, unobserve] = useIntersection(this);
+    const [, unobserve] = useIntersection(this);
     this.unobserve = unobserve;
-    this.bounds;
     this.showLoader();
   }
 
   async appear() {
     super.connect();
 
-    this.mapOptions["gestureHandling"] = this.#forceGestureHandling();
+    this.mapOptions.gestureHandling = this.#forceGestureHandling();
 
-    super._initMap();
+    this.initMap();
     this.unobserve();
 
     try {
-      const body = await this.fetchMerchants();
+      const merchants = await this.fetchMerchants();
 
       this.bitcoinMarkers = new MarkerClusterGroup({
         spiderfyOnMaxZoom: true,
@@ -43,10 +42,10 @@ export default class MapController extends MapBaseController {
         maxClusterRadius: 40,
       });
 
-      body.forEach((data) => {
-        const marker = this.buildMerchantMarker(data);
+      merchants.forEach((merchant) => {
+        const marker = this.buildMerchantMarker(merchant);
 
-        if (this.#isBitcoinOnly(data)) {
+        if (this.#isBitcoinOnly(merchant)) {
           this.bitcoinMarkers.addLayer(marker);
         } else {
           this.otherMarkers.addLayer(marker);
@@ -58,66 +57,44 @@ export default class MapController extends MapBaseController {
 
       this.bounds = new LatLngBounds(this.bitcoinMarkers.getBounds());
       this.bounds.extend(this.otherMarkers.getBounds());
-      if (this.#forceFitBounds()) {
-        if (this.bounds.isValid()) {
-          this.map.fitBounds(this.bounds, { maxZoom: 14 });
-        }
-      }
 
-      this.hideLoader();
+      if (this.#forceFitBounds() && this.bounds.isValid()) {
+        this.map.fitBounds(this.bounds, { maxZoom: 14 });
+      }
     } catch (error) {
       console.error("Failed to load map data:", error);
+    } finally {
       this.hideLoader();
     }
 
     if (this.trackGeolocationInUrlValue) {
-      this.map.on("zoomend", (_) => {
-        const newZoom = this.map.getZoom();
-        let current = new URL(window.location.href);
+      this.map.on("zoomend", () => {
+        const current = new URL(window.location.href);
+        const newPathname = this.#buildNewPathnameForZoom(
+          current,
+          this.map.getZoom(),
+        );
 
-        const newPathname = this.#buildNewPathnameForZoom(current, newZoom);
-
-        if (newPathname !== undefined) {
-          current.pathname = newPathname;
-          window.history.replaceState(null, "", current);
-
-          // Update merchants filter form action
-          document.getElementById("merchants_filter").action = current.pathname;
-
-          this.#updateReferUrl(current.href);
-        }
+        this.#updatePathname(current, newPathname);
       });
 
-      this.map.on("moveend", (e) => {
-        const coordinates = e.target.getBounds().getCenter();
-        let current = new URL(window.location.href);
-
+      this.map.on("moveend", (event) => {
+        const coordinates = event.target.getBounds().getCenter();
+        const current = new URL(window.location.href);
         const newPathname = this.#buildNewPathnameForLatlon(
           current,
           coordinates.lat,
           coordinates.lng,
         );
 
-        if (newPathname !== undefined) {
-          current.pathname = newPathname;
-          window.history.replaceState(null, "", current);
-
-          // Update merchants filter form action
-          document.getElementById("merchants_filter").action = current.pathname;
-
-          this.#updateReferUrl(current.href);
-        }
+        this.#updatePathname(current, newPathname);
       });
     }
   }
 
   disconnect() {
-    if (this.bitcoinMarkers) {
-      this.bitcoinMarkers.clearLayers();
-    }
-    if (this.otherMarkers) {
-      this.otherMarkers.clearLayers();
-    }
+    this.bitcoinMarkers?.clearLayers();
+    this.otherMarkers?.clearLayers();
 
     super.disconnect();
   }
@@ -128,22 +105,35 @@ export default class MapController extends MapBaseController {
     }
   }
 
-  toggleGestureHandling(_e) {
+  toggleGestureHandling() {
     this.map.gestureHandling.toggle();
+  }
+
+  #updatePathname(current, newPathname) {
+    if (newPathname === undefined) return;
+
+    current.pathname = newPathname;
+    window.history.replaceState(null, "", current);
+
+    // Update merchants filter form action
+    document.getElementById("merchants_filter").action = current.pathname;
+
+    this.#updateRefererUrl(current.href);
   }
 
   #buildNewPathnameForZoom(current, newZoom) {
     const pathSplit = current.pathname.split("/");
 
     // No locale present
-    if (pathSplit.length == 5) {
-      let [_, action, _oldZoom, latitude, longitude] = pathSplit;
+    if (pathSplit.length === 5) {
+      const [, action, , latitude, longitude] = pathSplit;
 
       return [action, newZoom, latitude, longitude].join("/");
     }
+
     // Locale present
-    else if (pathSplit.length == 6) {
-      let [_, locale, action, oldZoom, latitude, longitude] = pathSplit;
+    if (pathSplit.length === 6) {
+      const [, locale, action, , latitude, longitude] = pathSplit;
 
       return [locale, action, newZoom, latitude, longitude].join("/");
     }
@@ -153,20 +143,21 @@ export default class MapController extends MapBaseController {
     const pathSplit = current.pathname.split("/");
 
     // No locale present
-    if (pathSplit.length == 5) {
-      let [_, action, zoom, _oldLatitude, _oldLongitude] = pathSplit;
+    if (pathSplit.length === 5) {
+      const [, action, zoom] = pathSplit;
 
       return [action, zoom, newLatitude, newLongitude].join("/");
     }
+
     // Locale present
-    else if (pathSplit.length == 6) {
-      let [_, locale, action, zoom, _oldLatitude, _oldLongitude] = pathSplit;
+    if (pathSplit.length === 6) {
+      const [, locale, action, zoom] = pathSplit;
 
       return [locale, action, zoom, newLatitude, newLongitude].join("/");
     }
   }
 
-  #updateReferUrl(value) {
+  #updateRefererUrl(value) {
     patch(this.refererUrlValue, {
       body: {
         map_referer_url: value,
@@ -174,21 +165,19 @@ export default class MapController extends MapBaseController {
     });
   }
 
-  #isBitcoinOnly(item) {
-    if (item.coins.includes("monero") || item.coins.includes("june")) {
-      return false;
-    }
-
-    return true;
+  #isBitcoinOnly(merchant) {
+    return (
+      !merchant.coins.includes("monero") && !merchant.coins.includes("june")
+    );
   }
 
   #forceFitBounds() {
     return (
-      this.fitBoundsValue || localStorage.getItem("force-fit-bounds") == "true"
+      this.fitBoundsValue || localStorage.getItem("force-fit-bounds") === "true"
     );
   }
 
   #forceGestureHandling() {
-    return localStorage.getItem("force-gesture-handling") == "true";
+    return localStorage.getItem("force-gesture-handling") === "true";
   }
 }

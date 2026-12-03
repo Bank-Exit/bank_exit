@@ -11,6 +11,7 @@ import {
 } from "leaflet";
 import "leaflet/gesture_handling";
 
+// Base of the map controllers. Its methods are shared with the subclasses.
 export default class MapBaseController extends Controller {
   static targets = ["loader"];
   static values = {
@@ -32,10 +33,9 @@ export default class MapBaseController extends Controller {
       worldCopyJump: true,
     };
 
-    this.markers = [];
     // Leaflet closes popups on the map `preclick`, which is also fired
     // before the marker `click`: the marker could then never toggle its
-    // popup. Clicks on the map close it instead, see `_initMap`.
+    // popup. Clicks on the map close it instead, see `initMap`.
     this.popup = new Popup({ offset: [0, -43], closeOnClick: false });
   }
 
@@ -49,13 +49,9 @@ export default class MapBaseController extends Controller {
     }
   }
 
-  _initMap() {
+  initMap() {
     this.map = new Map(this.element, this.mapOptions);
-    this.map.addControl(
-      new FullscreenControl({
-        position: "topright",
-      }),
-    );
+    this.map.addControl(new FullscreenControl({ position: "topright" }));
 
     this.map.setView([this.latitudeValue, this.longitudeValue], this.zoomValue);
 
@@ -88,10 +84,8 @@ export default class MapBaseController extends Controller {
   // Fetches the merchants to display, filtered by the query string of the
   // page.
   async fetchMerchants() {
-    const currentParams = new URLSearchParams(window.location.search);
-    const urlWithParams = `${this.fetchMarkersUrlValue}?${currentParams.toString()}`;
-
-    const response = await get(urlWithParams, {
+    const params = new URLSearchParams(window.location.search);
+    const response = await get(`${this.fetchMarkersUrlValue}?${params}`, {
       responseKind: "json",
     });
 
@@ -104,10 +98,10 @@ export default class MapBaseController extends Controller {
   buildMerchantMarker(merchant) {
     const marker = new Marker([merchant.latitude, merchant.longitude], {
       icon: this.assignMarker(merchant.icon),
-      merchant: merchant,
+      merchant,
     });
 
-    marker.on("click", this.loadPopupContent.bind(this));
+    marker.on("click", (event) => this.loadPopupContent(event));
 
     return marker;
   }

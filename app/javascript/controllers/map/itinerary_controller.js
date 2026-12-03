@@ -21,7 +21,7 @@ export default class MapItineraryController extends MapBaseController {
 
   connect() {
     super.connect();
-    super._initMap();
+    this.initMap();
 
     this.routings = [];
     this.polylineConfig = {
@@ -40,23 +40,21 @@ export default class MapItineraryController extends MapBaseController {
     this.marker = this.buildMerchantMarker(this.merchantValue);
     this.marker.addTo(this.map);
 
-    // this.marker.fire("click");
-
     let routing;
 
     if (this.detailedStepsValue) {
       this.legsValue.forEach((leg) => {
         leg.steps.forEach((step, index) => {
-          const routing = Polyline.fromEncoded(step.geometry, {
+          const stepRouting = Polyline.fromEncoded(step.geometry, {
             ...this.polylineConfig,
             className: `step_${index} motion-safe:transition-colors`,
           });
 
-          routing.addTo(this.map);
+          stepRouting.addTo(this.map);
 
           this.routings.push({
             stepIndex: `step_${index}`,
-            routing: routing,
+            routing: stepRouting,
           });
         });
       });
@@ -86,11 +84,10 @@ export default class MapItineraryController extends MapBaseController {
   }
 
   zoomRoad({ detail: { stepIndex } }) {
-    // const $path = document.querySelector(`svg path.${stepIndex}`);
+    const item = this.routings.find(
+      (routing) => routing.stepIndex === stepIndex,
+    );
 
-    const item = this.routings.find((routing) => {
-      return routing.stepIndex === stepIndex;
-    });
     this.map.fitBounds(item.routing.getBounds());
   }
 }
