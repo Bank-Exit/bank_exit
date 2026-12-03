@@ -22,18 +22,6 @@ RSpec.describe FindSchemaOrgType do
       it { is_expected.to eq 'CafeOrCoffeeShop' }
     end
 
-    context 'when category is :café' do
-      let(:category) { 'café' }
-
-      it { is_expected.to eq 'CafeOrCoffeeShop' }
-    end
-
-    context 'when category is :coffee' do
-      let(:category) { 'coffee' }
-
-      it { is_expected.to eq 'CafeOrCoffeeShop' }
-    end
-
     context 'when category is :bar' do
       let(:category) { 'bar' }
 
@@ -49,25 +37,19 @@ RSpec.describe FindSchemaOrgType do
     context 'when category is :supermarket' do
       let(:category) { 'supermarket' }
 
-      it { is_expected.to eq 'FoodEstablishment' }
+      it { is_expected.to eq 'GroceryStore' }
     end
 
     context 'when category is :grocery' do
       let(:category) { 'grocery' }
 
-      it { is_expected.to eq 'FoodEstablishment' }
-    end
-
-    context 'when category is :convenience' do
-      let(:category) { 'convenience' }
-
-      it { is_expected.to eq 'FoodEstablishment' }
+      it { is_expected.to eq 'GroceryStore' }
     end
 
     context 'when category is :farm' do
       let(:category) { 'farm' }
 
-      it { is_expected.to eq 'FoodEstablishment' }
+      it { is_expected.to eq 'GroceryStore' }
     end
 
     context 'when category is :pastry' do
@@ -97,19 +79,19 @@ RSpec.describe FindSchemaOrgType do
     context 'when category is :alcohol' do
       let(:category) { 'alcohol' }
 
-      it { is_expected.to eq 'Winery' }
+      it { is_expected.to eq 'LiquorStore' }
     end
 
     context 'when category is :wine' do
       let(:category) { 'wine' }
 
-      it { is_expected.to eq 'Winery' }
+      it { is_expected.to eq 'LiquorStore' }
     end
 
     context 'when category is :veterinary' do
       let(:category) { 'veterinary' }
 
-      it { is_expected.to eq 'AnimalShelter' }
+      it { is_expected.to eq 'VeterinaryCare' }
     end
 
     context 'when category is :dentist' do
@@ -121,13 +103,13 @@ RSpec.describe FindSchemaOrgType do
     context 'when category is :doctor' do
       let(:category) { 'doctor' }
 
-      it { is_expected.to eq 'MedicalBusiness' }
+      it { is_expected.to eq 'Physician' }
     end
 
     context 'when category is :optician' do
       let(:category) { 'optician' }
 
-      it { is_expected.to eq 'MedicalBusiness' }
+      it { is_expected.to eq 'Optician' }
     end
 
     context 'when category is :medical_supply' do
@@ -145,29 +127,23 @@ RSpec.describe FindSchemaOrgType do
     context 'when category is :beauty' do
       let(:category) { 'beauty' }
 
-      it { is_expected.to eq 'HealthAndBeautyBusiness' }
+      it { is_expected.to eq 'BeautySalon' }
     end
 
     context 'when category is :atm' do
       let(:category) { 'atm' }
 
-      it { is_expected.to eq 'FinancialService' }
+      it { is_expected.to eq 'AutomatedTeller' }
     end
 
     context 'when category is :bank' do
       let(:category) { 'bank' }
 
-      it { is_expected.to eq 'FinancialService' }
+      it { is_expected.to eq 'BankOrCreditUnion' }
     end
 
     context 'when category is :exchange' do
       let(:category) { 'exchange' }
-
-      it { is_expected.to eq 'FinancialService' }
-    end
-
-    context 'when category is :bureau_de_change' do
-      let(:category) { 'bureau_de_change' }
 
       it { is_expected.to eq 'FinancialService' }
     end
@@ -193,37 +169,31 @@ RSpec.describe FindSchemaOrgType do
     context 'when category is :guest_house' do
       let(:category) { 'guest_house' }
 
-      it { is_expected.to eq 'Hotel' }
+      it { is_expected.to eq 'BedAndBreakfast' }
     end
 
     context 'when category is :"bed and breakfast"' do
       let(:category) { 'bed and breakfast' }
 
-      it { is_expected.to eq 'Hotel' }
-    end
-
-    context 'when category is :hostel' do
-      let(:category) { 'hostel' }
-
-      it { is_expected.to eq 'Hotel' }
+      it { is_expected.to eq 'BedAndBreakfast' }
     end
 
     context 'when category is :motel' do
       let(:category) { 'motel' }
 
-      it { is_expected.to eq 'Hotel' }
+      it { is_expected.to eq 'Motel' }
     end
 
     context 'when category is :apartment' do
       let(:category) { 'apartment' }
 
-      it { is_expected.to eq 'Accommodation' }
+      it { is_expected.to eq 'VacationRental' }
     end
 
     context 'when category is :chalet' do
       let(:category) { 'chalet' }
 
-      it { is_expected.to eq 'Accommodation' }
+      it { is_expected.to eq 'VacationRental' }
     end
 
     context 'when category is :camp_site' do
@@ -256,12 +226,6 @@ RSpec.describe FindSchemaOrgType do
       it { is_expected.to eq 'AmusementPark' }
     end
 
-    context 'when category is :attraction' do
-      let(:category) { 'attraction' }
-
-      it { is_expected.to eq 'AmusementPark' }
-    end
-
     context 'when category is :car_repair' do
       let(:category) { 'car_repair' }
 
@@ -271,7 +235,7 @@ RSpec.describe FindSchemaOrgType do
     context 'when category is :car_parts' do
       let(:category) { 'car_parts' }
 
-      it { is_expected.to eq 'AutoRepair' }
+      it { is_expected.to eq 'AutoPartsStore' }
     end
 
     context 'when category is :car_rental' do
@@ -280,8 +244,8 @@ RSpec.describe FindSchemaOrgType do
       it { is_expected.to eq 'AutoRental' }
     end
 
-    context 'when category is :informatique' do
-      let(:category) { 'informatique' }
+    context 'when category is :it' do
+      let(:category) { 'it' }
 
       it { is_expected.to eq 'ComputerStore' }
     end
@@ -289,7 +253,7 @@ RSpec.describe FindSchemaOrgType do
     context 'when category is :hardware' do
       let(:category) { 'hardware' }
 
-      it { is_expected.to eq 'ComputerStore' }
+      it { is_expected.to eq 'HardwareStore' }
     end
 
     context 'when category is :computer' do
@@ -301,7 +265,7 @@ RSpec.describe FindSchemaOrgType do
     context 'when category is :electrician' do
       let(:category) { 'electrician' }
 
-      it { is_expected.to eq 'ElectronicsStore' }
+      it { is_expected.to eq 'Electrician' }
     end
 
     context 'when category is :electronics_repair' do
@@ -319,7 +283,7 @@ RSpec.describe FindSchemaOrgType do
     context 'when category is :video_games' do
       let(:category) { 'video_games' }
 
-      it { is_expected.to eq 'VideoGame' }
+      it { is_expected.to eq 'HobbyShop' }
     end
 
     context 'when category is :mobile_phone' do
@@ -337,13 +301,13 @@ RSpec.describe FindSchemaOrgType do
     context 'when category is :camera' do
       let(:category) { 'camera' }
 
-      it { is_expected.to eq 'LocalBusiness' }
+      it { is_expected.to eq 'ElectronicsStore' }
     end
 
     context 'when category is :photo' do
       let(:category) { 'photo' }
 
-      it { is_expected.to eq 'LocalBusiness' }
+      it { is_expected.to eq 'Store' }
     end
 
     context 'when category is :books' do
@@ -355,25 +319,25 @@ RSpec.describe FindSchemaOrgType do
     context 'when category is :library' do
       let(:category) { 'library' }
 
-      it { is_expected.to eq 'BookStore' }
+      it { is_expected.to eq 'Library' }
     end
 
     context 'when category is :kindergarten' do
       let(:category) { 'kindergarten' }
 
-      it { is_expected.to eq 'School' }
+      it { is_expected.to eq 'ChildCare' }
     end
 
     context 'when category is :dancing_school' do
       let(:category) { 'dancing_school' }
 
-      it { is_expected.to eq 'School' }
+      it { is_expected.to eq 'EducationalOrganization' }
     end
 
     context 'when category is :bag' do
       let(:category) { 'bag' }
 
-      it { is_expected.to eq 'LocalBusiness' }
+      it { is_expected.to eq 'Store' }
     end
 
     context 'when category is :bicycle_repair_station' do
@@ -385,7 +349,7 @@ RSpec.describe FindSchemaOrgType do
     context 'when category is :garden_centre' do
       let(:category) { 'garden_centre' }
 
-      it { is_expected.to eq 'Park' }
+      it { is_expected.to eq 'GardenStore' }
     end
 
     context 'when category is :clothes' do
@@ -412,8 +376,8 @@ RSpec.describe FindSchemaOrgType do
       it { is_expected.to eq 'FinancialService' }
     end
 
-    context 'when category is :10pin' do
-      let(:category) { '10pin' }
+    context 'when category is :bowling' do
+      let(:category) { 'bowling' }
 
       it { is_expected.to eq 'BowlingAlley' }
     end
@@ -442,8 +406,8 @@ RSpec.describe FindSchemaOrgType do
       it { is_expected.to eq 'Notary' }
     end
 
-    context 'when category is :alternative_media' do
-      let(:category) { 'alternative_media' }
+    context 'when category is :media' do
+      let(:category) { 'media' }
 
       it { is_expected.to eq 'NewsMediaOrganization' }
     end
@@ -454,10 +418,62 @@ RSpec.describe FindSchemaOrgType do
       it { is_expected.to eq 'Organization' }
     end
 
+    context 'when category is :beachvolleyball' do
+      let(:category) { 'beachvolleyball' }
+
+      it { is_expected.to eq 'SportsClub' }
+    end
+
+    context 'when category is :clothing (directory category)' do
+      let(:category) { 'clothing' }
+
+      it { is_expected.to eq 'ClothingStore' }
+    end
+
     context 'when category is unknown' do
       let(:category) { 'foobar' }
 
       it { is_expected.to eq 'LocalBusiness' }
+    end
+
+    context 'when category is nil' do
+      let(:category) { nil }
+
+      it { is_expected.to eq 'LocalBusiness' }
+    end
+  end
+
+  describe 'CATEGORIES_BY_TYPE' do
+    let(:categories) { described_class::CATEGORIES_BY_TYPE.values.flatten }
+    let(:directory_categories) { I18n.t('directories_categories', locale: :en).keys.map(&:to_s) }
+
+    it 'maps each category to a single type' do
+      duplicates = categories.tally.select { |_, count| count > 1 }
+
+      expect(duplicates.keys).to be_empty
+    end
+
+    it 'does not use merchant categories merged by ExtractCategory' do
+      merchant_categories = categories - directory_categories
+
+      expect(merchant_categories & ExtractCategory::CATEGORIES_BY_ALIAS.keys).to be_empty
+    end
+
+    it 'maps every merchant category with an icon' do
+      expect(MerchantIcon::CATEGORIES_BY_ICON.values.flatten - categories).to be_empty
+    end
+
+    it 'maps every translated merchant category' do
+      expect(I18n.t('categories', locale: :en).keys.map(&:to_s) - categories).to be_empty
+    end
+
+    it 'maps every directory category' do
+      expect(directory_categories - categories).to be_empty
+    end
+
+    it 'only contains strings', :aggregate_failures do
+      expect(described_class::CATEGORIES_BY_TYPE.keys).to all(be_a(String))
+      expect(described_class::CATEGORIES_BY_TYPE.values.flatten).to all(be_a(String))
     end
   end
 end

@@ -1,0 +1,880 @@
+# schema.org types assigned by `FindSchemaOrgType` to merchant and
+# directory categories, used as `@type` of their JSON-LD.
+#
+# Every known category is listed, including the ones kept as the generic
+# `LocalBusiness` type, so that a new category can be spotted. Types are
+# `LocalBusiness` or `Organization` subtypes, as the JSON-LD also holds
+# business properties (`paymentAccepted`, `currenciesAccepted`, ...).
+#
+# Merchant categories are the ones returned by `ExtractCategory`, so they
+# must not be one of the aliases of `category_aliases.yml`.
+#
+# type:
+#   - category
+
+AccountingService:
+  - accountant
+  - tax_advisor
+AdultEntertainment:
+  - stripclub
+AmusementPark:
+  - adventure_park
+  - amusement_ride
+  - bumper_car
+  - carousel
+  - haunted_house
+  - theme_park
+  - water_park
+AnimalShelter:
+  - animal_shelter
+ArtGallery:
+  - art
+  - arts_centre
+  - artwork
+  - gallery
+Attorney:
+  - lawyer
+AutoDealer:
+  - car
+  - caravan
+AutomatedTeller:
+  - atm
+AutomotiveBusiness:
+  - charging_station
+  - towing
+AutoPartsStore:
+  - car_parts
+  - motorcycle_parts
+AutoRental:
+  - car_rental
+AutoRepair:
+  - car_alarm
+  - car_repair
+  - car_service
+  - som_automotivo
+  - vehicle_inspection
+  - window_tinting
+AutoWash:
+  - car_wash
+Bakery:
+  - bakery
+  - chocolate
+  - confectionery
+  - pastry
+BankOrCreditUnion:
+  - bank
+BarOrPub:
+  - bar
+  - biergarten
+  - hookah_lounge
+  - pub
+BeautySalon:
+  - aesthetician
+  - beauty
+  - electrolysis
+  - estetica_avanzada
+BedAndBreakfast:
+  - bed and breakfast
+  - guest_house
+BikeStore:
+  - bicycle
+  - bicycle_repair_station
+BookStore:
+  - books
+BowlingAlley:
+  - bowling
+Brewery:
+  - brewery
+  - cider_mill
+CafeOrCoffeeShop:
+  - cafe
+  - tea
+Campground:
+  - camp_site
+  - caravan_site
+  - trailer_park
+Casino:
+  - adult_gaming_centre
+  - casino
+ChildCare:
+  - childcare
+  - kindergarten
+ClothingStore:
+  - clothes
+  - clothing
+  - fashion_accessories
+  - military_surplus
+CollegeOrUniversity:
+  - college
+  - university
+ComputerStore:
+  - computer
+  - computer_repair
+  - it
+ConvenienceStore:
+  - kiosk
+DaySpa:
+  - dark_therapy
+  - floatation_therapy
+  - health_and_wellness
+  - hydrotherapy
+  - massage
+  - reflexology
+  - reiki
+  - sauna
+  - spa
+  - wellness_centre
+Dentist:
+  - dental_oral_maxillo_facial_surgery
+  - dental_technician
+  - dentist
+  - digital_dentistry
+  - endodontia
+  - implantology
+  - orthodontics
+  - protesi
+  - stomatology
+DepartmentStore:
+  - department_store
+Dermatology:
+  - dermatology
+DietNutrition:
+  - nutrition_counselling
+  - weight_loss
+Distillery:
+  - distillery
+DryCleaningOrLaundry:
+  - dry_cleaning
+  - laundry
+EducationalOrganization:
+  - bitcoin_education
+  - dancing_school
+  - driving_school
+  - flight_school
+  - language_school
+  - music_school
+  - sport_school
+  - surf_school
+  - training
+  - tutoring
+Electrician:
+  - electrician
+ElectronicsStore:
+  - appliance
+  - camera
+  - drone_spares_sales_service
+  - electrical
+  - electrics
+  - electronic
+  - electronics
+  - electronics_repair
+  - hifi
+  - radiotechnics
+EmploymentAgency:
+  - employment_agency
+EntertainmentBusiness:
+  - amusement_arcade
+  - aquarium
+  - axe_throwing
+  - escape_game
+  - indoor_play
+  - karaoke_box
+  - karting
+  - laser_tag
+  - museum
+  - paintball
+  - rage_room
+  - science_centre
+  - theatre
+  - trampoline_park
+  - zoo
+ExerciseGym:
+  - bodybuilding
+  - calisthenics
+  - crossfit
+  - fitness
+  - personal_trainer
+  - street_workout
+  - weightlifting
+FastFoodRestaurant:
+  - fast_food
+  - snack
+  - street_vendor
+FinancialService:
+  - bitcoin
+  - bitcoin_exchange
+  - exchange
+  - financial_advisor
+  - gold_buyer
+  - loan
+  - money_lender
+  - money_transfer
+  - payment_centre
+  - payment_terminal
+Florist:
+  - florist
+FoodEstablishment:
+  - caterer
+  - food
+FurnitureStore:
+  - bed
+  - furniture
+  - garden_furniture
+GardenStore:
+  - garden
+  - garden_centre
+  - garden_machinery
+  - hochbeete
+GasStation:
+  - fuel
+GeneralContractor:
+  - builder
+  - carpet_layer
+  - concrete polishing
+  - construction_company
+  - contractor
+  - excavation
+  - floorer
+  - glaziery
+  - metal_construction
+  - parquet_layer
+  - plasterer
+  - pool_builder
+  - stonemason
+  - tiler
+  - water_well_drilling
+  - window_construction
+Geriatric:
+  - geriatrics
+GolfCourse:
+  - disc_golf
+  - golf
+GovernmentOffice:
+  - government
+GroceryStore:
+  - beverages
+  - butcher
+  - cheese
+  - country_store
+  - dairy
+  - deli
+  - eggs
+  - farm
+  - frozen_food
+  - fruit
+  - greengrocer
+  - grocery
+  - health_food
+  - honey
+  - nuts
+  - pasta
+  - rice
+  - seafood
+  - spices
+  - supermarket
+Gynecologic:
+  - gynaecology
+  - womens_health
+HairSalon:
+  - barber
+  - hairdresser
+HardwareStore:
+  - building_materials
+  - doityourself
+  - hardware
+  - industrial_supplies
+  - safety_equipment
+  - tiles
+  - tools
+HealthAndBeautyBusiness:
+  - health
+  - medicina_estetica
+HealthClub:
+  - pilates
+  - yoga
+HobbyShop:
+  - anime
+  - collector
+  - hobby
+  - magic
+  - rc_car
+  - video_games
+HomeAndConstructionBusiness:
+  - aborist
+  - arborist
+  - blacksmith
+  - building
+  - cabinet_maker
+  - carpenter
+  - chimney_sweeper
+  - doors
+  - fence_maker
+  - fireplace
+  - flooring
+  - gardener
+  - groundskeeping
+  - handyman
+  - installation_service
+  - insulation
+  - joiner
+  - metal_works
+  - pest_control
+  - pool_maintenance
+  - shutter
+  - solar_panels
+  - stairs
+  - treecare_service
+  - welder
+  - woodworker
+HomeGoodsStore:
+  - bathroom_furnishing
+  - candles
+  - carpet
+  - cleaning_supplies
+  - curtain
+  - household_linen
+  - houseware
+  - interior_decoration
+  - kitchen
+  - lighting
+  - vacuum_cleaner
+  - Wall Paper
+  - window_blind
+Hospital:
+  - hospital
+Hostel:
+  - alpine_hut
+Hotel:
+  - hotel
+  - love_hotel
+HousePainter:
+  - painter
+HVACBusiness:
+  - air_filtration
+  - hvac
+IceCreamShop:
+  - dessert
+  - ice_cream
+InsuranceAgency:
+  - insurance
+  - plano_de_saúde
+InternetCafe:
+  - internet_cafe
+JewelryStore:
+  - earrings
+  - goldsmith
+  - jewelry
+  - lapidary
+  - watches
+LegalService:
+  - bail_bond_agent
+Library:
+  - library
+LiquorStore:
+  - alcohol
+  - wine
+LocalBusiness:
+  - aerodrome
+  - aerospace
+  - agrarian
+  - animal
+  - animal_boarding
+  - animal_breeding
+  - animal_protraits
+  - anonymous
+  - artist
+  - atelier
+  - beekeeper
+  - bicycle_rental
+  - bitcoin_community_house
+  - boatbuilder
+  - boat_rental
+  - boat_repair
+  - bus_station
+  - candlemaker
+  - canoe_hire
+  - car_pooling
+  - ceramics
+  - classified_ads
+  - clockmaker
+  - clothes_mending
+  - community_centre
+  - courier
+  - coworking_space
+  - craft
+  - creative
+  - dog
+  - dog_park
+  - dressmaker
+  - drinking_water
+  - embroiderer
+  - energy
+  - engraver
+  - equipment_rental
+  - events_venue
+  - exhibition_centre
+  - funeral_directors
+  - gas
+  - glassblower
+  - hackerspace
+  - handicraft
+  - hangar
+  - logistics
+  - luggage_locker
+  - marina
+  - miller
+  - motorcycle_rental
+  - nature_reserve
+  - occupational_safety
+  - oil
+  - oil_mill
+  - other
+  - outpost
+  - parcel_locker
+  - park
+  - parking
+  - pet_grooming
+  - pet_training
+  - photo_booth
+  - piano_tuner
+  - place_of_worship
+  - post_depot
+  - pottery
+  - printmaker
+  - psychic
+  - pyrography
+  - reception_desk
+  - religion
+  - rental
+  - repair
+  - restoration
+  - runway
+  - sailmaker
+  - sanitation
+  - saw_sharpening
+  - scrap_metal_art
+  - sculptor
+  - sewing
+  - sharpening
+  - shelter
+  - shipping
+  - shoemaker
+  - shoe_repair
+  - shoe_shine
+  - social_facility
+  - tailor
+  - taxi
+  - textile_manufacturer
+  - tool_hire
+  - transport
+  - vending_machine
+  - watchmaker
+  - water
+  - water_utility
+  - wood
+  - workshop
+  - writer
+  - "yes"
+Locksmith:
+  - key_cutter
+  - locksmith
+LodgingBusiness:
+  - student_accommodation
+MedicalBusiness:
+  - acupuncture
+  - alternative
+  - applied_kinesiology
+  - audiologist
+  - ayurveda
+  - b12_injection
+  - behavior
+  - bioresonanz
+  - body
+  - body_therapy
+  - child_&_adolescent_therapy
+  - colonics
+  - counselling
+  - depth
+  - fertility
+  - ginnastica_posturale
+  - healer
+  - healthy_movement
+  - hearing_aids
+  - homeopathy
+  - hospice
+  - humanistic
+  - hypnosis
+  - iridology
+  - magnetic_therapy
+  - magnetizer
+  - medical_supply
+  - medicina_integrativa
+  - natural_health_advice
+  - naturopathy
+  - neuropsychotherapist
+  - psychology
+  - psychotherapist
+  - relationship_therapist
+  - sexology
+  - sophrologist
+  - speech_therapist
+  - systemic
+  - therapist
+  - traditional_chinese_medicine
+MedicalClinic:
+  - clinic
+  - clinical_pathology
+  - clínica_médica_de_exames
+  - laboratory
+  - radiology
+  - ultrasound
+Midwifery:
+  - midwife
+MobilePhoneStore:
+  - mobile_phone
+  - mobile_phone_accessories
+  - telecommunication
+Motel:
+  - motel
+MotorcycleDealer:
+  - electric_scooters
+  - motorcycle
+  - scooter
+MotorcycleRepair:
+  - motorcycle_repair
+MovieRentalStore:
+  - video
+MovieTheater:
+  - cinema
+MovingCompany:
+  - moving_company
+MusicStore:
+  - luthier
+  - music
+NailSalon:
+  - nail_salon
+NewsMediaOrganization:
+  - media
+NGO:
+  - foundation
+  - ngo
+NightClub:
+  - dance
+  - nightclub
+Notary:
+  - notary
+Nursing:
+  - nurse
+OfficeEquipmentStore:
+  - cartridges
+  - stationery
+Oncologic:
+  - oncology
+OnlineStore:
+  - online_store
+Optician:
+  - optician
+Optometric:
+  - ophthalmology
+  - optometry
+Organization:
+  - association
+Otolaryngologic:
+  - otolaryngology
+PawnShop:
+  - pawnbroker
+Pediatric:
+  - paediatrics
+PetStore:
+  - pet
+Pharmacy:
+  - apothecary
+  - chemist
+  - pharmacology
+  - pharmacy
+  - veterinary_pharmacy
+Physician:
+  - anaesthetics
+  - cardiology
+  - doctor
+  - endocrinology
+  - especialista_em_dor
+  - gastroenterology
+  - haematology
+  - intensive
+  - internal
+  - neurology
+  - neurosurgery
+  - orthopaedics
+  - physiatry
+  - physician
+  - proctology
+  - pulmonology
+  - sports_medicine
+  - surgery
+  - transplant
+  - tratamento_do_ronco
+  - urology
+Physiotherapy:
+  - chiropractic
+  - craniosacral_therapy
+  - kinesitherapy
+  - manual_therapy
+  - occupational_therapist
+  - osteopathy
+  - physiotherapy
+  - podiatry
+  - rehabilitation
+  - rolfing
+  - sports_rehabilitation
+PlasticSurgery:
+  - plastic_surgery
+Plumber:
+  - plumber
+  - water_filter
+PoliticalParty:
+  - political_party
+PostOffice:
+  - post_office
+ProfessionalService:
+  - 3d_printing
+  - advertising_agency
+  - agency
+  - architect
+  - audiovisual_production
+  - business_center
+  - business_headquarters
+  - carpet_cleaner
+  - cleaning
+  - coach
+  - coaching
+  - company
+  - consulting
+  - copyshop
+  - corporate_cleaning
+  - cyber
+  - data_recovery
+  - desenvolvimento_de_sistemas_e_soluções
+  - designer
+  - engineer
+  - event_planner
+  - geodesist
+  - industrial_design
+  - interior_designer
+  - IT Security Services
+  - leadership_coaching
+  - marketing
+  - mentalcoach
+  - modelling
+  - office
+  - personal_service
+  - photographer
+  - photographic_laboratory
+  - printing
+  - private_investigator
+  - produção_de_conteúdo_e_tecnologia
+  - publisher
+  - representenção_de_vendas_de_colchoẽs
+  - security
+  - services
+  - servicios
+  - signmaker
+  - software_company
+  - studio
+  - studio_tecnico
+  - surveyor
+  - translator
+  - virtual_assistant_office
+  - web_design
+  - wedding_planner
+Psychiatric:
+  - psychiatry
+PublicHealth:
+  - vaccination
+PublicSwimmingPool:
+  - swimming_pool
+RealEstateAgent:
+  - estate_agent
+  - property_management
+  - real_estate
+RecyclingCenter:
+  - recycling
+ResearchOrganization:
+  - biology
+  - research
+Resort:
+  - beach_resort
+  - resort
+Restaurant:
+  - comidas_da_regiao
+  - food_court
+  - restaurant
+RoofingContractor:
+  - roofer
+School:
+  - prep_school
+  - school
+SelfStorage:
+  - storage_rental
+ShoeStore:
+  - shoes
+ShoppingCenter:
+  - mall
+SkiResort:
+  - skiing
+SportingGoodsStore:
+  - fishing
+  - gun
+  - hunting
+  - outdoor
+  - skate_shop
+  - sporting_goods_store
+  - surfboards_shaper_and_repair
+  - weapons
+SportsActivityLocation:
+  - sports_centre
+  - sports_hall
+  - track
+SportsClub:
+  - archery
+  - baseball
+  - beachvolleyball
+  - billiards
+  - boules
+  - bowls
+  - boxing
+  - bubble_soccer
+  - canoe
+  - canyoning
+  - capoeira
+  - chess
+  - climbing
+  - climbing_adventure
+  - dive_centre
+  - dojo
+  - e-foil_experience
+  - equestrian
+  - fencing
+  - football
+  - free_flying
+  - futsal
+  - gymnastics
+  - horse_riding
+  - ice_hockey
+  - jiu-jitsu
+  - karate
+  - kickboxing
+  - marcha_nórdica
+  - martial_arts
+  - miniature_golf
+  - muay_thai
+  - multi
+  - parachuting
+  - parkour
+  - roller_skating
+  - running
+  - sailing
+  - scuba_diving
+  - shooting
+  - skydiving
+  - softball
+  - sports
+  - surf
+  - table_tennis
+  - water_sports
+  - windsurfing
+Store:
+  - 3D_printing_materials
+  - agricultural_engines
+  - antiques
+  - baby_goods
+  - backup_seguro_e_resistente_para_criptomoedas.
+  - bag
+  - balloon
+  - beauty_supply
+  - boat
+  - brewing_supplies
+  - cannabis
+  - catalogue
+  - charity
+  - christmas
+  - concept store
+  - conceptstore
+  - cosmetics
+  - crystal
+  - discount
+  - duty_free
+  - e-cigarette
+  - erotic
+  - esoteric
+  - event_equipment
+  - fabric
+  - frame
+  - general_trade
+  - gift
+  - growshop
+  - hairdresser_supply
+  - headshop
+  - herbalist
+  - home_shop
+  - Hospitality Supplies
+  - incense
+  - leather
+  - lottery
+  - newsagent
+  - newspaper
+  - nutrition_supplements
+  - party
+  - perfumery
+  - photo
+  - physical_bitcion_private_keys
+  - precious_metals
+  - pyrotechnics
+  - reseller
+  - retail
+  - saddler
+  - second_hand
+  - second_hand_cd_sales
+  - shop
+  - signs
+  - store
+  - substance_analysis_kits
+  - ticket
+  - tobacco
+  - trade
+  - trophy
+  - variety_store
+  - wigs
+TattooParlor:
+  - piercing
+  - tattoo
+TennisComplex:
+  - padel
+  - pickleball
+  - squash
+  - tennis
+TireShop:
+  - tyres
+TouristInformationCenter:
+  - information
+ToyStore:
+  - games
+  - model
+  - toys
+TravelAgency:
+  - guide
+  - tourism
+  - tours
+  - travel
+  - travel_agency
+VacationRental:
+  - apartment
+  - chalet
+VeterinaryCare:
+  - fisioterapia_animal
+  - veterinary
+WholesaleStore:
+  - wholesale
+Winery:
+  - vine
+  - winery
