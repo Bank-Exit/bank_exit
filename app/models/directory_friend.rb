@@ -1,6 +1,7 @@
 class DirectoryFriend
   include ActiveModel::Model
   include ActiveModel::Attributes
+  include YamlLoadable
 
   attribute :name, :string
   attribute :link, :string
@@ -12,7 +13,7 @@ class DirectoryFriend
   validates :link, presence: true
 
   def self.all
-    data = YAML.load_file('db/yaml/directory_friends.yml')
+    data = load_yaml('db/yaml/directory_friends.yml')
 
     data.map do |row|
       model = new(row)

@@ -3,6 +3,7 @@
 class Glossary
   include ActiveModel::Model
   include ActiveModel::Attributes
+  include YamlLoadable
 
   attribute :letter, :string
   attribute :acronym, :string
@@ -12,9 +13,9 @@ class Glossary
 
   def self.load_from_yaml_file
     yaml_data = begin
-      YAML.load_file("db/yaml/#{I18n.locale}/glossaries.#{I18n.locale}.yml")
+      load_yaml("db/yaml/#{I18n.locale}/glossaries.#{I18n.locale}.yml")
     rescue StandardError
-      YAML.load_file("db/yaml/#{I18n.default_locale}/glossaries.#{I18n.default_locale}.yml")
+      load_yaml("db/yaml/#{I18n.default_locale}/glossaries.#{I18n.default_locale}.yml")
     end
 
     terms = []

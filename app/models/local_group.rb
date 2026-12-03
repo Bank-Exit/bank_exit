@@ -2,11 +2,12 @@
 # to interact more elegantly with local groups data.
 class LocalGroup
   include ActiveModel::Model
+  include YamlLoadable
 
   attr_accessor :name, :link, :countries
 
   def self.all
-    data = YAML.load_file('db/yaml/local_groups.yml')
+    data = load_yaml('db/yaml/local_groups.yml')
 
     data.map { |row| new(row) }
   end

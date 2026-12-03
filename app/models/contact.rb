@@ -3,6 +3,7 @@
 class Contact
   include ActiveModel::Model
   include ActiveModel::Attributes
+  include YamlLoadable
 
   attribute :identifier, :string
   attribute :title, :string
@@ -16,7 +17,7 @@ class Contact
   attr_accessor :links
 
   def self.all
-    data = YAML.load_file('db/yaml/contacts.yml')
+    data = load_yaml('db/yaml/contacts.yml')
 
     data.map { |row| new(row).decorate }
   end
