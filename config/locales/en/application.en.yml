@@ -22,15 +22,20 @@ en:
       access_map: Access the map
       skip_to_content: Skip to content
       main_navigation: Main navigation
+      menu: Menu
 
     search:
       to_navigate: to navigate,
       to_close_modal: to close
 
     theme_switcher:
+      title: Theme
       switch_to_light: Switch to light mode
       switch_to_dark: Switch to dark mode
       switch_to_auto: Switch to system theme
+
+    breadcrumb:
+      label: Breadcrumb
 
     contacts:
       title: Networks and contacts

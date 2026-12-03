@@ -22,15 +22,20 @@ de:
       access_map: Auf die Karte zugreifen
       skip_to_content: Zum Inhalt springen
       main_navigation: Hauptnavigation
+      menu: Menü
 
     search:
       to_navigate: zum Navigieren,
       to_close_modal: zum Schließen
 
     theme_switcher:
+      title: Design
       switch_to_light: In den hellen Modus wechseln
       switch_to_dark: In den dunklen Modus wechseln
       switch_to_auto: Zum Systemdesign wechseln
+
+    breadcrumb:
+      label: Brotkrumennavigation
 
     contacts:
       title: Netzwerke und Kontakte

@@ -54,6 +54,16 @@ RSpec.describe 'Welcome' do
     it { expect(page.at_css('nav[aria-label="Main navigation"] #main_menu')).to be_present }
   end
 
+  describe 'translated accessible names' do
+    subject! { get '/fr' }
+
+    let(:page) { response.parsed_body }
+
+    it { expect(page.at_css('button[commandfor="search_modal"]')['aria-label']).to eq('Rechercher') }
+    it { expect(page.at_css('button[popovertarget="main_menu"]')['aria-label']).to eq('Menu') }
+    it { expect(page.at_css('[role="radiogroup"]')['aria-label']).to eq('Thème') }
+  end
+
   describe 'theme switcher' do
     subject! { get '/en' }
 

@@ -1,7 +1,7 @@
 <% if defined?(breadcrumbs) && breadcrumbs.count > 1 %>
   <%# locals: (size: nil) %>
   <nav
-    aria-label="Breadcrumb"
+    aria-label="<%= t('.label') %>"
     class="breadcrumbs w-full print:hidden! <%= size %>"
     id="breadcrumb"
   >

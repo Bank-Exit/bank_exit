@@ -352,7 +352,7 @@ background_header = "bg-base-100/90 shadow-sm backdrop-blur" %>
     <div class="navbar-end gap-1 md:gap-3">
       <div class="flex items-center gap-0.5">
         <button
-          aria-label="Search"
+          aria-label="<%= t('search') %>"
           class="btn btn-ghost btn-circle"
           data-controller="hotkey"
           data-action="keydown.ctrl+k@document->hotkey#click"
@@ -372,7 +372,7 @@ background_header = "bg-base-100/90 shadow-sm backdrop-blur" %>
       <% end %>
 
       <button
-        aria-label="Menu"
+        aria-label="<%= t('.menu') %>"
         class="btn btn-square btn-soft lg:hidden"
         popovertarget="main_menu"
       >

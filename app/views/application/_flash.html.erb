@@ -34,7 +34,7 @@ end %>
   <% unless disappear %>
     <button
       class="<%= class_names(['btn btn-xs btn-square', close_button_classes]) %>"
-      aria-label="Close"
+      aria-label="<%= t('close') %>"
       data-action="click->removals#forceRemove"
     >
       <%= lucide_icon 'x' %>

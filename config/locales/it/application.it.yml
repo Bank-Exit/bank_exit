@@ -22,15 +22,20 @@ it:
       access_map: Accedere alla mappa
       skip_to_content: Vai al contenuto
       main_navigation: Navigazione principale
+      menu: Menu
 
     search:
       to_navigate: per navigare,
       to_close_modal: per chiudere
 
     theme_switcher:
+      title: Tema
       switch_to_light: Passa alla modalità chiara
       switch_to_dark: Passa alla modalità scura
       switch_to_auto: Passa al tema di sistema
+
+    breadcrumb:
+      label: Percorso di navigazione
 
     contacts:
       title: Reti e contatti

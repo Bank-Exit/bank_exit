@@ -22,15 +22,20 @@ es:
       access_map: Acceder al mapa
       skip_to_content: Ir al contenido
       main_navigation: Navegación principal
+      menu: Menú
 
     search:
       to_navigate: para navegar,
       to_close_modal: para cerrar
 
     theme_switcher:
+      title: Tema
       switch_to_light: Cambiar al tema claro
       switch_to_dark: Cambiar al tema oscuro
       switch_to_auto: Cambiar al tema del sistema
+
+    breadcrumb:
+      label: Ruta de navegación
 
     contacts:
       title: Redes y contactos

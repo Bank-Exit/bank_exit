@@ -22,15 +22,20 @@ fr:
       access_map: Accéder à la carte
       skip_to_content: Aller au contenu
       main_navigation: Navigation principale
+      menu: Menu
 
     search:
       to_navigate: pour naviguer,
       to_close_modal: pour fermer
 
     theme_switcher:
+      title: Thème
       switch_to_light: Basculer sur le thème clair
       switch_to_dark: Basculer sur le thème sombre
       switch_to_auto: Basculer sur le thème système
+
+    breadcrumb:
+      label: Fil d'Ariane
 
     contacts:
       title: Réseaux et contacts
