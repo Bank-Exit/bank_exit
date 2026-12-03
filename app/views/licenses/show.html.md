@@ -162,3 +162,9 @@ b. Dans la mesure du possible, si une clause de la présente Licence publique es
 c. Aucun terme ni aucune condition de la présente Licence publique ne sera écarté(e) et aucune violation ne sera admise sans l'accord exprès du Donneur de licence.
 
 d. Aucun terme ni aucune condition de la présente Licence publique ne constitue ou ne peut être interprété(e) comme une limitation ou une renonciation à un quelconque privilège ou à une immunité s'appliquant au Donneur de licence ou à Vous, y compris lorsque celles-ci émanent d'une procédure légale, quel(le) qu'en soit le système juridique concerné ou l'autorité compétente.
+
+---
+
+## Crédits
+
+Les drapeaux des pays et des langues sont affichés avec la police [Twemoji Country Flags](https://github.com/talkjs/country-flag-emoji-polyfill), dont les dessins proviennent de [Twemoji](https://github.com/jdecked/twemoji). Ces dessins sont mis à disposition sous licence [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/).

@@ -5,6 +5,7 @@
 @plugin "@tailwindcss/typography";
 
 /* Base: native HTML elements */
+@import "./base/fonts.css";
 @import "./base/elements.css";
 @import "./base/links.css";
 @import "./base/print.css";
@@ -31,6 +32,10 @@
 
 @theme {
     --breakpoint-xs: 35rem;
+
+    /* Tailwind default stack, with the country flags first (see `base/fonts.css`). */
+    --font-sans: "Twemoji Country Flags", ui-sans-serif, system-ui, sans-serif,
+        "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
     --map-road-color: #3388ff;
 
     /* Generates `bg-bitcoin`, `text-bitcoin`, `border-bitcoin`, ... */
