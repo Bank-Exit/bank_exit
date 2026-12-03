@@ -14,7 +14,7 @@ class Glossary
   def self.load_from_yaml_file
     yaml_data = begin
       load_yaml("db/yaml/#{I18n.locale}/glossaries.#{I18n.locale}.yml")
-    rescue StandardError
+    rescue Errno::ENOENT # No glossary for this locale
       load_yaml("db/yaml/#{I18n.default_locale}/glossaries.#{I18n.default_locale}.yml")
     end
 
