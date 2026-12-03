@@ -13,7 +13,6 @@ class Contact
   attribute :pgp_key_fingerprint, :string
   attribute :color_hex, :string
 
-  attr_reader :contact
   attr_accessor :links
 
   def self.all

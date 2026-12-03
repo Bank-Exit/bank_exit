@@ -1,8 +1,6 @@
 module Findable
   extend ActiveSupport::Concern
 
-  SANITIZER = Rails::HTML5::SafeListSanitizer.new
-
   included do
     attribute :missing_content_for_locale, :boolean, default: false
   end
