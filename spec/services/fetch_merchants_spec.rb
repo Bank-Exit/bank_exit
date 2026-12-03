@@ -19,6 +19,25 @@ RSpec.describe FetchMerchants do
   describe '[Overpass API]' do
     let(:merchant_sync_step) { merchant_sync.merchant_sync_steps.overpass_api.first }
 
+    # Retry without waiting.
+    before do
+      allow(Retry).to receive(:on).and_wrap_original do |original, *errors, **options, &block|
+        original.call(*errors, **options, waiting_time: 0, &block)
+      end
+    end
+
+    context 'when Overpass is at capacity then answers' do
+      before do
+        stub_request(:get, /overpass-api.de/)
+          .to_return(status: 502).then
+          .to_return_json(body: File.read('spec/fixtures/files/overpass_api_response.json'))
+        call
+      end
+
+      it { expect(merchant_sync_step.status).to eq 'success' }
+      it { expect(Merchant.count).to eq 3 }
+    end
+
     context 'when error' do
       before { stub_overpass_request_failure }
 

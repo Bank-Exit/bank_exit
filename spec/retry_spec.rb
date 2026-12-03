@@ -1,8 +1,17 @@
 require 'spec_helper'
+require 'retry'
 
 # rubocop:disable-next Lint/SuppressedException
 RSpec.describe Retry do
   describe '.on' do
+    it 'tries 5 times, waiting 15 s before the first retry by default' do
+      allow(described_class).to receive(:new).and_call_original
+
+      described_class.on(StandardError) { nil }
+
+      expect(described_class).to have_received(:new).with([StandardError], times: 5, waiting_time: 15)
+    end
+
     context 'when no exception happens' do
       it 'runs' do
         retries = 0
@@ -52,6 +61,30 @@ RSpec.describe Retry do
         end
           .to raise_error 'Raising number 2'
       end
+    end
+  end
+
+  describe '#run' do
+    let(:instance) { described_class.new(StandardError, times: 4, waiting_time: 10) }
+    let(:waiting_times) { [] }
+
+    before do
+      allow(instance).to receive(:sleep) { waiting_times << it }
+      allow(instance).to receive(:rand).and_return(0.5) # No jitter
+
+      begin
+        instance.run { raise 'Error' }
+      rescue RuntimeError
+        # Raised after the last attempt
+      end
+    end
+
+    it 'doubles the waiting time after each retry' do
+      expect(waiting_times).to match [
+        be_within(0.01).of(10),
+        be_within(0.01).of(20),
+        be_within(0.01).of(40)
+      ]
     end
   end
 end
