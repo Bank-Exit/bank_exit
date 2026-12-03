@@ -36,7 +36,7 @@ class MapsController < PublicController
   # @route GET /en/map/:zoom/:lat/:lon {locale: "en"} (pretty_map_en)
   # @route GET /map/:zoom/:lat/:lon
   def index
-    session[:map_referer_url] = clean_url(request.url)
+    session[:map_referer_url] = url_without_blank_params(request.url)
     session[:include_atms] = map_params[:include_atms] == '1' if request.format.turbo_stream?
 
     @pagy, page_ids = pagy(:offset, merchant_ids, limit: 32)

@@ -108,6 +108,14 @@ RSpec.describe 'Maps' do
     end
   end
 
+  describe '[referer URL]' do
+    subject! { get '/en/map/6/123.45/-678.90?search=&country=IT' }
+
+    it 'remembers the map URL without its blank params' do
+      expect(session[:map_referer_url]).to end_with '/en/map/6/123.45/-678.90?country=IT'
+    end
+  end
+
   describe 'GET /map/merchants' do
     subject(:action) { get '/map/merchants.gpx', params: params }
 
