@@ -33,7 +33,7 @@ module Admin
       merchants = if show_deleted?
                     merchants.deleted.reorder(deleted_at: :desc)
                   else
-                    merchants.reorder(updated_at: :desc)
+                    merchants.available.reorder(updated_at: :desc)
                   end
 
       @merchant_sync = MerchantSync.sync.last

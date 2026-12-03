@@ -23,6 +23,31 @@ RSpec.describe 'Admin::Merchants' do
       include_context 'without login'
       it_behaves_like 'access unauthenticated'
     end
+
+    describe '[deleted merchants]' do
+      include_context 'with user role', :admin
+
+      before do
+        create :merchant, name: 'Available shop'
+        create :merchant, :deleted, name: 'Deleted shop'
+
+        get '/admin/merchants', params: params
+      end
+
+      context 'without show_deleted' do
+        let(:params) { {} }
+
+        it { expect(response.body).to include('Available shop') }
+        it { expect(response.body).not_to include('Deleted shop') }
+      end
+
+      context 'with show_deleted=true' do
+        let(:params) { { show_deleted: true } }
+
+        it { expect(response.body).to include('Deleted shop') }
+        it { expect(response.body).not_to include('Available shop') }
+      end
+    end
   end
 
   describe 'GET /admin/merchants/:id' do
