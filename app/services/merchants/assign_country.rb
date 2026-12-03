@@ -1,5 +1,13 @@
 module Merchants
   class AssignCountry < ApplicationService
+    # Islands, municipalities and territories that Geocoder attaches to
+    # another country, by the country name it returns.
+    COUNTRY_CODES_BY_NAME = {
+      'Aruba' => 'AW',
+      'Curacao' => 'CW',
+      'Sint Maarten' => 'SX'
+    }.freeze
+
     attr_reader :payload_countries
 
     def initialize(initial_scope = nil)
@@ -29,12 +37,7 @@ module Merchants
           # instead of the main country
           country_code = handle_country_state(result.state) || country_code
 
-          # Extra patching for islands, municipalities
-          # and territories not properly handled by
-          # Geocoder
-          country_code = 'AW' if country == 'Aruba'
-          country_code = 'CW' if country == 'Curacao'
-          country_code = 'SX' if country == 'Sint Maarten'
+          country_code = COUNTRY_CODES_BY_NAME.fetch(country, country_code)
           # Bonaire, Sint Eustatius and Saba
           country_code = 'BQ' if result.data.dig('address', 'ISO3166-2-lvl8')&.starts_with?('BQ-')
 
