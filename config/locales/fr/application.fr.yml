@@ -20,6 +20,8 @@ fr:
       contact: Contact
       pros: Pros
       access_map: Accéder à la carte
+      skip_to_content: Aller au contenu
+      main_navigation: Navigation principale
 
     search:
       to_navigate: pour naviguer,

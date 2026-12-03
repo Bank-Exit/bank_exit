@@ -55,7 +55,12 @@
 
     <%= render "application/search" %>
 
-    <main class="<%= class_names("pt-16": !current_page?(root_path)) %>">
+    <%# Focusable so that the skip link moves the focus to the content. %>
+    <main
+      id="main"
+      class="<%= class_names("pt-16": !current_page?(root_path)) %>"
+      tabindex="-1"
+    >
       <%= yield %>
     </main>
 

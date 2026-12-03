@@ -20,6 +20,8 @@ it:
       contact: Contatto
       pros: Professionisti
       access_map: Accedere alla mappa
+      skip_to_content: Vai al contenuto
+      main_navigation: Navigazione principale
 
     search:
       to_navigate: per navigare,

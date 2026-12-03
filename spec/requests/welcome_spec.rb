@@ -41,6 +41,19 @@ RSpec.describe 'Welcome' do
     end
   end
 
+  describe 'skip link' do
+    subject! { get '/en' }
+
+    let(:page) { response.parsed_body }
+
+    it 'links to the main content' do
+      expect(page.at_css('a[href="#main"]').text.strip).to eq('Skip to content')
+    end
+
+    it { expect(page.at_css('main#main')).to be_present }
+    it { expect(page.at_css('nav[aria-label="Main navigation"] #main_menu')).to be_present }
+  end
+
   describe 'theme switcher' do
     subject! { get '/en' }
 

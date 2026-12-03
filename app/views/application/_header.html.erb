@@ -17,6 +17,22 @@ root_menu_active_class = "lg:bg-base-300 lg:rounded-md"
 
 background_header = "bg-base-100/90 shadow-sm backdrop-blur" %>
 
+<%#
+  Off-screen until focused, so that keyboard users can skip the menu.
+  Turbo is disabled so that the browser follows the anchor and moves the
+  focus, instead of visiting the page again.
+%>
+<a
+  class="
+    btn btn-primary fixed top-2 left-2 z-100 -translate-y-[200%] focus:translate-y-0
+    motion-safe:transition-transform print:hidden
+  "
+  data-turbo="false"
+  href="#main"
+>
+  <%= t('.skip_to_content') %>
+</a>
+
 <header
   class="
     <%= class_names(
@@ -49,7 +65,7 @@ background_header = "bg-base-100/90 shadow-sm backdrop-blur" %>
       <% end %>
     </div>
 
-    <div class="navbar-center">
+    <nav class="navbar-center" aria-label="<%= t('.main_navigation') %>">
       <div
         class="megamenu max-lg:megamenu-vertical lg:gap-2"
         id="main_menu"
@@ -331,7 +347,7 @@ background_header = "bg-base-100/90 shadow-sm backdrop-blur" %>
           </div>
         </div>
       </div>
-    </div>
+    </nav>
 
     <div class="navbar-end gap-1 md:gap-3">
       <div class="flex items-center gap-0.5">
