@@ -100,7 +100,7 @@ export default class MapController extends MapBaseController {
   }
 
   toggleFitBounds({ detail: { checked } }) {
-    if (checked && this.bounds.isValid()) {
+    if (checked && this.bounds?.isValid()) {
       this.map.fitBounds(this.bounds, { maxZoom: 14 });
     }
   }
