@@ -1,4 +1,4 @@
-<%# locals: (text:, position: nil, mode: nil, lucide_ikon: nil) %>
+<%# locals: (text:, position: nil, mode: nil, lucide_ikon: nil, focusable: true) %>
 
 <%
   # Full class names are listed so that Tailwind can detect them.
@@ -20,13 +20,24 @@
     error: "tooltip-error"
   }[mode&.to_sym]
 
-  icon = lucide_ikon.presence || "info"
+  icon = lucide_icon(lucide_ikon.presence || "info", class: 'text-base-content/70 w-5 h-5 cursor-pointer')
+  content_id = "tooltip_#{SecureRandom.hex(4)}"
 %>
 
 <div class="<%= class_names("tooltip tooltip-primary", position_class, mode_class) %>">
-  <div class="tooltip-content p-2">
+  <div class="tooltip-content p-2" id="<%= content_id %>" role="tooltip">
     <%== text %>
   </div>
 
-  <%= lucide_icon icon, class: 'text-base-content/70 w-5 h-5 cursor-pointer' %>
+  <%#
+    The button shows the tooltip on keyboard focus too. It is left out
+    (`focusable: false`) when the tooltip sits inside a link.
+  %>
+  <% if focusable %>
+    <button aria-describedby="<%= content_id %>" aria-label="<%= t('details') %>" class="align-middle" type="button">
+      <%= icon %>
+    </button>
+  <% else %>
+    <%= icon %>
+  <% end %>
 </div>

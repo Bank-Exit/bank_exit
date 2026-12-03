@@ -23,6 +23,19 @@ RSpec.describe 'Directories' do
     it { expect(response).to have_http_status :redirect }
   end
 
+  describe 'filters tooltip' do
+    subject! { get '/en/directories' }
+
+    let(:page) { response.parsed_body }
+    let(:button) { page.at_css('.tooltip button[aria-describedby]') }
+
+    it 'focuses a button described by the tooltip content' do
+      expect(page.at_css("##{button['aria-describedby']}")['role']).to eq('tooltip')
+    end
+
+    it { expect(button['aria-label']).to eq('Details') }
+  end
+
   TEST_LOCALES.each do |locale|
     describe "GET /#{locale}/directories" do
       subject! { get "/#{locale}/directories" }
