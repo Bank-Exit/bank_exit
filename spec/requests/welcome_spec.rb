@@ -19,4 +19,25 @@ RSpec.describe 'Welcome' do
       it { expect(response).to have_http_status :ok }
     end
   end
+
+  describe 'Christmas time forced from the URL' do
+    subject! { get "/#{TEST_LOCALES.first}", params: params }
+
+    before do
+      travel_to Date.new(2026, 5, 1)
+      disable_feature(:snowflakes)
+    end
+
+    context 'when `christmas=true` is given' do
+      let(:params) { { christmas: 'true' } }
+
+      it { expect(response.body).to include('snow-stack') }
+    end
+
+    context 'when `christmas` is not true' do
+      let(:params) { { christmas: 'false' } }
+
+      it { expect(response.body).not_to include('snow-stack') }
+    end
+  end
 end

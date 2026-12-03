@@ -5,8 +5,11 @@ class ThemesFinder < ApplicationService
 
   attr_reader :date
 
-  def initialize(date = Date.current)
+  # @param date [Date] day to check the Christmas time against
+  # @param christmas [Boolean] forces the Christmas time, e.g. from the URL
+  def initialize(date = Date.current, christmas: false)
     @date = date.strftime('%m-%d')
+    @christmas = christmas
   end
 
   def call
@@ -16,7 +19,9 @@ class ThemesFinder < ApplicationService
     }
   end
 
+  # The forced Christmas time wins over the feature flag and the date.
   def christmas_time?
+    return true if @christmas
     return false if FeatureFlag.disabled?(:snowflakes)
 
     date >= CHRISTMAS_START || date <= CHRISTMAS_END

@@ -21,6 +21,16 @@ RSpec.describe ThemesFinder do
   describe '#christmas_time?' do
     subject { instance.christmas_time? }
 
+    context 'when Christmas time is forced' do
+      let(:instance) { described_class.new(date, christmas: true) }
+
+      before do
+        disable_feature(:snowflakes)
+      end
+
+      it { is_expected.to be true }
+    end
+
     context 'when snowflakes feature is disabled' do
       before do
         disable_feature(:snowflakes)
