@@ -14,7 +14,8 @@
       <div class="relative w-full">
         <input
           type="text"
-          autocomplete="false"
+          aria-label="<%= t('search') %>"
+          autocomplete="off"
           class="p-3 w-full text-lg pl-12 peer focus-visible:outline-none!"
           data-action="input->research#search"
           data-research-target="input"
@@ -33,15 +34,17 @@
       </div>
 
       <button
+        aria-label="<%= t('maps.merchants_filters_form.clear_search_query') %>"
         class="btn btn-primary btn-circle"
-        role="button"
-        tabindex="0"
         title="<%= t('maps.merchants_filters_form.clear_search_query') %>"
         type="reset"
       >
         <%= lucide_icon 'undo', class: 'p-1' %>
       </button>
     </form>
+
+    <%# Announces the results count, filled from the rendered results. %>
+    <p class="sr-only" data-research-target="status" role="status"></p>
 
     <%= turbo_frame_tag :search_results,
                         data: {

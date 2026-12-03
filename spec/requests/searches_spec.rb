@@ -29,4 +29,28 @@ RSpec.describe 'Searches' do
       it { expect(response).to have_http_status :ok }
     end
   end
+
+  describe 'results count for screen readers' do
+    subject(:summary) { response.parsed_body.at_css('[data-research-target="summary"]')&.text }
+
+    before { get '/en/search', params: { query: query }.compact }
+
+    context 'when the query matches results' do
+      let(:query) { 'Monero' }
+
+      it { is_expected.to match(/\A\d+ results\z/) }
+    end
+
+    context 'when the query matches nothing' do
+      let(:query) { 'zzz-no-result-zzz' }
+
+      it { is_expected.to eq('No results') }
+    end
+
+    context 'when there is no query' do
+      let(:query) { nil }
+
+      it { is_expected.to be_nil }
+    end
+  end
 end

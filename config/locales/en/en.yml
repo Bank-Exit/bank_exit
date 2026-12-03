@@ -54,6 +54,10 @@ en:
   copy_url_to_clipboard: Copy URL to clipboard
 
   empty_results: There are no results
+  results_count:
+    zero: No results
+    one: 1 result
+    other: "%{count} results"
 
   destroy_confirm: Are you sure you want to destroy this element ?
 

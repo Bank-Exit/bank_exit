@@ -3,7 +3,7 @@ import { useDebounce } from "stimulus-use";
 import { get } from "@rails/request.js";
 
 export default class extends Controller {
-  static targets = ["input", "spinner", "frame"];
+  static targets = ["input", "spinner", "frame", "status", "summary"];
   static debounces = ["search"];
   static values = {
     searchUrl: String,
@@ -23,6 +23,11 @@ export default class extends Controller {
     }
   }
 
+  // Read the results count to screen readers once the results are rendered.
+  summaryTargetConnected(summary) {
+    this.statusTarget.textContent = summary.textContent;
+  }
+
   loaded() {
     if (this.initialContent) return;
 
@@ -36,6 +41,8 @@ export default class extends Controller {
       if (this.hasFrameTarget) {
         this.frameTarget.innerHTML = this.initialContent;
       }
+
+      this.statusTarget.textContent = "";
 
       this.spinnerTarget.classList.add("hidden");
       return;

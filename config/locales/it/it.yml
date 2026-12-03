@@ -54,6 +54,10 @@ it:
   copy_url_to_clipboard: Copia l'URL negli appunti
 
   empty_results: Nessun risultato
+  results_count:
+    zero: Nessun risultato
+    one: 1 risultato
+    other: "%{count} risultati"
 
   destroy_confirm: Sei sicuro di voler eliminare questo elemento?
 
