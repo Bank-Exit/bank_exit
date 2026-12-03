@@ -33,7 +33,7 @@ class QuestionsController < PublicController
   # @route POST /en/questions/fetch_levels {locale: "en"} (fetch_levels_questions_en)
   # @route POST /questions/fetch_levels
   def fetch_levels
-    @levels = Questions::BuildLevels.call(profile)
+    @levels = Questions::BuildLevels.call
 
     respond_to do |format|
       format.turbo_stream
@@ -47,7 +47,7 @@ class QuestionsController < PublicController
   # @route POST /en/questions/fetch_services {locale: "en"} (fetch_services_questions_en)
   # @route POST /questions/fetch_services
   def fetch_services
-    @services = Questions::BuildServices.call(profile, level)
+    @services = Questions::BuildServices.call(level)
 
     respond_to do |format|
       format.turbo_stream

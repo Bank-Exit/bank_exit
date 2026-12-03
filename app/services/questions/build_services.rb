@@ -1,9 +1,8 @@
 module Questions
   class BuildServices < ApplicationService
-    attr_reader :profile, :level
+    attr_reader :level
 
-    def initialize(profile, level)
-      @profile = profile.to_sym
+    def initialize(level)
       @level = level&.to_sym
     end
 

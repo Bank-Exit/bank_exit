@@ -1,11 +1,5 @@
 module Questions
   class BuildLevels < ApplicationService
-    attr_reader :profile
-
-    def initialize(profile = :zero_knowledge)
-      @profile = profile.to_sym
-    end
-
     def call
       [
         [I18n.t('zero_knowledge', scope: i18n_scope), :zero_knowledge],
