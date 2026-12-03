@@ -108,6 +108,32 @@ RSpec.describe 'Maps' do
     end
   end
 
+  describe '[layout data]' do
+    before do
+      allow(Contact).to receive(:all).and_call_original
+
+      get '/en/map/6/123.45/-678.90', headers: headers
+    end
+
+    context 'when requesting a full page' do
+      let(:headers) { { 'Accept' => 'text/html' } }
+
+      it { expect(Contact).to have_received(:all) }
+    end
+
+    context 'when requesting a Turbo Stream' do
+      let(:headers) { { 'Accept' => 'text/vnd.turbo-stream.html' } }
+
+      it { expect(Contact).not_to have_received(:all) }
+    end
+
+    context 'when requesting a Turbo Frame' do
+      let(:headers) { { 'Accept' => 'text/html', 'Turbo-Frame' => 'merchants' } }
+
+      it { expect(Contact).not_to have_received(:all) }
+    end
+  end
+
   describe '[referer URL]' do
     subject! { get '/en/map/6/123.45/-678.90?search=&country=IT' }
 

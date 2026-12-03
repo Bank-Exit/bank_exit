@@ -6,9 +6,8 @@ class PublicController < ApplicationController
   include Themable
   include SpamTrap
 
-  before_action :set_projects
-  before_action :set_contacts
-  before_action :set_tutorials
+  # Only full pages render the layout (header and footer) using them.
+  before_action :set_projects, :set_contacts, :set_tutorials, if: :full_page_request?
 
   private
 

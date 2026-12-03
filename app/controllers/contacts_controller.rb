@@ -15,6 +15,6 @@ class ContactsController < PublicController
       return
     end
 
-    @contact = @contacts.find { |c| c.title == params[:id] }
+    @contact = Contact.all.find { |c| c.title == params[:id] }
   end
 end
