@@ -7,18 +7,28 @@ export default class extends Controller {
   connect() {
     this.handleSubmitEnd = this.#handleSubmitEnd.bind(this);
 
+    this.handleChange = this.#handleChange.bind(this);
+
     this.element.addEventListener("turbo:submit-end", this.handleSubmitEnd);
+    // A single listener on the form, so that `disconnect` can remove it.
+    this.element.addEventListener("change", this.handleChange);
 
     this.inputTargets.forEach((input) => {
       if (input.type !== "checkbox") {
         this.updateBackground(input);
-        input.addEventListener("change", () => this.updateBackground(input));
       }
     });
   }
 
   disconnect() {
     this.element.removeEventListener("turbo:submit-end", this.handleSubmitEnd);
+    this.element.removeEventListener("change", this.handleChange);
+  }
+
+  #handleChange({ target }) {
+    if (this.inputTargets.includes(target) && target.type !== "checkbox") {
+      this.updateBackground(target);
+    }
   }
 
   #updateBrowserUrl() {
