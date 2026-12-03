@@ -4,7 +4,9 @@ export default class extends Controller {
   connect() {
     this.storageKey = "hide-directory-friends";
 
-    this.element.addEventListener("toggle", this.#toggle.bind(this), false);
+    // Kept so that `disconnect` removes the same function.
+    this.toggleHandler = this.#toggle.bind(this);
+    this.element.addEventListener("toggle", this.toggleHandler, false);
 
     if (this.storageKey in localStorage) {
       if (this.element.hasAttribute("open")) {
@@ -14,7 +16,7 @@ export default class extends Controller {
   }
 
   disconnect() {
-    this.element.removeEventListener("toggle", this.#toggle.bind(this), false);
+    this.element.removeEventListener("toggle", this.toggleHandler, false);
   }
 
   #toggle() {
