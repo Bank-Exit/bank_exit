@@ -19,7 +19,8 @@ export default class extends Controller {
   }
 
   #onKeydown(e) {
-    if (!e.ctrlKey) {
+    // Ctrl + arrows moves the caret by word in text fields.
+    if (!e.ctrlKey || this.#isEditing(e)) {
       return;
     }
 
@@ -33,6 +34,13 @@ export default class extends Controller {
         this.#nextPageHandler();
         break;
     }
+  }
+
+  #isEditing(event) {
+    return (
+      event.target.closest("input, textarea, select") ||
+      event.target.isContentEditable
+    );
   }
 
   addPageToURL(e) {
