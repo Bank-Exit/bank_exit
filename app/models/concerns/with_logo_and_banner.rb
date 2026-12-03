@@ -4,7 +4,7 @@ module WithLogoAndBanner
   ACCEPTED_CONTENT_TYPES = ['image/png', 'image/jpeg'].freeze
 
   included do
-    attr_accessor :remove_logo, :remove_banner
+    include RemovableAttachments
 
     has_one_attached :logo do |attachable|
       attachable.variant :thumb, resize_to_limit: [100, 100], preprocessed: true
@@ -20,17 +20,6 @@ module WithLogoAndBanner
               },
               size: { less_than: 1.megabyte }
 
-    before_save :purge_logo_if_requested
-    before_save :purge_banner_if_requested
-  end
-
-  private
-
-  def purge_logo_if_requested
-    logo.purge if ActiveModel::Type::Boolean.new.cast(remove_logo)
-  end
-
-  def purge_banner_if_requested
-    banner.purge if ActiveModel::Type::Boolean.new.cast(remove_banner)
+    removable_attachments :logo, :banner
   end
 end

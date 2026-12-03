@@ -1,7 +1,6 @@
 class EcosystemItem < ApplicationRecord
   extend Mobility
-
-  attr_accessor :remove_picture
+  include RemovableAttachments
 
   translates :name, type: :string
   translates :description, type: :text
@@ -11,18 +10,12 @@ class EcosystemItem < ApplicationRecord
     attachable.variant :thumb, resize_to_limit: [100, 100]
   end
 
+  removable_attachments :picture
+
   validates :name_en, presence: true
   validates :description_en, presence: true
 
-  before_save :purge_picture_if_requested
-
   scope :enabled, -> { where(enabled: true) }
-
-  private
-
-  def purge_picture_if_requested
-    picture.purge if ActiveModel::Type::Boolean.new.cast(remove_picture)
-  end
 end
 
 # == Schema Information
