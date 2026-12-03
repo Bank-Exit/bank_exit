@@ -27,6 +27,7 @@ export default class MapController extends MapBaseController {
 
     try {
       const merchants = await this.fetchMerchants();
+      if (this.disconnected) return;
 
       this.bitcoinMarkers = new MarkerClusterGroup({
         spiderfyOnMaxZoom: true,

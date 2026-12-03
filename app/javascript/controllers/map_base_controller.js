@@ -24,6 +24,10 @@ export default class MapBaseController extends Controller {
   };
 
   connect() {
+    // Read by the subclasses after `await`, as the controller may have been
+    // disconnected (and the map removed) while the merchants were loading.
+    this.disconnected = false;
+
     this.mapOptions = {
       attributionControl: this.showAttributionValue,
       zoomControl: false,
@@ -40,6 +44,8 @@ export default class MapBaseController extends Controller {
   }
 
   disconnect() {
+    this.disconnected = true;
+
     if (this.map) {
       if (this.map.gestureHandling.enabled()) {
         this.map.gestureHandling.disable();

@@ -30,6 +30,7 @@ export default class MapEmbedController extends MapBaseController {
 
     try {
       const merchants = await this.fetchMerchants();
+      if (this.disconnected) return;
 
       merchants.forEach((merchant) => {
         this.markers.addLayer(this.buildMerchantMarker(merchant));
