@@ -1,5 +1,8 @@
-# Purges attachments on save when their `remove_<name>` attribute, set by
-# a form checkbox, is true.
+# Purges attachments when their `remove_<name>` attribute, set by a form
+# checkbox, is true.
+#
+# The purge only happens once the record is saved and its transaction
+# committed, so that a failed save never deletes the file.
 module RemovableAttachments
   extend ActiveSupport::Concern
 
@@ -9,7 +12,7 @@ module RemovableAttachments
       names.each do |name|
         attr_accessor :"remove_#{name}"
 
-        before_save -> { public_send(name).purge if remove_attachment?(name) }
+        after_save_commit -> { purge_requested_attachment(name) }, if: -> { remove_attachment?(name) }
       end
     end
   end
@@ -18,5 +21,11 @@ module RemovableAttachments
 
   def remove_attachment?(name)
     ActiveModel::Type::Boolean.new.cast(public_send(:"remove_#{name}"))
+  end
+
+  # Resets the request first, as purging touches and saves the record again.
+  def purge_requested_attachment(name)
+    public_send(:"remove_#{name}=", nil)
+    public_send(name).purge_later
   end
 end
