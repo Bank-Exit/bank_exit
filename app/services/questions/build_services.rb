@@ -4,7 +4,7 @@ module Questions
 
     def initialize(profile, level)
       @profile = profile.to_sym
-      @level = level.to_sym
+      @level = level&.to_sym
     end
 
     def call

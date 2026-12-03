@@ -80,6 +80,12 @@ RSpec.describe 'Questions' do
 
         it { expect(response).to redirect_to send("tutorial_#{locale}_path", 'cakewallet-monero') }
       end
+
+      context 'when level is missing' do
+        let(:params) { { questions: { profile: 'company', service: 'debank' } } }
+
+        it { expect(response).to redirect_to send("root_#{locale}_path") }
+      end
     end
 
     describe "POST /#{locale}/questions/fetch_services" do
@@ -122,6 +128,12 @@ RSpec.describe 'Questions' do
 
       context 'when service is :expert' do
         let(:level) { :expert }
+
+        it { expect(response).to have_http_status :ok }
+      end
+
+      context 'when level is missing' do
+        let(:params) { { questions: { profile: 'company' } } }
 
         it { expect(response).to have_http_status :ok }
       end

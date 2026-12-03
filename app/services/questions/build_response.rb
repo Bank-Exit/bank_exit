@@ -6,7 +6,7 @@ module Questions
 
     def initialize(profile, level, service)
       @profile = profile.to_sym
-      @level = level.to_sym
+      @level = level&.to_sym
       @service = service&.to_sym
     end
 
