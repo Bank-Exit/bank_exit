@@ -1,132 +1,175 @@
+# Geocoder results by query, stubbed for the whole suite by
+# `spec/support/geocoder.rb`. A query without stub raises an error.
+#
+# Results mimic the configured lookups:
+# - IP addresses, `ipapi_com`: city, region code and upper case country code;
+# - addresses and coordinates, `nominatim`: lower case country code, ISO
+#   3166-2 codes in `address` (`lvl4` region, `lvl6` department) and `town`
+#   instead of `city` for small towns.
+#
+# An empty list stubs a query without result.
 ---
-paris_attributes: &paris_attributes
-  - city: Paris
-    state: Île-de-France
-    country: France
-    country_code: FR
-    latitude: 48.8566
-    longitude: 2.3522
-    postal_code: ""
-    street: ""
-    address:
-      ISO3166-2-lvl4: FR-IDF
-      ISO3166-2-lvl6: FR-75
 
+# IP addresses (ipapi_com)
+
+# France, Paris
 "127.0.0.1":
   - city: Paris
     region: IDF
     country_code: FR
+    latitude: 48.8566
+    longitude: 2.3522
 
+# Japan, Tokyo
 "127.0.0.2":
   - city: Tokyo
     region: "13"
     country_code: JP
+    latitude: 35.6895
+    longitude: 139.6917
 
+# Unknown location
+"127.0.0.3": []
+
+# Addresses (nominatim)
+
+# City with region and department codes
+Paris: &paris
+  - city: Paris
+    state: Île-de-France
+    country: France
+    country_code: fr
+    latitude: 48.8566
+    longitude: 2.3522
+    address:
+      ISO3166-2-lvl4: FR-IDF
+      ISO3166-2-lvl6: FR-75
+"Paris, FR": *paris
+
+# Small town, returned as `town`
+Jossigny:
+  - town: Jossigny
+    state: Île-de-France
+    country: France
+    country_code: fr
+    latitude: 48.8372
+    longitude: 2.7579
+    address:
+      ISO3166-2-lvl4: FR-IDF
+      ISO3166-2-lvl6: FR-77
+
+# Department, without city
+FR-75:
+  - state: Île-de-France
+    country: France
+    country_code: fr
+    latitude: 48.8566
+    longitude: 2.3522
+    address:
+      ISO3166-2-lvl4: FR-IDF
+      ISO3166-2-lvl6: FR-75
+
+# Region, without city nor department
+FR-IDF:
+  - state: Île-de-France
+    country: France
+    country_code: fr
+    latitude: 48.8499
+    longitude: 2.6370
+    address:
+      ISO3166-2-lvl4: FR-IDF
+
+# Foreign city, also found by its region and province codes
+Madrid: &madrid
+  - city: Madrid
+    state: Community of Madrid
+    country: Spain
+    country_code: es
+    latitude: 40.4168
+    longitude: -3.7038
+    address:
+      ISO3166-2-lvl4: ES-MD
+      ISO3166-2-lvl6: ES-M
+ES-MD: *madrid
+ES-M: *madrid
+
+# Foreign city without city name nor department code
+Tokyo:
+  - name: Tokyo
+    display_name: Tokyo, Japan
+    country: Japan
+    country_code: jp
+    latitude: 35.6895
+    longitude: 139.6917
+    address:
+      province: Tokyo
+      ISO3166-2-lvl4: JP-13
+
+# Unknown place
+Atlantis: []
+
+# Coordinates (nominatim), written as JSON arrays
+
+# Metropolitan France
 "[1.1, 2.2]":
   - country: France
-    country_code: FR
+    country_code: fr
 
+# French overseas territories, returned as France with their state
 "[1.11, 2.22]":
   - country: France
-    country_code: FR
+    country_code: fr
     state: French Polynesia
 
 "[1.12, 2.23]":
   - country: France
-    country_code: FR
+    country_code: fr
     state: Guadeloupe
 
 "[1.13, 2.24]":
   - country: France
-    country_code: FR
+    country_code: fr
     state: Martinique
 
 "[1.14, 2.25]":
   - country: France
-    country_code: FR
+    country_code: fr
     state: Reunion
 
 "[1.15, 2.26]":
   - country: France
-    country_code: FR
+    country_code: fr
     state: Mayotte
 
-# Bonaire (Netherlands island in North America)
+# Constituent countries of the Netherlands, returned as the Netherlands
+# Aruba
+"[12.5211, -69.9683]":
+  - country: Aruba
+    country_code: nl
+
+# Curaçao
+"[12.1696, -68.99]":
+  - country: Curacao
+    country_code: nl
+
+# Sint Maarten
+"[18.0425, -63.0548]":
+  - country: Sint Maarten
+    country_code: nl
+
+# Bonaire, only identified by its ISO 3166-2 level 8 code
 "[12.130539, -68.2843722]":
   - country: Netherlands
     country_code: nl
     address:
       ISO3166-2-lvl8: BQ-BO
 
-# England => greater_london_eu
+# England, Southwark
 "[51.5047828, -0.0973671]":
   - country: United Kingdom
     country_code: gb
     address:
       ISO3166-2-lvl8: GB-SWK
 
-Paris: *paris_attributes
-"Paris, FR": *paris_attributes
-Jossigny: *paris_attributes
-FR-75: *paris_attributes
-FR-IDF: *paris_attributes
-
-Madrid:
-  - city: Madrid
-    state: Community of Madrid
-    country: Spain
-    country_code: ES
-    latitude: 40.4168
-    longitude: -3.7038
-    postal_code: ""
-    street: ""
-    address:
-      ISO3166-2-lvl4: ES-MD
-      ISO3166-2-lvl6: ES-M
-
-ES-MD:
-  - city: Madrid
-    state: Community of Madrid
-    country: Spain
-    country_code: ES
-    latitude: 40.4168
-    longitude: -3.7038
-    postal_code: ""
-    street: ""
-    address:
-      ISO3166-2-lvl4: ES-MD
-      ISO3166-2-lvl6: ES-M
-
-ES-M:
-  - city: Madrid
-    state: Community of Madrid
-    country: Spain
-    country_code: ES
-    latitude: 40.4168
-    longitude: -3.7038
-    postal_code: ""
-    street: ""
-    address:
-      ISO3166-2-lvl4: ES-MD
-      ISO3166-2-lvl6: ES-M
-
-Tokyo:
-  - name: Tokyo
-    display_name: Tokyo, Japan
-    country: Japan
-    country_code: JP
-    address:
-      province: Tokyo
-      ISO3166-2-lvl4: JP-13
-
-FR:
-  - addresstype: country
-    name: France
-    display_name: France
-    country: France
-    country_code: FR
-
-AS:
-  - name: Asia
-    address:
-      continent: Asia
+# Atlantic Ocean, no country
+"[0.0, -30.0]": []

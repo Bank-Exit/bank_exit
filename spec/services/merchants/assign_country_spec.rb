@@ -29,7 +29,6 @@ RSpec.describe Merchants::AssignCountry do
 
       before do
         freeze_time
-        stub_geocoder_from_fixture!
 
         call
       end
@@ -86,6 +85,25 @@ RSpec.describe Merchants::AssignCountry do
 
         it { expect(merchant.reload.country).to eq 'GB' }
         it { expect(merchant.reload.continent_code).to eq 'EU' }
+      end
+
+      {
+        aruba: 'AW',
+        curacao: 'CW',
+        sint_maarten: 'SX'
+      }.each do |territory, country_code|
+        context "when merchant has a #{territory.to_s.humanize} lat/lon" do
+          let(:trait) { territory }
+
+          it { expect(merchant.reload.country).to eq country_code }
+          it { expect(merchant.reload.continent_code).to eq 'NA' }
+        end
+      end
+
+      context 'when merchant lat/lon is not in a country' do
+        let(:trait) { :atlantic_ocean }
+
+        it { expect(merchant.reload.country).to be_nil }
       end
     end
   end

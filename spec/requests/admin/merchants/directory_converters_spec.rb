@@ -12,10 +12,6 @@ RSpec.describe 'Admin::Merchants::DirectoryConverters' do
                         contact_twitter: 'https://x.com/johnDoe'
     end
 
-    before do
-      stub_geocoder_from_fixture!
-    end
-
     %i[super_admin admin publisher].each do |role|
       context "when role is #{role}" do
         let(:directory) { Directory.last }

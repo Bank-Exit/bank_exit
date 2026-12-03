@@ -12,12 +12,10 @@ RSpec.describe Directories::Filter do
     let(:ip) { '127.0.0.1' } # stubbed to FR
 
     before do
-      stub_geocoder_from_fixture!
-
       # Paris
       create :delivery_zone, :department_75, deliverable: directory_food
 
-      # Near Paris
+      # Seine-et-Marne, outside of Paris
       create :delivery_zone, :department_77, deliverable: directory_h16
 
       create :delivery_zone, :country_japan, deliverable: directory_delivery_japan
@@ -33,15 +31,21 @@ RSpec.describe Directories::Filter do
       let(:params) { { around_me: '1' } }
 
       context 'when IP is from France' do
-        let(:ip) { '127.0.0.1' } # stubbed to FR
+        let(:ip) { '127.0.0.1' } # stubbed to Paris, FR
 
-        it { is_expected.to contain_exactly(directory_food, directory_h16) }
+        it { is_expected.to contain_exactly(directory_food) }
       end
 
       context 'when IP is from Japan' do
         let(:ip) { '127.0.0.2' } # stubbed to JP
 
         it { is_expected.to contain_exactly(directory_delivery_japan) }
+      end
+
+      context 'when IP cannot be located' do
+        let(:ip) { '127.0.0.3' } # stubbed without result
+
+        it { is_expected.to contain_exactly(directory_h16, directory_food, directory_without_delivery_zone, directory_delivery_japan) }
       end
     end
 

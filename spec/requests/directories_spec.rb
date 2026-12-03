@@ -42,8 +42,6 @@ RSpec.describe 'Directories' do
       let(:directory) { directories.first }
 
       before do
-        stub_geocoder_from_fixture!
-
         create :coin_wallet, :bitcoin, walletable: directory
         create :contact_way, :twitter, contactable: directory
         create :delivery_zone, :department_75, deliverable: directory
@@ -95,10 +93,6 @@ RSpec.describe 'Directories' do
 
     let(:method) { :post }
     let(:path) { '/en/directories' }
-
-    before do
-      stub_geocoder_from_fixture!
-    end
 
     context 'with invalid params' do
       let(:params) do

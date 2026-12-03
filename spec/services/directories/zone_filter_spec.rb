@@ -15,8 +15,6 @@ RSpec.describe Directories::ZoneFilter do
   let(:delivery_city_tokyo) { create :delivery_zone, mode: :city, value: 'Tokyo' }
 
   before do
-    stub_geocoder_from_fixture!
-
     create :directory # no delivery zone
 
     delivery_world
@@ -74,10 +72,28 @@ RSpec.describe Directories::ZoneFilter do
         it { is_expected.to contain_exactly(delivery_world.deliverable, delivery_country_fr.deliverable, delivery_region_idf.deliverable, delivery_department_75.deliverable, delivery_city_paris.deliverable) }
       end
 
-      context 'when city is Tokyo' do
+      context 'when city is Madrid' do
+        let(:params) { { city: 'Madrid' } }
+
+        it { is_expected.to contain_exactly(delivery_world.deliverable, delivery_region_md.deliverable, delivery_department_m.deliverable, delivery_city_madrid.deliverable) }
+      end
+
+      context 'when city is a town (Jossigny)' do
+        let(:params) { { city: 'Jossigny' } }
+
+        it { is_expected.to contain_exactly(delivery_world.deliverable, delivery_country_fr.deliverable, delivery_region_idf.deliverable) }
+      end
+
+      context 'when city is Tokyo (no city name nor department)' do
         let(:params) { { city: 'Tokyo' } }
 
         it { is_expected.to contain_exactly(delivery_world.deliverable, delivery_continent_as.deliverable, delivery_city_tokyo.deliverable) }
+      end
+
+      context 'when city cannot be geocoded' do
+        let(:params) { { city: 'Atlantis' } }
+
+        it { is_expected.to be_empty }
       end
     end
   end

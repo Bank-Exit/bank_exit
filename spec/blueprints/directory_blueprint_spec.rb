@@ -68,8 +68,6 @@ RSpec.describe DirectoryBlueprint do
 
   context 'with associated delivery zones' do
     before do
-      stub_geocoder_from_fixture!
-
       create :delivery_zone, :country_japan, deliverable: directory
       create :delivery_zone, :world, deliverable: directory, enabled: false
 

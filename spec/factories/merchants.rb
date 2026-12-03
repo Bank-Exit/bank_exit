@@ -98,6 +98,26 @@ FactoryBot.define do
       longitude { -0.0973671 }
     end
 
+    trait :aruba do
+      latitude { 12.5211 }
+      longitude { -69.9683 }
+    end
+
+    trait :curacao do
+      latitude { 12.1696 }
+      longitude { -68.99 }
+    end
+
+    trait :sint_maarten do
+      latitude { 18.0425 }
+      longitude { -63.0548 }
+    end
+
+    trait :atlantic_ocean do
+      latitude { 0.0 }
+      longitude { -30.0 }
+    end
+
     trait :with_geometry_polygon do
       geometry do
         {

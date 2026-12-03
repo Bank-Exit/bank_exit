@@ -22,10 +22,6 @@ RSpec.describe 'Merchants::Itineraries' do
              params: params, as: :turbo_stream
       end
 
-      before do
-        stub_geocoder_from_fixture!
-      end
-
       context 'when using IP location' do
         let(:params) { { itinerary: { use_my_ip: '1' } } }
 
