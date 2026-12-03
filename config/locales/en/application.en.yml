@@ -37,6 +37,9 @@ en:
     breadcrumb:
       label: Breadcrumb
 
+    language_switcher:
+      label: "Language: %{language}"
+
     contacts:
       title: Networks and contacts
 

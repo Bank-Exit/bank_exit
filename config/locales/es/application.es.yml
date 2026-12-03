@@ -37,6 +37,9 @@ es:
     breadcrumb:
       label: Ruta de navegación
 
+    language_switcher:
+      label: "Idioma: %{language}"
+
     contacts:
       title: Redes y contactos
 

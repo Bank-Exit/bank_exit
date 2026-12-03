@@ -37,6 +37,9 @@ de:
     breadcrumb:
       label: Brotkrumennavigation
 
+    language_switcher:
+      label: "Sprache: %{language}"
+
     contacts:
       title: Netzwerke und Kontakte
 

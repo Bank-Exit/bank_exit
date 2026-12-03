@@ -2,6 +2,7 @@
 
 <div class="flex items-center gap-1">
   <button
+    aria-label="<%= t('.label', language: Rails.configuration.i18n_human_languages[I18n.locale]) %>"
     class="btn btn-ghost btn-circle"
     popovertarget="popover-language"
     style="anchor-name:--anchor-language"

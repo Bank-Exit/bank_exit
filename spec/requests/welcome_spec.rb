@@ -62,6 +62,7 @@ RSpec.describe 'Welcome' do
     it { expect(page.at_css('button[commandfor="search_modal"]')['aria-label']).to eq('Rechercher') }
     it { expect(page.at_css('button[popovertarget="main_menu"]')['aria-label']).to eq('Menu') }
     it { expect(page.at_css('[role="radiogroup"]')['aria-label']).to eq('Thème') }
+    it { expect(page.at_css('button[popovertarget="popover-language"]')['aria-label']).to eq('Langue : Français') }
   end
 
   describe 'theme switcher' do

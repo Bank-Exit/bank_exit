@@ -37,6 +37,9 @@ fr:
     breadcrumb:
       label: Fil d'Ariane
 
+    language_switcher:
+      label: "Langue : %{language}"
+
     contacts:
       title: Réseaux et contacts
 
