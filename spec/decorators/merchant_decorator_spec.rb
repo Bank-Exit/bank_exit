@@ -168,6 +168,36 @@ RSpec.describe MerchantDecorator do
     end
   end
 
+  describe '#ticker_coins' do
+    subject { decorator.ticker_coins }
+
+    let(:merchant) { build :merchant, coins: coins }
+
+    context 'when merchant accepts Bitcoin and Monero' do
+      let(:coins) { %w[bitcoin monero] }
+
+      it { is_expected.to eq %w[BTC XMR] }
+    end
+
+    context 'when merchant accepts Lightning with and without contact' do
+      let(:coins) { %w[lightning lightning_contactless] }
+
+      it { is_expected.to eq %w[BTC-LN] }
+    end
+
+    context 'when merchant accepts silver and gold' do
+      let(:coins) { %w[silver gold] }
+
+      it { is_expected.to eq %w[XAG XAU] }
+    end
+
+    context 'when merchant accepts an unknown coin' do
+      let(:coins) { %w[june foobar] }
+
+      it { is_expected.to eq %w[G1] }
+    end
+  end
+
   context 'when merchant only has a Nostr contact' do
     let(:merchant) { build :merchant, contact_nostr: 'https://njump.to/npub1foobar' }
 

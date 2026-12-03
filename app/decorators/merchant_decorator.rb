@@ -1,11 +1,15 @@
 class MerchantDecorator < ProfesionalDecorator
   include Rails.application.routes.url_helpers
 
+  # Stored coin name => ticker.
   TICKERS = {
     bitcoin: 'BTC',
     monero: 'XMR',
     lightning: 'BTC-LN',
-    june: 'G1'
+    lightning_contactless: 'BTC-LN',
+    june: 'G1',
+    silver: 'XAG',
+    gold: 'XAU'
   }.freeze
 
   # Merchant predicate => `Coin` identifier.
@@ -75,9 +79,7 @@ class MerchantDecorator < ProfesionalDecorator
   end
 
   def ticker_coins
-    coins.map do |coin|
-      TICKERS[coin.to_sym]
-    end
+    coins.filter_map { TICKERS[it.to_sym] }.uniq
   end
 
   def all_links
