@@ -31,6 +31,14 @@
 # Unknown location
 "127.0.0.3": []
 
+# Spain, Madrid
+"127.0.0.4":
+  - city: Madrid
+    region: MD
+    country_code: ES
+    latitude: 40.4168
+    longitude: -3.7038
+
 # Addresses (nominatim)
 
 # City with region and department codes

@@ -30,10 +30,24 @@ RSpec.describe Directories::Filter do
     context 'with around_me = "1"' do
       let(:params) { { around_me: '1' } }
 
+      let!(:directory_idf) { create :directory, name: 'Île-de-France' }
+      let!(:directory_madrid) { create :directory, name: 'Madrid' }
+
+      before do
+        create :delivery_zone, mode: :region, value: 'FR-IDF', deliverable: directory_idf
+        create :delivery_zone, mode: :region, value: 'ES-MD', deliverable: directory_madrid
+      end
+
       context 'when IP is from France' do
         let(:ip) { '127.0.0.1' } # stubbed to Paris, FR
 
-        it { is_expected.to contain_exactly(directory_food) }
+        it { is_expected.to contain_exactly(directory_food, directory_idf) }
+      end
+
+      context 'when IP is from Spain' do
+        let(:ip) { '127.0.0.4' } # stubbed to Madrid, ES
+
+        it { is_expected.to contain_exactly(directory_madrid) }
       end
 
       context 'when IP is from Japan' do
@@ -45,7 +59,7 @@ RSpec.describe Directories::Filter do
       context 'when IP cannot be located' do
         let(:ip) { '127.0.0.3' } # stubbed without result
 
-        it { is_expected.to contain_exactly(directory_h16, directory_food, directory_without_delivery_zone, directory_delivery_japan) }
+        it { is_expected.to contain_exactly(directory_h16, directory_food, directory_without_delivery_zone, directory_delivery_japan, directory_idf, directory_madrid) }
       end
     end
 
