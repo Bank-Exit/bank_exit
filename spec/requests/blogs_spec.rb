@@ -29,6 +29,10 @@ RSpec.describe 'Blogs' do
     end
   end
 
+  describe 'GET /en/blogs/:id content' do
+    it_behaves_like 'an article page', Blog
+  end
+
   TEST_LOCALES.each do |locale|
     describe "GET /#{locale}/blogs" do
       subject! { get "/#{locale}/blogs/" }

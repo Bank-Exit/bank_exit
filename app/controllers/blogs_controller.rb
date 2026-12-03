@@ -1,8 +1,7 @@
 class BlogsController < PublicController
-  before_action :set_blog, only: :show
+  include Articlable
 
-  add_breadcrumb proc { I18n.t('application.header.home') }, :root_path
-  add_breadcrumb proc { I18n.t('application.header.blogs') }, :blogs_path
+  before_action :set_blog, only: :show
 
   # @route GET /fr/blogs {locale: "fr"} (blogs_fr)
   # @route GET /es/blogs {locale: "es"} (blogs_es)
@@ -21,12 +20,7 @@ class BlogsController < PublicController
   # @route GET /en/blogs/:id {locale: "en"} (blog_en)
   # @route GET /blogs/:id
   def show
-    add_breadcrumb @blog.title, blog_path(@blog)
-
-    set_meta_tags title: @blog.title,
-                  description: @blog.overview
-
-    @previous_blog, @next_blog = Blog.neighbors(@blog)
+    prepare_article_page(@blog)
   end
 
   private

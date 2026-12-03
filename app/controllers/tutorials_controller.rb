@@ -1,9 +1,8 @@
 class TutorialsController < PublicController
+  include Articlable
+
   before_action :set_tutorial, only: :show
   before_action :set_coins, only: :show
-
-  add_breadcrumb proc { I18n.t('application.header.home') }, :root_path
-  add_breadcrumb proc { I18n.t('application.header.tutorials') }, :tutorials_path
 
   # @route GET /fr/tutorials {locale: "fr"} (tutorials_fr)
   # @route GET /es/tutorials {locale: "es"} (tutorials_es)
@@ -25,12 +24,7 @@ class TutorialsController < PublicController
   # @route GET /en/tutorials/:id {locale: "en"} (tutorial_en)
   # @route GET /tutorials/:id
   def show
-    add_breadcrumb @tutorial.title, tutorial_path(@tutorial)
-
-    set_meta_tags title: @tutorial.title,
-                  description: @tutorial.overview
-
-    @previous_tutorial, @next_tutorial = Tutorial.neighbors(@tutorial)
+    prepare_article_page(@tutorial)
   end
 
   private

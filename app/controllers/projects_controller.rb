@@ -1,8 +1,7 @@
 class ProjectsController < PublicController
-  before_action :set_project, only: :show
+  include Articlable
 
-  add_breadcrumb proc { I18n.t('application.header.home') }, :root_path
-  add_breadcrumb proc { I18n.t('application.header.projects') }, :projects_path
+  before_action :set_project, only: :show
 
   # @route GET /fr/projects {locale: "fr"} (projects_fr)
   # @route GET /es/projects {locale: "es"} (projects_es)
@@ -21,12 +20,7 @@ class ProjectsController < PublicController
   # @route GET /en/projects/:id {locale: "en"} (project_en)
   # @route GET /projects/:id
   def show
-    add_breadcrumb @project.title, project_path(@project)
-
-    set_meta_tags title: @project.title,
-                  description: @project.overview
-
-    @previous_project, @next_project = Project.neighbors(@project)
+    prepare_article_page(@project)
   end
 
   private

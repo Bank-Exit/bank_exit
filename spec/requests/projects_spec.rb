@@ -23,6 +23,10 @@ RSpec.describe 'Projects' do
     end
   end
 
+  describe 'GET /en/projects/:id content' do
+    it_behaves_like 'an article page', Project
+  end
+
   TEST_LOCALES.each do |locale|
     describe "GET /#{locale}/projects/:id" do
       project_ids.each do |project_id|
