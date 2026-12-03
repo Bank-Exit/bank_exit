@@ -28,7 +28,7 @@ class OpeningHoursParser < ApplicationService
                  end
 
       hours_str = [I18n.t('from')]
-      hours_ranges.map.with_index do |range, range_index|
+      hours_ranges.each_with_index do |range, range_index|
         hours = range.split('-') # 10:00-14:00
 
         hours.each_with_index do |hour, index|
@@ -47,12 +47,9 @@ class OpeningHoursParser < ApplicationService
 
   private
 
+  # @raise [I18n::MissingTranslationData] for an unknown day (e.g. "Mo,Th")
   def days_by_prefix(prefix)
-    value = I18n.t(prefix.downcase)
-
-    raise I18n::MissingTranslationData.new(I18n.locale, prefix.downcase) if value.include?('Translation missing')
-
-    value
+    I18n.t(prefix.downcase, raise: true)
   end
 
   # Remove and clean value
