@@ -8,6 +8,10 @@ export default class extends Controller {
   };
   static classes = ["success"];
 
+  disconnect() {
+    clearTimeout(this.resetTimeout);
+  }
+
   copy() {
     const text = this.contentValue;
 
@@ -18,7 +22,7 @@ export default class extends Controller {
         this.element.classList.add(...this.successClasses);
 
         this.element.innerHTML = `${this.successIconValue} ${this.successTextValue}`;
-        setTimeout(() => {
+        this.resetTimeout = setTimeout(() => {
           this.element.classList.remove(...this.successClasses);
 
           this.element.innerHTML = currentLabel;
