@@ -56,6 +56,18 @@ RSpec.describe ThemesFinder do
         it { is_expected.to be false }
       end
 
+      context 'when the day before Christmas time' do
+        let(:date) { Date.new(2025, 12, 9) } # December 9
+
+        it { is_expected.to be false }
+      end
+
+      context 'when the first day of Christmas time' do
+        let(:date) { Date.new(2025, 12, 10) } # December 10
+
+        it { is_expected.to be true }
+      end
+
       context 'when during Christmas time' do
         let(:date) { Date.new(2025, 12, 25) } # December 25
 
@@ -66,6 +78,18 @@ RSpec.describe ThemesFinder do
         let(:date) { Date.new(2026, 1, 2) } # January 2nd
 
         it { is_expected.to be true }
+      end
+
+      context 'when the last day of Christmas time' do
+        let(:date) { Date.new(2026, 1, 10) } # January 10
+
+        it { is_expected.to be true }
+      end
+
+      context 'when the day after Christmas time' do
+        let(:date) { Date.new(2026, 1, 11) } # January 11
+
+        it { is_expected.to be false }
       end
 
       context 'when after Christmas time' do

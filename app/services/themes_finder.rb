@@ -1,4 +1,8 @@
 class ThemesFinder < ApplicationService
+  # Christmas time spans the new year: from December 10th to January 10th.
+  CHRISTMAS_START = '12-10'.freeze
+  CHRISTMAS_END = '01-10'.freeze
+
   attr_reader :date
 
   def initialize(date = Date.current)
@@ -15,8 +19,6 @@ class ThemesFinder < ApplicationService
   def christmas_time?
     return false if FeatureFlag.disabled?(:snowflakes)
 
-    @christmas_time ||=
-      ('12-10'..'12-31').cover?(date) ||
-      ('01-01'..'01-10').cover?(date)
+    date >= CHRISTMAS_START || date <= CHRISTMAS_END
   end
 end
