@@ -26,22 +26,18 @@ class MerchantSync < ApplicationRecord
   before_update :parse_json_strings
 
   after_create_commit do
-    I18n.available_locales.each do |locale|
-      I18n.with_locale(locale) do
-        broadcast_admin_stats
-        broadcast_admin_prepend_table_row
-        broadcast_admin_remove_empty_table_row
-      end
+    MerchantSync.broadcast_to_admins do |stream|
+      broadcast_admin_stats(stream)
+      broadcast_prepend_to(stream, partial: 'admin/merchant_syncs/merchant_sync')
+      broadcast_remove_to(stream, target: :merchant_syncs_empty)
     end
   end
 
   after_update_commit do
     if status_previously_changed?
-      I18n.available_locales.each do |locale|
-        I18n.with_locale(locale) do
-          broadcast_admin_stats
-          broadcast_admin_replace_table_row
-        end
+      MerchantSync.broadcast_to_admins do |stream|
+        broadcast_admin_stats(stream)
+        broadcast_replace_to(stream, partial: 'admin/merchant_syncs/merchant_sync')
       end
     end
   end
@@ -52,6 +48,16 @@ class MerchantSync < ApplicationRecord
     payload_updated_merchants
     payload_soft_deleted_merchants
   ].freeze
+
+  # Yields the admin stream of each locale, within this locale, so that
+  # the merchant syncs pages are updated live whatever their locale.
+  #
+  # @yieldparam stream [Array] admin merchant syncs stream of the locale
+  def self.broadcast_to_admins
+    I18n.available_locales.each do |locale|
+      I18n.with_locale(locale) { yield [:admin, :merchant_syncs, locale] }
+    end
+  end
 
   # Searches the query in the JSON payloads, directly in SQL.
   def self.by_query(query)
@@ -103,9 +109,9 @@ class MerchantSync < ApplicationRecord
 
   private
 
-  def broadcast_admin_stats
+  def broadcast_admin_stats(stream)
     broadcast_replace_to(
-      stream_name,
+      stream,
       target: 'merchant_stats',
       partial: 'admin/merchants/stats',
       locals: {
@@ -113,31 +119,6 @@ class MerchantSync < ApplicationRecord
         dashboard_presenter: Admin::DashboardPresenter.new
       }
     )
-  end
-
-  def broadcast_admin_prepend_table_row
-    broadcast_prepend_to(
-      stream_name,
-      partial: 'admin/merchant_syncs/merchant_sync'
-    )
-  end
-
-  def broadcast_admin_replace_table_row
-    broadcast_replace_to(
-      stream_name,
-      partial: 'admin/merchant_syncs/merchant_sync'
-    )
-  end
-
-  def broadcast_admin_remove_empty_table_row
-    broadcast_remove_to(
-      stream_name,
-      target: :merchant_syncs_empty
-    )
-  end
-
-  def stream_name
-    [:admin, :merchant_syncs, I18n.locale]
   end
 
   def parse_json_strings

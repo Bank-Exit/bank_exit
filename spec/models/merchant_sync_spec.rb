@@ -1,6 +1,30 @@
 require 'rails_helper'
 
 RSpec.describe MerchantSync do
+  describe '[broadcasts]' do
+    I18n.available_locales.each do |locale|
+      context "with the #{locale} admin stream" do
+        let(:stream) { "admin:merchant_syncs:#{locale}" }
+
+        it 'broadcasts the stats, the new row and the empty row removal on creation' do
+          expect { create :merchant_sync }.to have_broadcasted_to(stream).exactly(3)
+        end
+
+        it 'broadcasts the stats and the row when the status changes' do
+          merchant_sync = create :merchant_sync
+
+          expect { merchant_sync.update!(status: :success) }.to have_broadcasted_to(stream).exactly(2)
+        end
+
+        it 'does not broadcast other changes' do
+          merchant_sync = create :merchant_sync
+
+          expect { merchant_sync.update!(notes: 'Notes') }.not_to have_broadcasted_to(stream)
+        end
+      end
+    end
+  end
+
   describe '.by_query' do
     subject { described_class.by_query(query) }
 
