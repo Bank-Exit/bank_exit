@@ -1,5 +1,4 @@
 import MapBaseController from "controllers/map_base_controller";
-import { Marker } from "leaflet";
 
 export default class MapItemController extends MapBaseController {
   static values = {
@@ -11,15 +10,7 @@ export default class MapItemController extends MapBaseController {
     super.connect();
     super._initMap();
 
-    this.marker = new Marker(
-      [this.merchantValue.latitude, this.merchantValue.longitude],
-      {
-        icon: this.assignMarker(this.merchantValue.icon),
-        merchant: this.merchantValue,
-      },
-    );
-
-    this.marker.on("click", this.loadPopupContent.bind(this));
+    this.marker = this.buildMerchantMarker(this.merchantValue);
     this.marker.addTo(this.map);
 
     this.marker.fire("click");

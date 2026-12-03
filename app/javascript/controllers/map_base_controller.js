@@ -2,6 +2,7 @@ import { Controller } from "@hotwired/stimulus";
 import { get } from "@rails/request.js";
 import {
   Map,
+  Marker,
   Popup,
   ZoomControl,
   TileLayer,
@@ -11,12 +12,14 @@ import {
 import "leaflet/gesture_handling";
 
 export default class MapBaseController extends Controller {
+  static targets = ["loader"];
   static values = {
     latitude: { type: Number, default: 45.7831 },
     longitude: { type: Number, default: 3.0824 },
     zoom: { type: Number, default: 5 },
     showAttribution: { type: Boolean, default: true },
     attributionHtml: String,
+    fetchMarkersUrl: String,
   };
 
   connect() {
@@ -80,6 +83,45 @@ export default class MapBaseController extends Controller {
     new TileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       attribution: false,
     }).addTo(this.map);
+  }
+
+  // Fetches the merchants to display, filtered by the query string of the
+  // page.
+  async fetchMerchants() {
+    const currentParams = new URLSearchParams(window.location.search);
+    const urlWithParams = `${this.fetchMarkersUrlValue}?${currentParams.toString()}`;
+
+    const response = await get(urlWithParams, {
+      responseKind: "json",
+    });
+
+    if (!response.ok) throw new Error("Error while fetching markers");
+
+    return response.json;
+  }
+
+  // Builds the marker of a merchant, toggling its popup on click.
+  buildMerchantMarker(merchant) {
+    const marker = new Marker([merchant.latitude, merchant.longitude], {
+      icon: this.assignMarker(merchant.icon),
+      merchant: merchant,
+    });
+
+    marker.on("click", this.loadPopupContent.bind(this));
+
+    return marker;
+  }
+
+  showLoader() {
+    if (this.hasLoaderTarget) {
+      this.loaderTarget.classList.remove("hidden");
+    }
+  }
+
+  hideLoader() {
+    if (this.hasLoaderTarget) {
+      this.loaderTarget.classList.add("hidden");
+    }
   }
 
   assignMarker(icon, extraClass = "") {

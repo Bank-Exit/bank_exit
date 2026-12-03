@@ -1,15 +1,13 @@
 import MapBaseController from "controllers/map_base_controller";
-import { Marker, LatLngBounds } from "leaflet";
+import { LatLngBounds } from "leaflet";
 import { MarkerClusterGroup } from "leaflet.markercluster";
-import { get, patch } from "@rails/request.js";
+import { patch } from "@rails/request.js";
 import { useIntersection } from "stimulus-use";
 
 export default class MapController extends MapBaseController {
-  static targets = ["loader"];
   static values = {
     trackGeolocationInUrl: { type: Boolean, default: true },
     fitBounds: { type: Boolean, default: false },
-    fetchMarkersUrl: String,
     refererUrl: String,
   };
 
@@ -17,7 +15,7 @@ export default class MapController extends MapBaseController {
     const [_, unobserve] = useIntersection(this);
     this.unobserve = unobserve;
     this.bounds;
-    this.#showLoader();
+    this.showLoader();
   }
 
   async appear() {
@@ -28,17 +26,8 @@ export default class MapController extends MapBaseController {
     super._initMap();
     this.unobserve();
 
-    const currentParams = new URLSearchParams(window.location.search);
-    const urlWithParams = `${this.fetchMarkersUrlValue}?${currentParams.toString()}`;
-
     try {
-      const response = await get(urlWithParams, {
-        responseKind: "json",
-      });
-
-      if (!response.ok) throw new Error("Error while fetching markers");
-
-      const body = await response.json;
+      const body = await this.fetchMerchants();
 
       this.bitcoinMarkers = new MarkerClusterGroup({
         spiderfyOnMaxZoom: true,
@@ -55,12 +44,7 @@ export default class MapController extends MapBaseController {
       });
 
       body.forEach((data) => {
-        const marker = new Marker([data.latitude, data.longitude], {
-          icon: this.assignMarker(data.icon),
-          merchant: data,
-        });
-
-        marker.on("click", this.loadPopupContent.bind(this));
+        const marker = this.buildMerchantMarker(data);
 
         if (this.#isBitcoinOnly(data)) {
           this.bitcoinMarkers.addLayer(marker);
@@ -80,10 +64,10 @@ export default class MapController extends MapBaseController {
         }
       }
 
-      this.#hideLoader();
+      this.hideLoader();
     } catch (error) {
       console.error("Failed to load map data:", error);
-      this.#hideLoader();
+      this.hideLoader();
     }
 
     if (this.trackGeolocationInUrlValue) {
@@ -124,18 +108,6 @@ export default class MapController extends MapBaseController {
           this.#updateReferUrl(current.href);
         }
       });
-    }
-  }
-
-  #showLoader() {
-    if (this.hasLoaderTarget) {
-      this.loaderTarget.classList.remove("hidden");
-    }
-  }
-
-  #hideLoader() {
-    if (this.hasLoaderTarget) {
-      this.loaderTarget.classList.add("hidden");
     }
   }
 

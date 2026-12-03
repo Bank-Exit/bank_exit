@@ -37,15 +37,7 @@ export default class MapItineraryController extends MapBaseController {
     });
     homeMarker.addTo(this.map);
 
-    this.marker = new Marker(
-      [this.merchantValue.latitude, this.merchantValue.longitude],
-      {
-        icon: this.assignMarker(this.merchantValue.icon),
-        merchant: this.merchantValue,
-      },
-    );
-
-    this.marker.on("click", this.loadPopupContent.bind(this));
+    this.marker = this.buildMerchantMarker(this.merchantValue);
     this.marker.addTo(this.map);
 
     // this.marker.fire("click");
