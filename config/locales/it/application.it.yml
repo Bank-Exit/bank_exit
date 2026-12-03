@@ -66,7 +66,7 @@ it:
       access_next_page: Vai alla pagina successiva
       access_page_subtitle: (quando è presente la paginazione)
 
-      toggle_keyboard_nav: Mostra/Nascondi le scorciatoie da tastiera
+      toggle_keyboard_nav: Attiva/Disattiva le scorciatoie da tastiera a un tasto
       go_to_home: Vai alla home
       go_to_map: Vai alla mappa
       go_to_directory: Vai all'elenco

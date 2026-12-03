@@ -66,7 +66,7 @@ fr:
       access_next_page: Accéder à la page suivante
       access_page_subtitle: (lorsqu'une pagination est présente)
 
-      toggle_keyboard_nav: Afficher/Masquer les raccourcis clavier
+      toggle_keyboard_nav: Activer/Désactiver les raccourcis clavier à une touche
       go_to_home: Accéder à l'accueil
       go_to_map: Accéder à la carte
       go_to_directory: Accéder à l'annuaire

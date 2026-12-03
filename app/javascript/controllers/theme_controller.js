@@ -1,4 +1,5 @@
 import { Controller } from "@hotwired/stimulus";
+import { isDisabledCharacterKey, isTyping } from "controllers/helpers/hotkeys";
 
 export default class extends Controller {
   static targets = ["lightButton", "darkButton", "autoButton"];
@@ -41,8 +42,8 @@ export default class extends Controller {
   #shouldIgnore(event) {
     return (
       event.defaultPrevented ||
-      event.target.closest("input:not([type='checkbox']), textarea, select") ||
-      event.target.isContentEditable ||
+      isTyping(event) ||
+      isDisabledCharacterKey(event) ||
       (event.key == "Escape" &&
         (document.querySelector("[popover]:popover-open") ||
           document.querySelector("dialog[open]")))

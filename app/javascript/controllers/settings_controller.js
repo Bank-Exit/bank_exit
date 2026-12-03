@@ -1,7 +1,9 @@
 import { Controller } from "@hotwired/stimulus";
+import { isTyping } from "controllers/helpers/hotkeys";
 
 const STORAGE_KEY = "has-shortcuts";
 
+// Shift + H enables the single character shortcuts and shows their hints.
 export default class extends Controller {
   connect() {
     const enabled = localStorage.getItem(STORAGE_KEY) === "true";
@@ -9,18 +11,9 @@ export default class extends Controller {
   }
 
   toggleKeyboardNav(event) {
-    if (this.#shouldIgnore(event)) return;
+    if (event.defaultPrevented || isTyping(event)) return;
 
     const enabled = this.element.classList.toggle("has-shortcuts");
     localStorage.setItem(STORAGE_KEY, enabled);
-  }
-
-  // Shift + H types a capital H in text fields.
-  #shouldIgnore(event) {
-    return (
-      event.defaultPrevented ||
-      event.target.closest("input:not([type='checkbox']), textarea, select") ||
-      event.target.isContentEditable
-    );
   }
 }

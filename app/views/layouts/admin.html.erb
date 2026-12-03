@@ -20,9 +20,10 @@
 
   <body
     class="admin bg-base-100"
-    data-controller="theme"
+    data-controller="theme settings"
     data-theme-light-value="<%= @themes[:light] %>"
     data-theme-dark-value="<%= @themes[:dark] %>"
+    data-action="keydown.shift+h@window->settings#toggleKeyboardNav"
   >
     <%= turbo_stream_from :flashes %>
     <%= turbo_stream_from [:flashes, I18n.locale] %>
