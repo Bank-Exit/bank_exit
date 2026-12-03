@@ -30,16 +30,24 @@ class MerchantSyncStep < ApplicationRecord
   belongs_to :merchant_sync
 
   after_create_commit do
-    broadcast_append_to(
-      [:admin, :merchant_syncs, I18n.locale],
-      target: "steps_for_merchant_sync_#{merchant_sync.id}"
-    )
+    I18n.available_locales.each do |locale|
+      I18n.with_locale(locale) do
+        broadcast_append_to(
+          [:admin, :merchant_syncs, locale],
+          target: "steps_for_merchant_sync_#{merchant_sync.id}"
+        )
+      end
+    end
   end
 
   after_update_commit do
-    broadcast_replace_to(
-      [:admin, :merchant_syncs, I18n.locale]
-    )
+    I18n.available_locales.each do |locale|
+      I18n.with_locale(locale) do
+        broadcast_replace_to(
+          [:admin, :merchant_syncs, locale]
+        )
+      end
+    end
 
     merchant_sync.mark_as_success! if status_previously_changed?(from: :error, to: :success) && merchant_sync.merchant_sync_steps.all?(&:success?)
   end

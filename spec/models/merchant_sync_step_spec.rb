@@ -1,6 +1,26 @@
 require 'rails_helper'
 
 RSpec.describe MerchantSyncStep do
+  describe '[broadcasts]' do
+    let!(:merchant_sync) { create :merchant_sync }
+
+    I18n.available_locales.each do |locale|
+      context "with the #{locale} admin stream" do
+        let(:stream) { "admin:merchant_syncs:#{locale}" }
+
+        it 'broadcasts the created step' do
+          expect { create :merchant_sync_step, merchant_sync: merchant_sync }.to have_broadcasted_to(stream)
+        end
+
+        it 'broadcasts the updated step' do
+          step = create :merchant_sync_step, :pending, merchant_sync: merchant_sync
+
+          expect { step.update!(status: :success) }.to have_broadcasted_to(stream)
+        end
+      end
+    end
+  end
+
   describe '[status]' do
     context 'when merchant_sync is error' do
       let(:merchant_sync) { create :merchant_sync, :error }
