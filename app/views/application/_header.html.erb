@@ -97,7 +97,7 @@ background_header = "bg-base-100/90 shadow-sm backdrop-blur" %>
                       <%= link_to maps_path(coins: [coin]) do %>
                         <div class="avatar">
                           <div class="w-5">
-                            <%= image_tag icon_by_coin(coin), alt: "Logo #{coin}", class: "rounded-full" %>
+                            <%= image_tag icon_by_coin(coin), alt: "", class: "rounded-full" %>
                           </div>
                         </div>
 
@@ -142,7 +142,7 @@ background_header = "bg-base-100/90 shadow-sm backdrop-blur" %>
                       <%= link_to directories_path(coins: [coin]) do %>
                         <div class="avatar">
                           <div class="w-5">
-                            <%= image_tag icon_by_coin(coin), alt: "Logo #{coin}", class: "rounded-full" %>
+                            <%= image_tag icon_by_coin(coin), alt: "", class: "rounded-full" %>
                           </div>
                         </div>
 
@@ -155,8 +155,8 @@ background_header = "bg-base-100/90 shadow-sm backdrop-blur" %>
             </ul>
 
             <%= link_to maps_path, class: "md:max-w-sm max-lg:hidden mr-5" do %>
-              <%= image_tag "map_light.jpg", class: "rounded-lg map-light", alt: "Map light preview", loading: :lazy %>
-              <%= image_tag "map_dark.jpg", class: "rounded-lg map-dark", alt: "Map dark preview", loading: :lazy %>
+              <%= image_tag "map_light.jpg", class: "rounded-lg map-light", alt: t('.access_map'), loading: :lazy %>
+              <%= image_tag "map_dark.jpg", class: "rounded-lg map-dark", alt: t('.access_map'), loading: :lazy %>
             <% end %>
           </div>
         </div>
@@ -252,7 +252,7 @@ background_header = "bg-base-100/90 shadow-sm backdrop-blur" %>
                     <%= link_to ecosystem_path,
                       class: ('menu-active' if controller_name == "ecosystems") do %>
                       <%= t('ecosystems.show.title') %>
-                      <%= image_tag icon_by_coin('monero'), class: 'w-5', alt: "Monero" %>
+                      <%= image_tag icon_by_coin('monero'), class: 'w-5', alt: "" %>
                     <% end %>
                   </li>
                 </ul>

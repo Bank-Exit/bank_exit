@@ -65,6 +65,20 @@ RSpec.describe 'Welcome' do
     it { expect(page.at_css('button[popovertarget="popover-language"]')['aria-label']).to eq('Langue : Français') }
   end
 
+  describe 'header images' do
+    subject! { get '/en' }
+
+    let(:menu) { response.parsed_body.at_css('#main_menu') }
+
+    it 'hides the coin logos next to their name' do
+      expect(menu.at_css('a[href*="coins"] img')['alt']).to eq('')
+    end
+
+    it 'names the map preview link' do
+      expect(menu.at_css('img.map-light')['alt']).to eq('Access the map')
+    end
+  end
+
   describe 'modals' do
     subject! { get '/en' }
 
