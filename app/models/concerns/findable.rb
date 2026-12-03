@@ -35,11 +35,10 @@ module Findable
 
     def by_query(query)
       regex = /#{Regexp.escape(query)}/i
-      helpers = ActionController::Base.helpers
+      texts = searchable_texts_for(I18n.locale)
 
       all.select do |article|
-        article.title.match?(regex) ||
-          helpers.sanitize(article.render_template, tags: []).match?(regex)
+        article.title.match?(regex) || texts[article.identifier].match?(regex)
       end
     end
 
@@ -56,6 +55,26 @@ module Findable
     end
 
     private
+
+    # Plain text of the rendered articles, by identifier, searched by
+    # {by_query}. Cached per class and per locale like {rows_for}, as
+    # rendering every article on each search is slow.
+    #
+    # @return [Hash{String => String}]
+    def searchable_texts_for(locale)
+      return build_searchable_texts if Rails.application.config.enable_reloading
+
+      @searchable_texts_by_locale ||= Concurrent::Map.new
+      @searchable_texts_by_locale.compute_if_absent(locale) { build_searchable_texts.freeze }
+    end
+
+    def build_searchable_texts
+      helpers = ActionController::Base.helpers
+
+      all.to_h do |article|
+        [article.identifier, helpers.sanitize(article.render_template, tags: []).freeze]
+      end
+    end
 
     # Parsed YAML rows are cached per class and per locale, as these files
     # only change on deploy. The cache is skipped when code reloading is
