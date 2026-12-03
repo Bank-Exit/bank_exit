@@ -9,6 +9,10 @@ Rails.application.configure do
   # Make code changes take effect immediately without server restart.
   config.enable_reloading = true
 
+  # Reload code when a YAML data file changes, as some classes load them
+  # into constants (e.g. `ExtractCategory`, `MerchantIcon`).
+  config.watchable_dirs['db/yaml'] = %w[yml]
+
   # Do not eager load code on boot.
   config.eager_load = false
 
