@@ -194,6 +194,9 @@ de:
     index:
       title: Die Projekte
       headline: Das Kollektiv stellt verschiedene Projekte im Zusammenhang mit der alltäglichen und souveränen Nutzung von Bitcoin und Monero vor.
+    show:
+      subject: "[Bank-Exit] Projekt %{title}"
+      body: "Entdecke dieses Projekt auf der Bank-Exit Kollektiv-Webseite: %{link}"
 
   maps:
     index:

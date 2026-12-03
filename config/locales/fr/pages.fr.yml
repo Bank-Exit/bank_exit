@@ -203,6 +203,9 @@ fr:
     index:
       title: Les projets
       headline: Le Collectif présente différents projets liés aux usages quotidiens et souverains de Bitcoin et Monero.
+    show:
+      subject: "[Sortie de Banque] Projet %{title}"
+      body: "Viens découvrir ce projet sur le site du Collectif Sortie de Banque: %{link}"
 
   maps:
     index:

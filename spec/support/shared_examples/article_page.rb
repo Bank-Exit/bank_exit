@@ -15,6 +15,12 @@ RSpec.shared_examples 'an article page' do |model|
     expect(response.parsed_body.at_css('title').text).to start_with article.title.first(40)
   end
 
+  it 'shares the article link by email' do
+    mail_link = response.parsed_body.at_css('a[href^="mailto:"]')
+
+    expect(CGI.unescape(mail_link[:href])).to include "/en/#{folder}/#{article.identifier}"
+  end
+
   it 'links the previous and next articles', :aggregate_failures do
     expect(response.body).to include %(href="/en/#{folder}/#{articles.first.identifier}")
     expect(response.body).to include %(href="/en/#{folder}/#{articles.third.identifier}")
