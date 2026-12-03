@@ -64,11 +64,13 @@ export default class extends Controller {
 
     window.history.pushState({ path: url.href }, "", url.href);
 
-    // Inject filters GET params to download merchants link
-    const $downloadLink = document.getElementById("download_merchants");
-    const baseUrl = $downloadLink.href.split("?")[0];
-    const newHref = `${baseUrl}${url.search}`;
-    $downloadLink.href = newHref;
+    // Inject filters GET params to the download merchants form. The button
+    // (`button_to`) is not rendered when no merchant is found.
+    const $downloadForm = document.getElementById("download_merchants")?.form;
+    if (!$downloadForm) return;
+
+    const baseUrl = $downloadForm.action.split("?")[0];
+    $downloadForm.action = `${baseUrl}${url.search}`;
   }
 
   // Synchronize select category option with quick
