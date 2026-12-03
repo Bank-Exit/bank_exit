@@ -14,11 +14,11 @@
         <%= value %>
       <% else %>
         <% if value.start_with?("http") %>
-          <% cleaned_url = clean_url(CGI.unescape(value)) %>
+          <% displayed_url = display_url(CGI.unescape(value)) %>
 
-          <% if cleaned_url %>
+          <% if displayed_url %>
             <%= link_to(
-                cleaned_url.truncate(50),
+                displayed_url.truncate(50),
                 value,
                 target: :_blank,
                 rel: "noopener"

@@ -31,7 +31,7 @@
                   loading: :lazy %>
           <% end %>
 
-          <%= clean_url(contact.main_link) %>
+          <%= display_url(contact.main_link) %>
         <% end %>
       <% else %>
         <%= link_to contact.main_link,
@@ -44,7 +44,7 @@
                   style: icon_style,
                   alt: contact.title, loading: :lazy %>
 
-            <%= clean_url(contact.main_link) %>
+            <%= display_url(contact.main_link) %>
           </div>
         <% end %>
       <% end %>

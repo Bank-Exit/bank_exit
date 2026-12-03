@@ -40,7 +40,7 @@ module ApplicationHelper
     ISO3166::Country[country]&.emoji_flag
   end
 
-  def clean_url(value)
+  def display_url(value)
     value = value.to_s
     return nil unless value.valid_encoding?
 

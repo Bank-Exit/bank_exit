@@ -192,7 +192,7 @@ set_meta_tags og: { image: image },
               <% elsif contact_way.session? || contact_way.signal? %>
                 <%= contact_way.value %>
               <% else %>
-                <%= link_to clean_url(contact_way.value).truncate(50),
+                <%= link_to display_url(contact_way.value).truncate(50),
                             contact_way.value,
                             target: :_blank,
                             rel: "noopener" %>
@@ -217,7 +217,7 @@ set_meta_tags og: { image: image },
                   <%= link_to weblink.url,
                               target: :_blank,
                               rel: "noopener" do %>
-                    <%= weblink.title.presence || clean_url(weblink.url) %>
+                    <%= weblink.title.presence || display_url(weblink.url) %>
                   <% end %>
                 </li>
               <% end %>
@@ -226,7 +226,7 @@ set_meta_tags og: { image: image },
             <%= link_to weblinks.first.url,
                   target: :_blank,
                   rel: "noopener" do %>
-              <%= weblinks.first.title.presence || clean_url(weblinks.first.url) %>
+              <%= weblinks.first.title.presence || display_url(weblinks.first.url) %>
             <% end %>
           <% end %>
         </div>

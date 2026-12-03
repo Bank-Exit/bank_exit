@@ -1,8 +1,8 @@
 require 'rails_helper'
 
 RSpec.describe ApplicationHelper do
-  describe '#clean_url' do
-    subject { clean_url(url) }
+  describe '#display_url' do
+    subject { display_url(url) }
 
     context 'when URL starts with http://' do
       let(:url) { 'http://foobar.test' }
