@@ -66,69 +66,29 @@ module SEOHelper
     }
   end
 
-  def schema_dot_org_breadcrumb_blog(blog)
-    {
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        {
-          '@type': 'ListItem',
-          position: 1,
-          item: {
-            name: I18n.t('application.header.home'),
-            url: root_url
-          }
-        },
-        {
-          '@type': 'ListItem',
-          position: 2,
-          item: {
-            name: I18n.t('application.header.blogs'),
-            url: blogs_url
-          }
-        },
-        {
-          '@type': 'ListItem',
-          position: 3,
-          item: {
-            name: blog.title,
-            url: blog_url(blog)
-          }
-        }
-      ]
-    }
+  # @param article [ArticleDecorator] blog, project or tutorial
+  def schema_dot_org_breadcrumb_article(article)
+    index = article.object.class
+
+    schema_dot_org_breadcrumb(
+      [I18n.t('application.header.home'), root_url],
+      [I18n.t("application.header.#{index.model_name.route_key}"), polymorphic_url(index)],
+      [article.title, polymorphic_url(article)]
+    )
   end
 
-  def schema_dot_org_breadcrumb_tutorial(tutorial)
+  # @param items [Array<(String, String)>] name and URL of each item
+  def schema_dot_org_breadcrumb(*items)
     {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
-      itemListElement: [
+      itemListElement: items.map.with_index(1) do |(name, url), position|
         {
           '@type': 'ListItem',
-          position: 1,
-          item: {
-            name: I18n.t('application.header.home'),
-            url: root_url
-          }
-        },
-        {
-          '@type': 'ListItem',
-          position: 2,
-          item: {
-            name: I18n.t('application.header.tutorials'),
-            url: tutorials_url
-          }
-        },
-        {
-          '@type': 'ListItem',
-          position: 3,
-          item: {
-            name: tutorial.title,
-            url: tutorial_url(tutorial)
-          }
+          position: position,
+          item: { name: name, url: url }
         }
-      ]
+      end
     }
   end
 
@@ -144,14 +104,7 @@ module SEOHelper
     json[:description] = blog.overview if blog.overview
 
     json[:articleBody] = strip_tags(blog.render_template)
-
-    if blog.video?
-      json[:video] = {
-        '@type': 'VideoObject',
-        name: blog.video_title,
-        embedUrl: blog.video_url
-      }
-    end
+    json[:video] = schema_dot_org_video(blog) if blog.video?
 
     json
   end
@@ -166,14 +119,7 @@ module SEOHelper
     }
 
     json[:articleBody] = strip_tags(tutorial.render_template)
-
-    if tutorial.video?
-      json[:video] = {
-        '@type': 'VideoObject',
-        name: tutorial.video_title,
-        embedUrl: tutorial.video_url
-      }
-    end
+    json[:video] = schema_dot_org_video(tutorial) if tutorial.video?
 
     json
   end
@@ -187,14 +133,7 @@ module SEOHelper
     }
 
     json[:articleBody] = strip_tags(project.render_template)
-
-    if project.video?
-      json[:video] = {
-        '@type': 'VideoObject',
-        name: project.video_title,
-        embedUrl: project.video_url
-      }
-    end
+    json[:video] = schema_dot_org_video(project) if project.video?
 
     json
   end
@@ -324,6 +263,14 @@ module SEOHelper
   end
 
   private
+
+  def schema_dot_org_video(article)
+    {
+      '@type': 'VideoObject',
+      name: article.video_title,
+      embedUrl: article.video_url
+    }
+  end
 
   def site_for_page
     [

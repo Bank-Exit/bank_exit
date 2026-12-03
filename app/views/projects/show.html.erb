@@ -18,6 +18,10 @@ set_meta_tags og: { type: 'article', image: image },
   <script type="application/ld+json">
     <%= json_escape(schema_dot_org_project(@project).to_json).html_safe %>
   </script>
+
+  <script type="application/ld+json">
+    <%= json_escape(schema_dot_org_breadcrumb_article(@project).to_json).html_safe %>
+  </script>
 <% end %>
 
 <%= render 'articles/wrapper',

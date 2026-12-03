@@ -20,7 +20,7 @@ set_meta_tags og: { type: 'article', image: image },
   </script>
 
   <script type="application/ld+json">
-    <%= json_escape(schema_dot_org_breadcrumb_blog(@blog).to_json).html_safe %>
+    <%= json_escape(schema_dot_org_breadcrumb_article(@blog).to_json).html_safe %>
   </script>
 <% end %>
 
