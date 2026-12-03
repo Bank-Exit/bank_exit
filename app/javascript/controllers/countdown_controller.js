@@ -32,7 +32,7 @@ export default class extends Controller {
     }
 
     const { months, days, hours, minutes, seconds } =
-      this._calculateTimeDifference(now, this.endTimeDate);
+      this.#calculateTimeDifference(now, this.endTimeDate);
 
     this.setValue(this.monthsTarget, months);
     this.setValue(this.daysTarget, days);
@@ -55,11 +55,7 @@ export default class extends Controller {
     this.setValue(this.secondsTarget, 0);
   }
 
-  _pad(unit) {
-    return unit.toString().padStart(2, "0");
-  }
-
-  _calculateTimeDifference(now, deadline) {
+  #calculateTimeDifference(now, deadline) {
     if (deadline <= now) {
       return { months: 0, days: 0, hours: 0, minutes: 0, seconds: 0 };
     }

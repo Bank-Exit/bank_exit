@@ -20,9 +20,9 @@ export default class extends Controller {
     ).matches;
 
     if (this.prefersReducedMotion) {
-      this.interval = setInterval(() => this._update(), 5000);
+      this.interval = setInterval(() => this.#update(), 5000);
     } else {
-      this._tick();
+      this.#tick();
     }
   }
 
@@ -32,12 +32,12 @@ export default class extends Controller {
     }
   }
 
-  _tick() {
-    this._update();
-    requestAnimationFrame(this._tick.bind(this));
+  #tick() {
+    this.#update();
+    requestAnimationFrame(() => this.#tick());
   }
 
-  _update() {
+  #update() {
     const now = Date.now() / 1000;
     const elapsed = now - this.startTime;
     const currentValue = this.initialValue + this.rateValue * elapsed;
