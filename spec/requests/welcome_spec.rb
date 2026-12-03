@@ -40,4 +40,14 @@ RSpec.describe 'Welcome' do
       it { expect(response.body).not_to include('snow-stack') }
     end
   end
+
+  describe 'theme switcher' do
+    subject! { get '/en' }
+
+    let(:auto_theme_radio) { response.parsed_body.at_css('input[name="theme"][value="auto"]') }
+
+    it 'names the auto theme radio after the system theme' do
+      expect(auto_theme_radio['aria-label']).to eq('Switch to system theme')
+    end
+  end
 end
