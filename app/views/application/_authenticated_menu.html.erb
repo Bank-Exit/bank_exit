@@ -19,7 +19,7 @@
   <div>
     <span class="badge"><%= t('application.nav.admin_area') %></span>
 
-    <%= link_to admin_root_path, class: "btn btn-lg btn-circle btn-success" do %>
+    <%= link_to admin_root_path, class: "btn btn-lg btn-circle btn-success", aria: { label: t('application.nav.admin_area') } do %>
       <%= lucide_icon "lock-keyhole" %>
     <% end %>
   </div>
@@ -27,7 +27,7 @@
   <div>
     <span class="badge"><%= t('admin.shared.navbar.edit_my_profile') %></span>
 
-    <%= link_to edit_admin_profile_path, class: "btn btn-lg btn-circle btn-info" do %>
+    <%= link_to edit_admin_profile_path, class: "btn btn-lg btn-circle btn-info", aria: { label: t('admin.shared.navbar.edit_my_profile') } do %>
       <%= lucide_icon "user-pen" %>
     <% end %>
   </div>
@@ -39,7 +39,7 @@
         <span class="opacity-60">(<%= true_user.email_address %>)</span>
       </span>
 
-      <%= link_to stop_impersonating_admin_users_path, data: { turbo_method: :post }, class: "btn btn-lg btn-circle btn-error" do %>
+      <%= link_to stop_impersonating_admin_users_path, data: { turbo_method: :post }, class: "btn btn-lg btn-circle btn-error", aria: { label: "Retour à mon vrai compte" } do %>
         <%= lucide_icon "user-round-x" %>
       <% end %>
     </div>
@@ -48,7 +48,7 @@
   <div>
     <span class="badge"><%= t('logout') %></span>
 
-    <%= link_to session_path, data: { turbo_method: :delete }, class: "btn btn-lg btn-circle btn-warning" do %>
+    <%= link_to session_path, data: { turbo_method: :delete }, class: "btn btn-lg btn-circle btn-warning", aria: { label: t('logout') } do %>
       <%= lucide_icon "log-out", class: "-rotate-180" %>
     <% end %>
   </div>

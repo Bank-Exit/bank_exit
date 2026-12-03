@@ -79,6 +79,18 @@ RSpec.describe 'Welcome' do
     end
   end
 
+  describe 'authenticated floating menu' do
+    include_context 'with user role', :super_admin
+
+    # Not a `subject!`, which would run before the sign in of the shared context.
+    before { get '/en' }
+
+    let(:fab) { response.parsed_body.at_css('.fab') }
+
+    it { expect(fab.at_css('a[href="/en/admin"]')['aria-label']).to eq(I18n.t('application.nav.admin_area', locale: :en)) }
+    it { expect(fab.at_css('a[data-turbo-method="delete"]')['aria-label']).to eq('Logout') }
+  end
+
   describe 'modals' do
     subject! { get '/en' }
 
