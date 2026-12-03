@@ -6,16 +6,11 @@ class QuestionsController < PublicController
   # @route GET /en/questions/results {locale: "en"} (results_questions_en)
   # @route GET /questions/results
   def results
-    response = Questions::BuildResponse.call(
-      profile, level, service
-    )
-
-    if response[:type] == :redirect
-      if response[:id]
-        redirect_to send(response[:to], id: response[:id])
-      else
-        redirect_to send(response[:to])
-      end
+    case Questions::BuildResponse.call(profile, level, service)
+    in { redirect: :root }
+      redirect_to root_path
+    in { tutorial: }
+      redirect_to tutorial_path(tutorial)
     else
       @profile = profile
       @level = level

@@ -1,6 +1,17 @@
 module Questions
   class BuildResponse < ApplicationService
-    include Rails.application.routes.url_helpers
+    TUTORIAL_BY_SERVICE = {
+      accounting: 'accounting',
+      messaging: 'session-messaging',
+      social_network: 'nostr-social-network',
+      buy_no_kyc: 'bitcoin-nokyc',
+      buy_btc: 'bitcoin-nokyc',
+      buy_xmr: 'monero-nokyc',
+      kitty: 'funding-monero',
+      debank: 'crash-course',
+      node: 'monero-node-easymonerod',
+      anonymous: 'cakewallet-monero'
+    }.freeze
 
     attr_reader :profile, :level, :service
 
@@ -10,31 +21,14 @@ module Questions
       @service = service&.to_sym
     end
 
+    # @return [Hash] `{ redirect: :root }` when an answer is missing,
+    #   `{ tutorial: identifier }` when a tutorial covers the service,
+    #   or an empty hash to render the results page.
     def call
-      return { type: :redirect, to: :root_path } unless valid?
+      return { redirect: :root } unless valid?
 
-      case service
-      when :accounting
-        { type: :redirect, to: :tutorial_path, id: 'accounting' }
-      when :messaging
-        { type: :redirect, to: :tutorial_path, id: 'session-messaging' }
-      when :social_network
-        { type: :redirect, to: :tutorial_path, id: 'nostr-social-network' }
-      when :buy_no_kyc, :buy_btc
-        { type: :redirect, to: :tutorial_path, id: 'bitcoin-nokyc' }
-      when :buy_xmr
-        { type: :redirect, to: :tutorial_path, id: 'monero-nokyc' }
-      when :kitty
-        { type: :redirect, to: :tutorial_path, id: 'funding-monero' }
-      when :debank
-        { type: :redirect, to: :tutorial_path, id: 'crash-course' }
-      when :node
-        { type: :redirect, to: :tutorial_path, id: 'monero-node-easymonerod' }
-      when :anonymous
-        { type: :redirect, to: :tutorial_path, id: 'cakewallet-monero' }
-      else
-        { type: :render }
-      end
+      tutorial = TUTORIAL_BY_SERVICE[service]
+      tutorial ? { tutorial: } : {}
     end
 
     private
