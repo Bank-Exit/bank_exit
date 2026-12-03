@@ -14,6 +14,12 @@ class EcosystemItem < ApplicationRecord
 
   validates :name_en, presence: true
   validates :description_en, presence: true
+  validates :picture,
+            content_type: {
+              in: ['image/png', 'image/jpeg'],
+              spoofing_protection: true
+            },
+            size: { less_than: 1.megabyte }
 
   scope :enabled, -> { where(enabled: true) }
 end
