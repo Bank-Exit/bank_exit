@@ -14,10 +14,8 @@ module Merchants
     def call
       @diff_ids = Merchant.pluck(:original_identifier) - geojson_merchant_ids
 
-      # Mark record as soft deleted
-      all_merchants
-        .where(deleted_at: nil)
-        .update_all(deleted_at: Time.current)
+      # Soft delete the merchants removed from OSM
+      all_merchants.available.update_all(deleted_at: Time.current)
 
       return unless FeatureFlag.enabled?(:github)
 

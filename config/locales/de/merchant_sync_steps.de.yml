@@ -5,7 +5,7 @@ de:
     convert_to_geojson: Konvertierung von JSON zu GeoJSON
     save_data: Speichern der Daten in der Datenbank
     attach_json: Anhängen der GeoJSON-Datei
-    notify_github: Prüfung und Benachrichtigung der GitHub-API über gelöschte Händler
+    notify_github: Deaktivierung (Soft Delete) der aus OSM gelöschten Händler und Benachrichtigung der GitHub-API
     reactivate_disabled: Reaktivierung deaktivierter Händler (Soft Delete)
     assign_country: Zuweisung der Länder an die Händler
     diff_change: Prüfung der Unterschiede zwischen alten und neuen Händlern

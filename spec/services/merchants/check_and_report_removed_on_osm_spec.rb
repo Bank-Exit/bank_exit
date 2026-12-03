@@ -68,7 +68,7 @@ RSpec.describe Merchants::CheckAndReportRemovedOnOSM do
         call
       end
 
-      it { expect(merchant).to be_soft_deleted }
+      it { expect(merchant.reload).to be_soft_deleted }
     end
   end
 end

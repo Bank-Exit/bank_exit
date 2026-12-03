@@ -5,7 +5,7 @@ en:
     convert_to_geojson: Converting JSON to GeoJSON
     save_data: Saving data to database
     attach_json: Attaching GeoJSON file
-    notify_github: Checking and notifying Github API for deleted merchants
+    notify_github: Soft deleting merchants removed from OSM and notifying Github API
     reactivate_disabled: Reactivating soft deleted merchants
     assign_country: Assigning countries to merchants
     diff_change: Checking changes between previous and new merchants
