@@ -112,5 +112,12 @@ RSpec.describe 'Merchants::Reports' do
 
     it { expect(label.text).to include('Description') }
     it { expect(label['class']).to include('sr-only') }
+
+    it 'names the modal after the merchant' do
+      fragment = Nokogiri::HTML5.fragment(response.body)
+      title_id = fragment.at_css('dialog')['aria-labelledby']
+
+      expect(fragment.at_css("##{title_id}").text.strip).to eq(merchant.name)
+    end
   end
 end

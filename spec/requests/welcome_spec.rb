@@ -65,6 +65,19 @@ RSpec.describe 'Welcome' do
     it { expect(page.at_css('button[popovertarget="popover-language"]')['aria-label']).to eq('Langue : Français') }
   end
 
+  describe 'modals' do
+    subject! { get '/en' }
+
+    let(:page) { response.parsed_body }
+
+    it 'names the modal after its title' do
+      expect(page.at_css('#modal_help_title').text.strip).to eq('Help')
+    end
+
+    it { expect(page.at_css('dialog#modal_help')['aria-labelledby']).to eq('modal_help_title') }
+    it { expect(page.at_css('dialog#turbo-confirm')['aria-labelledby']).to be_nil }
+  end
+
   describe 'theme switcher' do
     subject! { get '/en' }
 

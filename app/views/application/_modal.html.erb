@@ -15,7 +15,11 @@ modal_body_classes = class_names(
   "space-y-2",
   "overflow-y-auto",
   "max-h-[80lvh]"
-) %>
+)
+
+# Modals injected by Turbo Stream have no id, so their title gets a random one.
+has_title = modal_title.present? || content_for?(:modal_title)
+title_id = "#{id.presence || "modal_#{SecureRandom.hex(4)}"}_title" %>
 
 <%#
   When the modal is loaded via Turbo Stream, the original button click
@@ -28,17 +32,18 @@ modal_body_classes = class_names(
 <%= tag.dialog(
   id: id,
   class: "modal",
+  aria: { labelledby: (title_id if has_title) },
   data: data
 ) do %>
   <div class="<%= modal_box_classes %>">
-    <% if modal_title.present? || content_for?(:modal_title) %>
+    <% if has_title %>
       <header class="sticky">
         <% if modal_title.present? %>
-          <h3 class="text-lg font-bold">
+          <h3 class="text-lg font-bold" id="<%= title_id %>">
             <%== modal_title %>
           </h3>
         <% elsif content_for?(:modal_title) %>
-          <h3 class="text-lg font-bold">
+          <h3 class="text-lg font-bold" id="<%= title_id %>">
             <%= yield :modal_title %>
           </h3>
         <% end %>
