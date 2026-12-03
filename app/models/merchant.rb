@@ -44,14 +44,27 @@ class Merchant < ApplicationRecord
   scope :no_kyc, -> { where(ask_kyc: false) }
   scope :not_atms, -> { where.not(category: :atm).or(where(category: nil)) }
 
-  # Sorted country codes of the available merchants.
+  CACHE_VERSION_KEY = 'merchants/cache_version'.freeze
+
+  # Version of every cache built from the merchants (filters, map markers,
+  # countries, statistics). Pass it as the `version:` of these caches.
   #
-  # Cached under the `MERCHANTS_FILTER` prefix, so that {FetchMerchants}
-  # invalidates it after each synchronization.
+  # @return [String]
+  def self.cache_version
+    Rails.cache.fetch(CACHE_VERSION_KEY) { SecureRandom.uuid }
+  end
+
+  # Expires every cache built from the merchants at once, by changing
+  # their {.cache_version}. Called after each synchronization.
+  def self.expire_cache!
+    Rails.cache.write(CACHE_VERSION_KEY, SecureRandom.uuid)
+  end
+
+  # Sorted country codes of the available merchants.
   #
   # @return [Array<String>]
   def self.available_countries
-    Rails.cache.fetch('MERCHANTS_FILTER:countries', expires_in: 6.hours) do
+    Rails.cache.fetch('MERCHANTS_FILTER:countries', expires_in: 6.hours, version: cache_version) do
       available.where.not(country: [nil, '']).distinct.order(:country).pluck(:country)
     end
   end

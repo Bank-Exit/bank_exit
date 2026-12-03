@@ -290,4 +290,23 @@ RSpec.describe FetchMerchants do
       it { expect(merchant_sync_step.status).to eq 'error' }
     end
   end
+
+  describe '[cache]' do
+    before { allow(Merchant).to receive(:expire_cache!) }
+
+    context 'when the sync succeeds' do
+      before { call }
+
+      it { expect(Merchant).to have_received(:expire_cache!).once }
+    end
+
+    context 'when the sync fails' do
+      before do
+        stub_overpass_request_failure
+        call
+      end
+
+      it { expect(Merchant).to have_received(:expire_cache!).once }
+    end
+  end
 end

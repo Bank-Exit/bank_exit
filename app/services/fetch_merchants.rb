@@ -61,10 +61,10 @@ class FetchMerchants < ApplicationService
     Merchant.broadcast_flash(:alert, e.message)
   end
 
-  # The cache is always invalidated, as data may have been saved
+  # The cache is always expired, as data may have been saved
   # before a failing step.
   def finish
-    invalidate_cache
+    Merchant.expire_cache!
     broadcast_success unless @merchant_sync.error?
   end
 
@@ -188,23 +188,6 @@ class FetchMerchants < ApplicationService
 
     Merchant.upsert_all(data, unique_by: :identifier)
   end
-
-  # Manually invalidate cache after Overpass sync
-  # simplecov:disable
-  def invalidate_cache
-    return if Rails.env.test?
-
-    merchants_cache = '%:MERCHANTS_FILTER:%'
-    statistics_concern = "#{Rails.env}:concerns/statistics%"
-    statistics_views = "#{Rails.env}:views/statistics%"
-
-    records = SolidCache::Entry.where(
-      'key LIKE ? OR key LIKE ? OR key LIKE ?',
-      merchants_cache, statistics_concern, statistics_views
-    )
-    records.delete_all
-  end
-  # simplecov:enable
 
   def skip_countries?
     skip_countries

@@ -36,7 +36,8 @@ module Merchandable
   def merchant_ids
     @merchant_ids ||= Rails.cache.fetch(
       "#{search_criteria.cache_key}:ids",
-      expires_in: CACHE_EXPIRES_IN
+      expires_in: CACHE_EXPIRES_IN,
+      version: Merchant.cache_version
     ) do
       filtered_merchants.ids
     end
@@ -45,7 +46,8 @@ module Merchandable
   def merchants_markers
     @merchants_markers ||= Rails.cache.fetch(
       "#{I18n.locale}:#{search_criteria.cache_key}:json",
-      expires_in: CACHE_EXPIRES_IN
+      expires_in: CACHE_EXPIRES_IN,
+      version: Merchant.cache_version
     ) do
       # Markers order does not matter, skip the useless `ORDER BY`.
       merchants = filtered_merchants

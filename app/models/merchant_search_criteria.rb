@@ -28,7 +28,8 @@ MerchantSearchCriteria = Data.define(
     )
   end
 
-  # Starts with `MERCHANTS_FILTER`, used by {FetchMerchants} to invalidate it.
+  # Starts with `MERCHANTS_FILTER`. Cache it with {Merchant.cache_version},
+  # so that it expires after each synchronization.
   #
   # @return [String]
   def cache_key

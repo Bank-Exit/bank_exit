@@ -33,7 +33,7 @@ RSpec.describe MerchantSearchCriteria do
   end
 
   describe '#cache_key' do
-    it 'starts with the prefix invalidated by FetchMerchants' do
+    it 'starts with the merchants filter prefix' do
       expect(described_class.new.cache_key).to start_with('MERCHANTS_FILTER:')
     end
 

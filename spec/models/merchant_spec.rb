@@ -92,6 +92,30 @@ RSpec.describe Merchant do
     it { is_expected.to eq %w[CH FR] }
   end
 
+  describe '.expire_cache!' do
+    let(:cache) { ActiveSupport::Cache::MemoryStore.new }
+
+    before { allow(Rails).to receive(:cache).and_return(cache) }
+
+    it 'keeps the same cache version until then' do
+      version = described_class.cache_version
+
+      expect(described_class.cache_version).to eq version
+    end
+
+    it 'changes the cache version' do
+      expect { described_class.expire_cache! }.to change(described_class, :cache_version)
+    end
+
+    it 'expires the caches built from the merchants' do
+      described_class.available_countries # Caches an empty list
+      create :merchant, country: 'FR'
+
+      expect { described_class.expire_cache! }
+        .to change(described_class, :available_countries).from([]).to(%w[FR])
+    end
+  end
+
   describe '.bitcoin' do
     subject { described_class.bitcoin }
 
