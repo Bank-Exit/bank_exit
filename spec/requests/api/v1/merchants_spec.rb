@@ -146,7 +146,11 @@ RSpec.describe 'API::V1::Merchants' do
 
         run_test! do |response|
           expect(response).to have_http_status :not_found
-          expect(parsed_response['errors'].first['status']).to eq(404)
+          expect(parsed_response['errors'].first).to include(
+            'status' => 404,
+            'title' => 'Not Found',
+            'detail' => I18n.t('exceptions.merchant.not_found', locale: :en)
+          )
         end
       end
     end
