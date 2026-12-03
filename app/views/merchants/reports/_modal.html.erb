@@ -17,7 +17,7 @@
         url: merchant_report_path(merchant),
         html: { class: "space-y-2 px-1" },
         method: :post do |f| %>
-    <%= f.input :description, as: :text, label: false %>
+    <%= f.input :description, as: :text, label_html: { class: 'sr-only' } %>
 
     <%= f.input :nickname, wrapper_html: { class: "hidden" } %>
 

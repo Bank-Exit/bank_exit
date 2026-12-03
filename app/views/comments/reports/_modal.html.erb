@@ -15,10 +15,10 @@
                       html: { class: 'space-y-2 px-1' } do |f| %>
     <%= f.input :flag_reason,
                 collection: select_options_for(Comment, :flag_reasons),
-                label: false,
+                label_html: { class: 'sr-only' },
                 prompt: :translate %>
 
-    <%= f.input :description, as: :text, label: false %>
+    <%= f.input :description, as: :text, label_html: { class: 'sr-only' } %>
     <%= f.input :nickname, wrapper_html: { class: 'hidden' } %>
 
     <div class="flex justify-end">

@@ -20,6 +20,7 @@
         autocomplete: 'off',
         value: params[:search],
         placeholder: t('simple_form.placeholders.map.search'),
+        aria: { label: t('search') },
         data: {
           map__filter_target: 'input'
         }
@@ -36,6 +37,7 @@
         selected: params[:country],
         include_blank: :translate,
         input_html: {
+          aria: { label: t('simple_form.labels.defaults.country') },
           autocomplete: true,
           data: {
             map__filter_target: 'input'
@@ -51,6 +53,7 @@
         selected: params[:continent],
         include_blank: :translate,
         input_html: {
+          aria: { label: t('simple_form.labels.defaults.continent') },
           data: {
             map__filter_target: 'input'
           }
@@ -62,6 +65,7 @@
     <% category_group_title_scope = 'simple_form.labels.map.category' %>
 
     <select
+      aria-label="<%= t('simple_form.labels.defaults.category') %>"
       class="select w-full"
       name="category"
       data-map--filter-target="input"

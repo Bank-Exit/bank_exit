@@ -179,4 +179,16 @@ RSpec.describe 'Comments::Reports' do
       end
     end
   end
+
+  describe 'report form labels' do
+    subject! do
+      get "/en/merchants/#{commentable.identifier}/comments/#{comment.id}/report/new", as: :turbo_stream
+    end
+
+    let(:commentable) { create :merchant }
+    let(:form) { Nokogiri::HTML5.fragment(response.body) }
+
+    it { expect(form.at_css('label[for="comment_report_flag_reason"]').text).to include('Reason for the report') }
+    it { expect(form.at_css('label[for="comment_report_description"]').text).to include('Description') }
+  end
 end

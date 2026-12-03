@@ -27,6 +27,7 @@ fr:
         department: Département 🇫🇷
         region: Région 🇫🇷
         country: Pays
+        continent: Continent
         world: Monde
 
       questions:
@@ -64,6 +65,10 @@ fr:
       merchant:
         remove_logo: Supprimer le logo
         remove_banner: Supprimer la bannière
+
+      comment_report:
+        flag_reason: Raison du signalement
+        description: Description
 
       merchant_report:
         description: Description

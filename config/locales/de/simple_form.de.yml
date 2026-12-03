@@ -27,6 +27,7 @@ de:
         department: Landkreis 🇫🇷
         region: Region 🇫🇷
         country: Land
+        continent: Kontinent
         world: Welt
 
       questions:
@@ -64,6 +65,10 @@ de:
       merchant:
         remove_logo: Logo entfernen
         remove_banner: Banner entfernen
+
+      comment_report:
+        flag_reason: Grund der Meldung
+        description: Beschreibung
 
       merchant_report:
         description: Beschreibung

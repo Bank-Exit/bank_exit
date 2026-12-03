@@ -104,4 +104,13 @@ RSpec.describe 'Merchants::Reports' do
       end
     end
   end
+
+  describe 'report form label' do
+    subject! { get "/en/merchants/#{merchant.identifier}/report/new", as: :turbo_stream }
+
+    let(:label) { Nokogiri::HTML5.fragment(response.body).at_css('label[for="merchant_report_description"]') }
+
+    it { expect(label.text).to include('Description') }
+    it { expect(label['class']).to include('sr-only') }
+  end
 end

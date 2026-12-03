@@ -27,6 +27,7 @@ en:
         department: Department 🇫🇷
         region: Region 🇫🇷
         country: Country
+        continent: Continent
         world: World
 
       questions:
@@ -64,6 +65,10 @@ en:
       merchant:
         remove_logo: Remove logo
         remove_banner: Remove banner
+
+      comment_report:
+        flag_reason: Reason for the report
+        description: Description
 
       merchant_report:
         description: Description

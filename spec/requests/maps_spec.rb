@@ -190,4 +190,15 @@ RSpec.describe 'Maps' do
       expect(response.body.scan('<wpt').size).to eq(2)
     end
   end
+
+  describe 'filters accessible names' do
+    subject! { get '/en/map/5/45.7831/3.0824' }
+
+    let(:form) { response.parsed_body.at_css('#merchants_filter') }
+
+    it { expect(form.at_css('input[name="search"]')['aria-label']).to eq('Search') }
+    it { expect(form.at_css('select[name="country"]')['aria-label']).to eq('Country') }
+    it { expect(form.at_css('select[name="continent"]')['aria-label']).to eq('Continent') }
+    it { expect(form.at_css('select[name="category"]')['aria-label']).to eq('Category') }
+  end
 end
