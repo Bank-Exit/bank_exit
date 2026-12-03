@@ -229,7 +229,8 @@
 
       <div class="flex justify-between items-center">
         <%= render 'application/theme_switcher' %>
-        <%= render 'application/language_switcher', show_current_label: false %>
+        <%# At the bottom of the sidebar, so the dropdown opens upwards. %>
+        <%= render 'application/language_switcher', show_current_label: false, open_upwards: true %>
       </div>
     </div>
   </aside>

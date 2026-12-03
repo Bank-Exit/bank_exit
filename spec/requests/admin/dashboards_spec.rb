@@ -22,4 +22,14 @@ RSpec.describe 'Admin::Dashboards' do
       it_behaves_like 'access unauthenticated'
     end
   end
+
+  describe 'language dropdown of the sidebar' do
+    include_context 'with user role', :admin
+
+    before { get '/admin/dashboard' }
+
+    it 'opens upwards from the bottom of the sidebar' do
+      expect(response.parsed_body.at_css('#popover-language')['class']).to include('dropdown-top')
+    end
+  end
 end

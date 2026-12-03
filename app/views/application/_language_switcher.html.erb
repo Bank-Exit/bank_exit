@@ -1,4 +1,4 @@
-<%# locals: (show_current_label: true, show_label: true) %>
+<%# locals: (show_current_label: true, show_label: true, open_upwards: false) %>
 
 <div class="flex items-center gap-1">
   <button
@@ -19,7 +19,7 @@
   </button>
 
   <ul
-    class="dropdown menu w-52 rounded-box bg-base-100 shadow-sm"
+    class="<%= class_names('dropdown menu w-52 rounded-box bg-base-100 shadow-sm', 'dropdown-top': open_upwards) %>"
     popover
     id="popover-language"
     style="position-anchor:--anchor-language"
