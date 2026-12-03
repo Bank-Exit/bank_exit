@@ -19,10 +19,8 @@ module Admin
 
       @dashboard_presenter = Admin::DashboardPresenter.new
 
-      merchants = Merchant.order(updated_at: :asc)
-
       merchants = FilterMerchants.call(
-        merchants,
+        Merchant.all,
         query: query,
         category: category,
         country: country,
@@ -35,7 +33,7 @@ module Admin
       merchants = if show_deleted?
                     merchants.deleted.reorder(deleted_at: :desc)
                   else
-                    merchants.reverse_order
+                    merchants.reorder(updated_at: :desc)
                   end
 
       @merchant_sync = MerchantSync.sync.last
