@@ -56,30 +56,34 @@
 </div>
 
 <script nonce="<%= request.content_security_policy_nonce %>">
-  document.addEventListener("turbo:load", () => {
-    const components = document.querySelectorAll("[data-snowflakes]");
+  // Turbo runs this script again on each visit: the listeners are only
+  // added on the first run, otherwise they would pile up.
+  if (!window.snowflakesListening) {
+    window.snowflakesListening = true;
 
-    components.forEach((component) => {
-      const input = component.querySelector("[data-snowflakes-toggle]");
-      if (!input) return;
+    const updateSnowState = (enabled) => {
+      document.documentElement.classList.toggle("snow-disabled", !enabled);
+    };
 
+    document.addEventListener("turbo:load", () => {
       const saved = localStorage.getItem("with-snowflakes") ?? "true";
       const isEnabled = saved === "true";
 
-      input.checked = isEnabled;
-      updateSnowState(isEnabled);
-
-      input.addEventListener("click", () => {
-        const checked = input.checked;
-        updateSnowState(checked);
-        localStorage.setItem("with-snowflakes", checked);
+      document.querySelectorAll("[data-snowflakes-toggle]").forEach((input) => {
+        input.checked = isEnabled;
       });
+
+      updateSnowState(isEnabled);
     });
 
-    function updateSnowState(enabled) {
-      document.documentElement.classList.toggle("snow-disabled", !enabled);
-    }
-  });
+    // Delegated, so that it also works for the inputs of the next pages.
+    document.addEventListener("click", ({ target }) => {
+      if (!target.matches("[data-snowflakes-toggle]")) return;
+
+      updateSnowState(target.checked);
+      localStorage.setItem("with-snowflakes", target.checked);
+    });
+  }
 </script>
 
 <style> <%# herb:disable html-head-only-elements %>
