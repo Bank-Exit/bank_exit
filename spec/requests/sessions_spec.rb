@@ -71,6 +71,11 @@ RSpec.describe 'Sessions' do
 
           it { expect(response).to redirect_to send("admin_root_#{locale}_path") }
 
+          it 'expires the session cookie' do
+            expires = response.headers['Set-Cookie'].to_s[/session_id=[^\n]*expires=([^;\n]+)/i, 1]
+            expect(Time.zone.parse(expires)).to be_within(1.minute).of(Session::DURATION.from_now)
+          end
+
           it 'stores the IP hashed with a secret key', :aggregate_failures do
             expect(Session.last.ip_address).to match(/\A\h{64}\z/)
             expect(Session.last.ip_address).not_to eq Digest::SHA256.hexdigest('127.0.0.1')

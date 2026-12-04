@@ -1,5 +1,10 @@
 class Session < ApplicationRecord
+  # The user must log in again after this duration.
+  DURATION = 30.days
+
   belongs_to :user
+
+  scope :active, -> { where(created_at: DURATION.ago..) }
 end
 
 # == Schema Information

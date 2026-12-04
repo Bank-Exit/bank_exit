@@ -33,7 +33,7 @@ module Authentication
   def find_session_by_cookie
     return unless cookies.signed[:session_id]
 
-    Session.joins(:user).merge(User.enabled).find_by(id: cookies.signed[:session_id])
+    Session.active.joins(:user).merge(User.enabled).find_by(id: cookies.signed[:session_id])
   rescue StandardError
     nil
   end
@@ -53,7 +53,9 @@ module Authentication
   def start_new_session_for(user)
     user.sessions.create!(user_agent: request.user_agent, ip_address: encrypted_ip).tap do |session|
       Current.session = session
-      cookies.signed.permanent[:session_id] = { value: session.id, httponly: true, same_site: :lax }
+      cookies.signed[:session_id] = {
+        value: session.id, expires: Session::DURATION.from_now, httponly: true, same_site: :lax
+      }
     end
   end
 

@@ -30,6 +30,14 @@ RSpec.describe 'Admin::Dashboards' do
 
       it_behaves_like 'access unauthenticated'
     end
+
+    context 'when the session is expired' do
+      include_context 'with user role', :admin
+
+      before { current_user.sessions.update_all(created_at: (Session::DURATION + 1.minute).ago) }
+
+      it_behaves_like 'access unauthenticated'
+    end
   end
 
   describe 'language dropdown of the sidebar' do
