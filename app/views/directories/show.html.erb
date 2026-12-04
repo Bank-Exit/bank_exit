@@ -189,7 +189,7 @@ set_meta_tags og: { image: image },
                 <%= mail_to contact_way.value, contact_way.value %>
               <% elsif contact_way.phone? %>
                 <%= phone_to contact_way.value, contact_way.value %>
-              <% elsif contact_way.session? || contact_way.signal? %>
+              <% elsif contact_way.session? || contact_way.signal? || !contact_way.safe_link? %>
                 <%= contact_way.value %>
               <% else %>
                 <%= link_to display_url(contact_way.value).truncate(50),

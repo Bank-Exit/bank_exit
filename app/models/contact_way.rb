@@ -35,10 +35,36 @@ class ContactWay < ApplicationRecord
             format: { with: URI::MailTo::EMAIL_REGEXP },
             if: :email?
   validates :value, url: true, if: :website?
+  validate :value_must_have_a_safe_scheme, if: :displayed_as_link?
 
-  after_validation :prefix_social_networks, if: :social_network?
+  before_validation :prefix_social_networks, if: :social_network?
+
+  # URL schemes allowed in the links built from the value.
+  SAFE_SCHEMES = %w[http https xmpp].freeze
+
+  # Whether the value can be used as a link `href` (e.g. no `javascript:`).
+  # A value without scheme (e.g. a handle) is a relative link, so it is safe.
+  #
+  # @return [Boolean]
+  def safe_link?
+    # Browsers ignore leading control characters and spaces, and tabs or
+    # new lines anywhere, when parsing an URL (e.g. "java\tscript:").
+    url = value.to_s.gsub(/[\t\n\r]/, '').sub(/\A[\x00-\x20]+/, '')
+    scheme = url[/\A([a-z][a-z\d+.-]*):/i, 1]
+
+    scheme.nil? || scheme.downcase.in?(SAFE_SCHEMES)
+  end
 
   private
+
+  def value_must_have_a_safe_scheme
+    errors.add(:value, :invalid_url) unless safe_link?
+  end
+
+  # Websites are already checked by {UrlValidator}.
+  def displayed_as_link?
+    !email? && !phone? && !session? && !signal? && !website?
+  end
 
   def prefix_social_networks
     self.value = SocialUrlPrefixer.call(role, value).presence || value

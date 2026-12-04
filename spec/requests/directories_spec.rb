@@ -36,6 +36,27 @@ RSpec.describe 'Directories' do
     it { expect(button['aria-label']).to eq('Details') }
   end
 
+  describe 'contact ways of GET /en/directories/:id' do
+    subject(:action) { get "/en/directories/#{directory.id}" }
+
+    let(:directory) { directories.first }
+    let(:page) { response.parsed_body }
+
+    before do
+      create :contact_way, :nostr, contactable: directory, value: 'https://njump.to/osm'
+
+      # Saved before the scheme validation existed.
+      build(:contact_way, :substack, contactable: directory, value: 'javascript:alert(1)')
+        .save!(validate: false)
+
+      action
+    end
+
+    it { expect(page.at_css('a[href="https://njump.to/osm"]')).to be_present }
+    it { expect(page.at_css('a[href^="javascript"]')).to be_nil }
+    it { expect(page.text).to include('javascript:alert(1)') }
+  end
+
   TEST_LOCALES.each do |locale|
     describe "GET /#{locale}/directories" do
       subject! { get "/#{locale}/directories" }
