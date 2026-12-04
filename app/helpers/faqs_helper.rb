@@ -1,28 +1,34 @@
 module FAQsHelper
-  # This method parses FAQ content that have some {{mustach}}
-  # dynamic variables such as a Rails route.
+  # A route written in a FAQ answer, e.g. `{{maps#index}}` or
+  # `{{tutorials#show->accounting}}` (controller, action and optional id).
+  FAQ_ROUTE_PATTERN = /\{\{([^}]+)\}\}(?!\})/
+
+  # Articles whose title is used as the label of their link.
+  TITLED_CONTROLLERS = %w[tutorials blogs].freeze
+
+  # Replaces the routes of a FAQ answer by links, without
+  # modifying the given answer.
+  #
+  # @param answer [String] e.g. "See {{maps#index}}."
+  # @return [String]
   def parsed_faq_answer(answer)
-    mustaches = answer.scan(/\{\{[^}]+\}\}(?!\})/)
-    mustaches.each do |mustache|
-      mustache.gsub!('{{', '').gsub!('}}', '')
+    answer.gsub(FAQ_ROUTE_PATTERN) { faq_route_link(Regexp.last_match(1)) }
+  end
 
-      delimiters = ['#', '->']
-      controller, action, id = mustache.split(Regexp.union(delimiters))
+  private
 
-      link = url_for(controller: controller, action: action, id: id)
+  # @param route [String] e.g. "tutorials#show->accounting"
+  def faq_route_link(route)
+    controller, action, id = route.split(/#|->/)
+    url = url_for(controller: controller, action: action, id: id)
 
-      label = link
+    link_to(faq_link_label(controller, id) || url, url)
+  end
 
-      # Find article title to be used as text for link
-      if controller.in?(%w[tutorials blogs]) && id
-        resource = controller.classify.constantize.find(id)
-        label = resource.title
-      end
+  # @return [String, nil] the article title, if the route targets one
+  def faq_link_label(controller, id)
+    return unless id && controller.in?(TITLED_CONTROLLERS)
 
-      answer.gsub!(mustache, link_to(label, link))
-            .gsub!('{{', '')&.gsub!('}}', '')
-    end
-
-    answer
+    controller.classify.constantize.find(id).title
   end
 end
