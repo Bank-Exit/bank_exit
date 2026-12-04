@@ -13,46 +13,46 @@ export default class extends Controller {
       return;
     }
 
-    this.update();
-    this.timer = setInterval(() => this.update(), 1000);
+    this.#update();
+    this.timer = setInterval(() => this.#update(), 1000);
   }
 
   disconnect() {
     clearInterval(this.timer);
   }
 
-  update() {
+  #update() {
     const now = new Date();
     const diff = this.endTimeDate - now;
 
     if (diff <= 0) {
       clearInterval(this.timer);
-      this.setAllToZero();
+      this.#setAllToZero();
       return;
     }
 
     const { months, days, hours, minutes, seconds } =
       this.#calculateTimeDifference(now, this.endTimeDate);
 
-    this.setValue(this.monthsTarget, months);
-    this.setValue(this.daysTarget, days);
-    this.setValue(this.hoursTarget, hours);
-    this.setValue(this.minutesTarget, minutes);
-    this.setValue(this.secondsTarget, seconds);
+    this.#setValue(this.monthsTarget, months);
+    this.#setValue(this.daysTarget, days);
+    this.#setValue(this.hoursTarget, hours);
+    this.#setValue(this.minutesTarget, minutes);
+    this.#setValue(this.secondsTarget, seconds);
   }
 
-  setValue(element, value) {
+  #setValue(element, value) {
     element.style.setProperty("--value", value);
     element.setAttribute("aria-label", value);
     element.textContent = value;
   }
 
-  setAllToZero() {
-    this.setValue(this.monthsTarget, 0);
-    this.setValue(this.daysTarget, 0);
-    this.setValue(this.hoursTarget, 0);
-    this.setValue(this.minutesTarget, 0);
-    this.setValue(this.secondsTarget, 0);
+  #setAllToZero() {
+    this.#setValue(this.monthsTarget, 0);
+    this.#setValue(this.daysTarget, 0);
+    this.#setValue(this.hoursTarget, 0);
+    this.#setValue(this.minutesTarget, 0);
+    this.#setValue(this.secondsTarget, 0);
   }
 
   #calculateTimeDifference(now, deadline) {

@@ -40,10 +40,10 @@ export default class extends Controller {
     const now = Date.now() / 1000;
     const elapsed = now - this.startTime;
     const currentValue = this.initialValue + this.rateValue * elapsed;
-    this.amountTarget.textContent = this.formatEuro(currentValue);
+    this.amountTarget.textContent = this.#formatEuro(currentValue);
   }
 
-  formatEuro(value) {
+  #formatEuro(value) {
     return value.toLocaleString(this.localeValue, {
       style: "currency",
       currency: "EUR",
