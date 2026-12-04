@@ -30,8 +30,12 @@ class ApplicationController < ActionController::Base
     redirect_to main_url_helpers.root_path, alert: message
   end
 
+  # Hashes the IP with a secret key: a plain hash could be reversed by
+  # hashing every IPv4 address.
   def encrypted_ip
-    Digest::SHA256.hexdigest(request.remote_ip)
+    key = Rails.application.key_generator.generate_key('encrypted_ip')
+
+    OpenSSL::HMAC.hexdigest('SHA256', key, request.remote_ip)
   end
 
   # HACK: We must use `Rails.application.routes.url_helpers.root_path` explicitly here

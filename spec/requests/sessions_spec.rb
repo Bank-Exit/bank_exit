@@ -70,6 +70,11 @@ RSpec.describe 'Sessions' do
           let(:enabled) { true }
 
           it { expect(response).to redirect_to send("admin_root_#{locale}_path") }
+
+          it 'stores the IP hashed with a secret key', :aggregate_failures do
+            expect(Session.last.ip_address).to match(/\A\h{64}\z/)
+            expect(Session.last.ip_address).not_to eq Digest::SHA256.hexdigest('127.0.0.1')
+          end
         end
 
         context 'when user is not enabled' do
