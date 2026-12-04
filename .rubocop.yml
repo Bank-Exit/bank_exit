@@ -48,6 +48,10 @@ Rails/UnknownEnv:
 RSpec/NestedGroups:
   Max: 5
 
+# Use the acronyms of `config/initializers/inflections.rb` (e.g. `FAQsHelper`).
+RSpec/SpecFilePathFormat:
+  EnforcedInflector: active_support
+
 ## Disabled cops
 
 # Check the length of lines in the source code
