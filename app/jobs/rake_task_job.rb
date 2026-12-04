@@ -7,8 +7,13 @@ class RakeTaskJob < ApplicationJob
   queue_as :default
 
   def perform(task_name)
-    Rails.application.load_tasks
+    # Loading the tasks again would append their actions a second time.
+    Rails.application.load_tasks unless Rake::Task.task_defined?(task_name)
 
-    Rake::Task[task_name].invoke
+    task = Rake::Task[task_name]
+    # A task only runs once per process: re-enable it, as the worker
+    # process runs it on each schedule.
+    task.reenable
+    task.invoke
   end
 end
