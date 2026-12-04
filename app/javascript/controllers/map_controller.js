@@ -71,10 +71,9 @@ export default class MapController extends MapBaseController {
     if (this.trackGeolocationInUrlValue) {
       this.map.on("zoomend", () => {
         const current = new URL(window.location.href);
-        const newPathname = this.#buildNewPathnameForZoom(
-          current,
-          this.map.getZoom(),
-        );
+        const newPathname = this.#buildPathname(current, {
+          zoom: this.map.getZoom(),
+        });
 
         this.#updatePathname(current, newPathname);
       });
@@ -82,11 +81,10 @@ export default class MapController extends MapBaseController {
       this.map.on("moveend", (event) => {
         const coordinates = event.target.getBounds().getCenter();
         const current = new URL(window.location.href);
-        const newPathname = this.#buildNewPathnameForLatlon(
-          current,
-          coordinates.lat,
-          coordinates.lng,
-        );
+        const newPathname = this.#buildPathname(current, {
+          latitude: coordinates.lat,
+          longitude: coordinates.lng,
+        });
 
         this.#updatePathname(current, newPathname);
       });
@@ -122,40 +120,21 @@ export default class MapController extends MapBaseController {
     this.#updateRefererUrl(current.href);
   }
 
-  #buildNewPathnameForZoom(current, newZoom) {
-    const pathSplit = current.pathname.split("/");
+  // Replaces the given coordinates in a "/map/:zoom/:lat/:lon"
+  // or "/:locale/map/:zoom/:lat/:lon" pathname.
+  #buildPathname(current, { zoom, latitude, longitude }) {
+    const segments = current.pathname.split("/");
+    if (segments.length !== 5 && segments.length !== 6) return;
 
-    // No locale present
-    if (pathSplit.length === 5) {
-      const [, action, , latitude, longitude] = pathSplit;
+    const prefix = segments.slice(0, -3);
+    const [currentZoom, currentLatitude, currentLongitude] = segments.slice(-3);
 
-      return [action, newZoom, latitude, longitude].join("/");
-    }
-
-    // Locale present
-    if (pathSplit.length === 6) {
-      const [, locale, action, , latitude, longitude] = pathSplit;
-
-      return [locale, action, newZoom, latitude, longitude].join("/");
-    }
-  }
-
-  #buildNewPathnameForLatlon(current, newLatitude, newLongitude) {
-    const pathSplit = current.pathname.split("/");
-
-    // No locale present
-    if (pathSplit.length === 5) {
-      const [, action, zoom] = pathSplit;
-
-      return [action, zoom, newLatitude, newLongitude].join("/");
-    }
-
-    // Locale present
-    if (pathSplit.length === 6) {
-      const [, locale, action, zoom] = pathSplit;
-
-      return [locale, action, zoom, newLatitude, newLongitude].join("/");
-    }
+    return [
+      ...prefix,
+      zoom ?? currentZoom,
+      latitude ?? currentLatitude,
+      longitude ?? currentLongitude,
+    ].join("/");
   }
 
   #updateRefererUrl(value) {
