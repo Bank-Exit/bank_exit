@@ -56,10 +56,15 @@
     name: "bumblebee";
     default: true;
 
-    --color-primary: oklch(72.772% 0.149 33.2);
-    --color-primary-content: oklch(0% 0 0);
+    /* Dark enough to be read as text on `base-100` and `base-200` (WCAG AA). */
+    --color-primary: oklch(56% 0.17 36);
+    --color-primary-content: oklch(100% 0 0);
     --color-secondary: oklch(85% 0.199 91.936);
     --color-secondary-content: oklch(42% 0.095 57.708);
+
+    /* Darker than the bumblebee defaults to reach the WCAG AA contrast (4.5:1). */
+    --color-info-content: oklch(30% 0.07 240);
+    --color-error-content: oklch(27% 0.12 25);
 }
 
 @plugin "./daisyui-theme.mjs" {
