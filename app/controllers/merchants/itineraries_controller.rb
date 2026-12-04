@@ -1,5 +1,8 @@
 module Merchants
   class ItinerariesController < PublicController
+    # Each itinerary queries Nominatim or ipapi, then OSRM.
+    rate_limit to: 10, within: 1.minute, only: :create, by: -> { encrypted_ip }
+
     before_action :set_merchant
 
     # @route GET /fr/merchants/:merchant_id/itinerary/new {locale: "fr"} (new_merchant_itinerary_fr)

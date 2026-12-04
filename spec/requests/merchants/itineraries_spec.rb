@@ -56,4 +56,30 @@ RSpec.describe 'Merchants::Itineraries' do
       end
     end
   end
+
+  describe 'rate limit of POST /en/merchants/:id/itinerary' do
+    subject(:action) do
+      post "/en/merchants/#{merchant.identifier}/itinerary",
+           params: { itinerary: { my_address: 'Paris' } }, as: :turbo_stream
+    end
+
+    before do
+      stub_osrm_success
+      # The test cache store is a null store, so the count is stubbed.
+      allow(Rails.cache).to receive(:increment).and_return(count)
+      action
+    end
+
+    context 'when the limit is not reached' do
+      let(:count) { 10 }
+
+      it { expect(response).to have_http_status :ok }
+    end
+
+    context 'when the limit is reached' do
+      let(:count) { 11 }
+
+      it { expect(response).to have_http_status :too_many_requests }
+    end
+  end
 end
