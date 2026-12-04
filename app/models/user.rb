@@ -22,6 +22,20 @@ class User < ApplicationRecord
   end
 
   scope :enabled, -> { where(enabled: true) }
+
+  after_update :destroy_all_sessions, if: -> { saved_change_to_enabled?(to: false) }
+  after_update :destroy_other_sessions, if: :saved_change_to_password_digest?
+
+  private
+
+  def destroy_all_sessions
+    sessions.destroy_all
+  end
+
+  # Keeps the session changing the password, so the user stays logged in.
+  def destroy_other_sessions
+    sessions.where.not(id: Current.session&.id).destroy_all
+  end
 end
 
 # == Schema Information

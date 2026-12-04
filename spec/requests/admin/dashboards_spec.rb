@@ -21,6 +21,15 @@ RSpec.describe 'Admin::Dashboards' do
       include_context 'without login'
       it_behaves_like 'access unauthenticated'
     end
+
+    context 'when the logged in user is disabled' do
+      include_context 'with user role', :admin
+
+      # Skips the callbacks, as for an account disabled before they existed.
+      before { current_user.update_column(:enabled, false) }
+
+      it_behaves_like 'access unauthenticated'
+    end
   end
 
   describe 'language dropdown of the sidebar' do
