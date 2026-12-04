@@ -40,9 +40,7 @@
     <% end %>
 
     <% if announcement.link_to_visit.present? %>
-      <%# TODO: extract into a helper %>
-      <% is_external = announcement.link_to_visit.match?(/\Ahttps?:\/\//i) &&
-                       !announcement.link_to_visit.match?(/\Ahttps?:\/\/bank-exit\.org\//i) %>
+      <% is_external = announcement_external_link?(announcement.link_to_visit) %>
       <div class="text-right">
         <%= link_to(
               is_external ? announcement.link_to_visit : t("see"),

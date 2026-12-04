@@ -20,4 +20,11 @@ module AnnouncementsHelper
       ''
     end
   end
+
+  # Whether the announcement link leads outside of the website.
+  # Relative paths and links to bank-exit.org are internal.
+  def announcement_external_link?(url)
+    url.match?(%r{\Ahttps?://}i) &&
+      !url.match?(%r{\Ahttps?://bank-exit\.org/}i)
+  end
 end
