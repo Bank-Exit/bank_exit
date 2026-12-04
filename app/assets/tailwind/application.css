@@ -1,6 +1,17 @@
 @import "tailwindcss";
 @source not "./daisyui{,*}.mjs";
-@custom-variant dark (&:where([data-theme="dracula"], [data-theme="dracula"] *));
+/* Dark theme chosen by the user, or followed from the system ("auto" removes `data-theme`). */
+@custom-variant dark {
+    &:where([data-theme="dracula"], [data-theme="dracula"] *) {
+        @slot;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        &:where(:root:not([data-theme]), :root:not([data-theme]) *) {
+            @slot;
+        }
+    }
+}
 
 @plugin "@tailwindcss/typography";
 
