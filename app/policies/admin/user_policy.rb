@@ -1,9 +1,8 @@
 module Admin
   class UserPolicy < ApplicationPolicy
-    pre_check :require_super_admins!, only: %i[
-      index? new? create? destroy?
-      impersonate? analytics? mission_control? monitor?
-    ]
+    # Users can update themselves through `Admin::ProfilesController`
+    # which does not permit `role` and `enabled`.
+    pre_check :require_super_admins!
 
     def index?
       true
@@ -17,16 +16,12 @@ module Admin
       true
     end
 
-    def show?
-      user.super_admin? || user.id == record.id
-    end
-
     def edit?
       update?
     end
 
     def update?
-      show?
+      true
     end
 
     def destroy?

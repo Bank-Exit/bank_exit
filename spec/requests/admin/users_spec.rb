@@ -126,6 +126,17 @@ RSpec.describe 'Admin::Users' do
         include_context 'with user role', role
         it_behaves_like 'access denied'
       end
+
+      context "when role is #{role} and updates its own role" do
+        subject(:action) do
+          patch "/admin/users/#{current_user.id}", params: { user: { role: :super_admin } }
+        end
+
+        include_context 'with user role', role
+        it_behaves_like 'access denied'
+
+        it { expect { action }.not_to(change { current_user.reload.role }) }
+      end
     end
 
     context 'when logged out' do
