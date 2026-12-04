@@ -1,6 +1,21 @@
 module ApplicationHelper
+  FLASH_CLASSES = {
+    'notice' => { alert: 'alert-success', button: 'btn-success' },
+    'info' => { alert: 'alert-info', button: 'btn-info' },
+    'warning' => { alert: 'alert-warning', button: 'btn-warning' }
+  }.freeze
+  FLASH_ERROR_CLASSES = { alert: 'alert-error', button: 'btn-error' }.freeze
+
   def render_turbo_stream_flash_messages
     turbo_stream.prepend 'flashes', partial: 'flashes'
+  end
+
+  # CSS classes of a flash message, by flash type. Unknown types,
+  # such as `alert`, are displayed as errors.
+  #
+  # @return [Hash{Symbol => String}] the `:alert` and `:button` classes
+  def flash_classes(flash_type)
+    FLASH_CLASSES.fetch(flash_type.to_s, FLASH_ERROR_CLASSES)
   end
 
   def random_bg_hero_banner

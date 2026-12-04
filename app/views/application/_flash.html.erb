@@ -1,21 +1,8 @@
-<%# TODO: Extract me in a dedicated helper %>
-<% if flash_type == 'notice'
-  flash_classes = 'alert-success'
-  close_button_classes = 'btn-success'
-elsif flash_type == 'info'
-  flash_classes = 'alert-info'
-  close_button_classes = 'btn-info'
-elsif flash_type == 'warning'
-  flash_classes = 'alert-warning'
-  close_button_classes = 'btn-warning'
-else
-  flash_classes = 'alert-error'
-  close_button_classes = 'btn-error'
-end %>
+<% classes = flash_classes(flash_type) %>
 
 <div
   role="alert"
-  class="<%= class_names(['alert max-w-96 place-items-start items-center gap-2', flash_classes, 'appear-then-fade': disappear]) %>"
+  class="<%= class_names(['alert max-w-96 place-items-start items-center gap-2', classes[:alert], 'appear-then-fade': disappear]) %>"
   data-controller="removals"
   data-action="animationend->removals#remove"
 >
@@ -33,7 +20,7 @@ end %>
 
   <% unless disappear %>
     <button
-      class="<%= class_names(['btn btn-xs btn-square', close_button_classes]) %>"
+      class="<%= class_names(['btn btn-xs btn-square', classes[:button]]) %>"
       aria-label="<%= t('close') %>"
       data-action="click->removals#forceRemove"
     >
