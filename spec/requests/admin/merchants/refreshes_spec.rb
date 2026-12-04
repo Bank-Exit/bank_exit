@@ -24,6 +24,7 @@ RSpec.describe 'Admin::Merchants::Refreshes' do
       include_context 'without login'
 
       it_behaves_like 'access unauthenticated'
+
       it { expect { action }.not_to have_enqueued_job(CallableJob) }
     end
   end

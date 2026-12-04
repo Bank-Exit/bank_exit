@@ -16,7 +16,7 @@ module Markdown
       render: {
         unsafe: true,
         hardbreaks: false,
-        alert_style: 'semantic'
+        alert_style: :semantic
       }
     }.freeze
   end
