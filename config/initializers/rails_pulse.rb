@@ -273,7 +273,7 @@ RailsPulse.configure do |config|
   # A zero-argument proc runs in the controller's context instead:
   # config.authorize = proc { user_signed_in? && current_user.admin? }
   config.authorize = proc {
-    user = Session.find_by(id: cookies.signed[:session_id])&.user
+    user = Session.resume(cookies.signed[:session_id])&.user
     user&.super_admin?
   }
 
@@ -283,7 +283,7 @@ RailsPulse.configure do |config|
   # Do not write predicate-style checks here — use config.authorize for those.
   # If both are set, authentication_method runs first, then authorize.
   config.authentication_method = proc {
-    user = Session.find_by(id: cookies.signed[:session_id])&.user
+    user = Session.resume(cookies.signed[:session_id])&.user
     redirect_to main_app.new_session_path unless user
   }
 

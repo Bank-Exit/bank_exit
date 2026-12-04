@@ -31,9 +31,7 @@ module Authentication
   end
 
   def find_session_by_cookie
-    return unless cookies.signed[:session_id]
-
-    Session.active.joins(:user).merge(User.enabled).find_by(id: cookies.signed[:session_id])
+    Session.resume(cookies.signed[:session_id])
   rescue StandardError
     nil
   end

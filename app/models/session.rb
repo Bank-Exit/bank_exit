@@ -5,6 +5,17 @@ class Session < ApplicationRecord
   belongs_to :user
 
   scope :active, -> { where(created_at: DURATION.ago..) }
+
+  # Finds the session stored in the cookie, if it can still be used.
+  #
+  # @param id [Integer, nil]
+  # @return [Session] if it is active and its user is enabled
+  # @return [nil] otherwise
+  def self.resume(id)
+    return if id.blank?
+
+    active.joins(:user).merge(User.enabled).find_by(id: id)
+  end
 end
 
 # == Schema Information
