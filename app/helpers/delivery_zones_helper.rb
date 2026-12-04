@@ -17,4 +17,22 @@ module DeliveryZonesHelper
       [row[1], row[0]]
     end
   end
+
+  # Human readable location of a geocoder result, from the city
+  # to the continent. French regions are translated.
+  #
+  # @return [String, nil] nil when the location is unknown
+  def formatted_geocoder_location(geocoder)
+    region = geocoder.region
+    region = t("FR-#{region}", scope: 'regions') if geocoder.country_code == 'FR'
+
+    parts = [
+      geocoder.city,
+      region,
+      formatted_country(geocoder.country_code),
+      t(geocoder.data['continentCode'], scope: 'continents')
+    ]
+
+    parts.compact_blank.join(', ').presence
+  end
 end

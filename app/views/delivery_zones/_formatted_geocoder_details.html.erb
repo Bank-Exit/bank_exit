@@ -1,26 +1,11 @@
 <%# locals: (geocoder:) %>
 
-<%
-  # TODO: Extract me in a dedicated helper method
-  city = geocoder.city
-  region = geocoder.region
-  country_code = geocoder.country_code
-  continent_code = geocoder.data['continentCode']
+<% location = formatted_geocoder_location(geocoder) %>
 
-  if country_code == 'FR'
-    region = t("FR-#{region}", scope: 'regions')
-  end
-
-  country = formatted_country(country_code)
-  continent = t(continent_code, scope: 'continents')
-
-  sentence = [city, region, country, continent].compact_blank
-%>
-
-<% if sentence.present? %>
+<% if location %>
   <div class="alert alert-info">
     <p>
-      <%= sentence.join(', ') %>
+      <%= location %>
     </p>
   </div>
 <% else %>
