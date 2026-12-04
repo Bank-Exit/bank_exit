@@ -5,9 +5,21 @@ module Maps
     # @route PATCH /maps/referer (maps_referer)
     # @route PUT /maps/referer (maps_referer)
     def update
-      session[:map_referer_url] = params[:map_referer_url]
+      url = params[:map_referer_url]
+      session[:map_referer_url] = url if website_url?(url)
 
       head :ok
+    end
+
+    private
+
+    # Only the URLs of this website are kept, since the value is used as the
+    # `href` of the breadcrumb (e.g. no `javascript:` or external URL).
+    def website_url?(url)
+      uri = URI.parse(url.to_s)
+      uri.is_a?(URI::HTTP) && uri.host == request.host
+    rescue URI::InvalidURIError
+      false
     end
   end
 end
