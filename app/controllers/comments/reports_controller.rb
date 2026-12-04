@@ -1,5 +1,7 @@
 module Comments
   class ReportsController < PublicController
+    rate_limit_submissions
+
     before_action :set_commentable
     before_action :set_comment
 

@@ -1,6 +1,8 @@
 class DirectoriesController < PublicController
   include PageDisplayable
 
+  rate_limit_submissions
+
   before_action :set_directory, only: :show
   before_action :set_faqs, only: %i[index new show]
 

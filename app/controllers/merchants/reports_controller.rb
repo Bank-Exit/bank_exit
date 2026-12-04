@@ -2,6 +2,8 @@ module Merchants
   class ReportsController < PublicController
     include GithubIssueReportable
 
+    rate_limit_submissions
+
     before_action :set_merchant
 
     # @route GET /fr/merchants/:merchant_id/report/new {locale: "fr"} (new_merchant_report_fr)

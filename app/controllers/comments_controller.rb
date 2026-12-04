@@ -1,4 +1,6 @@
 class CommentsController < PublicController
+  rate_limit_submissions
+
   before_action :set_commentable
 
   # @route GET /fr/merchants/:merchant_id/comments {locale: "fr"} (merchant_comments_fr)

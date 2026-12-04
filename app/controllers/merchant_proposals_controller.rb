@@ -1,6 +1,8 @@
 class MerchantProposalsController < PublicController
   include GithubIssueReportable
 
+  rate_limit_submissions
+
   before_action :set_faqs, only: :new
 
   add_breadcrumb proc { I18n.t('application.header.home') }, :root_path

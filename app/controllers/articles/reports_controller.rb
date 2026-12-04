@@ -2,6 +2,8 @@ module Articles
   class ReportsController < PublicController
     include GithubIssueReportable
 
+    rate_limit_submissions
+
     # Article types routed with the `reportable` concern.
     REPORTABLE_CLASSES = [Tutorial, Blog, Project].freeze
 
