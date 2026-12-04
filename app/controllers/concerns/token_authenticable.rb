@@ -20,25 +20,16 @@ module TokenAuthenticable
     raise AuthenticableErrors::ForbiddenToken unless current_api_token.live?
   end
 
-  # Load and return the current {ExternalServiceToken} from headers or params.
+  # Load and return the current {APIToken} from the `Authorization` header.
+  # The token is never read from the URL, which ends up in logs and
+  # browser history.
   #
-  # @return [ExternalServiceToken] if token valid
+  # @return [APIToken] if token valid
   # @return [nil] otherwise
   def current_api_token
     return @current_api_token if defined?(@current_api_token)
 
-    @current_api_token = APIToken.find_by(
-      token: token_from_headers || token_from_params
-    )
-  end
-
-  private
-
-  def token_from_headers
-    token_and_options(request)&.first
-  end
-
-  def token_from_params
-    params[:token]
+    token = token_and_options(request)&.first
+    @current_api_token = token.present? ? APIToken.find_by(token: token) : nil
   end
 end
