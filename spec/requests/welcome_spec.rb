@@ -76,7 +76,7 @@ RSpec.describe 'Welcome' do
     end
 
     it 'names the map preview link' do
-      expect(menu.at_css('img.map-light')['alt']).to eq('Access the map')
+      expect(menu.at_css('img[src*="map_light"]')['alt']).to eq('Access the map')
     end
   end
 

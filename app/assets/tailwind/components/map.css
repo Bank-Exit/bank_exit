@@ -1,3 +1,22 @@
+/* Leaflet has no dark theme: its tiles and controls are inverted instead. */
+.leaflet-layer,
+.leaflet-control-zoom-in,
+.leaflet-control-zoom-out,
+.leaflet-control-fullscreen,
+.leaflet-bar-part,
+.marker-cluster {
+    @variant dark {
+        filter: invert(100%) hue-rotate(180deg) brightness(0.95) contrast(90%);
+    }
+}
+
+img.map-loader {
+    @variant dark {
+        filter: invert(100%) hue-rotate(180deg) brightness(0.95) contrast(90%)
+            blur(5px);
+    }
+}
+
 .map-results,
 .map-container {
     transition:
