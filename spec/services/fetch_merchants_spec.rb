@@ -157,16 +157,22 @@ RSpec.describe FetchMerchants do
       it { expect(merchant_sync_step.status).to eq 'success' }
     end
 
-    # FIXME: find a way to simulate attachment raise exception
-    # context 'when error' do
-    #   before do
-    #     call
-    #   end
+    context 'when error' do
+      # The service creates its own `MerchantSync` instance: stub the
+      # attachment of this very instance.
+      before do
+        allow(MerchantSync).to receive(:find_or_create_by!).and_wrap_original do |original, *args, **kwargs, &block|
+          original.call(*args, **kwargs, &block).tap do |sync|
+            allow(sync.raw_json).to receive(:attach).and_raise(StandardError)
+          end
+        end
+        call
+      end
 
-    #   it { expect(merchant_sync.raw_json).to_not be_attached }
-    #   it { expect(merchant_sync.status).to eq 'error' }
-    #   it { expect(merchant_sync_step.status).to eq 'error' }
-    # end
+      it { expect(merchant_sync.raw_json).not_to be_attached }
+      it { expect(merchant_sync.status).to eq 'error' }
+      it { expect(merchant_sync_step.status).to eq 'error' }
+    end
   end
 
   describe '[CheckAndReportRemovedOnOSM]' do
