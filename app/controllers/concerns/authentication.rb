@@ -27,13 +27,7 @@ module Authentication
   end
 
   def resume_session
-    Current.session ||= find_session_by_cookie
-  end
-
-  def find_session_by_cookie
-    Session.resume(cookies.signed[:session_id])
-  rescue StandardError
-    nil
+    Current.session ||= Session.resume(cookies.signed[:session_id])
   end
 
   def request_authentication
