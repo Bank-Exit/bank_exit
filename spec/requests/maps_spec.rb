@@ -121,6 +121,14 @@ RSpec.describe 'Maps' do
       it { expect(Contact).to have_received(:all) }
     end
 
+    # e.g. curl, crawlers and link previews, which get the HTML page.
+    context 'when accepting any format' do
+      let(:headers) { { 'Accept' => '*/*' } }
+
+      it { expect(response).to have_http_status :ok }
+      it { expect(Contact).to have_received(:all) }
+    end
+
     context 'when requesting a Turbo Stream' do
       let(:headers) { { 'Accept' => 'text/vnd.turbo-stream.html' } }
 

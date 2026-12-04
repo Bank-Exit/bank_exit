@@ -47,8 +47,10 @@ class ApplicationController < ActionController::Base
     Rails.application.routes.url_helpers
   end
 
+  # Requests rendering the layout. `Accept: */*` (e.g. curl, crawlers,
+  # link previews) gets the HTML page too, although its format is not HTML.
   def full_page_request?
-    request.format.html? &&
+    (request.format.html? || request.format == Mime::ALL) &&
       !turbo_frame_request? &&
       !request.format.turbo_stream?
   end
