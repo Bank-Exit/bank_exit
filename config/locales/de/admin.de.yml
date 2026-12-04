@@ -215,6 +215,13 @@ de:
       edit:
         title: Mein Profil bearbeiten
         submit: Mein Profil aktualisieren
+        new_password: Neues Passwort
+        new_password_confirmation: Bestätigung des neuen Passworts
+        account_legend: Konto
+        password_legend: Passwort ändern
+        new_password_hint: Leer lassen, um das aktuelle Passwort beizubehalten.
+        verification_legend: Überprüfung
+        password_challenge_hint: Erforderlich, um jede Änderung zu speichern, auch ohne Passwortänderung.
       update:
         notice: Ihr Profil wurde erfolgreich aktualisiert
 

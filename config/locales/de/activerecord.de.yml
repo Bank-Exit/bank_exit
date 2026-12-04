@@ -241,6 +241,7 @@ de:
         email_address: E-Mail-Adresse
         password: Passwort
         password_confirmation: Passwortbestätigung
+        password_challenge: Aktuelles Passwort
         enabled: Aktiviert?
         role: Rolle
         roles:

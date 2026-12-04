@@ -36,10 +36,12 @@ module Admin
 
     private
 
+    # The current password is always required (see `has_secure_password`),
+    # so that a stolen session cannot take over the account.
     def user_params
       params.expect(
-        user: %i[email_address password password_confirmation]
-      )
+        user: %i[email_address password password_confirmation password_challenge]
+      ).with_defaults(password_challenge: '')
     end
   end
 end

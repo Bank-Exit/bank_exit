@@ -1,6 +1,13 @@
 require 'rails_helper'
 
 RSpec.describe User do
+  describe 'password_challenge validation' do
+    subject(:user) { create :user, password: 'password' }
+
+    it { is_expected.to allow_value(nil, 'password').for(:password_challenge) }
+    it { is_expected.not_to allow_values('', 'wrong password').for(:password_challenge) }
+  end
+
   describe 'sessions revocation' do
     let(:user) { create :user }
     let!(:current_session) { user.sessions.create! }

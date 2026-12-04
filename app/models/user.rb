@@ -1,4 +1,6 @@
 class User < ApplicationRecord
+  # Also validates that `password_challenge`, when it is not `nil`, matches
+  # the current password (see `Admin::ProfilesController`).
   has_secure_password
 
   enum :role, {

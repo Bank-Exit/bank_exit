@@ -215,6 +215,13 @@ fr:
       edit:
         title: Modifier mon profil
         submit: Mettre à jour mon profil
+        new_password: Nouveau mot de passe
+        new_password_confirmation: Confirmation du nouveau mot de passe
+        account_legend: Compte
+        password_legend: Changer de mot de passe
+        new_password_hint: Laissez vide pour conserver le mot de passe actuel.
+        verification_legend: Vérification
+        password_challenge_hint: Obligatoire pour enregistrer toute modification, même sans changer de mot de passe.
       update:
         notice: Votre profil a bien été mis à jour
 

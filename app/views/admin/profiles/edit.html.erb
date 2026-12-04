@@ -10,10 +10,29 @@
 
     <%= simple_form_for current_user,
                         url: admin_profile_path,
-                        html: { class: 'space-y-3' } do |f| %>
-      <%= f.input :email_address, as: :string %>
-      <%= f.input :password %>
-      <%= f.input :password_confirmation %>
+                        html: { class: 'space-y-5' } do |f| %>
+      <fieldset class="fieldset bg-base-100 border-base-300 rounded-box border p-4">
+        <legend class="fieldset-legend"><%= t('.account_legend') %></legend>
+
+        <%= f.input :email_address, as: :string %>
+      </fieldset>
+
+      <fieldset class="fieldset bg-base-100 border-base-300 rounded-box border p-4">
+        <legend class="fieldset-legend"><%= t('.password_legend') %></legend>
+
+        <%= f.input :password, label: t('.new_password'), hint: t('.new_password_hint') %>
+        <%= f.input :password_confirmation, label: t('.new_password_confirmation') %>
+      </fieldset>
+
+      <fieldset class="fieldset bg-base-100 border-base-300 rounded-box border p-4">
+        <legend class="fieldset-legend"><%= t('.verification_legend') %></legend>
+
+        <%= f.input :password_challenge,
+                    as: :password,
+                    required: true,
+                    hint: t('.password_challenge_hint'),
+                    input_html: { value: nil, autocomplete: 'current-password' } %>
+      </fieldset>
 
       <div class="card-actions justify-end">
         <%= f.button :submit, t('.submit') %>

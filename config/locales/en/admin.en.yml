@@ -215,6 +215,13 @@ en:
       edit:
         title: Edit my profile
         submit: Update my profile
+        new_password: New password
+        new_password_confirmation: New password confirmation
+        account_legend: Account
+        password_legend: Change password
+        new_password_hint: Leave blank to keep the current password.
+        verification_legend: Verification
+        password_challenge_hint: Required to save any change, even without changing the password.
       update:
         notice: Your profile was successfully updated
 

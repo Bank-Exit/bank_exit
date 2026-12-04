@@ -215,6 +215,13 @@ it:
       edit:
         title: Modifica il mio profilo
         submit: Aggiorna il mio profilo
+        new_password: Nuova password
+        new_password_confirmation: Conferma della nuova password
+        account_legend: Account
+        password_legend: Cambia password
+        new_password_hint: Lascia vuoto per mantenere la password attuale.
+        verification_legend: Verifica
+        password_challenge_hint: Obbligatoria per salvare qualsiasi modifica, anche senza cambiare la password.
       update:
         notice: Il tuo profilo è stato aggiornato con successo
 

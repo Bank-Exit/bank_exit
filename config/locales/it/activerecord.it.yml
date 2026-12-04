@@ -241,6 +241,7 @@ it:
         email_address: Indirizzo email
         password: Password
         password_confirmation: Conferma password
+        password_challenge: Password attuale
         enabled: Attivo?
         role: Ruolo
         roles:
