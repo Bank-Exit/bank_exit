@@ -4,18 +4,24 @@ class ApplicationPolicy < ActionPolicy::Base
   private
 
   def require_super_admins!
-    deny! unless user&.super_admin?
+    deny! unless user_role?(:super_admin)
   end
 
   def require_admins!
-    deny! unless user&.super_admin? || user&.admin?
+    deny! unless user_role?(:super_admin, :admin)
   end
 
   def admins_or_moderator?
-    user.super_admin? || user.admin? || user.moderator?
+    user_role?(:super_admin, :admin, :moderator)
   end
 
   def admins_or_publisher?
-    user.super_admin? || user.admin? || user.publisher?
+    user_role?(:super_admin, :admin, :publisher)
+  end
+
+  # @param roles [Array<Symbol>] roles of {User}
+  # @return [Boolean] false without user
+  def user_role?(*roles)
+    user.present? && roles.map(&:to_s).include?(user.role)
   end
 end
