@@ -33,7 +33,6 @@
 - question: Agregué un comercio a OpenStreetMap, pero sigue sin aparecer en el mapa del Colectivo. ¿Por qué?
   content:
     - answer: El mapa del Colectivo se actualiza automáticamente cuatro veces al día. Si agregó recientemente un comercio a OpenStreetMap, deberá esperar a la siguiente actualización, que puede tardar hasta seis horas.
-    - answer: Puede actualizar los datos usted mismo desde el mapa haciendo clic en <span class="badge badge-primary">⋮</span> > <span class="badge badge-primary">Refrescar a los commerciantes</span> (junto al botón verde "Sugerir un commerciante").
   categories:
     - map
     - merchant

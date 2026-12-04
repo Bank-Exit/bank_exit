@@ -33,7 +33,6 @@
 - question: Ho aggiunto un commerciante su OpenStreetMap, ma non appare ancora sulla mappa del Collectif. Perché?
   content:
     - answer: La mappa del Collectif si aggiorna automaticamente quattro volte al giorno. Se hai aggiunto recentemente un commerciante su OpenStreetMap, dovrai attendere il prossimo aggiornamento, che può richiedere fino a sei ore.
-    - answer: Puoi anche aggiornare i dati manualmente dalla mappa cliccando <span class="badge badge-primary">⋮</span> > <span class="badge badge-primary">Refresh merchants data</span> (accanto al pulsante verde "Suggest a merchant").
   categories:
     - map
     - merchant

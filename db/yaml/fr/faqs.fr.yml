@@ -33,7 +33,6 @@
 - question: J'ai ajouté un commerçant sur OpenStreetMap mais il n'apparait toujours pas sur la carte du Collectif, pourquoi ?
   content:
     - answer: La carte du Collectif est actualisée automatiquement 4 fois par jour. Si vous avez ajouté un commerçant récemment sur OpenStreetMap, il faudra donc attendre le prochain rafraîchissement qui pourra prendre jusqu'à 6h.
-    - answer: A noter que vous pouvez effectuer vous même un rafraîchissement manuel des données depuis la carte en cliquant sur <span class="badge badge-primary">⋮</span> > <span class="badge badge-primary">Rafraîchir les commerçants</span> (à côté du bouton vert "Proposer un commerçant").
   categories:
     - map
     - merchant

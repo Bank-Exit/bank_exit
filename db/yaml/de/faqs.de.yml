@@ -33,7 +33,6 @@
 - question: Ich habe einen Händler zu OpenStreetMap hinzugefügt, aber er erscheint nicht auf der Karte. Warum?
   content:
     - answer: Die Karte des Kollektivs wird viermal täglich automatisch aktualisiert. Wenn du einen Händler gerade erst hinzugefügt hast, musst du eventuell bis zur nächsten Aktualisierung warten (bis zu 6 Stunden).
-    - answer: 'Du kannst die Daten auch manuell aktualisieren: Auf der Karte klickst du auf <span class="badge badge-primary">⋮</span> > <span class="badge badge-primary">Händlerdaten aktualisieren</span> (neben dem grünen Button „Händler vorschlagen“).'
   categories:
     - map
     - merchant
