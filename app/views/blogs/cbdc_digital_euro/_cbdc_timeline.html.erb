@@ -1,4 +1,6 @@
-<%# TODO: Find a way to extract queries part to the controller %>
+<%# The timeline is loaded here, not in `BlogsController`, as the article
+    template is also rendered without controller to index the search
+    (see `Findable.build_searchable_texts`). It is static YAML data. %>
 <% cbdc_timeline = CBDCTimeline.all %>
 <% now = Date.current %>
 
