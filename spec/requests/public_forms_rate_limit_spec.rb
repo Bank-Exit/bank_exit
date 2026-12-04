@@ -25,6 +25,11 @@ RSpec.describe 'Rate limit of the public forms' do
 
         it { expect(action).to eq 429 }
         it { expect { action }.not_to have_enqueued_mail }
+
+        it 'renders the public 429 page' do
+          action
+          expect(response.body).to include('Too Many Requests')
+        end
       end
     end
   end
