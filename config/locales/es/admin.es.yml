@@ -258,6 +258,11 @@ es:
       navbar:
         edit_my_profile: Editar mi perfil
 
+    pretender_message:
+      logged_in_as_html: Actualmente ha iniciado sesión como <strong>%{email}</strong> (%{role})
+      back_to_dashboard: "Para volver a su panel de control, haga clic en el siguiente enlace:"
+      back_to_true_account: Volver a mi cuenta real
+
     sidebar:
       monero_ecosystem: Ecosistema Monero
 

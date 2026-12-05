@@ -258,6 +258,11 @@ fr:
       navbar:
         edit_my_profile: Modifier mon profil
 
+    pretender_message:
+      logged_in_as_html: Vous êtes actuellement connecté en tant que <strong>%{email}</strong> (%{role})
+      back_to_dashboard: "Pour revenir à votre tableau de bord, veuillez cliquer sur le lien suivant :"
+      back_to_true_account: Retour à mon vrai compte
+
     sidebar:
       monero_ecosystem: Ecosystème Monero
 

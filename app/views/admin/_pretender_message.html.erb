@@ -5,14 +5,16 @@
   "
 >
   <p>
-    Vous êtes actuellement connecté en tant que
-    <strong><%= current_user.email_address %></strong> (
-    <%= User.human_enum_name(:role, current_user.role) %>)
+    <%= t(
+      ".logged_in_as_html",
+      email: current_user.email_address,
+      role: User.human_enum_name(:role, current_user.role)
+    ) %>
   </p>
 
-  <p>
-    Pour revenir à votre tableau de bord, veuillez cliquer sur le lien suivant:
-  </p>
+  <p><%= t(".back_to_dashboard") %></p>
 
-  <%= button_to 'Retour à mon vrai compte', stop_impersonating_admin_users_path, class: 'underline cursor-pointer' %>
+  <%= button_to t(".back_to_true_account"),
+                stop_impersonating_admin_users_path,
+                class: "underline cursor-pointer" %>
 </div>

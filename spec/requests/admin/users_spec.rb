@@ -198,6 +198,41 @@ RSpec.describe 'Admin::Users' do
     end
   end
 
+  describe 'impersonation' do
+    include_context 'with user role', :super_admin
+
+    let(:impersonated_user) { create :user, role: :publisher }
+    let(:back_to_true_account) { I18n.t('admin.pretender_message.back_to_true_account', locale: :en) }
+
+    before do
+      post "/admin/users/#{impersonated_user.id}/impersonate"
+      get '/en'
+    end
+
+    it 'browses as the impersonated user', :aggregate_failures do
+      expect(session[:impersonated_user_id]).to eq impersonated_user.id
+      expect(response.body).to include(back_to_true_account, current_user.email_address)
+    end
+
+    it 'warns in the admin area' do
+      get '/en/admin/dashboard'
+
+      expect(response.body).to include("logged in as <strong>#{impersonated_user.email_address}</strong>")
+    end
+
+    context 'when stopped' do
+      before do
+        post '/admin/users/stop_impersonating'
+        get '/en'
+      end
+
+      it 'browses as the logged in user again', :aggregate_failures do
+        expect(session[:impersonated_user_id]).to be_nil
+        expect(response.body).not_to include(back_to_true_account)
+      end
+    end
+  end
+
   describe 'POST /admin/users/stop_impersonating' do
     subject(:action) { post '/admin/users/stop_impersonating' }
 

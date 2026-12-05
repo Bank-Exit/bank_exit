@@ -35,11 +35,11 @@
   <% if true_user != current_user %>
     <div>
       <span class="badge">
-        Retour à mon vrai compte
+        <%= t("admin.pretender_message.back_to_true_account") %>
         <span class="opacity-70">(<%= true_user.email_address %>)</span>
       </span>
 
-      <%= link_to stop_impersonating_admin_users_path, data: { turbo_method: :post }, class: "btn btn-lg btn-circle btn-error", aria: { label: "Retour à mon vrai compte" } do %>
+      <%= link_to stop_impersonating_admin_users_path, data: { turbo_method: :post }, class: "btn btn-lg btn-circle btn-error", aria: { label: t("admin.pretender_message.back_to_true_account") } do %>
         <%= lucide_icon "user-round-x" %>
       <% end %>
     </div>

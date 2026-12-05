@@ -258,6 +258,11 @@ en:
       navbar:
         edit_my_profile: Edit my profile
 
+    pretender_message:
+      logged_in_as_html: You are currently logged in as <strong>%{email}</strong> (%{role})
+      back_to_dashboard: "To go back to your dashboard, click the following link:"
+      back_to_true_account: Back to my real account
+
     sidebar:
       monero_ecosystem: Monero ecosystem
 
