@@ -2,31 +2,36 @@
     .kyc-badge {
         @apply relative flex items-center justify-center overflow-visible rounded-full;
         @apply select-none text-center font-bold leading-none;
+
+        width: var(--kyc-badge-size);
+        height: var(--kyc-badge-size);
+        /* "KYC" fills about 3/4 of the badge at every size. */
+        font-size: calc(var(--kyc-badge-size) * 0.36);
     }
 
     /* Sizes */
     .kyc-badge-xs {
-        @apply w-7 h-7 text-[8px];
+        --kyc-badge-size: --spacing(7);
     }
 
     .kyc-badge-sm {
-        @apply w-8 h-8 text-[10px];
+        --kyc-badge-size: --spacing(8);
     }
 
     .kyc-badge-md {
-        @apply w-9 h-9 text-xs;
+        --kyc-badge-size: --spacing(9);
     }
 
     .kyc-badge-lg {
-        @apply w-12 h-12 text-sm;
+        --kyc-badge-size: --spacing(12);
     }
 
     .kyc-badge-xl {
-        @apply w-16 h-16 text-lg;
+        --kyc-badge-size: --spacing(16);
     }
 
     .kyc-badge-2xl {
-        @apply w-24 h-24 text-lg;
+        --kyc-badge-size: --spacing(24);
     }
 
     /* States */
@@ -35,11 +40,14 @@
     }
 
     .kyc-badge-success {
-        @apply bg-success text-white font-bold;
+        @apply bg-success text-success-content font-bold;
     }
 
+    /* Its label ("Non specificato", ...) is longer than "KYC". */
     .kyc-badge-unknown {
         @apply bg-base-300 text-base-content;
+
+        font-size: max(0.625rem, calc(var(--kyc-badge-size) * 0.14));
     }
 
     /* No KYC strike */
