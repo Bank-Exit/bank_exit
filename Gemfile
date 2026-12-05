@@ -14,7 +14,6 @@ gem 'turbo-rails'
 
 # API
 gem 'blueprinter'
-gem 'jbuilder'
 gem 'rswag-api'
 gem 'rswag-ui'
 

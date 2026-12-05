@@ -8,18 +8,36 @@ module API
       # @route GET /en/api/v1/statistics {format: :json, locale: "en"} (api_v1_statistics_en)
       # @route GET /api/v1/statistics {format: :json}
       def show
-        @presenter = API::StatisticsPresenter.new(include_atms: with_atms?)
+        presenter = API::StatisticsPresenter.new(include_atms: with_atms?)
 
-        @merchants_statistics = @presenter.merchants_statistics
-        @countries_statistics = @presenter.countries_statistics
-        @categories_statistics = @presenter.categories_statistics
-        @coins_statistics = @presenter.coins_statistics
-        @directories_statistics = @presenter.directories_statistics
-
-        @last_checked_at = merchant_sync.ended_at.iso8601 if merchant_sync
+        render json: {
+          data: {
+            merchants: merchants_data(presenter),
+            directories: {
+              total_count: presenter.directories_statistics[:enabled]
+            }
+          },
+          links: {
+            self: request.url
+          }
+        }
       end
 
       private
+
+      def merchants_data(presenter)
+        merchants = presenter.merchants_statistics
+        countries = presenter.countries_statistics
+        coins = presenter.coins_statistics
+
+        {
+          totals: { bitcoin: coins[:bitcoin_world], monero: coins[:monero_world], june: coins[:june_world] },
+          new: { today: merchants[:today], yesterday: merchants[:yesterday] },
+          last_update: merchant_sync&.ended_at&.iso8601,
+          categories: { top: presenter.categories_statistics[:podium_categories] },
+          by_countries: { monero: countries[:monero_by_country], june: countries[:june_by_country] }
+        }
+      end
 
       def with_atms?
         params[:atms] == 'true'

@@ -35,6 +35,11 @@ class StatisticsController < PublicController
     merchants = Merchant.available.where(created_at: @date.all_day).order(created_at: :desc)
 
     @merchants = MerchantDecorator.wrap(merchants)
+
+    respond_to do |format|
+      format.html
+      format.json { render json: @merchants.map(&:to_osm_map) }
+    end
   end
 
   # @route POST /statistics/toggle_atms (statistics_toggle_atms)

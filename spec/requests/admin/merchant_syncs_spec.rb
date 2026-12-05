@@ -82,6 +82,34 @@ RSpec.describe 'Admin::MerchantSyncs' do
     end
   end
 
+  describe 'GET /admin/merchant_syncs/:id.json' do
+    subject(:action) { get "/admin/merchant_syncs/#{merchant_sync.id}.json", params: params }
+
+    include_context 'with user role', :super_admin
+
+    let(:merchant_sync) { create :merchant_sync, :success, :with_payloads }
+
+    before { action }
+
+    context 'without filter param' do
+      let(:params) { {} }
+
+      it { expect(response).to have_http_status :bad_request }
+    end
+
+    {
+      { new: true } => { 'payload_added_merchants' => { 'foo' => 'bar' } },
+      { updated: true } => { 'payload_updated_merchants' => { 'foo' => 'bar2' } },
+      { deleted: true } => { 'payload_soft_deleted_merchants' => { 'foo2' => 'bar' } }
+    }.each do |filter, expected_body|
+      context "with params #{filter}" do
+        let(:params) { filter }
+
+        it { expect(response.parsed_body).to eq expected_body }
+      end
+    end
+  end
+
   describe 'GET /admin/merchant_syncs/:id/edit' do
     subject { get "/admin/merchant_syncs/#{merchant_sync.id}/edit" }
 

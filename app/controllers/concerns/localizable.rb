@@ -4,8 +4,6 @@ module Localizable
   included do
     before_action :redirect_to_localized_path, if: :should_redirect_to_localized_path?
     around_action :switch_locale
-
-    helper_method :find_locale
   end
 
   def redirect_to_localized_path

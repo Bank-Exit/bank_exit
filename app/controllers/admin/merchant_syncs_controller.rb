@@ -1,5 +1,12 @@
 module Admin
   class MerchantSyncsController < BaseController
+    # Payload exposed by the JSON `show` for each filter param.
+    PAYLOAD_FILTERS = {
+      new: :payload_added_merchants,
+      updated: :payload_updated_merchants,
+      deleted: :payload_soft_deleted_merchants
+    }.freeze
+
     before_action :set_merchant_sync, only: %i[show edit update destroy]
 
     add_breadcrumb proc { Merchant.model_name.human(count: 2).capitalize }, :admin_merchants_path
@@ -39,6 +46,15 @@ module Admin
     # @route GET /admin/merchant_syncs/:id
     def show
       authorize!
+
+      respond_to do |format|
+        format.turbo_stream
+        format.json do
+          attribute = payload_attribute
+
+          attribute ? render(json: @merchant_sync.slice(attribute)) : head(:bad_request)
+        end
+      end
     end
 
     # @route GET /fr/admin/merchant_syncs/:id/edit {locale: "fr"} (edit_admin_merchant_sync_fr)
@@ -125,6 +141,11 @@ module Admin
 
     def query
       merchant_sync_params[:query]
+    end
+
+    # Payload requested with the `new`, `updated` or `deleted` param.
+    def payload_attribute
+      PAYLOAD_FILTERS.find { |filter, _| params[filter] == 'true' }&.last
     end
   end
 end

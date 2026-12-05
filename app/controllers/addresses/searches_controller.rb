@@ -8,17 +8,20 @@ module Addresses
     def show
       results = Geocoder.search(params[:q], lookup: @lookup)
 
-      @results = case @lookup
-                 when :nominatim
-                   results.map(&:display_name) || []
-                 when :ban_data_gouv_fr
-                   results.first ? results.first.data['features'] : []
-                 else
-                   []
-                 end
+      render json: labels(results).map { |label| { value: label, text: label } }
     end
 
     private
+
+    def labels(results)
+      case @lookup
+      when :nominatim
+        results.map(&:display_name)
+      when :ban_data_gouv_fr
+        features = results.first ? results.first.data['features'] : []
+        features.map { |feature| feature['properties']['label'] }
+      end
+    end
 
     # Only these geocoding services can be queried, so that the endpoint
     # cannot be used as a proxy to any service supported by Geocoder.

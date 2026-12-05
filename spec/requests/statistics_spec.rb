@@ -105,5 +105,16 @@ RSpec.describe 'Statistics' do
         it { expect(response).to have_http_status :ok }
       end
     end
+
+    describe "GET /#{locale}/stats/daily_merchants.json" do
+      subject! { get "/#{locale}/stats/daily_merchants", params: { date: Date.current.to_s }, as: :json }
+
+      let(:merchant) { MerchantDecorator.new(Merchant.order(created_at: :desc).first) }
+
+      it 'returns the merchants of the day', :aggregate_failures do
+        expect(response.parsed_body.size).to eq 3
+        expect(response.parsed_body.first).to eq I18n.with_locale(locale) { merchant.to_osm_map.as_json }
+      end
+    end
   end
 end
