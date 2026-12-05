@@ -1,7 +1,10 @@
 /* Default styles for native HTML elements. */
 
-a {
-    @apply motion-safe:transition-colors;
+/* In `base`, so that the transition utilities and components override it. */
+@layer base {
+    a {
+        @apply motion-safe:transition-colors;
+    }
 }
 
 mark {
@@ -10,6 +13,23 @@ mark {
 
 [disabled] {
     @apply border-base-content/20;
+}
+
+/*
+ * Keyboard focus ring of the elements without a daisyUI one (plain links,
+ * videos, ...), with the daisyUI default values. DaisyUI components keep
+ * their own ring, their layers coming after `base`. Elements focused by
+ * script only (`tabindex="-1"`), like `main` after the skip link, get none.
+ */
+@layer base {
+    :focus-visible {
+        outline: 2px solid var(--color-base-content);
+        outline-offset: 2px;
+    }
+
+    [tabindex="-1"]:focus-visible {
+        outline: none;
+    }
 }
 
 /*
