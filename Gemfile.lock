@@ -267,8 +267,6 @@ GEM
       rb-fsevent (~> 0.10, >= 0.10.3)
       rb-inotify (~> 0.9, >= 0.9.10)
     logger (1.7.0)
-    logstop (1.0.0)
-      logger
     loofah (2.25.3)
       crass (~> 1.0.2)
       nokogiri (>= 1.19.5)
@@ -658,7 +656,6 @@ DEPENDENCIES
   inline_svg
   kamal
   letter_opener_web
-  logstop
   lucide-rails
   meta-tags
   mission_control-jobs
