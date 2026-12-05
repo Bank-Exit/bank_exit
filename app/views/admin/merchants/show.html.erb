@@ -29,7 +29,7 @@
       border border-base-content/20 rounded-box p-2 overflow-x-auto
       json-colorized
     "
-  ><%= auto_link(json_highlight(@merchant.as_json), html: { target: :_blank }) %></pre>
+  ><%= AutoLinker.call(json_highlight(@merchant.as_json), attributes: { target: :_blank }) %></pre>
 </section>
 
 <% if @merchant.comments_count.positive? %>

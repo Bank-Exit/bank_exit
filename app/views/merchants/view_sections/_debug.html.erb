@@ -10,6 +10,6 @@
       JSON Feature
     </summary>
 
-    <pre class="collapse-content json-colorized"><%= auto_link(json_highlight(merchant.raw_feature), html: { target: :_blank }) %></pre>
+    <pre class="collapse-content json-colorized"><%= AutoLinker.call(json_highlight(merchant.raw_feature), attributes: { target: :_blank }) %></pre>
   </details>
 </div>
