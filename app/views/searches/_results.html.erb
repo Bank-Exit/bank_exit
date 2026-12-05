@@ -10,7 +10,7 @@
 
 <nav class="list bg-base-100 max-h-[62svh] overflow-y-auto p-2">
   <% if projects.present? %>
-    <div class="p-2 text-xs opacity-60 tracking-wide">
+    <div class="p-2 text-xs opacity-70 tracking-wide">
       <%= human_count(Project, projects.count) %>
     </div>
     <% projects.each do |project| %>
@@ -41,7 +41,7 @@
   <% end %>
 
   <% if tutorials.present? %>
-    <div class="p-2 text-xs opacity-60 tracking-wide">
+    <div class="p-2 text-xs opacity-70 tracking-wide">
       <%= human_count(Tutorial, tutorials.count) %>
     </div>
     <% tutorials.each do |tutorial| %>
@@ -78,7 +78,7 @@
   <% end %>
 
   <% if blogs.present? %>
-    <div class="p-2 text-xs opacity-60 tracking-wide">
+    <div class="p-2 text-xs opacity-70 tracking-wide">
       <%= human_count(Blog, blogs.count) %>
     </div>
     <% blogs.each do |blog| %>
@@ -115,7 +115,7 @@
   <% end %>
 
   <% if directories.present? %>
-    <div class="p-2 text-xs opacity-60 tracking-wide">
+    <div class="p-2 text-xs opacity-70 tracking-wide">
       <%= human_count(Directory, directories.count) %>
     </div>
     <% directories.each do |directory| %>
@@ -128,7 +128,7 @@
           </div>
 
           <% if directory.category.present? %>
-            <div class="badge badge-secondary badge-xs font-semibold opacity-60">
+            <div class="badge badge-soft badge-secondary badge-xs font-semibold">
               <%= t(directory.category, scope: :directories_categories) %>
             </div>
           <% end %>
@@ -147,7 +147,7 @@
   <% end %>
 
   <% if merchants.any? %>
-    <div class="p-2 text-xs opacity-60 tracking-wide">
+    <div class="p-2 text-xs opacity-70 tracking-wide">
       <%= human_count(Merchant, pagy.count) %>
     </div>
     <% merchants.each do |merchant| %>
@@ -160,7 +160,7 @@
           </div>
 
           <% if merchant.category.present? %>
-            <div class="badge badge-secondary badge-xs font-semibold opacity-60">
+            <div class="badge badge-soft badge-secondary badge-xs font-semibold">
               <%= merchant.friendly_category %>
             </div>
           <% end %>

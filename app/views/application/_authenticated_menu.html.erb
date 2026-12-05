@@ -36,7 +36,7 @@
     <div>
       <span class="badge">
         Retour à mon vrai compte
-        <span class="opacity-60">(<%= true_user.email_address %>)</span>
+        <span class="opacity-70">(<%= true_user.email_address %>)</span>
       </span>
 
       <%= link_to stop_impersonating_admin_users_path, data: { turbo_method: :post }, class: "btn btn-lg btn-circle btn-error", aria: { label: "Retour à mon vrai compte" } do %>

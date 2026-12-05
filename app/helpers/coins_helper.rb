@@ -9,7 +9,7 @@ module CoinsHelper
 
     return value unless coin.ticker?
 
-    value + tag.span(" (#{coin.ticker})", class: 'opacity-60')
+    value + tag.span(" (#{coin.ticker})", class: 'opacity-70')
   end
 
   def icon_by_coin(coin)
