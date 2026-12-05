@@ -4,6 +4,19 @@ class MapsController < PublicController
 
   FAQ_CATEGORY = 'map'.freeze
 
+  # Columns read by the GPX export, which skips the heavy JSON columns.
+  GPX_COLUMNS = [
+    :id, :identifier, :slug, :name, :category, :latitude, :longitude,
+    :house_number, :street, :postcode, :city, :opening_hours,
+    :phone, :email, :website,
+    :bitcoin, :lightning, :contact_less, :monero, :june,
+    *Merchant::SOCIAL_NETWORKS.map { :"contact_#{it}" }
+  ].freeze
+
+  # The GPX export is heavy to generate when not cached yet.
+  rate_limit to: 10, within: 10.minutes, only: :export_merchants,
+             by: -> { encrypted_ip }, name: 'export_merchants'
+
   before_action :set_zoom, :set_latitude, :set_longitude
   before_action :redirect_with_coordinates, if: :missing_coordinates?, only: :index
   before_action :set_page_display, only: :index
@@ -82,26 +95,34 @@ class MapsController < PublicController
   # @route GET /en/map/merchants {locale: "en"} (export_merchants_en)
   # @route GET /map/merchants
   def export_merchants
-    # Limit to 1000 for now as endpoint is getting slower to respond
-    @merchants = MerchantDecorator.wrap(
-      Merchant.where(id: merchant_ids.first(1_000))
-    )
-
     filename = helpers.merchant_metadata_filename(
       coins, category, continent, country, query
     )
 
     respond_to do |format|
       format.gpx do
-        response.headers['Content-Disposition'] = ActionDispatch::Http::ContentDisposition.format(
-          disposition: 'attachment', filename: "#{filename}.gpx"
-        )
-        render layout: false
+        send_data merchants_gpx, filename: "#{filename}.gpx", type: :gpx
       end
     end
   end
 
   private
+
+  # The generated GPX only changes with the merchants synchronization.
+  #
+  # @return [String]
+  def merchants_gpx
+    Rails.cache.fetch(
+      "#{I18n.locale}:#{search_criteria.cache_key}:gpx",
+      expires_in: CACHE_EXPIRES_IN,
+      version: Merchant.cache_version
+    ) do
+      # Waypoints order does not matter, skip the useless `ORDER BY`.
+      @merchants = filtered_merchants.unscope(:order).select(GPX_COLUMNS)
+
+      render_to_string(layout: false)
+    end
+  end
 
   def map_params
     params.permit(

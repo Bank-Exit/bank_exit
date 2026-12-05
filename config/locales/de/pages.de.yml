@@ -218,8 +218,8 @@ de:
       suggest_merchant: Händler vorschlagen
 
     merchants_filters:
-      export_as_gpx: Händler herunterladen (max. 1000)
-      export_as_gpx_confirm: "Möchtest du die Händler aus der Suche exportieren? <br /> <span class='text-sm'>(<strong>Hinweis</strong>: nur die ersten 1.000 Ergebnisse sind in der Datei enthalten)</span>"
+      export_as_gpx: Händler herunterladen
+      export_as_gpx_confirm: "Möchtest du die Händler aus der Suche exportieren? <br /> <span class='text-sm'>(<strong>Hinweis</strong>: Bei vielen Ergebnissen kann die Erstellung der Datei bis zu 30 Sekunden dauern, bitte hab etwas Geduld)</span>"
 
     merchants_filters_form:
       clear_search_query: Suchbegriff löschen

@@ -35,11 +35,18 @@ xml.gpx(
     xml.bounds(minlat: min_lat, minlon: min_lon, maxlat: max_lat, maxlon: max_lon)
   end
 
+  merchant_page_url = merchant_page_url_builder
+  category_labels = merchant_category_labels
+
   @merchants.each do |merchant|
+    category = category_labels[merchant.category]
+
     xml.wpt(lat: merchant.latitude, lon: merchant.longitude) do
       xml.name "#{merchant_icon(merchant)} #{merchant.name}"
-      xml.desc merchant_description(merchant)
-      xml.type merchant.friendly_category
+      xml.desc merchant_description(
+        merchant, url: merchant_page_url.call(merchant), category:
+      )
+      xml.type category
       xml.sym merchant.monero? ? 'Star' : 'Bank'
 
       xml.extensions do

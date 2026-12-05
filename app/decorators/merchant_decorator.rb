@@ -28,10 +28,16 @@ class MerchantDecorator < ProfesionalDecorator
   MEDIUM_OUTDATED_AFTER = 2.years
   HARD_OUTDATED_AFTER = 3.years
 
-  def friendly_category
+  # @param category [String, nil]
+  # @return [String]
+  def self.friendly_category(category)
     return I18n.t('unknown') if category.blank?
 
-    I18n.t("categories.#{category}", default: category&.titleize)
+    I18n.t("categories.#{category}", default: category.titleize)
+  end
+
+  def friendly_category
+    self.class.friendly_category(category)
   end
 
   def address?

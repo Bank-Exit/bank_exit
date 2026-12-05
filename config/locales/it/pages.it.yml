@@ -218,8 +218,8 @@ it:
       suggest_merchant: Suggerisci un commerciante
 
     merchants_filters:
-      export_as_gpx: Scarica i commercianti (max 1000)
-      export_as_gpx_confirm: "Vuoi esportare i commercianti della ricerca? <br /> <span class='text-sm'>(<strong>Nota</strong>: solo i primi 1.000 risultati sono inclusi nel file)</span>"
+      export_as_gpx: Scarica i commercianti
+      export_as_gpx_confirm: "Vuoi esportare i commercianti della ricerca? <br /> <span class='text-sm'>(<strong>Nota</strong>: con molti risultati, la generazione del file può richiedere fino a 30 secondi, ti preghiamo di pazientare)</span>"
 
     merchants_filters_form:
       clear_search_query: Cancella ricerca
