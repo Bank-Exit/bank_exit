@@ -23,20 +23,16 @@ export default class extends Controller {
 
     const queryString = formParams.toString();
     const iframeUrl = new URL(this.iframeTarget.src);
+    const search = queryString.length == 0 ? "" : `?${queryString}`;
 
-    if (queryString.length == 0) {
-      this.queryRendererTargets.forEach((item) => {
-        item.innerText = "";
-      });
+    this.queryRendererTargets.forEach((item) => {
+      item.innerText = decodeURIComponent(search);
+    });
 
-      this.iframeTarget.src = iframeUrl.pathname;
-    } else {
-      this.queryRendererTargets.forEach((item) => {
-        item.innerText = `?${decodeURIComponent(queryString)}`;
-      });
+    // Assigning `src` reloads the map, even with the same URL.
+    if (iframeUrl.search === search) return;
 
-      this.iframeTarget.src = `${iframeUrl.pathname}?${queryString}`;
-    }
+    this.iframeTarget.src = `${iframeUrl.pathname}${search}`;
 
     this.dispatch("copyUrl", {
       detail: { content: decodeURIComponent(this.iframeTarget.src) },
