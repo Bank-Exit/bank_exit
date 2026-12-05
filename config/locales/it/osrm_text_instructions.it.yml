@@ -1,0 +1,127 @@
+# Instructions of the OSRM route steps, see `OSRMTextInstructions`.
+# The part between brackets is replaced by the destination, shows the way
+# name, or is removed when the step has neither.
+it:
+  osrm_text_instructions:
+    destination: " verso %{destination}"
+    rotary_name: la rotatoria
+    directions:
+      north: nord
+      northeast: nord-est
+      east: est
+      southeast: sud-est
+      south: sud
+      southwest: sud-ovest
+      west: ovest
+      northwest: nord-ovest
+    modifiers:
+      left: a sinistra
+      right: a destra
+      sharp_left: nettamente a sinistra
+      sharp_right: nettamente a destra
+      slight_left: leggermente a sinistra
+      slight_right: leggermente a destra
+      straight: dritto
+      uturn: inversione a U
+    ordinals:
+      "1": prima
+      "2": seconda
+      "3": terza
+      "4": quarta
+      "5": quinta
+      "6": sesta
+      "7": settima
+      "8": ottava
+      "9": nona
+      "10": decima
+      other: "%{number}ª"
+    lanes:
+      xo: Mantieni la destra
+      ox: Mantieni la sinistra
+      oox: Mantieni la sinistra
+      xoo: Mantieni la destra
+      xxo: Mantieni la destra
+      oxx: Mantieni la sinistra
+      xox: Usa la corsia centrale
+      oxo: Usa la corsia di sinistra o di destra
+    arrive:
+      default: Sei arrivato a destinazione
+      left: Sei arrivato a destinazione, sulla sinistra
+      right: Sei arrivato a destinazione, sulla destra
+      sharp_left: Sei arrivato a destinazione, sulla sinistra
+      sharp_right: Sei arrivato a destinazione, sulla destra
+      slight_left: Sei arrivato a destinazione, sulla sinistra
+      slight_right: Sei arrivato a destinazione, sulla destra
+      straight: Sei arrivato a destinazione, davanti a te
+    continue:
+      default: Prosegui %{modifier}[ su %{way_name}]
+      uturn: Fai un'inversione a U[ su %{way_name}]
+    depart:
+      default: Dirigiti verso %{direction}[ su %{way_name}]
+    end_of_road:
+      default: Alla fine della strada, gira %{modifier}[ su %{way_name}]
+      straight: Alla fine della strada, prosegui dritto[ su %{way_name}]
+      uturn: Alla fine della strada, fai un'inversione a U[ su %{way_name}]
+    ferry:
+      default: Prendi il traghetto[ - %{way_name}]
+    fork:
+      default: Al bivio, prosegui %{modifier}[ su %{way_name}]
+      slight_left: Al bivio, mantieni la sinistra[ su %{way_name}]
+      slight_right: Al bivio, mantieni la destra[ su %{way_name}]
+      sharp_left: Al bivio, gira nettamente a sinistra[ su %{way_name}]
+      sharp_right: Al bivio, gira nettamente a destra[ su %{way_name}]
+      uturn: Fai un'inversione a U[ su %{way_name}]
+    merge:
+      default: Immettiti %{modifier}[ su %{way_name}]
+      uturn: Fai un'inversione a U[ su %{way_name}]
+    new_name:
+      default: Prosegui %{modifier}[ su %{way_name}]
+      sharp_left: Gira nettamente a sinistra[ su %{way_name}]
+      sharp_right: Gira nettamente a destra[ su %{way_name}]
+      uturn: Fai un'inversione a U[ su %{way_name}]
+    notification:
+      default: Prosegui %{modifier}[ su %{way_name}]
+      uturn: Fai un'inversione a U[ su %{way_name}]
+    off_ramp:
+      default: Prendi l'uscita[ verso %{way_name}]
+      left: Prendi l'uscita a sinistra[ verso %{way_name}]
+      right: Prendi l'uscita a destra[ verso %{way_name}]
+      sharp_left: Prendi l'uscita a sinistra[ verso %{way_name}]
+      sharp_right: Prendi l'uscita a destra[ verso %{way_name}]
+      slight_left: Prendi l'uscita a sinistra[ verso %{way_name}]
+      slight_right: Prendi l'uscita a destra[ verso %{way_name}]
+    on_ramp:
+      default: Prendi la rampa[ verso %{way_name}]
+      left: Prendi la rampa a sinistra[ verso %{way_name}]
+      right: Prendi la rampa a destra[ verso %{way_name}]
+      sharp_left: Prendi la rampa a sinistra[ verso %{way_name}]
+      sharp_right: Prendi la rampa a destra[ verso %{way_name}]
+      slight_left: Prendi la rampa a sinistra[ verso %{way_name}]
+      slight_right: Prendi la rampa a destra[ verso %{way_name}]
+    pushing_bike:
+      default: Scendi dalla bici e spingila[ su %{way_name}]
+    rotary:
+      default: Entra in %{rotary_name}[ ed esci su %{way_name}]
+      exit: Entra in %{rotary_name} e prendi la %{exit} uscita[ su %{way_name}]
+    roundabout:
+      default: Entra nella rotatoria[ ed esci su %{way_name}]
+      exit: Alla rotatoria, prendi la %{exit} uscita[ su %{way_name}]
+    roundabout_turn:
+      default: Alla rotatoria, gira %{modifier}[ su %{way_name}]
+      straight: Alla rotatoria, prosegui dritto[ su %{way_name}]
+      uturn: Alla rotatoria, fai un'inversione a U[ su %{way_name}]
+    train:
+      default: Prendi il treno[ - %{way_name}]
+    turn:
+      default: Gira %{modifier}[ su %{way_name}]
+      straight: Prosegui dritto[ su %{way_name}]
+      uturn: Fai un'inversione a U[ su %{way_name}]
+    use_lane:
+      default: Prosegui dritto[ su %{way_name}]
+      left: "%{lane_instruction} per girare a sinistra[ su %{way_name}]"
+      right: "%{lane_instruction} per girare a destra[ su %{way_name}]"
+      sharp_left: "%{lane_instruction} per girare nettamente a sinistra[ su %{way_name}]"
+      sharp_right: "%{lane_instruction} per girare nettamente a destra[ su %{way_name}]"
+      slight_left: "%{lane_instruction} per girare leggermente a sinistra[ su %{way_name}]"
+      slight_right: "%{lane_instruction} per girare leggermente a destra[ su %{way_name}]"
+      uturn: "%{lane_instruction} per fare un'inversione a U[ su %{way_name}]"

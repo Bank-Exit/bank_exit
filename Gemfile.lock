@@ -348,7 +348,6 @@ GEM
       faye-websocket (>= 0.11, < 1.0)
       json (>= 2.6.2, < 3.0)
       unicode-emoji (>= 3.3.1, < 5.0)
-    osrm_text_instructions (0.1.1)
     ostruct (0.6.3)
     pagy (43.8.9)
       json
@@ -667,7 +666,6 @@ DEPENDENCIES
   mission_control-jobs
   mobility
   nostr_ruby
-  osrm_text_instructions
   pagy
   positioning
   pretender

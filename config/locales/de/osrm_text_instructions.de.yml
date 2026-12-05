@@ -1,0 +1,127 @@
+# Instructions of the OSRM route steps, see `OSRMTextInstructions`.
+# The part between brackets is replaced by the destination, shows the way
+# name, or is removed when the step has neither.
+de:
+  osrm_text_instructions:
+    destination: " Richtung %{destination}"
+    rotary_name: den Kreisverkehr
+    directions:
+      north: Norden
+      northeast: Nordosten
+      east: Osten
+      southeast: Südosten
+      south: Süden
+      southwest: Südwesten
+      west: Westen
+      northwest: Nordwesten
+    modifiers:
+      left: links
+      right: rechts
+      sharp_left: scharf links
+      sharp_right: scharf rechts
+      slight_left: leicht links
+      slight_right: leicht rechts
+      straight: geradeaus
+      uturn: wenden
+    ordinals:
+      "1": erste
+      "2": zweite
+      "3": dritte
+      "4": vierte
+      "5": fünfte
+      "6": sechste
+      "7": siebte
+      "8": achte
+      "9": neunte
+      "10": zehnte
+      other: "%{number}."
+    lanes:
+      xo: Rechts halten
+      ox: Links halten
+      oox: Links halten
+      xoo: Rechts halten
+      xxo: Rechts halten
+      oxx: Links halten
+      xox: Mittlere Spur nutzen
+      oxo: Linke oder rechte Spur nutzen
+    arrive:
+      default: Sie haben Ihr Ziel erreicht
+      left: Sie haben Ihr Ziel erreicht, es befindet sich links
+      right: Sie haben Ihr Ziel erreicht, es befindet sich rechts
+      sharp_left: Sie haben Ihr Ziel erreicht, es befindet sich links
+      sharp_right: Sie haben Ihr Ziel erreicht, es befindet sich rechts
+      slight_left: Sie haben Ihr Ziel erreicht, es befindet sich links
+      slight_right: Sie haben Ihr Ziel erreicht, es befindet sich rechts
+      straight: Sie haben Ihr Ziel erreicht, es befindet sich geradeaus
+    continue:
+      default: "%{modifier} weiterfahren[ auf %{way_name}]"
+      uturn: Wenden[ auf %{way_name}]
+    depart:
+      default: Nach %{direction} fahren[ auf %{way_name}]
+    end_of_road:
+      default: Am Ende der Straße %{modifier} abbiegen[ auf %{way_name}]
+      straight: Am Ende der Straße geradeaus weiterfahren[ auf %{way_name}]
+      uturn: Am Ende der Straße wenden[ auf %{way_name}]
+    ferry:
+      default: Fähre nehmen[ - %{way_name}]
+    fork:
+      default: An der Gabelung %{modifier} halten[ auf %{way_name}]
+      slight_left: An der Gabelung links halten[ auf %{way_name}]
+      slight_right: An der Gabelung rechts halten[ auf %{way_name}]
+      sharp_left: An der Gabelung scharf links abbiegen[ auf %{way_name}]
+      sharp_right: An der Gabelung scharf rechts abbiegen[ auf %{way_name}]
+      uturn: Wenden[ auf %{way_name}]
+    merge:
+      default: "%{modifier} einfädeln[ auf %{way_name}]"
+      uturn: Wenden[ auf %{way_name}]
+    new_name:
+      default: "%{modifier} weiterfahren[ auf %{way_name}]"
+      sharp_left: Scharf links abbiegen[ auf %{way_name}]
+      sharp_right: Scharf rechts abbiegen[ auf %{way_name}]
+      uturn: Wenden[ auf %{way_name}]
+    notification:
+      default: "%{modifier} weiterfahren[ auf %{way_name}]"
+      uturn: Wenden[ auf %{way_name}]
+    off_ramp:
+      default: Ausfahrt nehmen[ auf %{way_name}]
+      left: Ausfahrt links nehmen[ auf %{way_name}]
+      right: Ausfahrt rechts nehmen[ auf %{way_name}]
+      sharp_left: Ausfahrt links nehmen[ auf %{way_name}]
+      sharp_right: Ausfahrt rechts nehmen[ auf %{way_name}]
+      slight_left: Ausfahrt links nehmen[ auf %{way_name}]
+      slight_right: Ausfahrt rechts nehmen[ auf %{way_name}]
+    on_ramp:
+      default: Auffahrt nehmen[ auf %{way_name}]
+      left: Auffahrt links nehmen[ auf %{way_name}]
+      right: Auffahrt rechts nehmen[ auf %{way_name}]
+      sharp_left: Auffahrt links nehmen[ auf %{way_name}]
+      sharp_right: Auffahrt rechts nehmen[ auf %{way_name}]
+      slight_left: Auffahrt links nehmen[ auf %{way_name}]
+      slight_right: Auffahrt rechts nehmen[ auf %{way_name}]
+    pushing_bike:
+      default: Absteigen und Fahrrad schieben[ auf %{way_name}]
+    rotary:
+      default: In %{rotary_name} einfahren[ und auf %{way_name} ausfahren]
+      exit: In %{rotary_name} einfahren und die %{exit} Ausfahrt nehmen[ auf %{way_name}]
+    roundabout:
+      default: In den Kreisverkehr einfahren[ und auf %{way_name} ausfahren]
+      exit: Im Kreisverkehr die %{exit} Ausfahrt nehmen[ auf %{way_name}]
+    roundabout_turn:
+      default: Im Kreisverkehr %{modifier} abbiegen[ auf %{way_name}]
+      straight: Im Kreisverkehr geradeaus weiterfahren[ auf %{way_name}]
+      uturn: Im Kreisverkehr wenden[ auf %{way_name}]
+    train:
+      default: Zug nehmen[ - %{way_name}]
+    turn:
+      default: "%{modifier} abbiegen[ auf %{way_name}]"
+      straight: Geradeaus weiterfahren[ auf %{way_name}]
+      uturn: Wenden[ auf %{way_name}]
+    use_lane:
+      default: Geradeaus weiterfahren[ auf %{way_name}]
+      left: "%{lane_instruction}, um[ auf %{way_name}] links abzubiegen"
+      right: "%{lane_instruction}, um[ auf %{way_name}] rechts abzubiegen"
+      sharp_left: "%{lane_instruction}, um[ auf %{way_name}] scharf links abzubiegen"
+      sharp_right: "%{lane_instruction}, um[ auf %{way_name}] scharf rechts abzubiegen"
+      slight_left: "%{lane_instruction}, um[ auf %{way_name}] leicht links abzubiegen"
+      slight_right: "%{lane_instruction}, um[ auf %{way_name}] leicht rechts abzubiegen"
+      uturn: "%{lane_instruction}, um[ auf %{way_name}] zu wenden"

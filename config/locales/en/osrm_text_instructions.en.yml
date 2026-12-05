@@ -1,0 +1,138 @@
+# Instructions of the OSRM route steps, see `OSRMTextInstructions`.
+# The part between brackets is replaced by the destination, shows the way
+# name, or is removed when the step has neither.
+en:
+  osrm_text_instructions:
+    destination: " towards %{destination}"
+    rotary_name: the rotary
+    directions:
+      north: north
+      northeast: northeast
+      east: east
+      southeast: southeast
+      south: south
+      southwest: southwest
+      west: west
+      northwest: northwest
+    modifiers:
+      left: left
+      right: right
+      sharp_left: sharp left
+      sharp_right: sharp right
+      slight_left: slight left
+      slight_right: slight right
+      straight: straight
+      uturn: U-turn
+    ordinals:
+      "1": first
+      "2": second
+      "3": third
+      "4": fourth
+      "5": fifth
+      "6": sixth
+      "7": seventh
+      "8": eighth
+      "9": ninth
+      "10": tenth
+      other: "%{number}th"
+    lanes:
+      xo: Keep right
+      ox: Keep left
+      oox: Keep left
+      xoo: Keep right
+      xxo: Keep right
+      oxx: Keep left
+      xox: Use the middle lane
+      oxo: Use the left or right lane
+    arrive:
+      default: You have arrived at your destination
+      left: You have arrived at your destination, on the left
+      right: You have arrived at your destination, on the right
+      sharp_left: You have arrived at your destination, on the left
+      sharp_right: You have arrived at your destination, on the right
+      slight_left: You have arrived at your destination, on the left
+      slight_right: You have arrived at your destination, on the right
+      straight: You have arrived at your destination, straight ahead
+    continue:
+      default: Continue %{modifier}[ onto %{way_name}]
+      slight_left: Continue slightly left[ onto %{way_name}]
+      slight_right: Continue slightly right[ onto %{way_name}]
+      uturn: Make a U-turn[ onto %{way_name}]
+    depart:
+      default: Head %{direction}[ on %{way_name}]
+    end_of_road:
+      default: Turn %{modifier}[ onto %{way_name}] at the end of the road
+      straight: Continue straight[ onto %{way_name}]
+      uturn: Make a U-turn[ onto %{way_name}] at the end of the road
+    ferry:
+      default: Take the ferry[ - %{way_name}]
+    fork:
+      default: Keep %{modifier} at the fork[ onto %{way_name}]
+      slight_left: Keep left at the fork[ onto %{way_name}]
+      slight_right: Keep right at the fork[ onto %{way_name}]
+      sharp_left: Take a sharp left at the fork[ onto %{way_name}]
+      sharp_right: Take a sharp right at the fork[ onto %{way_name}]
+      uturn: Make a U-turn[ onto %{way_name}]
+    merge:
+      default: Merge %{modifier}[ onto %{way_name}]
+      slight_left: Merge slightly left[ onto %{way_name}]
+      slight_right: Merge slightly right[ onto %{way_name}]
+      sharp_left: Merge sharply left[ onto %{way_name}]
+      sharp_right: Merge sharply right[ onto %{way_name}]
+    new_name:
+      default: Continue %{modifier}[ onto %{way_name}]
+      sharp_left: Take a sharp left[ onto %{way_name}]
+      sharp_right: Take a sharp right[ onto %{way_name}]
+      slight_left: Continue slightly left[ onto %{way_name}]
+      slight_right: Continue slightly right[ onto %{way_name}]
+      uturn: Make a U-turn[ onto %{way_name}]
+    notification:
+      default: Continue %{modifier}[ onto %{way_name}]
+      uturn: Make a U-turn[ onto %{way_name}]
+    off_ramp:
+      default: Take the ramp[ onto %{way_name}]
+      left: Take the ramp on the left[ onto %{way_name}]
+      right: Take the ramp on the right[ onto %{way_name}]
+      sharp_left: Take the ramp on the left[ onto %{way_name}]
+      sharp_right: Take the ramp on the right[ onto %{way_name}]
+      slight_left: Take the ramp on the left[ onto %{way_name}]
+      slight_right: Take the ramp on the right[ onto %{way_name}]
+    on_ramp:
+      default: Take the ramp[ onto %{way_name}]
+      left: Take the ramp on the left[ onto %{way_name}]
+      right: Take the ramp on the right[ onto %{way_name}]
+      sharp_left: Take the ramp on the left[ onto %{way_name}]
+      sharp_right: Take the ramp on the right[ onto %{way_name}]
+      slight_left: Take the ramp on the left[ onto %{way_name}]
+      slight_right: Take the ramp on the right[ onto %{way_name}]
+    pushing_bike:
+      default: Get off the bike and push[ onto %{way_name}]
+    rotary:
+      default: Enter %{rotary_name}[ and exit onto %{way_name}]
+      exit: Enter %{rotary_name} and take the %{exit} exit[ onto %{way_name}]
+    roundabout:
+      default: Enter the roundabout[ and exit onto %{way_name}]
+      exit: Enter the roundabout and take the %{exit} exit[ onto %{way_name}]
+    roundabout_turn:
+      default: At the roundabout make a %{modifier}[ onto %{way_name}]
+      left: At the roundabout turn left[ onto %{way_name}]
+      right: At the roundabout turn right[ onto %{way_name}]
+      straight: At the roundabout continue straight[ onto %{way_name}]
+      uturn: At the roundabout make a U-turn[ onto %{way_name}]
+    train:
+      default: Take the train[ - %{way_name}]
+    turn:
+      default: Make a %{modifier}[ onto %{way_name}]
+      left: Turn left[ onto %{way_name}]
+      right: Turn right[ onto %{way_name}]
+      straight: Go straight[ onto %{way_name}]
+      uturn: Make a U-turn[ onto %{way_name}]
+    use_lane:
+      default: Continue straight[ onto %{way_name}]
+      left: "%{lane_instruction} to turn left[ onto %{way_name}]"
+      right: "%{lane_instruction} to turn right[ onto %{way_name}]"
+      sharp_left: "%{lane_instruction} to make a sharp left[ onto %{way_name}]"
+      sharp_right: "%{lane_instruction} to make a sharp right[ onto %{way_name}]"
+      slight_left: "%{lane_instruction} to make a slight left[ onto %{way_name}]"
+      slight_right: "%{lane_instruction} to make a slight right[ onto %{way_name}]"
+      uturn: "%{lane_instruction} to make a U-turn[ onto %{way_name}]"

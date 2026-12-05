@@ -1,0 +1,127 @@
+# Instructions of the OSRM route steps, see `OSRMTextInstructions`.
+# The part between brackets is replaced by the destination, shows the way
+# name, or is removed when the step has neither.
+es:
+  osrm_text_instructions:
+    destination: " hacia %{destination}"
+    rotary_name: la rotonda
+    directions:
+      north: el norte
+      northeast: el noreste
+      east: el este
+      southeast: el sureste
+      south: el sur
+      southwest: el suroeste
+      west: el oeste
+      northwest: el noroeste
+    modifiers:
+      left: a la izquierda
+      right: a la derecha
+      sharp_left: cerrado a la izquierda
+      sharp_right: cerrado a la derecha
+      slight_left: ligeramente a la izquierda
+      slight_right: ligeramente a la derecha
+      straight: recto
+      uturn: cambio de sentido
+    ordinals:
+      "1": primera
+      "2": segunda
+      "3": tercera
+      "4": cuarta
+      "5": quinta
+      "6": sexta
+      "7": séptima
+      "8": octava
+      "9": novena
+      "10": décima
+      other: "%{number}.ª"
+    lanes:
+      xo: Manténgase a la derecha
+      ox: Manténgase a la izquierda
+      oox: Manténgase a la izquierda
+      xoo: Manténgase a la derecha
+      xxo: Manténgase a la derecha
+      oxx: Manténgase a la izquierda
+      xox: Use el carril central
+      oxo: Use el carril izquierdo o derecho
+    arrive:
+      default: Ha llegado a su destino
+      left: Ha llegado a su destino, a la izquierda
+      right: Ha llegado a su destino, a la derecha
+      sharp_left: Ha llegado a su destino, a la izquierda
+      sharp_right: Ha llegado a su destino, a la derecha
+      slight_left: Ha llegado a su destino, a la izquierda
+      slight_right: Ha llegado a su destino, a la derecha
+      straight: Ha llegado a su destino, justo delante
+    continue:
+      default: Continúe %{modifier}[ por %{way_name}]
+      uturn: Haga un cambio de sentido[ por %{way_name}]
+    depart:
+      default: Diríjase hacia %{direction}[ por %{way_name}]
+    end_of_road:
+      default: Al final de la calle, gire %{modifier}[ hacia %{way_name}]
+      straight: Al final de la calle, continúe recto[ por %{way_name}]
+      uturn: Al final de la calle, haga un cambio de sentido[ hacia %{way_name}]
+    ferry:
+      default: Tome el ferry[ - %{way_name}]
+    fork:
+      default: En la bifurcación, continúe %{modifier}[ por %{way_name}]
+      slight_left: En la bifurcación, manténgase a la izquierda[ por %{way_name}]
+      slight_right: En la bifurcación, manténgase a la derecha[ por %{way_name}]
+      sharp_left: En la bifurcación, gire cerrado a la izquierda[ hacia %{way_name}]
+      sharp_right: En la bifurcación, gire cerrado a la derecha[ hacia %{way_name}]
+      uturn: Haga un cambio de sentido[ hacia %{way_name}]
+    merge:
+      default: Incorpórese %{modifier}[ a %{way_name}]
+      uturn: Haga un cambio de sentido[ hacia %{way_name}]
+    new_name:
+      default: Continúe %{modifier}[ por %{way_name}]
+      sharp_left: Gire cerrado a la izquierda[ hacia %{way_name}]
+      sharp_right: Gire cerrado a la derecha[ hacia %{way_name}]
+      uturn: Haga un cambio de sentido[ hacia %{way_name}]
+    notification:
+      default: Continúe %{modifier}[ por %{way_name}]
+      uturn: Haga un cambio de sentido[ hacia %{way_name}]
+    off_ramp:
+      default: Tome la salida[ hacia %{way_name}]
+      left: Tome la salida de la izquierda[ hacia %{way_name}]
+      right: Tome la salida de la derecha[ hacia %{way_name}]
+      sharp_left: Tome la salida de la izquierda[ hacia %{way_name}]
+      sharp_right: Tome la salida de la derecha[ hacia %{way_name}]
+      slight_left: Tome la salida de la izquierda[ hacia %{way_name}]
+      slight_right: Tome la salida de la derecha[ hacia %{way_name}]
+    on_ramp:
+      default: Tome el acceso[ hacia %{way_name}]
+      left: Tome el acceso de la izquierda[ hacia %{way_name}]
+      right: Tome el acceso de la derecha[ hacia %{way_name}]
+      sharp_left: Tome el acceso de la izquierda[ hacia %{way_name}]
+      sharp_right: Tome el acceso de la derecha[ hacia %{way_name}]
+      slight_left: Tome el acceso de la izquierda[ hacia %{way_name}]
+      slight_right: Tome el acceso de la derecha[ hacia %{way_name}]
+    pushing_bike:
+      default: Bájese de la bicicleta y empújela[ por %{way_name}]
+    rotary:
+      default: Entre en %{rotary_name}[ y salga hacia %{way_name}]
+      exit: Entre en %{rotary_name} y tome la %{exit} salida[ hacia %{way_name}]
+    roundabout:
+      default: Entre en la rotonda[ y salga hacia %{way_name}]
+      exit: En la rotonda, tome la %{exit} salida[ hacia %{way_name}]
+    roundabout_turn:
+      default: En la rotonda, gire %{modifier}[ hacia %{way_name}]
+      straight: En la rotonda, continúe recto[ por %{way_name}]
+      uturn: En la rotonda, haga un cambio de sentido[ hacia %{way_name}]
+    train:
+      default: Tome el tren[ - %{way_name}]
+    turn:
+      default: Gire %{modifier}[ hacia %{way_name}]
+      straight: Siga recto[ por %{way_name}]
+      uturn: Haga un cambio de sentido[ hacia %{way_name}]
+    use_lane:
+      default: Continúe recto[ por %{way_name}]
+      left: "%{lane_instruction} para girar a la izquierda[ hacia %{way_name}]"
+      right: "%{lane_instruction} para girar a la derecha[ hacia %{way_name}]"
+      sharp_left: "%{lane_instruction} para girar cerrado a la izquierda[ hacia %{way_name}]"
+      sharp_right: "%{lane_instruction} para girar cerrado a la derecha[ hacia %{way_name}]"
+      slight_left: "%{lane_instruction} para girar ligeramente a la izquierda[ hacia %{way_name}]"
+      slight_right: "%{lane_instruction} para girar ligeramente a la derecha[ hacia %{way_name}]"
+      uturn: "%{lane_instruction} para hacer un cambio de sentido[ hacia %{way_name}]"

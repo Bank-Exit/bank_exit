@@ -1,0 +1,127 @@
+# Instructions of the OSRM route steps, see `OSRMTextInstructions`.
+# The part between brackets is replaced by the destination, shows the way
+# name, or is removed when the step has neither.
+fr:
+  osrm_text_instructions:
+    destination: " en direction de %{destination}"
+    rotary_name: le rond-point
+    directions:
+      north: le nord
+      northeast: le nord-est
+      east: l'est
+      southeast: le sud-est
+      south: le sud
+      southwest: le sud-ouest
+      west: l'ouest
+      northwest: le nord-ouest
+    modifiers:
+      left: à gauche
+      right: à droite
+      sharp_left: franchement à gauche
+      sharp_right: franchement à droite
+      slight_left: légèrement à gauche
+      slight_right: légèrement à droite
+      straight: tout droit
+      uturn: demi-tour
+    ordinals:
+      "1": première
+      "2": deuxième
+      "3": troisième
+      "4": quatrième
+      "5": cinquième
+      "6": sixième
+      "7": septième
+      "8": huitième
+      "9": neuvième
+      "10": dixième
+      other: "%{number}e"
+    lanes:
+      xo: Serrez à droite
+      ox: Serrez à gauche
+      oox: Serrez à gauche
+      xoo: Serrez à droite
+      xxo: Serrez à droite
+      oxx: Serrez à gauche
+      xox: Utilisez la voie du milieu
+      oxo: Utilisez la voie de gauche ou de droite
+    arrive:
+      default: Vous êtes arrivé à destination
+      left: Vous êtes arrivé à destination, sur la gauche
+      right: Vous êtes arrivé à destination, sur la droite
+      sharp_left: Vous êtes arrivé à destination, sur la gauche
+      sharp_right: Vous êtes arrivé à destination, sur la droite
+      slight_left: Vous êtes arrivé à destination, sur la gauche
+      slight_right: Vous êtes arrivé à destination, sur la droite
+      straight: Vous êtes arrivé à destination, droit devant
+    continue:
+      default: Continuez %{modifier}[ sur %{way_name}]
+      uturn: Faites demi-tour[ sur %{way_name}]
+    depart:
+      default: Dirigez-vous vers %{direction}[ sur %{way_name}]
+    end_of_road:
+      default: Au bout de la route, tournez %{modifier}[ sur %{way_name}]
+      straight: Au bout de la route, continuez tout droit[ sur %{way_name}]
+      uturn: Au bout de la route, faites demi-tour[ sur %{way_name}]
+    ferry:
+      default: Prenez le ferry[ - %{way_name}]
+    fork:
+      default: À la fourche, prenez %{modifier}[ sur %{way_name}]
+      slight_left: À la fourche, prenez à gauche[ sur %{way_name}]
+      slight_right: À la fourche, prenez à droite[ sur %{way_name}]
+      sharp_left: À la fourche, tournez franchement à gauche[ sur %{way_name}]
+      sharp_right: À la fourche, tournez franchement à droite[ sur %{way_name}]
+      uturn: Faites demi-tour[ sur %{way_name}]
+    merge:
+      default: Insérez-vous %{modifier}[ sur %{way_name}]
+      uturn: Faites demi-tour[ sur %{way_name}]
+    new_name:
+      default: Continuez %{modifier}[ sur %{way_name}]
+      sharp_left: Tournez franchement à gauche[ sur %{way_name}]
+      sharp_right: Tournez franchement à droite[ sur %{way_name}]
+      uturn: Faites demi-tour[ sur %{way_name}]
+    notification:
+      default: Continuez %{modifier}[ sur %{way_name}]
+      uturn: Faites demi-tour[ sur %{way_name}]
+    off_ramp:
+      default: Prenez la sortie[ vers %{way_name}]
+      left: Prenez la sortie à gauche[ vers %{way_name}]
+      right: Prenez la sortie à droite[ vers %{way_name}]
+      sharp_left: Prenez la sortie à gauche[ vers %{way_name}]
+      sharp_right: Prenez la sortie à droite[ vers %{way_name}]
+      slight_left: Prenez la sortie à gauche[ vers %{way_name}]
+      slight_right: Prenez la sortie à droite[ vers %{way_name}]
+    on_ramp:
+      default: Prenez la bretelle[ vers %{way_name}]
+      left: Prenez la bretelle à gauche[ vers %{way_name}]
+      right: Prenez la bretelle à droite[ vers %{way_name}]
+      sharp_left: Prenez la bretelle à gauche[ vers %{way_name}]
+      sharp_right: Prenez la bretelle à droite[ vers %{way_name}]
+      slight_left: Prenez la bretelle à gauche[ vers %{way_name}]
+      slight_right: Prenez la bretelle à droite[ vers %{way_name}]
+    pushing_bike:
+      default: Descendez du vélo et poussez-le[ sur %{way_name}]
+    rotary:
+      default: Entrez dans %{rotary_name}[ et sortez sur %{way_name}]
+      exit: Entrez dans %{rotary_name} et prenez la %{exit} sortie[ sur %{way_name}]
+    roundabout:
+      default: Entrez dans le rond-point[ et sortez sur %{way_name}]
+      exit: Au rond-point, prenez la %{exit} sortie[ sur %{way_name}]
+    roundabout_turn:
+      default: Au rond-point, tournez %{modifier}[ sur %{way_name}]
+      straight: Au rond-point, continuez tout droit[ sur %{way_name}]
+      uturn: Au rond-point, faites demi-tour[ sur %{way_name}]
+    train:
+      default: Prenez le train[ - %{way_name}]
+    turn:
+      default: Tournez %{modifier}[ sur %{way_name}]
+      straight: Allez tout droit[ sur %{way_name}]
+      uturn: Faites demi-tour[ sur %{way_name}]
+    use_lane:
+      default: Continuez tout droit[ sur %{way_name}]
+      left: "%{lane_instruction} pour tourner à gauche[ sur %{way_name}]"
+      right: "%{lane_instruction} pour tourner à droite[ sur %{way_name}]"
+      sharp_left: "%{lane_instruction} pour tourner franchement à gauche[ sur %{way_name}]"
+      sharp_right: "%{lane_instruction} pour tourner franchement à droite[ sur %{way_name}]"
+      slight_left: "%{lane_instruction} pour tourner légèrement à gauche[ sur %{way_name}]"
+      slight_right: "%{lane_instruction} pour tourner légèrement à droite[ sur %{way_name}]"
+      uturn: "%{lane_instruction} pour faire demi-tour[ sur %{way_name}]"
