@@ -125,7 +125,7 @@
                   type="checkbox"
                   id="<%= coin %>-option"
                   value="<%= coin %>"
-                  class="hidden peer"
+                  class="sr-only peer"
                   name="merchant_proposal[coins][]"
                   <% if params.dig(:merchant_proposal, :coins)&.include?(coin.to_s) %>
                     checked
@@ -135,7 +135,6 @@
                 <label
                   class="pretty-checkbox block text-center"
                   for="<%= coin %>-option"
-                  tabindex="0"
                 >
                   <p class="mb-2">
                     <%= image_tag icon_by_coin(coin), class: 'w-16 rounded-full mx-auto', alt: '' %>
@@ -161,7 +160,7 @@
                   id="<%= input_id %>"
                   name="merchant_proposal[ask_kyc]"
                   value="<%= val %>"
-                  class="hidden peer"
+                  class="sr-only peer"
                   <% if params.dig(:merchant_proposal, :ask_kyc).to_s == val %>
                     checked
                   <% end %>
@@ -170,7 +169,6 @@
                 <label
                   class="pretty-checkbox block text-center"
                   for="<%= input_id %>"
-                  tabindex="0"
                 >
                   <% case val %>
                   <% when 'true' %>

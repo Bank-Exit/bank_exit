@@ -94,14 +94,13 @@
               type="checkbox"
               id="<%= coin %>-option"
               value="<%= coin %>"
-              class="hidden peer"
+              class="sr-only peer"
               name="coins[]"
             >
 
             <label
               class="pretty-checkbox block text-center"
               for="<%= coin %>-option"
-              tabindex="0"
             >
               <% if coin == :bitcoin %>
                 <div class="flex items-center justify-center mb-2">

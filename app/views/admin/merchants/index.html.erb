@@ -95,7 +95,7 @@
               <div class="w-full">
                 <input
                   id="<%= coin %>-option"
-                  class="hidden peer"
+                  class="sr-only peer"
                   type="checkbox"
                   name="coins[]"
                   value="<%= coin %>"
@@ -108,7 +108,6 @@
                 <label
                   class="pretty-checkbox inline-flex items-center justify-between"
                   for="<%= coin %>-option"
-                  tabindex="0"
                 >
                   <div class="avatar-group -space-x-3">
                     <% if coin == :bitcoin %>
