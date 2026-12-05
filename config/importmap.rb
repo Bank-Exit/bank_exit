@@ -16,7 +16,6 @@ pin 'stimulus-use', to: 'https://ga.jspm.io/npm:stimulus-use@0.53.0/dist/index.j
 pin 'leaflet', to: 'https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.js'
 pin 'leaflet.markercluster', to: 'https://cdn.jsdelivr.net/npm/leaflet.markercluster@2.0.0-beta.1/dist/leaflet.markercluster.js'
 pin 'leaflet/gesture_handling'
-pin 'leaflet/fullscreen'
 pin 'leaflet/polyline_encoded', preload: :application
 
 pin 'chartkick', to: 'chartkick.js', preload: :application
