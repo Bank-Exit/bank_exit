@@ -40,8 +40,12 @@ const CSS = `
 
     padding: 20px;
 
-    color: #fff;
-    background: rgba(0, 0, 0, .58);
+    color: var(--color-base-content, #fff);
+    background: color-mix(
+        in oklab,
+        var(--color-base-100, #000) 70%,
+        transparent
+    );
 
     font-family: Arial, sans-serif;
     font-size: 18px;
@@ -60,22 +64,6 @@ const CSS = `
 
 .leaflet-gesture-handling-scroll-warning::after {
     content: attr(data-gesture-handling-scroll-content);
-}
-
-/* Dark theme */
-
-.dark .leaflet-gesture-handling-touch-warning::after,
-.dark .leaflet-gesture-handling-scroll-warning::after {
-    color: #f9fafb;
-    background: rgba(15, 23, 42, .82);
-}
-
-@media (prefers-color-scheme: dark) {
-    .leaflet-gesture-handling-touch-warning::after,
-    .leaflet-gesture-handling-scroll-warning::after {
-        color: #f9fafb;
-        background: rgba(15, 23, 42, .82);
-    }
 }
 
 @media (prefers-reduced-motion: reduce) {
