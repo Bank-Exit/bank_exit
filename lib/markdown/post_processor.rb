@@ -49,7 +49,7 @@ module Markdown
     end
 
     def mermaid
-      fragment.css('pre[lang="mermaid"]').each do |pre|
+      mermaid_blocks.each do |pre|
         wrapper = Nokogiri::XML::Node.new('div', fragment)
         wrapper['class'] = 'mermaid-container'
         wrapper['data-controller'] = 'mermaid'
@@ -89,6 +89,14 @@ module Markdown
 
         pre.replace(wrapper)
       end
+    end
+
+    # Commonmarker 3 renders `<pre><code class="language-mermaid">`,
+    # Commonmarker 2 rendered `<pre lang="mermaid">`.
+    def mermaid_blocks
+      fragment.css('pre[lang="mermaid"], pre > code.language-mermaid').map do |node|
+        node.name == 'pre' ? node : node.parent
+      end.uniq
     end
 
     def tables
