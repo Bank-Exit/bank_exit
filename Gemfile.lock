@@ -116,7 +116,6 @@ GEM
     bundler-audit (0.9.3)
       bundler (>= 1.2.0)
       thor (~> 1.0)
-    cgi (0.5.2)
     chartkick (5.3.1)
     childprocess (5.1.0)
       logger (~> 1.5)
@@ -644,7 +643,6 @@ DEPENDENCIES
   breadcrumbs_on_rails
   bullet
   bundler-audit
-  cgi
   chartkick
   chusaku
   commonmarker
@@ -674,7 +672,6 @@ DEPENDENCIES
   mobility
   nostr_ruby
   osrm_text_instructions
-  ostruct
   pagy
   positioning
   pretender

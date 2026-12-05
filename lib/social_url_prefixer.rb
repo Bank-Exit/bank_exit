@@ -94,10 +94,9 @@ class SocialUrlPrefixer
     def essential_query(uri, params)
       return '' if params.blank?
 
-      CGI.parse(uri.query.to_s)
-         .slice(*params)
-         .map { |key, values| "#{key}=#{values.first}" }
-         .join('&')
+      pairs = URI.decode_www_form(uri.query.to_s)
+
+      params.filter_map { |key| pairs.assoc(key)&.join('=') }.join('&')
     end
 
     def parse_uri(url)
