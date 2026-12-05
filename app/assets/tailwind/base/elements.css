@@ -24,7 +24,7 @@ mark {
             @apply no-underline;
 
             &::after {
-                @apply italic opacity-40;
+                @apply italic opacity-70;
                 content: " [" attr(title) "]";
             }
         }

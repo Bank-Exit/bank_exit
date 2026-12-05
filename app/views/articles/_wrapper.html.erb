@@ -128,7 +128,7 @@
           <% end %>
 
           <div class="card-body py-2 px-3 min-w-0 gap-0">
-            <p class="text-xs uppercase text-base-content/50 mb-1">
+            <p class="text-xs uppercase text-base-content/70 mb-1">
               <%= lucide_icon "arrow-left", class: "inline-flex w-4" %> <%= t('.prev_article') %>
               <%= hotkey_label(['Ctrl', '◀︎'], size: 'xs') %>
             </p>
@@ -138,7 +138,7 @@
             </p>
 
             <% if previous_article.created_at %>
-              <time class="text-xs opacity-40"><%= l(previous_article.created_at) %></time>
+              <time class="text-xs text-base-content/70"><%= l(previous_article.created_at) %></time>
             <% end %>
           </div>
         <% end %>
@@ -153,7 +153,7 @@
                       hotkey_prevent_focus_scroll_value: "true"
                     } do %>
           <div class="card-body py-2 px-3 min-w-0 gap-0">
-            <p class="text-xs uppercase text-base-content/50 mb-1">
+            <p class="text-xs uppercase text-base-content/70 mb-1">
               <%= hotkey_label(['Ctrl', '▶︎'], size: 'xs') %> <%= t('.next_article') %>
               <%= lucide_icon "arrow-right", class: "inline-flex w-4" %>
             </p>
@@ -163,7 +163,7 @@
             </p>
 
             <% if next_article.created_at %>
-              <time class="text-xs opacity-40"><%= l(next_article.created_at) %></time>
+              <time class="text-xs text-base-content/70"><%= l(next_article.created_at) %></time>
             <% end %>
           </div>
 

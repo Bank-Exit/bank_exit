@@ -5,6 +5,32 @@
  * extends it, and lets the customization be used with variants.
  */
 
+/* daisyUI uses a 40% opacity, below the WCAG AA contrast. */
+@utility menu-title {
+    @apply text-base-content/70;
+}
+
+/*
+ * Soft variants use their color as text color: in the light theme, success,
+ * info or warning texts are below 2:1. Mixed with the text color, they keep
+ * their hue with a contrast above 5.5:1 in both themes.
+ */
+@utility badge-soft {
+    color: color-mix(
+        in oklab,
+        var(--badge-color, var(--color-base-content)) 50%,
+        var(--color-base-content)
+    );
+}
+
+@utility alert-soft {
+    color: color-mix(
+        in oklab,
+        var(--alert-color, var(--color-base-content)) 50%,
+        var(--color-base-content)
+    );
+}
+
 @utility fieldset-legend {
     @apply cursor-pointer;
     padding-block: 0;
@@ -67,6 +93,6 @@
 
 /* Patch broken DaisyUi component */
 .collapse-menu-title {
-    @apply font-semibold text-base-content/40;
+    @apply font-semibold text-base-content/70;
     @apply group-has-hover:menu-active group-has-hover:text-neutral-content;
 }
