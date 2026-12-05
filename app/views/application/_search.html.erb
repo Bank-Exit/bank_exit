@@ -7,18 +7,18 @@
 >
   <div class="modal-box p-0! w-11/12 lg:w-2/3 max-w-3xl">
     <form
-      class="flex items-center bg-base-200 pr-1.5"
-      data-action="reset->research#search"
+      class="bg-base-200"
+      data-action="reset->research#clear"
       id="research"
     >
-      <div class="relative w-full">
+      <div class="relative">
         <input
           type="text"
           aria-label="<%= t('search') %>"
           autocomplete="off"
           class="
-            p-3 w-full text-lg pl-12 peer
-            focus-visible:outline-2 focus-visible:outline-primary focus-visible:-outline-offset-2 focus-visible:rounded-tl-box
+            p-3 w-full text-lg pl-12 pr-24 peer
+            focus-visible:outline-2 focus-visible:outline-primary focus-visible:-outline-offset-2 focus-visible:rounded-t-box
           "
           data-action="input->research#search"
           data-research-target="input"
@@ -29,21 +29,27 @@
         <%= lucide_icon 'search', class: 'w-8 absolute top-1/2 -translate-y-1/2 left-2 peer-focus:text-primary' %>
 
         <span
-          class="spinner hidden absolute right-2 top-1/2 -translate-y-1/2 z-1"
+          class="spinner hidden absolute right-12 top-1/2 -translate-y-1/2 z-1"
           data-research-target="spinner"
         >
-          <span class="loading loading-spinner w-8 h-8 text-primary"></span>
+          <span class="loading loading-spinner w-6 h-6 text-primary"></span>
         </span>
-      </div>
 
-      <button
-        aria-label="<%= t('maps.merchants_filters_form.clear_search_query') %>"
-        class="btn btn-primary btn-circle"
-        title="<%= t('maps.merchants_filters_form.clear_search_query') %>"
-        type="reset"
-      >
-        <%= lucide_icon 'undo', class: 'p-1' %>
-      </button>
+        <%# Inside the field, shown once it has a text, with its focus ring color. %>
+        <button
+          aria-label="<%= t('maps.merchants_filters_form.clear_search_query') %>"
+          class="
+            btn btn-ghost btn-circle btn-sm absolute right-2 top-1/2 -translate-y-1/2
+            focus-visible:outline-primary
+            peer-placeholder-shown:invisible peer-placeholder-shown:opacity-0 peer-placeholder-shown:scale-75
+            motion-safe:transition-[opacity,scale,visibility,background-color]
+          "
+          title="<%= t('maps.merchants_filters_form.clear_search_query') %>"
+          type="reset"
+        >
+          <%= lucide_icon 'x', class: 'w-5' %>
+        </button>
+      </div>
     </form>
 
     <%# Announces the results count, filled from the rendered results. %>

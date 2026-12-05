@@ -34,6 +34,13 @@ export default class extends Controller {
     this.initialContent = this.frameTarget.innerHTML;
   }
 
+  // The clear button hides once the field is empty: the focus goes back
+  // to the field instead of being lost.
+  clear() {
+    this.inputTarget.focus();
+    this.search();
+  }
+
   async search() {
     const query = this.inputTarget.value.trim();
 
