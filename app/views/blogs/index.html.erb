@@ -29,9 +29,9 @@
             ></div>
 
             <div>
-              <%= link_to blog_path(blog.identifier), class: "font-bold" do %>
-                <h3><%= blog.title %></h3>
-              <% end %>
+              <h3 class="font-bold">
+                <%= link_to blog.title, blog_path(blog.identifier) %>
+              </h3>
 
               <p class="opacity-70"><%= blog.overview %></p>
             </div>
