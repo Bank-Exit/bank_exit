@@ -5,12 +5,14 @@
   field one. Its color is set at rest, so that the link color transition
   does not fade it from the text color.
 %>
-<% list_item_class = "list-row outline-primary hover:bg-base-200 hover:text-base-content! focus-visible:bg-base-200 focus-visible:-outline-offset-2" %>
+<% list_item_class = "list-row outline-primary hover:bg-base-200 hover:text-base-content focus-visible:bg-base-200 focus-visible:-outline-offset-2" %>
 
 <% if query.present? %>
   <% results_count = [projects, tutorials, blogs, directories].sum(&:size) + pagy.count %>
 
-  <p hidden data-research-target="summary"><%= t('results_count', count: results_count) %></p>
+  <p hidden data-research-target="summary">
+    <%= t('results_count', count: results_count) %>
+  </p>
 <% end %>
 
 <nav class="list bg-base-100 max-h-[62svh] overflow-y-auto p-2">

@@ -81,3 +81,16 @@
         content: var(--admonition-icon, "");
     }
 }
+
+/*
+ * The typography plugin colors the links in `utilities`, above the base
+ * link styles: their hover color is set again at the same level.
+ */
+@layer utilities {
+    .prose
+        :where(a):not(
+            :where([class~="not-prose"], [class~="not-prose"] *)
+        ):hover {
+        color: var(--color-primary);
+    }
+}
