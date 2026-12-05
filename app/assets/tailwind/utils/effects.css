@@ -1,4 +1,15 @@
 /*
+ * Keyboard focus ring of the daisyUI buttons, for badges used as labels of
+ * visually hidden inputs (`peer-focus-visible:focus-ring`). Like `btn` with
+ * `--btn-color`, the ring takes the badge color instead of the text color,
+ * which was white on Monero or Bitcoin badges and dark on June.
+ */
+@utility focus-ring {
+    outline: 2px solid var(--badge-color, var(--color-base-content));
+    outline-offset: 2px;
+}
+
+/*
  * Card raising on hover and on keyboard focus, used on merchants,
  * projects and tutorials lists.
  */

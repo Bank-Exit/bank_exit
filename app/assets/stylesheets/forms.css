@@ -27,6 +27,12 @@ label.pretty-checkbox {
     border-color: var(--color-primary);
 }
 
+/* Keyboard focus ring of the visually hidden input, like `focus-ring`. */
+.peer:focus-visible ~ label.pretty-checkbox {
+    outline: 2px solid var(--color-base-content);
+    outline-offset: 2px;
+}
+
 .fieldset-legend {
     justify-content: flex-start;
 }
