@@ -197,11 +197,11 @@
               <%= lucide_icon 'shield-question-mark', class: icon_class %>
             <% else %>
               <% if outdated_level == :soft %>
-                <%= lucide_icon 'check-check', class: "#{icon_class} text-success" %>
+                <%= lucide_icon 'check-check', class: "#{icon_class} text-success-strong" %>
               <% elsif outdated_level == :medium %>
-                <%= lucide_icon 'triangle-alert', class: "#{icon_class} text-warning" %>
+                <%= lucide_icon 'triangle-alert', class: "#{icon_class} text-warning-strong" %>
               <% elsif outdated_level == :hard %>
-                <%= lucide_icon 'triangle-alert', class: "#{icon_class} text-error" %>
+                <%= lucide_icon 'triangle-alert', class: "#{icon_class} text-error-strong" %>
               <% end %>
             <% end %>
           </span>

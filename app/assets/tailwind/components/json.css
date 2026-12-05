@@ -27,11 +27,11 @@
         }
 
         del {
-            @apply bg-error/20 text-error;
+            @apply bg-error/20 text-error-strong;
         }
 
         ins {
-            @apply bg-success/20 text-success;
+            @apply bg-success/20 text-success-strong;
         }
     }
 }

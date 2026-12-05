@@ -8,7 +8,7 @@
         <%= link_to admin_merchant_sync_path(merchant_sync),
                     data: { turbo_stream: true } do %>
           <%= lucide_icon 'check-check',
-                          class: "w-12 h-12 #{merchant_sync.success? ? 'text-success' : 'text-warning'}" %>
+                          class: "w-12 h-12 #{merchant_sync.success? ? 'text-success-strong' : 'text-warning-strong'}" %>
         <% end %>
       </div>
     <% elsif merchant_sync.error? %>
@@ -18,7 +18,7 @@
       >
         <%= link_to admin_merchant_sync_path(merchant_sync),
                     data: { turbo_stream: true } do %>
-          <%= lucide_icon 'triangle-alert', class: 'w-12 h-12 text-error' %>
+          <%= lucide_icon 'triangle-alert', class: 'w-12 h-12 text-error-strong' %>
         <% end %>
       </div>
     <% else %>

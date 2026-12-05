@@ -55,6 +55,18 @@
     --color-june: #f8ed5a;
 }
 
+/*
+ * Generates `text-success-strong`, ... for texts and icons on the page
+ * background: in the light theme, success, warning and error are below 3:1.
+ * Mixed with the text color like the soft variants, they are above 5:1 in
+ * both themes. Inlined to follow the theme of the element.
+ */
+@theme inline {
+    --color-success-strong: color-mix(in oklab, var(--color-success) 50%, var(--color-base-content));
+    --color-warning-strong: color-mix(in oklab, var(--color-warning) 50%, var(--color-base-content));
+    --color-error-strong: color-mix(in oklab, var(--color-error) 50%, var(--color-base-content));
+}
+
 @plugin "./daisyui.mjs" {
     themes:
         bumblebee --default,

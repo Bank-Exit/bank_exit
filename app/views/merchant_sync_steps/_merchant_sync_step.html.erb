@@ -20,7 +20,7 @@
             ),
             lucide_icon(
               "x",
-              class: "inline-flex w-4 text-error cursor-help"
+              class: "inline-flex w-4 text-error-strong cursor-help"
             )
           ])
         end if merchant_sync_step.error?
@@ -28,6 +28,6 @@
       (
         lucide_icon(
           "check",
-          class: "inline-flex w-4 text-success"
+          class: "inline-flex w-4 text-success-strong"
         ) unless merchant_sync_step.pending? || merchant_sync_step.error?)
     ].compact, " ") %><%- end -%><%- end -%>

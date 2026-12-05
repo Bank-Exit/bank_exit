@@ -18,11 +18,11 @@
       <%= t(".last_survey_unknown") %>
     <% else %>
       <% if outdated_level == :soft %>
-        <%= lucide_icon "check-check", class: "#{icon_class} text-success" %>
+        <%= lucide_icon "check-check", class: "#{icon_class} text-success-strong" %>
       <% elsif outdated_level == :medium %>
-        <%= lucide_icon "triangle-alert", class: "#{icon_class} text-warning" %>
+        <%= lucide_icon "triangle-alert", class: "#{icon_class} text-warning-strong" %>
       <% elsif outdated_level == :hard %>
-        <%= lucide_icon "triangle-alert", class: "#{icon_class} text-error" %>
+        <%= lucide_icon "triangle-alert", class: "#{icon_class} text-error-strong" %>
       <% end %>
       <span title="<%= l(merchant.last_survey_on) %>">
         <%= t(".last_survey_on", date: time_ago_in_words(merchant.last_survey_on)) %>
