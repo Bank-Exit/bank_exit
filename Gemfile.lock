@@ -362,8 +362,6 @@ GEM
       activesupport (>= 7.2)
     pp (0.6.4)
       prettyprint
-    pretender (1.0.0)
-      actionpack (>= 7.2)
     prettyprint (0.2.1)
     prism (2.1.0)
     prism (2.1.0-aarch64-linux-gnu)
@@ -668,7 +666,6 @@ DEPENDENCIES
   nostr_ruby
   pagy
   positioning
-  pretender
   propshaft
   puma (>= 5.0)
   rails (~> 8.1.0)

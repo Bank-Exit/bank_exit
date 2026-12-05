@@ -1,6 +1,7 @@
 class ApplicationController < ActionController::Base
   include HttpAuthConcern if Rails.env.staging?
   include Authentication
+  include Impersonation
   prepend ActionPolicy::SimpleDelegator
   include Pagy::Method
 
@@ -8,7 +9,6 @@ class ApplicationController < ActionController::Base
 
   rescue_from ActionPolicy::Unauthorized, with: :unauthorized_access
 
-  impersonates :user
   helper_method :comments_enabled?
 
   # Only allow modern browsers supporting webp images, web push, badges, import maps, CSS nesting, and CSS :has.
