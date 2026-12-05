@@ -31,8 +31,6 @@
     <%= render 'application/initial_javascript' %>
     <%= javascript_importmap_tags %>
 
-    <%= debugbar_head if defined?(Debugbar) %>
-
     <script type="application/ld+json">
       <%= json_escape(schema_dot_org_organization.to_json).html_safe %>
     </script>
@@ -77,7 +75,5 @@
 
     <%= turbo_stream_from :flashes %>
     <%= turbo_stream_from [:flashes, I18n.locale] %>
-
-    <%= render 'application/debugbar' if defined?(Debugbar) %>
   </body>
 </html>

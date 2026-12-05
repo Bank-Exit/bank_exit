@@ -62,10 +62,6 @@ gem 'solid_queue'
 gem 'sqlite3', '>= 2.1'
 gem 'thruster', require: false
 
-group :development, :staging do
-  gem 'debugbar'
-end
-
 group :development, :test do
   gem 'annotaterb', require: false
   gem 'brakeman', require: false

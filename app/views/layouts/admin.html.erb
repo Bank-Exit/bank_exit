@@ -63,7 +63,6 @@
       <%= render 'admin/shared/sidebar' %>
 
       <%= render 'application/ribbon' if FeatureFlag.enabled?(:ribbon) %>
-      <%= render 'application/debugbar' if defined?(Debugbar) %>
     </div>
   </body>
 </html>
