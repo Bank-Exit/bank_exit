@@ -1,6 +1,11 @@
 <%# locals: (merchants:, directories:, projects:, tutorials:, blogs:, pagy:, query: nil) %>
 
-<% list_item_class = "list-row hover:bg-base-200! hover:text-base-content!" %>
+<%#
+  The rows touch each other: the focus ring is drawn inside, like the search
+  field one. Its color is set at rest, so that the link color transition
+  does not fade it from the text color.
+%>
+<% list_item_class = "list-row outline-primary hover:bg-base-200 hover:text-base-content! focus-visible:bg-base-200 focus-visible:-outline-offset-2" %>
 
 <% if query.present? %>
   <% results_count = [projects, tutorials, blogs, directories].sum(&:size) + pagy.count %>
