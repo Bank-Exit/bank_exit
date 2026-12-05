@@ -39,9 +39,5 @@ module Admin
     def mission_control?
       true
     end
-
-    def monitor?
-      FeatureFlag.enabled?(:monitor)
-    end
   end
 end
