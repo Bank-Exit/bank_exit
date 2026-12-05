@@ -11,10 +11,12 @@
 
 /*
  * Card raising on hover and on keyboard focus, used on merchants,
- * projects and tutorials lists.
+ * projects and tutorials lists. The primary background already shows the
+ * focus, without the daisyUI `card` ring. It is removed in every state: the
+ * transparent ring at rest would fade from the text color on focus change.
  */
 @utility card-lift {
-    @apply bg-base-200 shadow-sm transition-all!;
+    @apply bg-base-200 shadow-sm outline-none transition-[color,background-color,translate];
 
     &:hover,
     &:focus-visible {
