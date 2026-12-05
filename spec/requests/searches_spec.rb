@@ -31,7 +31,7 @@ RSpec.describe 'Searches' do
   end
 
   describe 'results count for screen readers' do
-    subject(:summary) { response.parsed_body.at_css('[data-research-target="summary"]')&.text }
+    subject(:summary) { response.parsed_body.at_css('[data-research-target="summary"]')&.text&.squish }
 
     before { get '/en/search', params: { query: query }.compact }
 

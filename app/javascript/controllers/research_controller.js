@@ -25,7 +25,7 @@ export default class extends Controller {
 
   // Read the results count to screen readers once the results are rendered.
   summaryTargetConnected(summary) {
-    this.statusTarget.textContent = summary.textContent;
+    this.statusTarget.textContent = summary.textContent.trim();
   }
 
   loaded() {
