@@ -23,6 +23,7 @@ export default class MapEmbedController extends MapBaseController {
         showCoverageOnHover: false,
         zoomToBoundsOnClick: true,
         chunkedLoading: true,
+        maxClusterRadius: this.clusterRadius(80),
       });
     } else {
       this.markers = new FeatureGroup();

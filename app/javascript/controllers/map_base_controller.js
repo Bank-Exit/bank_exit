@@ -11,6 +11,14 @@ import {
 } from "leaflet";
 import "leaflet/gesture_handling";
 
+// From this zoom level, at neighbourhood scale, the markers are no longer
+// grouped with their neighbours: the chain of clicked clusters stops there.
+const UNCLUSTERED_ZOOM = 14;
+
+// Markers closer than this, in pixels, are still clustered from
+// `UNCLUSTERED_ZOOM`: they share the same place and would otherwise stack.
+const SAME_PLACE_RADIUS = 1;
+
 // Base of the map controllers. Its methods are shared with the subclasses.
 export default class MapBaseController extends Controller {
   static targets = ["loader"];
@@ -110,6 +118,13 @@ export default class MapBaseController extends Controller {
     marker.on("click", (event) => this.loadPopupContent(event));
 
     return marker;
+  }
+
+  // Builds the `maxClusterRadius` of a `MarkerClusterGroup`. Unlike
+  // `disableClusteringAtZoom`, keeps the markers of the same place in a
+  // cluster, which `spiderfyOnMaxZoom` spreads on click.
+  clusterRadius(radius) {
+    return (zoom) => (zoom >= UNCLUSTERED_ZOOM ? SAME_PLACE_RADIUS : radius);
   }
 
   showLoader() {

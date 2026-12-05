@@ -34,13 +34,14 @@ export default class MapController extends MapBaseController {
         showCoverageOnHover: false,
         zoomToBoundsOnClick: true,
         chunkedLoading: true,
+        maxClusterRadius: this.clusterRadius(80),
       });
 
       this.otherMarkers = new MarkerClusterGroup({
         spiderfyOnMaxZoom: true,
         showCoverageOnHover: false,
         zoomToBoundsOnClick: true,
-        maxClusterRadius: 40,
+        maxClusterRadius: this.clusterRadius(40),
       });
 
       merchants.forEach((merchant) => {
