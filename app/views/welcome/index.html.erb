@@ -10,35 +10,20 @@
 
       <div
         class="
-          max-w-5xl mx-auto text-4xl md:text-6xl font-black tracking-tight
-          leading-tight
+          max-w-5xl mx-auto text-[clamp(1.5rem,8vw,2.25rem)] md:text-6xl
+          font-black tracking-tight leading-tight
         "
       >
         <span>
           <span><%= t('.headlines.part1') %></span>
 
-          <span
-            class="
-              text-rotate inline-flex justify-center align-middle
-              duration-8000 min-w-48
-            "
-          >
-            <span>
-              <span
-                class="
-                  inline-flex bg-base-content text-base-100 rounded-lg px-2 justify-center
-                  whitespace-nowrap min-w-[11ch]
-                "
-              >
+          <span class="text-rotate duration-8000">
+            <span class="justify-items-stretch">
+              <span class="headline-badge bg-base-content text-base-100">
                 <%= Merchant.model_name.human(count: 2) %>
               </span>
 
-              <span
-                class="
-                  inline-flex bg-base-content text-base-100 rounded-lg px-2
-                  whitespace-nowrap
-                "
-              >
+              <span class="headline-badge bg-base-content text-base-100">
                 <%= t('.headlines.part2.pros') %>
               </span>
             </span>
@@ -48,39 +33,17 @@
 
           <span class="inline-block"><%= t('.headlines.part3') %></span>
 
-          <span
-            class="
-              text-rotate inline-flex justify-center align-middle
-              duration-8000 delay-1000 min-w-32
-            "
-          >
-            <span>
-              <span
-                class="
-                  inline-flex bg-bitcoin text-base-100 rounded-lg px-2
-                  whitespace-nowrap
-                "
-              >
+          <span class="text-rotate duration-8000 delay-1000">
+            <span class="justify-items-stretch">
+              <span class="headline-badge bg-bitcoin text-base-100">
                 Bitcoin
               </span>
 
-              <span
-                class="
-                  inline-flex bg-monero text-base-100 rounded-lg px-2
-                  whitespace-nowrap
-                "
-              >
+              <span class="headline-badge bg-monero text-base-100">
                 Monero
               </span>
 
-              <span
-                class="
-                  inline-flex bg-june text-black/90 rounded-lg px-2 justify-center
-                  whitespace-nowrap min-w-[7ch]
-                "
-              >
-                June
-              </span>
+              <span class="headline-badge bg-june text-black/90">June</span>
             </span>
           </span>
         </span>

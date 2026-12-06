@@ -10,6 +10,18 @@
 }
 
 /*
+ * Word of a `text-rotate` in the homepage headline. With
+ * `justify-items-stretch` on the parent, every word takes the width of the
+ * longest one, whatever the locale. The height is clipped rather than reduced:
+ * the word stays on the baseline of the sentence, and the badges of two
+ * consecutive lines do not touch.
+ */
+@utility headline-badge {
+    @apply px-2 text-center whitespace-nowrap;
+    clip-path: inset(0.05em 0 round var(--radius-lg));
+}
+
+/*
  * Card raising on hover and on keyboard focus, used on merchants,
  * projects and tutorials lists. The primary background already shows the
  * focus, without the daisyUI `card` ring. It is removed in every state: the
