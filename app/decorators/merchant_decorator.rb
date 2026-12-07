@@ -76,9 +76,9 @@ class MerchantDecorator < ProfesionalDecorator
     social_links.any?
   end
 
-  # @return [Array<Array(String, Array<String>)>] see {OpeningHoursParser#call}
+  # @return [Array<Array(String, Array<String>)>] see {OpeningHoursPresenter#schedule}
   def opening_hours_schedule
-    OpeningHoursParser.call(opening_hours)
+    OpeningHoursPresenter.new(opening_hours).schedule
   end
 
   def osm_link

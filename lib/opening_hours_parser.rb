@@ -1,0 +1,71 @@
+# Parses the most common opening hours of the OpenStreetMap format, see
+# https://wiki.openstreetmap.org/wiki/Key:opening_hours. Plain Ruby, without
+# any translation: the display is up to the caller.
+#
+#   rules = OpeningHoursParser.call('Mo-Fr 10:00-12:00,14:00-18:00; Su off; 24/7')
+#
+#   rules[0].days        # => [["Mo", "Fr"]]
+#   rules[0].hours       # => [["10:00", "12:00"], ["14:00", "18:00"]]
+#   rules[1].closed?     # => true
+#   rules[2].supported?  # => false
+#   rules[2].raw         # => "24/7"
+#
+# Public holidays (`PH`) are ignored when they are next to other days.
+class OpeningHoursParser
+  # - raw:   text of the rule, to display the unsupported ones
+  # - days:  single days (`["Mo"]`) and ranges of days (`["Mo", "Fr"]`)
+  # - hours: ranges of hours (`["10:00", "12:00"]`), empty when closed
+  Rule = Data.define(:raw, :days, :hours) do
+    def supported?
+      days.any?
+    end
+
+    def closed?
+      supported? && hours.empty?
+    end
+  end
+
+  DAY = /(?:Mo|Tu|We|Th|Fr|Sa|Su)/
+  DAYS = /#{DAY}(?:-#{DAY})?/
+  HOURS = /\d{1,2}:\d{2}-\d{1,2}:\d{2}/
+  RULE = /\A(?<days>#{DAYS}(?:,#{DAYS})*) (?:off|closed|(?<hours>#{HOURS}(?:,#{HOURS})*))\z/
+  private_constant :DAY, :DAYS, :HOURS, :RULE
+
+  # @param opening_hours [String, nil] e.g. "Mo-Fr 07:00-21:30; Sa-Su 09:00-22:00"
+  # @return [Array<Rule>]
+  def self.call(opening_hours)
+    new(opening_hours).call
+  end
+
+  def initialize(opening_hours)
+    @opening_hours = opening_hours.to_s
+  end
+
+  def call
+    cleaned_opening_hours.split(';').map { parse_rule(it.split.join(' ')) }
+  end
+
+  private
+
+  def parse_rule(rule)
+    match = RULE.match(rule)
+
+    Rule.new(
+      raw: rule.gsub(',', ', '),
+      days: split_ranges(match && match[:days]),
+      hours: split_ranges(match && match[:hours])
+    )
+  end
+
+  # @param ranges [String, nil] e.g. "Mo-We,Fr" or "10:00-12:00,14:00-18:00"
+  def split_ranges(ranges)
+    ranges.to_s.split(',').map { it.split('-') }
+  end
+
+  def cleaned_opening_hours
+    @opening_hours
+      .gsub(/;\s*PH off/, '')
+      .gsub(/PH,\s*/, '')
+      .gsub(/,\s+/, ',')
+  end
+end

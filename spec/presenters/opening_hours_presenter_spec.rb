@@ -1,7 +1,7 @@
 require 'rails_helper'
 
-RSpec.describe OpeningHoursParser do
-  subject { described_class.call(opening_hours) }
+RSpec.describe OpeningHoursPresenter do
+  subject { described_class.new(opening_hours).schedule }
 
   describe 'with english locale' do
     around do |example|
