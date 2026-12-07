@@ -3,6 +3,7 @@ class StatisticsPresenter < ApplicationPresenter
   NORTH_AMERICA_COUNTRIES = %w[CA US MX CU SV AU NZ].freeze
   SOUTH_AMERICA_COUNTRIES = %w[BR AR BO PY UY CL].freeze
   AFRICA_COUNTRIES = %w[ZA KE ZM RE].freeze
+  BITCOIN_COINS = %w[bitcoin lightning lightning_contactless].freeze
 
   attr_reader :today, :yesterday, :include_atms
 
@@ -47,6 +48,8 @@ class StatisticsPresenter < ApplicationPresenter
       monero_world: merchants_monero_world,
       june_world: merchants_june_world,
       by_coins: merchants_coins,
+      world_coins: merchants_world_coins,
+      bitcoin_coins: merchants_bitcoin_coins,
       france_coins: merchants_france_coins
     }
   end
@@ -175,7 +178,7 @@ class StatisticsPresenter < ApplicationPresenter
   end
 
   def merchants_bitcoin_world
-    base_merchants.bitcoin.count
+    @merchants_bitcoin_world ||= base_merchants.bitcoin.count
   end
 
   def merchants_monero_world
@@ -187,8 +190,26 @@ class StatisticsPresenter < ApplicationPresenter
   end
 
   def merchants_coins
-    base_merchants.pluck(:coins).flatten.tally.map do |k, v|
+    @merchants_coins ||= base_merchants.pluck(:coins).flatten.tally.map do |k, v|
       [Merchant.human_attribute_name(k), v, k]
+    end
+  end
+
+  # Bitcoin is merged by merchant, not summed: many of them accept it both
+  # onchain and with Lightning.
+  def merchants_world_coins
+    other_coins = merchants_coins.reject { |_, _, coin| BITCOIN_COINS.include?(coin) }
+
+    [['Bitcoin & LN', merchants_bitcoin_world, 'bitcoin'], *other_coins]
+  end
+
+  def merchants_bitcoin_coins
+    counts = merchants_coins.to_h { |_, count, coin| [coin, count] }
+
+    BITCOIN_COINS.map do |coin|
+      name = coin == 'bitcoin' ? 'Bitcoin onchain' : Merchant.human_attribute_name(coin)
+
+      [name, counts.fetch(coin, 0), coin]
     end
   end
 

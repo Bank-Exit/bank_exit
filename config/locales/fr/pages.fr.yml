@@ -429,6 +429,7 @@ fr:
       june_by_country_title: Commerçants June par pays
       merchants_by_categories_title: Commerçants par catégories essentielles
       merchants_and_coins_title: Monnaies acceptées dans le monde
+      bitcoin_details_title: Détail de Bitcoin & LN (un commerçant peut en accepter plusieurs)
       merchants_and_coins_in_france_title: Monnaies acceptées en France
       merchants_west_european_title: Commerçants en Europe de l'Ouest
 

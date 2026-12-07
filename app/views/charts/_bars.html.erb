@@ -1,7 +1,8 @@
-<%# locals: (data:, title:, icon: nil, url: nil, collapse_below: nil) %>
+<%# locals: (data:, title:, icon: nil, url: nil, collapse_below: nil, details: nil) %>
 
 <%# `icon` and `url` are described in `charts/label`. %>
 <%# `collapse_below` is the value under which the points are collapsed. %>
+<%# `details` are the `data`, `title` and `url` of more bars, with the same scale. %>
 <% series = Charts::Series.new(data) %>
 <% shown, collapsed = series.collapsible_points(collapse_below) %>
 
@@ -24,6 +25,21 @@
                    collection: collapsed,
                    as: :point,
                    locals: { icon: icon, url: url } %>
+      </ol>
+    </details>
+  <% end %>
+
+  <% if details %>
+    <details class="chart-details mt-2">
+      <summary class="cursor-pointer py-1 text-sm">
+        <%= details[:title] %>
+      </summary>
+
+      <ol class="chart-bars">
+        <%= render partial: 'charts/bar',
+                   collection: Charts::Series.new(details[:data], max: series.max).points,
+                   as: :point,
+                   locals: { icon: icon, url: details[:url] } %>
       </ol>
     </details>
   <% end %>

@@ -34,7 +34,7 @@ module Statisticable
     end
 
     @coins_statistics = Rails.cache.fetch(
-      "concerns/statistics:coins:#{cache_key_suffix}",
+      "concerns/statistics:grouped_coins:#{cache_key_suffix}",
       expires_in: CACHE_EXPIRES_IN,
       version: cache_version
     ) do

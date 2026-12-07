@@ -64,7 +64,7 @@ RSpec.describe 'Statistics' do
       request_statistics
     end
 
-    it { expect(coin_labels).to include('Bitcoin', 'LN contactless', 'Monero', 'June', 'Bitcoin & LN') }
+    it { expect(coin_labels).to include('Bitcoin onchain', 'LN contactless', 'Monero', 'June', 'Bitcoin & LN') }
     it { expect(category_icons).to contain_exactly('/map/spritesheet.svg#restaurant', %r{\A/map/spritesheet.svg#}) }
   end
 
@@ -102,10 +102,31 @@ RSpec.describe 'Statistics' do
     it { expect(heatmap_links).to include('Spain' => maps_en_path(country: 'ES'), 'Canada' => maps_en_path(country: 'CA')) }
     it { expect(bar_links).to include('Spain' => maps_en_path(country: 'ES')) }
     it { expect(bar_links.values).to include(maps_en_path(category: 'cafe')) }
-    it { expect(bar_links).to include('Bitcoin' => maps_en_path(coins: ['bitcoin'], onchain_only: '1')) }
+    it { expect(bar_links).to include('Bitcoin onchain' => maps_en_path(coins: ['bitcoin'], onchain_only: '1')) }
     it { expect(bar_links).to include('Lightning Network' => maps_en_path(coins: ['bitcoin'])) }
     it { expect(bar_links).to include('LN contactless' => maps_en_path(coins: ['bitcoin'])) }
     it { expect(bar_links).to include('Bitcoin & LN' => maps_en_path(country: 'FR', coins: ['bitcoin'])) }
+  end
+
+  describe 'Bitcoin in the coins of the world' do
+    subject(:request_statistics) { get '/en/stats' }
+
+    let(:details) { response.parsed_body.at_css('.chart-details') }
+    let(:bitcoin) { details.parent.at_css('.chart-bars li') }
+    let(:detailed_bars) { details.css('li').map { |bar| bar.text.squish } }
+
+    before do
+      create :merchant, :bitcoin, :lightning, :lightning_contactless
+      create :merchant, :lightning
+
+      request_statistics
+    end
+
+    it { expect(bitcoin.at_css('.chart-label a').text.squish).to eq 'Bitcoin & LN' }
+    it { expect(bitcoin.at_css('.chart-label a')['href']).to eq maps_en_path(coins: ['bitcoin']) }
+    it { expect(bitcoin.at_css('.chart-bar').text.squish).to eq '2' }
+    it { expect(details['open']).to be_nil }
+    it { expect(detailed_bars).to eq ['Bitcoin onchain 1', 'Lightning Network 2', 'LN contactless 1'] }
   end
 
   describe 'countries with less than 3 Monero merchants' do

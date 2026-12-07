@@ -11,8 +11,10 @@ module Charts
 
     # @param data [Hash, Array<Array>] values by label, followed in an array by
     #   an optional key identifying the point, e.g. `['Café', 4, 'cafe']`
-    def initialize(data)
+    # @param max [Numeric, nil] highest value, when it is the one of another series
+    def initialize(data, max: nil)
       @data = data.to_a
+      @max = max
     end
 
     delegate :empty?, to: :@data
@@ -57,14 +59,14 @@ module Charts
       end
     end
 
+    def max
+      @max ||= @data.map(&:second).max
+    end
+
     private
 
     def ratio(value)
       max.zero? ? 0.0 : (value / max.to_f).round(4)
-    end
-
-    def max
-      @max ||= @data.map(&:second).max
     end
   end
 end

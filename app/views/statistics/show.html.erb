@@ -79,10 +79,15 @@
         </div>
 
         <%= render 'charts/bars',
-                   data: @coins_statistics[:by_coins],
+                   data: @coins_statistics[:world_coins],
                    title: t('.merchants_and_coins_title'),
                    icon: :coin,
-                   url: ->(coin) { map_path_for_coin(coin) } %>
+                   url: ->(coin) { maps_path(coins: [coin]) },
+                   details: {
+                     data: @coins_statistics[:bitcoin_coins],
+                     title: t('.bitcoin_details_title'),
+                     url: ->(coin) { map_path_for_coin(coin) }
+                   } %>
 
         <%= render 'charts/bars',
                    data: @coins_statistics[:france_coins],

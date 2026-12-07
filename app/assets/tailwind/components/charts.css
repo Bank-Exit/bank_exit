@@ -70,6 +70,11 @@
     }
 }
 
+/* Bars detailing one of the list above, lighter not to be added to it */
+.chart-details .chart-bar::before {
+    @apply bg-primary/50;
+}
+
 /* Vertical columns, below their value */
 .chart-columns {
     @apply flex h-48 border-b border-base-content/30;

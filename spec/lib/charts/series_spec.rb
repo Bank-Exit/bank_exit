@@ -51,6 +51,12 @@ RSpec.describe Charts::Series do
       it { is_expected.to eq [['Bar', 2, 1.0, nil]] }
     end
 
+    context 'with the highest value of another series' do
+      let(:series) { described_class.new(data, max: 8) }
+
+      it { is_expected.to eq [['Bar', 1, 0.125, nil], ['Cafe', 4, 0.5, nil], ['Farm', 1, 0.125, nil]] }
+    end
+
     context 'with zeros only' do
       let(:data) { [['Bar', 0]] }
 
