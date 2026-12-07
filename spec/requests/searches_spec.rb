@@ -30,6 +30,36 @@ RSpec.describe 'Searches' do
     end
   end
 
+  describe 'second page of results' do
+    before { create_list :merchant, 32, name: 'Monero' }
+
+    context 'with the HTML format' do
+      subject do
+        get '/en/search', params: { query: 'Monero', page: 2 }
+        response
+      end
+
+      it { is_expected.to have_http_status 200 }
+    end
+
+    context 'with the Turbo Stream format' do
+      subject do
+        get '/en/search', params: { query: 'Monero', page: 2 }, as: :turbo_stream
+        response
+      end
+
+      it { is_expected.to have_http_status 200 }
+    end
+
+    context 'with the results count' do
+      subject { response.parsed_body.at_css('[data-research-target="summary"]').text.squish }
+
+      before { get '/en/search', params: { query: 'Monero', page: 2 } }
+
+      it { is_expected.to eq '33 results' }
+    end
+  end
+
   describe 'results count for screen readers' do
     subject(:summary) { response.parsed_body.at_css('[data-research-target="summary"]')&.text&.squish }
 

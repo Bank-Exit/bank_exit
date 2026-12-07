@@ -8,7 +8,9 @@
 <% list_item_class = "list-row outline-primary hover:bg-base-200 hover:text-base-content focus-visible:bg-base-200 focus-visible:-outline-offset-2" %>
 
 <% if query.present? %>
-  <% results_count = [projects, tutorials, blogs, directories].sum(&:size) + pagy.count %>
+  <%# Only the merchants are paginated: the others are `nil` after page 1. %>
+  <% others = [projects, tutorials, blogs, directories].compact %>
+  <% results_count = others.sum(&:size) + pagy.count %>
 
   <p hidden data-research-target="summary">
     <%= t('results_count', count: results_count) %>
