@@ -413,7 +413,7 @@ export class GestureHandling {
 
       this._map.dragging?.disable();
 
-      this._showTouchWarning();
+      this._showTouchWarning(event);
     } else if (this._touchCount >= 2) {
       /*
        * TWO FINGERS
@@ -468,7 +468,7 @@ export class GestureHandling {
 
       this._map.dragging?.disable();
 
-      this._showTouchWarning();
+      this._showTouchWarning(event);
     }
   }
 
@@ -489,7 +489,7 @@ export class GestureHandling {
 
       this._map.dragging?.disable();
 
-      this._showTouchWarning();
+      this._showTouchWarning(event);
     } else if (this._touchCount === 0) {
       this._removeTouchWarning();
 
@@ -521,7 +521,10 @@ export class GestureHandling {
   // Warnings
   // ----------------------------------------------
 
-  _showTouchWarning() {
+  _showTouchWarning(event) {
+    // Touching a popup (links, buttons, scroll) is not a try to move the map.
+    if (event.target.closest(".leaflet-popup")) return;
+
     this._container.classList.add("leaflet-gesture-handling-touch-warning");
   }
 
