@@ -129,6 +129,22 @@ RSpec.describe 'Statistics' do
     it { expect(detailed_bars).to eq ['Bitcoin onchain 1', 'Lightning Network 2', 'LN contactless 1'] }
   end
 
+  describe 'Bitcoin in the coins of France' do
+    subject(:request_statistics) { get '/en/stats' }
+
+    let(:bars) { response.parsed_body.css('.chart').last.css('li').map { |bar| bar.text.squish } }
+
+    before do
+      create :merchant, :bitcoin, :lightning, :lightning_contactless, :monero, country: 'FR'
+      create :merchant, :lightning, country: 'FR'
+      create :merchant, :bitcoin, country: 'ES'
+
+      request_statistics
+    end
+
+    it { expect(bars).to eq ['Bitcoin & LN 2', 'Monero 1'] }
+  end
+
   describe 'countries with less than 3 Monero merchants' do
     subject(:request_statistics) { get '/en/stats' }
 

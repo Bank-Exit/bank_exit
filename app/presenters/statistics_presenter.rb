@@ -214,17 +214,13 @@ class StatisticsPresenter < ApplicationPresenter
   end
 
   def merchants_france_coins
-    hash = base_merchants.in_france.pluck(:coins).flatten.tally
+    merchants = base_merchants.in_france
 
-    bitcoin_total = hash['bitcoin'].to_i + hash['lightning'].to_i + hash['lightning_contactless'].to_i
+    other_coins = merchants.pluck(:coins).flatten.tally.except(*BITCOIN_COINS).map do |k, v|
+      [Merchant.human_attribute_name(k), v, k]
+    end
 
-    hash.delete('bitcoin')
-    hash.delete('lightning')
-    hash.delete('lightning_contactless')
-
-    coins = hash.map { |k, v| [Merchant.human_attribute_name(k), v, k] }
-
-    [['Bitcoin & LN', bitcoin_total, 'bitcoin'], *coins]
+    [['Bitcoin & LN', merchants.bitcoin.count, 'bitcoin'], *other_coins]
   end
 
   def directories_enabled
