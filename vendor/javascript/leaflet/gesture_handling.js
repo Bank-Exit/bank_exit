@@ -6,6 +6,9 @@ import { Map } from "leaflet";
 
 const STYLE_ID = "leaflet-gesture-handling-styles";
 
+// Distance from which a finger is moving rather than tapping, in pixels.
+const TAP_TOLERANCE = 10;
+
 const CSS = `
 @keyframes leaflet-gesture-fadein {
     from { opacity: 0; }
@@ -167,6 +170,9 @@ export class GestureHandling {
     this._wheelZoomTimeout = null;
 
     this._touchCount = 0;
+
+    // Where the only finger on the map started, to tell a move from a tap.
+    this._touchStart = null;
 
     this._container = map.getContainer();
 
@@ -413,7 +419,7 @@ export class GestureHandling {
 
       this._map.dragging?.disable();
 
-      this._showTouchWarning(event);
+      this._rememberTouchStart(event.touches[0]);
     } else if (this._touchCount >= 2) {
       /*
        * TWO FINGERS
@@ -468,7 +474,9 @@ export class GestureHandling {
 
       this._map.dragging?.disable();
 
-      this._showTouchWarning(event);
+      if (this._hasMoved(event.touches[0])) {
+        this._showTouchWarning(event);
+      }
     }
   }
 
@@ -489,7 +497,7 @@ export class GestureHandling {
 
       this._map.dragging?.disable();
 
-      this._showTouchWarning(event);
+      this._rememberTouchStart(event.touches[0]);
     } else if (this._touchCount === 0) {
       this._removeTouchWarning();
 
@@ -520,6 +528,23 @@ export class GestureHandling {
   // ----------------------------------------------
   // Warnings
   // ----------------------------------------------
+
+  // Copied, as some browsers update the same `Touch` during the whole gesture.
+  _rememberTouchStart({ clientX, clientY }) {
+    this._touchStart = { clientX, clientY };
+  }
+
+  // Tapping a marker, with a finger barely moving, is not a try to move the map.
+  _hasMoved({ clientX, clientY }) {
+    if (!this._touchStart) return false;
+
+    return (
+      Math.hypot(
+        clientX - this._touchStart.clientX,
+        clientY - this._touchStart.clientY,
+      ) > TAP_TOLERANCE
+    );
+  }
 
   _showTouchWarning(event) {
     // Touching a popup (links, buttons, scroll) is not a try to move the map.
