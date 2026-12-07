@@ -39,6 +39,26 @@ RSpec.describe 'PWA' do
     end
   end
 
+  describe 'GET /service-worker.js' do
+    before { get '/service-worker.js' }
+
+    it { expect(response).to have_http_status :ok }
+    it { expect(response.media_type).to eq('text/javascript') }
+  end
+
+  describe 'GET /offline' do
+    before do
+      enable_feature(:analytics)
+      allow(ActiveAnalytics).to receive(:record_request)
+
+      get '/offline'
+    end
+
+    it { expect(response).to have_http_status :ok }
+    it { expect(response.parsed_body.at_css('a.retry')['href']).to eq('') }
+    it { expect(ActiveAnalytics).not_to have_received(:record_request) }
+  end
+
   describe 'apple touch icon' do
     { fr: 'fr', en: 'en', de: 'en' }.each do |locale, logo|
       it "uses the #{logo} logo when locale is #{locale}" do

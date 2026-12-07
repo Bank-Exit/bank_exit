@@ -2,7 +2,10 @@ class WelcomeController < PublicController
   include Statisticable
 
   before_action :resume_session
-  before_action :set_statistics
+  before_action :set_statistics, only: :index
+
+  # Fetched in the background by the service worker, not visited.
+  skip_after_action :record_page_view, only: :offline
 
   # @route GET /fr {locale: "fr"} (root_fr)
   # @route GET /es {locale: "es"} (root_es)
