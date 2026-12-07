@@ -167,6 +167,6 @@ d. Aucun terme ni aucune condition de la présente Licence publique ne constitue
 
 ## Crédits
 
-Les commerçants affichés sur la carte sont récupérés depuis [OpenStreetMap](https://www.openstreetmap.org/) à travers l'[API Overpass](https://wiki.openstreetmap.org/wiki/Overpass_API). Ces données sont © [les contributeurs d'OpenStreetMap](https://www.openstreetmap.org/copyright) et mises à disposition sous licence [ODbL](https://opendatacommons.org/licenses/odbl/).
+Le fond de carte, y compris sur les images de présentation de l'application, provient d'[OpenStreetMap](https://www.openstreetmap.org/). Les commerçants affichés sur la carte en sont également issus, à travers l'[API Overpass](https://wiki.openstreetmap.org/wiki/Overpass_API). Ces données sont © [les contributeurs d'OpenStreetMap](https://www.openstreetmap.org/copyright) et mises à disposition sous licence [ODbL](https://opendatacommons.org/licenses/odbl/).
 
 Les drapeaux des pays et des langues sont affichés avec la police [Twemoji Country Flags](https://github.com/talkjs/country-flag-emoji-polyfill), dont les dessins proviennent de [Twemoji](https://github.com/jdecked/twemoji). Ces dessins sont mis à disposition sous licence [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/).

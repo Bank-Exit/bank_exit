@@ -18,6 +18,15 @@ RSpec.describe 'PWA' do
           expect(files).to all(satisfy { |file| Rails.public_path.join(file.delete_prefix('/')).exist? })
         end
 
+        it 'has a translated screenshot for computers and phones' do
+          screenshots = manifest['screenshots'].to_h { |screenshot| screenshot.values_at('form_factor', 'src') }
+
+          expect(screenshots).to eq(
+            'wide' => "/pwa/screenshot-wide-#{locale}.jpg",
+            'narrow' => "/pwa/screenshot-narrow-#{locale}.jpg"
+          )
+        end
+
         it 'has no maskable icon, which would shrink the splash screen logo' do
           expect(manifest['icons'].pluck('purpose')).to all(eq('any'))
         end

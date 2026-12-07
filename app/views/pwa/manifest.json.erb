@@ -34,15 +34,18 @@
   ],
   "screenshots": [
     {
-      "src": "/pwa/app-screenshot.jpg",
+      "src": "/pwa/screenshot-wide-<%= locale %>.jpg",
       "type": "image/jpeg",
-      "sizes": "2064x1418",
-      "form_factor": "wide"
+      "sizes": "1920x1080",
+      "form_factor": "wide",
+      "label": <%== I18n.t('maps.index.title', locale: locale).to_json %>
     },
     {
-      "src": "/pwa/app-screenshot.jpg",
+      "src": "/pwa/screenshot-narrow-<%= locale %>.jpg",
       "type": "image/jpeg",
-      "sizes": "2064x1418"
+      "sizes": "1080x1920",
+      "form_factor": "narrow",
+      "label": <%== I18n.t('maps.index.title', locale: locale).to_json %>
     }
   ]
 }
