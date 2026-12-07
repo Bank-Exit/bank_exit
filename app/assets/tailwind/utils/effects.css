@@ -22,6 +22,24 @@
 }
 
 /*
+ * Entrance of an element when the page loads. `--index` delays it, to show
+ * the elements of a list one after the other.
+ */
+@utility fade-up {
+    @variant motion-safe {
+        animation: fade-up 0.5s ease-out backwards;
+        animation-delay: calc(var(--index, 0) * 60ms);
+    }
+}
+
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        translate: 0 0.75rem;
+    }
+}
+
+/*
  * Card raising on hover and on keyboard focus, used on merchants,
  * projects and tutorials lists. The primary background already shows the
  * focus, without the daisyUI `card` ring. It is removed in every state: the

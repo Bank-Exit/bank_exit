@@ -1,7 +1,8 @@
 <%# locals: (center: false) %>
 
-<form>
-  <label class="<%= class_names("label", "text-sm", "flex justify-center": center) %>">
+<%# On small screens, the title of the `abbr` is shown below the field. %>
+<form class="max-lg:mb-10">
+  <label class="<%= class_names("label", "relative text-sm", "flex justify-center": center) %>">
     <input
       id="atm_input"
       class="toggle toggle-sm toggle-primary"
@@ -14,6 +15,17 @@
       data-statistics-toggle-url-value="<%= statistics_toggle_atms_path %>"
     >
 
-    <span><%== t('simple_form.labels.map.with_atms_html') %></span>
+    <span
+      class="
+        max-lg:[&_abbr]:after:absolute max-lg:[&_abbr]:after:inset-x-0
+        max-lg:[&_abbr]:after:top-full max-lg:[&_abbr]:after:mt-1
+        max-lg:[&_abbr]:after:text-xs max-lg:[&_abbr]:after:text-balance
+        max-lg:[&_abbr]:after:whitespace-normal
+        max-lg:[&_abbr]:after:opacity-100
+        max-lg:[&_abbr]:after:content-[attr(title)]
+      "
+    >
+      <%== t('simple_form.labels.map.with_atms_html') %>
+    </span>
   </label>
 </form>

@@ -211,3 +211,62 @@
     left: var(--x);
     top: var(--y);
 }
+
+/*
+ * Trend along the bottom of a `hero`, above the padding of its content to be
+ * hovered. The points are placed by `--x` and `--y`, `--size` is their number.
+ */
+.chart-sparkline {
+    @apply relative z-1 w-full self-end overflow-x-clip text-center text-xs;
+
+    figcaption {
+        @apply pb-2;
+    }
+
+    svg {
+        @apply block size-full overflow-visible;
+    }
+
+    polygon {
+        @apply fill-primary/20;
+    }
+
+    polyline {
+        @apply fill-none stroke-primary stroke-2;
+        vector-effect: non-scaling-stroke;
+    }
+
+    /* Hovered area of the point: the full height, halfway to the next ones. */
+    li::before {
+        @apply absolute inset-y-0 -translate-x-1/2;
+        content: "";
+        left: var(--x);
+        width: calc(100% / (var(--size) - 1));
+    }
+
+    li::after {
+        @apply pointer-events-none absolute size-3 -translate-1/2 rounded-full bg-primary ring-2 ring-base-100;
+        content: "";
+        left: var(--x);
+        top: var(--y);
+    }
+
+    /* Shifted by its own position, not to overflow on the sides. */
+    li span {
+        @apply pointer-events-none absolute z-1 -mt-3 rounded-field bg-neutral px-2 py-1 whitespace-nowrap text-neutral-content tabular-nums;
+        left: var(--x);
+        top: var(--y);
+        translate: calc(var(--x) * -1) -100%;
+    }
+
+    li::after,
+    li span {
+        @apply opacity-0 motion-safe:transition-opacity;
+    }
+
+    /* Not the `hover` variant, which ignores the touch screens. */
+    li:hover::after,
+    li:hover span {
+        @apply opacity-100;
+    }
+}

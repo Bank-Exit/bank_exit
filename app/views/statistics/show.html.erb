@@ -1,26 +1,26 @@
 <article>
-  <header class="hero bg-fixed bg-banner-statistics bg-bottom">
-    <div class="hero-overlay"></div>
+  <header class="hero bg-glow">
+    <%= render 'charts/sparkline',
+               data: @merchants_statistics[:two_weeks_range],
+               title: t('.new_merchants_two_weeks_title') %>
 
-    <div class="<%= class_names('hero-content w-full lg:w-auto') %>">
-      <div class="w-full max-w-5xl">
-        <div class="text-center space-y-5">
-          <h1 class="text-3xl font-bold">
-            <%= t('.title') %>
-          </h1>
+    <%# The bottom padding keeps some room for the sparkline. %>
+    <div class="hero-content w-full pb-40">
+      <div class="w-full max-w-5xl space-y-6">
+        <h1 class="text-3xl font-bold mb-1"><%= t('.title') %></h1>
 
-          <%= render 'statistics/statistics_numbers',
-                     merchants_statistics: @merchants_statistics,
-                     countries_statistics: @countries_statistics,
-                     coins_statistics: @coins_statistics,
-                     categories_statistics: @categories_statistics,
-                     directories_statistics: @directories_statistics %>
-        </div>
+        <%= render 'statistics/statistics_numbers',
+                   merchants_statistics: @merchants_statistics,
+                   coins_statistics: @coins_statistics,
+                   directories_statistics: @directories_statistics %>
       </div>
     </div>
   </header>
 
   <div class="article-body max-w-full px-5!">
+    <%= render 'statistics/categories_podium',
+               podium: @categories_statistics[:podium_categories] %>
+
     <div class="@container">
       <div class="charts">
         <%= render 'charts/heatmap',
@@ -92,7 +92,7 @@
       </div>
     </div>
 
-    <div class="divider divider-primary w-sm mx-auto"></div>
+    <div class="divider divider-primary w-sm max-w-full mx-auto"></div>
 
     <div class="max-w-6xl mx-auto">
       <%= turbo_frame_tag :weekly_merchants,

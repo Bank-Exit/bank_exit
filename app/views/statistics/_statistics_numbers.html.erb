@@ -1,164 +1,69 @@
-<%# locals: (categories_statistics:, merchants_statistics:, coins_statistics:, countries_statistics:, directories_statistics:) %>
-
-<% today_i18n = l(Date.current)
-  on_date_i18n = t('.on_date', date: today_i18n)
-  dated_i18n = t('.dated', date: today_i18n) %>
+<%# locals: (merchants_statistics:, coins_statistics:, directories_statistics:) %>
 
 <% cache [I18n.locale, 'statistics', "with-atms=#{include_atms?}", Merchant.cache_version] do %>
-  <%= render 'statistics/categories_podium',
-             podium: categories_statistics[:podium_categories] %>
+  <p class="text-sm"><%= t('.dated', date: l(Date.current)) %></p>
 
-  <div class="overflow-x-auto">
-    <div
-      class="
-        flex gap-3 sm:grid sm:grid-cols-3 lg:grid-cols-3 max-w-xs
-        sm:max-w-max sm:mx-auto
-      "
-    >
-      <div class="stat bg-base-100 shadow rounded-lg">
-        <div class="stat-figure">
-          <%= lucide_icon 'store', class: 'w-12 h-12' %>
-        </div>
+  <div class="space-y-3 fade-up">
+    <p>
+      <strong
+        class="block text-6xl font-extrabold tracking-tight sm:text-8xl"
+      >
+        <%= number_with_delimiter(merchants_statistics[:enabled]) %>
+      </strong>
 
-        <div class="stat-title">
-          <%= t('.new_merchants_title') %>
-        </div>
+      <span class="text-lg"><%= t('.all_merchants_enabled_title') %></span>
+    </p>
 
-        <div class="stat-value">
-          <%= number_with_delimiter(merchants_statistics[:today]) %>
-        </div>
-
-        <div class="stat-desc">
-          <%= on_date_i18n %>
-        </div>
-      </div>
-
-      <div class="stat bg-base-100 shadow rounded-lg">
-        <div class="stat-figure">
-          <%= lucide_icon 'store', class: 'w-12 h-12' %>
-        </div>
-
-        <div class="stat-title">
-          <%= t('.all_merchants_enabled_title') %>
-        </div>
-
-        <div class="stat-value">
-          <%= number_with_delimiter(merchants_statistics[:enabled]) %>
-        </div>
-
-        <div class="stat-desc">
-          <%= dated_i18n %>
-        </div>
-      </div>
-
-      <div class="stat bg-base-100 shadow rounded-lg">
-        <div class="stat-figure">
-          <%= lucide_icon 'notebook', class: 'w-12 h-12' %>
-        </div>
-
-        <div class="stat-title">
-          <%= Directory.model_name.human.capitalize %>
-        </div>
-
-        <div class="stat-value">
-          <%= number_with_delimiter(directories_statistics[:enabled]) %>
-        </div>
-
-        <div class="stat-desc">
-          <%= dated_i18n %>
-        </div>
-      </div>
-    </div>
+    <p class="badge badge-soft badge-success h-auto py-1">
+      <%= t('.new_merchants',
+            today: number_with_delimiter(merchants_statistics[:today]),
+            yesterday: number_with_delimiter(merchants_statistics[:yesterday])) %>
+    </p>
   </div>
 
-  <div class="overflow-x-auto">
-    <div
-      class="
-        flex gap-3 sm:grid sm:grid-cols-3 lg:grid-cols-4 max-w-xs
-        sm:max-w-max sm:mx-auto
-      "
-    >
-      <div class="stat bg-base-100 shadow rounded-lg">
-        <div class="stat-figure">
-          <%= image_tag icon_by_coin('bitcoin'),
-                        class: 'w-12 h-12',
-                        alt: 'Logo Bitcoin' %>
-        </div>
+  <ul class="flex flex-wrap justify-center gap-3">
+    <%= render layout: 'statistics/number',
+               locals: {
+                 title: t('.bitcoin_world_title'),
+                 value: coins_statistics[:bitcoin_world],
+                 url: maps_path(coins: ['bitcoin']),
+                 index: 1
+               } do %>
+      <%= image_tag icon_by_coin('bitcoin'), class: 'size-8', alt: '' %>
+    <% end %>
 
-        <div class="stat-title">
-          <%= t('.bitcoin_world_title') %>
-        </div>
+    <%= render layout: 'statistics/number',
+               locals: {
+                 title: t('.monero_world_title'),
+                 value: coins_statistics[:monero_world],
+                 url: maps_path(coins: ['monero']),
+                 index: 2
+               } do %>
+      <%= image_tag icon_by_coin('monero'), class: 'size-8', alt: '' %>
+    <% end %>
 
-        <div class="stat-value">
-          <%= number_with_delimiter(coins_statistics[:bitcoin_world]) %>
-        </div>
+    <%= render layout: 'statistics/number',
+               locals: {
+                 title: t('.june_world_title'),
+                 value: coins_statistics[:june_world],
+                 url: maps_path(coins: ['june']),
+                 index: 3
+               } do %>
+      <%= image_tag icon_by_coin('june'),
+                    class: 'size-8 object-cover',
+                    alt: '' %>
+    <% end %>
 
-        <div class="stat-desc">
-          <%= dated_i18n %>
-        </div>
-      </div>
-
-      <div class="stat bg-base-100 shadow rounded-lg">
-        <div class="stat-figure">
-          <%= image_tag icon_by_coin('monero'),
-                        class: 'w-12 h-12',
-                        alt: 'Logo Monero' %>
-        </div>
-
-        <div class="stat-title">
-          <%= t('.monero_world_title') %>
-        </div>
-
-        <div class="stat-value">
-          <%= number_with_delimiter(coins_statistics[:monero_world]) %>
-        </div>
-
-        <div class="stat-desc">
-          <%= dated_i18n %>
-        </div>
-      </div>
-
-      <div class="stat bg-base-100 shadow rounded-lg">
-        <div class="stat-figure">
-          <%= image_tag icon_by_coin('monero'),
-                        class: 'w-12 h-12',
-                        alt: 'Logo Monero' %>
-        </div>
-
-        <div class="stat-title">
-          <%= t('.monero_france_title') %>
-        </div>
-
-        <div class="stat-value">
-          <%= number_with_delimiter(countries_statistics[:monero_in_france]) %>
-        </div>
-
-        <div class="stat-desc">
-          <%= dated_i18n %>
-        </div>
-      </div>
-
-      <div class="stat bg-base-100 shadow rounded-lg">
-        <div class="stat-figure">
-          <%= image_tag icon_by_coin('june'),
-                        class: 'w-12 h-12 object-cover',
-                        alt: 'Logo June' %>
-        </div>
-
-        <div class="stat-title">
-          <%= t('.june_world_title') %>
-        </div>
-
-        <div class="stat-value">
-          <%= number_with_delimiter(coins_statistics[:june_world]) %>
-        </div>
-
-        <div class="stat-desc">
-          <%= dated_i18n %>
-        </div>
-      </div>
-    </div>
-  </div>
+    <%= render layout: 'statistics/number',
+               locals: {
+                 title: Directory.model_name.human.capitalize,
+                 value: directories_statistics[:enabled],
+                 url: directories_path,
+                 index: 4
+               } do %>
+      <%= lucide_icon 'notebook', class: 'size-8' %>
+    <% end %>
+  </ul>
 
   <%= render 'statistics/include_atms_input', center: true %>
 <% end %>

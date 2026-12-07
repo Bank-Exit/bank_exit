@@ -409,6 +409,7 @@ it:
     show:
       title: Statistiche
       description: "Scopri le statistiche sui commercianti che accettano Monero (XMR), Bitcoin (BTC/LN) e June (G1): distribuzione geografica e settori di attività."
+      new_merchants_two_weeks_title: Nuovi commercianti al giorno nelle ultime due settimane
       new_merchants_west_europe_title: Nuovi commercianti in Europa occidentale
       new_merchants_north_america_oceania_title: Nuovi commercianti in Nord America e Oceania
       new_merchants_south_america_title: Nuovi commercianti in Sud America
@@ -424,8 +425,12 @@ it:
     weekly_merchants_table:
       merchants_added_on_title: Commercianti aggiunti il %{date}
 
+    categories_podium:
+      title: Categorie più rappresentate
+
     statistics_numbers:
       new_merchants_title: Nuovi commercianti
+      new_merchants: "+%{today} oggi, %{yesterday} ieri"
       all_merchants_enabled_title: Commercianti visibili
       bitcoin_world_title: Bitcoin nel mondo
       monero_france_title: Monero 🇫🇷

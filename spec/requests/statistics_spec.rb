@@ -13,6 +13,43 @@ RSpec.describe 'Statistics' do
     it { expect(response).to redirect_to statistics_en_path }
   end
 
+  describe 'hero' do
+    subject(:request_statistics) { get '/en/stats' }
+
+    let(:hero) { response.parsed_body.at_css('.hero') }
+    let(:sparkline_values) { hero.css('.chart-sparkline li').map { |point| point.text.squish } }
+    let(:links) { hero.css('li a').to_h { |link| [link.text.squish, link['href']] } }
+
+    before do
+      create :merchant, :monero, country: 'FR', created_at: 1.month.ago
+
+      request_statistics
+    end
+
+    it { expect(hero.at_css('strong').text.squish).to eq '6' }
+    it { expect(hero.at_css('.badge').text.squish).to eq '+3 today, 2 yesterday' }
+    it { expect(hero.at_css('.chart-sparkline polyline')).to be_present }
+    it { expect(sparkline_values.last(2)).to eq ["#{I18n.l(Date.yesterday, format: :short)} : 2", "#{I18n.l(Date.current, format: :short)} : 3"] }
+    it { expect(links.values).to eq [maps_en_path(coins: ['bitcoin']), maps_en_path(coins: ['monero']), maps_en_path(coins: ['june']), directories_en_path] }
+    it { expect(links.keys.last).to start_with '3' }
+  end
+
+  describe 'podium of the categories' do
+    subject(:request_statistics) { get '/en/stats' }
+
+    let(:links) { response.parsed_body.css('.article-body section ol a').pluck('href') }
+
+    before do
+      create_list :merchant, 8, category: 'cafe'
+      create_list :merchant, 7, category: 'restaurant'
+      create_list :merchant, 6, category: 'bar'
+
+      request_statistics
+    end
+
+    it { expect(links).to eq(%w[cafe restaurant bar].map { |category| maps_en_path(category: category) }) }
+  end
+
   describe 'icons of the charts' do
     subject(:request_statistics) { get '/en/stats' }
 

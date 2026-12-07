@@ -15,3 +15,33 @@
     );
     background-size: 40px 40px;
 }
+
+/*
+ * Abstract background of a `hero` without photo: two soft glows in the colors
+ * of the theme, under a grid of dots fading towards the bottom.
+ */
+@utility bg-glow {
+    @apply relative isolate bg-base-200;
+    background-image:
+        radial-gradient(
+            70% 80% at 10% 0%,
+            color-mix(in oklab, var(--color-primary) 18%, transparent),
+            transparent
+        ),
+        radial-gradient(
+            60% 80% at 95% 10%,
+            color-mix(in oklab, var(--color-secondary) 18%, transparent),
+            transparent
+        );
+
+    &::before {
+        @apply absolute inset-0 -z-1;
+        content: "";
+        background: radial-gradient(
+                color-mix(in oklab, var(--color-base-content) 18%, transparent) 1px,
+                transparent 1px
+            )
+            0 0 / 1.5rem 1.5rem;
+        mask-image: linear-gradient(black, transparent 75%);
+    }
+}

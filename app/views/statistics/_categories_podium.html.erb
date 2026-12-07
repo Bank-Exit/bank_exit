@@ -1,49 +1,62 @@
 <%# locals: (podium:) %>
 
-<section class="flex justify-center items-end gap-3">
-  <% [2, 0, 1].each do |i| %>
-    <% key, category, count = podium[i] %>
-    <% next unless category %>
+<%# Read from the first to the third, shown with the first in the middle. %>
+<% steps = [
+     {
+       order: 'order-2',
+       icon: 'size-20 ring-4 ring-amber-400',
+       block: 'h-36 from-amber-300 to-amber-400 text-amber-950'
+     },
+     {
+       order: 'order-1',
+       icon: 'size-16 ring-4 ring-slate-300',
+       block: 'h-24 from-slate-200 to-slate-300 text-slate-800'
+     },
+     {
+       order: 'order-3',
+       icon: 'size-16 ring-4 ring-orange-400',
+       block: 'h-16 from-orange-300 to-orange-400 text-orange-950'
+     }
+   ] %>
 
-    <% place = case i
-               when 0 then '🥇'
-               when 1 then '🥈'
-               when 2 then '🥉'
-             end
+<section class="mx-auto max-w-xl space-y-8 py-5">
+  <h2 class="text-center text-xl font-bold"><%= t('.title') %></h2>
 
-      bg_class = case i
-                 when 0, 1, 2 then 'bg-base-100'
-                 end
+  <ol class="grid grid-cols-3 items-end gap-2 border-b border-base-content/15">
+    <% podium.zip(steps).each.with_index(1) do |((key, category, count), step), rank| %>
+      <% next unless category %>
 
-      height_class = case i
-                     when 0 then 'h-48'
-                     when 1 then 'h-40'
-                     when 2 then 'h-32'
-                     end %>
+      <li class="min-w-0 <%= step[:order] %>">
+        <%= link_to maps_path(category: key),
+                    class: "group flex flex-col items-center text-center" do %>
+          <span
+            class="
+              motion-safe:transition-transform
+              motion-safe:group-hover:-translate-y-1
+            "
+          >
+            <%= merchant_icon_svg icon_for_category(key), size: step[:icon] %>
+          </span>
 
-    <div
-      class="
-        flex flex-col items-center hover:scale-105
-        motion-safe:transition-transform
-      "
-    >
-      <div class="mb-2">
-        <%= merchant_icon_svg icon_for_category(key), size: "size-14" %>
-      </div>
+          <span class="mt-3 max-w-full text-sm font-semibold wrap-break-word">
+            <%= category %>
+          </span>
 
-      <div class="text-base-content rounded-box w-24 flex flex-col items-center justify-center text-center <%= bg_class %> <%= height_class %>">
-        <p class="text-3xl mb-2">
-          <%= place %>
-        </p>
+          <span class="mb-3 text-2xl font-extrabold tabular-nums">
+            <%= number_with_delimiter(count) %>
+          </span>
 
-        <p class="font-semibold text-xs mb-1">
-          <%= category %>
-        </p>
-
-        <p class="text-primary font-bold text-sm">
-          <%= number_with_delimiter(count) %>
-        </p>
-      </div>
-    </div>
-  <% end %>
+          <span
+            class="
+              flex w-full items-center justify-center rounded-t-box
+              bg-linear-to-b text-4xl font-extrabold <%= step[:block] %>
+            "
+            aria-hidden="true"
+          >
+            <%= rank %>
+          </span>
+        <% end %>
+      </li>
+    <% end %>
+  </ol>
 </section>

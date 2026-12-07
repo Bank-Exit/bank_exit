@@ -1,0 +1,18 @@
+<%# locals: (title:, value:, url:, index: 0) %>
+
+<%# The block is the icon. `index` delays the entrance of the number. %>
+<li
+  class="w-[calc(50%-0.375rem)] sm:w-40 fade-up"
+  style="--index: <%= index %>"
+>
+  <%= link_to url,
+              class: "flex h-full flex-col items-center gap-1 rounded-box border border-base-content/10 bg-base-100/60 px-3 py-4 backdrop-blur hover:border-primary hover:bg-base-100 motion-safe:transition-colors" do %>
+    <%= yield %>
+
+    <span class="text-2xl font-bold tabular-nums">
+      <%= number_with_delimiter(value) %>
+    </span>
+
+    <span class="text-sm"><%= title %></span>
+  <% end %>
+</li>
