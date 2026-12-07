@@ -29,7 +29,8 @@ module SEOHelper
         url: canonical_url
       },
       icon: [
-        { href: default_image_url, type: 'image/png' }
+        { href: default_image_url, type: 'image/png' },
+        { href: apple_touch_icon_path, rel: 'apple-touch-icon', sizes: '180x180', type: 'image/png' }
       ],
       viewport: 'width=device-width,initial-scale=1',
       'turbo-cache-control': 'no-preview',
@@ -308,6 +309,11 @@ module SEOHelper
 
   def default_image_url
     image_url(logo_by_locale)
+  end
+
+  # Opaque icon: iOS fills the transparent areas in black.
+  def apple_touch_icon_path
+    "/pwa/apple-touch-icon-#{I18n.locale == :fr ? 'fr' : 'en'}.png"
   end
 
   def alternates

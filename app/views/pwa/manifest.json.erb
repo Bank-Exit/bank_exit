@@ -1,53 +1,47 @@
-{
-  "name": "<%= [I18n.t('seo.default.title', locale: params[:locale]), Rails.env.production? ? nil : Rails.env].compact.join(" - ") %>",
-  "description": "<%= I18n.t('seo.default.description', locale: params[:locale]).html_safe %>",
-  "start_url": "/<%= params[:locale] %>/?source=pwa",
+<%
+  # `/manifest` also exists without a locale in its path: the param is then
+  # missing, or free text coming from the query string.
+  locale = I18n.available_locales.find { it.to_s == params[:locale] } || I18n.default_locale
+  name = [I18n.t('seo.default.title', locale: locale), (Rails.env unless Rails.env.production?)].compact.join(' - ')
+  start_url = "/#{locale}/?source=pwa"
+  logo = locale == :fr ? 'fr' : 'en'
+
+  # No `maskable` icon on purpose: Chrome on Android prefers it for the splash
+  # screen, where its mandatory margins make the logo tiny.
+%>{
+  "id": <%== start_url.to_json %>,
+  "name": <%== name.to_json %>,
+  "description": <%== I18n.t('seo.default.description', locale: locale).to_json %>,
+  "lang": <%== locale.to_json %>,
+  "start_url": <%== start_url.to_json %>,
   "scope": "/",
   "display": "standalone",
   "theme_color": "#f7931a",
-  "background_color": "#FFF",
+  "background_color": "#ffffff",
   "icons": [
     {
-      "src": "/pwa/icon-192x192.png",
+      "src": "/pwa/icon-<%= logo %>-192x192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/pwa/icon-384x384.png",
-      "sizes": "384x384",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/pwa/icon-512x512.png",
+      "src": "/pwa/icon-<%= logo %>-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
-    },
-    {
-      "src": "/pwa/icon-192x192-maskable.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "maskable"
-    },
-    {
-      "src": "/pwa/icon-512x512-maskable.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
     }
   ],
   "screenshots": [
     {
       "src": "/pwa/app-screenshot.jpg",
-      "type": "image/jpg",
+      "type": "image/jpeg",
       "sizes": "2064x1418",
       "form_factor": "wide"
     },
     {
       "src": "/pwa/app-screenshot.jpg",
-      "type": "image/jpg",
+      "type": "image/jpeg",
       "sizes": "2064x1418"
     }
   ]
