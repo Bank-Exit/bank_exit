@@ -1,5 +1,5 @@
 import { Controller } from "@hotwired/stimulus";
-import { useDebounce } from "stimulus-use";
+import { useDebounce } from "controllers/helpers/debounce";
 
 export default class extends Controller {
   static targets = ["query", "category", "country"];

@@ -1,5 +1,5 @@
 import { Controller } from "@hotwired/stimulus";
-import { useDebounce, useHover } from "stimulus-use";
+import { useDebounce } from "controllers/helpers/debounce";
 
 export default class extends Controller {
   static values = {
@@ -9,7 +9,6 @@ export default class extends Controller {
 
   connect() {
     useDebounce(this, { wait: 400 });
-    useHover(this);
   }
 
   mouseEnter() {

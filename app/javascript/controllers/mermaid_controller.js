@@ -1,5 +1,5 @@
 import { Controller } from "@hotwired/stimulus";
-import { useIntersection } from "stimulus-use";
+import { useIntersection } from "controllers/helpers/intersection";
 import { mount } from "pele";
 
 export default class extends Controller {
@@ -10,12 +10,13 @@ export default class extends Controller {
 
     this.source = this.diagramTarget.textContent.trim();
 
-    useIntersection(this, {
+    this.observer = useIntersection(this, {
       rootMargin: "200px",
     });
   }
 
   disconnect() {
+    this.observer?.disconnect();
     this.mounted?.destroy();
     this.mounted = null;
   }

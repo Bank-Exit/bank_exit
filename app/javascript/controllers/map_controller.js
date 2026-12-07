@@ -2,7 +2,7 @@ import MapBaseController from "controllers/map_base_controller";
 import { LatLngBounds } from "leaflet";
 import { MarkerClusterGroup } from "leaflet.markercluster";
 import { patch } from "@rails/request.js";
-import { useIntersection } from "stimulus-use";
+import { useIntersection } from "controllers/helpers/intersection";
 
 export default class MapController extends MapBaseController {
   static values = {
@@ -12,8 +12,7 @@ export default class MapController extends MapBaseController {
   };
 
   connect() {
-    const [, unobserve] = useIntersection(this);
-    this.unobserve = unobserve;
+    this.observer = useIntersection(this);
     this.showLoader();
   }
 
@@ -23,7 +22,6 @@ export default class MapController extends MapBaseController {
     this.mapOptions.gestureHandling = this.#forceGestureHandling();
 
     this.initMap();
-    this.unobserve();
 
     try {
       const merchants = await this.fetchMerchants();
@@ -93,6 +91,7 @@ export default class MapController extends MapBaseController {
   }
 
   disconnect() {
+    this.observer.disconnect();
     this.bitcoinMarkers?.clearLayers();
     this.otherMarkers?.clearLayers();
 

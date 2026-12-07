@@ -35,7 +35,11 @@
             class="cursor-pointer hover:bg-base-300"
             data-controller="routings"
             data-routings-step-index-value="step_<%= index %>"
-            data-action="click->routings#zoomRoad"
+            data-action="
+              click->routings#zoomRoad
+              mouseenter->routings#mouseEnter
+              mouseleave->routings#mouseLeave
+            "
           >
             <td>
               <%= OSRMTextInstructions.compile(step) %>

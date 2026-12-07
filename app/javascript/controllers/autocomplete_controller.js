@@ -1,5 +1,5 @@
 import { Controller } from "@hotwired/stimulus";
-import { useDebounce } from "stimulus-use";
+import { useDebounce } from "controllers/helpers/debounce";
 import { get } from "@rails/request.js";
 
 export default class extends Controller {
