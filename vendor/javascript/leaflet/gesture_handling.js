@@ -602,9 +602,9 @@ export class GestureHandling {
 // Automatic Leaflet Map integration
 // --------------------------------------------------
 
+// Always available on the map, to be toggled later. Only enabled from the
+// start with the `gestureHandling` option.
 Map.addInitHook(function () {
-  if (!this.options.gestureHandling) return;
-
   if (this.gestureHandling) return;
 
   this.gestureHandling = new GestureHandling(
@@ -612,7 +612,7 @@ Map.addInitHook(function () {
     this.options.gestureHandlingOptions ?? {},
   );
 
-  this.gestureHandling.enable();
+  if (this.options.gestureHandling) this.gestureHandling.enable();
 });
 
 // --------------------------------------------------

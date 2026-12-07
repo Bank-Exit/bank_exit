@@ -13,8 +13,6 @@ export default class MapEmbedController extends MapBaseController {
     this.showLoader();
     super.connect();
 
-    this.mapOptions.gestureHandling = this.gestureHandlingValue;
-
     this.initMap();
 
     if (this.useClustersValue) {
@@ -51,6 +49,12 @@ export default class MapEmbedController extends MapBaseController {
     } finally {
       this.hideLoader();
     }
+  }
+
+  // Set by the embedding site. The `localStorage` is not read, as browsers may
+  // deny its access in an iframe.
+  gestureHandlingEnabled() {
+    return this.gestureHandlingValue;
   }
 
   disconnect() {

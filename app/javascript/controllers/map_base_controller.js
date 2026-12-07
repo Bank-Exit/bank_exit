@@ -46,7 +46,7 @@ export default class MapBaseController extends Controller {
     this.mapOptions = {
       attributionControl: this.showAttributionValue,
       zoomControl: false,
-      gestureHandling: true,
+      gestureHandling: this.gestureHandlingEnabled(),
       minZoom: 2,
       maxZoom: 18,
       worldCopyJump: true,
@@ -100,6 +100,11 @@ export default class MapBaseController extends Controller {
     new TileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       attribution: false,
     }).addTo(this.map);
+  }
+
+  // Disabled, unless chosen by the visitor in the options of the map.
+  gestureHandlingEnabled() {
+    return localStorage.getItem("force-gesture-handling") === "true";
   }
 
   // Fetches the merchants to display, filtered by the query string of the

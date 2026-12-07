@@ -19,8 +19,6 @@ export default class MapController extends MapBaseController {
   async appear() {
     super.connect();
 
-    this.mapOptions.gestureHandling = this.#forceGestureHandling();
-
     this.initMap();
 
     try {
@@ -105,7 +103,14 @@ export default class MapController extends MapBaseController {
   }
 
   toggleGestureHandling() {
-    this.map.gestureHandling.toggle();
+    // Without map yet, the option is read when it appears.
+    if (!this.map) return;
+
+    if (this.gestureHandlingEnabled()) {
+      this.map.gestureHandling.enable();
+    } else {
+      this.map.gestureHandling.disable();
+    }
   }
 
   #updatePathname(current, newPathname) {
@@ -155,9 +160,5 @@ export default class MapController extends MapBaseController {
     return (
       this.fitBoundsValue || localStorage.getItem("force-fit-bounds") === "true"
     );
-  }
-
-  #forceGestureHandling() {
-    return localStorage.getItem("force-gesture-handling") === "true";
   }
 }
