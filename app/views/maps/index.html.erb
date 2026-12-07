@@ -10,14 +10,19 @@
   <%= render "maps/merchants", merchants: @merchants, query: @query, pagy: @pagy %>
 
   <aside class="map-container" data-map-wrapper-target="map">
-    <div class="sticky top-36 h-full lg:h-[calc(100dvh-10rem)] lg:mt-16">
-      <%= render 'maps/map', latitude: @latitude,
-                             longitude: @longitude,
-                             zoom: @zoom %>
-
-      <div class="absolute left-5 right-5 md:left-25 md:right-25 bottom-4 z-999">
-        <%= render "maps/directory_friends", directory_friends: @directory_friends %>
+    <div
+      class="
+        sticky top-36 flex h-full flex-col gap-2 lg:h-[calc(100dvh-10rem)]
+        lg:mt-16
+      "
+    >
+      <div class="lg:min-h-0 lg:flex-1">
+        <%= render 'maps/map', latitude: @latitude,
+                               longitude: @longitude,
+                               zoom: @zoom %>
       </div>
+
+      <%= render "maps/directory_friends", directory_friends: @directory_friends %>
     </div>
   </aside>
 </div>
