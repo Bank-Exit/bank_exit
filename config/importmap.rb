@@ -16,8 +16,5 @@ pin 'leaflet.markercluster', to: 'https://cdn.jsdelivr.net/npm/leaflet.markerclu
 pin 'leaflet/gesture_handling'
 pin 'leaflet/polyline_encoded', preload: :application
 
-pin 'chartkick', to: 'chartkick.js', preload: :application
-pin 'Chart.bundle', to: 'Chart.bundle.js', preload: :application
-
 pin 'sortablejs', to: 'https://ga.jspm.io/npm:sortablejs@1.15.7/modular/sortable.core.esm.js', preload: :application
 pin 'pele', to: 'https://cdn.jsdelivr.net/npm/pele@1.13.0/dist/pele.js', preload: :application

@@ -1,0 +1,30 @@
+<%# locals: (data:, title:, icon: nil, url: nil, collapse_below: nil) %>
+
+<%# `icon` and `url` are described in `charts/label`. %>
+<%# `collapse_below` is the value under which the points are collapsed. %>
+<% series = Charts::Series.new(data) %>
+<% shown, collapsed = series.collapsible_points(collapse_below) %>
+
+<%= render layout: 'charts/figure', locals: { title: title, empty: series.empty? } do %>
+  <ol class="chart-bars">
+    <%= render partial: 'charts/bar',
+               collection: shown,
+               as: :point,
+               locals: { icon: icon, url: url } %>
+  </ol>
+
+  <% if collapsed.any? %>
+    <details class="mt-2">
+      <summary class="cursor-pointer py-1 text-sm">
+        <%= t('charts.collapsed', minimum: collapse_below, size: collapsed.size) %>
+      </summary>
+
+      <ol class="chart-bars">
+        <%= render partial: 'charts/bar',
+                   collection: collapsed,
+                   as: :point,
+                   locals: { icon: icon, url: url } %>
+      </ol>
+    </details>
+  <% end %>
+<% end %>

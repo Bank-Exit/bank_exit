@@ -29,7 +29,6 @@ class StatisticsPresenter < ApplicationPresenter
     {
       by_countries: merchants_by_countries,
       monero_in_france: merchants_monero_in_france,
-      monero_in_france_by_week: merchants_monero_in_france_by_week,
       monero_by_country: merchants_monero_by_country,
       june_by_country: merchants_june_by_country
     }
@@ -90,26 +89,18 @@ class StatisticsPresenter < ApplicationPresenter
   end
 
   def merchants_monero_in_france
-    monero_in_france_scope.count
-  end
-
-  def merchants_monero_in_france_by_week
-    monero_in_france_scope.group_by_week(:created_at, range: 2.months.ago..Time.current).count.map do |k, v|
-      [I18n.l(k, format: :short), v]
-    end
+    base_merchants.monero.by_country('FR').count
   end
 
   def merchants_monero_by_country
     base_merchants.monero.group(:country).count.map do |k, v|
-      next unless v >= 3
-
-      [CountryPresenter.new(k).label_with_flag, v]
-    end.compact_blank
+      [CountryPresenter.new(k).name, v, k]
+    end
   end
 
   def merchants_june_by_country
     base_merchants.june.group(:country).count.map do |k, v|
-      [CountryPresenter.new(k).label_with_flag, v]
+      [CountryPresenter.new(k).name, v, k]
     end
   end
 
@@ -117,7 +108,7 @@ class StatisticsPresenter < ApplicationPresenter
     base_merchants
       .where(country: WEST_EUROPEAN_COUNTRIES)
       .group(:country).count.map do |k, v|
-      [CountryPresenter.new(k).label_with_flag, v]
+      [CountryPresenter.new(k).name, v, k]
     end
   end
 
@@ -155,10 +146,10 @@ class StatisticsPresenter < ApplicationPresenter
     days = range_start.to_date..range_end.to_date
 
     area.each_with_object({}) do |country, hash|
-      label = CountryPresenter.new(country).label_with_flag
+      name = CountryPresenter.new(country).name
 
       days.each do |day|
-        hash[[label, I18n.l(day, format: :short)]] = counts.fetch([country, day], 0)
+        hash[[name, I18n.l(day, format: :short), country]] = counts.fetch([country, day], 0)
       end
     end
   end
@@ -168,7 +159,7 @@ class StatisticsPresenter < ApplicationPresenter
       .where(category: %w[bar cafe restaurant grocery farm])
       .group(:category).count
       .map do |k, v|
-        [I18n.t(k, scope: :categories), v]
+        [I18n.t(k, scope: :categories), v, k]
       end
   end
 
@@ -197,7 +188,7 @@ class StatisticsPresenter < ApplicationPresenter
 
   def merchants_coins
     base_merchants.pluck(:coins).flatten.tally.map do |k, v|
-      [k.capitalize, v]
+      [Merchant.human_attribute_name(k), v, k]
     end
   end
 
@@ -209,11 +200,10 @@ class StatisticsPresenter < ApplicationPresenter
     hash.delete('bitcoin')
     hash.delete('lightning')
     hash.delete('lightning_contactless')
-    hash = { 'Bitcoin & LN': bitcoin_total }.merge(hash)
 
-    hash.map do |k, v|
-      [k.capitalize, v]
-    end
+    coins = hash.map { |k, v| [Merchant.human_attribute_name(k), v, k] }
+
+    [['Bitcoin & LN', bitcoin_total, 'bitcoin'], *coins]
   end
 
   def directories_enabled
@@ -229,10 +219,6 @@ class StatisticsPresenter < ApplicationPresenter
              .count.map do |k, v|
       [I18n.l(k, format: :short), v]
     end
-  end
-
-  def monero_in_france_scope
-    base_merchants.monero.by_country('FR')
   end
 
   def base_merchants

@@ -1,0 +1,11 @@
+<%# locals: (point:, icon: nil, url: nil) %>
+
+<li style="--ratio: <%= point.ratio %>">
+  <%= render 'charts/label',
+             text: point.label,
+             key: point.key,
+             icon: icon,
+             url: url %>
+
+  <span class="chart-bar"><%= number_with_delimiter(point.value) %></span>
+</li>

@@ -13,6 +13,82 @@ RSpec.describe 'Statistics' do
     it { expect(response).to redirect_to statistics_en_path }
   end
 
+  describe 'icons of the charts' do
+    subject(:request_statistics) { get '/en/stats' }
+
+    let(:labels) { response.parsed_body.css('.chart-label') }
+    let(:coin_labels) { labels.select { |label| label.at_css('img') }.map { |label| label.text.squish } }
+    let(:category_icons) { labels.css('use').pluck('href') }
+
+    before do
+      create :merchant, :bitcoin, :lightning_contactless, :monero, country: 'ES', category: 'restaurant'
+      create :merchant, :june, country: 'FR', category: 'cafe'
+
+      request_statistics
+    end
+
+    it { expect(coin_labels).to include('Bitcoin', 'LN contactless', 'Monero', 'June', 'Bitcoin & LN') }
+    it { expect(category_icons).to contain_exactly('/map/spritesheet.svg#restaurant', %r{\A/map/spritesheet.svg#}) }
+  end
+
+  %w[monero june].each do |coin|
+    describe "country with a single #{coin} merchant" do
+      subject(:request_statistics) { get '/en/stats' }
+
+      let(:labels) { response.parsed_body.css('.chart-label').map { |label| label.text.squish } }
+      let(:links) { response.parsed_body.css('.chart-label a').pluck('href') }
+
+      before do
+        create :merchant, coin.to_sym, country: 'JP'
+
+        request_statistics
+      end
+
+      it { expect(labels).to include('🇯🇵 Japan') }
+      it { expect(links).to include(maps_en_path(country: 'JP', coins: [coin])) }
+    end
+  end
+
+  describe 'links of the charts to the map' do
+    subject(:request_statistics) { get '/en/stats' }
+
+    let(:page) { response.parsed_body }
+    let(:bar_links) { page.css('.chart-bars a').to_h { |link| [link.text.squish, link['href']] } }
+    let(:heatmap_links) { page.css('.chart-heatmap a').to_h { |link| [link.text.squish, link['href']] } }
+
+    before do
+      create :merchant, :bitcoin, :lightning, :lightning_contactless, country: 'ES', category: 'cafe'
+
+      request_statistics
+    end
+
+    it { expect(heatmap_links).to include('Spain' => maps_en_path(country: 'ES'), 'Canada' => maps_en_path(country: 'CA')) }
+    it { expect(bar_links).to include('Spain' => maps_en_path(country: 'ES')) }
+    it { expect(bar_links.values).to include(maps_en_path(category: 'cafe')) }
+    it { expect(bar_links).to include('Bitcoin' => maps_en_path(coins: ['bitcoin'], onchain_only: '1')) }
+    it { expect(bar_links).to include('Lightning Network' => maps_en_path(coins: ['bitcoin'])) }
+    it { expect(bar_links).to include('LN contactless' => maps_en_path(coins: ['bitcoin'])) }
+    it { expect(bar_links).to include('Bitcoin & LN' => maps_en_path(country: 'FR', coins: ['bitcoin'])) }
+  end
+
+  describe 'countries with less than 3 Monero merchants' do
+    subject(:request_statistics) { get '/en/stats' }
+
+    let(:details) { response.parsed_body.at_css('.chart details') }
+    let(:collapsed_labels) { details.css('.chart-label').map { |label| label.text.squish } }
+
+    before do
+      create_list :merchant, 3, :monero, country: 'FR'
+      create_list :merchant, 2, :monero, country: 'JP'
+
+      request_statistics
+    end
+
+    it { expect(collapsed_labels).to eq ['🇯🇵 Japan'] }
+    it { expect(details.at_css('summary').text.squish).to eq 'Less than 3 results (1)' }
+    it { expect(details['open']).to be_nil }
+  end
+
   describe 'GET /stats/daily_merchants' do
     subject! { get '/stats/daily_merchants', params: params }
 

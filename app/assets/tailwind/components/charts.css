@@ -1,5 +1,213 @@
-/* Chartjs does not support dark mode. Background is
-forced to white to make texts readables */
-.chart canvas {
-    @apply bg-white rounded-lg p-3;
+/*
+ * Charts rendered by the `charts/*` partials, without JavaScript. Their colors
+ * are the ones of the current theme. `--ratio` is the size of a value relative
+ * to the highest one, from 0 to 1.
+ */
+.chart {
+    @apply w-full min-w-0 px-4 py-6;
+    container-type: inline-size;
+    print-color-adjust: exact;
+}
+
+/*
+ * One or two charts by row, according to the width of the parent `@container`,
+ * with a line between the rows. There is no column gap, not to cut the lines.
+ */
+.charts {
+    @apply grid grid-cols-1 @4xl:grid-cols-2;
+
+    > * {
+        @apply min-w-0 border-t border-base-content/15;
+    }
+
+    > :first-child {
+        @apply border-t-0;
+    }
+
+    > :nth-child(2) {
+        @apply @4xl:border-t-0;
+    }
+}
+
+.chart-title {
+    @apply mb-4 text-center font-bold;
+}
+
+/* Horizontal bars, followed by their value */
+.chart-bars {
+    @apply text-sm @3xl:columns-2 @3xl:gap-8;
+
+    li {
+        @apply grid grid-cols-[minmax(0,2fr)_minmax(0,5fr)] items-center gap-2 py-1 break-inside-avoid;
+    }
+}
+
+.chart-label {
+    @apply flex items-center gap-2;
+
+    img,
+    svg {
+        @apply size-5 shrink-0;
+    }
+
+    img {
+        @apply rounded-full object-cover;
+    }
+
+    a {
+        @apply underline decoration-base-content/25 underline-offset-4 hover:decoration-current;
+    }
+}
+
+.chart-bar {
+    @apply flex items-center gap-2 tabular-nums;
+
+    /* Keeps some room for the value of the longest bar. */
+    &::before {
+        @apply h-4 min-w-0.5 shrink-0 rounded-r-sm bg-primary;
+        content: "";
+        width: calc(var(--ratio) * (100% - 4rem));
+    }
+}
+
+/* Vertical columns, below their value */
+.chart-columns {
+    @apply flex h-48 border-b border-base-content/30;
+
+    li {
+        @apply block h-full min-w-0 flex-1 hover:bg-base-content/10;
+    }
+}
+
+.chart-column {
+    @apply flex h-full flex-col items-center justify-end text-[0.625rem] leading-4 tabular-nums;
+
+    /* Keeps some room for the value of the highest column. */
+    &::after {
+        @apply min-h-0.5 w-4/5 max-w-6 shrink-0 rounded-t-sm bg-primary;
+        content: "";
+        height: calc(var(--ratio) * (100% - 1rem));
+    }
+}
+
+/* Zeros are read by screen readers only. */
+.chart-column-empty {
+    @apply text-transparent;
+
+    &::after {
+        @apply hidden;
+    }
+}
+
+.chart-ticks {
+    @apply mt-1 flex text-[0.625rem];
+
+    span {
+        @apply min-w-0 basis-0 whitespace-nowrap;
+    }
+}
+
+/* Table with cells colored by their value */
+.chart-heatmap {
+    @apply w-full border-separate border-spacing-0 text-xs;
+
+    /* Borders rather than spacing, not to lose the hover between two cells. */
+    th,
+    td {
+        @apply border border-base-100;
+    }
+
+    thead th {
+        @apply pb-1 font-normal;
+
+        span {
+            @apply inline-block rotate-180 whitespace-nowrap;
+            writing-mode: vertical-rl;
+        }
+    }
+
+    tbody th {
+        @apply sticky left-0 bg-base-100 pr-2 text-left font-normal whitespace-nowrap;
+    }
+
+    tbody td {
+        @apply h-7 min-w-6 rounded-sm bg-base-content/5 text-center tabular-nums;
+    }
+
+    /* At most half of the primary color, to keep the value readable. */
+    tbody .chart-cell {
+        background-color: color-mix(
+            in oklab,
+            var(--color-primary) calc(10% + var(--ratio) * 40%),
+            var(--color-base-100)
+        );
+    }
+
+    /*
+     * Row and column of the hovered cell. The highlight is an inner shadow
+     * filling the cells: it fades above their color, without any layout change.
+     */
+    th,
+    tbody td {
+        @apply motion-safe:transition-shadow motion-safe:duration-200;
+        box-shadow: inset 0 0 0 100vmax transparent;
+    }
+
+    /* One selector by column, after the one of the labels: two weeks of days. */
+    tbody tr:hover > *,
+    &:has(tr > :nth-child(2):hover) tr > :nth-child(2),
+    &:has(tr > :nth-child(3):hover) tr > :nth-child(3),
+    &:has(tr > :nth-child(4):hover) tr > :nth-child(4),
+    &:has(tr > :nth-child(5):hover) tr > :nth-child(5),
+    &:has(tr > :nth-child(6):hover) tr > :nth-child(6),
+    &:has(tr > :nth-child(7):hover) tr > :nth-child(7),
+    &:has(tr > :nth-child(8):hover) tr > :nth-child(8),
+    &:has(tr > :nth-child(9):hover) tr > :nth-child(9),
+    &:has(tr > :nth-child(10):hover) tr > :nth-child(10),
+    &:has(tr > :nth-child(11):hover) tr > :nth-child(11),
+    &:has(tr > :nth-child(12):hover) tr > :nth-child(12),
+    &:has(tr > :nth-child(13):hover) tr > :nth-child(13),
+    &:has(tr > :nth-child(14):hover) tr > :nth-child(14),
+    &:has(tr > :nth-child(15):hover) tr > :nth-child(15),
+    &:has(tr > :nth-child(16):hover) tr > :nth-child(16) {
+        box-shadow: inset 0 0 0 100vmax
+            color-mix(in oklab, var(--color-base-content) 6%, transparent);
+    }
+}
+
+/* Line with a filled area, its points being placed by `--x` and `--y` */
+.chart-area {
+    @apply relative mx-8 mt-10 mb-6 h-64 border-b border-base-content/30 text-[0.625rem] tabular-nums sm:text-sm;
+
+    svg {
+        @apply size-full overflow-visible;
+    }
+
+    polygon {
+        @apply fill-primary/20;
+    }
+
+    polyline {
+        @apply fill-none stroke-primary stroke-2;
+        vector-effect: non-scaling-stroke;
+    }
+
+    li::before {
+        @apply absolute size-2 -translate-1/2 rounded-full bg-primary ring-2 ring-base-100;
+        content: "";
+        left: var(--x);
+        top: var(--y);
+    }
+}
+
+.chart-area-label {
+    @apply absolute top-full -translate-x-1/2 pt-1;
+    left: var(--x);
+}
+
+/* On the left of the point, not to be crossed by a rising line. */
+.chart-area-value {
+    @apply absolute -translate-x-3/4 -translate-y-full pb-2 whitespace-nowrap;
+    left: var(--x);
+    top: var(--y);
 }

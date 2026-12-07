@@ -1,0 +1,19 @@
+<%# locals: (text:, key: nil, icon: nil, url: nil) %>
+
+<%# `icon` is the kind of the key: `:category`, `:coin`, `:country` or none. %>
+<%# `url` is a lambda returning the link of the label from its key. %>
+<span class="chart-label">
+  <% if key && icon == :category %>
+    <%= merchant_icon_svg icon_for_category(key), naked: true %>
+  <% elsif key && icon == :coin %>
+    <%= image_tag icon_by_coin(key), alt: "" %>
+  <% elsif key && icon == :country %>
+    <span aria-hidden="true"><%= CountryPresenter.new(key).flag %></span>
+  <% end %>
+
+  <% if key && url %>
+    <%= link_to text, url.call(key), class: "min-w-0" %>
+  <% else %>
+    <span class="min-w-0"><%= text %></span>
+  <% end %>
+</span>

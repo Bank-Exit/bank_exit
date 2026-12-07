@@ -1,0 +1,24 @@
+<%# locals: (data:, title:) %>
+
+<% area = Charts::Area.new(data) %>
+
+<%= render layout: 'charts/figure', locals: { title: title, empty: area.empty? } do %>
+  <div class="chart-area">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <polygon points="<%= area.polygon %>" />
+      <polyline points="<%= area.line %>" />
+    </svg>
+
+    <ol>
+      <% area.points.each do |point| %>
+        <li style="--x: <%= point.x %>%; --y: <%= point.y %>%">
+          <span class="chart-area-label"><%= point.label %></span>
+
+          <span class="chart-area-value">
+            <%= number_with_delimiter(point.value) %>
+          </span>
+        </li>
+      <% end %>
+    </ol>
+  </div>
+<% end %>

@@ -21,77 +21,74 @@
   </header>
 
   <div class="article-body max-w-full px-5!">
-    <div class="space-y-5">
-      <div class="flex flex-col lg:flex-row items-center gap-5">
-        <figure class="w-full chart">
-          <%= line_chart @merchants_statistics[:merchants_west_europe_and_days],
-                         title: t('.new_merchants_west_europe_title') %>
-        </figure>
+    <div class="@container">
+      <div class="charts">
+        <%= render 'charts/heatmap',
+                   data: @merchants_statistics[:merchants_west_europe_and_days],
+                   title: t('.new_merchants_west_europe_title'),
+                   icon: :country,
+                   url: ->(country) { maps_path(country: country) } %>
 
-        <figure class="w-full chart">
-          <%= line_chart @merchants_statistics[:merchants_north_america_and_days],
-                         title: t('.new_merchants_north_america_oceania_title') %>
-        </figure>
-      </div>
+        <%= render 'charts/heatmap',
+                   data: @merchants_statistics[:merchants_north_america_and_days],
+                   title: t('.new_merchants_north_america_oceania_title'),
+                   icon: :country,
+                   url: ->(country) { maps_path(country: country) } %>
 
-      <div class="flex flex-col lg:flex-row items-center gap-5">
-        <figure class="w-full chart">
-          <%= line_chart @merchants_statistics[:merchants_south_america_and_days],
-                         title: t('.new_merchants_south_america_title') %>
-        </figure>
+        <%= render 'charts/heatmap',
+                   data: @merchants_statistics[:merchants_south_america_and_days],
+                   title: t('.new_merchants_south_america_title'),
+                   icon: :country,
+                   url: ->(country) { maps_path(country: country) } %>
 
-        <figure class="w-full chart">
-          <%= line_chart @merchants_statistics[:merchants_africa_and_days],
-                         title: t('.new_merchants_africa_title') %>
-        </figure>
-      </div>
+        <%= render 'charts/heatmap',
+                   data: @merchants_statistics[:merchants_africa_and_days],
+                   title: t('.new_merchants_africa_title'),
+                   icon: :country,
+                   url: ->(country) { maps_path(country: country) } %>
 
-      <figure class="w-full chart">
-        <%= column_chart @countries_statistics[:monero_by_country],
-                         title: t('.monero_by_country_title') %>
-      </figure>
+        <%= render 'charts/bars',
+                   data: @countries_statistics[:monero_by_country],
+                   title: t('.monero_by_country_title'),
+                   icon: :country,
+                   url: ->(country) { maps_path(country: country, coins: ['monero']) },
+                   collapse_below: 3 %>
 
-      <div class="flex flex-col lg:flex-row items-center gap-5">
-        <figure class="w-full flex-1 chart">
-          <%= line_chart @countries_statistics[:monero_in_france_by_week],
-                         title: t('.monero_france_by_week_title') %>
-        </figure>
+        <%= render 'charts/bars',
+                   data: @countries_statistics[:june_by_country],
+                   title: t('.june_by_country_title'),
+                   icon: :country,
+                   url: ->(country) { maps_path(country: country, coins: ['june']) } %>
 
-        <figure class="w-full flex-1 chart">
-          <%= column_chart @countries_statistics[:june_by_country],
-                           title: t('.june_by_country_title') %>
-        </figure>
-      </div>
+        <%= render 'charts/bars',
+                   data: @countries_statistics[:by_countries],
+                   title: t('.merchants_west_european_title'),
+                   icon: :country,
+                   url: ->(country) { maps_path(country: country) } %>
 
-      <div class="flex flex-col lg:flex-row items-center gap-5">
-        <figure class="w-full chart">
-          <%= column_chart @countries_statistics[:by_countries],
-                           title: t('.merchants_west_european_title') %>
-        </figure>
+        <%= render 'charts/columns',
+                   data: @directories_statistics[:by_day],
+                   title: t('.new_directories_title') %>
 
-        <figure class="w-full chart">
-          <%= line_chart @directories_statistics[:by_day],
-                         title: t('.new_directories_title') %>
-        </figure>
-      </div>
+        <div class="col-span-full">
+          <%= render 'charts/bars',
+                     data: @categories_statistics[:by_main_categories],
+                     title: t('.merchants_by_categories_title'),
+                     icon: :category,
+                     url: ->(category) { maps_path(category: category) } %>
+        </div>
 
-      <div class="flex flex-col lg:flex-row items-center gap-5">
-        <figure class="w-full flex-1 chart">
-          <%= column_chart @categories_statistics[:by_main_categories],
-                           title: t('.merchants_by_categories_title') %>
-        </figure>
-      </div>
+        <%= render 'charts/bars',
+                   data: @coins_statistics[:by_coins],
+                   title: t('.merchants_and_coins_title'),
+                   icon: :coin,
+                   url: ->(coin) { map_path_for_coin(coin) } %>
 
-      <div class="flex flex-col lg:flex-row items-center gap-5">
-        <figure class="w-full flex-1 chart">
-          <%= pie_chart @coins_statistics[:by_coins],
-                        title: t('.merchants_and_coins_title') %>
-        </figure>
-
-        <figure class="w-full flex-1 chart">
-          <%= pie_chart @coins_statistics[:france_coins],
-                        title: t('.merchants_and_coins_in_france_title') %>
-        </figure>
+        <%= render 'charts/bars',
+                   data: @coins_statistics[:france_coins],
+                   title: t('.merchants_and_coins_in_france_title'),
+                   icon: :coin,
+                   url: ->(coin) { maps_path(country: 'FR', coins: [coin]) } %>
       </div>
     </div>
 

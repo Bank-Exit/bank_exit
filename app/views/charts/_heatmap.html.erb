@@ -1,0 +1,50 @@
+<%# locals: (data:, title:, icon: nil, url: nil) %>
+
+<%# `icon` and `url` are described in `charts/label`. %>
+
+<% heatmap = Charts::Heatmap.new(data) %>
+
+<%= render layout: 'charts/figure', locals: { title: title, empty: heatmap.empty? } do %>
+  <div
+    class="relative overflow-x-auto overflow-y-hidden"
+    role="region"
+    aria-label="<%= title %>"
+    tabindex="0"
+  >
+    <table class="chart-heatmap">
+      <thead>
+        <tr>
+          <td></td>
+
+          <% heatmap.columns.each do |column| %>
+            <th scope="col"><span><%= column %></span></th>
+          <% end %>
+        </tr>
+      </thead>
+
+      <tbody>
+        <% heatmap.rows.each do |row| %>
+          <tr>
+            <th scope="row">
+              <%= render 'charts/label',
+                         text: row.label,
+                         key: row.key,
+                         icon: icon,
+                         url: url %>
+            </th>
+
+            <% row.cells.each do |cell| %>
+              <% if cell.value.zero? %>
+                <td><span class="sr-only">0</span></td>
+              <% else %>
+                <td class="chart-cell" style="--ratio: <%= cell.ratio %>">
+                  <%= number_with_delimiter(cell.value) %>
+                </td>
+              <% end %>
+            <% end %>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>

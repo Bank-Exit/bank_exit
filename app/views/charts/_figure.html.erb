@@ -1,0 +1,11 @@
+<%# locals: (title:, empty: false) %>
+
+<figure class="chart">
+  <figcaption class="chart-title"><%= title %></figcaption>
+
+  <% if empty %>
+    <p class="text-center text-sm"><%= t('charts.no_data') %></p>
+  <% else %>
+    <%= yield %>
+  <% end %>
+</figure>

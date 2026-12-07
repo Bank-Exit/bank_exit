@@ -130,44 +130,59 @@ dated_i18n = t('statistics.statistics_numbers.dated', date: today_i18n) %>
   </div>
 </div>
 
-<div class="grid xl:grid-cols-2 gap-3">
-  <figure class="chart">
-    <%= line_chart @merchants_statistics[:merchants_west_europe_and_days], title: t('statistics.show.new_merchants_west_europe_title') %>
-  </figure>
+<div class="charts">
+  <%= render 'charts/heatmap',
+             data: @merchants_statistics[:merchants_west_europe_and_days],
+             title: t('statistics.show.new_merchants_west_europe_title'),
+             icon: :country,
+             url: ->(country) { maps_path(country: country) } %>
 
-  <figure class="chart">
-    <%= line_chart @merchants_statistics[:merchants_north_america_and_days], title: t('statistics.show.new_merchants_north_america_oceania_title') %>
-  </figure>
+  <%= render 'charts/heatmap',
+             data: @merchants_statistics[:merchants_north_america_and_days],
+             title: t('statistics.show.new_merchants_north_america_oceania_title'),
+             icon: :country,
+             url: ->(country) { maps_path(country: country) } %>
 
-  <figure class="chart">
-    <%= line_chart @merchants_statistics[:merchants_south_america_and_days], title: t('statistics.show.new_merchants_south_america_title') %>
-  </figure>
+  <%= render 'charts/heatmap',
+             data: @merchants_statistics[:merchants_south_america_and_days],
+             title: t('statistics.show.new_merchants_south_america_title'),
+             icon: :country,
+             url: ->(country) { maps_path(country: country) } %>
 
-  <figure class="chart">
-    <%= line_chart @merchants_statistics[:two_weeks_range], title: 'Nouveaux commerçants référencés' %>
-  </figure>
+  <%= render 'charts/columns',
+             data: @merchants_statistics[:two_weeks_range],
+             title: 'Nouveaux commerçants référencés' %>
 
-  <figure class="chart">
-    <%= line_chart @countries_statistics[:monero_in_france_by_week], title: 'Commerçants Monero 🇫🇷 référencés par semaine' %>
-  </figure>
+  <%= render 'charts/bars',
+             data: @countries_statistics[:monero_by_country],
+             title: "Commerçants Monero par pays",
+             icon: :country,
+             url: ->(country) { maps_path(country: country, coins: ['monero']) },
+             collapse_below: 3 %>
 
-  <figure class="chart">
-    <%= column_chart @countries_statistics[:monero_by_country], title: "Commerçants Monero par pays (minimum 3)" %>
-  </figure>
+  <%= render 'charts/bars',
+             data: @countries_statistics[:june_by_country],
+             title: "Commerçants June par pays",
+             icon: :country,
+             url: ->(country) { maps_path(country: country, coins: ['june']) } %>
 
-  <figure class="chart">
-    <%= column_chart @countries_statistics[:june_by_country], title: "Commerçants June par pays" %>
-  </figure>
+  <%= render 'charts/bars',
+             data: @countries_statistics[:by_countries],
+             title: "Commerçants en Europe de l'Ouest",
+             icon: :country,
+             url: ->(country) { maps_path(country: country) } %>
 
-  <figure class="chart">
-    <%= column_chart @countries_statistics[:by_countries], title: "Commerçants en Europe de l'Ouest" %>
-  </figure>
+  <%= render 'charts/bars',
+             data: @categories_statistics[:by_main_categories],
+             title: 'Commerçants par catégories essentielles',
+             icon: :category,
+             url: ->(category) { maps_path(category: category) } %>
 
-  <figure class="chart">
-    <%= column_chart @categories_statistics[:by_main_categories], title: 'Commerçants par catégories essentielles' %>
-  </figure>
-
-  <figure class="chart">
-    <%= pie_chart @coins_statistics[:by_coins], title: 'Commerçants et monnaies acceptées' %>
-  </figure>
+  <div class="col-span-full">
+    <%= render 'charts/bars',
+               data: @coins_statistics[:by_coins],
+               title: 'Commerçants et monnaies acceptées',
+               icon: :coin,
+               url: ->(coin) { map_path_for_coin(coin) } %>
+  </div>
 </div>

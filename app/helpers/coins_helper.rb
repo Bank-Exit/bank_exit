@@ -21,6 +21,16 @@ module CoinsHelper
     end
   end
 
+  # Map filtered by one of the `Merchant#coins`. Lightning has no filter of its
+  # own on the map: it is included in the Bitcoin one, unless `onchain_only`.
+  def map_path_for_coin(coin)
+    case coin.to_s
+    when 'bitcoin' then maps_path(coins: ['bitcoin'], onchain_only: '1')
+    when 'lightning', 'lightning_contactless' then maps_path(coins: ['bitcoin'])
+    else maps_path(coins: [coin])
+    end
+  end
+
   # @param html_options [Hash] extra HTML attributes, `class:` is merged
   def group_coins_list(coins, with_logo: true, size: 'w-12', **html_options, &)
     items = coins.map do |coin|

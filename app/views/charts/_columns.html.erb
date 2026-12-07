@@ -1,0 +1,31 @@
+<%# locals: (data:, title:) %>
+
+<% series = Charts::Series.new(data) %>
+
+<%= render layout: 'charts/figure', locals: { title: title, empty: series.empty? } do %>
+  <ol class="chart-columns">
+    <% series.points.each_with_index do |point, index| %>
+      <% value = number_with_delimiter(point.value) %>
+      <% first_half = index < series.points.size / 2 %>
+
+      <%# Tooltips open towards the center, not to overflow the page. %>
+      <li
+        class="tooltip <%= first_half ? 'tooltip-right' : 'tooltip-left' %>"
+        data-tip="<%= point.label %> : <%= value %>"
+        style="--ratio: <%= point.ratio %>"
+      >
+        <span class="sr-only"><%= point.label %> :</span>
+
+        <span class="<%= class_names('chart-column', 'chart-column-empty': point.value.zero?) %>">
+          <%= value %>
+        </span>
+      </li>
+    <% end %>
+  </ol>
+
+  <div class="chart-ticks" aria-hidden="true">
+    <% series.ticks.each do |tick| %>
+      <span style="flex-grow: <%= tick.size %>"><%= tick.label %></span>
+    <% end %>
+  </div>
+<% end %>
