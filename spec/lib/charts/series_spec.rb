@@ -16,6 +16,24 @@ RSpec.describe Charts::Series do
     end
   end
 
+  describe '#zero?' do
+    subject { series.zero? }
+
+    it { is_expected.to be false }
+
+    context 'with zeros only' do
+      let(:data) { [['Bar', 0], ['Cafe', 0]] }
+
+      it { is_expected.to be true }
+    end
+
+    context 'without data' do
+      let(:data) { [] }
+
+      it { is_expected.to be true }
+    end
+  end
+
   describe '#points' do
     subject { series.points.map { |point| point.to_h.values } }
 

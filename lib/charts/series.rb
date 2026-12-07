@@ -17,6 +17,12 @@ module Charts
 
     delegate :empty?, to: :@data
 
+    # Whether there is nothing to show by day, as the days without any record
+    # are filled with zeros. Also true without data.
+    def zero?
+      @data.all? { |_, value| value.zero? }
+    end
+
     def points
       @points ||= @data.map do |label, value, key|
         Point.new(label: label, value: value, ratio: ratio(value), key: key)

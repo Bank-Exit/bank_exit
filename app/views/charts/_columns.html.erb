@@ -2,7 +2,7 @@
 
 <% series = Charts::Series.new(data) %>
 
-<%= render layout: 'charts/figure', locals: { title: title, empty: series.empty? } do %>
+<%= render layout: 'charts/figure', locals: { title: title, empty: series.zero? } do %>
   <ol class="chart-columns">
     <% series.points.each_with_index do |point, index| %>
       <% value = number_with_delimiter(point.value) %>
