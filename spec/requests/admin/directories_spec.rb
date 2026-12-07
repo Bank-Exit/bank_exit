@@ -19,6 +19,35 @@ RSpec.describe 'Admin::Directories' do
     end
   end
 
+  describe 'GET /admin/directories?query=' do
+    subject(:action) { get '/en/admin/directories', params: { query: query } }
+
+    include_context 'with user role', :super_admin
+
+    let(:parsed_body) { response.parsed_body.text.squish }
+
+    before do
+      create :directory, name_en: 'Local grocery'
+      create :directory, name_en: 'Italian restaurant'
+
+      action
+    end
+
+    context 'when `query` matches a directory' do
+      let(:query) { 'grocery' }
+
+      it { expect(parsed_body).to include 'Local grocery' }
+      it { expect(parsed_body).not_to include 'Italian restaurant' }
+    end
+
+    context 'when `query` is blank' do
+      let(:query) { '' }
+
+      it { expect(parsed_body).to include 'Local grocery' }
+      it { expect(parsed_body).to include 'Italian restaurant' }
+    end
+  end
+
   describe 'GET /admin/directories/new' do
     subject { get '/admin/directories/new' }
 

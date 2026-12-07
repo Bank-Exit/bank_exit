@@ -16,7 +16,7 @@ module Admin
       authorize!
 
       directories = Directory.includes(:address, :coin_wallets, :contact_ways, :logo_attachment).by_position
-      directories = directories.by_query(query) if query
+      directories = directories.mobility_search(query) if query.present?
       @directories = DirectoryDecorator.wrap(directories)
     end
 
