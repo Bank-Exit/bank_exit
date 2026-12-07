@@ -3,7 +3,6 @@ source 'https://rubygems.org'
 gem 'rails', '~> 8.1.0'
 
 # Assets and frontend
-gem 'chartkick'
 gem 'importmap-rails'
 gem 'inline_svg'
 gem 'lucide-rails'

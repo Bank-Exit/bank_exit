@@ -116,7 +116,6 @@ GEM
     bundler-audit (0.9.3)
       bundler (>= 1.2.0)
       thor (~> 1.0)
-    chartkick (5.3.1)
     childprocess (5.1.0)
       logger (~> 1.5)
     chunky_png (1.4.0)
@@ -631,7 +630,6 @@ DEPENDENCIES
   breadcrumbs_on_rails
   bullet
   bundler-audit
-  chartkick
   chusaku
   commonmarker
   country_select
