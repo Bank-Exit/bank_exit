@@ -63,15 +63,14 @@ it:
 
   opening_hours:
     by_appointment: Su appuntamento
+    closed: Chiuso
 
   x_results:
     zero: "0 risultato"
     one: "1 risultato"
     other: "%{formatted_count} risultati"
 
-  from: da
   to: a
-  and: e
   by: da
   or: o
 

@@ -19,6 +19,13 @@ const UNCLUSTERED_ZOOM = 14;
 // `UNCLUSTERED_ZOOM`: they share the same place and would otherwise stack.
 const SAME_PLACE_RADIUS = 1;
 
+// Largest width of the popup, in pixels.
+const POPUP_MAX_WIDTH = 320;
+
+// Space kept around the popup, in pixels. The vertical one includes the pin
+// and the tip of the popup.
+const POPUP_MARGIN = { x: 24, y: 90 };
+
 // Base of the map controllers. Its methods are shared with the subclasses.
 export default class MapBaseController extends Controller {
   static targets = ["loader"];
@@ -178,10 +185,25 @@ export default class MapBaseController extends Controller {
     if (response.ok && this.popupMerchant === merchant) {
       const body = await response.html;
 
+      Object.assign(this.popup.options, this.#popupSize());
+
       this.popup
         .setLatLng(sourceTarget.getLatLng())
         .setContent(body)
         .openOn(this.map);
     }
+  }
+
+  // Fits the popup in the map, whose size may have changed since the last
+  // popup. Leaflet makes the content scroll above `maxHeight`.
+  #popupSize() {
+    const { x, y } = this.map.getSize();
+    const width = Math.min(POPUP_MAX_WIDTH, x - POPUP_MARGIN.x);
+
+    return {
+      minWidth: width,
+      maxWidth: width,
+      maxHeight: y - POPUP_MARGIN.y,
+    };
   }
 }

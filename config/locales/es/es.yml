@@ -63,15 +63,14 @@ es:
 
   opening_hours:
     by_appointment: Con cita previa
+    closed: Cerrado
 
   x_results:
     zero: "0 resultado"
     one: "1 resultado"
     other: "%{formatted_count} resultados"
 
-  from: de
   to: para
-  and: y
   by: por
   or: o
 

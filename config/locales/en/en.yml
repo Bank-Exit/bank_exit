@@ -63,15 +63,14 @@ en:
 
   opening_hours:
     by_appointment: By appointment
+    closed: Closed
 
   x_results:
     zero: "0 result"
     one: "1 result"
     other: "%{formatted_count} results"
 
-  from: from
   to: to
-  and: and
   by: by
   or: or
 

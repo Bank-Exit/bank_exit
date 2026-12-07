@@ -13,49 +13,37 @@ RSpec.describe OpeningHoursParser do
     context 'when by_appointment' do
       let(:opening_hours) { '"by appointment"' }
 
-      it { is_expected.to eq ['By appointment'] }
+      it { is_expected.to eq [['By appointment', []]] }
     end
 
     context 'with multiples rules' do
       let(:opening_hours) { 'Mo-Fr 07:00-21:30; Sa-Su 09:00-22:00' }
 
-      it { is_expected.to eq ['monday to friday from 07:00 to 21:30', 'saturday to sunday from 09:00 to 22:00'] }
-    end
-
-    context 'with one uniq rule' do
-      let(:opening_hours) { 'Su-Tu 12:00-17:00' }
-
-      it { is_expected.to eq ['sunday to tuesday from 12:00 to 17:00'] }
+      it { is_expected.to eq [['Monday – friday', ['07:00 – 21:30']], ['Saturday – sunday', ['09:00 – 22:00']]] }
     end
 
     context 'with one day' do
       let(:opening_hours) { 'Tu 12:00-17:00' }
 
-      it { is_expected.to eq ['tuesday from 12:00 to 17:00'] }
+      it { is_expected.to eq [['Tuesday', ['12:00 – 17:00']]] }
     end
 
     context 'with multiple hours range' do
-      let(:opening_hours) { 'Mo-We 10:30-23:59; Th-Fr 00:00-01:00, 10:30-23:59; Sa 00:00-01:00' }
+      let(:opening_hours) { 'Th-Fr 00:00-01:00, 10:30-23:59; Sa 00:00-01:00' }
 
-      it { is_expected.to eq ['monday to wednesday from 10:30 to 23:59', 'thursday to friday from 00:00 to 01:00 and 10:30 to 23:59', 'saturday from 00:00 to 01:00'] }
+      it { is_expected.to eq [['Thursday – friday', ['00:00 – 01:00', '10:30 – 23:59']], ['Saturday', ['00:00 – 01:00']]] }
     end
 
-    context 'with two hours range' do
+    context 'with public holidays' do
       let(:opening_hours) { 'PH,Mo-Fr 10:00-14:00,15:00-19:00; PH off' }
 
-      it { is_expected.to eq ['monday to friday from 10:00 to 14:00 and 15:00 to 19:00'] }
+      it { is_expected.to eq [['Monday – friday', ['10:00 – 14:00', '15:00 – 19:00']]] }
     end
 
-    context 'when data is not properly specified' do
-      let(:opening_hours) { 'Mo,Th 10:00-18:00; Tu-Sa 10:00-14:00' }
+    context 'with a list of days and a closed day' do
+      let(:opening_hours) { 'Mo,Th 10:00-18:00; Su off' }
 
-      it { is_expected.to eq [opening_hours] }
-    end
-
-    context 'when data does not contains days or hours' do
-      let(:opening_hours) { '24/7' }
-
-      it { is_expected.to eq [opening_hours] }
+      it { is_expected.to eq [['Monday, thursday', ['10:00 – 18:00']], ['Sunday', ['Closed']]] }
     end
   end
 
@@ -69,49 +57,59 @@ RSpec.describe OpeningHoursParser do
     context 'when by_appointment' do
       let(:opening_hours) { '"by appointment"' }
 
-      it { is_expected.to eq ['Sur rendez-vous'] }
+      it { is_expected.to eq [['Sur rendez-vous', []]] }
     end
 
     context 'with multiples rules' do
       let(:opening_hours) { 'Mo-Fr 07:00-21:30; Sa-Su 09:00-22:00' }
 
-      it { is_expected.to eq ['lundi à vendredi de 07:00 à 21:30', 'samedi à dimanche de 09:00 à 22:00'] }
-    end
-
-    context 'with one uniq rule' do
-      let(:opening_hours) { 'Su-Tu 12:00-17:00' }
-
-      it { is_expected.to eq ['dimanche à mardi de 12:00 à 17:00'] }
+      it { is_expected.to eq [['Lundi – vendredi', ['07:00 – 21:30']], ['Samedi – dimanche', ['09:00 – 22:00']]] }
     end
 
     context 'with one day' do
       let(:opening_hours) { 'Tu 12:00-17:00' }
 
-      it { is_expected.to eq ['mardi de 12:00 à 17:00'] }
+      it { is_expected.to eq [['Mardi', ['12:00 – 17:00']]] }
     end
 
     context 'with multiple hours range' do
-      let(:opening_hours) { 'Mo-We 10:30-23:59; Th-Fr 00:00-01:00, 10:30-23:59; Sa 00:00-01:00' }
+      let(:opening_hours) { 'Th-Fr 00:00-01:00, 10:30-23:59; Sa 00:00-01:00' }
 
-      it { is_expected.to eq ['lundi à mercredi de 10:30 à 23:59', 'jeudi à vendredi de 00:00 à 01:00 et 10:30 à 23:59', 'samedi de 00:00 à 01:00'] }
+      it { is_expected.to eq [['Jeudi – vendredi', ['00:00 – 01:00', '10:30 – 23:59']], ['Samedi', ['00:00 – 01:00']]] }
     end
 
-    context 'with two hours range' do
+    context 'with public holidays' do
       let(:opening_hours) { 'PH,Mo-Fr 10:00-14:00,15:00-19:00; PH off' }
 
-      it { is_expected.to eq ['lundi à vendredi de 10:00 à 14:00 et 15:00 à 19:00'] }
+      it { is_expected.to eq [['Lundi – vendredi', ['10:00 – 14:00', '15:00 – 19:00']]] }
     end
 
-    context 'when data is not properly specified' do
-      let(:opening_hours) { 'Mo,Th 10:00-18:00; Tu-Sa 10:00-14:00' }
+    context 'with a list of days and a closed day' do
+      let(:opening_hours) { 'Mo,Th 10:00-18:00; Su off' }
 
-      it { is_expected.to eq [opening_hours] }
+      it { is_expected.to eq [['Lundi, jeudi', ['10:00 – 18:00']], ['Dimanche', ['Fermé']]] }
+    end
+  end
+
+  describe 'with unsupported rules' do
+    ['24/7', 'Mo-Fr', 'Mo-Fr 10:00+', 'Foo 10:00-12:00', 'Mo 10:00-12:00, Tu 14:00-18:00'].each do |value|
+      context "when #{value}" do
+        let(:opening_hours) { value }
+
+        it { is_expected.to eq [[value, []]] }
+      end
     end
 
-    context 'when data does not contains days or hours' do
-      let(:opening_hours) { '24/7' }
+    context 'when only one rule is unsupported' do
+      let(:opening_hours) { 'Mo 10:00-12:00; Tu 10:00+' }
 
-      it { is_expected.to eq [opening_hours] }
+      around do |example|
+        I18n.with_locale(:en) do
+          example.run
+        end
+      end
+
+      it { is_expected.to eq [['Monday', ['10:00 – 12:00']], ['Tu 10:00+', []]] }
     end
   end
 end

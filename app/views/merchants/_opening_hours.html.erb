@@ -1,0 +1,17 @@
+<%# locals: (merchant:) %>
+
+<dl class="min-w-0 space-y-1 text-start">
+  <% merchant.opening_hours_schedule.each do |day, hours| %>
+    <div class="flex justify-between gap-3">
+      <dt class="min-w-0 wrap-anywhere"><%= day %></dt>
+
+      <% if hours.any? %>
+        <dd class="shrink-0 text-right font-medium tabular-nums whitespace-nowrap">
+          <% hours.each do |range| %>
+            <div><%= range %></div>
+          <% end %>
+        </dd>
+      <% end %>
+    </div>
+  <% end %>
+</dl>

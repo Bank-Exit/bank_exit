@@ -8,25 +8,14 @@
 
     <div class="alert alert-vertical text-base gap-1">
       <% if merchant.opening_hours.present? %>
-        <% multi_hours = merchant.opening_hours_sentences.count > 1 %>
-        <div class="flex items-center <%= multi_hours ? 'gap-6' : 'gap-2' %>">
+        <div class="flex items-start gap-2">
           <div class="shrink-0">
             <%= lucide_icon 'clock',
                             class: 'w-4',
                             title: Merchant.human_attribute_name(:opening_hours) %>
           </div>
 
-          <% if multi_hours %>
-            <ul class="list-disc">
-              <% merchant.opening_hours_sentences.each do |sentence| %>
-                <li>
-                  <%= sentence %>
-                </li>
-              <% end %>
-            </ul>
-          <% else %>
-            <%= merchant.opening_hours_sentences.first %>
-          <% end %>
+          <%= render 'merchants/opening_hours', merchant: merchant %>
         </div>
       <% end %>
 
