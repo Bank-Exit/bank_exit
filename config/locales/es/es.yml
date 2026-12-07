@@ -64,6 +64,8 @@ es:
   opening_hours:
     by_appointment: Con cita previa
     closed: Cerrado
+    open_now: Abierto ahora
+    open_now_disclaimer: "Información orientativa, calculada según el horario mostrado y la hora local del comercio. Puede que no corresponda, o que ya no corresponda, a la realidad (días festivos, vacaciones, cambios de horario)."
 
   x_results:
     zero: "0 resultado"

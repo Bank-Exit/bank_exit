@@ -1,0 +1,20 @@
+<%# locals: (merchant:) %>
+
+<%# As high as the first line of the opening hours, to be aligned with it. %>
+<div class="mt-0.5 flex h-lh shrink-0 items-center">
+  <div class="relative">
+    <%= lucide_icon "clock",
+          class: "size-4",
+          title: Merchant.human_attribute_name(:opening_hours) %>
+
+    <% if merchant.open_schedule_index %>
+      <div
+        class="absolute -top-1 -right-1 inline-grid *:[grid-area:1/1]"
+        aria-hidden="true"
+      >
+        <div class="status status-success animate-ping motion-reduce:animate-none"></div>
+        <div class="status status-success"></div>
+      </div>
+    <% end %>
+  </div>
+</div>

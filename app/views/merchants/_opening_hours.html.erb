@@ -1,15 +1,73 @@
 <%# locals: (merchant:) %>
 
-<dl class="min-w-0 space-y-1 text-start">
-  <% merchant.opening_hours_schedule.each do |day, hours| %>
-    <div class="flex justify-between gap-3">
-      <dt class="min-w-0 wrap-anywhere"><%= day %></dt>
+<%
+  open_index = merchant.open_schedule_index
+  disclaimer_id = "opening_hours_#{SecureRandom.hex(4)}"
+%>
+
+<dl class="min-w-0 text-start">
+  <% merchant.opening_hours_schedule.each_with_index do |(day, hours), index| %>
+    <% open_now = index == open_index %>
+
+    <%#
+      The tooltip is as wide as the line, to not be cut by the map popup.
+      DaisyUI only shows it on hover and keyboard focus: the `focus-within`
+      classes also show it once the line is tapped.
+    %>
+    <div
+      class="
+        <%= class_names(
+          "flex justify-between gap-3 rounded border px-1.5 py-0.5",
+          if open_now
+            "group tooltip border-success/30 bg-success/5 text-success-strong focus-within:after:opacity-100"
+          else
+            "border-transparent"
+          end
+        ) %>
+      "
+    >
+      <dt class="min-w-0 wrap-anywhere">
+        <%= day %>
+
+        <% if open_now %>
+          <%#
+            The `before` classes extend the touch area to the whole line.
+            Safari only focuses a tapped button when it has a `tabindex`.
+          %>
+          <button
+            type="button"
+            tabindex="0"
+            class="cursor-help align-middle before:absolute before:inset-0"
+            aria-label="<%= t("opening_hours.open_now") %>"
+            aria-describedby="<%= disclaimer_id %>"
+          >
+            <%= lucide_icon "info", class: "size-3 opacity-70" %>
+          </button>
+        <% end %>
+      </dt>
 
       <% if hours.any? %>
-        <dd class="shrink-0 text-right font-medium tabular-nums whitespace-nowrap">
+        <dd
+          class="
+            shrink-0 text-right font-medium tabular-nums whitespace-nowrap
+          "
+        >
           <% hours.each do |range| %>
             <div><%= range %></div>
           <% end %>
+        </dd>
+      <% end %>
+
+      <% if open_now %>
+        <dd
+          id="<%= disclaimer_id %>"
+          class="
+            tooltip-content w-full p-2 text-xs group-focus-within:opacity-100
+          "
+        >
+          <strong><%= t("opening_hours.open_now") %></strong>
+          <br>
+          <%= t("opening_hours.open_now_disclaimer") %>
         </dd>
       <% end %>
     </div>

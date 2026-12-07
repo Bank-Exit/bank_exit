@@ -114,7 +114,7 @@
 
         <% if @merchant.opening_hours.present? %>
           <li class="flex items-start gap-2">
-            <%= lucide_icon "clock", class: "size-4 mt-0.5 shrink-0" %>
+            <%= render "merchants/opening_hours_icon", merchant: @merchant %>
 
             <div class="min-w-0 grow">
               <%= render "merchants/opening_hours", merchant: @merchant %>

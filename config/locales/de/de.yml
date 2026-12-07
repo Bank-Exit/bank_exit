@@ -64,6 +64,8 @@ de:
   opening_hours:
     by_appointment: Nach Vereinbarung
     closed: Geschlossen
+    open_now: Jetzt geöffnet
+    open_now_disclaimer: "Unverbindliche Angabe, berechnet anhand der angezeigten Öffnungszeiten und der Ortszeit des Händlers. Sie entspricht möglicherweise nicht oder nicht mehr der Realität (Feiertage, Urlaub, geänderte Öffnungszeiten)."
 
   x_results:
     zero: "0 Ergebnis"

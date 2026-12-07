@@ -81,6 +81,18 @@ class MerchantDecorator < ProfesionalDecorator
     OpeningHoursPresenter.new(opening_hours).schedule
   end
 
+  # Finds the line of {#opening_hours_schedule} which makes the merchant open
+  # at its own local time. The time zone is deduced from the country: when it
+  # has several ones, they must all give the same line, to never wrongly
+  # display the merchant as open.
+  #
+  # @return [Integer, nil] `nil` when the merchant is closed or unknown
+  def open_schedule_index
+    indexes = local_times.map { OpeningHoursChecker.open_rule_index(opening_hours, it) }.uniq
+
+    indexes.first unless indexes.many?
+  end
+
   def osm_link
     "https://www.openstreetmap.org/#{original_identifier}"
   end
@@ -122,5 +134,18 @@ class MerchantDecorator < ProfesionalDecorator
     identifiers = COIN_IDENTIFIERS.filter_map { |predicate, identifier| identifier if public_send(predicate) }
 
     Coin.where(identifiers, decorate: true)
+  end
+
+  private
+
+  # @return [Array<ActiveSupport::TimeWithZone>] current time in each time
+  #   zone of the country, empty when the country is unknown
+  def local_times
+    now = Time.current
+    time_zones = TZInfo::Country.get(country.to_s.upcase).zone_identifiers
+
+    time_zones.map { now.in_time_zone(it) }
+  rescue TZInfo::InvalidCountryCode
+    []
   end
 end

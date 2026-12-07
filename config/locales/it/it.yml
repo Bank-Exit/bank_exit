@@ -64,6 +64,8 @@ it:
   opening_hours:
     by_appointment: Su appuntamento
     closed: Chiuso
+    open_now: Aperto ora
+    open_now_disclaimer: "Informazione indicativa, calcolata in base agli orari mostrati e all'ora locale dell'esercente. Potrebbe non corrispondere, o non corrispondere più, alla realtà (giorni festivi, ferie, modifiche degli orari)."
 
   x_results:
     zero: "0 risultato"

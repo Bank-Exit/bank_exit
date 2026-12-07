@@ -108,6 +108,41 @@ RSpec.describe MerchantDecorator do
     end
   end
 
+  describe '#open_schedule_index' do
+    subject { decorator.open_schedule_index }
+
+    let(:merchant) { build :merchant, country: country, opening_hours: 'Mo-Su 09:00-18:00' }
+
+    # [UTC time, country, expected]
+    [
+      ['2026-12-07 08:30', 'FR', 0],
+      ['2026-12-07 08:30', 'fr', 0],
+      ['2026-12-07 08:30', 'GB', nil],
+      ['2026-12-07 08:30', 'JP', 0],
+      ['2026-12-07 15:00', 'FR', 0],
+      ['2026-12-07 15:00', 'RE', nil],
+      ['2026-12-07 15:00', 'JP', nil],
+      # Daylight saving time
+      ['2026-12-07 07:30', 'FR', nil],
+      ['2026-07-06 07:30', 'FR', 0],
+      # Open in some of the time zones, then in all of them
+      ['2026-12-07 15:00', 'US', nil],
+      ['2026-12-07 08:30', 'ES', nil],
+      ['2026-12-07 12:00', 'ES', 0],
+      # Unknown countries
+      ['2026-12-07 12:00', nil, nil],
+      ['2026-12-07 12:00', 'France', nil]
+    ].each do |time, country_code, expected|
+      context "when country is #{country_code.inspect} on #{time} UTC" do
+        let(:country) { country_code }
+
+        before { travel_to Time.find_zone!('UTC').parse(time) }
+
+        it { is_expected.to eq expected }
+      end
+    end
+  end
+
   describe '#might_be_outdated?' do
     subject { decorator.might_be_outdated? }
 

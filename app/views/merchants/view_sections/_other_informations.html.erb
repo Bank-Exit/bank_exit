@@ -9,12 +9,7 @@
     <div class="alert alert-vertical text-base gap-1">
       <% if merchant.opening_hours.present? %>
         <div class="flex items-start gap-2">
-          <div class="shrink-0">
-            <%= lucide_icon 'clock',
-                            class: 'w-4',
-                            title: Merchant.human_attribute_name(:opening_hours) %>
-          </div>
-
+          <%= render 'merchants/opening_hours_icon', merchant: merchant %>
           <%= render 'merchants/opening_hours', merchant: merchant %>
         </div>
       <% end %>

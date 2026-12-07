@@ -1,0 +1,97 @@
+# Finds the rule which makes a place open at a given time, from its opening
+# hours in the OpenStreetMap format parsed by {OpeningHoursParser}.
+#
+#   opening_hours = 'Mo-Fr 10:00-18:00; Sa 10:00-12:00'
+#
+#   OpeningHoursChecker.open_rule_index(opening_hours, Time.new(2026, 12, 12, 11, 0))
+#   # => 1
+#   OpeningHoursChecker.open_rule_index(opening_hours, Time.new(2026, 12, 12, 13, 0))
+#   # => nil
+#
+# The time must be local to the place: only its week day, hour and minute are
+# used. Public holidays are ignored.
+#
+# A place is never considered open from an unsupported rule. When the days of
+# this rule are known (e.g. `Sa "by appointment"`), the other days are still
+# checked. Otherwise (e.g. `Dec off`), it could apply to any day, so the place
+# is never considered open.
+class OpeningHoursChecker
+  DAYS = %w[Mo Tu We Th Fr Sa Su].freeze
+  MINUTES_PER_DAY = 24 * 60
+  ALWAYS_OPEN = '24/7'.freeze
+
+  # Days followed by unsupported hours and/or a comment only,
+  # e.g. `Sa "by appointment"` or `Sa, Su 10:00+`.
+  DAY_RANGE = /(?:#{DAYS.join('|')})(?:-(?:#{DAYS.join('|')}))?/
+  UNSUPPORTED_RULE = /\A(?<days>#{DAY_RANGE}(?:, #{DAY_RANGE})*) [\d:+\-, ]*(?:"[^"]*")?\z/
+  private_constant :DAYS, :MINUTES_PER_DAY, :ALWAYS_OPEN, :DAY_RANGE, :UNSUPPORTED_RULE
+
+  # @param opening_hours [String, nil] the raw OpenStreetMap value
+  # @param local_time [Time] current time at the place
+  # @return [Integer, nil] index of the rule in the result of
+  #   {OpeningHoursParser.call}, `nil` when the place is closed or unknown
+  def self.open_rule_index(opening_hours, local_time)
+    new(opening_hours, local_time).open_rule_index
+  end
+
+  def initialize(opening_hours, local_time)
+    @rules = OpeningHoursParser.call(opening_hours)
+    @day = (local_time.wday - 1) % DAYS.size
+    @minutes = (local_time.hour * 60) + local_time.min
+  end
+
+  def open_rule_index
+    return 0 if rules.map(&:raw) == [ALWAYS_OPEN]
+    return unless rules.all? { days_of(it).any? }
+
+    # The hours of the day before can end after midnight.
+    find_index(day, minutes) ||
+      find_index((day - 1) % DAYS.size, minutes + MINUTES_PER_DAY)
+  end
+
+  private
+
+  attr_reader :rules, :day, :minutes
+
+  # @param minutes [Integer] minutes since the beginning of the given day
+  def find_index(day, minutes)
+    # On OpenStreetMap, the last rule of a day overrides the previous ones.
+    index = rules.rindex { |rule| applies_on?(rule, day) }
+
+    index if index && open_at?(rules[index], minutes)
+  end
+
+  def open_at?(rule, minutes)
+    rule.hours.any? do |range|
+      opening, closing = range.map { to_minutes(it) }
+      closing += MINUTES_PER_DAY if closing <= opening
+
+      minutes >= opening && minutes < closing
+    end
+  end
+
+  # @return [Array<Array<String>>] see {OpeningHoursParser::Rule}, empty when
+  #   the days of an unsupported rule are unknown
+  def days_of(rule)
+    return rule.days if rule.supported?
+
+    days = rule.raw[UNSUPPORTED_RULE, :days].to_s
+
+    days.split(', ').map { it.split('-') }
+  end
+
+  def applies_on?(rule, day)
+    days_of(rule).any? do |range|
+      first, last = range.values_at(0, -1).map { DAYS.index(it) }
+
+      # The modulo handles the ranges over two weeks, e.g. "Sa-Mo".
+      (day - first) % DAYS.size <= (last - first) % DAYS.size
+    end
+  end
+
+  def to_minutes(hour)
+    hours, minutes = hour.split(':').map(&:to_i)
+
+    (hours * 60) + minutes
+  end
+end

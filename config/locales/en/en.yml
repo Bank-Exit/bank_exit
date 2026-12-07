@@ -64,6 +64,8 @@ en:
   opening_hours:
     by_appointment: By appointment
     closed: Closed
+    open_now: Open now
+    open_now_disclaimer: "For information only, based on the opening hours shown and the local time of the merchant. It may not, or no longer, reflect reality (public holidays, vacations, changed opening hours)."
 
   x_results:
     zero: "0 result"
