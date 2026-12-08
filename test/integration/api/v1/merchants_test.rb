@@ -82,6 +82,27 @@ module API
         assert_includes json['links'], 'self'
       end
 
+      test 'show should only include the filled social contacts' do
+        contacts = { 'signal' => '+33612345678', 'odysee' => 'https://odysee.com/@foobar' }
+        @merchant.update!(contacts.transform_keys { "contact_#{it}" })
+
+        api_get @show_path
+
+        assert_api_conform status: 200
+        assert_equal contacts, json.dig('data', 'attributes', 'social_contacts')
+      end
+
+      test 'show should accept a merchant without optional values' do
+        @merchant.update!(
+          name: nil, category: nil, house_number: nil, street: nil,
+          postcode: nil, city: nil, country: nil
+        )
+
+        api_get @show_path
+
+        assert_api_conform status: 200
+      end
+
       test 'show should include the comments when with_comments is true' do
         FactoryBot.create(:comment, commentable: @merchant)
 

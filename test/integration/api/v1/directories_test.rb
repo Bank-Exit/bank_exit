@@ -55,6 +55,8 @@ module API
 
       test 'show should return the directory' do
         FactoryBot.create(:coin_wallet, :bitcoin, walletable: @directory)
+        FactoryBot.create(:contact_way, :email, value: 'foo@bar.baz', contactable: @directory)
+        FactoryBot.create(:delivery_zone, :country_japan, deliverable: @directory)
 
         api_get @show_path
 
@@ -62,6 +64,8 @@ module API
         assert_equal @directory.id, json.dig('data', 'id')
         assert_equal @directory.id, json.dig('data', 'attributes', 'id')
         assert_equal %w[bitcoin], json.dig('data', 'attributes', 'coins').pluck('name')
+        assert_equal %w[email], json.dig('data', 'attributes', 'contacts').pluck('name')
+        assert_equal %w[country], json.dig('data', 'attributes', 'delivery_zones').pluck('name')
         assert_not_includes json.dig('data', 'attributes'), 'comments'
         assert_includes json['links'], 'self'
       end

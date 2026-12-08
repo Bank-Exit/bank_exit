@@ -38,6 +38,12 @@ components:
           type: string
           enum: [monero, bitcoin, june, silver, gold]
       description: Filters results by coins
+    category:
+      name: category
+      in: query
+      schema:
+        type: string
+      description: Filters results by category
     with_comments:
       name: with_comments
       in: query
@@ -140,22 +146,46 @@ components:
           format: uri
           description: Missing on the last page
           example: http://example.com/en/api/v1/merchants?page=3
+    resource_links:
+      type: object
+      required: [self]
+      properties:
+        self:
+          type: string
+          format: uri
+          example: http://example.com/en/api/v1/merchants/1234567890
+    comment:
+      type: object
+      required: [content, language, rating]
+      properties:
+        content:
+          type: string
+          example: Clear and well-structured content, easy to understand.
+        language:
+          type: string
+          example: en
+        rating:
+          type: integer
+          minimum: 0
+          maximum: 5
+          example: 5
     merchant:
       type: object
-      required:
-      - id
-      - type
-      - attributes
+      required: [id, type, attributes]
       properties:
         id:
           type: string
           example: '1234567890'
         type:
           type: string
-          example: merchants
+          enum: [merchants]
         attributes:
           type: object
-          required: [id, name, coins, address, social_contacts]
+          required: [
+            id, name, description, category, coins, ask_kyc, opening_hours,
+            website, email, phone, merchant_url, last_survey_on, address,
+            social_contacts
+          ]
           properties:
             id:
               type: string
@@ -168,23 +198,6 @@ components:
               type: string
               nullable: true
               example: A nice café located downtown.
-            email:
-              type: string
-              nullable: true
-              example: contact@examplemerchant.com
-            phone:
-              type: string
-              nullable: true
-              example: "+1 234 567 890"
-            website:
-              type: string
-              nullable: true
-              format: uri
-              example: https://www.examplemerchant.com
-            merchant_url:
-              type: string
-              format: uri
-              example: http://example.com/en/merchants/1234567890-example-merchant
             category:
               type: string
               nullable: true
@@ -193,42 +206,60 @@ components:
               type: array
               items:
                 type: string
-                example:
-                - monero
-                - bitcoin
-                - lightning
-            banner_url:
-              type: string
-              format: uri
-              example: http://example.com/rails/active_storage/blobs/redirect/abc123/banner.png
-            logo_url:
-              type: string
-              format: uri
-              example: http://example.com/rails/active_storage/blobs/redirect/abc123/logo.png
+                enum: [bitcoin, lightning, lightning_contactless, monero, june, silver, gold]
+              example: [monero, bitcoin, lightning]
             ask_kyc:
               type: boolean
               nullable: true
               example: false
+            opening_hours:
+              type: string
+              nullable: true
+              example: Mo-Fr 08:00-18:00; Sa-Su 09:00-16:00
+            website:
+              type: string
+              nullable: true
+              format: uri
+              example: https://www.examplemerchant.com
+            email:
+              type: string
+              nullable: true
+              example: contact@examplemerchant.com
+            phone:
+              type: string
+              nullable: true
+              example: "+1 234 567 890"
+            merchant_url:
+              type: string
+              format: uri
+              example: http://example.com/en/merchants/1234567890-example-merchant
             last_survey_on:
               type: string
               pattern: '^(\d{4}-\d{2}-\d{2})?$'
               description: ISO 8601 date, empty when the merchant was never surveyed
               example: '2025-10-01'
-            opening_hours:
+            logo_url:
               type: string
-              nullable: true
-              example: Mo-Fr 08:00-18:00; Sa-Su 09:00-16:00
+              format: uri
+              description: Missing without logo
+              example: http://example.com/rails/active_storage/blobs/redirect/abc123/logo.png
+            banner_url:
+              type: string
+              format: uri
+              description: Missing without banner
+              example: http://example.com/rails/active_storage/blobs/redirect/abc123/banner.png
             address:
               type: object
+              required: [house_number, street, postcode, city, country]
               properties:
-                street:
-                  type: string
-                  nullable: true
-                  example: Main Street
                 house_number:
                   type: string
                   nullable: true
                   example: '42'
+                street:
+                  type: string
+                  nullable: true
+                  example: Main Street
                 postcode:
                   type: string
                   nullable: true
@@ -241,148 +272,95 @@ components:
                   type: string
                   nullable: true
                   example: US
-            comments:
-              type: array
-              items:
-                type: object
-                properties:
-                  content:
-                    type: string
-                    example: Clear and well-structured content, easy to understand.
-                  language:
-                    type: string
-                    example: en
-                  rating:
-                    type: integer
-                    example: 5
             social_contacts:
               type: object
+              description: Only includes the social networks of the merchant
               properties:
-                facebook:
-                  type: string
-                  nullable: true
-                  format: uri
-                  example: https://facebook.com/examplemerchant
-                instagram:
-                  type: string
-                  nullable: true
-                  format: uri
-                  example: https://instagram.com/examplemerchant
-                twitter:
-                  type: string
-                  nullable: true
-                  format: uri
-                  example: https://x.com/examplemerchant
                 session:
                   type: string
-                  nullable: true
-                  format: uri
-                  example: https://session.examplemerchant.com
+                  description: Session ID
+                  example: 05d871fc80ca007eed9b2f4df72853e2a2d5465a92fcb1889fb5c84aa2833b3b40
                 signal:
                   type: string
-                  nullable: true
-                  format: uri
-                  example: https://signal.examplemerchant.com
+                  description: Phone number or username
+                  example: "+33612345678"
                 matrix:
                   type: string
-                  nullable: true
                   format: uri
                   example: https://matrix.to/#/@merchant:example.org
                 jabber:
                   type: string
-                  nullable: true
                   format: uri
                   example: xmpp:merchant@example.org
                 telegram:
                   type: string
-                  nullable: true
                   format: uri
                   example: https://t.me/examplemerchant
+                facebook:
+                  type: string
+                  format: uri
+                  example: https://facebook.com/examplemerchant
+                instagram:
+                  type: string
+                  format: uri
+                  example: https://instagram.com/examplemerchant
+                twitter:
+                  type: string
+                  format: uri
+                  example: https://x.com/examplemerchant
                 youtube:
                   type: string
-                  nullable: true
                   format: uri
                   example: https://youtube.com/c/examplemerchant
                 odysee:
                   type: string
-                  nullable: true
                   format: uri
                   example: https://odysee.com/@examplemerchant
                 crowdbunker:
                   type: string
-                  nullable: true
                   format: uri
                   example: https://crowdbunker.com/@examplemerchant
                 francelibretv:
                   type: string
-                  nullable: true
                   format: uri
                   example: https://francelibre.tv/@examplemerchant
                 tiktok:
                   type: string
-                  nullable: true
                   format: uri
                   example: https://tiktok.com/@examplemerchant
                 linkedin:
                   type: string
-                  nullable: true
                   format: uri
                   example: https://linkedin.com/in/examplemerchant
                 tripadvisor:
                   type: string
-                  nullable: true
                   format: uri
-                  example: https://tripadvisor.com/examplemerchant
+                  example: https://tripadvisor.com/Profile/examplemerchant
                 nostr:
                   type: string
-                  nullable: true
                   format: uri
                   example: https://njump.to/npub1examplemerchant
-    merchant_show_response:
-      type: object
-      required:
-      - data
-      properties:
-        data:
-          "$ref": "#/components/schemas/merchant"
-        links:
-          type: object
-          properties:
-            self:
-              type: string
-              format: uri
-              example: http://example.com/api/v1/merchants/1234567890
-    merchants_index_response:
-      type: object
-      required:
-      - data
-      - meta
-      - links
-      properties:
-        data:
-          type: array
-          items:
-            "$ref": "#/components/schemas/merchant"
-        meta:
-          "$ref": "#/components/schemas/pagination_meta"
-        links:
-          "$ref": "#/components/schemas/pagination_links"
+            comments:
+              type: array
+              description: Only with `with_comments=true`
+              items:
+                "$ref": "#/components/schemas/comment"
     directory:
       type: object
-      required:
-      - id
-      - type
-      - attributes
+      required: [id, type, attributes]
       properties:
         id:
           type: integer
           example: 123
         type:
           type: string
-          example: directories
+          enum: [directories]
         attributes:
           type: object
-          required: [id, name, coins, contacts, delivery_zones]
+          required: [
+            id, name, description, category, directory_url, last_survey_on,
+            coins, contacts, delivery_zones
+          ]
           properties:
             id:
               type: integer
@@ -390,24 +368,13 @@ components:
             name:
               type: string
               example: The Lighthouse Journal
+            description:
+              type: string
+              example: Independent publication sharing solutions for personal and collective emancipation.
             category:
               type: string
               nullable: true
               example: media
-            description:
-              type: string
-              example: 'Independent publication sharing solutions for personal and
-                collective emancipation.
-
-                '
-            banner_url:
-              type: string
-              format: uri
-              example: http://example.com/rails/active_storage/blobs/redirect/abc123/banner.png
-            logo_url:
-              type: string
-              format: uri
-              example: http://example.com/rails/active_storage/blobs/redirect/abc123/logo.png
             directory_url:
               type: string
               format: uri
@@ -416,28 +383,25 @@ components:
               type: string
               format: date-time
               example: '2025-10-03T14:27:39Z'
-            comments:
-              type: array
-              items:
-                type: object
-                properties:
-                  content:
-                    type: string
-                    example: Clear and well-structured content, easy to understand.
-                  language:
-                    type: string
-                    example: en
-                  rating:
-                    type: integer
-                    example: 5
+            logo_url:
+              type: string
+              format: uri
+              description: Missing without logo
+              example: http://example.com/rails/active_storage/blobs/redirect/abc123/logo.png
+            banner_url:
+              type: string
+              format: uri
+              description: Missing without banner
+              example: http://example.com/rails/active_storage/blobs/redirect/abc123/banner.png
             coins:
               type: array
               items:
                 type: object
+                required: [name, public_address]
                 properties:
                   name:
                     type: string
-                    example: bitcoin
+                    enum: [bitcoin, monero, june, lightning]
                   public_address:
                     type: string
                     nullable: true
@@ -446,14 +410,16 @@ components:
               type: array
               items:
                 type: object
+                required: [name, value]
                 properties:
                   name:
                     type: string
-                    example: email
-                    description: any of email, phone, website, twitter, facebook,
-                      instagram, tiktok, youtube, odysee, crowdbunker, francelibretv,
-                      session, signal, telegram, substack, matrix, jabber, linkedin,
-                      tripadvisor, simplex, nostr
+                    enum: [
+                      email, phone, website, twitter, facebook, instagram, tiktok,
+                      youtube, odysee, crowdbunker, francelibretv, session, signal,
+                      telegram, substack, matrix, jabber, linkedin, tripadvisor,
+                      simplex, nostr
+                    ]
                   value:
                     type: string
                     example: contact@example.org
@@ -461,260 +427,189 @@ components:
               type: array
               items:
                 type: object
+                required: [
+                  name, value, city_name, department_code, region_code,
+                  country_code, continent_code
+                ]
                 properties:
                   name:
                     type: string
-                    example: continent
+                    enum: [city, department, region, country, continent, world]
+                    example: country
                   value:
                     type: string
                     nullable: true
-                    example: EU
+                    example: FR
+                  city_name:
+                    type: string
+                    nullable: true
+                    example: null
+                  department_code:
+                    type: string
+                    nullable: true
+                    example: null
+                  region_code:
+                    type: string
+                    nullable: true
+                    example: null
+                  country_code:
+                    type: string
+                    nullable: true
+                    example: FR
                   continent_code:
                     type: string
                     nullable: true
                     example: EU
-                  country_code:
-                    type: string
-                    nullable: true
-                    example:
-                  region_code:
-                    type: string
-                    nullable: true
-                    example:
-                  department_code:
-                    type: string
-                    nullable: true
-                    example:
-                  city_name:
-                    type: string
-                    nullable: true
-                    example:
-    directory_show_response:
+            comments:
+              type: array
+              description: Only with `with_comments=true`
+              items:
+                "$ref": "#/components/schemas/comment"
+    country_statistics:
       type: object
-      required:
-      - data
+      required: [iso, continent, flag, name, count]
       properties:
-        data:
-          "$ref": "#/components/schemas/directory"
-        links:
-          type: object
-          properties:
-            self:
-              type: string
-              format: uri
-              example: http://example.com/api/v1/directories/1234567890
-    directories_index_response:
-      type: object
-      required:
-      - data
-      - meta
-      - links
-      properties:
-        data:
-          type: array
-          items:
-            "$ref": "#/components/schemas/directory"
-        meta:
-          "$ref": "#/components/schemas/pagination_meta"
-        links:
-          "$ref": "#/components/schemas/pagination_links"
+        iso:
+          type: string
+          example: FR
+        continent:
+          type: string
+          nullable: true
+          example: EU
+        flag:
+          type: string
+          example: 🇫🇷
+        name:
+          type: string
+          example: France
+        count:
+          type: integer
+          example: 64
     statistics:
       type: object
-      required:
-      - data
-      - links
+      required: [merchants, directories]
       properties:
-        data:
+        merchants:
           type: object
-          required:
-          - merchants
-          - directories
+          required: [totals, new, last_update, categories, by_countries]
           properties:
-            merchants:
+            totals:
               type: object
+              required: [bitcoin, monero, june]
               properties:
-                totals:
-                  type: object
-                  properties:
-                    bitcoin:
-                      type: integer
-                      example: 16644
-                    monero:
-                      type: integer
-                      example: 135
-                    june:
-                      type: integer
-                      example: 26
-                new:
-                  type: object
-                  properties:
-                    today:
-                      type: integer
-                      example: 6
-                    yesterday:
-                      type: integer
-                      example: 28
-                last_update:
-                  type: string
-                  nullable: true
-                  format: date-time
-                  example: '2025-11-10T09:29:27+01:00'
-                categories:
-                  type: object
-                  properties:
-                    top:
-                      type: array
-                      items:
-                        type: object
-                        properties:
-                          original_name:
-                            type: string
-                            example: restaurant
-                          human_name:
-                            type: string
-                            example: Restaurante
-                          count:
-                            type: integer
-                            example: 2242
-                by_countries:
-                  type: object
-                  properties:
-                    monero:
-                      type: array
-                      items:
-                        type: object
-                        properties:
-                          iso:
-                            type: string
-                            example: FR
-                          continent:
-                            type: string
-                            example: EU
-                          flag:
-                            type: string
-                            example: "\U0001F1EB\U0001F1F7"
-                          name:
-                            type: string
-                            example: Francia
-                          count:
-                            type: integer
-                            example: 64
-                    june:
-                      type: array
-                      items:
-                        type: object
-                        properties:
-                          iso:
-                            type: string
-                            example: ES
-                          continent:
-                            type: string
-                            example: EU
-                          flag:
-                            type: string
-                            example: "\U0001F1EA\U0001F1F8"
-                          name:
-                            type: string
-                            example: España
-                          count:
-                            type: integer
-                            example: 2
-            directories:
-              type: object
-              properties:
-                total_count:
+                bitcoin:
+                  type: integer
+                  example: 16644
+                monero:
+                  type: integer
+                  example: 135
+                june:
                   type: integer
                   example: 26
-        links:
-          type: object
-          properties:
-            self:
+            new:
+              type: object
+              required: [today, yesterday]
+              properties:
+                today:
+                  type: integer
+                  example: 6
+                yesterday:
+                  type: integer
+                  example: 28
+            last_update:
               type: string
-              format: uri
-              example: http://example.com/api/v1/statistics
-    unauthorized:
+              nullable: true
+              format: date-time
+              example: '2025-11-10T09:29:27+01:00'
+            categories:
+              type: object
+              required: [top]
+              properties:
+                top:
+                  type: array
+                  items:
+                    type: object
+                    required: [original_name, human_name, count]
+                    properties:
+                      original_name:
+                        type: string
+                        example: restaurant
+                      human_name:
+                        type: string
+                        example: Restaurant
+                      count:
+                        type: integer
+                        example: 2242
+            by_countries:
+              type: object
+              required: [monero, june]
+              properties:
+                monero:
+                  type: array
+                  items:
+                    "$ref": "#/components/schemas/country_statistics"
+                june:
+                  type: array
+                  items:
+                    "$ref": "#/components/schemas/country_statistics"
+        directories:
+          type: object
+          required: [total_count]
+          properties:
+            total_count:
+              type: integer
+              example: 26
+    error_response:
       type: object
+      required: [errors]
       properties:
         errors:
           type: array
+          minItems: 1
           description: List of error objects following JSON:API structure
           items:
             type: object
+            required: [status, title, detail]
             properties:
               status:
                 type: integer
-                example: 401
                 description: HTTP status code
               title:
                 type: string
-                example: Unauthorized
                 description: Short human-readable summary of the problem
               detail:
                 type: string
-                example: Invalid or missing authentication token.
                 description: Detailed explanation of the error
-      examples:
-        unauthorized:
-          summary: Example unauthorized error
-          value:
+  responses:
+    unauthorized:
+      description: Missing or invalid token
+      content:
+        application/json:
+          schema:
+            "$ref": "#/components/schemas/error_response"
+          example:
             errors:
             - status: 401
               title: Unauthorized
               detail: Invalid or missing authentication token.
     forbidden:
-      type: object
-      properties:
-        errors:
-          type: array
-          description: List of error objects following JSON:API structure
-          items:
-            type: object
-            properties:
-              status:
-                type: integer
-                example: 403
-                description: HTTP status code as a string
-              title:
-                type: string
-                example: Forbidden
-                description: Short human-readable summary of the problem
-              detail:
-                type: string
-                example: Access forbidden for this token.
-                description: Detailed explanation of the error
-      examples:
-        forbidden:
-          summary: Example forbidden error
-          value:
+      description: Disabled or expired token
+      content:
+        application/json:
+          schema:
+            "$ref": "#/components/schemas/error_response"
+          example:
             errors:
             - status: 403
               title: Forbidden
               detail: Access forbidden for this token.
     not_found:
-      type: object
-      properties:
-        errors:
-          type: array
-          description: List of error objects following JSON:API structure
-          items:
-            type: object
-            properties:
-              status:
-                type: integer
-                example: 404
-                description: HTTP status code as a string
-              title:
-                type: string
-                example: Not Found
-                description: Short human-readable summary of the problem
-              detail:
-                type: string
-                example: The requested resource does not exist
-                description: Detailed explanation of the error
-      examples:
-        not_found:
-          summary: Example not found error
-          value:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            "$ref": "#/components/schemas/error_response"
+          example:
             errors:
             - status: 404
               title: Not Found
@@ -725,8 +620,6 @@ paths:
       summary: List directories
       tags:
       - Directories
-      security:
-      - bearer_auth: []
       parameters:
       - "$ref": "#/components/parameters/locale"
       - name: query
@@ -735,11 +628,7 @@ paths:
           type: string
         description: Filters results by name or description
       - "$ref": "#/components/parameters/coins"
-      - name: category
-        in: query
-        schema:
-          type: string
-        description: Filters results by category
+      - "$ref": "#/components/parameters/category"
       - name: city
         in: query
         schema:
@@ -788,26 +677,26 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/directories_index_response"
+                type: object
+                required: [data, meta, links]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      "$ref": "#/components/schemas/directory"
+                  meta:
+                    "$ref": "#/components/schemas/pagination_meta"
+                  links:
+                    "$ref": "#/components/schemas/pagination_links"
         '401':
-          description: Unauthorized token
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/unauthorized"
+          "$ref": "#/components/responses/unauthorized"
         '403':
-          description: Forbidden token
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/forbidden"
+          "$ref": "#/components/responses/forbidden"
   "/{locale}/api/v1/directories/{id}":
     get:
       summary: Show a directory
       tags:
       - Directories
-      security:
-      - bearer_auth: []
       parameters:
       - "$ref": "#/components/parameters/locale"
       - name: id
@@ -822,32 +711,24 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/directory_show_response"
+                type: object
+                required: [data, links]
+                properties:
+                  data:
+                    "$ref": "#/components/schemas/directory"
+                  links:
+                    "$ref": "#/components/schemas/resource_links"
         '401':
-          description: Unauthorized token
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/unauthorized"
+          "$ref": "#/components/responses/unauthorized"
         '403':
-          description: Forbidden token
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/forbidden"
+          "$ref": "#/components/responses/forbidden"
         '404':
-          description: Not Found directory
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/not_found"
+          "$ref": "#/components/responses/not_found"
   "/{locale}/api/v1/merchants":
     get:
       summary: List merchants
       tags:
       - Merchants
-      security:
-      - bearer_auth: []
       parameters:
       - "$ref": "#/components/parameters/locale"
       - name: query
@@ -856,11 +737,7 @@ paths:
           type: string
         description: Filters results by name, description, address or category
       - "$ref": "#/components/parameters/coins"
-      - name: category
-        in: query
-        schema:
-          type: string
-        description: Filters results by category
+      - "$ref": "#/components/parameters/category"
       - name: country
         in: query
         schema:
@@ -896,26 +773,26 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/merchants_index_response"
+                type: object
+                required: [data, meta, links]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      "$ref": "#/components/schemas/merchant"
+                  meta:
+                    "$ref": "#/components/schemas/pagination_meta"
+                  links:
+                    "$ref": "#/components/schemas/pagination_links"
         '401':
-          description: Unauthorized token
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/unauthorized"
+          "$ref": "#/components/responses/unauthorized"
         '403':
-          description: Forbidden token
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/forbidden"
+          "$ref": "#/components/responses/forbidden"
   "/{locale}/api/v1/merchants/{id}":
     get:
       summary: Show a merchant
       tags:
       - Merchants
-      security:
-      - bearer_auth: []
       parameters:
       - "$ref": "#/components/parameters/locale"
       - name: id
@@ -930,32 +807,24 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/merchant_show_response"
+                type: object
+                required: [data, links]
+                properties:
+                  data:
+                    "$ref": "#/components/schemas/merchant"
+                  links:
+                    "$ref": "#/components/schemas/resource_links"
         '401':
-          description: Unauthorized token
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/unauthorized"
+          "$ref": "#/components/responses/unauthorized"
         '403':
-          description: Forbidden token
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/forbidden"
+          "$ref": "#/components/responses/forbidden"
         '404':
-          description: Not Found merchant
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/not_found"
+          "$ref": "#/components/responses/not_found"
   "/{locale}/api/v1/statistics":
     get:
       summary: Fetch statistics
       tags:
       - Statistics
-      security:
-      - bearer_auth: []
       parameters:
       - "$ref": "#/components/parameters/locale"
       - in: query
@@ -970,16 +839,14 @@ paths:
           content:
             application/json:
               schema:
-                "$ref": "#/components/schemas/statistics"
+                type: object
+                required: [data, links]
+                properties:
+                  data:
+                    "$ref": "#/components/schemas/statistics"
+                  links:
+                    "$ref": "#/components/schemas/resource_links"
         '401':
-          description: Unauthorized token
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/unauthorized"
+          "$ref": "#/components/responses/unauthorized"
         '403':
-          description: Forbidden token
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/forbidden"
+          "$ref": "#/components/responses/forbidden"

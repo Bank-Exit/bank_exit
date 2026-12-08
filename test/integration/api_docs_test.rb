@@ -41,7 +41,31 @@ class APIDocsTest < ActionDispatch::IntegrationTest
     assert_same_values I18n.t('regions').keys, schemas['region_code']['enum']
   end
 
+  test 'should document the merchant values' do
+    attributes = resource_attributes('merchant')
+    coins = Merchants::FeatureMapper.const_get(:COIN_PREDICATES).keys
+
+    assert_same_values coins, attributes['coins']['items']['enum']
+    assert_same_values Merchant::SOCIAL_NETWORKS, attributes['social_contacts']['properties'].keys
+  end
+
+  test 'should document the directory values' do
+    attributes = resource_attributes('directory')
+
+    assert_same_values CoinWallet.coins.keys, name_values(attributes['coins'])
+    assert_same_values ContactWay.roles.keys, name_values(attributes['contacts'])
+    assert_same_values DeliveryZone.modes.keys, name_values(attributes['delivery_zones'])
+  end
+
   private
+
+  def resource_attributes(schema)
+    openapi_components.dig('schemas', schema, 'properties', 'attributes', 'properties')
+  end
+
+  def name_values(list)
+    list.dig('items', 'properties', 'name', 'enum')
+  end
 
   def openapi_components
     YAML.load_file(APIDocsController::OPENAPI_PATH)['components']
