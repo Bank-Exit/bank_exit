@@ -1,7 +1,7 @@
 ---
 - question: Ich möchte einen neuen Händler vorschlagen. Wie mache ich das?
   content:
-    - answer: Um einen neuen Händler vorzuschlagen, klicke auf den grünen Button <span class="badge badge-success">Händler vorschlagen</span> über der Karte oder direkt auf {{merchant_proposals#new}} und fülle das Formular aus.
+    - answer: Um einen neuen Händler vorzuschlagen, klicke auf den grünen Button <span class="badge badge-success">Vorschlagen</span> über den Ergebnissen der Karte oder direkt auf {{merchant_proposals#new}} und fülle das Formular aus.
     - answer: Das Kollektiv wird anschließend über deinen Vorschlag informiert und fügt den Händler zu OpenStreetMap hinzu.
   categories:
     - map
@@ -14,7 +14,7 @@
         - Drucke (oder lasse drucken) ein paar Flyer aus (Artikel unter {{projects#show->flyer}}).
         - Hilf dem Händler, ein Monero-Wallet mit Cake Wallet zu erstellen (Anleitung unter {{tutorials#show->cakewallet-monero}}).
         - "Einmal jährlich: Trage die Monero-Verkäufe in die vorbereitete Excel-Datei ein (Anleitung unter {{tutorials#show->accounting}})."
-        - Danach kannst du den Händler auf der Karte hinzufügen, über den grünen Button <span class="badge badge-success">Händler vorschlagen</span> auf {{maps#index}} oder direkt über das Formular {{merchant_proposals#new}}!
+        - Danach kannst du den Händler auf der Karte hinzufügen, über den grünen Button <span class="badge badge-success">Vorschlagen</span> auf {{maps#index}} oder direkt über das Formular {{merchant_proposals#new}}!
   categories:
     - map
     - merchant

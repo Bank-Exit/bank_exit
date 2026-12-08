@@ -1,7 +1,7 @@
 ---
 - question: Je souhaite proposer un nouveau commerçant, comment faire ?
   content:
-    - answer: Pour proposer un nouveau commerçant, cliquez sur le bouton vert <span class="badge badge-success">Proposer un commerçant</span> au dessus de la carte ou bien cliquez directement sur l'URL {{merchant_proposals#new}} et remplissez les données du formulaire.
+    - answer: Pour proposer un nouveau commerçant, cliquez sur le bouton vert <span class="badge badge-success">Proposer</span> au dessus des résultats de la carte ou bien cliquez directement sur l'URL {{merchant_proposals#new}} et remplissez les données du formulaire.
     - answer: Le Collectif sera alors informé de votre demande et ajoutera le commerçant sur OpenStreetMap.
   categories:
     - map
@@ -14,7 +14,7 @@
         - Imprimer (ou faire imprimer) quelques flyers (article sur {{projects#show->flyer}}).
         - L'aider à faire un portefeuille Monero avec Cake Wallet (tutoriel sur {{tutorials#show->cakewallet-monero}}).
         - Une fois par an, reporter ses quelques ventes Monero sur le fichier Excel tout prêt (tutoriel sur {{tutorials#show->accounting}}).
-        - Une fois effectué, le rajouter sur la carte avec le bouton vert <span class="badge badge-success">Proposer un commerçant</span> sur {{maps#index}} ou directement sur le formulaire {{merchant_proposals#new}} !
+        - Une fois effectué, le rajouter sur la carte avec le bouton vert <span class="badge badge-success">Proposer</span> sur {{maps#index}} ou directement sur le formulaire {{merchant_proposals#new}} !
   categories:
     - map
     - merchant

@@ -1,7 +1,7 @@
 ---
 - question: I would like to suggest a new merchant. How do I do this?
   content:
-    - answer: To suggest a new merchant, click the green <span class="badge badge-success">Suggest a merchant</span> button above the map or click directly on the URL {{merchant_proposals#new}} and fill out the form.
+    - answer: To suggest a new merchant, click the green <span class="badge badge-success">Suggest</span> button above the map results or click directly on the URL {{merchant_proposals#new}} and fill out the form.
     - answer: The Collective will then be notified of your request and will add the merchant to OpenStreetMap.
   categories:
     - map
@@ -14,7 +14,7 @@
         - Print (or have printed) a few flyers (article on {{projects#show->flyer}}).
         - Help them create a Monero wallet with Cake Wallet (tutorial on {{tutorials#show->cakewallet-monero}}).
         - Once a year, enter their Monero sales into the ready-made Excel file (tutorial on {{tutorials#show->accounting}}).
-        - Once done, add them to the map using the green <span class="badge badge-success">Suggest a merchant</span> button on {{maps#index}} or directly on the {{merchant_proposals#new}} form!
+        - Once done, add them to the map using the green <span class="badge badge-success">Suggest</span> button on {{maps#index}} or directly on the {{merchant_proposals#new}} form!
   categories:
     - map
     - merchant

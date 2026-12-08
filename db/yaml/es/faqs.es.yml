@@ -1,7 +1,7 @@
 ---
 - question: Me gustaría sugerir un nuevo comercio. ¿Cómo lo hago?
   content:
-    - answer: Para sugerir un nuevo comercio, haga clic en el botón verde <span class="badge badge-success">Sugerir un comerciante</span> sobre el mapa o haga clic directamente en la URL {{merchant_proposals#new}} y complete el formulario.
+    - answer: Para sugerir un nuevo comercio, haga clic en el botón verde <span class="badge badge-success">Sugerir</span> encima de los resultados del mapa o haga clic directamente en la URL {{merchant_proposals#new}} y complete el formulario.
     - answer: El Colectivo recibirá una notificación de su solicitud y añadirá el comercio a OpenStreetMap.
   categories:
     - map
@@ -14,7 +14,7 @@
         - Imprime (o encarga que se impriman) algunos folletos (artículo en {{projects#show->flyer}}).
         - Ayúdalos a crear una billetera Monero con Cake Wallet (tutorial en {{tutorials#show->cakewallet-monero}}).
         - Una vez al año, registra sus ventas de Monero en el archivo Excel predefinido (tutorial en {{tutorials#show->accounting}}).
-        - Una vez hecho esto, agrégalos al mapa usando el botón verde <span class="badge badge-success">Sugerir un comerciante</span> en {{maps#index}} o directamente en el formulario {{merchant_proposals#new}}.
+        - Una vez hecho esto, agrégalos al mapa usando el botón verde <span class="badge badge-success">Sugerir</span> en {{maps#index}} o directamente en el formulario {{merchant_proposals#new}}.
   categories:
     - map
     - merchant
