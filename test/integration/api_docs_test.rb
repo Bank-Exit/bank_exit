@@ -21,6 +21,15 @@ class APIDocsTest < ActionDispatch::IntegrationTest
     assert_equal 'application/yaml', response.media_type
   end
 
+  # `image_path` raises on a missing asset: the logo exists.
+  test 'should use the PWA icon as logo in the header' do
+    get '/api-docs'
+
+    logo_path = ActionController::Base.helpers.image_path('pwa/icon-en-192x192.png')
+
+    assert_select "#api-docs-header img[src='#{logo_path}']"
+  end
+
   # These values are written by hand in the OpenAPI description
 
   test 'should document the supported parameter values' do

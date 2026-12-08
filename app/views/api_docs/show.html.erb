@@ -1,21 +1,81 @@
 <!DOCTYPE html>
+
 <html lang="en">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
     <title>Bank-Exit API Documentation</title>
+
     <link rel="icon" href="/favicon.ico" sizes="32x32">
+
+    <style>
+      .api-docs-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 24px;
+        border-bottom: 1px solid var(--scalar-border-color);
+
+        a {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          color: var(--scalar-color-1);
+        }
+      }
+    </style>
   </head>
 
   <body>
     <div id="api-docs" data-openapi-url="<%= openapi_v1_path %>"></div>
 
-    <script src="https://cdn.jsdelivr.net/npm/@scalar/api-reference@1.87.0/dist/browser/standalone.js"></script>
+    <template id="api-docs-header">
+      <a href="/">
+        <%= image_tag 'pwa/icon-en-192x192.png',
+                      alt: '',
+                      width: 48,
+                      height: 48 %>
+        Bank-Exit Collective
+      </a>
+
+      <a href="/">Back to the website</a>
+    </template>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/@scalar/api-reference@1.87.0/dist/browser/standalone.js"
+    ></script>
+
     <script nonce="<%= content_security_policy_nonce %>">
       const container = document.querySelector("#api-docs")
+      const header = document.querySelector("#api-docs-header")
+
+      // `content.start` is the top of the main content, next to the sidebar
+      const headerPlugin = () => ({
+        name: "bank-exit-header",
+        extensions: [],
+        views: {
+          "content.start": [{
+            component: "header",
+            props: { class: "api-docs-header", innerHTML: header.innerHTML }
+          }]
+        }
+      })
+
+      // Scalar forces `dark-mode` on the request examples, which are rendered
+      // while scrolling: remove it so that they follow the theme of the page
+      new MutationObserver(() => {
+        container
+          .querySelectorAll(".request-card.dark-mode")
+          .forEach((card) => card.classList.remove("dark-mode"))
+      }).observe(container, { childList: true, subtree: true })
 
       Scalar.createApiReference(container, {
         url: container.dataset.openapiUrl,
+        plugins: [headerPlugin],
+        theme: "alternate",
+        defaultOpenAllTags: true,
+        hideModels: true,
         authentication: { preferredSecurityScheme: "bearer_auth" },
         // Nothing is sent to the Scalar services, and the token is not stored
         agent: { disabled: true },
