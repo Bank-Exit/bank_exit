@@ -125,6 +125,10 @@ export default class extends Controller {
     }
   }
 
+  submit() {
+    this.element.requestSubmit();
+  }
+
   clear(event) {
     event.preventDefault();
 

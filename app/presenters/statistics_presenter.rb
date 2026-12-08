@@ -4,6 +4,7 @@ class StatisticsPresenter < ApplicationPresenter
   SOUTH_AMERICA_COUNTRIES = %w[BR AR BO PY UY CL].freeze
   AFRICA_COUNTRIES = %w[ZA KE ZM RE].freeze
   BITCOIN_COINS = %w[bitcoin lightning lightning_contactless].freeze
+  MAIN_COUNTRIES_LIMIT = 12
 
   attr_reader :today, :yesterday, :include_atms
 
@@ -54,6 +55,17 @@ class StatisticsPresenter < ApplicationPresenter
     }
   end
 
+  def map_statistics
+    {
+      coins: {
+        monero: merchants_monero_world,
+        bitcoin: merchants_bitcoin_world,
+        june: merchants_june_world
+      },
+      monero_countries: merchants_monero_main_countries
+    }
+  end
+
   def directories_statistics
     {
       enabled: directories_enabled,
@@ -99,6 +111,13 @@ class StatisticsPresenter < ApplicationPresenter
     base_merchants.monero.group(:country).count.map do |k, v|
       [CountryPresenter.new(k).name, v, k]
     end
+  end
+
+  # Countries with the most Monero merchants first.
+  def merchants_monero_main_countries
+    merchants_monero_by_country
+      .select { |_, _, code| code.present? }
+      .max_by(MAIN_COUNTRIES_LIMIT) { |_, count, _| count }
   end
 
   def merchants_june_by_country

@@ -1,4 +1,6 @@
-<%= render "maps/merchants_filters", query: @query, pagy: @pagy, merchant_sync: @merchant_sync %>
+<%= render "maps/merchants_filters", pagy: @pagy,
+                                       merchant_sync: @merchant_sync,
+                                       coins_count: @map_statistics[:coins] %>
 
 <div
   class="map-layout"
@@ -19,7 +21,8 @@
       <div class="lg:min-h-0 lg:flex-1">
         <%= render 'maps/map', latitude: @latitude,
                                longitude: @longitude,
-                               zoom: @zoom %>
+                               zoom: @zoom,
+                               fit_bounds: fit_map_to_location? %>
       </div>
 
       <%= render "maps/directory_friends", directory_friends: @directory_friends %>
@@ -27,7 +30,7 @@
   </aside>
 </div>
 
-<%= render 'maps/page_header' %>
+<%= render "maps/about", countries: @map_statistics[:monero_countries] %>
 
 <% if @faqs.any? %>
   <%= render template: 'faqs/show' %>

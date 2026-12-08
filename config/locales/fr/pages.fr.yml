@@ -210,14 +210,8 @@ fr:
 
   maps:
     index:
-      title: La carte Monero, Bitcoin et June
-      description: Carte Monero des commerces acceptant XMR, Bitcoin et June. Trouvez un commerçant près de chez vous grâce aux données libres d'OpenStreetMap.
-      headline_html: |
-        "Dépenser à l'aide d'un moyen d'échange mondial décentralisé, fongible, souverain, à faibles frais et intraçable par défaut".
-        <br />
-        L'argent liquide libre, pour la première fois en 2500 ans. #noCBDC
-
-      free_open_data_html: Les données affichées sur la carte sont <strong>libres</strong>, <strong>open source</strong> et proviennent d'<strong>OpenStreetMap</strong>.
+      title: "Monero Map : carte Monero et Bitcoin"
+      description: "Monero Map : carte des commerces acceptant XMR, Bitcoin et June. Trouvez un commerçant près de chez vous grâce aux données libres d'OpenStreetMap."
 
       expand_map: Agrandir la carte
       collapse_map: Réduire la carte
@@ -226,7 +220,21 @@ fr:
       description: Points de vente acceptant les cryptomonnaies (export Sortie de Banque)
 
     merchants:
+      suggest: Proposer
       suggest_merchant: Proposer un commerçant
+
+    page_header:
+      title: Monero Map
+      headline: Commerces acceptant Monero, Bitcoin et June
+
+    about:
+      title: Où dépenser ses Monero ?
+      description: "La Monero Map recense les commerces, restaurants et services qui acceptent Monero (XMR) dans le monde, ainsi que ceux qui acceptent Bitcoin et June. Choisissez une monnaie, cherchez une ville ou une catégorie, et payez directement, sans banque."
+      free_open_data_html: Les données affichées sur la carte sont <strong>libres</strong>, <strong>open source</strong> et proviennent d'<strong>OpenStreetMap</strong>.
+      countries_title: Commerces Monero par pays
+
+    merchants_filters_coins:
+      legend: Filtrer par monnaie
 
     merchants_filters:
       export_as_gpx: Télécharger les commerçants
@@ -236,6 +244,10 @@ fr:
       clear_search_query: Effacer la recherche
 
     dropdown_map_actions:
+      options: Options de la carte
+      display_title: Affichage
+      data_title: Données
+      community_title: Communauté
       map_title: La carte
       last_updated_at: A jour au %{last_updated_at}
       map_fit_bounds: Centrer sur les commerces

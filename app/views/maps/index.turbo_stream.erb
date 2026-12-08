@@ -4,7 +4,9 @@
 
 <% if params[:display].blank? %>
   <%= turbo_stream.replace :merchants_filters do %>
-    <%= render 'maps/merchants_filters', query: @query, pagy: @pagy, merchant_sync: @merchant_sync %>
+    <%= render 'maps/merchants_filters', pagy: @pagy,
+                                         merchant_sync: @merchant_sync,
+                                         coins_count: @map_statistics[:coins] %>
   <% end %>
 
   <% if params[:page].blank? %>

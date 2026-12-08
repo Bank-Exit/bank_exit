@@ -74,4 +74,106 @@ class MapsTest < ActionDispatch::IntegrationTest
 
     assert_equal descriptions.uniq, descriptions
   end
+
+  test 'should target the Monero Map keywords in each locale' do
+    I18n.available_locales.each do |locale|
+      get "/#{locale}/map"
+
+      title = I18n.t('maps.index.title', locale: locale)
+
+      assert_operator title, :start_with?, 'Monero Map'
+      assert_operator css_select('head title').text, :start_with?, "#{title} | "
+      assert_equal(['Monero Map'], css_select('h1').map { it.text.squish })
+    end
+  end
+
+  test 'should count the merchants of each coin in the filters bar' do
+    FactoryBot.create_list(:merchant, 2, :monero)
+    FactoryBot.create(:merchant, :lightning)
+
+    get '/en/map'
+
+    chips = css_select('#coins_filter label').map { it.text.squish }
+
+    assert_equal ['Monero 2', 'Bitcoin 1', 'June 0'], chips
+    assert_select '#coins_filter input[checked]', count: 0
+  end
+
+  test 'should keep the other filters when changing the coins' do
+    get '/en/map/8/10/10', params: {
+      coins: %w[monero gold unknown], search: 'bar', country: 'FR', no_kyc: '1', category: ''
+    }
+
+    assert_select '#coins_filter[action="/en/map/8/10/10"]' do
+      assert_select 'input[type="checkbox"][checked]', count: 1
+      assert_select 'input[type="checkbox"][value="monero"][checked]'
+
+      hidden_fields = css_select('#coins_filter input[type="hidden"]').to_h { [it['name'], it['value']] }
+
+      assert_equal({ 'coins[]' => 'gold', 'search' => 'bar', 'country' => 'FR', 'no_kyc' => '1' }, hidden_fields)
+    end
+  end
+
+  test 'should keep the ATMs when changing the coins' do
+    get '/en/map', params: { include_atms: '1' }, as: :turbo_stream
+
+    assert_response :ok
+    assert_select '#coins_filter input[type="hidden"][name="include_atms"][value="1"]'
+  end
+
+  test 'should link to the Monero merchants of each country' do
+    FactoryBot.create(:merchant, :monero, country: 'IT')
+    FactoryBot.create_list(:merchant, 2, :monero, country: 'FR')
+    FactoryBot.create(:merchant, :bitcoin, country: 'DE')
+    FactoryBot.create(:merchant, :monero, country: nil)
+
+    get '/en/map'
+
+    links = css_select('nav[aria-labelledby="monero-countries"] a').pluck('href')
+
+    assert_equal [maps_en_path(country: 'FR', coins: ['monero']),
+                  maps_en_path(country: 'IT', coins: ['monero'])], links
+  end
+
+  test 'should fit the map to the given country unless coordinates are given' do
+    get '/en/map', params: { country: 'AR' }
+
+    assert_select '#map[data-map-fit-bounds-value="true"]'
+
+    ['/en/map', '/en/map/8/10/10?country=AR'].each do |path|
+      get path
+
+      assert_select '#map[data-map-fit-bounds-value="false"]'
+    end
+  end
+
+  test 'should show the options without LN and without KYC with their icon' do
+    get '/en/map', params: { onchain_only: '1', no_kyc: '1' }
+
+    assert_select '#map_results img[src*="logo-lightning"]', count: 1
+    assert_select '#map_results .kyc-badge-2xs', count: 1
+  end
+
+  test 'should only offer to clear the filters when there are some' do
+    get '/en/map'
+
+    assert_select '#merchants_filters a[aria-label="Clear search query"]', count: 0
+
+    get '/en/map', params: { country: 'FR' }
+
+    assert_select '#merchants_filters a[aria-label="Clear search query"][href="/en/map/5/45.7831/3.0824"]'
+  end
+
+  test 'should export the filtered merchants from the menu of the map' do
+    FactoryBot.create(:merchant, :monero)
+
+    get '/en/map', params: { coins: ['monero'] }
+
+    assert_select '#popover-map form[action="/en/map/merchants.gpx?coins%5B%5D=monero"] #download_merchants'
+
+    get '/en/map', params: { coins: ['june'] }
+
+    assert_select '#popover-map'
+    assert_select '#download_merchants', count: 0
+  end
 end

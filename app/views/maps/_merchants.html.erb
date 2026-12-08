@@ -1,33 +1,50 @@
 <div
   id="map_results"
-  class="@container space-y-4 scroll-mt-20 lg:mt-16 map-results"
+  class="@container flex flex-col gap-4 scroll-mt-20 lg:mt-16 map-results"
   data-map-wrapper-target="mapResults"
 >
-  <div class="flex max-md:flex-col justify-between items-center gap-2">
+  <div class="flex flex-wrap items-center gap-2">
+    <div id="merchants_count" class="mr-auto text-xs whitespace-nowrap">
+      <%= render 'maps/merchants_count', pagy: pagy %>
+    </div>
+
     <%= raw_link_to new_merchant_proposal_path,
-                class: 'btn btn-success text-xs max-md:w-full',
-                hotkey: 'a' do %>
-      <%= lucide_icon 'store', class: 'w-5' %>
-      <%= t('.suggest_merchant') %>
+                    class: 'btn btn-success btn-sm',
+                    title: t('.suggest_merchant'),
+                    hotkey: 'a' do %>
+      <%= lucide_icon 'plus', class: 'w-4' %>
+      <%= t('.suggest') %>
     <% end %>
 
     <%= render "maps/display_modes" %>
   </div>
 
+  <%# Hidden without filter. The fade hints that the list scrolls, the padding
+      clears its last item. %>
+  <div
+    class="
+      flex items-center gap-2 overflow-x-auto scrollbar-thin py-1 pl-1 pr-10
+      mask-r-from-90% whitespace-nowrap *:shrink-0 [&:not(:has(*))]:hidden
+    "
+  >
+    <%= render "maps/merchants_filters_details", query: query %>
+  </div>
+
   <% if merchants.size.zero? %>
     <div
       class="
-        bg-base-200 rounded-box flex flex-col items-center justify-center text-base-content/80 gap-2 p-3
-        h-[calc(100%-55px)]
+        flex flex-1 flex-col items-center justify-center gap-3 px-4 py-10
+        rounded-box border border-base-content/15 bg-base-200/40
+        text-center text-base-content/80
       "
     >
-      <%= lucide_icon 'store', class: 'w-20 h-auto' %>
+      <%= lucide_icon 'store', class: 'size-12 opacity-60' %>
 
       <p class="text-lg"><%= t('empty_results') %></p>
 
-      <%= link_to current_map_path, class: "btn btn-error" do %>
+      <%= link_to current_map_path, class: "btn btn-primary btn-sm" do %>
+        <%= lucide_icon "x", class: "w-4" %>
         <%= t('maps.merchants_filters_form.clear_search_query') %>
-        <%= lucide_icon "trash", class: "w-5" %>
       <% end %>
     </div>
   <% else %>

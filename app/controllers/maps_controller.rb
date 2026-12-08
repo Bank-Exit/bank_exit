@@ -22,7 +22,7 @@ class MapsController < PublicController
   before_action :redirect_with_coordinates, if: :partial_coordinates?, only: :index
   before_action :set_page_display, only: :index
 
-  helper_method :current_map_path
+  helper_method :current_map_path, :fit_map_to_location?
 
   skip_after_action :record_page_view, only: :fetch_markers
 
@@ -60,10 +60,12 @@ class MapsController < PublicController
       Merchant.in_order_of(:id, page_ids).with_attached_banner
     )
 
+    @map_statistics = map_statistics
+    @merchant_sync = MerchantSync.success.last
+
     respond_to do |format|
       format.html do
         @all_coins = Coin.all(decorate: true)
-        @merchant_sync = MerchantSync.success.last
 
         @faqs = FAQ.by_category(FAQ_CATEGORY)
 
@@ -105,6 +107,19 @@ class MapsController < PublicController
   end
 
   private
+
+  # @return [Hash] see {StatisticsPresenter#map_statistics}
+  def map_statistics
+    include_atms = with_atms? || false
+
+    Rails.cache.fetch(
+      "maps/statistics:locale=#{I18n.locale}:with_atms=#{include_atms}",
+      expires_in: CACHE_EXPIRES_IN,
+      version: Merchant.cache_version
+    ) do
+      StatisticsPresenter.new(include_atms: include_atms).map_statistics
+    end
+  end
 
   # The generated GPX only changes with the merchants synchronization.
   #
@@ -201,6 +216,11 @@ class MapsController < PublicController
   # @return [String] the map path with the displayed coordinates
   def current_map_path(**)
     pretty_map_path(zoom: @zoom, lat: @latitude, lon: @longitude, **)
+  end
+
+  # Without coordinates, the default ones may be far from the given location.
+  def fit_map_to_location?
+    coordinates_params.none? && (country.present? || continent.present?)
   end
 
   def unlocalized_map?

@@ -1,8 +1,8 @@
 <%# locals: (query:) %>
 
 <% if query.present? %>
-  <p class="badge badge-soft badge-lg font-bold max-w-64">
-    <%= lucide_icon "search", class: "w-4 shrink-0" %>
+  <p class="badge badge-soft max-w-64">
+    <%= lucide_icon "search", class: "size-4 shrink-0" %>
 
     <span class="truncate min-w-0">
       <%= query %>
@@ -11,19 +11,40 @@
 <% end %>
 
 <% if params[:category].present? %>
-  <p class="badge badge-soft badge-lg">
-    <%= lucide_icon "tag", class: "w-4" %>
+  <p class="badge badge-soft">
+    <%= lucide_icon "tag", class: "size-4" %>
     <%= I18n.t(params[:category], scope: :categories) %>
   </p>
 <% end %>
 
 <% if params[:continent].present? %>
-  <p class="badge badge-soft badge-lg">
-    <%= lucide_icon "earth", class: "w-8" %>
+  <p class="badge badge-soft">
+    <%= lucide_icon "earth", class: "size-4" %>
     <%= I18n.t(params[:continent], scope: :continents) %>
   </p>
 <% elsif params[:country].present? %>
-  <p class="badge badge-soft badge-lg">
+  <p class="badge badge-soft">
     <%= formatted_country(params[:country]) %>
   </p>
+<% end %>
+
+<% selected_map_coins.each do |coin| %>
+  <%= image_tag icon_by_coin(coin),
+                alt: coin.capitalize,
+                title: coin.capitalize,
+                class: "size-6 rounded-full" %>
+<% end %>
+
+<% if params[:onchain_only] == '1' %>
+  <div class="flex">
+    <%= lightning_logo(size: 'w-6', striped: true) %>
+    <span class="sr-only"><%= t('no_ln') %></span>
+  </div>
+<% end %>
+
+<% if params[:no_kyc] == '1' %>
+  <div class="flex">
+    <%= no_kyc_badge(size: :'2xs') %>
+    <span class="sr-only"><%= t('no_kyc') %></span>
+  </div>
 <% end %>

@@ -31,6 +31,7 @@ module KYCBadgesHelper
 
   def render_kyc_badge(label:, color:, title:, badge_class:, with_strike: false)
     size_class = {
+      '2xs': 'kyc-badge-2xs',
       xs: 'kyc-badge-xs',
       sm: 'kyc-badge-sm',
       md: 'kyc-badge-md',

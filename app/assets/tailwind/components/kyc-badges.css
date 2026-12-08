@@ -10,6 +10,14 @@
     }
 
     /* Sizes */
+    .kyc-badge-2xs {
+        --kyc-badge-size: --spacing(6);
+
+        .kyc-badge-strike {
+            @apply h-0.5;
+        }
+    }
+
     .kyc-badge-xs {
         --kyc-badge-size: --spacing(7);
     }

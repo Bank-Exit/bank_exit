@@ -1,0 +1,44 @@
+<%# locals: (countries:) %>
+
+<%# Same margins and columns as `.map-layout`, which it extends. %>
+<section class="px-4 pb-4">
+  <div class="flex max-lg:flex-col gap-6 lg:gap-10 rounded-box bg-base-200 p-4 lg:p-6">
+    <div class="space-y-3 lg:w-2/5">
+      <h2 class="text-xl font-bold"><%= t('.title') %></h2>
+
+      <p class="text-sm"><%= t('.description') %></p>
+
+      <p class="text-xs opacity-80">
+        <%= t('.free_open_data_html') %>
+      </p>
+    </div>
+
+    <% if countries.any? %>
+      <nav aria-labelledby="monero-countries" class="space-y-3 lg:w-3/5">
+        <h3 id="monero-countries" class="text-sm font-semibold">
+          <%= t('.countries_title') %>
+        </h3>
+
+        <ul class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-2">
+          <% countries.each do |_name, count, code| %>
+            <li>
+              <%= link_to maps_path(country: code, coins: ['monero']),
+                          class: "
+                            flex items-center justify-between gap-2 rounded-field
+                            bg-base-100 px-3 py-2 text-sm hover:bg-base-300
+                          " do %>
+                <span class="truncate min-w-0">
+                  <%= formatted_country(code) %>
+                </span>
+
+                <span class="text-xs font-semibold tabular-nums">
+                  <%= number_with_delimiter(count) %>
+                </span>
+              <% end %>
+            </li>
+          <% end %>
+        </ul>
+      </nav>
+    <% end %>
+  </div>
+</section>

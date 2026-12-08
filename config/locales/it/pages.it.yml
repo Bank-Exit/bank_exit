@@ -201,14 +201,8 @@ it:
 
   maps:
     index:
-      title: La mappa di Monero, Bitcoin e June
-      description: Mappa Monero dei negozi che accettano XMR, Bitcoin e June. Trova un'attività vicino a te grazie ai dati aperti di OpenStreetMap.
-      headline_html: |
-        "Cerchi un mezzo di scambio globale decentralizzato che sia fungibile, sovrano, a basse commissioni e non tracciabile di default."
-        <br />
-        Libertà del contante, per la prima volta in 2500 anni.   #noCBDC
-
-      free_open_data_html: I dati mostrati sulla mappa sono <strong>liberi</strong>, <strong>open source</strong> e provengono da <strong>OpenStreetMap</strong>.
+      title: "Monero Map: negozi che accettano XMR e Bitcoin"
+      description: "Monero Map: mappa dei negozi che accettano XMR, Bitcoin e June. Trova un'attività vicino a te grazie ai dati aperti di OpenStreetMap."
 
       expand_map: Espandi la mappa
       collapse_map: Riduci la mappa
@@ -217,7 +211,21 @@ it:
       description: Punti vendita che accettano criptovalute (esportazione Bank-Exit)
 
     merchants:
+      suggest: Suggerisci
       suggest_merchant: Suggerisci un commerciante
+
+    page_header:
+      title: Monero Map
+      headline: Negozi che accettano Monero, Bitcoin e June
+
+    about:
+      title: Dove spendere i tuoi Monero?
+      description: "La Monero Map raccoglie i negozi, i ristoranti e i servizi che accettano Monero (XMR) nel mondo, oltre a quelli che accettano Bitcoin e June. Scegli una moneta, cerca una città o una categoria e paga direttamente, senza banca."
+      free_open_data_html: I dati mostrati sulla mappa sono <strong>liberi</strong>, <strong>open source</strong> e provengono da <strong>OpenStreetMap</strong>.
+      countries_title: Negozi Monero per Paese
+
+    merchants_filters_coins:
+      legend: Filtra per moneta
 
     merchants_filters:
       export_as_gpx: Scarica i commercianti
@@ -227,6 +235,10 @@ it:
       clear_search_query: Cancella ricerca
 
     dropdown_map_actions:
+      options: Opzioni della mappa
+      display_title: Visualizzazione
+      data_title: Dati
+      community_title: Comunità
       map_title: Mappa
       last_updated_at: Aggiornato il %{last_updated_at}
       map_fit_bounds: Focalizza sulle attività

@@ -209,14 +209,8 @@ en:
 
   maps:
     index:
-      title: The Monero, Bitcoin and June map
-      description: Monero map of shops and places accepting XMR, Bitcoin and June worldwide. Find merchants near you, with free and open OpenStreetMap data.
-      headline_html: |
-        "Looking for a decentralized global means of exchange that is fungible, sovereign, low fees and untraceable by default."
-        <br />
-        Freedom of cash, for the first time in 2500 years.   #noCBDC
-
-      free_open_data_html: Data displayed on the map is <strong>free</strong>, <strong>open source</strong> and comes from <strong>OpenStreetMap</strong>.
+      title: "Monero Map: shops accepting XMR and Bitcoin"
+      description: "Monero Map of shops and places accepting XMR, Bitcoin and June worldwide. Find merchants near you, with free and open OpenStreetMap data."
 
       expand_map: Expand map
       collapse_map: Collapse map
@@ -225,7 +219,21 @@ en:
       description: Points of sale accepting cryptocurrencies (Bank-Exit export)
 
     merchants:
+      suggest: Suggest
       suggest_merchant: Suggest a merchant
+
+    page_header:
+      title: Monero Map
+      headline: Shops accepting Monero, Bitcoin and June
+
+    about:
+      title: Where to spend your Monero?
+      description: "The Monero Map lists the shops, restaurants and services that accept Monero (XMR) around the world, along with those accepting Bitcoin and June. Choose a coin, search for a city or a category, and pay directly, without a bank."
+      free_open_data_html: Data displayed on the map is <strong>free</strong>, <strong>open source</strong> and comes from <strong>OpenStreetMap</strong>.
+      countries_title: Monero merchants by country
+
+    merchants_filters_coins:
+      legend: Filter by coin
 
     merchants_filters:
       export_as_gpx: Download merchants
@@ -235,6 +243,10 @@ en:
       clear_search_query: Clear search query
 
     dropdown_map_actions:
+      options: Map options
+      display_title: Display
+      data_title: Data
+      community_title: Community
       map_title: Map
       last_updated_at: Updated on %{last_updated_at}
       map_fit_bounds: Focus on businesses

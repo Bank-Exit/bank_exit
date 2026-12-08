@@ -1,10 +1,11 @@
-<%# locals: (latitude:, longitude:, zoom:, map_class: '') %>
+<%# locals: (latitude:, longitude:, zoom:, map_class: '', fit_bounds: false) %>
 
 <div
   id="map"
   class="w-full z-0 relative h-150 lg:h-full rounded-box <%= map_class %>"
   data-controller="map"
   data-map-zoom-value="<%= zoom %>"
+  data-map-fit-bounds-value="<%= fit_bounds %>"
   data-map-latitude-value="<%= latitude %>"
   data-map-longitude-value="<%= longitude %>"
   data-map-fetch-markers-url-value="<%= map_fetch_markers_path %>"

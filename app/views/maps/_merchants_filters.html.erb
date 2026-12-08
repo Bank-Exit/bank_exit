@@ -1,31 +1,31 @@
-<%# locals: (query: nil, pagy:, merchant_sync:) %>
+<%# locals: (pagy:, merchant_sync:, coins_count:) %>
 
 <% count = map_merchants_filters_count %>
-<% main_count = main_map_merchants_filters_count %>
 
 <section
   id="merchants_filters"
   class="
-    <%= class_names("
-    lg:fixed lg:inset-x-0 z-10 flex flex-col justify-center px-4 py-3
-    bg-striped", "gap-2": main_count > 0) %>
+    lg:fixed lg:inset-x-0 z-10 flex max-lg:flex-wrap items-center
+    justify-between gap-x-4 gap-y-2 px-4 py-2 lg:h-17 bg-striped
   "
 >
-  <div class="flex items-center justify-between gap-2">
-    <div id="merchants_count" class="text-xs">
-      <%= render 'maps/merchants_count', pagy: pagy %>
-    </div>
+  <%= render "maps/page_header" %>
 
-    <div class="flex items-center gap-2">
+  <%= render "maps/merchants_filters_coins", coins_count: coins_count %>
+
+  <div class="flex items-center gap-2 shrink-0">
+    <div class="join">
       <button
-        class="btn btn-primary btn-sm"
-        aria-label="<%= t('search') %>"
+        class="btn btn-primary btn-sm join-item"
+        aria-label="<%= t('filters') %>"
         commandfor="modal_filters"
         command="show-modal"
         data-controller="hotkey"
         data-action="keydown.shift+f@document->hotkey#click"
       >
-        <%= lucide_icon "search", class: "w-4" %> <%= t('search') %>
+        <%= lucide_icon "sliders-horizontal", class: "w-4" %>
+
+        <span class="max-sm:hidden"><%= t('filters') %></span>
 
         <% if count > 0 %>
           <span class="badge badge-xs"><%= count %></span>
@@ -34,57 +34,25 @@
         <%= hotkey_label(['shift', 'f'], size: 'xs') %>
       </button>
 
-      <%= render_modal id: 'modal_filters',
-                       modal_size: "max-w-2xl",
-                       modal_title: t('filters') do %>
-        <%= render "maps/merchants_filters_form" %>
-      <% end %>
+      <% if count > 0 %>
+        <% clear_label = t('maps.merchants_filters_form.clear_search_query') %>
 
-      <div class="max-lg:hidden max-w-6xl overflow-x-auto py-2 px-1">
-        <div class="flex items-center gap-2">
-          <%= render "maps/merchants_filters_coins", mode: :desktop %>
-          <%= render "maps/merchants_filters_details", query: query %>
-        </div>
-      </div>
-    </div>
-
-    <div class="flex items-center gap-2">
-      <% if map_merchants_filters_count > 0 %>
         <%= link_to current_map_path,
-                    class: "btn btn-circle btn-sm btn-error",
-                    title: t('maps.merchants_filters_form.clear_search_query') do %>
-          <%= lucide_icon "trash", class: "w-5" %>
+                    class: "btn btn-neutral btn-square btn-sm join-item",
+                    title: clear_label,
+                    aria: { label: clear_label } do %>
+          <%= lucide_icon "x", class: "w-4" %>
         <% end %>
       <% end %>
-
-      <% if pagy.count.positive? %>
-        <%= button_to export_merchants_path(format: :gpx, **request.query_parameters),
-                    method: :get,
-                    class: "btn btn-circle btn-sm btn-info",
-                    title: t(".export_as_gpx"),
-                    id: "download_merchants",
-                    form: {
-                      data: {
-                        turbo: false,
-                        controller: "download",
-                        action: "download#start",
-                        download_confirm_value: t('.export_as_gpx_confirm')
-                      }
-                    } do %>
-          <span>
-            <%= lucide_icon "download", class: "w-5" %>
-          </span>
-        <% end %>
-      <% end %>
-
-      <%= render 'maps/dropdown_map_actions', merchant_sync: merchant_sync %>
     </div>
-  </div>
 
-  <div class="lg:hidden overflow-x-auto py-2">
-    <div class="flex items-center gap-2">
-      <%= render "maps/merchants_filters_coins", mode: :mobile %>
-      <%= render "maps/merchants_filters_details", query: query %>
-    </div>
+    <%= render_modal id: 'modal_filters',
+                     modal_size: "max-w-2xl",
+                     modal_title: t('filters') do %>
+      <%= render "maps/merchants_filters_form" %>
+    <% end %>
+
+    <%= render 'maps/dropdown_map_actions', merchant_sync: merchant_sync,
+                                            exportable: pagy.count.positive? %>
   </div>
 </section>

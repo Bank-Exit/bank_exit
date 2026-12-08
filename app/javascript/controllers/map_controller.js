@@ -119,8 +119,12 @@ export default class MapController extends MapBaseController {
     current.pathname = newPathname;
     window.history.replaceState(null, "", current);
 
-    // Update merchants filter form action
-    document.getElementById("merchants_filter").action = current.pathname;
+    // Filtering must keep the displayed position
+    document
+      .querySelectorAll("#merchants_filter, #coins_filter")
+      .forEach((form) => {
+        form.action = current.pathname;
+      });
 
     this.#updateRefererUrl(current.href);
   }

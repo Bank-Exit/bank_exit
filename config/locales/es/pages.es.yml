@@ -201,14 +201,8 @@ es:
 
   maps:
     index:
-      title: El mapa Monero, Bitcoin y June
-      description: Mapa Monero de comercios que aceptan XMR, Bitcoin y June. Encuentra un comercio cerca de ti con los datos abiertos de OpenStreetMap.
-      headline_html: |
-        "Gasta utilizando un medio de intercambio global descentralizado, fungible, soberano, con comisiones bajas e imposible de rastrear por defecto".
-        <br />
-        Libertad de efectivo, por primera vez en 2.500 años. #noCBDC
-
-      free_open_data_html: Los datos que se muestran en el mapa son <strong>gratuitos</strong>, <strong>de código abierto</strong> y provienen de <strong>OpenStreetMap</strong>.
+      title: "Monero Map: comercios que aceptan XMR y Bitcoin"
+      description: "Monero Map: mapa de comercios que aceptan XMR, Bitcoin y June. Encuentra un comercio cerca de ti con los datos abiertos de OpenStreetMap."
 
       expand_map: Ampliar el mapa
       collapse_map: Reducir el mapa
@@ -217,7 +211,21 @@ es:
       description: Puntos de venta que aceptan criptomonedas (exportación Bank-Exit)
 
     merchants:
+      suggest: Sugerir
       suggest_merchant: Sugerir un comerciante
+
+    page_header:
+      title: Monero Map
+      headline: Comercios que aceptan Monero, Bitcoin y June
+
+    about:
+      title: ¿Dónde gastar tus Monero?
+      description: "Monero Map reúne los comercios, restaurantes y servicios que aceptan Monero (XMR) en todo el mundo, así como los que aceptan Bitcoin y June. Elige una moneda, busca una ciudad o una categoría y paga directamente, sin banco."
+      free_open_data_html: Los datos que se muestran en el mapa son <strong>gratuitos</strong>, <strong>de código abierto</strong> y provienen de <strong>OpenStreetMap</strong>.
+      countries_title: Comercios Monero por país
+
+    merchants_filters_coins:
+      legend: Filtrar por moneda
 
     merchants_filters:
       export_as_gpx: Descargar los comerciantes
@@ -227,6 +235,10 @@ es:
       clear_search_query: Borrar búsqueda
 
     dropdown_map_actions:
+      options: Opciones del mapa
+      display_title: Visualización
+      data_title: Datos
+      community_title: Comunidad
       map_title: El mapa
       last_updated_at: Actualizado al %{last_updated_at}
       map_fit_bounds: Centrarse en las empresas

@@ -112,7 +112,7 @@ module CoinsHelper
 
         if striped
           elements << tag.span(
-            class: 'absolute top-1/2 -left-2 h-1 w-[140%] -rotate-45 bg-error'
+            class: 'absolute top-[44%] -left-[20%] h-[12%] w-[140%] -rotate-45 bg-error'
           )
         end
 
@@ -121,10 +121,20 @@ module CoinsHelper
     end
   end
 
+  # @return [Array<String>] known coins the map is filtered by
+  def selected_map_coins
+    Setting::MERCHANTS_FILTER_COINS.map(&:to_s) & Array(params[:coins])
+  end
+
+  # Other active filters of the map, to keep when the coins change.
   def hidden_coins_filter_params
-    params.slice(
+    filters = params.slice(
       :search, :country, :continent, :category,
-      :delivery, :order_by_survey, :include_atms
-    )
+      :delivery, :order_by_survey, :onchain_only, :no_kyc
+    ).to_unsafe_h.compact_blank
+
+    # Remembered in session, but reset by a search without this param.
+    filters[:include_atms] = '1' if include_atms?
+    filters
   end
 end
