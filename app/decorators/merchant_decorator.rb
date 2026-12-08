@@ -138,14 +138,14 @@ class MerchantDecorator < ProfesionalDecorator
     Coin.where(identifiers, decorate: true)
   end
 
-  # Description for the search engines: the one of the merchant, or a sentence
-  # built from its coins, category and location.
+  # Description for the search engines: a sentence built from the coins,
+  # category and location of the merchant, followed by its own description.
   #
-  # @return [String] e.g. "Foo accepts payments in Monero. Bakery, Paris, France"
+  # @return [String] e.g. "Foo accepts payments in Monero. Bakery, Paris, France. Fresh bread"
   def meta_description
-    text = description.presence || [accepted_coins_sentence, summary].compact_blank.join(' ')
+    details = [summary, description].compact_blank.join('. ')
 
-    text.squish.truncate(META_DESCRIPTION_LENGTH)
+    "#{accepted_coins_sentence} #{details}".squish.truncate(META_DESCRIPTION_LENGTH)
   end
 
   private

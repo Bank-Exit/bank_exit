@@ -76,12 +76,13 @@ class SEOMetaTagsTest < ActionDispatch::IntegrationTest
     end
   end
 
-  test 'should use the description of a merchant when it has one' do
-    merchant = FactoryBot.create(:merchant, :monero, description: "Fresh bread\nevery day")
+  test 'should add the description of a merchant after its data' do
+    merchant = FactoryBot.create(:merchant, :monero, name: 'Foo', description: "Fresh bread\nevery day")
 
     get merchant_en_path(merchant)
 
-    assert_equal 'Fresh bread every day', css_select('meta[name="description"]').sole['content']
+    assert_equal 'Foo accepts payments in Monero. Bakery, MyCity, France. Fresh bread every day',
+                 css_select('meta[name="description"]').sole['content']
   end
 
   test 'should not index the search results and the embedded map' do
