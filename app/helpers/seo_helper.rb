@@ -7,7 +7,7 @@ module SEOHelper
       reverse: true,
       charset: 'utf-8',
       lang: I18n.locale,
-      alternate: alternates,
+      alternate: alternate_urls { |locale| url_for(locale: locale, only_path: false) },
       canonical: canonical_url,
       prev: pagy&.page_url(:previous, absolute: true),
       next: pagy&.page_url(:next, absolute: true),
@@ -40,6 +40,18 @@ module SEOHelper
       'turbo-prefetch': 'false',
       'mobile-web-app-capable': 'yes'
     )
+  end
+
+  # URLs of a page in each locale. The one of the default locale is also used
+  # as `x-default`, for the visitors whose language is not available.
+  #
+  # @yieldparam locale [String]
+  # @yieldreturn [String] URL of the page in this locale
+  # @return [Hash{Symbol => String}]
+  def alternate_urls
+    urls = I18n.available_locales.index_with { |locale| yield locale.to_s }
+
+    urls.merge('x-default': urls[I18n.default_locale])
   end
 
   def schema_dot_org_organization
@@ -314,16 +326,6 @@ module SEOHelper
   # Opaque icon: iOS fills the transparent areas in black.
   def apple_touch_icon_path
     "/pwa/apple-touch-icon-#{I18n.locale == :fr ? 'fr' : 'en'}.png"
-  end
-
-  def alternates
-    hash = {}
-
-    I18n.available_locales.each do |locale|
-      hash[locale] = url_for(locale: locale.to_s, only_path: false)
-    end
-
-    hash
   end
 
   def canonical_url

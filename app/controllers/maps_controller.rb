@@ -200,7 +200,7 @@ class MapsController < PublicController
     image = helpers.image_url("/pwa/screenshot-wide-#{I18n.locale}.jpg")
 
     set_meta_tags canonical: maps_url,
-                  alternate: I18n.available_locales.index_with { |locale| maps_url(locale: locale.to_s) },
+                  alternate: helpers.alternate_urls { |locale| maps_url(locale: locale) },
                   og: { url: maps_url, image: { _: image, width: 1920, height: 1080 } },
                   twitter: { card: 'summary_large_image', url: maps_url, image: image }
   end

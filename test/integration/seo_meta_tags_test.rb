@@ -101,4 +101,18 @@ class SEOMetaTagsTest < ActionDispatch::IntegrationTest
       assert_select 'meta[name="robots"]', count: 0
     end
   end
+
+  test 'should stay on the French page and declare the English one as x-default' do
+    {
+      '/fr' => :root_en_url,
+      '/fr/map/8/10/10' => :maps_en_url,
+      '/fr/directories' => :directories_en_url
+    }.each do |french_path, english_route|
+      get french_path
+
+      assert_response :ok
+      assert_select 'html[lang="fr"]'
+      assert_equal public_send(english_route), css_select('head link[rel="alternate"][hreflang="x-default"]').sole['href']
+    end
+  end
 end
