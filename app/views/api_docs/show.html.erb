@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bank-Exit API Documentation</title>
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+  </head>
+
+  <body>
+    <div id="api-docs" data-openapi-url="<%= openapi_v1_path %>"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@scalar/api-reference@1.87.0/dist/browser/standalone.js"></script>
+    <script nonce="<%= content_security_policy_nonce %>">
+      const container = document.querySelector("#api-docs")
+
+      Scalar.createApiReference(container, {
+        url: container.dataset.openapiUrl,
+        authentication: { preferredSecurityScheme: "bearer_auth" },
+        // Nothing is sent to the Scalar services, and the token is not stored
+        agent: { disabled: true },
+        telemetry: false,
+        persistAuth: false,
+        hideClientButton: true,
+        showDeveloperTools: "never"
+      })
+    </script>
+  </body>
+</html>

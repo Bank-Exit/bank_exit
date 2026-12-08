@@ -13,5 +13,4 @@ SimpleCov.configure do
   skip 'lib/tasks/annotate_rb.rake'
   skip 'app/channels'
   skip 'app/views/pwa'
-  skip 'app/views/rswag'
 end

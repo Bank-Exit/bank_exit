@@ -13,8 +13,6 @@ gem 'turbo-rails'
 
 # API
 gem 'blueprinter'
-gem 'rswag-api'
-gem 'rswag-ui'
 
 # Features
 gem 'action_policy'
@@ -61,7 +59,6 @@ group :development, :test do
   gem 'faker'
   gem 'herb'
   gem 'rspec-rails'
-  gem 'rswag-specs'
   gem 'rubocop'
   gem 'rubocop-performance'
   gem 'rubocop-rails'
@@ -78,6 +75,7 @@ end
 
 group :test do
   gem 'factory_bot_rails'
+  gem 'openapi_first', '>= 4.5', require: false
   gem 'shoulda-matchers'
   gem 'simplecov', require: false
   gem 'webmock'

@@ -195,6 +195,7 @@ GEM
       activesupport (>= 6.1)
     groupdate (6.8.0)
       activesupport (>= 7.2)
+    hana (1.3.7)
     hashdiff (1.3.0)
     herb (0.11.3-aarch64-linux-gnu)
     herb (0.11.3-aarch64-linux-musl)
@@ -233,9 +234,11 @@ GEM
       rdoc (>= 4.0.0)
       reline (>= 0.4.2)
     json (2.21.2)
-    json-schema (6.2.1)
-      addressable (~> 2.8)
-      bigdecimal (>= 3.1, < 5)
+    json_schemer (2.5.0)
+      bigdecimal
+      hana (~> 1.3)
+      regexp_parser (~> 2.0)
+      simpleidn (~> 0.2)
     kamal (2.12.0)
       activesupport (>= 7.0)
       base64 (~> 0.2)
@@ -344,6 +347,11 @@ GEM
       faye-websocket (>= 0.11, < 1.0)
       json (>= 2.6.2, < 3.0)
       unicode-emoji (>= 3.3.1, < 5.0)
+    openapi_first (4.5.1)
+      drb (~> 2.0)
+      hana (~> 1.3)
+      json_schemer (>= 2.1, < 3.0)
+      rack (>= 2.2, < 4.0)
     ostruct (0.6.3)
     pagy (43.8.9)
       json
@@ -467,17 +475,6 @@ GEM
       rspec-mocks (>= 3.13.0, < 5.0.0)
       rspec-support (>= 3.13.0, < 5.0.0)
     rspec-support (3.13.8)
-    rswag-api (2.17.0)
-      activesupport (>= 5.2, < 8.2)
-      railties (>= 5.2, < 8.2)
-    rswag-specs (2.17.0)
-      activesupport (>= 5.2, < 8.2)
-      json-schema (>= 2.2, < 7.0)
-      railties (>= 5.2, < 8.2)
-      rspec-core (>= 2.14)
-    rswag-ui (2.17.0)
-      actionpack (>= 5.2, < 8.2)
-      railties (>= 5.2, < 8.2)
     rubocop (1.93.0)
       json (>= 2.3)
       language_server-protocol (~> 3.17.0.2)
@@ -519,6 +516,7 @@ GEM
       actionpack (>= 7.0)
       activemodel (>= 7.0)
     simplecov (1.3.2)
+    simpleidn (0.3.0)
     sitemap_generator (7.1.1)
       builder (~> 3.0)
     solid_cable (4.1.0)
@@ -653,6 +651,7 @@ DEPENDENCIES
   mission_control-jobs
   mobility
   nostr_ruby
+  openapi_first (>= 4.5)
   pagy
   positioning
   propshaft
@@ -662,9 +661,6 @@ DEPENDENCIES
   route_translator
   rqrcode
   rspec-rails
-  rswag-api
-  rswag-specs
-  rswag-ui
   rubocop
   rubocop-performance
   rubocop-rails

@@ -1,0 +1,87 @@
+require 'test_helper'
+
+module API
+  module V1
+    class DirectoriesTest < ActionDispatch::IntegrationTest
+      include APITestHelper
+
+      INDEX_PATH = '/en/api/v1/directories'.freeze
+
+      setup do
+        @directory = FactoryBot.create(:directory)
+        @show_path = "#{INDEX_PATH}/#{@directory.id}"
+      end
+
+      test 'index should require a live token' do
+        assert_api_unauthorized INDEX_PATH
+        assert_api_forbidden INDEX_PATH
+      end
+
+      test 'index should list the directories' do
+        api_get INDEX_PATH
+
+        assert_api_conform status: 200
+        assert_equal %w[directories], json['data'].pluck('type')
+        assert_equal(
+          { 'current_page' => 1, 'total_pages' => 1, 'per_page' => Pagy::OPTIONS[:limit], 'items_count' => 1 },
+          json['meta']
+        )
+      end
+
+      test 'index should link the other pages' do
+        FactoryBot.create_list(:directory, 2)
+
+        api_get INDEX_PATH, page: 2, per: 1
+
+        assert_api_conform status: 200
+        assert_equal %w[first last next previous], json['links'].keys.sort
+      end
+
+      test 'index should accept every documented filter' do
+        # `world` wins over the other zones, so nothing is geocoded
+        api_get INDEX_PATH,
+                query: 'Title', coins: %w[monero bitcoin], category: 'food',
+                city: 'Paris', department: 'FR-75', region: 'FR-IDF',
+                country: 'FR', continent: 'EU', world: true,
+                with_comments: true, page: 1, per: 10
+
+        assert_api_conform status: 200
+      end
+
+      test 'show should require a live token' do
+        assert_api_unauthorized @show_path
+        assert_api_forbidden @show_path
+      end
+
+      test 'show should return the directory' do
+        FactoryBot.create(:coin_wallet, :bitcoin, walletable: @directory)
+
+        api_get @show_path
+
+        assert_api_conform status: 200
+        assert_equal @directory.id, json.dig('data', 'id')
+        assert_equal @directory.id, json.dig('data', 'attributes', 'id')
+        assert_equal %w[bitcoin], json.dig('data', 'attributes', 'coins').pluck('name')
+        assert_not_includes json.dig('data', 'attributes'), 'comments'
+        assert_includes json['links'], 'self'
+      end
+
+      test 'show should include the comments when with_comments is true' do
+        FactoryBot.create(:comment, commentable: @directory)
+
+        api_get @show_path, with_comments: true
+
+        assert_api_conform status: 200
+        assert_equal 1, json.dig('data', 'attributes', 'comments').size
+      end
+
+      test 'show should return an error when the directory does not exist' do
+        api_get "#{INDEX_PATH}/nonexistent-id"
+
+        assert_api_conform status: 404
+        assert_api_error status: 404, title: 'Not Found',
+                         detail: I18n.t('exceptions.directory.not_found', locale: :en)
+      end
+    end
+  end
+end

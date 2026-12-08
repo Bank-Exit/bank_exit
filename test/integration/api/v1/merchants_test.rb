@@ -1,0 +1,103 @@
+require 'test_helper'
+
+module API
+  module V1
+    class MerchantsTest < ActionDispatch::IntegrationTest
+      include APITestHelper
+
+      INDEX_PATH = '/en/api/v1/merchants'.freeze
+
+      setup do
+        @merchant = FactoryBot.create(:merchant)
+        @show_path = "#{INDEX_PATH}/#{@merchant.identifier}"
+      end
+
+      test 'index should require a live token' do
+        assert_api_unauthorized INDEX_PATH
+        assert_api_forbidden INDEX_PATH
+      end
+
+      test 'index should ignore a token given in the URL' do
+        token = FactoryBot.create(:api_token, :live)
+
+        get INDEX_PATH, params: { token: token.token }
+
+        assert_response :unauthorized
+      end
+
+      test 'index should list the merchants' do
+        api_get INDEX_PATH
+
+        assert_api_conform status: 200
+        assert_equal %w[merchants], json['data'].pluck('type')
+        assert_equal(
+          { 'current_page' => 1, 'total_pages' => 1, 'per_page' => Pagy::OPTIONS[:limit], 'items_count' => 1 },
+          json['meta']
+        )
+      end
+
+      test 'index should link the other pages' do
+        FactoryBot.create_list(:merchant, 2)
+
+        api_get INDEX_PATH, page: 2, per: 1
+
+        assert_api_conform status: 200
+        assert_equal %w[first last next previous], json['links'].keys.sort
+      end
+
+      test 'index should accept every documented filter' do
+        api_get INDEX_PATH,
+                query: 'Merchant', coins: %w[monero bitcoin], category: 'bakery',
+                country: 'FR', continent: 'EU', no_kyc: true, with_atms: true,
+                with_comments: true, page: 1, per: 10
+
+        assert_api_conform status: 200
+      end
+
+      test 'index should only include the ATMs when with_atms is true' do
+        atm = FactoryBot.create(:merchant, category: 'atm')
+
+        api_get INDEX_PATH
+        assert_equal [@merchant.identifier], json['data'].pluck('id')
+
+        api_get INDEX_PATH, with_atms: false
+        assert_equal [@merchant.identifier], json['data'].pluck('id')
+
+        api_get INDEX_PATH, with_atms: true
+        assert_equal [@merchant.identifier, atm.identifier].sort, json['data'].pluck('id').sort
+      end
+
+      test 'show should require a live token' do
+        assert_api_unauthorized @show_path
+        assert_api_forbidden @show_path
+      end
+
+      test 'show should return the merchant' do
+        api_get @show_path
+
+        assert_api_conform status: 200
+        assert_equal @merchant.identifier, json.dig('data', 'id')
+        assert_equal @merchant.identifier, json.dig('data', 'attributes', 'id')
+        assert_not_includes json.dig('data', 'attributes'), 'comments'
+        assert_includes json['links'], 'self'
+      end
+
+      test 'show should include the comments when with_comments is true' do
+        FactoryBot.create(:comment, commentable: @merchant)
+
+        api_get @show_path, with_comments: true
+
+        assert_api_conform status: 200
+        assert_equal 1, json.dig('data', 'attributes', 'comments').size
+      end
+
+      test 'show should return an error when the merchant does not exist' do
+        api_get "#{INDEX_PATH}/nonexistent-id"
+
+        assert_api_conform status: 404
+        assert_api_error status: 404, title: 'Not Found',
+                         detail: I18n.t('exceptions.merchant.not_found', locale: :en)
+      end
+    end
+  end
+end
