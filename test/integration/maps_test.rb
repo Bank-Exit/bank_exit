@@ -42,4 +42,21 @@ class MapsTest < ActionDispatch::IntegrationTest
       assert_select %(head link[rel="alternate"][hreflang="#{locale}"][href="#{url}"])
     end
   end
+
+  test 'should use the localized PWA screenshot as large sharing image' do
+    I18n.available_locales.each do |locale|
+      get "/#{locale}/map"
+
+      path = "/pwa/screenshot-wide-#{locale}.jpg"
+      url = "http://www.example.com#{path}"
+
+      assert_path_exists Rails.public_path.join(path.delete_prefix('/'))
+      assert_select 'meta[property="og:image"]', count: 1
+      assert_select %(meta[property="og:image"][content="#{url}"])
+      assert_select 'meta[property="og:image:width"][content="1920"]'
+      assert_select 'meta[property="og:image:height"][content="1080"]'
+      assert_select %(meta[name="twitter:image"][content="#{url}"])
+      assert_select 'meta[name="twitter:card"][content="summary_large_image"]'
+    end
+  end
 end

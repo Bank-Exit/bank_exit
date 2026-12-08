@@ -24,7 +24,6 @@ class MapsController < PublicController
 
   helper_method :current_map_path
 
-  after_action :set_seo
   skip_after_action :record_page_view, only: :fetch_markers
 
   # @route GET /fr/map {locale: "fr"} (maps_fr)
@@ -70,7 +69,7 @@ class MapsController < PublicController
 
         @directory_friends = DirectoryFriend.all
 
-        set_canonical_meta_tags
+        set_seo
       end
 
       format.turbo_stream
@@ -180,20 +179,15 @@ class MapsController < PublicController
     @longitude = map_params[:lon].presence || Setting::MAP_DEFAULT_LONGITUDE
   end
 
-  def set_seo
-    image = view_context.image_url('projects/map/cover.jpg')
-
-    set_meta_tags og: { image: image },
-                  twitter: { image: image }
-  end
-
   # The same map is served for any coordinates and filters: only its short
   # URL, listed in the sitemap, must be indexed.
-  def set_canonical_meta_tags
+  def set_seo
+    image = helpers.image_url("/pwa/screenshot-wide-#{I18n.locale}.jpg")
+
     set_meta_tags canonical: maps_url,
                   alternate: I18n.available_locales.index_with { |locale| maps_url(locale: locale.to_s) },
-                  og: { url: maps_url },
-                  twitter: { url: maps_url }
+                  og: { url: maps_url, image: { _: image, width: 1920, height: 1080 } },
+                  twitter: { card: 'summary_large_image', url: maps_url, image: image }
   end
 
   def redirect_to_localized_map
