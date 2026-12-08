@@ -6,6 +6,9 @@ class SearchesController < PublicController
   # @route GET /en/search {locale: "en"} (search_en)
   # @route GET /search
   def show
+    # Any query gives a new page repeating the content of other ones.
+    set_meta_tags noindex: true
+
     if params[:page].nil? || params.expect(:page).to_i == 1
       if query.present?
         tutorials = Tutorial.by_query(query)

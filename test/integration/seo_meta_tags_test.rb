@@ -83,4 +83,22 @@ class SEOMetaTagsTest < ActionDispatch::IntegrationTest
 
     assert_equal 'Fresh bread every day', css_select('meta[name="description"]').sole['content']
   end
+
+  test 'should not index the search results and the embedded map' do
+    ['/en/search', '/en/search?query=foo', '/en/map/embed'].each do |path|
+      get path
+
+      assert_response :ok
+      assert_equal 'noindex', css_select('meta[name="robots"]').sole['content']
+    end
+  end
+
+  test 'should index the other pages' do
+    ['/en', '/en/map', '/en/directories'].each do |path|
+      get path
+
+      assert_response :ok
+      assert_select 'meta[name="robots"]', count: 0
+    end
+  end
 end

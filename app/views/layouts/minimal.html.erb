@@ -2,6 +2,9 @@
 
 <html lang="<%= I18n.locale %>" data-theme="<%= @theme %>">
   <head>
+    <%# Only made to be embedded, search engines must use the map page. %>
+    <meta content="noindex" name="robots">
+
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
