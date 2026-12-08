@@ -2,6 +2,9 @@
 
 User-agent: *
 Disallow: /admin
+Disallow: /*/admin$
+Disallow: /*/admin/
 Disallow: /session/new
+Disallow: /*/session/new
 
 Sitemap: https://bank-exit.org/sitemap.xml.gz
