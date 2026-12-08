@@ -16,7 +16,8 @@ de:
 
   welcome:
     index:
-      title: Bank-Exit Kollektiv
+      title: Mit Monero, Bitcoin und June bezahlen
+      description: "Finde Geschäfte und Dienste, die Monero, Bitcoin und June akzeptieren: Karte, Verzeichnis und Anleitungen des Bank-Exit Kollektivs."
       headline: Ein freiwilliges, überparteiliches Kollektiv, dessen Ziel es ist, so vielen Bürgern wie möglich legale, friedliche und souveräne Werkzeuge anzubieten, um eine Bankentrennung und Resilienz zu ermöglichen.
       video_caption: Rückmeldung eines Markgärtners, der Monero nutzt
 
@@ -369,6 +370,8 @@ de:
 
   directories:
     index:
+      title: Online-Verzeichnis für Monero und Bitcoin
+      description: "Online-Shops und Anbieter ohne Ladengeschäft, die Monero, Bitcoin und June akzeptieren. Suche nach Kategorie, Währung oder Ort."
       new_entry_title: Eintrag vorschlagen
       headline_directory_explanation: Für alle Online-Verkäufe sowie für Geschäfte ohne physisches oder lokales Ladengeschäft.
       headline_directory_physical_merchants_html: Ansonsten siehe die Karte der %{link}.
@@ -405,6 +408,10 @@ de:
   charts:
     no_data: Keine Daten
     collapsed: "Weniger als %{minimum} Ergebnisse (%{size})"
+
+  searches:
+    show:
+      title: Suche
 
   statistics:
     show:

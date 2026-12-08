@@ -16,7 +16,8 @@ it:
 
   welcome:
     index:
-      title: Collettivo Bank-Exit
+      title: Spendi Monero, Bitcoin e June vicino a te
+      description: "Trova negozi e servizi che accettano Monero, Bitcoin e June: mappa, elenco e guide del Collettivo Bank-Exit."
       headline: Un collettivo volontario e apartitico che mira a offrire strumenti legali, pacifici e sovrani al maggior numero possibile di cittadini, per favorire l’emancipazione bancaria e la resilienza.
       video_caption: Feedback da un orticoltore che usa Monero
 
@@ -369,6 +370,8 @@ it:
 
   directories:
     index:
+      title: Elenco online Monero e Bitcoin
+      description: "Negozi online e professionisti senza sede fisica che accettano Monero, Bitcoin e June. Cerca per categoria, moneta o luogo."
       new_entry_title: Suggerisci una voce
       headline_directory_explanation: Per tutte le vendite online e per le attività che non hanno un negozio fisico o locale.
       headline_directory_physical_merchants_html: Altrimenti, consulta la mappa dei %{link}.
@@ -405,6 +408,10 @@ it:
   charts:
     no_data: Nessun dato
     collapsed: "Meno di %{minimum} risultati (%{size})"
+
+  searches:
+    show:
+      title: Ricerca
 
   statistics:
     show:

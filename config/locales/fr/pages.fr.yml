@@ -16,7 +16,8 @@ fr:
 
   welcome:
     index:
-      title: Collectif Sortie de Banque
+      title: Dépenser en Monero, Bitcoin et June
+      description: "Trouvez des commerces et services acceptant Monero, Bitcoin et June : carte, annuaire et tutoriels du Collectif Sortie de Banque."
       headline: Collectif apartisan et bénévole, dont l'objectif est d'offir des outils légaux, pacifiques et souverains à un maximum de citoyens, afin de permettre l'émancipation bancaire et la résilience.
       video_caption: Retour d'expérience d'un maraîcher avec Monero
 
@@ -378,6 +379,8 @@ fr:
 
   directories:
     index:
+      title: Annuaire en ligne Monero et Bitcoin
+      description: "Boutiques en ligne et professionnels sans local acceptant Monero, Bitcoin et June. Recherchez par catégorie, monnaie ou lieu."
       new_entry_title: Proposer une entrée
       headline_directory_explanation: Pour toutes les ventes en ligne, et pour les commerces qui n'ont pas de boutique physique ou locale.
       headline_directory_physical_merchants_html: Autrement, voir la carte des %{link}
@@ -414,6 +417,10 @@ fr:
   charts:
     no_data: Aucune donnée
     collapsed: "Moins de %{minimum} résultats (%{size})"
+
+  searches:
+    show:
+      title: Recherche
 
   statistics:
     show:

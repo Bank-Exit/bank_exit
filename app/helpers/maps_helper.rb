@@ -15,7 +15,7 @@ module MapsHelper
   end
 
   def embed_map_attribution_html
-    link_to map_attribution_html, root_url, title: I18n.t('welcome.index.title')
+    link_to map_attribution_html, root_url, title: I18n.t('seo.default.title')
   end
 
   def merchants_as_table?
