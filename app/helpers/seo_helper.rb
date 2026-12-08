@@ -255,7 +255,7 @@ module SEOHelper
         name: faq.question,
         acceptedAnswer: {
           '@type': 'Answer',
-          text: text.join(' ')
+          text: parsed_faq_answer(text.join(' '), only_path: false)
         }
       }
     end

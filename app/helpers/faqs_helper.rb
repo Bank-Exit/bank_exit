@@ -10,17 +10,18 @@ module FAQsHelper
   # modifying the given answer.
   #
   # @param answer [String] e.g. "See {{maps#index}}."
+  # @param only_path [Boolean] false to get absolute URLs, e.g. in JSON-LD
   # @return [String]
-  def parsed_faq_answer(answer)
-    answer.gsub(FAQ_ROUTE_PATTERN) { faq_route_link(Regexp.last_match(1)) }
+  def parsed_faq_answer(answer, only_path: true)
+    answer.gsub(FAQ_ROUTE_PATTERN) { faq_route_link(Regexp.last_match(1), only_path: only_path) }
   end
 
   private
 
   # @param route [String] e.g. "tutorials#show->accounting"
-  def faq_route_link(route)
+  def faq_route_link(route, only_path:)
     controller, action, id = route.split(/#|->/)
-    url = url_for(controller: controller, action: action, id: id)
+    url = url_for(controller: controller, action: action, id: id, only_path: only_path)
 
     link_to(faq_link_label(controller, id) || url, url)
   end

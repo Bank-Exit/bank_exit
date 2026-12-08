@@ -33,4 +33,18 @@ class SEOMetaTagsTest < ActionDispatch::IntegrationTest
       end
     end
   end
+
+  test 'should have absolute links in the structured data of the FAQ' do
+    I18n.available_locales.each do |locale|
+      get "/#{locale}/faq"
+
+      faq_page = css_select('script[type="application/ld+json"]')
+                 .map { JSON.parse(it.text) }
+                 .find { it['@type'] == 'FAQPage' }
+      answers = faq_page['mainEntity'].map { it.dig('acceptedAnswer', 'text') }.join
+
+      assert_not_includes answers, '{{'
+      assert_includes answers, %(href="#{public_send("new_merchant_proposal_#{locale}_url")}")
+    end
+  end
 end
