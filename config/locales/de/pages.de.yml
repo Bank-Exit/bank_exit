@@ -201,6 +201,7 @@ de:
   maps:
     index:
       title: Die Monero-, Bitcoin- und Juni-Karte
+      description: Monero-Karte der Geschäfte, die XMR, Bitcoin und June akzeptieren. Finde Händler in deiner Nähe mit freien Daten von OpenStreetMap.
       headline_html: |
         "Auf der Suche nach einem dezentralisierten, globalen Zahlungsmittel, das fungibel, souverän, gebührenarm und standardmäßig nicht nachverfolgbar ist."
         <br />

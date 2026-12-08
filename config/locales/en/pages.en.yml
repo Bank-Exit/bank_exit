@@ -209,6 +209,7 @@ en:
   maps:
     index:
       title: The Monero, Bitcoin and June map
+      description: Monero map of shops and places accepting XMR, Bitcoin and June worldwide. Find merchants near you, with free and open OpenStreetMap data.
       headline_html: |
         "Looking for a decentralized global means of exchange that is fungible, sovereign, low fees and untraceable by default."
         <br />

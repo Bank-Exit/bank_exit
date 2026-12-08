@@ -59,4 +59,19 @@ class MapsTest < ActionDispatch::IntegrationTest
       assert_select 'meta[name="twitter:card"][content="summary_large_image"]'
     end
   end
+
+  test 'should describe the map in each locale without truncation' do
+    descriptions = I18n.available_locales.map do |locale|
+      get "/#{locale}/map"
+
+      description = css_select('meta[name="description"]').sole['content']
+
+      assert_equal I18n.t('maps.index.description', locale: locale), description
+      assert_includes description, 'Monero'
+
+      description
+    end
+
+    assert_equal descriptions.uniq, descriptions
+  end
 end
