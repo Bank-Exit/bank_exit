@@ -110,7 +110,7 @@ de:
 
     documentation_embed_map:
       show:
-        integration_description_html: Um die Bitcoin-, Monero- und Juni-Karte in deine Webseite einzubetten, wähle die Version %{url} oder %{iframe}.
+        integration_description_html: Um die Bitcoin-, Monero- und June-Karte in deine Webseite einzubetten, wähle die Version %{url} oder %{iframe}.
         parameters_description: Du kannst die folgenden Parameter verwenden, um die Darstellung der Karte anzupassen.
         iframe: <iframe>
         url_to_embed: Einbettungs-URL kopieren
@@ -201,7 +201,7 @@ de:
 
   maps:
     index:
-      title: Die Monero-, Bitcoin- und Juni-Karte
+      title: Die Monero-, Bitcoin- und June-Karte
       description: Monero-Karte der Geschäfte, die XMR, Bitcoin und June akzeptieren. Finde Händler in deiner Nähe mit freien Daten von OpenStreetMap.
       headline_html: |
         "Auf der Suche nach einem dezentralisierten, globalen Zahlungsmittel, das fungibel, souverän, gebührenarm und standardmäßig nicht nachverfolgbar ist."

@@ -201,7 +201,7 @@ es:
 
   maps:
     index:
-      title: El mapa Monero, Bitcoin et June
+      title: El mapa Monero, Bitcoin y June
       description: Mapa Monero de comercios que aceptan XMR, Bitcoin y June. Encuentra un comercio cerca de ti con los datos abiertos de OpenStreetMap.
       headline_html: |
         "Gasta utilizando un medio de intercambio global descentralizado, fungible, soberano, con comisiones bajas e imposible de rastrear por defecto".
