@@ -1,9 +1,5 @@
 <%= simple_form_for '',
-  url: pretty_map_path(
-    zoom: params[:zoom],
-    lat: params[:lat],
-    lon: params[:lon]
-  ),
+  url: current_map_path,
   id: 'merchants_filter',
   method: :get,
   html: { class: '@container space-y-3 p-2' },

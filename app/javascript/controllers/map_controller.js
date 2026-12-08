@@ -126,16 +126,24 @@ export default class MapController extends MapBaseController {
   }
 
   // Replaces the given coordinates in a "/map/:zoom/:lat/:lon"
-  // or "/:locale/map/:zoom/:lat/:lon" pathname.
+  // or "/:locale/map/:zoom/:lat/:lon" pathname. They are added
+  // to the short "/:locale/map" pathname, which has none yet.
   #buildPathname(current, { zoom, latitude, longitude }) {
-    const segments = current.pathname.split("/");
-    if (segments.length !== 5 && segments.length !== 6) return;
+    const match = current.pathname.match(
+      /^((?:\/[a-z]{2})?\/map)(?:\/([^/]+)\/([^/]+)\/([^/]+))?\/?$/,
+    );
+    if (!match) return;
 
-    const prefix = segments.slice(0, -3);
-    const [currentZoom, currentLatitude, currentLongitude] = segments.slice(-3);
+    const [
+      ,
+      prefix,
+      currentZoom = this.zoomValue,
+      currentLatitude = this.latitudeValue,
+      currentLongitude = this.longitudeValue,
+    ] = match;
 
     return [
-      ...prefix,
+      prefix,
       zoom ?? currentZoom,
       latitude ?? currentLatitude,
       longitude ?? currentLongitude,

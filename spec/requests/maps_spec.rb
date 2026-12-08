@@ -7,13 +7,13 @@ RSpec.describe 'Maps' do
     context 'without search options' do
       subject! { get '/map' }
 
-      it { is_expected.to redirect_to pretty_map_en_path(zoom: 5, lat: 45.7831, lon: 3.0824) }
+      it { is_expected.to redirect_to maps_en_path }
     end
 
     context 'with search options' do
       subject! { get '/map?country=IT' }
 
-      it { is_expected.to redirect_to pretty_map_en_path(zoom: 5, lat: 45.7831, lon: 3.0824, country: 'IT') }
+      it { is_expected.to redirect_to maps_en_path(country: 'IT') }
     end
   end
 
@@ -65,13 +65,13 @@ RSpec.describe 'Maps' do
       context 'without search options' do
         subject! { get "/#{locale}/map" }
 
-        it { is_expected.to redirect_to send("pretty_map_#{locale}_path", zoom: 5, lat: 45.7831, lon: 3.0824) }
+        it { expect(response).to have_http_status :ok }
       end
 
       context 'with search options' do
         subject! { get "/#{locale}/map?country=IT" }
 
-        it { is_expected.to redirect_to send("pretty_map_#{locale}_path", zoom: 5, lat: 45.7831, lon: 3.0824, country: 'IT') }
+        it { expect(response).to have_http_status :ok }
       end
     end
 

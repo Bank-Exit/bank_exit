@@ -50,7 +50,9 @@
 
     <div class="flex items-center gap-2">
       <% if map_merchants_filters_count > 0 %>
-        <%= link_to pretty_map_path, class: "btn btn-circle btn-sm btn-error", title: t('maps.merchants_filters_form.clear_search_query') do %>
+        <%= link_to current_map_path,
+                    class: "btn btn-circle btn-sm btn-error",
+                    title: t('maps.merchants_filters_form.clear_search_query') do %>
           <%= lucide_icon "trash", class: "w-5" %>
         <% end %>
       <% end %>

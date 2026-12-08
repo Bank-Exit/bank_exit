@@ -18,8 +18,11 @@ class MapsController < PublicController
              by: -> { encrypted_ip }, name: 'export_merchants'
 
   before_action :set_zoom, :set_latitude, :set_longitude
-  before_action :redirect_with_coordinates, if: :missing_coordinates?, only: :index
+  before_action :redirect_to_localized_map, if: :unlocalized_map?, only: :index
+  before_action :redirect_with_coordinates, if: :partial_coordinates?, only: :index
   before_action :set_page_display, only: :index
+
+  helper_method :current_map_path
 
   after_action :set_seo
   skip_after_action :record_page_view, only: :fetch_markers
@@ -67,11 +70,7 @@ class MapsController < PublicController
 
         @directory_friends = DirectoryFriend.all
 
-        set_meta_tags canonical: pretty_map_url(
-          zoom: Setting::MAP_DEFAULT_ZOOM,
-          lat: Setting::MAP_DEFAULT_LATITUDE,
-          lon: Setting::MAP_DEFAULT_LONGITUDE
-        )
+        set_canonical_meta_tags
       end
 
       format.turbo_stream
@@ -170,15 +169,15 @@ class MapsController < PublicController
   end
 
   def set_zoom
-    @zoom = map_params[:zoom]
+    @zoom = map_params[:zoom].presence || Setting::MAP_DEFAULT_ZOOM
   end
 
   def set_latitude
-    @latitude = map_params[:lat]
+    @latitude = map_params[:lat].presence || Setting::MAP_DEFAULT_LATITUDE
   end
 
   def set_longitude
-    @longitude = map_params[:lon]
+    @longitude = map_params[:lon].presence || Setting::MAP_DEFAULT_LONGITUDE
   end
 
   def set_seo
@@ -188,18 +187,38 @@ class MapsController < PublicController
                   twitter: { image: image }
   end
 
-  def redirect_with_coordinates
-    redirect_to pretty_map_path(
-      locale: find_locale,
-      zoom: @zoom || Setting::MAP_DEFAULT_ZOOM,
-      lat: @latitude || Setting::MAP_DEFAULT_LATITUDE,
-      lon: @longitude || Setting::MAP_DEFAULT_LONGITUDE,
-      params: request.query_parameters
-    )
+  # The same map is served for any coordinates and filters: only its short
+  # URL, listed in the sitemap, must be indexed.
+  def set_canonical_meta_tags
+    set_meta_tags canonical: maps_url,
+                  alternate: I18n.available_locales.index_with { |locale| maps_url(locale: locale.to_s) },
+                  og: { url: maps_url },
+                  twitter: { url: maps_url }
   end
 
-  def missing_coordinates?
-    params[:lat].blank? || params[:lon].blank? || params[:zoom].blank?
+  def redirect_to_localized_map
+    redirect_to maps_path(locale: find_locale, params: request.query_parameters)
+  end
+
+  def redirect_with_coordinates
+    redirect_to current_map_path(params: request.query_parameters)
+  end
+
+  # @return [String] the map path with the displayed coordinates
+  def current_map_path(**)
+    pretty_map_path(zoom: @zoom, lat: @latitude, lon: @longitude, **)
+  end
+
+  def unlocalized_map?
+    params[:locale].blank? && coordinates_params.none?
+  end
+
+  def partial_coordinates?
+    coordinates_params.any? && !coordinates_params.all?
+  end
+
+  def coordinates_params
+    params.values_at(:zoom, :lat, :lon).map(&:present?)
   end
 
   def set_page_display

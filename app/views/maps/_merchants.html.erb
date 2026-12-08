@@ -25,7 +25,7 @@
 
       <p class="text-lg"><%= t('empty_results') %></p>
 
-      <%= link_to pretty_map_path, class: "btn btn-error" do %>
+      <%= link_to current_map_path, class: "btn btn-error" do %>
         <%= t('maps.merchants_filters_form.clear_search_query') %>
         <%= lucide_icon "trash", class: "w-5" %>
       <% end %>
