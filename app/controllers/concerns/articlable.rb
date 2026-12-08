@@ -21,6 +21,22 @@ module Articlable
     set_meta_tags title: article.title,
                   description: article.overview
 
+    add_article_urls(article)
+
     @previous_article, @next_article = article.object.class.neighbors(article)
+  end
+
+  # An article which is not translated displays the content of the default
+  # locale: only the URLs of its translations must be indexed.
+  def add_article_urls(article)
+    urls = helpers.alternate_urls do |locale|
+      polymorphic_url(article, locale: locale) if locale.to_sym.in?(article.translated_locales)
+    end
+    canonical = urls[I18n.locale] || urls[I18n.default_locale]
+
+    set_meta_tags canonical: canonical,
+                  alternate: urls,
+                  og: { url: canonical },
+                  twitter: { url: canonical }
   end
 end

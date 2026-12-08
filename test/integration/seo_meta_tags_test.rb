@@ -115,4 +115,24 @@ class SEOMetaTagsTest < ActionDispatch::IntegrationTest
       assert_equal public_send(english_route), css_select('head link[rel="alternate"][hreflang="x-default"]').sole['href']
     end
   end
+
+  test 'should only declare the available translations of an article' do
+    # Neither its title nor its text is translated in German.
+    get '/de/blogs/cbdc-digital-euro'
+
+    assert_equal blog_en_url('cbdc-digital-euro'), css_select('link[rel="canonical"]').sole['href']
+    assert_equal %w[en es fr x-default], css_select('head link[rel="alternate"][hreflang]').pluck('hreflang').sort
+
+    # Only its title is translated in German.
+    get '/de/projects/cheque'
+
+    assert_equal project_en_url('cheque'), css_select('link[rel="canonical"]').sole['href']
+    assert_equal %w[en fr x-default], css_select('head link[rel="alternate"][hreflang]').pluck('hreflang').sort
+  end
+
+  test 'should keep a translated article as canonical' do
+    get '/es/blogs/cbdc-digital-euro'
+
+    assert_equal blog_es_url('cbdc-digital-euro'), css_select('link[rel="canonical"]').sole['href']
+  end
 end

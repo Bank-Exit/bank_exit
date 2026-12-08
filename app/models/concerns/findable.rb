@@ -42,6 +42,13 @@ module Findable
       end
     end
 
+    # @return [Boolean] false when the row comes from the default locale
+    def row_in?(locale, identifier)
+      rows_for(locale).any? do |row|
+        row['identifier'] == identifier && !row['missing_content_for_locale']
+      end
+    end
+
     def neighbors(record, decorate: false)
       records = all(decorate: decorate)
       index = records.index { it.identifier == record.identifier }

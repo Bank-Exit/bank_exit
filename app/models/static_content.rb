@@ -31,7 +31,22 @@ class StaticContent
     @render_template
   end
 
+  # Locales whose content is really translated: the other ones display the
+  # title or the text of the default locale.
+  #
+  # @return [Array<Symbol>]
+  def translated_locales
+    @translated_locales ||= I18n.available_locales.select do |locale|
+      self.class.row_in?(locale, identifier) && template_in?(locale)
+    end
+  end
+
   private
+
+  # A template without locale in its name is shared by all of them.
+  def template_in?(locale)
+    Rails.root.glob("app/views/#{template}.{#{locale}.html,html}.*").any?
+  end
 
   def template
     @template ||= "#{self.class.model_name.plural}/#{identifier.underscore}/show"

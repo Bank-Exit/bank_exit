@@ -46,7 +46,7 @@ module SEOHelper
   # as `x-default`, for the visitors whose language is not available.
   #
   # @yieldparam locale [String]
-  # @yieldreturn [String] URL of the page in this locale
+  # @yieldreturn [String, nil] URL of the page in this locale, nil to skip it
   # @return [Hash{Symbol => String}]
   def alternate_urls
     urls = I18n.available_locales.index_with { |locale| yield locale.to_s }

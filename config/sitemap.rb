@@ -125,9 +125,9 @@ SitemapGenerator::Sitemap.create(**options) do
 
         projects = Project.all
         projects.each do |project|
-          next if project.identifier == 'map'
+          next unless locale.in?(project.translated_locales)
 
-          add project_path(project.identifier), alternates: (I18n.available_locales.map do |locale|
+          add project_path(project.identifier), alternates: (project.translated_locales.map do |locale|
             {
               href: project_url(project.identifier, locale: locale.to_s, host: options[:default_host]),
               lang: locale.to_s
@@ -144,7 +144,9 @@ SitemapGenerator::Sitemap.create(**options) do
 
         blogs = Blog.all
         blogs.each do |blog|
-          add blog_path(blog.identifier), alternates: (I18n.available_locales.map do |locale|
+          next unless locale.in?(blog.translated_locales)
+
+          add blog_path(blog.identifier), alternates: (blog.translated_locales.map do |locale|
             {
               href: blog_url(blog.identifier, locale: locale.to_s, host: options[:default_host]),
               lang: locale.to_s
@@ -161,7 +163,9 @@ SitemapGenerator::Sitemap.create(**options) do
 
         tutorials = Tutorial.all
         tutorials.each do |tutorial|
-          add tutorial_path(tutorial.identifier), alternates: (I18n.available_locales.map do |locale|
+          next unless locale.in?(tutorial.translated_locales)
+
+          add tutorial_path(tutorial.identifier), alternates: (tutorial.translated_locales.map do |locale|
             {
               href: tutorial_url(tutorial.identifier, locale: locale.to_s, host: options[:default_host]),
               lang: locale.to_s
