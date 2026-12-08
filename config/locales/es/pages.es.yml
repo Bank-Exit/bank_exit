@@ -281,6 +281,7 @@ es:
     show:
       home_delivery: Entrega a domicilio
       itinerary_title: Itinerario
+      meta_description: "%{name} acepta pagos en %{coins}."
       last_survey_warning_html: Este comerciante no ha sido verificado desde <span title="%{raw_date}">%{date}</span>. Es posible que la información indicada ya no corresponda.
       view_on_osm: Abrir en OpenStreetMap
       soft_deleted_warning: Este comerciante fue marcado como pre-eliminado el %{date}. Ya no aparecerá en los resultados de búsqueda mientras no haya sido reactivado o eliminado definitivamente.

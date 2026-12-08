@@ -28,6 +28,8 @@ class MerchantDecorator < ProfesionalDecorator
   MEDIUM_OUTDATED_AFTER = 2.years
   HARD_OUTDATED_AFTER = 3.years
 
+  META_DESCRIPTION_LENGTH = 150
+
   # @param category [String, nil]
   # @return [String]
   def self.friendly_category(category)
@@ -136,7 +138,33 @@ class MerchantDecorator < ProfesionalDecorator
     Coin.where(identifiers, decorate: true)
   end
 
+  # Description for the search engines: the one of the merchant, or a sentence
+  # built from its coins, category and location.
+  #
+  # @return [String] e.g. "Foo accepts payments in Monero. Bakery, Paris, France"
+  def meta_description
+    text = description.presence || [accepted_coins_sentence, summary].compact_blank.join(' ')
+
+    text.squish.truncate(META_DESCRIPTION_LENGTH)
+  end
+
   private
+
+  def accepted_coins_sentence
+    coin_names = pretty_coins.map { it.bitcoin_ln? ? 'Bitcoin Lightning' : it.name }.uniq
+    return "#{name}." if coin_names.empty?
+
+    I18n.t('merchants.show.meta_description', name: name, coins: coin_names.to_sentence)
+  end
+
+  # @return [String] e.g. "Bakery, Paris, France"
+  def summary
+    [
+      (friendly_category if category?),
+      city,
+      (formatted_country(show_flag: false) if country?)
+    ].compact_blank.join(', ')
+  end
 
   # @return [Array<ActiveSupport::TimeWithZone>] current time in each time
   #   zone of the country, empty when the country is unknown

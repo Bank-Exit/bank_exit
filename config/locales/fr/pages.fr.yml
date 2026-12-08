@@ -290,6 +290,7 @@ fr:
     show:
       home_delivery: Livraison à domicile
       itinerary_title: Itinéraire
+      meta_description: "%{name} accepte les paiements en %{coins}."
       last_survey_warning_html: Ce commerçant n'a pas été vérifié depuis <span title="%{raw_date}">%{date}</span>. Les informations indiquées peuvent ne plus correspondre.
       view_on_osm: Ouvrir sur OpenStreetMap
       soft_deleted_warning: Ce commerçant a été marqué comme pré-supprimé le %{date}. Il ne ressortira plus dans les résultats de recherche tant qu'il n'aura pas été réactivé ou supprimé définitivement.

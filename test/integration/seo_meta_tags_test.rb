@@ -47,4 +47,40 @@ class SEOMetaTagsTest < ActionDispatch::IntegrationTest
       assert_includes answers, %(href="#{public_send("new_merchant_proposal_#{locale}_url")}")
     end
   end
+
+  test 'should describe a merchant without description from its data' do
+    merchant = FactoryBot.create(:merchant, :monero, :lightning, :lightning_contactless, name: 'Foo')
+
+    {
+      en: 'Foo accepts payments in Monero and Bitcoin Lightning. Bakery, MyCity, France',
+      fr: 'Foo accepte les paiements en Monero et Bitcoin Lightning. Boulangerie, MyCity, France'
+    }.each do |locale, description|
+      get public_send("merchant_#{locale}_path", merchant)
+
+      assert_equal description, css_select('meta[name="description"]').sole['content']
+    end
+  end
+
+  test 'should skip the missing location in the description of a merchant' do
+    {
+      { city: nil } => 'Foo accepts payments in Monero. Bakery, France',
+      { city: '' } => 'Foo accepts payments in Monero. Bakery, France',
+      { city: nil, country: nil } => 'Foo accepts payments in Monero. Bakery',
+      { city: nil, country: nil, category: nil } => 'Foo accepts payments in Monero.'
+    }.each do |attributes, description|
+      merchant = FactoryBot.create(:merchant, :monero, name: 'Foo', **attributes)
+
+      get merchant_en_path(merchant)
+
+      assert_equal description, css_select('meta[name="description"]').sole['content']
+    end
+  end
+
+  test 'should use the description of a merchant when it has one' do
+    merchant = FactoryBot.create(:merchant, :monero, description: "Fresh bread\nevery day")
+
+    get merchant_en_path(merchant)
+
+    assert_equal 'Fresh bread every day', css_select('meta[name="description"]').sole['content']
+  end
 end

@@ -281,6 +281,7 @@ de:
     show:
       home_delivery: Lieferung nach Hause
       itinerary_title: Route
+      meta_description: "%{name} akzeptiert Zahlungen in %{coins}."
       last_survey_warning_html: Dieser Händler wurde seit <span title="%{raw_date}">%{date}</span> nicht mehr überprüft. Die angegebenen Informationen sind möglicherweise nicht mehr aktuell.
       view_on_osm: Auf OpenStreetMap ansehen
       soft_deleted_warning: Dieser Händler wurde am %{date} als vorläufig gelöscht markiert. Er erscheint nicht mehr in den Suchergebnissen, solange er nicht reaktiviert oder endgültig gelöscht wurde.
