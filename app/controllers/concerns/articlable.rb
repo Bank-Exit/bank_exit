@@ -19,11 +19,20 @@ module Articlable
     add_breadcrumb article.title, polymorphic_path(article)
 
     set_meta_tags title: article.title,
-                  description: article.overview
+                  description: article.overview,
+                  og: { type: 'article' }
 
+    add_article_image(article) if article.logo?
     add_article_urls(article)
 
     @previous_article, @next_article = article.object.class.neighbors(article)
+  end
+
+  # Projects have a wide cover, the other articles a square logo.
+  def add_article_image(article)
+    card = article.object.is_a?(Project) ? 'summary_large_image' : 'summary'
+
+    set_meta_tags helpers.share_image_tags(helpers.image_url(article.logo), card: card)
   end
 
   # An article which is not translated displays the content of the default

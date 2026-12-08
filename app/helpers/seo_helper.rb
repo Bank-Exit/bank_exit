@@ -17,11 +17,11 @@ module SEOHelper
         title: :title,
         site_name: :site,
         description: :description,
-        image: default_image_url,
+        image: { _: default_image_url, width: 1920, height: 1080 },
         url: canonical_url
       },
       twitter: {
-        card: 'summary',
+        card: 'summary_large_image',
         site: '@SortieDeBanque',
         title: :title,
         description: :description,
@@ -29,7 +29,7 @@ module SEOHelper
         url: canonical_url
       },
       icon: [
-        { href: default_image_url, type: 'image/png' },
+        { href: image_url(logo_by_locale), type: 'image/png' },
         { href: apple_touch_icon_path, rel: 'apple-touch-icon', sizes: '180x180', type: 'image/png' }
       ],
       viewport: 'width=device-width,initial-scale=1',
@@ -40,6 +40,17 @@ module SEOHelper
       'turbo-prefetch': 'false',
       'mobile-web-app-capable': 'yes'
     )
+  end
+
+  # Meta tags replacing the default sharing image of a page on the social
+  # networks, to give to `set_meta_tags`.
+  #
+  # @param url [String]
+  # @param card [String] X card, `summary` for a square image
+  # @return [Hash]
+  def share_image_tags(url, card: 'summary_large_image')
+    { og: { image: url },
+      twitter: { card: card, image: url } }
   end
 
   # URLs of a page in each locale. The one of the default locale is also used
@@ -319,8 +330,9 @@ module SEOHelper
     t('seo.default.description')
   end
 
+  # Sharing image of the pages without their own one, see `#share_image_tags`.
   def default_image_url
-    image_url(logo_by_locale)
+    image_url("/pwa/screenshot-wide-#{I18n.locale}.jpg")
   end
 
   # Opaque icon: iOS fills the transparent areas in black.

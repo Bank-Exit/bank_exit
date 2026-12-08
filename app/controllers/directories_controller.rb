@@ -56,6 +56,10 @@ class DirectoriesController < PublicController
 
     set_meta_tags title: @directory.name,
                   description: @directory.description
+
+    return unless @directory.banner.attached?
+
+    set_meta_tags helpers.share_image_tags(rails_blob_url(@directory.banner))
   end
 
   # @route GET /fr/directories/new {locale: "fr"} (new_directory_fr)

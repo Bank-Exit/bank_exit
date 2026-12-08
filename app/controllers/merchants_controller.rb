@@ -31,6 +31,7 @@ class MerchantsController < PublicController
 
     return unless @merchant.banner.attached?
 
+    set_meta_tags helpers.share_image_tags(rails_blob_url(@merchant.banner))
     request.variant = :banner
   end
 

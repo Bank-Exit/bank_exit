@@ -197,12 +197,10 @@ class MapsController < PublicController
   # The same map is served for any coordinates and filters: only its short
   # URL, listed in the sitemap, must be indexed.
   def set_seo
-    image = helpers.image_url("/pwa/screenshot-wide-#{I18n.locale}.jpg")
-
     set_meta_tags canonical: maps_url,
                   alternate: helpers.alternate_urls { |locale| maps_url(locale: locale) },
-                  og: { url: maps_url, image: { _: image, width: 1920, height: 1080 } },
-                  twitter: { card: 'summary_large_image', url: maps_url, image: image }
+                  og: { url: maps_url },
+                  twitter: { url: maps_url }
   end
 
   def redirect_to_localized_map

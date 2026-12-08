@@ -85,6 +85,54 @@ class SEOMetaTagsTest < ActionDispatch::IntegrationTest
                  css_select('meta[name="description"]').sole['content']
   end
 
+  test 'should share the pages without image with the localized PWA screenshot' do
+    merchant = FactoryBot.create(:merchant, :monero)
+    # The translations do not fall back to English in the test environment.
+    names = I18n.available_locales.to_h { |locale| [:"name_#{locale}", 'Foo'] }
+    directory = FactoryBot.create(:directory, **names)
+
+    I18n.available_locales.each do |locale|
+      [
+        "/#{locale}",
+        public_send("faq_#{locale}_path"),
+        public_send("blog_#{locale}_path", 'france-debt'),
+        public_send("merchant_#{locale}_path", merchant),
+        public_send("directory_#{locale}_path", directory)
+      ].each do |path|
+        get path
+
+        assert_response :ok
+        assert_share_image "/pwa/screenshot-wide-#{locale}.jpg", card: 'summary_large_image'
+        assert_select 'meta[property="og:image:width"][content="1920"]'
+      end
+    end
+  end
+
+  test 'should share the articles with their own image' do
+    {
+      '/en/blogs/nostr-protocol' => ['blogs/nostr-protocol/logo.png', 'summary'],
+      '/en/tutorials/monero-nokyc' => ['tutorials/monero-nokyc/logo.png', 'summary'],
+      '/en/projects/flyer' => ['projects/flyer/cover.jpg', 'summary_large_image']
+    }.each do |path, (image, card)|
+      get path
+
+      assert_share_image ActionController::Base.helpers.image_path(image), card: card
+      assert_select 'meta[property="og:type"][content="article"]'
+      assert_select 'meta[property="og:image:width"]', count: 0
+    end
+  end
+
+  test 'should share the merchants and directories with their banner' do
+    [
+      FactoryBot.create(:merchant, :monero, :with_banner),
+      FactoryBot.create(:directory, :with_banner)
+    ].each do |record|
+      get polymorphic_path([record], locale: 'en')
+
+      assert_share_image rails_blob_path(record.banner), card: 'summary_large_image'
+    end
+  end
+
   test 'should not index the search results and the embedded map' do
     ['/en/search', '/en/search?query=foo', '/en/map/embed'].each do |path|
       get path
@@ -135,5 +183,16 @@ class SEOMetaTagsTest < ActionDispatch::IntegrationTest
     get '/es/blogs/cbdc-digital-euro'
 
     assert_equal blog_es_url('cbdc-digital-euro'), css_select('link[rel="canonical"]').sole['href']
+  end
+
+  private
+
+  # The social networks only accept absolute URLs.
+  def assert_share_image(path, card:)
+    url = "http://www.example.com#{path}"
+
+    assert_equal url, css_select('meta[property="og:image"]').sole['content']
+    assert_equal url, css_select('meta[name="twitter:image"]').sole['content']
+    assert_equal card, css_select('meta[name="twitter:card"]').sole['content']
   end
 end
