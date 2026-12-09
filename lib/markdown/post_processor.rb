@@ -116,7 +116,7 @@ module Markdown
     end
 
     def build_table_of_contents
-      label = I18n.t('.table_of_contents')
+      label = I18n.t('table_of_contents')
 
       node('nav', { 'class' => 'table-of-contents not-prose', 'aria-label' => label }, [
              node('ul', { 'class' => 'menu' }, [
