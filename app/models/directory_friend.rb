@@ -15,7 +15,7 @@ class DirectoryFriend
   def self.all
     data = load_yaml('db/yaml/directory_friends.yml')
 
-    data.map do |row|
+    data.filter_map do |row|
       model = new(row)
       next unless model.valid?
 
