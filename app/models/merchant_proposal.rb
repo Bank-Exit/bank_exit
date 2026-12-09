@@ -52,10 +52,6 @@ class MerchantProposal
     category == 'other'
   end
 
-  def decorate
-    MerchantProposalDecorator.new(self)
-  end
-
   def to_osm
     @to_osm ||= Merchants::OSMConverter.call(self)
   end

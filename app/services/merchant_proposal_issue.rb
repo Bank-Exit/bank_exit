@@ -2,7 +2,7 @@ class MerchantProposalIssue < GithubIssue
   attr_reader :merchant_proposal
 
   def initialize(merchant_proposal)
-    @merchant_proposal = merchant_proposal.decorate
+    @merchant_proposal = merchant_proposal
   end
 
   private
@@ -20,7 +20,7 @@ class MerchantProposalIssue < GithubIssue
       ```
 
       > [!NOTE]
-      > - Country: `#{merchant_proposal.formatted_country}`
+      > - Country: `#{CountryPresenter.new(merchant_proposal.country).display}`
       > - Latitude: `#{merchant_proposal.latitude.presence || '--'}`
       > - Longitude: `#{merchant_proposal.longitude.presence || '--'}`
 

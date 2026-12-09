@@ -9,7 +9,7 @@ module Merchants
     attr_reader :merchant_proposal
 
     def initialize(merchant_proposal)
-      @merchant_proposal = merchant_proposal.decorate
+      @merchant_proposal = merchant_proposal
       @data = []
     end
 
