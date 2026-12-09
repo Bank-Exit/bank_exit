@@ -1,7 +1,5 @@
 module Admin
   class DashboardPresenter < StatisticsPresenter
-    include MerchantsHelper
-
     private
 
     def today_merchants
