@@ -12,10 +12,12 @@ module CoinsHelper
     value + tag.span(" (#{coin.ticker})", class: 'opacity-70')
   end
 
-  # `Coin` identifier => `Merchant#coins` name sharing the same logo.
+  # `Coin` identifier or `Merchant` column => `Merchant#coins` name sharing
+  # the same logo.
   COIN_LOGO_ALIASES = {
     'bitcoin-lightning-network' => 'lightning',
-    'bitcoin-lightning-network-contactless' => 'contact_less'
+    'bitcoin-lightning-network-contactless' => 'lightning_contactless',
+    'contact_less' => 'lightning_contactless'
   }.freeze
 
   def icon_by_coin(coin)
@@ -113,7 +115,7 @@ module CoinsHelper
       tag.div(class: "#{size} relative", title: striped ? I18n.t('no_ln') : 'Lightning Network') do
         elements = if contact_less
                      [
-                       image_tag('coins/logo-contact_less.svg', alt: 'Logo Lightning Contactless', class: 'bg-white')
+                       image_tag('coins/logo-lightning_contactless.svg', alt: 'Logo Lightning Contactless')
                      ]
                    else
                      [
