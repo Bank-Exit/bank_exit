@@ -1,6 +1,6 @@
 FactoryBot.define do
   factory :ecosystem_item do
-    TEST_LOCALES.each do |locale|
+    I18n.available_locales.each do |locale|
       send("name_#{locale}") { "Name #{locale}" }
       send("description_#{locale}") { "Description #{locale}" }
     end

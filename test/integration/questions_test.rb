@@ -1,0 +1,56 @@
+require 'test_helper'
+
+class QuestionsTest < ActionDispatch::IntegrationTest
+  test 'should display the results of a combination not handled yet' do
+    get_results service: 'foobar'
+
+    assert_response :ok
+  end
+
+  {
+    'accounting' => 'accounting',
+    'messaging' => 'session-messaging',
+    'social_network' => 'nostr-social-network',
+    'buy_no_kyc' => 'bitcoin-nokyc',
+    'buy_btc' => 'bitcoin-nokyc',
+    'buy_xmr' => 'monero-nokyc',
+    'kitty' => 'funding-monero',
+    'debank' => 'crash-course',
+    'node' => 'monero-node-easymonerod',
+    'anonymous' => 'cakewallet-monero'
+  }.each do |service, tutorial|
+    test "should redirect the #{service} service to the #{tutorial} tutorial" do
+      get_results service: service
+
+      assert_redirected_to tutorial_en_path(tutorial)
+    end
+  end
+
+  test 'should redirect to the home page when the level is missing' do
+    get '/en/questions/results', params: { questions: { profile: 'company', service: 'debank' } }
+
+    assert_redirected_to root_en_path
+  end
+
+  [:fake, :zero_knowledge, :beginner, :intermediate, :expert, nil].each do |level|
+    test "should fetch the services of the #{level.inspect} level" do
+      post '/en/questions/fetch_services', params: { questions: { profile: 'company', level: level }.compact },
+                                           as: :turbo_stream
+
+      assert_response :ok
+    end
+  end
+
+  test 'should fetch the levels of a profile' do
+    post '/en/questions/fetch_levels', params: { questions: { profile: :company } }, as: :turbo_stream
+
+    assert_response :ok
+  end
+
+  private
+
+  def get_results(service:)
+    get '/en/questions/results',
+        params: { questions: { profile: 'company', level: 'intermediate', service: service } }
+  end
+end

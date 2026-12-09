@@ -1,0 +1,73 @@
+require 'test_helper'
+
+class WelcomeTest < ActionDispatch::IntegrationTest
+  test 'should show the snow when Christmas time is forced from the URL' do
+    travel_to Date.new(2026, 5, 1)
+
+    with_feature(:snowflakes, false) { get '/en', params: { christmas: 'true' } }
+
+    assert_includes response.body, 'snow-stack'
+  end
+
+  test 'should not show the snow when Christmas time is not forced' do
+    travel_to Date.new(2026, 5, 1)
+
+    with_feature(:snowflakes, false) { get '/en', params: { christmas: 'false' } }
+
+    assert_not_includes response.body, 'snow-stack'
+  end
+
+  test 'should link to the main content' do
+    get '/en'
+
+    assert_equal 'Skip to content', css_select('a[href="#main"]').sole.text.strip
+    assert_select 'main#main'
+    assert_select 'nav[aria-label="Main navigation"] #main_menu'
+  end
+
+  test 'should translate the accessible names' do
+    get '/fr'
+
+    assert_equal 'Rechercher', css_select('button[commandfor="search_modal"]').first['aria-label']
+    assert_equal 'Menu', css_select('button[popovertarget="main_menu"]').first['aria-label']
+    assert_equal 'Thème', css_select('[role="radiogroup"]').first['aria-label']
+    assert_equal 'Langue : Français', css_select('button[popovertarget="popover-language"]').first['aria-label']
+    assert_not_includes css_select('#popover-language').first['class'], 'dropdown-top'
+  end
+
+  test 'should hide the coin logos next to their name' do
+    get '/en'
+
+    assert_equal '', css_select('#main_menu a[href*="coins"] img').first['alt']
+  end
+
+  test 'should name the map preview link' do
+    get '/en'
+
+    assert_equal 'Access the map', css_select('#main_menu img[src*="projects/map/cover"]').first['alt']
+  end
+
+  test 'should name the links of the floating menu' do
+    sign_in_as FactoryBot.create(:user, role: :super_admin)
+
+    get '/en'
+
+    assert_equal I18n.t('application.nav.admin_area', locale: :en),
+                 css_select('.fab a[href="/en/admin"]').first['aria-label']
+    assert_equal 'Logout', css_select('.fab a[data-turbo-method="delete"]').first['aria-label']
+  end
+
+  test 'should name the modals after their title' do
+    get '/en'
+
+    assert_equal 'Help', css_select('#modal_help_title').sole.text.strip
+    assert_equal 'modal_help_title', css_select('dialog#modal_help').sole['aria-labelledby']
+    assert_nil css_select('dialog#turbo-confirm').sole['aria-labelledby']
+  end
+
+  test 'should name the auto theme radio after the system theme' do
+    get '/en'
+
+    assert_equal 'Switch to system theme', css_select('input[name="theme"][value="auto"]').sole['aria-label']
+  end
+end

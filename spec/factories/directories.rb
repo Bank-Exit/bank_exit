@@ -1,6 +1,6 @@
 FactoryBot.define do
   factory :directory do
-    TEST_LOCALES.each do |locale|
+    I18n.available_locales.each do |locale|
       send("name_#{locale}") { "Title #{locale}" }
       send("description_#{locale}") { "Description #{locale}" }
     end
