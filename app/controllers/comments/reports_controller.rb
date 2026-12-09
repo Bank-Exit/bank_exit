@@ -47,7 +47,7 @@ module Comments
         @comment.update(flag_reason: @comment_report.flag_reason)
 
         CommentMailer
-          .with(comment: @comment.object, description: description)
+          .with(comment: @comment, description: description)
           .send_report_comment
           .deliver_later
 
@@ -77,7 +77,7 @@ module Comments
     end
 
     def set_comment
-      @comment = @commentable.comments.find(params.expect(:comment_id)).decorate
+      @comment = @commentable.comments.find(params.expect(:comment_id))
     end
 
     def description

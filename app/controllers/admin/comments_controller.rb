@@ -17,7 +17,6 @@ module Admin
 
       comments = Comment.includes(:commentable)
       comments = comments.flagged if show_flagged?
-      comments = CommentDecorator.wrap(comments)
 
       @pagy, @comments = pagy(:offset, comments)
     end
@@ -63,7 +62,7 @@ module Admin
     private
 
     def set_comment
-      @comment = Comment.find(params.expect(:id)).decorate
+      @comment = Comment.find(params.expect(:id))
     end
 
     def show_flagged?

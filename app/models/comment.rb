@@ -20,6 +20,10 @@ class Comment < ApplicationRecord
   validates :rating, presence: true, inclusion: { in: (0..5) }
   validates :language, presence: true
   validates :affidavit, presence: true, acceptance: true, on: :create
+
+  def flagged?
+    flag_reason.present?
+  end
 end
 
 # == Schema Information

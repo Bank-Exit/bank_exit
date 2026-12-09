@@ -14,7 +14,7 @@ class CommentPolicy < ApplicationPolicy
   end
 
   def report?
-    record.flag_reason.blank?
+    !record.flagged?
   end
 
   private

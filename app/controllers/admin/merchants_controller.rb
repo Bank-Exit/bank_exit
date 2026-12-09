@@ -51,8 +51,7 @@ module Admin
     def show
       authorize! @merchant
 
-      comments = CommentDecorator.wrap(@merchant.comments)
-      @pagy, @comments = pagy(:offset, comments)
+      @pagy, @comments = pagy(:offset, @merchant.comments)
 
       add_breadcrumb @merchant.name, :admin_merchant_path
 

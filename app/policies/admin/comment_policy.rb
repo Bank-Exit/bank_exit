@@ -5,7 +5,7 @@ module Admin
     end
 
     def update?
-      admins_or_moderator? && record.flag_reason.present?
+      admins_or_moderator? && record.flagged?
     end
 
     def destroy?
