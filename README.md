@@ -70,6 +70,7 @@ A voluntary, non-partisan collective whose aim is to offer legal, peaceful and s
 
 - [**Minitest**](https://guides.rubyonrails.org/testing.html) — Rails default testing framework, used for all the new tests (`test/`).
 - [**RSpec**](https://rspec.info/) — Historical test suite (`spec/`), progressively replaced by Minitest.
+- [**openapi_first**](https://github.com/ahx/openapi_first) — Contract tests of the API against its OpenAPI description.
 
 ### 🧹 Other Tools
 
@@ -156,9 +157,12 @@ Addresses autocomplete is fetched from the Nominatim API through the [geocoder g
 
 ## 🔌 Public API
 
-A read-only JSON API is available under `/api/v1`, serialized with [Blueprinter](https://github.com/procore-oss/blueprinter) and authenticated by API tokens.
+A read-only JSON API is available under `/api/v1`, serialized with [Blueprinter](https://github.com/procore-oss/blueprinter) and authenticated by API tokens (`Authorization: Bearer <token>`), created in the admin space.
 
-Its OpenAPI description, [swagger/v1/swagger.yaml](swagger/v1/swagger.yaml), is written by hand and browsable with [Scalar](https://scalar.com) at http://localhost:3000/api-docs. The API tests check the requests and responses against it with [openapi_first](https://github.com/ahx/openapi_first).
+Its OpenAPI description, [swagger/v1/swagger.yaml](swagger/v1/swagger.yaml), is written by hand and must be updated with any change of the API. It is:
+
+- browsable with [Scalar](https://scalar.com) at http://localhost:3000/api-docs, and served as YAML at `/api-docs/v1/swagger.yaml`;
+- checked by the API tests: [openapi_first](https://github.com/ahx/openapi_first) validates the requests and responses against it (`assert_api_conform`), and other tests check that its fixed values (locales, coins, countries, ...) match the code.
 
 ## 🌐 Internationalization
 
