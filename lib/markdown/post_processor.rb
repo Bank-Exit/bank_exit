@@ -106,12 +106,8 @@ module Markdown
       end
     end
 
-    # Commonmarker 3 renders `<pre><code class="language-mermaid">`,
-    # Commonmarker 2 rendered `<pre lang="mermaid">`.
     def mermaid_blocks
-      fragment.css('pre[lang="mermaid"], pre > code.language-mermaid').map do |node|
-        node.name == 'pre' ? node : node.parent
-      end.uniq
+      fragment.css('pre > code.language-mermaid').map(&:parent)
     end
 
     def tables

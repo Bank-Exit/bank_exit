@@ -31,12 +31,6 @@ RSpec.describe Markdown::PostProcessor do
       it_behaves_like 'a mermaid diagram'
     end
 
-    context 'when rendered as `<pre lang="mermaid">` (Commonmarker 2)' do
-      let(:input) { "<pre lang=\"mermaid\"><code>#{diagram}\n</code></pre>" }
-
-      it_behaves_like 'a mermaid diagram'
-    end
-
     context 'when the code block is in another language' do
       let(:input) { "<pre><code class=\"language-ruby\">puts 'Hello'\n</code></pre>" }
 
