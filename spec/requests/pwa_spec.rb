@@ -12,11 +12,14 @@ RSpec.describe 'PWA' do
         it { expect(manifest['start_url']).to eq("/#{locale}/?source=pwa") }
         it { expect(manifest['description']).to eq(I18n.t('seo.default.description', locale: locale)) }
 
-        it 'only references existing files' do
-          files = (manifest['icons'] + manifest['screenshots']).pluck('src')
+        it 'only references existing screenshots' do
+          files = manifest['screenshots'].pluck('src')
 
           expect(files).to all(satisfy { |file| Rails.public_path.join(file.delete_prefix('/')).exist? })
         end
+
+        # `image_path` raises on a missing asset: the icons exist.
+        it { expect(manifest['icons'].pluck('src')).to all(match(%r{\A/assets/pwa/icon-(fr|en)-\d+x\d+-\w+\.png\z})) }
 
         it 'has a translated screenshot for computers and phones' do
           screenshots = manifest['screenshots'].to_h { |screenshot| screenshot.values_at('form_factor', 'src') }
@@ -75,7 +78,7 @@ RSpec.describe 'PWA' do
 
         icon = response.parsed_body.at_css('link[rel="apple-touch-icon"]')
 
-        expect(icon['href']).to end_with("/pwa/apple-touch-icon-#{logo}.png")
+        expect(icon['href']).to match(%r{/assets/pwa/apple-touch-icon-#{logo}-\w+\.png\z})
       end
     end
   end

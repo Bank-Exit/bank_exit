@@ -20,13 +20,13 @@
   "background_color": "#ffffff",
   "icons": [
     {
-      "src": "/pwa/icon-<%= logo %>-192x192.png",
+      "src": <%== image_path("pwa/icon-#{logo}-192x192.png").to_json %>,
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/pwa/icon-<%= logo %>-512x512.png",
+      "src": <%== image_path("pwa/icon-#{logo}-512x512.png").to_json %>,
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"

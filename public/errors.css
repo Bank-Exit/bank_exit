@@ -102,20 +102,6 @@ main header svg {
     width: 100%;
 }
 
-main img {
-    max-width: 100%;
-    width: min(100%, 10em);
-    margin-bottom: 1rem;
-
-    &:hover {
-        transform: scale(120%);
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-        transition: transform 0.3s;
-    }
-}
-
 main article p {
     margin-bottom: 1rem;
 }

@@ -337,7 +337,7 @@ module SEOHelper
 
   # Opaque icon: iOS fills the transparent areas in black.
   def apple_touch_icon_path
-    "/pwa/apple-touch-icon-#{I18n.locale == :fr ? 'fr' : 'en'}.png"
+    image_path("pwa/apple-touch-icon-#{logo_locale}.png")
   end
 
   def canonical_url

@@ -40,9 +40,12 @@ module ApplicationHelper
   end
 
   def logo_by_locale
-    return 'logo.png' if I18n.locale == :fr
+    "pwa/icon-#{logo_locale}-512x512.png"
+  end
 
-    'logo_EN.png'
+  # @return [String] "fr" or "en", the languages of the logo
+  def logo_locale(locale = I18n.locale)
+    locale.to_sym == :fr ? 'fr' : 'en'
   end
 
   # Find the corresponding flag associated to a
