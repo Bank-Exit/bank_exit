@@ -65,44 +65,13 @@ module Markdown
 
     def mermaid
       mermaid_blocks.each do |pre|
-        wrapper = Nokogiri::XML::Node.new('div', fragment)
-        wrapper['class'] = 'mermaid-container'
-        wrapper['data-controller'] = 'mermaid'
-
-        loader = Nokogiri::XML::Node.new('div', fragment)
-        loader['class'] = 'mermaid-loader js-only'
-        loader['data-mermaid-target'] = 'loader'
-        loader['aria-hidden'] = 'true'
-
-        spinner = Nokogiri::XML::Node.new('span', fragment)
-        spinner['class'] = 'loading loading-spinner loading-3xl text-primary'
-
-        loader.add_child(spinner)
-
-        diagram = Nokogiri::XML::Node.new('div', fragment)
-        diagram['class'] = 'mermaid js-only'
-        diagram['data-mermaid-target'] = 'diagram'
-        diagram.content = pre.text.strip
-
-        noscript = Nokogiri::XML::Node.new('noscript', fragment)
-
-        alert = Nokogiri::XML::Node.new('div', fragment)
-        alert['class'] = 'alert alert-error not-prose'
-
-        icon = Nokogiri::XML::DocumentFragment.parse(helpers.lucide_icon('triangle-alert'))
-        alert.add_child(icon)
-
-        text = Nokogiri::XML::Node.new('span', fragment)
-        text.content = 'JavaScript is required to load Mermaid graph'
-        alert.add_child(text)
-
-        noscript.add_child(alert)
-
-        wrapper.add_child(noscript)
-        wrapper.add_child(loader)
-        wrapper.add_child(diagram)
-
-        pre.replace(wrapper)
+        pre.replace(
+          node('div', { 'class' => 'mermaid-container', 'data-controller' => 'mermaid' }, [
+                 mermaid_noscript,
+                 mermaid_loader,
+                 node('div', { 'class' => 'mermaid js-only', 'data-mermaid-target' => 'diagram' }, text: pre.text.strip)
+               ])
+        )
       end
     end
 
@@ -110,10 +79,26 @@ module Markdown
       fragment.css('pre > code.language-mermaid').map(&:parent)
     end
 
+    def mermaid_noscript
+      icon = Nokogiri::XML::DocumentFragment.parse(helpers.lucide_icon('triangle-alert'))
+
+      node('noscript', {}, [
+             node('div', { 'class' => 'alert alert-error not-prose' }, [
+                    icon,
+                    node('span', text: 'JavaScript is required to load Mermaid graph')
+                  ])
+           ])
+    end
+
+    def mermaid_loader
+      node('div', { 'class' => 'mermaid-loader js-only', 'data-mermaid-target' => 'loader', 'aria-hidden' => 'true' }, [
+             node('span', { 'class' => 'loading loading-spinner loading-3xl text-primary' })
+           ])
+    end
+
     def tables
       fragment.css('table').each do |table|
-        wrapper = Nokogiri::XML::Node.new('div', fragment)
-        wrapper['class'] = 'overflow-x-auto'
+        wrapper = node('div', { 'class' => 'overflow-x-auto' })
 
         table.replace(wrapper)
         wrapper.add_child(table)
@@ -131,68 +116,50 @@ module Markdown
     end
 
     def build_table_of_contents
-      nav = Nokogiri::XML::Node.new('nav', fragment)
-      nav['class'] = 'table-of-contents not-prose'
-
       label = I18n.t('.table_of_contents')
-      nav['aria-label'] = label
 
+      node('nav', { 'class' => 'table-of-contents not-prose', 'aria-label' => label }, [
+             node('ul', { 'class' => 'menu' }, [
+                    node('li', {}, [
+                           node('p', { 'class' => 'menu-title' }, text: label),
+                           table_of_contents_list
+                         ])
+                  ])
+           ])
+    end
+
+    # Nests the links to the h2, h3 and h4 headings by level. Runs before
+    # {#headings}, which adds the `#` of the anchors to the heading texts.
+    def table_of_contents_list
+      list = node('ul')
+      stack = [[1, list]]
       headings = fragment.css('h2, h3, h4')
 
-      root_list = Nokogiri::XML::Node.new('ul', fragment)
-      root_list['class'] = 'menu'
-
-      root_item = Nokogiri::XML::Node.new('li', fragment)
-
-      title = Nokogiri::XML::Node.new('p', fragment)
-      title['class'] = 'menu-title'
-      title.content = label
-
-      root_item.add_child(title)
-
-      content_list = Nokogiri::XML::Node.new('ul', fragment)
-      root_item.add_child(content_list)
-
-      root_list.add_child(root_item)
-
-      stack = [[1, content_list]]
-
       headings.each_with_index do |heading, index|
-        level = heading.name.delete_prefix('h').to_i
-
+        level = heading_level(heading)
         stack.pop while stack.last[0] >= level
 
-        parent_list = stack.last[1]
+        anchor = heading.at_css('> a.anchor')
+        next unless anchor
 
-        heading_anchor = heading.at_css('> a.anchor')
-        next unless heading_anchor
-
-        li = Nokogiri::XML::Node.new('li', fragment)
-
-        link = Nokogiri::XML::Node.new('a', fragment)
-        link['href'] = heading_anchor['href']
-        link['data-turbo'] = 'false'
-        link.content = heading.text.strip
-
-        li.add_child(link)
-        parent_list.add_child(li)
+        item = node('li', {}, [
+                      node('a', { 'href' => anchor['href'], 'data-turbo' => 'false' }, text: heading.text.strip)
+                    ])
+        stack.last[1].add_child(item)
 
         next_heading = headings[index + 1]
+        next unless next_heading && heading_level(next_heading) > level
 
-        next_level = (next_heading.name.delete_prefix('h').to_i if next_heading)
-
-        next unless next_level && next_level > level
-
-        child_list = Nokogiri::XML::Node.new('ul', fragment)
-
-        li.add_child(child_list)
-
+        child_list = node('ul')
+        item.add_child(child_list)
         stack << [level, child_list]
       end
 
-      nav.add_child(root_list)
+      list
+    end
 
-      nav
+    def heading_level(heading)
+      heading.name.delete_prefix('h').to_i
     end
 
     def headings
@@ -214,6 +181,16 @@ module Markdown
       end
 
       anchor['data-turbo'] = 'false'
+    end
+
+    # @return [Nokogiri::XML::Node] a new element, with its attributes and
+    #   children, or its text
+    def node(name, attributes = {}, children = [], text: nil)
+      element = Nokogiri::XML::Node.new(name, fragment)
+      attributes.each { |attribute, value| element[attribute] = value }
+      element.content = text if text
+      children.each { element.add_child(it) }
+      element
     end
 
     def helpers

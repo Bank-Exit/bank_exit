@@ -26,6 +26,16 @@ class MarkdownPostProcessorTest < ActiveSupport::TestCase
     assert_nil process_link('https://exa mple.com')['target']
   end
 
+  test 'should nest the headings in the table of contents' do
+    html = Markdown::Renderer.call("{{toc}}\n\n## One\n\n### Two\n\n## Three\n")
+    nav = Nokogiri::HTML::DocumentFragment.parse(html).at_css('nav.table-of-contents')
+
+    assert_equal I18n.t('table_of_contents'), nav['aria-label']
+    assert_equal %w[#one #three], nav.css('.menu > li > ul > li > a').pluck('href')
+    assert_equal %w[#two], nav.css('.menu > li > ul > li > ul > li > a').pluck('href')
+    assert_equal(%w[One Two Three], nav.css('a').map { it.text.squish })
+  end
+
   private
 
   def process_link(href)
