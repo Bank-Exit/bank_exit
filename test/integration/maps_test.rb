@@ -169,11 +169,11 @@ class MapsTest < ActionDispatch::IntegrationTest
 
     get '/en/map', params: { coins: ['monero'] }
 
-    assert_select '#popover-map form[action="/en/map/merchants.gpx?coins%5B%5D=monero"] #download_merchants'
+    assert_select '#map_popover form[action="/en/map/merchants.gpx?coins%5B%5D=monero"] #download_merchants'
 
     get '/en/map', params: { coins: ['june'] }
 
-    assert_select '#popover-map'
+    assert_select '#map_popover'
     assert_select '#download_merchants', count: 0
   end
 end

@@ -47,7 +47,7 @@
                 <%= content_for :dropdown_menu, flush: true do %>
                   <%= yield :page_actions %>
                 <% end %>
-                <%= render "application/dropdown_actions", item_id: "page_actions" %>
+                <%= render "application/dropdown_actions", item: "page_actions" %>
               <% end %>
             </div>
           <% end %>

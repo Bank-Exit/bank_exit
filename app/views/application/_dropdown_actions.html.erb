@@ -1,13 +1,15 @@
-<%# locals: (item_id:, btn_style: '', details_html: {}, button_style: {}, menu_html: '', aria: nil) %>
+<%# locals: (item:, btn_style: '', details_html: {}, button_style: {}, menu_html: '', aria: nil) %>
 
 <% button_attributes = button_style.deep_dup
 button_attributes[:aria] = aria if aria.present?
-dropdown_attributes = details_html.deep_dup %>
+dropdown_attributes = details_html.deep_dup
+popover_id = dom_target(item, :popover)
+anchor_name = "--#{dom_target(item, :anchor)}" %>
 
 <button
   class="btn btn-square <%= btn_style %> print:hidden"
-  popovertarget="popover-<%= item_id %>"
-  style="anchor-name:--anchor-<%= item_id %>"
+  popovertarget="<%= popover_id %>"
+  style="anchor-name:<%= anchor_name %>"
   <%= tag.attributes(button_attributes) %>
 >
   <%= lucide_icon "ellipsis-vertical" %>
@@ -16,8 +18,8 @@ dropdown_attributes = details_html.deep_dup %>
 <div
   class="dropdown dropdown-end print:hidden"
   popover
-  id="popover-<%= item_id %>"
-  style="position-anchor:--anchor-<%= item_id %>"
+  id="<%= popover_id %>"
+  style="position-anchor:<%= anchor_name %>"
   <%= tag.attributes(dropdown_attributes) %>
 >
   <%= yield :dropdown_header %>
