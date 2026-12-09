@@ -1,7 +1,4 @@
-require 'commonmarker'
-require 'markdown/options'
-require 'markdown/indentation'
-require 'markdown/post_processor'
+require 'markdown/renderer'
 
 module Markdown
   class Handler
@@ -15,21 +12,12 @@ module Markdown
             #{erb_source}
           end
 
-          markdown = Markdown::Indentation.normalize(markdown)
-
-          html = Commonmarker.to_html(
-            markdown,
-            options: Markdown::Options::VALUE
-          )
-
-          #{partial?(template) ? PARTIAL_OUTPUT : VIEW_OUTPUT}
+          Markdown::Renderer.call(markdown, partial: #{partial?(template)}).html_safe
         RUBY
       end
 
       private
 
-      # A partial is rendered inside a Markdown view, which post-processes
-      # and wraps its HTML with the rest of the page.
       def partial?(template)
         File.basename(template.virtual_path.to_s).start_with?('_')
       end
@@ -43,22 +31,6 @@ module Markdown
       def format = nil
     end
 
-    PARTIAL_OUTPUT = <<~RUBY.freeze
-      html.html_safe
-    RUBY
-
-    VIEW_OUTPUT = <<~RUBY.freeze
-      fragment = Nokogiri::HTML::DocumentFragment.parse(html)
-
-      Markdown::PostProcessor.call(fragment)
-
-      content_tag(
-        :div,
-        fragment.to_html.html_safe,
-        class: "prose max-w-none"
-      )
-    RUBY
-
-    private_constant :UnannotatedTemplate, :PARTIAL_OUTPUT, :VIEW_OUTPUT
+    private_constant :UnannotatedTemplate
   end
 end
