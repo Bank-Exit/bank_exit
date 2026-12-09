@@ -195,24 +195,11 @@
         </div>
 
         <div class="flex items-center">
-          <% outdated_level = merchant.outdated_level
-            icon_class = 'w-5 h-5' %>
-
           <span
             class="tooltip tooltip-left"
             data-tip="<%= t('merchants.last_survey_on.last_survey_on', date: merchant.last_survey_on ? time_ago_in_words(merchant.last_survey_on) : ": " + t('unknown')) %>"
           >
-            <% if outdated_level == :unknown %>
-              <%= lucide_icon 'shield-question-mark', class: icon_class %>
-            <% else %>
-              <% if outdated_level == :soft %>
-                <%= lucide_icon 'check-check', class: "#{icon_class} text-success-strong" %>
-              <% elsif outdated_level == :medium %>
-                <%= lucide_icon 'triangle-alert', class: "#{icon_class} text-warning-strong" %>
-              <% elsif outdated_level == :hard %>
-                <%= lucide_icon 'triangle-alert', class: "#{icon_class} text-error-strong" %>
-              <% end %>
-            <% end %>
+            <%= outdated_level_icon(merchant.outdated_level, size: "w-5 h-5") %>
           </span>
         </div>
       <% end %>
