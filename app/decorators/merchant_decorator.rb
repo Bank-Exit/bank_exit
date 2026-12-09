@@ -23,11 +23,6 @@ class MerchantDecorator < ProfesionalDecorator
     gold?: 'gold'
   }.freeze
 
-  # Age of the last survey from which a merchant is considered
-  # outdated, see `#outdated_level`.
-  MEDIUM_OUTDATED_AFTER = 2.years
-  HARD_OUTDATED_AFTER = 3.years
-
   META_DESCRIPTION_LENGTH = 150
 
   # @param category [String, nil]
@@ -115,21 +110,6 @@ class MerchantDecorator < ProfesionalDecorator
       coins: coins,
       popup_path: merchant_popup_path(identifier)
     }
-  end
-
-  def might_be_outdated?
-    outdated_level == :hard
-  end
-
-  # @return [Symbol] :unknown, :soft, :medium or :hard
-  def outdated_level
-    return :unknown unless object.last_survey_on
-
-    case object.last_survey_on.to_date
-    when MEDIUM_OUTDATED_AFTER.ago.to_date.. then :soft
-    when HARD_OUTDATED_AFTER.ago.to_date.. then :medium
-    else :hard
-    end
   end
 
   def pretty_coins

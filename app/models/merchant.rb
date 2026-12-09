@@ -44,6 +44,11 @@ class Merchant < ApplicationRecord
   scope :no_kyc, -> { where(ask_kyc: false) }
   scope :not_atms, -> { where.not(category: :atm).or(where(category: nil)) }
 
+  # Age of the last survey from which a merchant is considered
+  # outdated, see `#outdated_level`.
+  MEDIUM_OUTDATED_AFTER = 2.years
+  HARD_OUTDATED_AFTER = 3.years
+
   CACHE_VERSION_KEY = 'merchants/cache_version'.freeze
 
   # Version of every cache built from the merchants (filters, map markers,
@@ -83,6 +88,21 @@ class Merchant < ApplicationRecord
 
   def atm?
     category == 'atm'
+  end
+
+  def might_be_outdated?
+    outdated_level == :hard
+  end
+
+  # @return [Symbol] :unknown, :soft, :medium or :hard
+  def outdated_level
+    return :unknown unless last_survey_on
+
+    case last_survey_on
+    when MEDIUM_OUTDATED_AFTER.ago.to_date.. then :soft
+    when HARD_OUTDATED_AFTER.ago.to_date.. then :medium
+    else :hard
+    end
   end
 
   def to_directory!
