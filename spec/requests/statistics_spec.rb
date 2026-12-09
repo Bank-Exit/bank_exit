@@ -259,7 +259,7 @@ RSpec.describe 'Statistics' do
     describe "GET /#{locale}/stats/daily_merchants.json" do
       subject! { get "/#{locale}/stats/daily_merchants", params: { date: Date.current.to_s }, as: :json }
 
-      let(:merchant) { MerchantDecorator.new(Merchant.order(created_at: :desc).first) }
+      let(:merchant) { MerchantDecorator.new(Merchant.order(created_at: :desc, id: :desc).first) }
 
       it 'returns the merchants of the day', :aggregate_failures do
         expect(response.parsed_body.size).to eq 3
