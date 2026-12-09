@@ -34,8 +34,9 @@
             <% if @merchant_sync.added_merchants_count <= max_items || show_all %>
               <pre class="collapse-content json-colorized"><%= AutoLinker.call(
                 highlight(
-                  json_highlight(@merchant_sync.payload_added_merchants),
-                  params[:query]
+                  JSONHighlighter.new(@merchant_sync.payload_added_merchants).colorize,
+                  params[:query],
+                  sanitize: false
                 ),
                 link: :urls,
                 attributes: { target: :_blank, rel: "noopener" }
@@ -70,11 +71,11 @@
               <% if @merchant_sync.no_diff? %>
                 <% diffy = @merchant_sync.payload_before_updated_merchants %>
                 <% diffy = AutoLinker.call(
-                     json_highlight(diffy),
+                     JSONHighlighter.new(diffy).colorize,
                      link: :urls,
                      attributes: { target: :_blank, rel: "noopener" }
                    ) %>
-                <pre class="collapse-content json-colorized"><%= params[:query].present? ? highlight(diffy, params[:query]) : diffy %></pre>
+                <pre class="collapse-content json-colorized"><%= params[:query].present? ? highlight(diffy, params[:query], sanitize: false) : diffy %></pre>
               <% else %>
                 <% diffy = diffy_json(
                      @merchant_sync.payload_before_updated_merchants.to_json,
@@ -87,7 +88,7 @@
                      attributes: { target: :_blank, rel: "noopener" }
                    ) %>
                 <div class="collapse-content json-diff">
-                  <%= params[:query].present? ? highlight(diffy, params[:query]) : diffy %>
+                  <%= params[:query].present? ? highlight(diffy, params[:query], sanitize: false) : diffy %>
                 </div>
               <% end %>
             <% else %>
@@ -121,7 +122,7 @@
 
             <% if @merchant_sync.soft_deleted_merchants_count <= max_items || show_all %>
               <pre class="collapse-content json-colorized"><%= AutoLinker.call(
-                json_highlight(@merchant_sync.payload_soft_deleted_merchants),
+                JSONHighlighter.new(@merchant_sync.payload_soft_deleted_merchants).colorize,
                 attributes: { target: :_blank, rel: "noopener" }
               ) %></pre>
             <% else %>
