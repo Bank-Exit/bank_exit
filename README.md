@@ -3,7 +3,7 @@
 A voluntary, non-partisan collective whose aim is to offer legal, peaceful and sovereign tools to as many citizens as possible, to enable banking emancipation and resilience.
 
 <p align="center">
-  <img src="app/assets/images/pwa/icon-en-512x512.png" width="auto" height="200" alt="Bank-Exit logo">
+  <img src="app/assets/images/pwa/icon-en-512x512.png" width="200" height="200" alt="Bank-Exit logo">
   <img src="app/assets/images/pwa/icon-fr-512x512.png" width="200" height="200" alt="Logo Sortie de Banque">
 </p>
 
@@ -11,34 +11,42 @@ A voluntary, non-partisan collective whose aim is to offer legal, peaceful and s
 
 - [Features](#-features)
 - [Tech Stack](#-tech-stack)
-- [Getting Started](#-getting-started)
+- [Getting Started](#️-getting-started)
 - [Available Commands](#-available-commands)
 - [ENV vars](#-env-vars)
 - [Merchant Data](#-merchant-data)
 - [Map Routing](#-map-routing)
+- [Public API](#-public-api)
 - [Internationalization](#-internationalization)
 - [Tutorials](#-tutorials)
-- [Assets and Media](#-assets-and-medias)
+- [Assets and Media](#️-assets-and-media)
 - [Running Tests](#-running-tests)
 - [Contributing](#-contributing)
-- [Security](#-security)
 - [License](#-license)
 
 ## ✨ Features
 
-- Interactive map of merchants accepting **Bitcoin**, **Monero**, and **Ġ1 (June)**
-- Directory of professionals who accept these cryptocurrencies
+- Interactive map of merchants accepting **Bitcoin** (on-chain and Lightning), **Monero**, **Ġ1 (June)**, **gold** and **silver**
+- Directory of professionals who accept these payment methods, with comments and ratings
+- Merchant opening hours parsed from OpenStreetMap, with the current state (open / closed)
+- Itineraries to a merchant and GPX export of the map
+- Statistics about the merchants (by coin, country, category, ...)
 - Dedicated **Pro Space** to assist businesses in offering crypto payments in-store
 - Blog and tutorials section to educate users and merchants
+- Installable **Progressive Web App** (PWA)
+- Public, read-only JSON API
+- Administration space: merchants synchronization, contents, jobs ([Mission Control](https://github.com/rails/mission_control-jobs)), analytics and Nostr publications
 
 ## 🧰 Tech Stack
 
 ### 🛠️ Backend
 
-- [**Ruby on Rails 8**](https://rubyonrails.org/) — Full-stack web framework optimized for productivity.
+- [**Ruby on Rails**](https://rubyonrails.org/) — Full-stack web framework optimized for productivity.
 - [**Solid Queue**](https://github.com/rails/solid_queue) — Active Job adapter using the database as a durable queue backend.
 - [**Solid Cable**](https://github.com/rails/solid_cable) — Action Cable adapter backed by the database.
 - [**Solid Cache**](https://github.com/rails/solid_cache) — In-database caching engine integrated with Rails.
+- [**Action Policy**](https://actionpolicy.evilmartians.io/) — Authorization of the admin and API actions.
+- [**Mobility**](https://github.com/shioyama/mobility) — Translation of the database contents.
 
 ### 🗄️ Database
 
@@ -49,26 +57,35 @@ A voluntary, non-partisan collective whose aim is to offer legal, peaceful and s
 - [**Hotwire**](https://hotwired.dev/) — Modern HTML-over-the-wire framework for reactive UIs.
   - [**Turbo**](https://turbo.hotwired.dev/) — Speeds up navigation and updates without full page reloads.
   - [**Stimulus**](https://stimulus.hotwired.dev/) — Lightweight JavaScript framework to enhance HTML behavior.
-- [**Importmap**](https://github.com/rails/importmap-rails) — Load JavaScript modules directly in the browser, no bundler required.
-- [**DaisyUI**](https://daisyui.com/) — Tailwind CSS component library for building UI elements quickly.
+- [**Importmap**](https://github.com/rails/importmap-rails) — Load JavaScript modules directly in the browser, no bundler and no `package.json`.
+- [**Tailwind CSS**](https://tailwindcss.com/) and [**DaisyUI**](https://daisyui.com/) — Utility-first CSS and its component library.
+- Charts are built with plain HTML and CSS, without any JavaScript charting library.
 
 ### 🚀 Deployment
 
 - [**Kamal**](https://kamal-deploy.org/) — Lightweight Docker-based deployment tool maintained by the Rails team.
+- [**Thruster**](https://github.com/basecamp/thruster) — HTTP/2 proxy with asset caching and compression in front of Puma.
 
 ### 🧪 Testing
 
-- [**RSpec**](https://rspec.info/) — Behavior-driven development testing framework for Ruby and Rails.
+- [**Minitest**](https://guides.rubyonrails.org/testing.html) — Rails default testing framework, used for all the new tests (`test/`).
+- [**RSpec**](https://rspec.info/) — Historical test suite (`spec/`), progressively replaced by Minitest.
 
 ### 🧹 Other Tools
 
-- [**Rubocop**](https://github.com/rubocop/rubocop) — Ruby code linter and formatter following community conventions.
+- [**RuboCop**](https://github.com/rubocop/rubocop) — Ruby code linter and formatter following community conventions.
+- [**Herb**](https://herb-tools.dev/) — ERB views linter and formatter (configured in [.herb.yml](.herb.yml)).
+- [**Brakeman**](https://brakemanscanner.org/) and [**bundler-audit**](https://github.com/rubysec/bundler-audit) — Security analysis of the code and the gems.
+
+### 📦 In-house libraries
+
+Some small features are implemented in [lib/](lib) instead of depending on a gem: opening hours parsing and checking, OSRM text instructions, Markdown rendering, auto-linking, JSON diff and highlighting, HTML/CSS charts, feature flags, retries, ...
 
 ## ⚙️ Getting Started
 
 ### Prerequisites
 
-- **Ruby (see `.ruby-version`)**  
+- **Ruby (see [.ruby-version](.ruby-version))**  
   Recommended installation method: [mise](https://mise.jdx.dev/lang/ruby.html) — a minimal, fast, and dependable Ruby installer.  
   See the official Rails guide for details: [Installing Ruby on Rails](https://guides.rubyonrails.org/install_ruby_on_rails.html#installing-ruby)
 
@@ -77,33 +94,43 @@ A voluntary, non-partisan collective whose aim is to offer legal, peaceful and s
 ### Installation
 
 ```bash
-$ git clone https://github.com/Bank-Exit/bank_exit
-$ cd bank_exit
+git clone https://github.com/Bank-Exit/bank_exit
+cd bank_exit
 
-$ bin/setup # default setup, no merchants sync
+# Default setup, no merchants sync, then start the development server
+bin/setup
 
-# Fetch all merchants from Overpass API
-$ bin/setup --sync-merchants
+# Fetch all merchants from the Overpass API
+bin/setup --sync-merchants
 
-# Same as above but skip country assignment that would take hours
-$ bin/setup --sync-merchants --skip-countries
+# Same as above but skip the country assignment that would take hours
+bin/setup --sync-merchants --skip-countries
 ```
 
+Other `bin/setup` flags:
+
+- `--reset` – Reset the database (drop, create, load the schema and the seeds).
+- `--skip-server` – Do not start the development server at the end of the setup.
+
 > [!TIP]
-> Website is now ready to be accessed at http://localhost:3000 ! 🎉
+> The website is now ready to be accessed at http://localhost:3000 ! 🎉
 
 > [!WARNING]
-> `$ bin/setup --sync-merchants` would take hours because an individual geocoding call is involved for each row to get the country code.  
-> To speed up process, use the `--skip-countries` flag when calling setup script.
+> `bin/setup --sync-merchants` would take hours because an individual geocoding call is involved for each row to get the country code.  
+> To speed up the process, use the `--skip-countries` flag.
 
 ## 💻 Available Commands
 
 - `bin/setup` – Initial setup of the Rails project including dependencies, ENV, database, ...
-- `bin/dev` – Start processes defined in [Procfile](Procfile) (web and css)
+- `bin/dev` – Start the processes defined in [Procfile.dev](Procfile.dev) (web and css)
 - `bin/rails server` – Start the Rails server only
-- `bin/rails db:migrate` – Run migrations to database
+- `bin/rails db:migrate` – Run the database migrations
 - `bin/rails sitemap:refresh:no_ping` – Regenerate the sitemap
+- `bin/ci` – Run the full CI locally (see [Running Tests](#-running-tests))
 - `bundle exec chusaku` – Annotate Rails controllers with route info
+- `bundle exec annotaterb models` – Annotate models with their schema (done automatically after `db:migrate` in development)
+
+In development, sent emails can be read at http://localhost:3000/letter_opener.
 
 ## 🌿 ENV vars
 
@@ -111,18 +138,31 @@ Refer to the [Wiki article](https://github.com/Bank-Exit/bank_exit/wiki/ENV-vari
 
 ## 🏪 Merchant Data
 
-Merchant data that populate the map are retrieved dynamically from the [Overpass](https://overpass-turbo.eu/) API.
+Merchant data that populate the map are retrieved from the [Overpass](https://overpass-turbo.eu/) API.
 
-A recurring task, managed by [SolidQueue](https://github.com/rails/solid_queue#recurring-tasks), runs every 6 hours to automatically refresh merchants data.
-A manual refresh button is still possible in the `maps#index` page.
+Recurring tasks, managed by [Solid Queue](https://github.com/rails/solid_queue#recurring-tasks) and declared in [config/recurring.yml](config/recurring.yml):
+
+- every 6 hours, the merchants are synchronized with OpenStreetMap;
+- every day, the outdated merchants are cleared;
+- every day, the sitemap is regenerated.
+
+Each synchronization and its steps (with the Overpass retries) are tracked in the admin space, where a manual synchronization can also be started, after a minimum delay since the last one.
 
 ## 🧭 Map Routing
 
-Itinerary is calculated by the [OSRM Routing API](https://project-osrm.org/docs/v5.5.1/api) that detects the fastest way by car.
+Itineraries are calculated by the [OSRM Routing API](https://project-osrm.org/docs/v5.5.1/api), which detects the fastest way by car.
 
-Adresses autocomplete are fetched from the Nominatim API through the [geocoder gem](https://github.com/alexreisner/geocoder).
+Addresses autocomplete is fetched from the Nominatim API through the [geocoder gem](https://github.com/alexreisner/geocoder).
+
+## 🔌 Public API
+
+A read-only JSON API is available under `/api/v1`, serialized with [Blueprinter](https://github.com/procore-oss/blueprinter) and authenticated by API tokens.
+
+Its OpenAPI documentation is generated by rswag from the API specs and browsable at http://localhost:3000/api-docs.
 
 ## 🌐 Internationalization
+
+The website is available in English, French, German, Italian and Spanish.
 
 Refer to the [Wiki article](<https://github.com/Bank-Exit/bank_exit/wiki/Internationalization-(i18n)>) to add or update a new locale.
 
@@ -135,15 +175,30 @@ Refer to the [Wiki article](https://github.com/Bank-Exit/bank_exit/wiki/Tutorial
 - Background images are coming from [Unsplash](https://unsplash.com).
 - SVG icons are taken from [Lucide icons](https://lucide.dev).
 - Map markers are extracted from [spritesheet.svg](public/map/spritesheet.svg).
-- Contact brands icons are coming from official website or Wikipedia.
+- Contact brands icons are coming from official websites or Wikipedia.
 
 ## 🧪 Running Tests
 
-Before submitting any changes, please ensure the test suite passes:
+Before submitting any changes, please ensure the whole CI passes:
 
 ```bash
-$ bin/ci
+bin/ci
 ```
+
+It runs, as defined in [config/ci.rb](config/ci.rb): RuboCop, Herb, bundler-audit, the importmap audit, Brakeman, the Minitest and RSpec suites and the seeds.
+
+Suites can also be run on their own:
+
+```bash
+bin/rails test
+```
+
+```bash
+bin/rspec
+```
+
+> [!NOTE]
+> New tests are written with Minitest in `test/`. The RSpec suite in `spec/` is kept until it is migrated.
 
 ## 🤝 Contributing
 
