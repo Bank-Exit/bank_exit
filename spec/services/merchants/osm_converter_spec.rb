@@ -108,7 +108,7 @@ RSpec.describe Merchants::OSMConverter do
         let(:delivery) { false }
 
         it { is_expected.not_to match 'delivery=yes' }
-        it { is_expected.not_to match 'delivery_zone=' }
+        it { is_expected.not_to match 'delivery:zone=' }
       end
 
       context 'when value is true' do
@@ -118,14 +118,14 @@ RSpec.describe Merchants::OSMConverter do
           let(:delivery_zone) { 'World' }
 
           it { is_expected.to match 'delivery=yes' }
-          it { is_expected.to match 'delivery_zone=World' }
+          it { is_expected.to match 'delivery:zone=World' }
         end
 
         context 'when :delivery_zone is not set' do
           let(:delivery_zone) { nil }
 
           it { is_expected.to match 'delivery=yes' }
-          it { is_expected.not_to match 'delivery_zone=' }
+          it { is_expected.not_to match 'delivery:zone=' }
         end
       end
     end

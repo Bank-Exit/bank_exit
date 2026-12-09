@@ -89,7 +89,7 @@ module Merchants
     def set_other_keys
       if delivery
         @data << %w[delivery yes]
-        @data << ['delivery_zone', delivery_zone] if delivery_zone
+        @data << ['delivery:zone', delivery_zone] if delivery_zone
       end
 
       @data << ['opening_hours', opening_hours] if opening_hours
