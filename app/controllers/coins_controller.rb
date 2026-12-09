@@ -21,6 +21,6 @@ class CoinsController < PublicController
   end
 
   def set_coin
-    @coin = Coin.find(identifier, decorate: true)
+    @coin = Coin.find(identifier)
   end
 end

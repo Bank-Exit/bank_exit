@@ -6,7 +6,7 @@
                 data: { turbo_stream: true } do %>
     <div class="avatar bg-white rounded-full">
       <div class="w-16">
-        <%= image_tag coin.image,
+        <%= image_tag icon_by_coin(coin.identifier),
                     alt: "Logo for #{coin.name}",
                     loading: :lazy %>
       </div>
@@ -27,7 +27,7 @@
           hover:ring-primary motion-safe:transition-colors
         "
       >
-        <%= image_tag coin.image,
+        <%= image_tag icon_by_coin(coin.identifier),
                       alt: "Logo for #{coin.name}",
                       loading: :lazy %>
       </div>

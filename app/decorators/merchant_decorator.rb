@@ -115,7 +115,7 @@ class MerchantDecorator < ProfesionalDecorator
   def pretty_coins
     identifiers = COIN_IDENTIFIERS.filter_map { |predicate, identifier| identifier if public_send(predicate) }
 
-    Coin.where(identifiers, decorate: true)
+    Coin.where(identifiers)
   end
 
   # Description for the search engines: a sentence built from the coins,

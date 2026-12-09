@@ -1,6 +1,6 @@
 module CoinsHelper
   def name_with_ticker(coin)
-    value = image_tag(coin.image,
+    value = image_tag(icon_by_coin(coin.identifier),
                       title: coin.name,
                       alt: "Logo for #{coin.name}",
                       loading: :lazy,

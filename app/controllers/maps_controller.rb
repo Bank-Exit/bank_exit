@@ -65,7 +65,7 @@ class MapsController < PublicController
 
     respond_to do |format|
       format.html do
-        @all_coins = Coin.all(decorate: true)
+        @all_coins = Coin.all
 
         @faqs = FAQ.by_category(FAQ_CATEGORY)
 

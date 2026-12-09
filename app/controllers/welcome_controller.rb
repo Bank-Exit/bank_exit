@@ -14,7 +14,7 @@ class WelcomeController < PublicController
   # @route GET /en {locale: "en"} (root_en)
   # @route GET / (root)
   def index
-    @coins = Coin.all(decorate: true)
+    @coins = Coin.all
     @profiles = Questions::BuildProfiles.call
     @levels = Questions::BuildLevels.call
 

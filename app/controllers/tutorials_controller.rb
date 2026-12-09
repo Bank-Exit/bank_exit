@@ -34,6 +34,6 @@ class TutorialsController < PublicController
   end
 
   def set_coins
-    @coins = Coin.where(@tutorial.coins, decorate: true)
+    @coins = Coin.where(@tutorial.coins)
   end
 end
