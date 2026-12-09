@@ -6,7 +6,7 @@
 <% series = Charts::Series.new(data) %>
 <% shown, collapsed = series.collapsible_points(collapse_below) %>
 
-<%= render layout: 'charts/figure', locals: { title: title, empty: series.empty? } do %>
+<%= render 'charts/figure', title: title, empty: series.empty? do %>
   <ol class="chart-bars">
     <%= render partial: 'charts/bar',
                collection: shown,

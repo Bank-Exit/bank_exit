@@ -4,7 +4,7 @@
 
 <% heatmap = Charts::Heatmap.new(data) %>
 
-<%= render layout: 'charts/figure', locals: { title: title, empty: heatmap.empty? } do %>
+<%= render 'charts/figure', title: title, empty: heatmap.empty? do %>
   <div
     class="relative overflow-x-auto overflow-y-hidden"
     role="region"

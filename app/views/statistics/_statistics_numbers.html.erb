@@ -22,45 +22,37 @@
   </div>
 
   <ul class="flex flex-wrap justify-center gap-3">
-    <%= render layout: 'statistics/number',
-               locals: {
-                 title: t('.bitcoin_world_title'),
-                 value: coins_statistics[:bitcoin_world],
-                 url: maps_path(coins: ['bitcoin']),
-                 index: 1
-               } do %>
+    <%= render 'statistics/number',
+               title: t('.bitcoin_world_title'),
+               value: coins_statistics[:bitcoin_world],
+               url: maps_path(coins: ['bitcoin']),
+               index: 1 do %>
       <%= image_tag icon_by_coin('bitcoin'), class: 'size-8', alt: '' %>
     <% end %>
 
-    <%= render layout: 'statistics/number',
-               locals: {
-                 title: t('.monero_world_title'),
-                 value: coins_statistics[:monero_world],
-                 url: maps_path(coins: ['monero']),
-                 index: 2
-               } do %>
+    <%= render 'statistics/number',
+               title: t('.monero_world_title'),
+               value: coins_statistics[:monero_world],
+               url: maps_path(coins: ['monero']),
+               index: 2 do %>
       <%= image_tag icon_by_coin('monero'), class: 'size-8', alt: '' %>
     <% end %>
 
-    <%= render layout: 'statistics/number',
-               locals: {
-                 title: t('.june_world_title'),
-                 value: coins_statistics[:june_world],
-                 url: maps_path(coins: ['june']),
-                 index: 3
-               } do %>
+    <%= render 'statistics/number',
+               title: t('.june_world_title'),
+               value: coins_statistics[:june_world],
+               url: maps_path(coins: ['june']),
+               index: 3 do %>
       <%= image_tag icon_by_coin('june'),
                     class: 'size-8 object-cover',
                     alt: '' %>
     <% end %>
 
-    <%= render layout: 'statistics/number',
-               locals: {
-                 title: Directory.model_name.human.capitalize,
-                 value: directories_statistics[:enabled],
-                 url: directories_path,
-                 index: 4
-               } do %>
+    <%= render 'statistics/number',
+               title: Directory.model_name.human.capitalize,
+               value: directories_statistics[:enabled],
+               url: directories_path,
+               index: 4 do %>
       <%= lucide_icon 'notebook', class: 'size-8' %>
     <% end %>
   </ul>

@@ -2,7 +2,7 @@
 
 <% area = Charts::Area.new(data) %>
 
-<%= render layout: 'charts/figure', locals: { title: title, empty: area.empty? } do %>
+<%= render 'charts/figure', title: title, empty: area.empty? do %>
   <div class="chart-area">
     <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
       <polygon points="<%= area.polygon %>" />
