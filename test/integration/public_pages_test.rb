@@ -16,6 +16,8 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
     '/local_groups',
     '/media',
     '/risks',
+    '/stats',
+    '/stats/daily_merchants',
     *Project.all.map { "/projects/#{it.identifier}" },
     '/tutorials',
     *Tutorial.all.map { "/tutorials/#{it.identifier}" }
@@ -152,6 +154,14 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
       get "/#{locale}/coin_wallets/#{FactoryBot.create(:coin_wallet).id}", as: :turbo_stream
 
       assert_response :ok
+    end
+
+    test "should list the merchants of the day as JSON in #{locale}" do
+      get "/#{locale}/stats/daily_merchants", params: { date: Date.current.to_s }, as: :json
+
+      merchant = MerchantDecorator.new(Merchant.order(created_at: :desc, id: :desc).first)
+
+      assert_equal I18n.with_locale(locale) { merchant.to_osm_map.as_json }, response.parsed_body.first
     end
 
     test "should list the values of a delivery zone mode in #{locale}" do
