@@ -39,7 +39,8 @@ RSpec.describe OpeningHoursChecker do
       ['Mo-Fr 09:00-19:00; Sa "by appointment"', '2026-12-12 11:00', nil],
       ['Mo-Fr 09:00-19:00; Sa,Su 10:00+', '2026-12-07 11:00', 0],
       ['Mo-Fr 09:00-19:00; Fr "by appointment"', '2026-12-11 11:00', nil],
-      ['We 09:00-19:00; Mo 10:00-12:00, We 14:00-18:00', '2026-12-09 11:00', nil],
+      # Additional rules
+      ['We 09:00-19:00; Mo 10:00-12:00, We 14:00-18:00', '2026-12-09 11:00', 0],
       # Unsupported or missing values
       ['"by appointment"', '2026-12-07 11:00', nil],
       ['Mo-Fr 10:00+', '2026-12-07 11:00', nil],

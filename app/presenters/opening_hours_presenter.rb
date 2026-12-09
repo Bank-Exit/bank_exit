@@ -5,7 +5,7 @@
 #   OpeningHoursPresenter.new('Mo,Th 10:00-12:00,14:00-18:00; Su off').schedule
 #   #=> [["Monday, thursday", ["10:00 – 12:00", "14:00 – 18:00"]], ["Sunday", ["Closed"]]]
 class OpeningHoursPresenter
-  BY_APPOINTMENT = '"by appointment"'.freeze
+  BY_APPOINTMENT = 'by appointment'.freeze
   private_constant :BY_APPOINTMENT
 
   # @param opening_hours [String, nil] the raw OpenStreetMap value
@@ -24,8 +24,7 @@ class OpeningHoursPresenter
   attr_reader :rules
 
   def label(rule)
-    return I18n.t('opening_hours.by_appointment') if rule.raw == BY_APPOINTMENT
-    return rule.raw unless rule.supported?
+    return translate_comment(rule.raw) unless rule.supported?
 
     rule.days.map do |range|
       range.map { |day| I18n.t(day.downcase) }.join(' – ')
@@ -33,8 +32,15 @@ class OpeningHoursPresenter
   end
 
   def hours(rule)
+    return [translate_comment(rule.comment)] if rule.comment
     return [I18n.t('opening_hours.closed')] if rule.closed?
 
     rule.hours.map { it.join(' – ') }
+  end
+
+  # @param comment [String] e.g. `by appointment` or `"by appointment"`,
+  #   displayed as is when it has no translation
+  def translate_comment(comment)
+    comment.delete('"').casecmp?(BY_APPOINTMENT) ? I18n.t('opening_hours.by_appointment') : comment
   end
 end

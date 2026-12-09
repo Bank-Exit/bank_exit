@@ -26,7 +26,7 @@ RSpec.describe OpeningHoursParser do
     it { expect(rules.map(&:days)).to eq [[%w[Mo Fr]]] }
   end
 
-  ['24/7', '"by appointment"', 'Mo-Fr', 'Mo-Fr 10:00+', 'Foo 10:00-12:00', 'Mo 10:00-12:00, Tu 14:00-18:00'].each do |value|
+  ['24/7', '"by appointment"', 'Mo-Fr', 'Mo-Fr 10:00+', 'Foo 10:00-12:00'].each do |value|
     context "with the unsupported #{value}" do
       let(:opening_hours) { value }
 

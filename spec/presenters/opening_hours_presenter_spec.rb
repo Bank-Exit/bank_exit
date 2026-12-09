@@ -92,7 +92,7 @@ RSpec.describe OpeningHoursPresenter do
   end
 
   describe 'with unsupported rules' do
-    ['24/7', 'Mo-Fr', 'Mo-Fr 10:00+', 'Foo 10:00-12:00', 'Mo 10:00-12:00, Tu 14:00-18:00'].each do |value|
+    ['24/7', 'Mo-Fr', 'Mo-Fr 10:00+', 'Foo 10:00-12:00'].each do |value|
       context "when #{value}" do
         let(:opening_hours) { value }
 

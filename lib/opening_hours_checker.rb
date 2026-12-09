@@ -11,17 +11,18 @@
 # The time must be local to the place: only its week day, hour and minute are
 # used. Public holidays are ignored.
 #
-# A place is never considered open from an unsupported rule. When the days of
-# this rule are known (e.g. `Sa "by appointment"`), the other days are still
-# checked. Otherwise (e.g. `Dec off`), it could apply to any day, so the place
-# is never considered open.
+# A place is never considered open from a rule without hours, such as
+# `Sa "by appointment"`, or from an unsupported rule. When the days of this
+# rule are known (e.g. `Sa 10:00+`), the other days are still checked.
+# Otherwise (e.g. `Dec off`), it could apply to any day, so the place is never
+# considered open.
 class OpeningHoursChecker
   DAYS = %w[Mo Tu We Th Fr Sa Su].freeze
   MINUTES_PER_DAY = 24 * 60
   ALWAYS_OPEN = '24/7'.freeze
 
   # Days followed by unsupported hours and/or a comment only,
-  # e.g. `Sa "by appointment"` or `Sa, Su 10:00+`.
+  # e.g. `Sa 10:00+ "on weekends"` or `Sa, Su 10:00+`.
   DAY_RANGE = /(?:#{DAYS.join('|')})(?:-(?:#{DAYS.join('|')}))?/
   UNSUPPORTED_RULE = /\A(?<days>#{DAY_RANGE}(?:, #{DAY_RANGE})*) [\d:+\-, ]*(?:"[^"]*")?\z/
   private_constant :DAYS, :MINUTES_PER_DAY, :ALWAYS_OPEN, :DAY_RANGE, :UNSUPPORTED_RULE
@@ -55,10 +56,18 @@ class OpeningHoursChecker
 
   # @param minutes [Integer] minutes since the beginning of the given day
   def find_index(day, minutes)
-    # On OpenStreetMap, the last rule of a day overrides the previous ones.
-    index = rules.rindex { |rule| applies_on?(rule, day) }
+    indexes = rules.each_index.select { applies_on?(rules[it], day) }
+    # On OpenStreetMap, the last rule of a day overrides the previous ones,
+    # except the additional rules which only add hours to them.
+    first = indexes.rindex { overrides?(rules[it]) } || 0
 
-    index if index && open_at?(rules[index], minutes)
+    indexes[first..].find { open_at?(rules[it], minutes) }
+  end
+
+  # A closed additional rule (e.g. `We off` in "Mo-Fr 09:00-18:00, We off")
+  # also overrides the previous ones, to never wrongly consider a place open.
+  def overrides?(rule)
+    !rule.additional || rule.closed?
   end
 
   def open_at?(rule, minutes)
