@@ -46,10 +46,8 @@
     <div class="page-overlay"></div>
 
     <%= render 'application/header',
-                 projects: @projects,
-                 tutorials: @tutorials,
-                 highlighted_tutorials: @highlighted_tutorials,
-                 bitcoin_tutorial: @bitcoin_tutorial %>
+                 projects: layout_projects,
+                 tutorials: layout_tutorials %>
 
     <%= render "application/search" %>
 
@@ -62,7 +60,7 @@
       <%= yield %>
     </main>
 
-    <%= render 'application/footer', projects: @projects, contacts: @contacts, themes_finder: @themes_finder %>
+    <%= render 'application/footer', projects: layout_projects, contacts: layout_contacts, themes_finder: @themes_finder %>
 
     <%= turbo_frame_tag :announcements, src: announcements_path %>
 

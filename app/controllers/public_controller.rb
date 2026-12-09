@@ -6,23 +6,23 @@ class PublicController < ApplicationController
   include Themable
   include SpamTrap
 
-  # Only full pages render the layout (header and footer) using them.
-  before_action :set_projects, :set_contacts, :set_tutorials, if: :full_page_request?
+  helper_method :layout_projects, :layout_contacts, :layout_tutorials
 
   private
 
-  def set_projects
-    @projects = Project.all(decorate: true)
+  # The layout data (header and footer) is loaded when the layout renders,
+  # not from the request format: Turbo follows the redirection of a form
+  # submission as a Turbo Stream request, which renders a full page.
+  def layout_projects
+    @layout_projects ||= Project.all(decorate: true)
   end
 
-  def set_contacts
-    @contacts = Contact.all
+  def layout_contacts
+    @layout_contacts ||= Contact.all
   end
 
-  def set_tutorials
-    @tutorials = Tutorial.all(decorate: true)
-    @bitcoin_tutorial = @tutorials.find(&:bitcoin_nokyc?)
-    @highlighted_tutorials = @tutorials.select(&:highlight?)
+  def layout_tutorials
+    @layout_tutorials ||= Tutorial.all(decorate: true)
   end
 
   # Remove empty GET params from URL

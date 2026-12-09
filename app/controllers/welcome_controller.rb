@@ -18,7 +18,9 @@ class WelcomeController < PublicController
     @profiles = Questions::BuildProfiles.call
     @levels = Questions::BuildLevels.call
 
-    @monero_tutorial = @tutorials.find(&:monero_nokyc?)
+    @projects = layout_projects
+    @bitcoin_tutorial = layout_tutorials.find(&:bitcoin_nokyc?)
+    @monero_tutorial = layout_tutorials.find(&:monero_nokyc?)
 
     merchants_sample = Merchant.available.monero.in_france.no_kyc
                                .includes(:logo_attachment, :banner_attachment)

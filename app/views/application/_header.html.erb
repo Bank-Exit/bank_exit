@@ -1,6 +1,8 @@
-<%# locals: (projects:, tutorials:, highlighted_tutorials:, bitcoin_tutorial:) %>
+<%# locals: (projects:, tutorials:) %>
 
 <% grocery = projects.find(&:grocery?)
+highlighted_tutorials = tutorials.select(&:highlight?)
+bitcoin_tutorial = tutorials.find(&:bitcoin_nokyc?)
 business_guide_tutorial = tutorials.find(&:cryptopayment_for_business?)
 accounting_tutorial = tutorials.find(&:accounting?)
 
