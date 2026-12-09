@@ -3,10 +3,6 @@ class ArticleDecorator < ApplicationDecorator
     missing_content_for_locale == true
   end
 
-  def author?
-    author.present?
-  end
-
   def level?
     level.present?
   end
