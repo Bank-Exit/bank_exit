@@ -14,10 +14,6 @@ class CoinWallet < ApplicationRecord
 
   validates :public_address, allow_blank: true, crypto_address: true
 
-  def public_address_reduced
-    "#{public_address.first(10)}...#{public_address.last(10)}"
-  end
-
   def qrcodable?
     public_address.present?
   end

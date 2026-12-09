@@ -65,6 +65,11 @@ module CoinsHelper
               ])
   end
 
+  # @return [String] e.g. "bc1qw508d6...xw7kv8fq5l"
+  def reduced_address(address)
+    "#{address.first(10)}...#{address.last(10)}"
+  end
+
   def coin_link_address_with_protocol(coin, address)
     protocol = coin
     protocol = 'g1' if coin == 'june'

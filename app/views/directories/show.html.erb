@@ -113,7 +113,7 @@
                       class="badge badge-primary"
                       title="<%= coin_wallet.public_address %>"
                     >
-                      <%= coin_wallet.public_address_reduced %>
+                      <%= reduced_address(coin_wallet.public_address) %>
                     </div>
                   <% end %>
                   <div class="flex items-center justify-center gap-5">
