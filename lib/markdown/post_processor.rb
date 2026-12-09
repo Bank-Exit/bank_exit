@@ -33,10 +33,25 @@ module Markdown
     attr_reader :fragment
 
     def external_links
-      fragment.css('a:not(.anchor)').each do |link|
+      fragment.css('a[href]').each do |link|
+        next unless external_url?(link['href'])
+
         link['target'] = '_blank'
         link['rel'] = 'noopener noreferrer'
       end
+    end
+
+    # Relative paths, anchors and absolute URLs of the website are internal.
+    def external_url?(href)
+      uri = URI.parse(href)
+
+      uri.scheme.in?(%w[http https]) && uri.host&.downcase != site_host
+    rescue URI::InvalidURIError
+      false
+    end
+
+    def site_host
+      @site_host ||= URI.parse("//#{Rails.application.routes.default_url_options[:host]}").host
     end
 
     def admonitions
