@@ -67,7 +67,7 @@
         </div>
       <% else %>
         <%= render 'admin/merchant_syncs/refresh_button',
-                   disabled: !can_refresh_merchants?(merchant_sync) %>
+                   disabled: !merchant_sync.refreshable? %>
       <% end %>
     <% else %>
       <%= render 'admin/merchant_syncs/refresh_button',

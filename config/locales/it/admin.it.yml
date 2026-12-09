@@ -195,6 +195,7 @@ it:
 
       refreshes:
         create:
+          alert: Una sincronizzazione è in corso o è terminata da meno di %{minutes} minuti. Riprova più tardi.
           notice: L’elenco dei commercianti è in fase di aggiornamento. Attendere, un messaggio ti informerà al completamento.
 
     merchant_syncs:

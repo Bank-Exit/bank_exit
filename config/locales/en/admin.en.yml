@@ -195,6 +195,7 @@ en:
 
       refreshes:
         create:
+          alert: A synchronization is in progress or ended less than %{minutes} minutes ago. Please try again later.
           notice: The merchant list is currently being refreshed. Please wait, a message will inform you as soon as this is complete.
 
     merchant_syncs:

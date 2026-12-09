@@ -1,14 +1,4 @@
 module MerchantsHelper
-  # Prevent users to manually refresh merchants
-  # before delta time of 10 minutes.
-  def can_refresh_merchants?(merchant_sync, delta: Setting::MERCHANTS_DELTA_SYNC_TIME)
-    return true if merchant_sync.nil?
-    return true if merchant_sync.error?
-    return false if merchant_sync.pending?
-
-    merchant_sync.ended_at < delta.ago
-  end
-
   def merchant_categories_select_helper
     # Some categories are defined with different key but
     # translation is the same (alias). To avoid duplicated

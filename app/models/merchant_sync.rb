@@ -67,6 +67,28 @@ class MerchantSync < ApplicationRecord
     where(SEARCHABLE_PAYLOADS.map { arel_table[it].matches(pattern, '\\') }.reduce(:or))
   end
 
+  # Whether a new manual synchronization can be started, from the state
+  # of the last one.
+  #
+  # @return [Boolean]
+  def self.refreshable?
+    last_sync = sync.last
+
+    last_sync.nil? || last_sync.refreshable?
+  end
+
+  # Whether a new manual synchronization can follow this one: immediately
+  # after a failure, otherwise once `Setting::MERCHANTS_DELTA_SYNC_TIME`
+  # has elapsed since its end.
+  #
+  # @return [Boolean]
+  def refreshable?
+    return true if error?
+    return false if pending?
+
+    ended_at.before?(Setting::MERCHANTS_DELTA_SYNC_TIME.ago)
+  end
+
   def mark_as_success!
     update!(
       status: :success,

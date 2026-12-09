@@ -195,6 +195,7 @@ fr:
 
       refreshes:
         create:
+          alert: Une synchronisation est en cours ou s’est terminée il y a moins de %{minutes} minutes. Veuillez réessayer plus tard.
           notice: La liste des commerçants est en cours de rafraîchissement. Veuillez patienter, un message vous informera dès que cela sera terminé.
 
     merchant_syncs:

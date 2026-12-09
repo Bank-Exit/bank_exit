@@ -195,6 +195,7 @@ es:
 
       refreshes:
         create:
+          alert: Hay una sincronización en curso o terminó hace menos de %{minutes} minutos. Por favor, inténtelo de nuevo más tarde.
           notice: La lista de comerciantes se está actualizando actualmente. Por favor espere, un mensaje le informará tan pronto como esto se complete.
 
     merchant_syncs:
