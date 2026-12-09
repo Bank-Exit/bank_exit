@@ -128,12 +128,34 @@ class MerchantSync < ApplicationRecord
     payload_before_updated_merchants == payload_updated_merchants
   end
 
+  # Previous version of each updated merchant, matched by OSM id in
+  # the order of `payload_updated_merchants`: the previous versions
+  # are compacted, so their indexes can differ.
+  #
+  # Payloads edited by hand may not be lists of features: they are
+  # then returned as they are.
+  #
+  # @return [Array<Hash, nil>, Object] nil when the previous version is unknown
+  def previous_updated_merchants
+    before = payload_before_updated_merchants
+    after = payload_updated_merchants
+    return before unless features?(before) && features?(after)
+
+    before_by_id = before.index_by { it['id'] }
+
+    after.map { before_by_id[it['id']] }
+  end
+
   def nostr_event?
     merchant_sync_steps.publish_to_nostr.first&.success? &&
       nostr_event&.payload_event.present?
   end
 
   private
+
+  def features?(payload)
+    payload.is_a?(Array) && payload.all?(Hash)
+  end
 
   def broadcast_admin_stats(stream)
     broadcast_replace_to(
