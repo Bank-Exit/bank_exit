@@ -24,13 +24,10 @@
     <% if @merchant_sync.success? || @merchant_sync.success_with_error? %>
       <% if @merchant_sync.with_details? %>
         <% if @merchant_sync.added_merchants_count > 0 %>
-          <details class="collapse collapse-arrow bg-base-200 border border-base-300">
-            <summary class="collapse-title font-semibold">
-              <span class="status status-success"></span>
-              <%= MerchantSync.human_attribute_name(:added_merchants_count) %>
-              (<%= @merchant_sync.added_merchants_count %>)
-            </summary>
-
+          <%= render "admin/merchant_syncs/payload_details",
+                     status: "status-success",
+                     title: MerchantSync.human_attribute_name(:added_merchants_count),
+                     count: @merchant_sync.added_merchants_count do %>
             <% if @merchant_sync.added_merchants_count <= max_items || show_all %>
               <pre class="collapse-content json-colorized"><%= AutoLinker.call(
                 highlight(
@@ -42,29 +39,17 @@
                 attributes: { target: :_blank, rel: "noopener" }
               ) %></pre>
             <% else %>
-              <div class="collapse-content">
-                <p>
-                  Too much new data to display,
-                  <%= link_to "read as JSON",
-                        admin_merchant_sync_path(@merchant_sync, new: true, format: :json),
-                        target: :_blank,
-                        rel: "noopener",
-                        class: "btn btn-link px-0" %>
-                  in your browser.
-                </p>
-              </div>
+              <%= render "admin/merchant_syncs/too_much_data",
+                         kind: "new",
+                         url: admin_merchant_sync_path(@merchant_sync, new: true, format: :json) %>
             <% end %>
-          </details>
+          <% end %>
         <% end %>
         <% if @merchant_sync.updated_merchants_count > 0 %>
-          <details class="collapse collapse-arrow bg-base-200 border border-base-300">
-            <summary class="collapse-title font-semibold">
-              <span class="status status-warning"></span>
-
-              <%= MerchantSync.human_attribute_name(:updated_merchants_count) %>
-              (<%= @merchant_sync.updated_merchants_count %>)
-            </summary>
-
+          <%= render "admin/merchant_syncs/payload_details",
+                     status: "status-warning",
+                     title: MerchantSync.human_attribute_name(:updated_merchants_count),
+                     count: @merchant_sync.updated_merchants_count do %>
             <% less_than_max = @merchant_sync.updated_merchants_count <= max_items || show_all %>
 
             <% if less_than_max %>
@@ -91,77 +76,47 @@
                 </div>
               <% end %>
             <% else %>
-              <div class="collapse-content">
-                <p>
-                  Too much updated data to display,
-                  <%= link_to "read as JSON",
-                        admin_merchant_sync_path(@merchant_sync, updated: true, format: :json),
-                        target: :_blank,
-                        rel: "noopener",
-                        class: "btn btn-link px-0" %>
-                  in your browser.
-                </p>
-              </div>
+              <%= render "admin/merchant_syncs/too_much_data",
+                         kind: "updated",
+                         url: admin_merchant_sync_path(@merchant_sync, updated: true, format: :json) %>
             <% end %>
-          </details>
+          <% end %>
         <% end %>
         <% if @merchant_sync.soft_deleted_merchants_count > 0 %>
-          <details class="collapse collapse-arrow bg-base-200 border border-base-300">
-            <summary class="collapse-title font-semibold">
-              <span class="status status-error"></span>
+          <% deleted_count_attribute = @merchant_sync.sync? ? :soft_deleted_merchants_count : :hard_deleted_merchants_count %>
 
-              <% if @merchant_sync.sync? %>
-                <%= MerchantSync.human_attribute_name(:soft_deleted_merchants_count) %>
-              <% else %>
-                <%= MerchantSync.human_attribute_name(:hard_deleted_merchants_count) %>
-              <% end %>
-
-              (<%= @merchant_sync.soft_deleted_merchants_count %>)
-            </summary>
-
+          <%= render "admin/merchant_syncs/payload_details",
+                     status: "status-error",
+                     title: MerchantSync.human_attribute_name(deleted_count_attribute),
+                     count: @merchant_sync.soft_deleted_merchants_count do %>
             <% if @merchant_sync.soft_deleted_merchants_count <= max_items || show_all %>
               <pre class="collapse-content json-colorized"><%= AutoLinker.call(
                 JSONHighlighter.new(@merchant_sync.payload_soft_deleted_merchants).colorize,
                 attributes: { target: :_blank, rel: "noopener" }
               ) %></pre>
             <% else %>
-              <div class="collapse-content">
-                <p>
-                  Too much deleted data to display,
-                  <%= link_to "read as JSON",
-                        admin_merchant_sync_path(@merchant_sync, deleted: true, format: :json),
-                        target: :_blank,
-                        rel: "noopener",
-                        class: "btn btn-link px-0" %>
-                  in your browser.
-                </p>
-              </div>
+              <%= render "admin/merchant_syncs/too_much_data",
+                         kind: "deleted",
+                         url: admin_merchant_sync_path(@merchant_sync, deleted: true, format: :json) %>
             <% end %>
-          </details>
+          <% end %>
         <% end %>
         <% if @merchant_sync.payload_countries.any? %>
-          <details class="collapse collapse-arrow bg-base-200 border border-base-300">
-            <summary class="collapse-title font-semibold">
-              <span class="status"></span>
-              <%= MerchantSync.human_attribute_name(:payload_countries) %>
-            </summary>
-
+          <%= render "admin/merchant_syncs/payload_details",
+                     title: MerchantSync.human_attribute_name(:payload_countries) do %>
             <pre class="collapse-content json-colorized"><%= json_highlight(@merchant_sync.payload_countries) %></pre>
-          </details>
+          <% end %>
         <% end %>
         <% if @merchant_sync.nostr_event? %>
-          <details class="collapse collapse-arrow bg-base-200 border border-base-300">
-            <summary class="collapse-title font-semibold">
-              <span class="status status-info"></span>
-              Nostr payload
-            </summary>
-
+          <%= render "admin/merchant_syncs/payload_details",
+                     status: "status-info",
+                     title: "Nostr payload" do %>
             <pre class="collapse-content json-colorized"><%= json_highlight(@merchant_sync.nostr_event.payload_response) %></pre>
 
             <div class="divider"></div>
 
             <pre class="collapse-content json-colorized"><%= json_highlight(@merchant_sync.nostr_event.payload_event) %></pre>
-          </details>
+          <% end %>
         <% end %>
       <% else %>
         <p class="italic text-center my-2">
@@ -178,14 +133,12 @@
 
     <% if @merchant_sync.error? || @merchant_sync.success_with_error? %>
       <% @merchant_sync.merchant_sync_steps.error.each do |step| %>
-        <details class="collapse collapse-arrow bg-error/10 border border-error/30">
-          <summary class="collapse-title font-semibold">
-            <span class="status status-error"></span>
-            <%= step.message_for_step %>
-          </summary>
-
+        <%= render "admin/merchant_syncs/payload_details",
+                   status: "status-error",
+                   title: step.message_for_step,
+                   klass: "bg-error/10 border border-error/30" do %>
           <pre class="collapse-content json-colorized"><%= json_highlight(step.payload_error) %></pre>
-        </details>
+        <% end %>
       <% end %>
     <% end %>
   <% end %>

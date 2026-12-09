@@ -1,0 +1,13 @@
+<%# locals: (title:, status: nil, count: nil, klass: "bg-base-200 border border-base-300") %>
+
+<details class="collapse collapse-arrow <%= klass %>">
+  <summary class="collapse-title font-semibold">
+    <span class="<%= class_names("status", status) %>"></span>
+    <%= title %>
+    <% if count %>
+      (<%= count %>)
+    <% end %>
+  </summary>
+
+  <%= yield %>
+</details>

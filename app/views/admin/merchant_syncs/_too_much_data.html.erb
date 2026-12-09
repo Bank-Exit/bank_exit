@@ -1,0 +1,13 @@
+<%# locals: (kind:, url:) %>
+
+<div class="collapse-content">
+  <p>
+    Too much <%= kind %> data to display,
+    <%= link_to "read as JSON",
+          url,
+          target: :_blank,
+          rel: "noopener",
+          class: "btn btn-link px-0" %>
+    in your browser.
+  </p>
+</div>
