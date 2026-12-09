@@ -1,3 +1,5 @@
+<%# locals: (ecosystem_item:) %>
+
 <%= simple_form_for [:admin, ecosystem_item],
                     html: { class: 'space-y-5' } do |f| %>
   <% if ecosystem_item.errors.any? %>

@@ -1,3 +1,5 @@
+<%# locals: (announcement:) %>
+
 <%= simple_form_for [:admin, announcement],
                     html: { class: 'space-y-5' } do |f| %>
   <% if announcement.errors.any? %>

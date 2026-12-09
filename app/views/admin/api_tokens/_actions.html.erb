@@ -1,3 +1,5 @@
+<%# locals: (api_token:) %>
+
 <%= content_for :dropdown_menu, flush: true do %>
   <% if allowed_to?(:show?, api_token) %>
     <li>

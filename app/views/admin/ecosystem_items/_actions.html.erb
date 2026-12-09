@@ -1,3 +1,5 @@
+<%# locals: (ecosystem_item:) %>
+
 <%= content_for :dropdown_menu, flush: true do %>
   <% if allowed_to?(:update?, ecosystem_item) %>
     <li>

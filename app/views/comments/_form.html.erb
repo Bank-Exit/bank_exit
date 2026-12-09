@@ -1,3 +1,5 @@
+<%# locals: (commentable:, comment:) %>
+
 <div class="alert alert-info"><%= t('.introduction') %></div>
 
 <%= simple_form_for [commentable, comment], html: { class: 'space-y-2 px-1' } do |f| %>

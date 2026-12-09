@@ -1,3 +1,5 @@
+<%# locals: (user:) %>
+
 <%= content_for :dropdown_menu, flush: true do %>
   <% if allowed_to?(:update?, user) %>
     <li>

@@ -1,3 +1,5 @@
+<%# locals: (announcement:) %>
+
 <%= content_for :dropdown_menu, flush: true do %>
   <% if allowed_to?(:show?, announcement) %>
     <li>

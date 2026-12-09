@@ -1,3 +1,5 @@
+<%# locals: (api_token:) %>
+
 <%= simple_form_for [:admin, api_token],
                     html: { class: 'space-y-5' } do |f| %>
   <% if api_token.errors.any? %>
