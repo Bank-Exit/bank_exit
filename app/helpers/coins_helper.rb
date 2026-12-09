@@ -21,12 +21,7 @@ module CoinsHelper
   }.freeze
 
   def icon_by_coin(coin)
-    case coin.to_sym
-    when :gold then 'coins/logo-gold.webp'
-    when :silver then 'coins/logo-silver.jpg'
-    else
-      "coins/logo-#{COIN_LOGO_ALIASES.fetch(coin.to_s, coin)}.svg"
-    end
+    "coins/logo-#{COIN_LOGO_ALIASES.fetch(coin.to_s, coin)}.svg"
   end
 
   # Map filtered by one of the `Merchant#coins`. Lightning has no filter of its
