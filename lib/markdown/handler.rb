@@ -25,7 +25,7 @@ module Markdown
             markdown = Markdown::Indentation.normalize(markdown)
 
             html = Commonmarker.to_html(
-              markdown.to_s,
+              markdown,
               options: Markdown::Options::VALUE
             )
 
