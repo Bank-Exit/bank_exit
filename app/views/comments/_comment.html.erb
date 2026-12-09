@@ -24,7 +24,7 @@
     <% elsif allowed_to?(:report?, comment) %>
       <%= link_to new_polymorphic_path([comment.commentable, comment, :report]),
                   class: 'tooltip text-base-content',
-                  id: "report_comment_#{comment.id}",
+                  id: dom_id(comment, :report),
                   data: { turbo_stream: true, tip: t('report') },
                   'aria-label': 'Report comment' do %>
         <%= lucide_icon 'flag', class: 'w-3' %>
