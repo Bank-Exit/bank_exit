@@ -263,8 +263,9 @@ module Merchants
       properties['delivery'] == 'yes'
     end
 
+    # Both keys are used on OSM, `delivery:zone` is preferred.
     def delivery_zone
-      properties['delivery:zone']
+      properties['delivery:zone'].presence || properties['delivery:area'].presence
     end
 
     def opening_hours
