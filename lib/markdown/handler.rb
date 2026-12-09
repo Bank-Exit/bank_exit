@@ -8,32 +8,22 @@ module Markdown
     class << self
       def call(template, source)
         erb_handler = ActionView::Template.registered_template_handler(:erb)
+        erb_source = erb_handler.call(UnannotatedTemplate.new(template), source)
 
-        previous =
-          ActionView::Base.annotate_rendered_view_with_filenames
+        <<~RUBY
+          markdown = begin
+            #{erb_source}
+          end
 
-        begin
-          ActionView::Base.annotate_rendered_view_with_filenames = false
+          markdown = Markdown::Indentation.normalize(markdown)
 
-          erb_source = erb_handler.call(template, source)
+          html = Commonmarker.to_html(
+            markdown,
+            options: Markdown::Options::VALUE
+          )
 
-          <<~RUBY
-            markdown = begin
-              #{erb_source}
-            end
-
-            markdown = Markdown::Indentation.normalize(markdown)
-
-            html = Commonmarker.to_html(
-              markdown,
-              options: Markdown::Options::VALUE
-            )
-
-            #{partial?(template) ? PARTIAL_OUTPUT : VIEW_OUTPUT}
-          RUBY
-        ensure
-          ActionView::Base.annotate_rendered_view_with_filenames = previous
-        end
+          #{partial?(template) ? PARTIAL_OUTPUT : VIEW_OUTPUT}
+        RUBY
       end
 
       private
@@ -43,6 +33,14 @@ module Markdown
       def partial?(template)
         File.basename(template.virtual_path.to_s).start_with?('_')
       end
+    end
+
+    # The ERB handler surrounds the `:html` templates with comments naming
+    # their file when `annotate_rendered_view_with_filenames` is enabled,
+    # which would end up in the Markdown. Hiding the format of the template
+    # skips them without changing this global setting while compiling.
+    class UnannotatedTemplate < SimpleDelegator
+      def format = nil
     end
 
     PARTIAL_OUTPUT = <<~RUBY.freeze
@@ -61,6 +59,6 @@ module Markdown
       )
     RUBY
 
-    private_constant :PARTIAL_OUTPUT, :VIEW_OUTPUT
+    private_constant :UnannotatedTemplate, :PARTIAL_OUTPUT, :VIEW_OUTPUT
   end
 end
