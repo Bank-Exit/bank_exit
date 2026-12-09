@@ -2,6 +2,7 @@ class Directory < ApplicationRecord
   extend Mobility
   include WithCaptcha
   include WithLogoAndBanner
+  include WithRating
   include MobilitySearchable
 
   attribute :requested_by_user, :boolean, default: false
