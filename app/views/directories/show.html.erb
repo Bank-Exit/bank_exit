@@ -1,7 +1,7 @@
 <% coin_wallets = @directory.coin_wallets.enabled %>
-<% contact_ways = ContactWayDecorator.wrap(@directory.contact_ways.enabled) %>
+<% contact_ways = @directory.contact_ways.enabled.load %>
 <% delivery_zones = @directory.delivery_zones.enabled %>
-<% weblinks = WeblinkDecorator.wrap(@directory.weblinks.enabled) %>
+<% weblinks = @directory.weblinks.enabled.load %>
 
 <article>
   <div
@@ -205,7 +205,7 @@
         </h2>
 
         <div class="alert overflow-y-auto">
-          <% if weblinks.count > 1 %>
+          <% if weblinks.size > 1 %>
             <ul class="list-disc list-inside">
               <% weblinks.each do |weblink| %>
                 <li>

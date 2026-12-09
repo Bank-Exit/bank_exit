@@ -1,2 +1,0 @@
-class ContactWayDecorator < ApplicationDecorator
-end
