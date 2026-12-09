@@ -42,9 +42,17 @@ class AutoLinker
   private
 
   # Collected before any replacement, which would disturb the traversal.
-  def unlinked_text_nodes
-    nodes = []
-    @fragment.traverse { |node| nodes << node if node.text? && node.ancestors('a').empty? }
+  # The links are skipped while walking down: `Node#ancestors('a')` would
+  # search the whole document for each text node.
+  def unlinked_text_nodes(node = @fragment, nodes = [])
+    node.children.each do |child|
+      if child.text?
+        nodes << child
+      elsif child.element? && child.name != 'a'
+        unlinked_text_nodes(child, nodes)
+      end
+    end
+
     nodes
   end
 
