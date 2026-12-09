@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_09_070104) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_09_120000) do
   create_table "active_analytics_browsers_per_days", force: :cascade do |t|
     t.string "site", null: false
     t.string "name", null: false
@@ -271,13 +271,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_070104) do
     t.index ["category"], name: "index_merchants_on_category"
     t.index ["continent_code"], name: "index_merchants_on_continent_code"
     t.index ["country"], name: "index_merchants_on_country"
+    t.index ["created_at"], name: "index_merchants_on_created_at"
+    t.index ["deleted_at"], name: "index_merchants_on_deleted_at"
     t.index ["description"], name: "index_merchants_on_description"
     t.index ["full_address"], name: "index_merchants_on_full_address"
     t.index ["identifier"], name: "index_merchants_on_identifier", unique: true
     t.index ["june"], name: "index_merchants_on_june"
+    t.index ["last_survey_on"], name: "index_merchants_on_last_survey_on"
     t.index ["lightning"], name: "index_merchants_on_lightning"
     t.index ["monero"], name: "index_merchants_on_monero"
     t.index ["name"], name: "index_merchants_on_name"
+    t.index ["original_identifier"], name: "index_merchants_on_original_identifier", unique: true
+    t.index ["updated_at"], name: "index_merchants_on_updated_at"
   end
 
   create_table "mobility_string_translations", force: :cascade do |t|

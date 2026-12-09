@@ -213,15 +213,20 @@ end
 #
 # Indexes
 #
-#  index_merchants_on_bitcoin         (bitcoin)
-#  index_merchants_on_category        (category)
-#  index_merchants_on_continent_code  (continent_code)
-#  index_merchants_on_country         (country)
-#  index_merchants_on_description     (description)
-#  index_merchants_on_full_address    (full_address)
-#  index_merchants_on_identifier      (identifier) UNIQUE
-#  index_merchants_on_june            (june)
-#  index_merchants_on_lightning       (lightning)
-#  index_merchants_on_monero          (monero)
-#  index_merchants_on_name            (name)
+#  index_merchants_on_bitcoin              (bitcoin)
+#  index_merchants_on_category             (category)
+#  index_merchants_on_continent_code       (continent_code)
+#  index_merchants_on_country              (country)
+#  index_merchants_on_created_at           (created_at)
+#  index_merchants_on_deleted_at           (deleted_at)
+#  index_merchants_on_description          (description)
+#  index_merchants_on_full_address         (full_address)
+#  index_merchants_on_identifier           (identifier) UNIQUE
+#  index_merchants_on_june                 (june)
+#  index_merchants_on_last_survey_on       (last_survey_on)
+#  index_merchants_on_lightning            (lightning)
+#  index_merchants_on_monero               (monero)
+#  index_merchants_on_name                 (name)
+#  index_merchants_on_original_identifier  (original_identifier) UNIQUE
+#  index_merchants_on_updated_at           (updated_at)
 #
