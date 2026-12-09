@@ -4,6 +4,9 @@ RSpec.describe Merchants::AssignCountry do
   describe '#call' do
     subject(:call) { described_class.call }
 
+    # Geocoder lookups are stubbed, they need no delay.
+    before { stub_const("#{described_class}::LOOKUP_DELAY", 0) }
+
     context 'when merchant has already a country' do
       let!(:merchant) do
         create :merchant, latitude: 1.1,

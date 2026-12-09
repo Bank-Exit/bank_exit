@@ -8,6 +8,10 @@ module Merchants
       'Sint Maarten' => 'SX'
     }.freeze
 
+    # Delay in seconds between two Geocoder lookups, to prevent
+    # `429 Too Many Requests`.
+    LOOKUP_DELAY = 1
+
     attr_reader :payload_countries
 
     def initialize(initial_scope = nil)
@@ -54,8 +58,7 @@ module Merchants
             continent_code: continent_code
           }
 
-          # Trying sleep to prevent `429 Too Many Requests`
-          sleep 1
+          sleep LOOKUP_DELAY
         end
 
         if @updated_merchants.present?
