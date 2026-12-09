@@ -8,15 +8,8 @@ module API
       # @route GET /en/api/v1/statistics {format: :json, locale: "en"} (api_v1_statistics_en)
       # @route GET /api/v1/statistics {format: :json}
       def show
-        presenter = API::StatisticsPresenter.new(include_atms: with_atms?)
-
         render json: {
-          data: {
-            merchants: merchants_data(presenter),
-            directories: {
-              total_count: presenter.directories_statistics[:enabled]
-            }
-          },
+          data: statistics_data,
           links: {
             self: request.url
           }
@@ -24,6 +17,25 @@ module API
       end
 
       private
+
+      # Cached like the statistics pages, and expired with them after each
+      # synchronization of the merchants.
+      def statistics_data
+        Rails.cache.fetch(
+          "api/v1/statistics:locale=#{I18n.locale}:with_atms=#{with_atms?}",
+          expires_in: Statisticable::CACHE_EXPIRES_IN,
+          version: Merchant.cache_version
+        ) do
+          presenter = API::StatisticsPresenter.new(include_atms: with_atms?)
+
+          {
+            merchants: merchants_data(presenter),
+            directories: {
+              total_count: presenter.directories_statistics[:enabled]
+            }
+          }
+        end
+      end
 
       def merchants_data(presenter)
         merchants = presenter.merchants_statistics
