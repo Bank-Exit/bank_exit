@@ -31,14 +31,18 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
     '/map/embed',
     '/directories',
     '/directories/new',
-    '/merchant_proposals/new'
+    '/merchant_proposals/new',
+    '/session/new'
   ].freeze
 
   TURBO_STREAM_PAGES = [
     *Coin.all.map { "/coins/#{it.identifier}" },
     '/contacts/Session',
     '/contacts/Nostr',
-    '/contacts/Email'
+    '/contacts/Email',
+    '/tutorials/session-messaging/report/new',
+    '/blogs/nostr-protocol/report/new',
+    '/projects/map/report/new'
   ].freeze
 
   NOT_FOUND_PAGES = %w[/blogs/fake /projects/fake /tutorials/fake].freeze
@@ -162,6 +166,35 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
       merchant = MerchantDecorator.new(Merchant.order(created_at: :desc, id: :desc).first)
 
       assert_equal I18n.with_locale(locale) { merchant.to_osm_map.as_json }, response.parsed_body.first
+    end
+
+    {
+      merchant: ->(merchant) { "/merchants/#{merchant.identifier}" },
+      directory: ->(directory) { "/directories/#{directory.id}" }
+    }.each do |factory, commentable_path|
+      test "should display the comments of a #{factory} in #{locale}" do
+        commentable = FactoryBot.create(factory)
+        FactoryBot.create_list(:comment, 3, commentable: commentable)
+
+        get "/#{locale}#{commentable_path.call(commentable)}/comments"
+
+        assert_response :ok
+      end
+
+      test "should display the comment form of a #{factory} in #{locale}" do
+        get "/#{locale}#{commentable_path.call(FactoryBot.create(factory))}/comments/new", as: :turbo_stream
+
+        assert_response :ok
+      end
+
+      test "should display the report form of a comment of a #{factory} in #{locale}" do
+        comment = FactoryBot.create(:comment, commentable: FactoryBot.create(factory))
+
+        get "/#{locale}#{commentable_path.call(comment.commentable)}/comments/#{comment.id}/report/new",
+            as: :turbo_stream
+
+        assert_response :ok
+      end
     end
 
     test "should list the values of a delivery zone mode in #{locale}" do

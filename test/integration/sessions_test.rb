@@ -1,6 +1,89 @@
 require 'test_helper'
 
 class SessionsTest < ActionDispatch::IntegrationTest
+  CREDENTIALS = { email_address: 'foobar@demo.test', password: 'password' }.freeze
+
+  test 'should redirect the session without locale to the login form' do
+    get '/session'
+    follow_redirect!
+
+    assert_redirected_to new_session_path
+  end
+
+  test 'should redirect the session to the login form' do
+    get '/en/session'
+
+    assert_redirected_to new_session_en_path
+  end
+
+  test 'should display the login form when logged out' do
+    get '/en/session/new'
+
+    assert_response :ok
+  end
+
+  test 'should redirect the login form to the back-office when logged in' do
+    sign_in_as FactoryBot.create(:user, role: :admin)
+
+    get '/en/session/new'
+
+    assert_redirected_to admin_root_en_path
+  end
+
+  {
+    'without credentials' => { email_address: '', password: '' },
+    'with invalid credentials' => { email_address: 'fake@demo.test', password: 'fake' }
+  }.each do |description, credentials|
+    test "should not log in #{description}" do
+      post '/en/session', params: { session: credentials }
+
+      assert_response :redirect
+      assert_equal I18n.t('sessions.create.alert', locale: :en), flash[:alert]
+    end
+  end
+
+  test 'should not log in a disabled user' do
+    FactoryBot.create(:user, **CREDENTIALS, enabled: false)
+
+    post '/en/session', params: { session: CREDENTIALS }
+
+    assert_response :redirect
+    assert_equal I18n.t('sessions.create.alert', locale: :en), flash[:alert]
+  end
+
+  test 'should log in an enabled user to the back-office' do
+    FactoryBot.create(:user, **CREDENTIALS, enabled: true)
+
+    post '/en/session', params: { session: CREDENTIALS }
+
+    assert_redirected_to admin_root_en_path
+  end
+
+  test 'should expire the session cookie' do
+    FactoryBot.create(:user, **CREDENTIALS, enabled: true)
+
+    post '/en/session', params: { session: CREDENTIALS }
+
+    expires = response.headers['Set-Cookie'].to_s[/session_id=[^\n]*expires=([^;\n]+)/i, 1]
+
+    assert_in_delta Session::DURATION.from_now, Time.zone.parse(expires), 1.minute
+  end
+
+  test 'should store the IP hashed with a secret key' do
+    FactoryBot.create(:user, **CREDENTIALS, enabled: true)
+
+    post '/en/session', params: { session: CREDENTIALS }
+
+    assert_match(/\A\h{64}\z/, Session.last.ip_address)
+    assert_not_equal Digest::SHA256.hexdigest('127.0.0.1'), Session.last.ip_address
+  end
+
+  test 'should log out to the login form' do
+    delete '/en/session'
+
+    assert_redirected_to new_session_en_path
+  end
+
   test 'should render the login page after a failed login submitted by Turbo' do
     post '/en/session',
          params: { session: { email_address: 'unknown@demo.test', password: 'unknown' } },
