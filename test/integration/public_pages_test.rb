@@ -21,6 +21,17 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
     *Tutorial.all.map { "/tutorials/#{it.identifier}" }
   ].freeze
 
+  # Pages without redirection, or redirected elsewhere.
+  OTHER_PAGES = [
+    '/map',
+    '/map?country=IT',
+    '/map/6/123.45/-678.90',
+    '/map/embed',
+    '/directories',
+    '/directories/new',
+    '/merchant_proposals/new'
+  ].freeze
+
   TURBO_STREAM_PAGES = [
     *Coin.all.map { "/coins/#{it.identifier}" },
     '/contacts/Session',
@@ -38,7 +49,7 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
   end
 
   I18n.available_locales.each do |locale|
-    PAGES.each do |path|
+    [*PAGES, *OTHER_PAGES].each do |path|
       test "should display /#{locale}#{path}" do
         get "/#{locale}#{path}"
 
@@ -76,6 +87,76 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
       FactoryBot.create(:merchant, name: 'Monero')
 
       get "/#{locale}/search", params: { query: 'Monero' }, as: :turbo_stream
+
+      assert_response :ok
+    end
+
+    test "should display a merchant and its comments in #{locale}" do
+      merchant = FactoryBot.create(:merchant, :with_address, :with_opening_hours, :with_geometry_polygon,
+                                   :with_all_contacts)
+      FactoryBot.create_list(:comment, 3, commentable: merchant)
+      FactoryBot.create(:comment, :flagged)
+
+      get "/#{locale}/merchants/#{merchant.identifier}"
+
+      assert_response :ok
+    end
+
+    test "should display the popup of a merchant in #{locale}" do
+      merchant = FactoryBot.create(:comment).commentable
+
+      get "/#{locale}/merchants/#{merchant.identifier}/popup"
+
+      assert_response :ok
+    end
+
+    test "should display the itinerary form of a merchant in #{locale}" do
+      merchant = FactoryBot.create(:merchant, :with_geometry_point)
+
+      get "/#{locale}/merchants/#{merchant.identifier}/itinerary/new"
+
+      assert_response :ok
+    end
+
+    test "should display the itinerary to a merchant in #{locale}" do
+      stub_osrm_success
+      merchant = FactoryBot.create(:merchant, :with_geometry_point)
+
+      post "/#{locale}/merchants/#{merchant.identifier}/itinerary", params: { itinerary: { my_address: 'Paris' } },
+                                                                    as: :turbo_stream
+
+      assert_response :ok
+    end
+
+    test "should display the report form of a merchant in #{locale}" do
+      merchant = FactoryBot.create(:merchant)
+
+      get "/#{locale}/merchants/#{merchant.identifier}/report/new", as: :turbo_stream
+
+      assert_response :ok
+    end
+
+    test "should display a directory and its details in #{locale}" do
+      directory = FactoryBot.create(:directory)
+      FactoryBot.create(:coin_wallet, :bitcoin, walletable: directory)
+      FactoryBot.create(:contact_way, :twitter, contactable: directory)
+      FactoryBot.create(:delivery_zone, :department_75, deliverable: directory)
+      FactoryBot.create(:weblink, weblinkable: directory)
+
+      get "/#{locale}/directories/#{directory.id}"
+
+      assert_response :ok
+    end
+
+    test "should display a coin wallet in #{locale}" do
+      get "/#{locale}/coin_wallets/#{FactoryBot.create(:coin_wallet).id}", as: :turbo_stream
+
+      assert_response :ok
+    end
+
+    test "should list the values of a delivery zone mode in #{locale}" do
+      get "/#{locale}/delivery_zones/mode_values", params: { mode: :department, target: 'foo', name: 'bar' },
+                                                   as: :turbo_stream
 
       assert_response :ok
     end

@@ -176,4 +176,86 @@ class MapsTest < ActionDispatch::IntegrationTest
     assert_select '#map_popover'
     assert_select '#download_merchants', count: 0
   end
+
+  test 'should redirect the map without locale to the English map' do
+    get '/map'
+
+    assert_redirected_to maps_en_path
+  end
+
+  {
+    '/map/8' => { zoom: 8, lat: 45.7831, lon: 3.0824 },
+    '/map/8/1234' => { zoom: 8, lat: 1234, lon: 3.0824 },
+    '/en/map/8' => { zoom: 8, lat: 45.7831, lon: 3.0824 },
+    '/en/map/8/1234' => { zoom: 8, lat: 1234, lon: 3.0824 }
+  }.each do |path, position|
+    test "should complete the position of #{path} with the default one" do
+      get path
+
+      assert_redirected_to pretty_map_en_path(**position)
+    end
+  end
+
+  test 'should display the map at a position without locale' do
+    get '/map/6/123.45/-678.90'
+
+    assert_response :ok
+  end
+
+  test 'should display the map with search options' do
+    get '/en/map/6/123.45/-678.90', params: { map: { search: 'bar', category: 'fast_food', coins: %w[bitcoin monero] } }
+
+    assert_response :ok
+  end
+
+  %i[table grid].each do |display|
+    test "should display the merchants as a #{display}" do
+      FactoryBot.create_list(:merchant, 3)
+
+      get '/en/map/6/123.45/-678.90', params: { display: display }
+
+      assert_response :ok
+    end
+  end
+
+  {
+    'a full page' => { 'Accept' => 'text/html' },
+    # e.g. curl, crawlers and link previews, which get the HTML page.
+    'any format' => { 'Accept' => '*/*' }
+  }.each do |description, headers|
+    test "should load the layout data when requesting #{description}" do
+      calls = count_calls(Contact, :all) { get '/en/map/6/123.45/-678.90', headers: headers }
+
+      assert_response :ok
+      assert_operator calls, :>, 0
+    end
+  end
+
+  {
+    'a Turbo Stream' => { 'Accept' => 'text/vnd.turbo-stream.html' },
+    'a Turbo Frame' => { 'Accept' => 'text/html', 'Turbo-Frame' => 'merchants' }
+  }.each do |description, headers|
+    test "should not load the layout data when requesting #{description}" do
+      assert_equal 0, count_calls(Contact, :all) { get '/en/map/6/123.45/-678.90', headers: headers }
+    end
+  end
+
+  test 'should remember the map URL without its blank params' do
+    get '/en/map/6/123.45/-678.90?search=&country=IT'
+
+    assert session[:map_referer_url].end_with?('/en/map/6/123.45/-678.90?country=IT')
+  end
+
+  test 'should name the filters' do
+    get '/en/map/5/45.7831/3.0824'
+
+    {
+      'input[name="search"]' => 'Search',
+      'select[name="country"]' => 'Country',
+      'select[name="continent"]' => 'Continent',
+      'select[name="category"]' => 'Category'
+    }.each do |selector, name|
+      assert_equal name, css_select("#merchants_filter #{selector}").sole['aria-label']
+    end
+  end
 end

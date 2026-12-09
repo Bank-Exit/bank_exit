@@ -1,0 +1,133 @@
+require 'test_helper'
+
+class MerchantProposalsTest < ActionDispatch::IntegrationTest
+  MINIMAL_PROPOSAL = {
+    name: 'Foobar', street: 'Foobar', postcode: 'Foobar', city: 'Foobar', country: 'Foobar', coins: ['bitcoin']
+  }.freeze
+
+  test 'should redirect the proposals without locale to the English ones' do
+    get '/merchant_proposals'
+
+    assert_redirected_to merchant_proposals_en_path
+  end
+
+  test 'should redirect the proposal form without locale to the English one' do
+    get '/merchant_proposals/new'
+
+    assert_redirected_to new_merchant_proposal_en_path
+  end
+
+  test 'should redirect the proposals to the proposal form' do
+    get '/en/merchant_proposals'
+
+    assert_redirected_to new_merchant_proposal_en_path
+  end
+
+  test 'should propose the merchant on GitHub and by email' do
+    stub_request(:post, /api.github.com/).with(body: github_issue.to_json)
+
+    assert_enqueued_mail(MerchantMailer, :send_new_merchant) { post_proposal(valid_proposal) }
+
+    assert_redirected_to maps_path
+    assert_equal I18n.t('merchant_proposals.create.notice'), flash[:notice]
+  end
+
+  test 'should not propose the merchant when GitHub fails' do
+    stub_request(:post, /api.github.com/).to_return_json(body: { message: 'Foobar error' }, status: 422)
+
+    assert_no_enqueued_mail(MerchantMailer, :send_new_merchant) { post_proposal(valid_proposal) }
+
+    assert_redirected_to maps_path
+    assert_equal 'Github API error: Foobar error', flash[:alert]
+  end
+
+  {
+    'invalid' => { name: 'Foobar' },
+    'of the other category without its name' => { **MINIMAL_PROPOSAL, category: 'other' },
+    'with an invalid email' => { **MINIMAL_PROPOSAL, category: 'dentist', proposition_from: 'foobar' }
+  }.each do |description, proposal|
+    test "should not propose a merchant #{description}" do
+      assert_no_enqueued_mail(MerchantMailer, :send_new_merchant) { post_proposal(proposal) }
+
+      assert_response :unprocessable_content
+      assert_nil flash[:alert]
+      assert_nil flash[:notice]
+    end
+  end
+
+  test 'should pretend to propose the merchant when the captcha is filled' do
+    assert_no_enqueued_mail(MerchantMailer, :send_new_merchant) do
+      post_proposal({ **MINIMAL_PROPOSAL, category: 'dentist', nickname: 'bot' })
+    end
+
+    assert_redirected_to maps_path
+    assert_equal I18n.t('merchant_proposals.create.notice'), flash[:notice]
+  end
+
+  private
+
+  def post_proposal(proposal)
+    post '/en/merchant_proposals', params: { merchant_proposal: proposal }
+  end
+
+  def valid_proposal
+    {
+      name: 'Bonhomme de Bois',
+      street: '1 Toys street',
+      postcode: '1234',
+      city: 'Toyzz',
+      country: 'FR',
+      category: 'toys',
+      description: "Best toys.\nSolid.\nKids and olders.",
+      coins: %w[bitcoin monero],
+      contact_odysee: 'https://www.odysee.com/WoodToys'
+    }
+  end
+
+  def github_issue
+    {
+      title: 'Proposal for a new merchant: `Bonhomme de Bois`',
+      body: <<~MARKDOWN,
+        A new proposition for a merchant has been submitted. Please take a look and add it to OpenStreetMap if relevant:
+
+        ```
+        name=Bonhomme de Bois
+        category=Toy
+        description=Best toys. Solid. Kids and olders.
+        addr:street=1 Toys street
+        addr:postcode=1234
+        addr:city=Toyzz
+        addr:country=FR
+        payment:onchain=yes
+        currency:XBT=yes
+        currency:XMR=yes
+        contact:odysee=https://www.odysee.com/WoodToys
+        source=<insert Github issue URL here>
+        ```
+
+        > [!NOTE]
+        > - Country: `🇫🇷 France`
+        > - Latitude: `--`
+        > - Longitude: `--`
+
+        > [!WARNING]
+        > Merchants added to OpenStreetMap must comply with OSM mapping rules and best practices:
+        >
+        > - https://wiki.openstreetmap.org/wiki/Key:shop
+        > - https://wiki.openstreetmap.org/wiki/Good_practice
+        > - https://gitea.btcmap.org/teambtcmap/btcmap-general/wiki/Tagging-Merchants
+        >
+        > Online-only businesses must **not** be added to OSM. A merchant must have a real, verifiable physical location.
+        >
+        > If the business operates exclusively online and does not have a verifiable physical location, it should instead be proposed for inclusion in the Bank-Exit directory.
+        >
+        > The submitted category should also be reviewed and refined, as overly generic categories reduce data quality and usability.
+
+        ---
+
+        *Note: this issue has been automatically opened from bank-exit website using the Github API.*
+      MARKDOWN
+      labels: %w[merchant proposal english]
+    }
+  end
+end
