@@ -12,12 +12,18 @@ module CoinsHelper
     value + tag.span(" (#{coin.ticker})", class: 'opacity-70')
   end
 
+  # `Coin` identifier => `Merchant#coins` name sharing the same logo.
+  COIN_LOGO_ALIASES = {
+    'bitcoin-lightning-network' => 'lightning',
+    'bitcoin-lightning-network-contactless' => 'contact_less'
+  }.freeze
+
   def icon_by_coin(coin)
     case coin.to_sym
     when :gold then 'coins/logo-gold.webp'
     when :silver then 'coins/logo-silver.jpg'
     else
-      "coins/logo-#{coin}.svg"
+      "coins/logo-#{COIN_LOGO_ALIASES.fetch(coin.to_s, coin)}.svg"
     end
   end
 
