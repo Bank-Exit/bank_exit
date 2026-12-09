@@ -6,8 +6,9 @@
   start_url = "/#{locale}/?source=pwa"
   logo = locale == :fr ? 'fr' : 'en'
 
-  # No `maskable` icon on purpose: Chrome on Android prefers it for the splash
-  # screen, where its mandatory margins make the logo tiny.
+  # The `maskable` icons fill the launcher shape without a white plate. Chrome
+  # on Android also prefers them for the splash screen: the logo fills their
+  # whole safe zone (80 %), on the blue of its banner, to stay large there.
 %>{
   "id": <%== start_url.to_json %>,
   "name": <%== name.to_json %>,
@@ -30,6 +31,18 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": <%== image_path("pwa/icon-#{logo}-maskable-192x192.png").to_json %>,
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": <%== image_path("pwa/icon-#{logo}-maskable-512x512.png").to_json %>,
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ],
   "screenshots": [

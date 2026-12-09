@@ -19,7 +19,7 @@ RSpec.describe 'PWA' do
         end
 
         # `image_path` raises on a missing asset: the icons exist.
-        it { expect(manifest['icons'].pluck('src')).to all(match(%r{\A/assets/pwa/icon-(fr|en)-\d+x\d+-\w+\.png\z})) }
+        it { expect(manifest['icons'].pluck('src')).to all(match(%r{\A/assets/pwa/icon-(fr|en)-(maskable-)?\d+x\d+-\w+\.png\z})) }
 
         it 'has a translated screenshot for computers and phones' do
           screenshots = manifest['screenshots'].to_h { |screenshot| screenshot.values_at('form_factor', 'src') }
@@ -30,8 +30,12 @@ RSpec.describe 'PWA' do
           )
         end
 
-        it 'has no maskable icon, which would shrink the splash screen logo' do
-          expect(manifest['icons'].pluck('purpose')).to all(eq('any'))
+        it 'has an icon of each size for any shape and for the launcher masks' do
+          icons = manifest['icons'].map { |icon| icon.values_at('purpose', 'sizes') }
+
+          expect(icons).to contain_exactly(
+            %w[any 192x192], %w[any 512x512], %w[maskable 192x192], %w[maskable 512x512]
+          )
         end
       end
     end
