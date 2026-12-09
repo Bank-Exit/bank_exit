@@ -1,3 +1,5 @@
+require 'retry'
+
 class MerchantSyncStep < ApplicationRecord
   enum :step, {
     init: 0,
@@ -31,7 +33,8 @@ class MerchantSyncStep < ApplicationRecord
 
   after_create_commit do
     MerchantSync.broadcast_to_admins do |stream|
-      broadcast_append_to(stream, target: "steps_for_merchant_sync_#{merchant_sync_id}")
+      target = ActionView::RecordIdentifier.dom_target(merchant_sync, :steps)
+      broadcast_append_to(stream, target: target)
     end
   end
 
@@ -62,6 +65,29 @@ class MerchantSyncStep < ApplicationRecord
   def message_for_step
     I18n.t(step, scope: 'merchant_sync_steps')
   end
+
+  def retried?
+    retries_count.positive?
+  end
+
+  # Whether the step is waiting for, or running, a new attempt.
+  def retrying?
+    pending? && retried?
+  end
+
+  # Deduced from the default backoff of {Retry}, counted from the last
+  # failed attempt, when `retries_count` was saved. Its ±10 % jitter
+  # is unknown: the actual attempt can start a few seconds apart.
+  #
+  # @return [ActiveSupport::TimeWithZone]
+  def next_retry_at
+    updated_at + Retry.backoff(retries_count)
+  end
+
+  # @return [Integer] seconds before the next attempt, 0 once started
+  def seconds_before_retry
+    [(next_retry_at - Time.current).ceil, 0].max
+  end
 end
 
 # == Schema Information
@@ -76,6 +102,7 @@ end
 #  merchant_sync_id :integer          not null
 #  created_at       :datetime         not null
 #  updated_at       :datetime         not null
+#  retries_count    :integer          default(0), not null
 #
 # Indexes
 #

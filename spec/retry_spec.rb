@@ -9,7 +9,7 @@ RSpec.describe Retry do
 
       described_class.on(StandardError) { nil }
 
-      expect(described_class).to have_received(:new).with([StandardError], times: 5, waiting_time: 15)
+      expect(described_class).to have_received(:new).with([StandardError], times: 5, waiting_time: 15, on_retry: nil)
     end
 
     context 'when no exception happens' do

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_05_000001) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_09_070104) do
   create_table "active_analytics_browsers_per_days", force: :cascade do |t|
     t.string "site", null: false
     t.string "name", null: false
@@ -189,6 +189,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_05_000001) do
     t.integer "merchant_sync_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "retries_count", default: 0, null: false
     t.index ["merchant_sync_id"], name: "index_merchant_sync_steps_on_merchant_sync_id"
   end
 

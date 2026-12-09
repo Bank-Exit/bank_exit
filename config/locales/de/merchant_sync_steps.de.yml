@@ -17,3 +17,9 @@ de:
     fetch_outdated: Abrufen der Händler, deren Karenzzeit abgelaufen ist
     clear_outdated: Bereinigung der Händler
     end_of_clear: Ende der Bereinigung
+
+    failed_attempts:
+      one: "%{count} fehlgeschlagener Versuch"
+      other: "%{count} fehlgeschlagene Versuche"
+    next_retry_html: nächster Versuch in %{seconds} s
+    retry_running: nächster Versuch läuft

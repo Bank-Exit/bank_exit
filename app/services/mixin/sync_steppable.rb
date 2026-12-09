@@ -18,12 +18,13 @@ module Mixin
     #
     # @param step [Symbol] a {MerchantSyncStep} step
     # @param critical [Boolean] re-raise the error to stop the sync
+    # @yieldparam merchant_sync_step [MerchantSyncStep] the running step
     # @return [Object, nil] the block result, nil when a non critical step fails
     def run_step(step, critical: false)
       merchant_sync_step = @merchant_sync.merchant_sync_steps.create!(step: step)
 
       begin
-        result = yield
+        result = yield(merchant_sync_step)
         merchant_sync_step.success!
         result
       rescue StandardError => e

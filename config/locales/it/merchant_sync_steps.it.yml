@@ -17,3 +17,9 @@ it:
     fetch_outdated: Recupero dei commercianti che hanno superato il periodo di tolleranza
     clear_outdated: Pulizia dei commercianti
     end_of_clear: Fine della pulizia
+
+    failed_attempts:
+      one: "%{count} tentativo fallito"
+      other: "%{count} tentativi falliti"
+    next_retry_html: nuovo tentativo tra %{seconds} s
+    retry_running: nuovo tentativo in corso

@@ -12,17 +12,30 @@ class Retry
   # @param times [Integer] number of retries before raise the exception
   # @param waiting_time [Integer, Float] delay in seconds before the first retry, doubled for each next one ;
   #   for millis, use a float value
-  def self.on(*exception_classes, times: DEFAULT_RETRIES_TIME, waiting_time: DEFAULT_WAITING_TIME, &)
-    new(exception_classes, times: times, waiting_time: waiting_time).run(&)
+  # @param on_retry [#call, nil] called before waiting, with the number of retries
+  def self.on(*exception_classes, times: DEFAULT_RETRIES_TIME, waiting_time: DEFAULT_WAITING_TIME, on_retry: nil, &)
+    new(exception_classes, times: times, waiting_time: waiting_time, on_retry: on_retry).run(&)
+  end
+
+  # Exponential backoff: the waiting time doubles after each retry
+  # (e.g. 15 s, 30 s, 60 s…). The actual delay adds a ±10 % jitter.
+  #
+  # @param retries [Integer] number of retries so far, from 1
+  # @param waiting_time [Integer, Float] delay in seconds before the first retry
+  # @return [Integer, Float] delay in seconds before the next retry, without the jitter
+  def self.backoff(retries, waiting_time: DEFAULT_WAITING_TIME)
+    waiting_time * (2**(retries - 1))
   end
 
   # @param exception_classes [Array<Error>] the exceptions to retry
   # @param times [Integer] number of retries before raise the exception
   # @param waiting_time [Integer, Float] delay in seconds before retrying ; for millis, use a float value
-  def initialize(exception_classes, times:, waiting_time:)
+  # @param on_retry [#call, nil] called before waiting, with the number of retries
+  def initialize(exception_classes, times:, waiting_time:, on_retry: nil)
     @exception_classes = Array(exception_classes)
     @times = times
     @waiting_time = waiting_time
+    @on_retry = on_retry
   end
 
   # Execute the block in a retry context
@@ -34,6 +47,7 @@ class Retry
 
     raise if retries >= times
 
+    @on_retry&.call(retries)
     sleep(waiting_time(retries))
 
     retry
@@ -41,10 +55,9 @@ class Retry
 
   private
 
-  # Exponential backoff: the waiting time doubles after each retry
-  # (e.g. 15 s, 30 s, 60 s…), with a ±10 % jitter.
+  # Backoff with a ±10 % jitter.
   def waiting_time(retries)
-    @waiting_time * (2**(retries - 1)) * random_offset
+    self.class.backoff(retries, waiting_time: @waiting_time) * random_offset
   end
 
   def random_offset

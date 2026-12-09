@@ -17,3 +17,9 @@ es:
     fetch_outdated: Obtención de los comerciantes que han superado el período de gracia
     clear_outdated: Limpieza de los comerciantes
     end_of_clear: Fin de la limpieza
+
+    failed_attempts:
+      one: "%{count} intento fallido"
+      other: "%{count} intentos fallidos"
+    next_retry_html: nuevo intento en %{seconds} s
+    retry_running: nuevo intento en curso

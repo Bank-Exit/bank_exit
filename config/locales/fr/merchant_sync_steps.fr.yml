@@ -17,3 +17,9 @@ fr:
     fetch_outdated: Récupération des commerçants  qui ont dépassé la période de grâce
     clear_outdated: Nettoyage des commerçants
     end_of_clear: Fin du nettoyage
+
+    failed_attempts:
+      one: "%{count} tentative échouée"
+      other: "%{count} tentatives échouées"
+    next_retry_html: nouvelle tentative dans %{seconds} s
+    retry_running: nouvelle tentative en cours

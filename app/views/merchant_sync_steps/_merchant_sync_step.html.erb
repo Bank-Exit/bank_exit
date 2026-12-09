@@ -8,6 +8,7 @@
         class: "italic text-xs opacity-50"
       ),
       merchant_sync_step.message_for_step,
+      merchant_sync_step_retries(merchant_sync_step),
       (
         tag.span(class: "loading loading-spinner loading-xs") if merchant_sync_step.pending?
       ),

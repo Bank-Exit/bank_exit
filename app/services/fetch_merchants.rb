@@ -91,8 +91,10 @@ class FetchMerchants < ApplicationService
   # Critical steps: the sync stops when they fail.
 
   def overpass_api_step
-    run_step(:overpass_api, critical: true) do
-      Retry.on(*RETRYABLE_ERRORS) { OverpassAPI.new.fetch_merchants }
+    run_step(:overpass_api, critical: true) do |merchant_sync_step|
+      on_retry = ->(retries) { merchant_sync_step.update!(retries_count: retries) }
+
+      Retry.on(*RETRYABLE_ERRORS, on_retry: on_retry) { OverpassAPI.new.fetch_merchants }
     end
   end
 

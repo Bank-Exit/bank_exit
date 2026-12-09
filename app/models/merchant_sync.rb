@@ -38,6 +38,10 @@ class MerchantSync < ApplicationRecord
       MerchantSync.broadcast_to_admins do |stream|
         broadcast_admin_stats(stream)
         broadcast_replace_to(stream, partial: 'admin/merchant_syncs/merchant_sync')
+
+        # The steps row is a sibling of the replaced row: only shown while pending.
+        target = ActionView::RecordIdentifier.dom_target(self, :steps_row)
+        broadcast_remove_to(stream, target: target) unless pending?
       end
     end
   end

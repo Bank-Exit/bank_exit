@@ -105,11 +105,11 @@
 </tr>
 
 <% if merchant_sync.pending? %>
-  <tr class="bg-transparent">
+  <tr id="<%= dom_target(merchant_sync, :steps_row) %>" class="bg-transparent">
     <td
       class="mockup-code"
       colspan="100%"
-      id="<%= dom_id(merchant_sync, 'steps_for') %>"
+      id="<%= dom_target(merchant_sync, :steps) %>"
     >
       <%= render merchant_sync.merchant_sync_steps %>
     </td>

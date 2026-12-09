@@ -17,3 +17,9 @@ en:
     fetch_outdated: Fetching merchants that overpass delta time
     clear_outdated: Clearing outdated merchants
     end_of_clear: End of clearing
+
+    failed_attempts:
+      one: "%{count} failed attempt"
+      other: "%{count} failed attempts"
+    next_retry_html: next attempt in %{seconds} s
+    retry_running: next attempt running

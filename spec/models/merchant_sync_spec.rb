@@ -10,10 +10,10 @@ RSpec.describe MerchantSync do
           expect { create :merchant_sync }.to have_broadcasted_to(stream).exactly(3)
         end
 
-        it 'broadcasts the stats and the row when the status changes' do
+        it 'broadcasts the stats, the row and the steps row removal when the status changes' do
           merchant_sync = create :merchant_sync
 
-          expect { merchant_sync.update!(status: :success) }.to have_broadcasted_to(stream).exactly(2)
+          expect { merchant_sync.update!(status: :success) }.to have_broadcasted_to(stream).exactly(3)
         end
 
         it 'does not broadcast other changes' do
