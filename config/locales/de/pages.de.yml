@@ -145,6 +145,14 @@ de:
           clusters_warning: Kann den Browser verlangsamen, wenn viele Marker vorhanden sind
           attribution: Zeigt das Kollektiv-Branding unten rechts auf der Karte an
 
+    cryptopayment_for_business:
+      show:
+        caption: Vollständige Einrichtung von Monero- und Bitcoin-Zahlungen für Ihr Geschäft
+    monero_node_easymonerod:
+      show:
+        image_caption: Oberfläche des Knotens
+        video_caption: Video-Tutorial zu EasyMonerod
+
     accounting:
       accounting_download:
         download_document: Dokument herunterladen

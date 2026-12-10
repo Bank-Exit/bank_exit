@@ -20,6 +20,8 @@ fr:
   status: Statut
   filters: Filtres
   edit: Modifier
+  create: Créer
+  update: Mettre à jour
   destroy: Supprimer
   logout: Déconnexion
   back: Retour
@@ -60,6 +62,8 @@ fr:
     other: "%{count} résultats"
 
   destroy_confirm: Etes-vous sûr de vouloir supprimer cet élément ?
+  create_confirm: Etes-vous sûr de vouloir créer cet élément ?
+  update_confirm: Etes-vous sûr de vouloir mettre à jour cet élément ?
 
   opening_hours:
     by_appointment: Sur rendez-vous

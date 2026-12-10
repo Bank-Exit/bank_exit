@@ -145,6 +145,14 @@ it:
           clusters_warning: Potrebbe rallentare il browser se ci sono molti marker da mostrare
           attribution: Mostra le menzioni del Collettivo in basso a destra sulla mappa
 
+    cryptopayment_for_business:
+      show:
+        caption: Configurazione completa dei pagamenti in Monero e Bitcoin per la tua attività
+    monero_node_easymonerod:
+      show:
+        image_caption: Interfaccia del nodo
+        video_caption: Video tutorial di EasyMonerod
+
     accounting:
       accounting_download:
         download_document: Scarica il documento
