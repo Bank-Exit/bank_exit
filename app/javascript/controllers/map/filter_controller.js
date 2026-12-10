@@ -5,10 +5,13 @@ export default class extends Controller {
   static classes = ["highlight"];
 
   connect() {
+    this.handleSubmitStart = this.#handleSubmitStart.bind(this);
+
     this.handleSubmitEnd = this.#handleSubmitEnd.bind(this);
 
     this.handleChange = this.#handleChange.bind(this);
 
+    this.element.addEventListener("turbo:submit-start", this.handleSubmitStart);
     this.element.addEventListener("turbo:submit-end", this.handleSubmitEnd);
     // A single listener on the form, so that `disconnect` can remove it.
     this.element.addEventListener("change", this.handleChange);
@@ -21,6 +24,10 @@ export default class extends Controller {
   }
 
   disconnect() {
+    this.element.removeEventListener(
+      "turbo:submit-start",
+      this.handleSubmitStart,
+    );
     this.element.removeEventListener("turbo:submit-end", this.handleSubmitEnd);
     this.element.removeEventListener("change", this.handleChange);
   }
@@ -152,6 +159,12 @@ export default class extends Controller {
     });
 
     this.element.requestSubmit();
+  }
+
+  // Close the filters modal as soon as the search starts: the browser gives the
+  // focus back to the button that opened it, which the morphing keeps.
+  #handleSubmitStart() {
+    this.element.closest("dialog")?.close();
   }
 
   #handleSubmitEnd() {

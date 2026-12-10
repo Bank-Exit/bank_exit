@@ -1,9 +1,11 @@
-<%= turbo_stream.replace :map_results do %>
+<%# Morphed, not replaced: the focused element (a coin chip, the filters
+    button) is kept, so the keyboard focus is not lost. %>
+<%= turbo_stream.replace :map_results, method: :morph do %>
   <%= render 'maps/merchants', merchants: @merchants, query: @query, pagy: @pagy %>
 <% end %>
 
 <% if params[:display].blank? %>
-  <%= turbo_stream.replace :merchants_filters do %>
+  <%= turbo_stream.replace :merchants_filters, method: :morph do %>
     <%= render 'maps/merchants_filters', pagy: @pagy,
                                          merchant_sync: @merchant_sync,
                                          coins_count: @map_statistics[:coins] %>
