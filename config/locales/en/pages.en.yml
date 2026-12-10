@@ -236,6 +236,9 @@ en:
       legend: Filter by coin
 
     merchants_filters:
+      active_filters:
+        one: "%{count} active filter"
+        other: "%{count} active filters"
       export_as_gpx: Download merchants
       export_as_gpx_confirm: "Do you want to export the merchants from the search? <br /> <span class='text-sm'>(<strong>Note</strong>: with many results, generating the file can take up to 30 seconds, please be patient)</span>"
 

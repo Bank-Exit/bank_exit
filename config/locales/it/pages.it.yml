@@ -236,6 +236,9 @@ it:
       legend: Filtra per moneta
 
     merchants_filters:
+      active_filters:
+        one: "%{count} filtro attivo"
+        other: "%{count} filtri attivi"
       export_as_gpx: Scarica i commercianti
       export_as_gpx_confirm: "Vuoi esportare i commercianti della ricerca? <br /> <span class='text-sm'>(<strong>Nota</strong>: con molti risultati, la generazione del file può richiedere fino a 30 secondi, ti preghiamo di pazientare)</span>"
 

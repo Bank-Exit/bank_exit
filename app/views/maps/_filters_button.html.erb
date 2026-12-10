@@ -1,0 +1,50 @@
+<%# locals: (html_class: nil, hotkey: false) %>
+
+<%# Opens the filters modal of `maps/merchants_filters`. Rendered twice: above
+    the map on mobile, above the results on desktop. Only one copy gets the
+    hotkey, so that a keystroke opens the modal once. %>
+
+<% count = map_merchants_filters_count %>
+
+<div class="<%= class_names('join', html_class) %>">
+  <button
+    type="button"
+    class="btn btn-primary btn-sm join-item"
+    aria-haspopup="dialog"
+    commandfor="modal_filters"
+    command="show-modal"
+    <% if hotkey %>
+      aria-keyshortcuts="Shift+F"
+      data-controller="hotkey"
+      data-action="keydown.shift+f@document->hotkey#click"
+    <% end %>
+  >
+    <%= lucide_icon "sliders-horizontal", class: "w-4", "aria-hidden": true %>
+
+    <span class="max-sm:sr-only"><%= t('filters') %></span>
+
+    <% if count > 0 %>
+      <span class="badge badge-xs" aria-hidden="true"><%= count %></span>
+      <span class="sr-only">
+        <%= t('maps.merchants_filters.active_filters', count: count) %>
+      </span>
+    <% end %>
+
+    <% if hotkey %>
+      <span aria-hidden="true">
+        <%= hotkey_label(['shift', 'f'], size: 'xs') %>
+      </span>
+    <% end %>
+  </button>
+
+  <% if count > 0 %>
+    <% clear_label = t('maps.merchants_filters_form.clear_search_query') %>
+
+    <%= link_to current_map_path,
+                class: "btn btn-neutral btn-square btn-sm join-item",
+                title: clear_label,
+                aria: { label: clear_label } do %>
+      <%= lucide_icon "x", class: "w-4", "aria-hidden": true %>
+    <% end %>
+  <% end %>
+</div>

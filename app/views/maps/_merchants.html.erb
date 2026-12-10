@@ -10,13 +10,9 @@
       <%= render 'maps/merchants_count', pagy: pagy %>
     </div>
 
-    <%= raw_link_to new_merchant_proposal_path,
-                    class: 'btn btn-success btn-sm',
-                    title: t('.suggest_merchant'),
-                    hotkey: 'a' do %>
-      <%= lucide_icon 'plus', class: 'w-4' %>
-      <%= t('.suggest') %>
-    <% end %>
+    <%# On desktop only: on mobile, the copy above the map is used. %>
+    <%= render "maps/filters_button", html_class: "max-lg:hidden",
+                                      hotkey: true %>
 
     <%= render "maps/display_modes" %>
   </div>

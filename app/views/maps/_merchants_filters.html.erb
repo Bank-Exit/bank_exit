@@ -1,7 +1,5 @@
 <%# locals: (pagy:, merchant_sync:, coins_count:) %>
 
-<% count = map_merchants_filters_count %>
-
 <section
   id="merchants_filters"
   class="
@@ -14,37 +12,16 @@
   <%= render "maps/merchants_filters_coins", coins_count: coins_count %>
 
   <div class="flex items-center gap-2 shrink-0">
-    <div class="join">
-      <button
-        class="btn btn-primary btn-sm join-item"
-        aria-label="<%= t('filters') %>"
-        commandfor="modal_filters"
-        command="show-modal"
-        data-controller="hotkey"
-        data-action="keydown.shift+f@document->hotkey#click"
-      >
-        <%= lucide_icon "sliders-horizontal", class: "w-4" %>
+    <%# Above the map on mobile, the results come below it. %>
+    <%= render "maps/filters_button", html_class: "lg:hidden" %>
 
-        <span class="max-sm:hidden"><%= t('filters') %></span>
-
-        <% if count > 0 %>
-          <span class="badge badge-xs"><%= count %></span>
-        <% end %>
-
-        <%= hotkey_label(['shift', 'f'], size: 'xs') %>
-      </button>
-
-      <% if count > 0 %>
-        <% clear_label = t('maps.merchants_filters_form.clear_search_query') %>
-
-        <%= link_to current_map_path,
-                    class: "btn btn-neutral btn-square btn-sm join-item",
-                    title: clear_label,
-                    aria: { label: clear_label } do %>
-          <%= lucide_icon "x", class: "w-4" %>
-        <% end %>
-      <% end %>
-    </div>
+    <%= raw_link_to new_merchant_proposal_path,
+                    class: 'btn btn-success btn-sm',
+                    title: t('maps.merchants.suggest_merchant'),
+                    hotkey: 'a' do %>
+      <%= lucide_icon 'plus', class: 'w-4', "aria-hidden": true %>
+      <span class="max-sm:sr-only"><%= t('maps.merchants.suggest') %></span>
+    <% end %>
 
     <%= render_modal id: 'modal_filters',
                      modal_size: "max-w-2xl",

@@ -236,6 +236,9 @@ de:
       legend: Nach Währung filtern
 
     merchants_filters:
+      active_filters:
+        one: "%{count} aktiver Filter"
+        other: "%{count} aktive Filter"
       export_as_gpx: Händler herunterladen
       export_as_gpx_confirm: "Möchtest du die Händler aus der Suche exportieren? <br /> <span class='text-sm'>(<strong>Hinweis</strong>: Bei vielen Ergebnissen kann die Erstellung der Datei bis zu 30 Sekunden dauern, bitte hab etwas Geduld)</span>"
 
