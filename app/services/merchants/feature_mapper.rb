@@ -145,29 +145,9 @@ module Merchants
       coordinates[0]
     end
 
+    # Point of the feature: `[longitude, latitude]`.
     def coordinates
-      @coordinates ||= if geometry.empty?
-                         nil
-                       elsif polygon?
-                         # {
-                         #   "coordinates": [
-                         #     [
-                         #       [7.7556551, 48.6221281],
-                         #       ...
-                         #     ]
-                         #   ]
-                         # }
-                         geometry['coordinates'].first.first
-                       else
-                         # {
-                         #   "coordinates": [7.7556551, 48.6221281],
-                         # }
-                         geometry['coordinates']
-                       end
-    end
-
-    def polygon?
-      geometry['type'] == 'Polygon'
+      geometry['coordinates']
     end
 
     # Contact

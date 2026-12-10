@@ -46,27 +46,14 @@ class JSONToGeoJSON < ApplicationService
   end
 
   def node_handler(element)
-    geometry = if element['geometry'].blank?
-                 {
-                   type: 'Point',
-                   coordinates: [element['lon'], element['lat']]
-                 }
-               else
-                 coordinates = element['geometry'].map do |coord|
-                   [coord['lon'], coord['lat']]
-                 end
-
-                 {
-                   type: 'Polygon',
-                   coordinates: [coordinates]
-                 }
-               end
-
     {
       type: 'Feature',
       id: "#{element['type']}/#{element['id']}",
       properties: element['tags'],
-      geometry: geometry
+      geometry: {
+        type: 'Point',
+        coordinates: [element['lon'], element['lat']]
+      }
     }
   end
 
