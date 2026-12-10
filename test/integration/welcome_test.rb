@@ -1,6 +1,17 @@
 require 'test_helper'
 
 class WelcomeTest < ActionDispatch::IntegrationTest
+  test 'should present a sample of the Monero merchants without KYC in France' do
+    merchant = FactoryBot.create(:merchant, :monero, country: 'FR', ask_kyc: false, description: 'Fresh bread')
+    FactoryBot.create(:merchant, :monero, country: 'FR', ask_kyc: true, name: 'KYC shop')
+
+    get '/en'
+
+    assert_select %(.list-row a[href="/en/merchants/#{merchant.to_param}"]), count: 2
+    assert_select '.list-row', text: /Fresh bread/
+    assert_not_includes response.body, 'KYC shop'
+  end
+
   [true, false].each do |enabled|
     test "should #{'not ' unless enabled}show the environment ribbon when the feature is #{enabled ? 'en' : 'dis'}abled" do
       with_feature(:ribbon, enabled) { get '/en' }

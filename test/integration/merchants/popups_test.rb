@@ -22,6 +22,24 @@ module Merchants
       assert_includes response.body, '14:00 – 18:00'
     end
 
+    test 'should display the KYC badge, the delivery and the itinerary link' do
+      merchant = FactoryBot.create(:merchant, :with_latlon, ask_kyc: true, delivery: true, delivery_zone: 'Paris area')
+
+      get "/en/merchants/#{merchant.identifier}/popup"
+
+      assert_select '.kyc-badge-xs.kyc-badge-error'
+      assert_includes response.parsed_body.text.squish, '(Paris area)'
+      assert_select %(a[href="/en/merchants/#{merchant.to_param}/itinerary/new"])
+    end
+
+    test 'should display the no KYC badge' do
+      merchant = FactoryBot.create(:merchant, ask_kyc: false)
+
+      get "/en/merchants/#{merchant.identifier}/popup"
+
+      assert_select '.kyc-badge-xs.kyc-badge-success'
+    end
+
     test 'should tell when the merchant is open in its local time' do
       travel_to Time.find_zone!('Europe/Paris').parse('2026-12-07 11:00')
 

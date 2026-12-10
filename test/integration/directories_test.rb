@@ -1,6 +1,9 @@
 require 'test_helper'
 
 class DirectoriesTest < ActionDispatch::IntegrationTest
+  # More contact ways than the grid and the table show.
+  SOCIAL_ROLES = %i[twitter facebook instagram tiktok youtube odysee].freeze
+
   setup do
     @directory = FactoryBot.create(:directory)
     FactoryBot.create(:coin_wallet, :bitcoin, walletable: @directory)
@@ -132,6 +135,52 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test 'should put the spotlight directories forward with their logo' do
+    spotlight = FactoryBot.create(:directory, :with_logo, spotlight: true, name_en: 'Bright shop')
+
+    get '/en/directories'
+
+    assert_select %(a.btn-primary[href="/en/directories/#{spotlight.to_param}"] img[alt="Logo Bright shop"])
+  end
+
+  test 'should link to the back-office directories when allowed' do
+    sign_in_with_role(:publisher)
+
+    get '/en/directories'
+
+    assert_select 'a[href="/en/admin/directories"]'
+  end
+
+  {
+    # Contact ways shown before the others are grouped in a tooltip.
+    'grid' => 5,
+    'table' => 3
+  }.each do |display, shown_contact_ways|
+    test "should group the contact ways beyond #{shown_contact_ways} in a tooltip in the #{display}" do
+      directory = FactoryBot.create(:directory, :with_banner, name_en: 'Reachable shop')
+      SOCIAL_ROLES.each do |role|
+        FactoryBot.create(:contact_way, role, contactable: directory)
+      end
+
+      get '/en/directories', params: { display: display, query: 'Reachable shop' }
+
+      # Odysee, the last contact way, is always beyond the shown ones.
+      assert_select '.tooltip-content svg title', text: I18n.t('activerecord.attributes.contact_way.roles.odysee')
+    end
+  end
+
+  test 'should show the grid card banner and the table row without delivery zone' do
+    FactoryBot.create(:directory, :with_banner, name_en: 'Remote shop')
+
+    get '/en/directories', params: { display: 'grid', query: 'Remote shop' }
+
+    assert_select %(img[alt="Directory's banner"])
+
+    get '/en/directories', params: { display: 'table', query: 'Remote shop' }
+
+    assert_select %([role="img"][aria-label="#{I18n.t('disabled')}"])
+  end
+
   test 'should display the directories as a grid by default' do
     get '/en/directories', params: { display: 'unknown' }
 
@@ -169,6 +218,20 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
 
       assert_response :unprocessable_content
       assert_nil flash[:notice]
+    end
+  end
+
+  test 'should keep the nested details of a rejected directory proposal' do
+    post_directory(FactoryBot.attributes_for(:directory, name_en: '').merge(
+                     coin_wallets_attributes: { '0' => { coin: 'monero', public_address: 'kept-address' } },
+                     delivery_zones_attributes: { '0' => { mode: 'country', value: 'JP' } },
+                     contact_ways_attributes: { '0' => { role: 'email', value: 'kept@example.com' } },
+                     weblinks_attributes: { '0' => { url: 'https://example.com/kept' } }
+                   ))
+
+    assert_response :unprocessable_content
+    %w[kept-address kept@example.com https://example.com/kept].each do |value|
+      assert_select %(input[value="#{value}"])
     end
   end
 
