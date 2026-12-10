@@ -36,7 +36,35 @@ class MarkdownPostProcessorTest < ActiveSupport::TestCase
     assert_equal(%w[One Two Three], nav.css('a').map { it.text.squish })
   end
 
+  MERMAID_DIAGRAM = "flowchart LR\n    A --> B".freeze
+
+  {
+    'the installed Commonmarker' => Commonmarker.to_html("```mermaid\n#{MERMAID_DIAGRAM}\n```\n",
+                                                         options: Markdown::Options::VALUE),
+    'Commonmarker 3' => "<pre><code class=\"language-mermaid\">#{MERMAID_DIAGRAM}\n</code></pre>"
+  }.each do |renderer, input|
+    test "should wrap a mermaid diagram rendered by #{renderer} in a mermaid container" do
+      html = process(input)
+      container = Nokogiri::HTML::DocumentFragment.parse(html).at_css('.mermaid-container')
+
+      assert_equal 'mermaid', container['data-controller']
+      assert_equal MERMAID_DIAGRAM, container.at_css('[data-mermaid-target="diagram"]').text
+      assert container.at_css('[data-mermaid-target="loader"]')
+      assert_not_includes html, '<pre'
+    end
+  end
+
+  test 'should keep a code block in another language' do
+    html = process("<pre><code class=\"language-ruby\">puts 'Hello'\n</code></pre>")
+
+    assert_includes html, '<pre><code class="language-ruby">'
+  end
+
   private
+
+  def process(html)
+    Markdown::PostProcessor.call(Nokogiri::HTML::DocumentFragment.parse(html)).to_html
+  end
 
   def process_link(href)
     fragment = Nokogiri::HTML::DocumentFragment.parse(%(<p><a href="#{href}">Link</a></p>))
