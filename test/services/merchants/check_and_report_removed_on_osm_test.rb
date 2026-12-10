@@ -51,6 +51,14 @@ module Merchants
       assert_not_predicate @merchant.reload, :available?
     end
 
+    test 'should raise the error of the Github API' do
+      stub_request(:patch, /api.github.com/).to_return_json(status: 422, body: { message: 'Validation Failed' })
+
+      error = assert_raises(GithubAPI::Error) { CheckAndReportRemovedOnOSM.call(['node/111111']) }
+
+      assert_equal 'Github API error: Validation Failed', error.message
+    end
+
     private
 
     def stub_github_issue(body)

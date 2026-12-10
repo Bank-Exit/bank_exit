@@ -32,7 +32,9 @@ class SessionsTest < ActionDispatch::IntegrationTest
 
   {
     'without credentials' => { email_address: '', password: '' },
-    'with invalid credentials' => { email_address: 'fake@demo.test', password: 'fake' }
+    'with invalid credentials' => { email_address: 'fake@demo.test', password: 'fake' },
+    # `User.authenticate_by` raises an `ArgumentError` without password
+    'without password' => { email_address: 'fake@demo.test' }
   }.each do |description, credentials|
     test "should not log in #{description}" do
       post '/en/session', params: { session: credentials }

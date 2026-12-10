@@ -8,6 +8,16 @@ module Admin
       @ecosystem_item = FactoryBot.create(:ecosystem_item)
     end
 
+    test 'should not create an invalid ecosystem item' do
+      sign_in_with_role(:super_admin)
+
+      assert_no_difference(-> { EcosystemItem.count }) do
+        post '/admin/ecosystem_items', params: { ecosystem_item: FactoryBot.attributes_for(:ecosystem_item, name_en: '') }
+      end
+
+      assert_response :unprocessable_content
+    end
+
     ALLOWED_ROLES.each do |role|
       test "should list the ecosystem items to a #{role}" do
         FactoryBot.create_list(:ecosystem_item, 2)

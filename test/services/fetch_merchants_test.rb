@@ -63,6 +63,19 @@ class FetchMerchantsTest < ActiveSupport::TestCase
     assert_equal [:alert], @flashes
   end
 
+  test 'should store the features before and after the update of a merchant' do
+    old_feature = { 'id' => 'node/296731584', 'properties' => { 'name' => 'Old name' } }
+    FactoryBot.create(:merchant, identifier: '296731584', original_identifier: 'node/296731584',
+                                 raw_feature: old_feature, created_at: 2.days.ago, updated_at: 2.days.ago)
+
+    sync
+
+    merchant_sync = MerchantSync.last
+
+    assert_equal [old_feature], merchant_sync.payload_before_updated_merchants
+    assert_equal ['node/296731584'], merchant_sync.payload_updated_merchants.pluck('id')
+  end
+
   # Critical steps
 
   test 'should convert the Overpass response to GeoJSON once' do

@@ -34,6 +34,14 @@ class FilterMerchantsTest < ActiveSupport::TestCase
     end
   end
 
+  test 'should list the merchants by survey date, the ones without survey last' do
+    never_surveyed = FactoryBot.create(:merchant, last_survey_on: nil)
+    surveyed_long_ago = FactoryBot.create(:merchant, last_survey_on: 2.years.ago)
+    surveyed_recently = FactoryBot.create(:merchant, last_survey_on: 1.day.ago)
+
+    assert_equal [surveyed_recently, surveyed_long_ago, never_surveyed], FilterMerchants.call(order_by_survey: true)
+  end
+
   %w[EU SA].each do |continent|
     test "should list the merchants of the continent #{continent}" do
       merchants = %w[EU SA].index_with { FactoryBot.create(:merchant, continent_code: it) }

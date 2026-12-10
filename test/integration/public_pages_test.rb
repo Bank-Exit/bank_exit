@@ -18,6 +18,7 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
     '/risks',
     '/stats',
     '/stats/daily_merchants',
+    '/projects',
     *Project.all.map { "/projects/#{it.identifier}" },
     '/tutorials',
     *Tutorial.all.map { "/tutorials/#{it.identifier}" }

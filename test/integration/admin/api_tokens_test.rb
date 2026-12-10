@@ -8,6 +8,25 @@ module Admin
       @api_token = FactoryBot.create(:api_token)
     end
 
+    test 'should not create an invalid API token' do
+      sign_in_with_role(:super_admin)
+
+      assert_no_difference(-> { APIToken.count }) do
+        post '/admin/api_tokens', params: { api_token: { name: '' } }
+      end
+
+      assert_response :unprocessable_content
+    end
+
+    test 'should not update an API token with invalid attributes' do
+      sign_in_with_role(:super_admin)
+
+      patch "/admin/api_tokens/#{@api_token.id}", params: { api_token: { name: '' } }
+
+      assert_response :unprocessable_content
+      assert_predicate @api_token.reload.name, :present?
+    end
+
     test 'should list the API tokens to a super_admin' do
       FactoryBot.create_list(:api_token, 3)
       FactoryBot.create(:api_token, :expired)

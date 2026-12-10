@@ -8,6 +8,25 @@ module Admin
       @directory = FactoryBot.create(:directory)
     end
 
+    test 'should not create an invalid directory' do
+      sign_in_with_role(:super_admin)
+
+      assert_no_difference(-> { Directory.count }) do
+        post '/admin/directories', params: { directory: FactoryBot.attributes_for(:directory, name_en: '') }
+      end
+
+      assert_response :unprocessable_content
+    end
+
+    test 'should not update a directory with invalid attributes' do
+      sign_in_with_role(:super_admin)
+
+      patch "/admin/directories/#{@directory.id}", params: { directory: { name_en: '' } }
+
+      assert_response :unprocessable_content
+      assert_predicate @directory.reload.name_en, :present?
+    end
+
     AdminAccessTestHelper::ROLES.each do |role|
       test "should list the directories to a #{role}" do
         sign_in_with_role(role)

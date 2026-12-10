@@ -16,6 +16,22 @@ class MapsTest < ActionDispatch::IntegrationTest
     assert_select 'a[href="/en/map/5/45.7831/3.0824"]'
   end
 
+  test 'should serve the markers of the filtered merchants' do
+    merchant = FactoryBot.create(:merchant, :monero, latitude: 1.5, longitude: 2.5)
+    FactoryBot.create(:merchant, :bitcoin)
+
+    get '/en/map/fetch_markers', params: { coins: ['monero'] }
+
+    assert_response :ok
+    assert_equal [{
+      'icon' => merchant.icon,
+      'latitude' => 1.5,
+      'longitude' => 2.5,
+      'coins' => ['monero'],
+      'popup_path' => "/en/merchants/#{merchant.identifier}/popup"
+    }], response.parsed_body
+  end
+
   test 'should redirect the map without locale to its localized short URL' do
     get '/map', params: { country: 'IT' }
 

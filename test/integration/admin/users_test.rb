@@ -8,6 +8,25 @@ module Admin
       @user = FactoryBot.create(:user)
     end
 
+    test 'should not create an invalid user' do
+      sign_in_with_role(:super_admin)
+
+      assert_no_difference(-> { User.count }) do
+        post '/admin/users', params: { user: FactoryBot.attributes_for(:user, password: 'short') }
+      end
+
+      assert_response :unprocessable_content
+    end
+
+    test 'should not update a user with invalid attributes' do
+      sign_in_with_role(:super_admin)
+
+      patch "/admin/users/#{@user.id}", params: { user: { email_address: '' } }
+
+      assert_response :unprocessable_content
+      assert_predicate @user.reload.email_address, :present?
+    end
+
     test 'should list the users to a super_admin' do
       FactoryBot.create(:user, :disabled)
       sign_in_with_role(:super_admin)

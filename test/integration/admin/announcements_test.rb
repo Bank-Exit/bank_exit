@@ -8,6 +8,25 @@ module Admin
       @announcement = FactoryBot.create(:announcement)
     end
 
+    test 'should not create an invalid announcement' do
+      sign_in_with_role(:super_admin)
+
+      assert_no_difference(-> { Announcement.count }) do
+        post '/admin/announcements', params: { announcement: FactoryBot.attributes_for(:announcement, title_en: '') }
+      end
+
+      assert_response :unprocessable_content
+    end
+
+    test 'should not update an announcement with invalid attributes' do
+      sign_in_with_role(:super_admin)
+
+      patch "/admin/announcements/#{@announcement.id}", params: { announcement: { title_en: '' } }
+
+      assert_response :unprocessable_content
+      assert_predicate @announcement.reload.title_en, :present?
+    end
+
     test 'should list the announcements of every mode to a super_admin' do
       %i[default success info warning error].each { FactoryBot.create(:announcement, it) }
       sign_in_with_role(:super_admin)
