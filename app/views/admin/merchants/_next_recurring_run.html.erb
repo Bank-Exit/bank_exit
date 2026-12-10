@@ -1,0 +1,18 @@
+<%# locals: (icon:, title:, next_run:) %>
+
+<% if next_run %>
+  <div class="stat">
+    <div class="stat-figure"><%= lucide_icon icon, class: 'w-12 h-12' %></div>
+
+    <div class="stat-title">
+      <span class="status status-warning status-lg"></span>
+      <%= title %>
+    </div>
+
+    <div class="stat-value text-lg">
+      <%= I18n.l(next_run.in_time_zone(Time.zone)) %>
+    </div>
+
+    <div class="stat-desc"><%= time_ago_in_words(next_run) %></div>
+  </div>
+<% end %>

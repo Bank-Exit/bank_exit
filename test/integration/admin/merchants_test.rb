@@ -60,6 +60,28 @@ module Admin
       assert_select 'h2', text: Comment.model_name.human(count: 2)
     end
 
+    test 'should show the next runs of the recurring tasks run by Solid Queue' do
+      next_runs = { 'periodic_fetch_merchants' => 1.hour.from_now, 'periodic_clear_merchants' => 2.days.from_now }
+      find_task = ->(_original, key:) { Struct.new(:next_time).new(next_runs[key]) }
+      sign_in_with_role(:admin)
+
+      stub_method(ActiveJob::Base, :queue_adapter_name, ->(*) { 'solid_queue' }) do
+        stub_method(SolidQueue::RecurringTask, :find_by, find_task) { get '/en/admin/merchants' }
+      end
+
+      next_runs.each_value { assert_select '.stat-value', text: I18n.l(it) }
+    end
+
+    test 'should not show the next runs of the recurring tasks without Solid Queue' do
+      sign_in_with_role(:admin)
+
+      get '/en/admin/merchants'
+
+      %w[next_recurring_sync_at next_recurring_clean_at].each do |key|
+        assert_select '.stat-title', text: I18n.t(key, scope: 'admin.merchants.stats'), count: 0
+      end
+    end
+
     test 'should check the coins the merchants are filtered by' do
       sign_in_with_role(:admin)
 

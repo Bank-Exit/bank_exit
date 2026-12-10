@@ -61,51 +61,18 @@ merchant_deleted_count = Merchant.deleted.count %>
     <%= render 'admin/merchants/merchant_sync_stat',
                merchant_sync: merchant_sync %>
 
-    <% unless Rails.env.test? %>
-      <% task = SolidQueue::RecurringTask.find_by(key: "periodic_fetch_merchants") %>
-      <% if task %>
-        <div class="stat">
-          <div class="stat-figure">
-            <%= lucide_icon 'clock-arrow-down', class: 'w-12 h-12' %>
-          </div>
+    <%= render 'admin/merchants/next_recurring_run',
+               icon: 'clock-arrow-down',
+               title: t('.next_recurring_sync_at'),
+               next_run: dashboard_presenter.next_recurring_run_at(
+                 'periodic_fetch_merchants'
+               ) %>
 
-          <div class="stat-title">
-            <span class="status status-warning status-lg"></span>
-            <%= t('.next_recurring_sync_at') %>
-          </div>
-
-          <div class="stat-value text-lg">
-            <% next_run = task.next_time %>
-            <%= I18n.l(next_run.in_time_zone(Time.zone)) %>
-          </div>
-
-          <div class="stat-desc">
-            <%= time_ago_in_words(next_run) %>
-          </div>
-        </div>
-      <% end %>
-      <% task = SolidQueue::RecurringTask.find_by(key: "periodic_clear_merchants") %>
-      <% if task %>
-        <div class="stat">
-          <div class="stat-figure">
-            <%= lucide_icon 'calendar-clock', class: 'w-12 h-12' %>
-          </div>
-
-          <div class="stat-title">
-            <span class="status status-warning status-lg"></span>
-            <%= t('.next_recurring_clean_at') %>
-          </div>
-
-          <div class="stat-value text-lg">
-            <% next_run = task.next_time %>
-            <%= I18n.l(next_run.in_time_zone(Time.zone)) %>
-          </div>
-
-          <div class="stat-desc">
-            <%= time_ago_in_words(next_run) %>
-          </div>
-        </div>
-      <% end %>
-    <% end %>
+    <%= render 'admin/merchants/next_recurring_run',
+               icon: 'calendar-clock',
+               title: t('.next_recurring_clean_at'),
+               next_run: dashboard_presenter.next_recurring_run_at(
+                 'periodic_clear_merchants'
+               ) %>
   </div>
 </div>
