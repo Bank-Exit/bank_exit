@@ -19,32 +19,50 @@
 /* Marker */
 
 .custom-pin-icon {
+    --pin-color: var(--color-primary);
+    --pin-content: var(--color-primary-content);
+
     background: none;
     border: none;
-    color: var(--color-primary-content) !important;
+    color: var(--pin-content) !important;
 
     svg path {
-        fill: var(--color-primary);
-        stroke: var(--color-primary-content);
+        fill: var(--pin-color);
+        stroke: var(--pin-content);
         @media (prefers-reduced-motion: no-preference) {
             transition: fill 0.3s ease-out;
         }
     }
 
-    &.home-icon {
-        color: var(--color-secondary-content) !important;
-
-        svg path {
-            fill: var(--color-secondary) !important;
+    /*
+     * Leaflet places the marker with `transform`: scale the pin inside it,
+     * from its tip, which stays on the location.
+     */
+    .custom-pin {
+        position: relative;
+        transform-origin: bottom center;
+        @media (prefers-reduced-motion: no-preference) {
+            transition: scale 0.15s ease-out;
         }
     }
 
-    &:hover {
-        color: var(--color-secondary-content) !important;
+    &:hover .custom-pin,
+    &:focus-visible .custom-pin {
+        scale: 1.15;
+    }
 
-        svg path {
-            fill: var(--color-secondary) !important;
-            stroke: var(--color-secondary-content);
+    &.home-icon {
+        --pin-color: var(--color-secondary);
+        --pin-content: var(--color-secondary-content);
+    }
+
+    /* Tint the pin towards the text color: darker in a light theme, lighter in a dark one. */
+    &:hover,
+    &:focus-visible {
+        --pin-color: color-mix(in oklab, var(--color-primary), var(--color-base-content) 20%);
+
+        &.home-icon {
+            --pin-color: color-mix(in oklab, var(--color-secondary), var(--color-base-content) 20%);
         }
     }
 }

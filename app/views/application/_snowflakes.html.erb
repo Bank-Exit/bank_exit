@@ -229,16 +229,15 @@
       background-repeat: repeat-x;
   }
 
-  .custom-pin-icon {
-      position: relative;
-
+  /* On the pin rather than the marker, so that the hat follows its hover scale. */
+  .custom-pin {
       &::before {
           content: '';
           position: absolute;
           top: -18px;
           left: -13px;
           width: 40px;
-          height: inherit;
+          height: 100%;
           display: block;
           background-repeat: no-repeat;
           background-image: url("<%= asset_path('christmas/hat.svg') %>");
