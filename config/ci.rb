@@ -11,10 +11,6 @@ CI.run do
   step 'Security: Brakeman code analysis', 'bin/brakeman --quiet --no-pager --exit-on-warn --exit-on-error'
 
   step 'Tests: Rails', 'bin/rails test'
-
-  coverage_env = ENV['COVERAGE'] ? "COVERAGE=#{ENV['COVERAGE']} " : ''
-
-  step 'Tests: Minitest', "#{coverage_env}bin/rails test"
   step 'Tests: Seeds', 'RAILS_ENV=test bin/rails db:seed:replant'
 
   # Optional: set a green GitHub commit status to unblock PR merge.
