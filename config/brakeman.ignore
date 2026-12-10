@@ -29,9 +29,45 @@
       },
       "user_input": "LocalGroup.new.link",
       "confidence": "Weak",
-      "cwe_id": [79],
+      "cwe_id": [
+        79
+      ],
       "note": "LocalGroup links are hardcoded in static YAML and cannot be modified by users."
+    },
+    {
+      "warning_type": "Cross-Site Scripting",
+      "warning_code": 4,
+      "fingerprint": "ff5cc412fd889de634210269595b9be1809b1edc7b600ed6fd04650aa62cbacb",
+      "check_name": "LinkToHref",
+      "message": "Potentially unsafe model attribute in `link_to` href",
+      "file": "app/views/directories/show.html.erb",
+      "line": 221,
+      "link": "https://brakemanscanner.org/docs/warning_types/link_to_href",
+      "code": "link_to(Directory.enabled.find(params.expect(:id)).decorate.weblinks.enabled.load.first.url, :target => :_blank, :rel => \"noopener\")",
+      "render_path": [
+        {
+          "type": "controller",
+          "class": "DirectoriesController",
+          "method": "show",
+          "line": 63,
+          "file": "app/controllers/directories_controller.rb",
+          "rendered": {
+            "name": "directories/show",
+            "file": "app/views/directories/show.html.erb"
+          }
+        }
+      ],
+      "location": {
+        "type": "template",
+        "template": "directories/show"
+      },
+      "user_input": "Directory.enabled.find(params.expect(:id)).decorate.weblinks.enabled.load.first.url",
+      "confidence": "Weak",
+      "cwe_id": [
+        79
+      ],
+      "note": "Weblink URLs are validated by UrlValidator, which rejects non-HTTP schemes (javascript:, data:, vbscript:)."
     }
   ],
-  "brakeman_version": "8.0.5"
+  "brakeman_version": "8.1.1"
 }
