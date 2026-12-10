@@ -1,4 +1,7 @@
 class EmailAsTextFile < ApplicationService
+  # Folder of the copies, which the tests replace by a temporary one.
+  class_attribute :root_folder, default: Rails.root.join('storage')
+
   attr_reader :mailer, :assigns
 
   def initialize(mailer, assigns = {})
@@ -9,11 +12,11 @@ class EmailAsTextFile < ApplicationService
   def call
     namespace, template = mailer.split('/')
 
-    output_folder = "#{files_folder_prefix}/#{namespace}"
+    output_folder = root_folder.join(namespace)
     FileUtils.mkdir_p(output_folder)
 
     File.write(
-      "#{output_folder}/#{Time.current.to_fs(:number)}_#{template}.txt",
+      output_folder.join("#{Time.current.to_fs(:number)}_#{template}.txt"),
       ActionView::Base.full_sanitizer.sanitize(inline_template)
     )
   end
