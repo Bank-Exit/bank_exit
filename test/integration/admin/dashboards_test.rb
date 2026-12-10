@@ -18,6 +18,14 @@ module Admin
       end
     end
 
+    test 'should show the environment ribbon in the back-office when the feature is enabled' do
+      sign_in_with_role(:admin)
+
+      with_feature(:ribbon, true) { get '/admin/dashboard' }
+
+      assert_select '#ribbon .env', text: 'Test'
+    end
+
     test_access_restricted_to AdminAccessTestHelper::ROLES, 'display the dashboard' do
       get '/admin/dashboard'
     end

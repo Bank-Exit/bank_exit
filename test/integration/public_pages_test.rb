@@ -32,6 +32,7 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
     '/map/embed',
     '/directories',
     '/directories/new',
+    '/contacts/Session',
     '/merchant_proposals/new',
     '/session/new'
   ].freeze

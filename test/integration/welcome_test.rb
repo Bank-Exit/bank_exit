@@ -1,6 +1,14 @@
 require 'test_helper'
 
 class WelcomeTest < ActionDispatch::IntegrationTest
+  [true, false].each do |enabled|
+    test "should #{'not ' unless enabled}show the environment ribbon when the feature is #{enabled ? 'en' : 'dis'}abled" do
+      with_feature(:ribbon, enabled) { get '/en' }
+
+      assert_select '#ribbon .env', count: enabled ? 1 : 0, text: 'Test'
+    end
+  end
+
   test 'should show the snow when Christmas time is forced from the URL' do
     travel_to Date.new(2026, 5, 1)
 

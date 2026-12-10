@@ -56,6 +56,76 @@ module Admin
       assert_response :ok
     end
 
+    test 'should offer to download the raw JSON of a sync' do
+      @merchant_sync.raw_json.attach(io: StringIO.new('{}'), filename: 'sync.json', content_type: 'application/json')
+      sign_in_with_role(:super_admin)
+
+      get "/admin/merchant_syncs/#{@merchant_sync.id}", as: :turbo_stream
+
+      assert_select 'a[href$="/sync.json?disposition=attachment"]'
+    end
+
+    test 'should link to the JSON of the payloads too large to display' do
+      @merchant_sync.update!(added_merchants_count: 101, updated_merchants_count: 101, soft_deleted_merchants_count: 101)
+      sign_in_with_role(:super_admin)
+
+      get "/admin/merchant_syncs/#{@merchant_sync.id}", as: :turbo_stream
+
+      %w[new updated deleted].each do |filter|
+        assert_select %(a[href$="/merchant_syncs/#{@merchant_sync.id}.json?#{filter}=true"])
+      end
+    end
+
+    test 'should display the payloads too large in debug mode' do
+      @merchant_sync.update!(added_merchants_count: 101, updated_merchants_count: 101, soft_deleted_merchants_count: 101)
+      sign_in_with_role(:super_admin)
+
+      get "/admin/merchant_syncs/#{@merchant_sync.id}", params: { debug: true }, as: :turbo_stream
+
+      assert_select 'a[href*=".json?"]', count: 0
+      assert_select '.json-colorized', count: 3
+    end
+
+    {
+      'the diff of the updated merchants' => [{ foo: 'bar2' }, '.json-diff'],
+      'the updated merchants without diff' => [{ foo: 'bar' }, '.json-colorized']
+    }.each do |description, (updated_payload, selector)|
+      test "should display #{description}" do
+        @merchant_sync.update!(added_merchants_count: 0, soft_deleted_merchants_count: 0,
+                               payload_updated_merchants: updated_payload, payload_countries: {})
+        sign_in_with_role(:super_admin)
+
+        get "/admin/merchant_syncs/#{@merchant_sync.id}", params: { query: 'bar' }, as: :turbo_stream
+
+        assert_select selector, count: 1
+      end
+    end
+
+    test 'should display the Nostr payloads of a published sync' do
+      FactoryBot.create(:merchant_sync_step, :publish_to_nostr, :success, merchant_sync: @merchant_sync)
+      FactoryBot.create(:nostr_event, nostr_eventable: @merchant_sync, payload_event: { kind: 1 },
+                                      payload_response: { ok: true })
+      sign_in_with_role(:super_admin)
+
+      get "/admin/merchant_syncs/#{@merchant_sync.id}", as: :turbo_stream
+
+      assert_includes response.body, 'Nostr payload'
+    end
+
+    test 'should display the steps of a failed sync and their errors' do
+      merchant_sync = FactoryBot.create(:merchant_sync, :error)
+      FactoryBot.create(:merchant_sync_step, :init, :success, merchant_sync: merchant_sync)
+      FactoryBot.create(:merchant_sync_step, :overpass_api, :error, merchant_sync: merchant_sync,
+                                                                    payload_error: { message: 'Overpass is down' })
+      sign_in_with_role(:super_admin)
+
+      get "/admin/merchant_syncs/#{merchant_sync.id}", as: :turbo_stream
+
+      assert_select '.mockup-code pre', count: 2
+      assert_select 'details[class~="bg-error/10"]', count: 1
+      assert_includes response.body, 'Overpass is down'
+    end
+
     test 'should require a filter to download the payload of a sync' do
       sign_in_with_role(:super_admin)
 

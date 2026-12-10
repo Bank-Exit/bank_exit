@@ -37,6 +37,18 @@ module Admin
       end
     end
 
+    test 'should update the searched merchants and their count as a Turbo Stream' do
+      FactoryBot.create_list(:merchant, 2, name: 'Searched shop')
+      sign_in_with_role(:admin)
+
+      get '/admin/merchants', params: { query: 'Searched shop' }, as: :turbo_stream
+
+      assert_select 'turbo-stream[action="update"][target="merchants"]'
+      assert_select 'turbo-stream[action="update"][target="merchants_count"]' do |counts|
+        assert_equal I18n.t('x_results', count: 2, formatted_count: '2'), counts.text.squish
+      end
+    end
+
     test_access_restricted_to AdminAccessTestHelper::ROLES, 'list the merchants' do
       get '/admin/merchants'
     end

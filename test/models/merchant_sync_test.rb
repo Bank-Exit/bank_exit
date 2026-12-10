@@ -2,6 +2,7 @@ require 'test_helper'
 
 class MerchantSyncTest < ActiveSupport::TestCase
   include ActionCable::TestHelper
+  include ActiveJob::TestHelper
 
   I18n.available_locales.each do |locale|
     stream = "admin:merchant_syncs:#{locale}"
@@ -59,5 +60,16 @@ class MerchantSyncTest < ActiveSupport::TestCase
     )
 
     assert_equal({ 'foo' => 'bar' }, merchant_sync.previous_updated_merchants)
+  end
+
+  test 'should purge the JSON of the other syncs only' do
+    merchant_sync, other_sync = FactoryBot.create_list(:merchant_sync, 2).each do |sync|
+      sync.raw_json.attach(io: StringIO.new('{}'), filename: 'sync.json', content_type: 'application/json')
+    end
+
+    assert_enqueued_with(job: ActiveStorage::PurgeJob, args: [other_sync.raw_json.blob]) do
+      merchant_sync.purge_all_attachments_not_self
+    end
+    assert_enqueued_jobs 1, only: ActiveStorage::PurgeJob
   end
 end

@@ -13,6 +13,15 @@ class CommentsTest < ActionDispatch::IntegrationTest
       assert_response :redirect
     end
 
+    test "should replace the comments of a #{factory} as a Turbo Stream" do
+      commentable = FactoryBot.create(factory)
+      FactoryBot.create(:comment, commentable: commentable)
+
+      get "/en#{commentable_path.call(commentable)}/comments", as: :turbo_stream
+
+      assert_select 'turbo-stream[action="replace"][target="comments"]'
+    end
+
     test "should redirect the comment form of a #{factory} without locale" do
       get "#{commentable_path.call(FactoryBot.create(factory))}/comments/new", as: :turbo_stream
 
