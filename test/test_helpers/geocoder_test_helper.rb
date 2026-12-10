@@ -1,6 +1,6 @@
-# Stubs the Geocoder lookups with `spec/fixtures/geocoder_stubs.yaml`.
+# Stubs the Geocoder lookups with `test/fixtures/files/geocoder_stubs.yaml`.
 module GeocoderTestHelper
-  FIXTURE_PATH = Rails.root.join('spec/fixtures/geocoder_stubs.yaml')
+  FIXTURE_PATH = Pathname(ActiveSupport::TestCase.file_fixture_path).join('geocoder_stubs.yaml')
 
   def self.load_stubs!
     Geocoder.configure(lookup: :test, ip_lookup: :test)

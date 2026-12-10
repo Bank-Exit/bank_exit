@@ -9,8 +9,9 @@ module Merchants
     }.freeze
 
     # Delay in seconds between two Geocoder lookups, to prevent
-    # `429 Too Many Requests`.
-    LOOKUP_DELAY = 1
+    # `429 Too Many Requests`. The tests, whose lookups are stubbed,
+    # remove it.
+    class_attribute :lookup_delay, default: 1
 
     attr_reader :payload_countries
 
@@ -58,7 +59,7 @@ module Merchants
             continent_code: continent_code
           }
 
-          sleep LOOKUP_DELAY
+          sleep lookup_delay
         end
 
         if @updated_merchants.present?

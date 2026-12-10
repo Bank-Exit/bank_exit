@@ -1,0 +1,237 @@
+require 'test_helper'
+
+class FetchMerchantsTest < ActiveSupport::TestCase
+  MERCHANT_IDS = ['node/296731584', 'node/445766280', 'way/125059083'].freeze
+
+  # Services called by the sync, replaced to record their calls.
+  SIDE_SERVICES = [
+    Merchants::CheckAndReportRemovedOnOSM,
+    Merchants::AssignCountry,
+    Merchants::CheckAndReactivate,
+    NostrPublisher
+  ].freeze
+
+  # Non critical steps: the sync goes on when they fail.
+  SIDE_STEPS = {
+    Merchants::CheckAndReportRemovedOnOSM => :notify_github,
+    Merchants::CheckAndReactivate => :reactivate_disabled,
+    Merchants::AssignCountry => :assign_country
+  }.freeze
+
+  FAILURE = ->(*) { raise StandardError, 'Failure' }
+
+  setup do
+    @calls = Hash.new { |calls, service| calls[service] = [] }
+    @flashes = []
+
+    stub_request(:get, /overpass-api.de/).with(query: hash_including(:data)).to_return_json(body: overpass_response)
+  end
+
+  # Overpass API
+
+  test 'should save the merchants of Overpass' do
+    assert_difference(-> { Merchant.count }, 3) { sync }
+
+    assert_statuses 'success', overpass_api: 'success'
+    assert_includes @flashes, :notice
+  end
+
+  test 'should retry Overpass when it is at capacity' do
+    stub_request(:get, /overpass-api.de/).to_return(status: 502).then.to_return_json(body: overpass_response)
+
+    sync
+
+    assert_equal 3, Merchant.count
+    assert_statuses 'success', overpass_api: 'success'
+  end
+
+  test 'should retry Overpass after a timeout' do
+    stub_request(:get, /overpass-api.de/).to_raise(Net::ReadTimeout).then.to_return_json(body: overpass_response)
+
+    sync
+
+    assert_equal 3, Merchant.count
+    assert_statuses 'success', overpass_api: 'success'
+  end
+
+  test 'should fail the sync when Overpass fails' do
+    stub_request(:get, /overpass-api.de/).to_raise('Overpass Exception !')
+
+    assert_no_difference(-> { Merchant.count }) { sync }
+
+    assert_statuses 'error', overpass_api: 'error'
+    assert_equal [:alert], @flashes
+  end
+
+  # Critical steps
+
+  test 'should convert the Overpass response to GeoJSON once' do
+    conversions = 0
+    empty_geojson = lambda do |*|
+      conversions += 1
+      { features: [] }.as_json
+    end
+
+    sync(replacing: { [JSONToGeoJSON, :call] => empty_geojson })
+
+    assert_equal 1, conversions
+    assert_statuses 'success', convert_to_geojson: 'success'
+  end
+
+  {
+    convert_to_geojson: [JSONToGeoJSON, :call],
+    save_data: [Merchant, :upsert_all]
+  }.each do |step, replaced_method|
+    test "should fail the sync when the #{step} step fails" do
+      sync(replacing: { replaced_method => FAILURE })
+
+      assert_statuses 'error', step => 'error'
+    end
+  end
+
+  test 'should attach the GeoJSON to the sync' do
+    sync
+
+    assert_predicate MerchantSync.last.raw_json, :attached?
+    assert_statuses 'success', attach_json: 'success'
+  end
+
+  test 'should fail the sync when the GeoJSON cannot be attached' do
+    # The service creates its own sync: make the attachment of this very sync fail.
+    failing_attachment = lambda do |original, *args, **kwargs, &block|
+      original.call(*args, **kwargs, &block).tap do |merchant_sync|
+        merchant_sync.raw_json.define_singleton_method(:attach) { |*| raise StandardError }
+      end
+    end
+
+    sync(replacing: { [MerchantSync, :find_or_create_by!] => failing_attachment })
+
+    assert_not_predicate MerchantSync.last.raw_json, :attached?
+    assert_statuses 'error', attach_json: 'error'
+  end
+
+  # Non critical steps
+
+  test 'should report the merchants removed from OpenStreetMap' do
+    sync
+
+    assert_equal [[[MERCHANT_IDS], {}]], @calls[Merchants::CheckAndReportRemovedOnOSM]
+  end
+
+  SIDE_STEPS.each do |service, step|
+    test "should run #{service} once" do
+      sync
+
+      assert_equal 1, @calls[service].size
+      assert_statuses 'success', step => 'success'
+    end
+
+    test "should go on with the sync when #{service} fails" do
+      sync(replacing: { [service, :call] => FAILURE })
+
+      assert_statuses 'success_with_error', step => 'error'
+    end
+  end
+
+  test 'should not assign the countries on demand' do
+    sync(skip_countries: true)
+
+    assert_empty @calls[Merchants::AssignCountry]
+  end
+
+  # Nostr
+
+  test 'should publish the new merchants on Nostr when the feature is enabled' do
+    sync(nostr: true)
+
+    (merchant_sync, *), options = @calls[NostrPublisher].sole
+
+    assert_instance_of MerchantSync, merchant_sync
+    assert_instance_of String, options[:identifier]
+    assert_statuses 'success', publish_to_nostr: 'success'
+  end
+
+  test 'should not publish on Nostr without new merchants' do
+    stub_request(:get, /overpass-api.de/).with(query: hash_including(:data)).to_return_json(body: {})
+
+    sync(nostr: true)
+
+    assert_empty @calls[NostrPublisher]
+  end
+
+  test 'should not publish on Nostr when the feature is disabled' do
+    sync(nostr: false)
+
+    assert_empty @calls[NostrPublisher]
+  end
+
+  test 'should go on with the sync when the Nostr publication fails' do
+    missing_key = ->(*) { raise NostrErrors::MissingPrivateKey }
+
+    sync(nostr: true, replacing: { [NostrPublisher, :call] => missing_key })
+
+    assert_statuses 'success_with_error', publish_to_nostr: 'error'
+  end
+
+  # Cache
+
+  test 'should expire the cache of the merchants after a sync' do
+    assert_equal 1, count_calls(Merchant, :expire_cache!) { sync }
+  end
+
+  test 'should expire the cache of the merchants after a failed sync' do
+    stub_request(:get, /overpass-api.de/).to_raise('Overpass Exception !')
+
+    assert_equal 1, count_calls(Merchant, :expire_cache!) { sync }
+  end
+
+  private
+
+  def overpass_response
+    file_fixture('overpass_api_response.json').read
+  end
+
+  # Runs the sync with the side services recording their calls, without
+  # waiting between the retries, and with the replaced methods.
+  #
+  # @param replacing [Hash{Array(Object, Symbol) => Proc}] implementations by object and method
+  def sync(skip_countries: false, nostr: false, replacing: {})
+    stubs = SIDE_SERVICES.to_h { |service| [[service, :call], recorder(service)] }
+    stubs[[Retry, :on]] = lambda do |original, *errors, **options, &block|
+      original.call(*errors, **options, waiting_time: 0, &block)
+    end
+    stubs[[Merchant, :broadcast_flash]] = lambda do |original, type, *args, **kwargs|
+      @flashes << type
+      original.call(type, *args, **kwargs)
+    end
+
+    with_feature(:nostr, nostr) do
+      with_stubs(stubs.merge(replacing)) { FetchMerchants.call(skip_countries: skip_countries) }
+    end
+  end
+
+  def recorder(service)
+    lambda do |_original, *args, **kwargs|
+      @calls[service] << [args, kwargs]
+      nil
+    end
+  end
+
+  # Nests a `stub_method` for each stub.
+  def with_stubs(stubs, &)
+    return yield if stubs.empty?
+
+    (object, method_name), implementation = stubs.first
+
+    stub_method(object, method_name, implementation) { with_stubs(stubs.drop(1).to_h, &) }
+  end
+
+  def assert_statuses(sync_status, steps)
+    merchant_sync = MerchantSync.last
+
+    assert_equal sync_status, merchant_sync.status
+    steps.each do |step, status|
+      assert_equal status, merchant_sync.merchant_sync_steps.public_send(step).first.status, step
+    end
+  end
+end
