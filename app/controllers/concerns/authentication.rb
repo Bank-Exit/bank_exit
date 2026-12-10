@@ -14,10 +14,6 @@ module Authentication
 
   private
 
-  def current_user
-    @current_user ||= Current.user
-  end
-
   def authenticated?
     resume_session
   end
