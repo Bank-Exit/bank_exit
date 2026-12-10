@@ -20,15 +20,8 @@
       </p>
     </div>
 
-    <% if @merchant_proposal.errors.any? %>
-      <div class="alert alert-error mt-3">
-        <ul class="list-disc list-inside">
-          <% @merchant_proposal.errors.each do |error| %>
-            <li><%= error.full_message %></li>
-          <% end %>
-        </ul>
-      </div>
-    <% end %>
+    <%= render 'application/form_errors', record: @merchant_proposal,
+                                          html_class: 'mt-3' %>
 
     <%= simple_form_for @merchant_proposal,
                         html: {

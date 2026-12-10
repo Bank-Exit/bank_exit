@@ -2,15 +2,7 @@
 
 <%= simple_form_for [:admin, api_token],
                     html: { class: 'space-y-5' } do |f| %>
-  <% if api_token.errors.any? %>
-    <div class="alert alert-error">
-      <ul class="list-disc list-inside">
-        <% api_token.errors.each do |error| %>
-          <li><%= error.full_message %></li>
-        <% end %>
-      </ul>
-    </div>
-  <% end %>
+  <%= render 'application/form_errors', record: api_token %>
 
   <%= f.input :name %>
   <%= f.input :description, as: :text %>

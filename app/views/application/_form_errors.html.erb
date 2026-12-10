@@ -1,0 +1,11 @@
+<%# locals: (record:, html_class: nil) %>
+
+<% if record.errors.any? %>
+  <div class="<%= class_names('alert alert-error', html_class) %>" role="alert">
+    <ul class="list-disc list-inside">
+      <% record.errors.each do |error| %>
+        <li><%= error.full_message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>

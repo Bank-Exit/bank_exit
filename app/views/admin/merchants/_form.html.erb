@@ -4,17 +4,7 @@
                     html: {
                       class: 'space-y-8'
                     } do |f| %>
-  <% if merchant.errors.any? %>
-    <div class="alert alert-error">
-      <ul class="list-disc list-inside">
-        <% merchant.errors.each do |error| %>
-          <li>
-            <%= error.full_message %>
-          </li>
-        <% end %>
-      </ul>
-    </div>
-  <% end %>
+  <%= render 'application/form_errors', record: merchant %>
 
   <div class="flex flex-col lg:flex-row gap-3">
     <%= f.input :identifier, disabled: true %>

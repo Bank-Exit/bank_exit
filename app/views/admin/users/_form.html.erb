@@ -4,15 +4,7 @@
   <div class="card-body space-y-5">
     <%= simple_form_for [:admin, user],
                         html: { class: 'space-y-5' } do |f| %>
-      <% if user.errors.any? %>
-        <div class="alert alert-error">
-          <ul class="list-disc list-inside">
-            <% user.errors.each do |error| %>
-              <li><%= error.full_message %></li>
-            <% end %>
-          </ul>
-        </div>
-      <% end %>
+      <%= render 'application/form_errors', record: user %>
 
       <%= f.input :email_address %>
       <%= f.input :password %>

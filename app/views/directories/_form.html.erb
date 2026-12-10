@@ -2,17 +2,7 @@
 
 <%= simple_form_for directory,
                     html: { class: 'space-y-5' } do |f| %>
-  <% if directory.errors.any? %>
-    <div class="alert alert-error">
-      <ul class="list-disc list-inside">
-        <% directory.errors.each do |error| %>
-          <li>
-            <%= error.full_message %>
-          </li>
-        <% end %>
-      </ul>
-    </div>
-  <% end %>
+  <%= render 'application/form_errors', record: directory %>
 
   <div class="flex flex-col lg:flex-row gap-3">
     <%= f.input :name_en,

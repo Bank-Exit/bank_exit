@@ -2,15 +2,7 @@
 
 <%= simple_form_for [:admin, ecosystem_item],
                     html: { class: 'space-y-5' } do |f| %>
-  <% if ecosystem_item.errors.any? %>
-    <div class="alert alert-error">
-      <ul class="list-disc list-inside">
-        <% ecosystem_item.errors.each do |error| %>
-          <li><%= error.full_message %></li>
-        <% end %>
-      </ul>
-    </div>
-  <% end %>
+  <%= render 'application/form_errors', record: ecosystem_item %>
 
   <div class="tabs tabs-box">
     <% locales_select_helper.each do |label_value, locale| %>

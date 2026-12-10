@@ -10,15 +10,7 @@
 
 <%= simple_form_for [:admin, directory],
                     html: { class: 'space-y-5' } do |f| %>
-  <% if directory.errors.any? %>
-    <div class="alert alert-error mt-3">
-      <ul class="list-disc list-inside">
-        <% directory.errors.each do |error| %>
-          <li><%= error.full_message %></li>
-        <% end %>
-      </ul>
-    </div>
-  <% end %>
+  <%= render 'application/form_errors', record: directory, html_class: 'mt-3' %>
 
   <div class="tabs tabs-box">
     <% locales_select_helper.each do |label_value, locale| %>
