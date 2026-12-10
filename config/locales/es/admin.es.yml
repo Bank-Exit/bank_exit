@@ -110,6 +110,8 @@ es:
         new_contact_way: Nuevo medio de contacto
         new_weblink: Nueva fuente
 
+      directories:
+        empty_results: El directorio está vacío
       actions:
         view_public_page: Ver página pública
         destroy_confirm: ¿Desea eliminar esta entrada del directorio?

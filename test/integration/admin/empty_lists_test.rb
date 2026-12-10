@@ -9,7 +9,7 @@ module Admin
 
         get "/en/admin/#{list}"
 
-        assert_select 'tbody td[colspan="100%"]', count: 1
+        assert_select 'tbody td[colspan="100%"]', text: I18n.t("admin.#{list}.#{list}.empty_results")
       end
     end
   end

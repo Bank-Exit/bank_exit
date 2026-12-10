@@ -110,6 +110,8 @@ fr:
         new_contact_way: Nouveau contact
         new_weblink: Nouvelle source
 
+      directories:
+        empty_results: L'annuaire est vide
       actions:
         view_public_page: Voir page publique
         destroy_confirm: Voulez-vous supprimer cette entrée de l'annuaire ?

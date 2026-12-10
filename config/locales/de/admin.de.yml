@@ -110,6 +110,8 @@ de:
         new_contact_way: Neue Kontaktmöglichkeit
         new_weblink: Neue Quelle
 
+      directories:
+        empty_results: Das Verzeichnis ist leer
       actions:
         view_public_page: Öffentliche Seite ansehen
         destroy_confirm: Möchten Sie diesen Verzeichniseintrag löschen?

@@ -27,8 +27,8 @@
 
       <% if directories.blank? %>
         <tr>
-          <td class="text-center" colspan="100%">
-            L'annuaire est vide
+          <td class="text-center italic" colspan="100%">
+            <%= t('.empty_results') %>
           </td>
         </tr>
       <% end %>
