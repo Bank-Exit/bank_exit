@@ -11,6 +11,7 @@ class OverpassAPI
   raise_on [429, '5[0-9]*']
 
   # API call that returns XBT, lightning, XMR and XG1 results.
+  # Ways come with their `center`, so their nodes are not needed.
   def fetch_merchants
     self.class.get(
       '/api/interpreter',
@@ -33,9 +34,7 @@ class OverpassAPI
           way["currency:June"="yes"];
         );
 
-        out body;
-        >;
-        out skel qt;
+        out center;
         OVERPASSQL
       }
     )
