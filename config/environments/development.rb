@@ -94,13 +94,6 @@ Rails.application.configure do
   config.active_job.queue_adapter = :solid_queue
   config.solid_queue.connects_to = { database: { writing: :queue } }
 
-  config.after_initialize do
-    Bullet.enable = true
-    Bullet.console = true
-    Bullet.rails_logger = false
-    Bullet.add_footer = false
-  end
-
   config.hotwire.spark.html_extensions += %w[md]
   config.hosts << %w[bank-exit.localhost bank-exit.local]
 end
