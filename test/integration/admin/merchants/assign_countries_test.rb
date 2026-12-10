@@ -3,43 +3,19 @@ require 'test_helper'
 module Admin
   module Merchants
     class AssignCountriesTest < ActionDispatch::IntegrationTest
-      teardown do
-        sign_out
+      %i[super_admin admin].each do |role|
+        test "should let a #{role} assign the countries" do
+          sign_in_with_role(role)
+
+          post '/admin/merchants/assign_countries'
+
+          assert_redirected_to admin_merchants_path
+          assert_equal I18n.t('admin.merchants.assign_countries.create.notice'), flash[:notice]
+        end
       end
 
-      test 'should assign countries when user is super_admin' do
-        @user = FactoryBot.create(:user, role: :super_admin)
-        sign_in_as(@user)
-
+      test_access_restricted_to %i[super_admin admin], 'assign the countries' do
         post '/admin/merchants/assign_countries'
-
-        assert_equal I18n.t('admin.merchants.assign_countries.create.notice'), flash[:notice]
-        assert_redirected_to admin_merchants_path
-      end
-
-      test 'should assign countries when user is admin' do
-        @user = FactoryBot.create(:user, role: :admin)
-        sign_in_as(@user)
-
-        post '/admin/merchants/assign_countries'
-
-        assert_equal I18n.t('admin.merchants.assign_countries.create.notice'), flash[:notice]
-        assert_redirected_to admin_merchants_path
-      end
-
-      test 'should not assign countries when user is moderator' do
-        @user = FactoryBot.create(:user, role: :moderator)
-        sign_in_as(@user)
-
-        post '/admin/merchants/assign_countries'
-
-        assert_redirected_to root_path
-      end
-
-      test 'should not assign countries when user is not logged in' do
-        post '/admin/merchants/assign_countries'
-
-        assert_redirected_to new_session_path
       end
     end
   end

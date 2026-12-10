@@ -1,0 +1,97 @@
+require 'test_helper'
+
+module Admin
+  class MerchantsTest < ActionDispatch::IntegrationTest
+    setup do
+      @merchant = FactoryBot.create(:merchant)
+    end
+
+    AdminAccessTestHelper::ROLES.each do |role|
+      test "should list the merchants to a #{role}" do
+        merchants = FactoryBot.create_list(:merchant, 3)
+        FactoryBot.create_list(:comment, 2, commentable: merchants.first)
+        FactoryBot.create(:merchant, :deleted)
+        sign_in_with_role(role)
+
+        get '/admin/merchants'
+
+        assert_response :ok
+      end
+
+      test "should display a merchant to a #{role}" do
+        sign_in_with_role(role)
+
+        get "/admin/merchants/#{@merchant.to_param}"
+
+        assert_response :ok
+      end
+    end
+
+    test_access_restricted_to AdminAccessTestHelper::ROLES, 'list the merchants' do
+      get '/admin/merchants'
+    end
+
+    test_access_restricted_to AdminAccessTestHelper::ROLES, 'display a merchant' do
+      get "/admin/merchants/#{@merchant.to_param}"
+    end
+
+    {
+      'the available merchants by default' => [{}, 'Available shop', 'Deleted shop'],
+      'the deleted merchants on demand' => [{ show_deleted: true }, 'Deleted shop', 'Available shop']
+    }.each do |description, (params, listed_name, hidden_name)|
+      test "should list #{description}" do
+        FactoryBot.create(:merchant, name: 'Available shop')
+        FactoryBot.create(:merchant, :deleted, name: 'Deleted shop')
+        sign_in_with_role(:admin)
+
+        get '/admin/merchants', params: params
+
+        assert_includes response.body, listed_name
+        assert_not_includes response.body, hidden_name
+      end
+    end
+
+    %i[super_admin admin publisher].each do |role|
+      test "should display the form of a merchant to a #{role}" do
+        sign_in_with_role(role)
+
+        get "/admin/merchants/#{@merchant.to_param}/edit"
+
+        assert_response :ok
+      end
+
+      test "should let a #{role} update a merchant" do
+        sign_in_with_role(role)
+
+        patch "/admin/merchants/#{@merchant.to_param}", params: { merchant: { remove_logo: '1' } }
+
+        assert_redirected_to admin_merchants_path
+        assert_equal I18n.t('admin.merchants.update.notice'), flash[:notice]
+      end
+    end
+
+    test_access_restricted_to %i[super_admin admin publisher], 'display the form of a merchant' do
+      get "/admin/merchants/#{@merchant.to_param}/edit"
+    end
+
+    test_access_restricted_to %i[super_admin admin publisher], 'update a merchant' do
+      patch "/admin/merchants/#{@merchant.to_param}", params: { merchant: { remove_logo: '1' } }
+    end
+
+    %i[super_admin admin moderator].each do |role|
+      test "should let a #{role} delete a merchant" do
+        merchant = FactoryBot.create(:merchant, :deleted)
+        sign_in_with_role(role)
+
+        assert_difference(-> { Merchant.count }, -1) { delete "/admin/merchants/#{merchant.to_param}" }
+
+        assert_redirected_to admin_merchants_path(show_deleted: true)
+        assert_equal I18n.t('admin.merchants.destroy.notice'), flash[:notice]
+      end
+    end
+
+    test_access_restricted_to %i[super_admin admin moderator], 'delete a merchant' do
+      delete "/admin/merchants/#{FactoryBot.create(:merchant, :deleted).to_param}"
+    end
+  end
+end

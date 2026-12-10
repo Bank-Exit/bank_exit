@@ -1,0 +1,158 @@
+require 'test_helper'
+
+module Admin
+  class UsersTest < ActionDispatch::IntegrationTest
+    ALLOWED_ROLES = %i[super_admin].freeze
+
+    setup do
+      @user = FactoryBot.create(:user)
+    end
+
+    test 'should list the users to a super_admin' do
+      FactoryBot.create(:user, :disabled)
+      sign_in_with_role(:super_admin)
+
+      get '/admin/users'
+
+      assert_response :ok
+    end
+
+    test 'should display the new user form to a super_admin' do
+      sign_in_with_role(:super_admin)
+
+      get '/admin/users/new'
+
+      assert_response :ok
+    end
+
+    test 'should let a super_admin create a user' do
+      sign_in_with_role(:super_admin)
+
+      assert_difference(-> { User.count }, 1) do
+        post '/admin/users', params: { user: FactoryBot.attributes_for(:user) }
+      end
+
+      assert_redirected_to admin_users_path
+      assert_equal I18n.t('admin.users.create.notice'), flash[:notice]
+    end
+
+    test 'should display the form of a user to a super_admin' do
+      sign_in_with_role(:super_admin)
+
+      get "/admin/users/#{@user.id}/edit"
+
+      assert_response :ok
+    end
+
+    test 'should let a super_admin update a user' do
+      sign_in_with_role(:super_admin)
+
+      patch "/admin/users/#{@user.id}", params: { user: { email_address: 'newemail@demo.test' } }
+
+      assert_redirected_to admin_users_path
+      assert_equal I18n.t('admin.users.update.notice'), flash[:notice]
+    end
+
+    test 'should let a super_admin delete a user' do
+      sign_in_with_role(:super_admin)
+
+      assert_difference(-> { User.count }, -1) { delete "/admin/users/#{@user.id}" }
+
+      assert_redirected_to admin_users_path
+      assert_equal I18n.t('admin.users.destroy.notice'), flash[:notice]
+    end
+
+    (AdminAccessTestHelper::ROLES - ALLOWED_ROLES).each do |role|
+      test "should not let a #{role} update its own role" do
+        user = sign_in_with_role(role)
+
+        patch "/admin/users/#{user.id}", params: { user: { role: :super_admin } }
+
+        assert_access_denied
+        assert_equal role.to_s, user.reload.role
+      end
+    end
+
+    test_access_restricted_to ALLOWED_ROLES, 'list the users' do
+      get '/admin/users'
+    end
+
+    test_access_restricted_to ALLOWED_ROLES, 'display the new user form' do
+      get '/admin/users/new'
+    end
+
+    test_access_restricted_to ALLOWED_ROLES, 'create a user' do
+      post '/admin/users', params: { user: FactoryBot.attributes_for(:user) }
+    end
+
+    test_access_restricted_to ALLOWED_ROLES, 'display the form of a user' do
+      get "/admin/users/#{@user.id}/edit"
+    end
+
+    test_access_restricted_to ALLOWED_ROLES, 'update a user' do
+      patch "/admin/users/#{@user.id}", params: { user: { email_address: 'newemail@demo.test' } }
+    end
+
+    test_access_restricted_to ALLOWED_ROLES, 'delete a user' do
+      delete "/admin/users/#{@user.id}"
+    end
+
+    test_access_restricted_to ALLOWED_ROLES, 'impersonate a user' do
+      post "/admin/users/#{@user.id}/impersonate"
+    end
+
+    test 'should let a super_admin impersonate a user' do
+      sign_in_with_role(:super_admin)
+
+      post "/admin/users/#{@user.id}/impersonate"
+
+      assert_redirected_to admin_dashboard_path
+    end
+
+    test 'should browse as the impersonated user' do
+      super_admin = sign_in_with_role(:super_admin)
+      impersonated_user = FactoryBot.create(:user, role: :publisher)
+
+      post "/admin/users/#{impersonated_user.id}/impersonate"
+      get '/en'
+
+      assert_equal impersonated_user.id, session[:impersonated_user_id]
+      assert_includes response.body, back_to_true_account
+      assert_includes response.body, super_admin.email_address
+    end
+
+    test 'should warn about the impersonation in the back-office' do
+      sign_in_with_role(:super_admin)
+      impersonated_user = FactoryBot.create(:user, role: :publisher)
+
+      post "/admin/users/#{impersonated_user.id}/impersonate"
+      get '/en/admin/dashboard'
+
+      assert_includes response.body, "logged in as <strong>#{impersonated_user.email_address}</strong>"
+    end
+
+    test 'should browse as the logged in user again when the impersonation stops' do
+      sign_in_with_role(:super_admin)
+
+      post "/admin/users/#{FactoryBot.create(:user, role: :publisher).id}/impersonate"
+      post '/admin/users/stop_impersonating'
+
+      assert_redirected_to admin_users_path
+
+      get '/en'
+
+      assert_nil session[:impersonated_user_id]
+      assert_not_includes response.body, back_to_true_account
+    end
+
+    test_access_restricted_to AdminAccessTestHelper::ROLES, 'stop impersonating a user' do
+      post '/admin/users/stop_impersonating'
+    end
+
+    private
+
+    def back_to_true_account
+      I18n.t('admin.pretender_message.back_to_true_account', locale: :en)
+    end
+  end
+end

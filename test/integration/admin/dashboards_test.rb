@@ -1,0 +1,52 @@
+require 'test_helper'
+
+module Admin
+  class DashboardsTest < ActionDispatch::IntegrationTest
+    setup do
+      FactoryBot.create_list(:merchant, 2, bitcoin: true, monero: true)
+      FactoryBot.create(:merchant, country: 'FR', category: 'restaurant')
+      FactoryBot.create(:merchant, country: 'FR', june: true)
+    end
+
+    AdminAccessTestHelper::ROLES.each do |role|
+      test "should display the dashboard to a #{role}" do
+        sign_in_with_role(role)
+
+        get '/admin/dashboard'
+
+        assert_response :ok
+      end
+    end
+
+    test_access_restricted_to AdminAccessTestHelper::ROLES, 'display the dashboard' do
+      get '/admin/dashboard'
+    end
+
+    test 'should log out a user disabled since the login' do
+      user = sign_in_with_role(:admin)
+      # Skips the callbacks, as for an account disabled before they existed.
+      user.update_column(:enabled, false)
+
+      get '/admin/dashboard'
+
+      assert_access_unauthenticated
+    end
+
+    test 'should log out an expired session' do
+      user = sign_in_with_role(:admin)
+      user.sessions.update_all(created_at: (Session::DURATION + 1.minute).ago)
+
+      get '/admin/dashboard'
+
+      assert_access_unauthenticated
+    end
+
+    test 'should open the language dropdown upwards from the bottom of the sidebar' do
+      sign_in_with_role(:admin)
+
+      get '/admin/dashboard'
+
+      assert_includes response.parsed_body.at_css('#popover-language')['class'], 'dropdown-top'
+    end
+  end
+end

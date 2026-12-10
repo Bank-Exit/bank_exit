@@ -3,41 +3,50 @@ require 'test_helper'
 module Admin
   module Merchants
     class RefreshesTest < ActionDispatch::IntegrationTest
-      include ActiveJob::TestHelper
+      AdminAccessTestHelper::ROLES.each do |role|
+        test "should let a #{role} refresh the merchants" do
+          sign_in_with_role(role)
 
-      setup do
-        sign_in_as(FactoryBot.create(:user, role: :super_admin))
+          assert_refreshed
+        end
       end
 
-      teardown do
-        sign_out
+      test 'should require a login to refresh the merchants' do
+        assert_no_enqueued_jobs(only: CallableJob) { refresh }
+
+        assert_access_unauthenticated
       end
 
       test 'should refresh when the last sync ended long enough ago' do
+        sign_in_with_role(:super_admin)
         FactoryBot.create(:merchant_sync, :success, ended_at: 11.minutes.ago)
 
         assert_refreshed
       end
 
       test 'should refresh when the last sync failed' do
+        sign_in_with_role(:super_admin)
         FactoryBot.create(:merchant_sync, :error, ended_at: 1.minute.ago)
 
         assert_refreshed
       end
 
       test 'should ignore the clear syncs' do
+        sign_in_with_role(:super_admin)
         FactoryBot.create(:merchant_sync, :success, mode: :clear, ended_at: 1.minute.ago)
 
         assert_refreshed
       end
 
       test 'should not refresh when the last sync has just ended' do
+        sign_in_with_role(:super_admin)
         FactoryBot.create(:merchant_sync, :success, ended_at: 9.minutes.ago)
 
         assert_not_refreshed
       end
 
       test 'should not refresh when a sync is pending' do
+        sign_in_with_role(:super_admin)
         FactoryBot.create(:merchant_sync, :pending, ended_at: nil)
 
         assert_not_refreshed

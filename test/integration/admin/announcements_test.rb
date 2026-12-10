@@ -1,0 +1,101 @@
+require 'test_helper'
+
+module Admin
+  class AnnouncementsTest < ActionDispatch::IntegrationTest
+    ALLOWED_ROLES = %i[super_admin].freeze
+
+    setup do
+      @announcement = FactoryBot.create(:announcement)
+    end
+
+    test 'should list the announcements of every mode to a super_admin' do
+      %i[default success info warning error].each { FactoryBot.create(:announcement, it) }
+      sign_in_with_role(:super_admin)
+
+      get '/admin/announcements'
+
+      assert_response :ok
+    end
+
+    test 'should display the new announcement form to a super_admin' do
+      sign_in_with_role(:super_admin)
+
+      get '/admin/announcements/new'
+
+      assert_response :ok
+    end
+
+    test 'should let a super_admin create an announcement' do
+      sign_in_with_role(:super_admin)
+
+      assert_difference(-> { Announcement.count }, 1) do
+        post '/admin/announcements', params: { announcement: FactoryBot.attributes_for(:announcement) }
+      end
+
+      assert_redirected_to admin_announcements_path
+      assert_equal I18n.t('admin.announcements.create.notice'), flash[:notice]
+    end
+
+    test 'should display an announcement to a super_admin' do
+      sign_in_with_role(:super_admin)
+
+      get "/admin/announcements/#{@announcement.id}", as: :turbo_stream
+
+      assert_response :ok
+    end
+
+    test 'should display the form of an announcement to a super_admin' do
+      sign_in_with_role(:super_admin)
+
+      get "/admin/announcements/#{@announcement.id}/edit"
+
+      assert_response :ok
+    end
+
+    test 'should let a super_admin update an announcement' do
+      sign_in_with_role(:super_admin)
+
+      patch "/admin/announcements/#{@announcement.id}", params: { announcement: { title_en: 'Name updated' } }
+
+      assert_redirected_to admin_announcements_path
+      assert_equal I18n.t('admin.announcements.update.notice'), flash[:notice]
+    end
+
+    test 'should let a super_admin delete an announcement' do
+      sign_in_with_role(:super_admin)
+
+      assert_difference(-> { Announcement.count }, -1) { delete "/admin/announcements/#{@announcement.id}" }
+
+      assert_redirected_to admin_announcements_path
+      assert_equal I18n.t('admin.announcements.destroy.notice'), flash[:notice]
+    end
+
+    test_access_restricted_to ALLOWED_ROLES, 'list the announcements' do
+      get '/admin/announcements'
+    end
+
+    test_access_restricted_to ALLOWED_ROLES, 'display the new announcement form' do
+      get '/admin/announcements/new'
+    end
+
+    test_access_restricted_to ALLOWED_ROLES, 'create an announcement' do
+      post '/admin/announcements', params: { announcement: FactoryBot.attributes_for(:announcement) }
+    end
+
+    test_access_restricted_to ALLOWED_ROLES, 'display an announcement' do
+      get "/admin/announcements/#{@announcement.id}", as: :turbo_stream
+    end
+
+    test_access_restricted_to ALLOWED_ROLES, 'display the form of an announcement' do
+      get "/admin/announcements/#{@announcement.id}/edit"
+    end
+
+    test_access_restricted_to ALLOWED_ROLES, 'update an announcement' do
+      patch "/admin/announcements/#{@announcement.id}", params: { announcement: { title_en: 'Name updated' } }
+    end
+
+    test_access_restricted_to ALLOWED_ROLES, 'delete an announcement' do
+      delete "/admin/announcements/#{@announcement.id}"
+    end
+  end
+end
