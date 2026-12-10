@@ -6,6 +6,16 @@ module Admin
       @merchant = FactoryBot.create(:merchant)
     end
 
+    test 'should not attach a logo which is not an image' do
+      sign_in_with_role(:super_admin)
+      text_file = Rack::Test::UploadedFile.new(file_fixture('geocoder_stubs.yaml'), 'image/png')
+
+      patch "/admin/merchants/#{@merchant.to_param}", params: { merchant: { logo: text_file } }
+
+      assert_response :unprocessable_content
+      assert_not_predicate @merchant.reload.logo, :attached?
+    end
+
     AdminAccessTestHelper::ROLES.each do |role|
       test "should list the merchants to a #{role}" do
         merchants = FactoryBot.create_list(:merchant, 3)

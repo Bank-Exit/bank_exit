@@ -57,7 +57,7 @@
                     accept: Directory::ACCEPTED_CONTENT_TYPES.join(',')
                   } %>
 
-      <% if f.object.logo.attached? %>
+      <% if f.object.logo.persisted? && f.object.logo.attached? %>
         <%= f.input :remove_logo, as: :boolean %>
         <div class="avatar">
           <div class="w-40 rounded-full">
@@ -73,7 +73,7 @@
                     accept: Directory::ACCEPTED_CONTENT_TYPES.join(',')
                   } %>
 
-      <% if f.object.banner.attached? %>
+      <% if f.object.banner.persisted? && f.object.banner.attached? %>
         <%= f.input :remove_banner, as: :boolean %>
         <p><%= image_tag url_for(f.object.banner), alt: "Banner" %></p>
       <% end %>

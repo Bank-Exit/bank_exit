@@ -23,7 +23,7 @@ else # :large (fallback value)
   font_size = 'text-3xl'
 end %>
 
-<% if model.logo.attached? %>
+<% if model.logo.persisted? && model.logo.attached? %>
   <div class="avatar">
     <div class="<%= class_names(["rounded-full bg-white", size]) %>">
       <%= image_tag url_for(model.logo), alt: "Logo for #{model.name}" %>
