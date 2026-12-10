@@ -2,7 +2,7 @@ require 'test_helper'
 
 class ThemesFinderTest < ActiveSupport::TestCase
   test 'should find the regular themes' do
-    assert_equal({ light: :bumblebee, dark: :dracula }, ThemesFinder.call(Date.new(2025, 3, 1)))
+    assert_equal({ light: :bumblebee, dark: :'nord-night' }, ThemesFinder.call(Date.new(2025, 3, 1)))
   end
 
   test 'should be Christmas time when it is forced, whatever the snowflakes feature' do

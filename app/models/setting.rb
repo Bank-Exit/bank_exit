@@ -2,7 +2,7 @@
 # to interact more elegantly with the global settings.
 class Setting
   LIGHT_THEME_NAME = :bumblebee
-  DARK_THEME_NAME = :dracula
+  DARK_THEME_NAME = :'nord-night'
 
   MERCHANTS_DELTA_SYNC_TIME = 10.minutes
 

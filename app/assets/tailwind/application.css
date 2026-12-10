@@ -2,7 +2,7 @@
 @source not "./daisyui{,*}.mjs";
 /* Dark theme chosen by the user, or followed from the system ("auto" removes `data-theme`). */
 @custom-variant dark {
-    &:where([data-theme="dracula"], [data-theme="dracula"] *) {
+    &:where([data-theme="nord-night"], [data-theme="nord-night"] *) {
         @slot;
     }
 
@@ -68,9 +68,7 @@
 }
 
 @plugin "./daisyui.mjs" {
-    themes:
-        bumblebee --default,
-        dracula --prefersdark;
+    themes: bumblebee --default;
 
     exclude: diff;
 }
@@ -91,12 +89,42 @@
 }
 
 @plugin "./daisyui-theme.mjs" {
-    name: "dracula";
+    /* Not a daisyUI theme: every variable is defined here. */
+    name: "nord-night";
     color-scheme: dark;
     prefersdark: true;
 
-    --color-primary: oklch(73.375% 0.165 35.353);
-    --color-primary-content: oklch(14.675% 0.033 35.353);
+    /* Nord "Polar Night" grays and "Snow Storm" text. */
+    --color-base-100: #434c5e;
+    --color-base-200: #3b4252;
+    --color-base-300: #2e3440;
+    --color-base-content: #eceff4;
+
+    /*
+     * Monero and Bitcoin oranges, lightened like the Nord colors to be read
+     * as text on `base-100` (WCAG AA).
+     */
+    --color-primary: oklch(80% 0.13 45);
+    --color-primary-content: #2e3440;
+    --color-secondary: oklch(82% 0.15 68);
+    --color-secondary-content: #2e3440;
+    /* Nord "Frost" cyan, complementary to the oranges. */
+    --color-accent: #88c0d0;
+    --color-accent-content: #2e3440;
+    --color-neutral: #616e88;
+    --color-neutral-content: #eceff4;
+
+    --color-info: #81a1c1;
+    --color-info-content: #2e3440;
+    --color-success: #a3be8c;
+    --color-success-content: #2e3440;
+    /* Nord yellow, moved toward lemon to differ from the Bitcoin orange. */
+    --color-warning: oklch(89% 0.12 100);
+    --color-warning-content: #2e3440;
+    /* Nord red, lightened for its dark content. */
+    --color-error: oklch(70% 0.13 18);
+    --color-error-content: #2e3440;
+
     --radius-selector: 0.5rem;
     --radius-field: 0.5rem;
     --radius-box: 0.5rem;
@@ -104,4 +132,5 @@
     --size-field: 0.25rem;
     --border: 1px;
     --depth: 0.5;
+    --noise: 0;
 }
