@@ -141,32 +141,25 @@
                 include_blank: :translate,
                 selected: params[:region],
                 input_html: {
-                  autocomplete: false,
+                  autocomplete: 'off',
                   data: {
                     directories_target: 'region',
                     action: 'change->directories#deliveryZoneChanged'
                   }
                 } %>
 
-    <div class="fieldset">
-      <%= f.input :country,
-                  required: false,
-                  include_blank: :translate,
-                  format: :with_flag,
-                  wrapper: false,
-                  selected: params[:country],
-                  input_html: {
-                    autocomplete: false,
-                    class: class_names('select w-full'),
-                    data: {
-                      directories_target: 'country',
-                      action: 'change->directories#deliveryZoneChanged'
-                    }
-                  },
-                  label_html: {
-                    class: class_names('fieldset-legend')
-                  } %>
-    </div>
+    <%= f.input :country,
+                required: false,
+                include_blank: :translate,
+                format: :with_flag,
+                selected: params[:country],
+                input_html: {
+                  autocomplete: 'off',
+                  data: {
+                    directories_target: 'country',
+                    action: 'change->directories#deliveryZoneChanged'
+                  }
+                } %>
 
     <%= f.input :continent,
                 required: false,
@@ -182,7 +175,6 @@
 
     <%= f.input :world,
                 as: :boolean,
-                boolean_style: :inline,
                 include_hidden: false,
                 input_html: {
                   checked: params[:world] == '1',

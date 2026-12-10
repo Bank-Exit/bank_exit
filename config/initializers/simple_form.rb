@@ -72,7 +72,9 @@ SimpleForm.setup do |config|
   # Defaults to :nested for bootstrap config.
   #   inline: input + label
   #   nested: label > input
-  config.boolean_style = :nested
+  # `:inline`, since the `daisy_checkbox` wrapper already nests the input in
+  # its label.
+  config.boolean_style = :inline
 
   # Default class for buttons
   config.button_class = 'btn btn-primary btn-block lg:w-auto'
@@ -177,58 +179,37 @@ SimpleForm.setup do |config|
 
   config.generate_additional_classes_for = []
 
-  config.wrappers :daisy_select, tag: :div, class: 'fieldset w-full' do |b|
-    b.use :html5
-    b.use :placeholder
+  # daisyUI field: a label above its input, then the hint and the error. The
+  # input gets the daisyUI error class when the attribute is invalid.
+  {
+    daisy_input: { input: 'input w-full', error: 'input-error' },
+    daisy_select: { input: 'select w-full', error: 'select-error' },
+    daisy_textarea: { input: 'textarea w-full', error: 'textarea-error' },
+    daisy_file: { input: 'file-input', error: 'file-input-error' }
+  }.each do |name, classes|
+    config.wrappers name, tag: :div, class: 'fieldset w-full' do |b|
+      b.use :html5
+      b.use :placeholder
 
-    b.use :label, class: 'fieldset-legend'
-    b.use :input, class: 'select w-full'
+      b.use :label, class: 'fieldset-legend'
+      b.use :input, class: classes[:input], error_class: classes[:error]
 
-    b.use :hint, wrap_with: { tag: :p, class: 'label' }
-    b.use :error, wrap_with: { tag: :p, class: 'with-error' }
+      b.use :hint, wrap_with: { tag: :p, class: 'label' }
+      b.use :error, wrap_with: { tag: :p, class: 'with-error' }
+    end
   end
 
+  # The label wraps the check box, so `boolean_style` must stay `:inline`:
+  # the `:nested` style would render a label inside this label.
   config.wrappers :daisy_checkbox, tag: :div, class: 'fieldset w-full' do |b|
     b.use :html5
     b.use :placeholder
 
     b.wrapper tag: 'label', class: 'fieldset-legend' do |ba|
-      ba.use :input, class: 'checkbox bg-base-100 checked:border-primary checked:bg-primary checked:text-primary-content'
+      ba.use :input, class: 'checkbox bg-base-100 checked:border-primary checked:bg-primary checked:text-primary-content',
+                     error_class: 'checkbox-error'
       ba.use :label_text
     end
-
-    b.use :hint, wrap_with: { tag: :p, class: 'label' }
-    b.use :error, wrap_with: { tag: :p, class: 'with-error' }
-  end
-
-  config.wrappers :daisy_input, tag: :div, class: 'fieldset w-full' do |b|
-    b.use :html5
-    b.use :placeholder
-
-    b.use :label, class: 'fieldset-legend'
-    b.use :input, class: 'input w-full'
-
-    b.use :hint, wrap_with: { tag: :p, class: 'label' }
-    b.use :error, wrap_with: { tag: :p, class: 'with-error' }
-  end
-
-  config.wrappers :daisy_textarea, tag: :div, class: 'fieldset w-full' do |b|
-    b.use :html5
-    b.use :placeholder
-
-    b.use :label, class: 'fieldset-legend'
-    b.use :input, class: 'textarea w-full'
-
-    b.use :hint, wrap_with: { tag: :p, class: 'label' }
-    b.use :error, wrap_with: { tag: :p, class: 'with-error' }
-  end
-
-  config.wrappers :daisy_file, tag: 'fieldset', class: 'fieldset w-full' do |b|
-    b.use :html5
-    b.use :placeholder
-
-    b.use :label, wrap_with: { tag: 'legend', class: 'fieldset-legend' }
-    b.use :input, class: 'file-input'
 
     b.use :hint, wrap_with: { tag: :p, class: 'label' }
     b.use :error, wrap_with: { tag: :p, class: 'with-error' }
@@ -239,16 +220,21 @@ SimpleForm.setup do |config|
     radio_buttons: :daisy_checkbox,
     boolean: :daisy_checkbox,
     select: :daisy_select,
+    country: :daisy_select,
+    time_zone: :daisy_select,
     text: :daisy_textarea,
     string: :daisy_input,
+    search: :daisy_input,
     password: :daisy_input,
     email: :daisy_input,
     url: :daisy_input,
     tel: :daisy_input,
     date: :daisy_input,
     datetime: :daisy_input,
+    time: :daisy_input,
     integer: :daisy_input,
     float: :daisy_input,
+    decimal: :daisy_input,
     file: :daisy_file
   }
 end

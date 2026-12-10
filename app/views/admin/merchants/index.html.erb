@@ -73,8 +73,7 @@
                     only: Merchant.distinct.pluck(:country),
                     selected: params[:country],
                     input_html: {
-                      autocomplete: false,
-                      class: 'select w-full',
+                      autocomplete: 'off',
                       data: {
                         admin__search_target: :country
                       }

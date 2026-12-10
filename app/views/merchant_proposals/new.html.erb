@@ -76,19 +76,10 @@
 
               <%= f.input :city %>
 
-              <div class="fieldset w-full">
-                <%= f.input :country,
-                            prompt: :translate,
-                            format: :with_flag,
-                            wrapper: false,
-                            input_html: {
-                              autocomplete: false,
-                              class: 'select w-full'
-                            },
-                            label_html: {
-                              class: 'fieldset-legend'
-                            } %>
-              </div>
+              <%= f.input :country,
+                          prompt: :translate,
+                          format: :with_flag,
+                          input_html: { autocomplete: 'off' } %>
 
               <%= f.input :latitude, as: :float %>
               <%= f.input :longitude, as: :float %>
@@ -224,7 +215,6 @@
         <div class="space-y-6">
           <%= f.input :delivery,
                       as: :boolean,
-                      boolean_style: :inline,
                       input_html: {
                         data: {
                           new_merchant_target: :delivery,

@@ -146,28 +146,18 @@
                     collection: %w[light dark],
                     required: false %>
 
-        <div class="fieldset">
-          <%= f.input :country,
-                      include_blank: :translate,
-                      format: :with_flag,
-                      required: false,
-                      wrapper: false,
-                      input_html: {
-                        autocomplete: false,
-                        class: 'select w-full'
-                      },
-                      label: Merchant.human_attribute_name(:country),
-                      label_html: { class: 'fieldset-legend' } %>
-        </div>
+        <%= f.input :country,
+                    include_blank: :translate,
+                    format: :with_flag,
+                    required: false,
+                    input_html: { autocomplete: 'off' },
+                    label: Merchant.human_attribute_name(:country) %>
 
-        <div class="fieldset">
-          <%= f.input :continent,
-                      as: :select,
-                      include_blank: :translate,
-                      required: false,
-                      wrapper: false,
-                      collection: merchant_continents_select_helper %>
-        </div>
+        <%= f.input :continent,
+                    as: :select,
+                    include_blank: :translate,
+                    required: false,
+                    collection: merchant_continents_select_helper %>
 
         <%= f.input :fitBounds,
                     as: :select,

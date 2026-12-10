@@ -30,20 +30,16 @@
     as: :country,
     format: :with_flag,
     include_blank: false,
-    wrapper: false,
-    input_html: {
-      class: 'select w-full'
-    },
-    label_html: {
-      class: 'fieldset-legend'
+    wrapper_html: {
+      data: {
+        delivery_zones_target: "select"
+      }
     }
   } %>
   <% if name.present? %>
-    <% options[:input_html][:name] = name %>
+    <% options[:input_html] = { name: name } %>
   <% end %>
-  <div class="fieldset w-full" data-delivery-zones-target="select">
-    <%= f.input :value, **options %>
-  </div>
+  <%= f.input :value, **options %>
 <% else %>
   <% list_id = SecureRandom.uuid %>
   <% options = {
