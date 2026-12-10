@@ -241,6 +241,8 @@ de:
 
     merchants_filters_form:
       clear_search_query: Suchbegriff löschen
+      popular_categories: Beliebte Kategorien
+      options: Optionen
 
     dropdown_map_actions:
       options: Kartenoptionen

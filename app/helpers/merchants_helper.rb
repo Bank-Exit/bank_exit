@@ -33,7 +33,8 @@ module MerchantsHelper
     classes = [size, 'shrink-0']
     classes.push('p-2', 'rounded-full', 'bg-primary', 'text-primary-content') unless naked
 
-    tag.svg(xmlns: 'http://www.w3.org/2000/svg', class: classes) do
+    # Decorative: the pages always write the category as text.
+    tag.svg(xmlns: 'http://www.w3.org/2000/svg', class: classes, aria: { hidden: true }) do
       tag.use(href: "/map/spritesheet.svg##{icon}")
     end
   end

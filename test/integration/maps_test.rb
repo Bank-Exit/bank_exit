@@ -278,7 +278,7 @@ class MapsTest < ActionDispatch::IntegrationTest
     assert session[:map_referer_url].end_with?('/en/map/6/123.45/-678.90?country=IT')
   end
 
-  test 'should name the filters' do
+  test 'should label the filters' do
     get '/en/map/5/45.7831/3.0824'
 
     {
@@ -287,7 +287,9 @@ class MapsTest < ActionDispatch::IntegrationTest
       'select[name="continent"]' => 'Continent',
       'select[name="category"]' => 'Category'
     }.each do |selector, name|
-      assert_equal name, css_select("#merchants_filter #{selector}").sole['aria-label']
+      id = css_select("#merchants_filter #{selector}").sole['id']
+
+      assert_equal name, css_select("#merchants_filter label[for='#{id}']").sole.text.squish
     end
   end
 

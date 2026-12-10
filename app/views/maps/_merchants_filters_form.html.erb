@@ -2,6 +2,7 @@
   url: current_map_path,
   id: 'merchants_filter',
   method: :get,
+  defaults: { required: false },
   html: { class: '@container space-y-3 p-2' },
   data: {
     controller: 'map--filter',
@@ -10,46 +11,37 @@
     turbo_stream: true
   } do |f| %>
   <%= f.input :search,
-      label: false,
+      as: :search,
+      label: t('search'),
       input_html: {
         class: "font-bold",
         autocomplete: 'off',
         value: params[:search],
         placeholder: t('simple_form.placeholders.map.search'),
-        aria: { label: t('search') },
         data: {
           map__filter_target: 'input'
         }
-      },
-      wrapper: false %>
+      } %>
 
-  <div class="w-full">
+  <div class="grid gap-x-3 @md:grid-cols-2">
     <%= f.input :country,
-        wrapper: false,
-        label: false,
         format: :with_flag,
         priority: %w[GB FR DE ES IT],
         only: Merchant.available_countries,
         selected: params[:country],
         include_blank: :translate,
         input_html: {
-          aria: { label: t('simple_form.labels.defaults.country') },
-          autocomplete: true,
+          autocomplete: 'off',
           data: {
             map__filter_target: 'input'
-          },
-          class: 'select w-full'
+          }
         } %>
-  </div>
 
-  <div class="w-full">
     <%= f.input :continent,
-        label: false,
         collection: merchant_continents_select_helper,
         selected: params[:continent],
         include_blank: :translate,
         input_html: {
-          aria: { label: t('simple_form.labels.defaults.continent') },
           data: {
             map__filter_target: 'input'
           }
@@ -60,42 +52,50 @@
     <% category_scope = 'categories' %>
     <% category_group_title_scope = 'simple_form.labels.map.category' %>
 
-    <select
-      aria-label="<%= t('simple_form.labels.defaults.category') %>"
-      class="select w-full"
-      name="category"
-      data-map--filter-target="input"
-      data-action="change->map--filter#syncQuickCategories"
-    >
-      <option value="">
-        <%= t('all', scope: category_group_title_scope) %>
-      </option>
+    <div class="fieldset w-full">
+      <label class="fieldset-legend" for="category">
+        <%= t('simple_form.labels.defaults.category') %>
+      </label>
 
-      <% {
-          catering: %w[restaurant bar cafe grocery bakery pastry farm],
-          store: %w[supermarket clothes],
-          aesthetic: %w[hairdresser beauty massage],
-          craft: %w[jewelry handicraft],
-          health: %w[doctor dentist optician ophthalmology midwife nurse pharmacy psychiatry],
-          financial: %w[atm bank exchange],
-          other: %w[hotel tourism telecommunication mobile_phone]
-        }.each do |group, categories| %>
-        <optgroup label="<%= t(group, scope: category_group_title_scope) %>">
-          <% categories.each do |category| %>
-            <option
-              value="<%= category %>"
-              <% if params.dig(:category) == category %>
-                selected
-              <% end %>
-            >
-              <%= t(category, scope: category_scope) %>
-            </option>
-          <% end %>
-        </optgroup>
-      <% end %>
-    </select>
+      <select
+        id="category"
+        class="select w-full"
+        name="category"
+        data-map--filter-target="input"
+        data-action="change->map--filter#syncQuickCategories"
+      >
+        <option value="">
+          <%= t('all', scope: category_group_title_scope) %>
+        </option>
 
-    <div class="@container">
+        <% {
+            catering: %w[restaurant bar cafe grocery bakery pastry farm],
+            store: %w[supermarket clothes],
+            aesthetic: %w[hairdresser beauty massage],
+            craft: %w[jewelry handicraft],
+            health: %w[doctor dentist optician ophthalmology midwife nurse pharmacy psychiatry],
+            financial: %w[atm bank exchange],
+            other: %w[hotel tourism telecommunication mobile_phone]
+          }.each do |group, categories| %>
+          <optgroup label="<%= t(group, scope: category_group_title_scope) %>">
+            <% categories.each do |category| %>
+              <option
+                value="<%= category %>"
+                <% if params.dig(:category) == category %>
+                  selected
+                <% end %>
+              >
+                <%= t(category, scope: category_scope) %>
+              </option>
+            <% end %>
+          </optgroup>
+        <% end %>
+      </select>
+    </div>
+
+    <fieldset class="@container">
+      <legend class="sr-only"><%= t('.popular_categories') %></legend>
+
       <ul class="grid gap-2 grid-cols-2 @md:grid-cols-4">
         <% %i[bar cafe restaurant grocery].each do |category| %>
           <li>
@@ -121,20 +121,24 @@
             >
               <%= merchant_icon_svg icon_for_category(category), size: "size-12" %>
 
-              <div class="text-xs 3xl:text-base wrap-anywhere text-center">
+              <span class="text-xs 3xl:text-base wrap-anywhere text-center">
                 <%= t("categories.#{category}") %>
-              </div>
+              </span>
             </label>
           </li>
         <% end %>
       </ul>
-    </div>
+    </fieldset>
   </div>
 
-  <ul class="grid gap-2 grid-cols-3 w-full @md:grid-cols-3 @lg:grid-cols-5">
-    <% Setting::MERCHANTS_FILTER_COINS.each do |coin| %>
-      <li class="flex flex-col items-center justify-start gap-2">
-        <div class="w-full">
+  <fieldset class="fieldset">
+    <legend class="fieldset-legend">
+      <%= t('maps.merchants_filters_coins.legend') %>
+    </legend>
+
+    <ul class="grid gap-2 grid-cols-3 w-full @md:grid-cols-3 @lg:grid-cols-5">
+      <% Setting::MERCHANTS_FILTER_COINS.each do |coin| %>
+        <li>
           <input
             type="checkbox"
             id="<%= coin %>-option"
@@ -154,34 +158,36 @@
             "
             for="<%= coin %>-option"
           >
-            <div class="avatar-group -space-x-6 shrink-0">
+            <span class="avatar-group -space-x-6 shrink-0" aria-hidden="true">
               <% if coin == :bitcoin %>
                 <%= lightning_logo(size: "w-10") %>
               <% end %>
 
-              <div class="avatar">
-                <div class="w-10">
+              <span class="avatar">
+                <span class="w-10">
                   <%= image_tag icon_by_coin(coin), alt: "", class: "rounded-full" %>
-                </div>
-              </div>
-            </div>
+                </span>
+              </span>
+            </span>
 
-            <div class="text-xs 3xl:text-base">
+            <span class="text-xs 3xl:text-base">
               <%= coin.capitalize %>
-            </div>
+            </span>
           </label>
-        </div>
-      </li>
-    <% end %>
-  </ul>
+        </li>
+      <% end %>
+    </ul>
+  </fieldset>
 
-  <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 fieldset">
+  <fieldset class="fieldset grid grid-cols-1 lg:grid-cols-2 gap-3">
+    <legend class="fieldset-legend"><%= t('.options') %></legend>
+
     <% onchain_only_label_html = t('simple_form.labels.map.onchain_only_html') %>
-    <% onchain_only_label_html += lightning_logo(size: "w-7", striped: true) %>
+    <% onchain_only_label_html += tag.span(lightning_logo(size: "w-7", striped: true),
+                                           aria: { hidden: true }) %>
 
     <%= f.input :onchain_only,
                 as: :boolean,
-                boolean_style: :inline,
                 include_hidden: false,
                 wrapper: false,
                 input_html: {
@@ -193,11 +199,11 @@
                 label: onchain_only_label_html %>
 
     <% no_kyc_label_html = t('simple_form.labels.map.no_kyc_html') %>
-    <% no_kyc_label_html += no_kyc_badge(size: :xs) %>
+    <% no_kyc_label_html += tag.span(no_kyc_badge(size: :xs),
+                                     aria: { hidden: true }) %>
 
     <%= f.input :no_kyc,
                 as: :boolean,
-                boolean_style: :inline,
                 include_hidden: false,
                 wrapper: false,
                 input_html: {
@@ -210,7 +216,6 @@
 
     <%= f.input :delivery,
                 as: :boolean,
-                boolean_style: :inline,
                 include_hidden: false,
                 wrapper: false,
                 input_html: {
@@ -223,7 +228,6 @@
 
     <%= f.input :order_by_survey,
                 as: :boolean,
-                boolean_style: :inline,
                 include_hidden: false,
                 wrapper: false,
                 input_html: {
@@ -236,7 +240,6 @@
 
     <%= f.input :include_atms,
                 as: :boolean,
-                boolean_style: :inline,
                 include_hidden: false,
                 wrapper: false,
                 input_html: {
@@ -246,17 +249,20 @@
                   }
                 },
                 label: t('simple_form.labels.map.with_atms_html') %>
-  </div>
+  </fieldset>
 
   <footer class="flex justify-end gap-2">
-    <%= f.button :button, type: :reset, class: 'btn-error max-lg:w-1/2', data: { action: "click->map--filter#clear" } do %>
-      <%= lucide_icon 'trash', class: "w-4" %>
+    <%= f.button :button,
+                 type: :reset,
+                 class: 'btn-error max-lg:w-1/2',
+                 data: { action: "click->map--filter#clear" } do %>
+      <%= lucide_icon 'trash', class: "w-4", "aria-hidden": true %>
       <%= t('.clear_search_query') %>
     <% end %>
 
     <%= f.button :button, type: :submit, class: 'btn-success max-lg:w-1/2' do %>
       <%= t('search') %>
-      <%= lucide_icon 'search', class: "w-4" %>
+      <%= lucide_icon 'search', class: "w-4", "aria-hidden": true %>
     <% end %>
   </footer>
 <% end %>
