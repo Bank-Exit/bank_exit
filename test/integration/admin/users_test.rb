@@ -164,6 +164,32 @@ module Admin
       assert_not_includes response.body, back_to_true_account
     end
 
+    test 'should stop the impersonation when the logged in user logs out' do
+      sign_in_with_role(:super_admin)
+
+      post "/admin/users/#{FactoryBot.create(:user, role: :publisher).id}/impersonate"
+      delete '/en/session'
+      get '/en'
+
+      assert_nil session[:impersonated_user_id]
+      assert_not_includes response.body, back_to_true_account
+    end
+
+    test 'should not impersonate a user for the next user logging in after an expired session' do
+      sign_in_with_role(:super_admin)
+      impersonated_user = FactoryBot.create(:user, role: :publisher)
+      next_user = FactoryBot.create(:user, role: :publisher)
+
+      post "/admin/users/#{impersonated_user.id}/impersonate"
+      cookies.delete('session_id')
+      post '/en/session', params: { session: { email_address: next_user.email_address, password: 'password' } }
+      get '/en'
+
+      assert_nil session[:impersonated_user_id]
+      assert_includes response.body, next_user.email_address
+      assert_not_includes response.body, impersonated_user.email_address
+    end
+
     test_access_restricted_to AdminAccessTestHelper::ROLES, 'stop impersonating a user' do
       post '/admin/users/stop_impersonating'
     end

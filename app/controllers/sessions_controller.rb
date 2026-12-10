@@ -26,6 +26,8 @@ class SessionsController < PublicController
     user = User.authenticate_by(session_params)
 
     if user&.enabled?
+      # An impersonation left by the previous user must not carry over.
+      stop_impersonating_user
       start_new_session_for user
       redirect_to after_authentication_url
     else
@@ -42,6 +44,7 @@ class SessionsController < PublicController
   # @route DELETE /en/session {locale: "en"} (session_en)
   # @route DELETE /session
   def destroy
+    stop_impersonating_user
     terminate_session
     redirect_to new_session_path, status: :see_other
   end
