@@ -43,6 +43,65 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
     assert_includes response.parsed_body.text, 'javascript:alert(1)'
   end
 
+  test 'should list the delivery zones of a directory by mode' do
+    FactoryBot.create(:delivery_zone, :department_77, deliverable: @directory)
+    FactoryBot.create(:delivery_zone, :country_japan, deliverable: @directory)
+    FactoryBot.create(:delivery_zone, mode: :continent, value: 'AS', deliverable: @directory)
+    FactoryBot.create(:delivery_zone, :world, deliverable: @directory)
+
+    get "/en/directories/#{@directory.id}"
+
+    text = response.parsed_body.text.squish
+
+    [*I18n.t(%w[FR-75 FR-77], scope: 'departments'), 'Japan', I18n.t('AS', scope: 'continents'),
+     DeliveryZone.human_enum_name(:modes, :world)].each do |zone|
+      assert_includes text, zone
+    end
+  end
+
+  test 'should display the address, the contact ways and the links of a directory' do
+    FactoryBot.create(:address, addressable: @directory, label: 'Madrid')
+    FactoryBot.create(:contact_way, :email, contactable: @directory, value: 'shop@example.com')
+    FactoryBot.create(:contact_way, :phone, contactable: @directory, value: '+33100000000')
+    FactoryBot.create(:contact_way, :session, contactable: @directory, value: '05abcdef')
+    FactoryBot.create(:weblink, weblinkable: @directory, url: 'https://example.com/a', title: 'Our shop')
+    FactoryBot.create(:weblink, weblinkable: @directory, url: 'https://example.com/b')
+
+    get "/en/directories/#{@directory.id}"
+
+    assert_includes response.parsed_body.text, 'Madrid'
+    assert_select 'a[href="mailto:shop@example.com"]'
+    assert_select 'a[href^="tel:"]', text: '+33100000000'
+    assert_includes response.parsed_body.text, '05abcdef'
+    assert_select 'li a[href="https://example.com/a"]', text: 'Our shop'
+  end
+
+  test 'should display when a directory was updated' do
+    @directory.update!(created_at: 1.year.ago, updated_at: 1.day.ago)
+
+    get "/en/directories/#{@directory.id}"
+
+    assert_includes response.parsed_body.text.squish, I18n.t('updated_on', date: '1 day')
+  end
+
+  {
+    publisher: %w[edit destroy],
+    nil => []
+  }.each do |role, actions|
+    test "should offer the actions allowed #{role ? "to a #{role}" : 'without login'} on a directory" do
+      sign_in_with_role(role) if role
+
+      get "/en/directories/#{@directory.id}"
+
+      {
+        'edit' => "/en/admin/directories/#{@directory.to_param}/edit",
+        'destroy' => "/en/admin/directories/#{@directory.to_param}"
+      }.each do |action, href|
+        assert_select %(a[href="#{href}"]), count: action.in?(actions) ? 1 : 0, message: action
+      end
+    end
+  end
+
   %w[grid table].each do |display|
     test "should display the directories as a #{display} and remember it" do
       get '/en/directories', params: { display: display }

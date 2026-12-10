@@ -25,6 +25,34 @@ module Merchants
       end
     end
 
+    test 'should detail the steps of the itinerary' do
+      steps = [
+        { maneuver: { type: 'turn', modifier: 'left' }, name: 'Main Street', distance: 1200 },
+        { maneuver: { type: 'arrive', modifier: 'left' }, name: '', distance: 0 }
+      ]
+      routing = {
+        code: 'Ok',
+        routes: [{ distance: 1200, duration: 600, legs: [{ steps: steps }], geometry: '' }],
+        waypoints: [{ name: 'Rue de Paris' }]
+      }
+      stub_request(:get, %r{router\.project-osrm\.org/route/v1/driving}).to_return_json(body: routing)
+
+      post_itinerary(my_address: 'Paris', detailed_steps: '1')
+
+      assert_select 'tr[data-controller="routings"]', count: 2
+      assert_select 'tr td', text: 'Turn left onto Main Street'
+      assert_includes response.body, 'Rue de Paris'
+    end
+
+    test 'should display the routing in debug mode' do
+      stub_osrm_success
+
+      post "/en/merchants/#{@merchant.identifier}/itinerary",
+           params: { itinerary: { my_address: 'Paris' }, debug: 'true' }, as: :turbo_stream
+
+      assert_select 'h3', text: 'Routing'
+    end
+
     test 'should display the itinerary error' do
       stub_osrm_failure
 

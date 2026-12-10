@@ -1,6 +1,9 @@
 require 'test_helper'
 
 class MerchantsTest < ActionDispatch::IntegrationTest
+  # Badge by value of `ask_kyc`.
+  KYC_BADGES = { true => 'kyc-badge-error', false => 'kyc-badge-success' }.freeze
+
   setup do
     @merchant = FactoryBot.create(:merchant, :with_address, :with_opening_hours, :with_geometry_polygon,
                                   :with_all_contacts, :with_logo, :with_banner)
@@ -47,6 +50,74 @@ class MerchantsTest < ActionDispatch::IntegrationTest
     assert_response :found
     assert_redirected_to maps_en_path
     assert_equal I18n.t('merchants.show.alert', locale: :en), flash[:alert]
+  end
+
+  { 'with a banner' => [:with_banner], 'without banner' => [] }.each do |layout, traits|
+    test "should warn about a deleted and outdated merchant #{layout}" do
+      merchant = FactoryBot.create(:merchant, *traits, deleted_at: Time.zone.local(2026, 1, 15, 12),
+                                                       last_survey_on: Date.new(2015, 3, 1))
+
+      get "/en/merchants/#{merchant.identifier}", params: { debug: 'true' }
+
+      assert_select '.alert-error', text: /#{I18n.l(Date.new(2026, 1, 15))}/
+      assert_select %(.alert-warning span[title="#{I18n.l(Date.new(2015, 3, 1))}"])
+    end
+
+    KYC_BADGES.each do |ask_kyc, badge|
+      test "should show the KYC badge of a merchant asking KYC at #{ask_kyc} #{layout}" do
+        merchant = FactoryBot.create(:merchant, *traits, ask_kyc: ask_kyc)
+
+        get "/en/merchants/#{merchant.identifier}"
+
+        assert_select ".kyc-badge-xl.#{badge}", count: 1
+      end
+    end
+  end
+
+  test 'should show the delivery zone and the itinerary of a merchant' do
+    merchant = FactoryBot.create(:merchant, :with_latlon, delivery: true, delivery_zone: 'Paris area')
+
+    get "/en/merchants/#{merchant.identifier}"
+
+    assert_includes response.parsed_body.text.squish, "#{I18n.t('merchants.show.home_delivery')} ( Paris area )"
+    assert_select %(a[href="/en/merchants/#{merchant.to_param}/itinerary/new"])
+  end
+
+  {
+    admin: %w[edit reactivate destroy],
+    publisher: %w[edit]
+  }.each do |role, actions|
+    test "should offer the actions allowed to a #{role} on a deleted merchant" do
+      @merchant.update!(deleted_at: 1.hour.ago)
+      sign_in_with_role(role)
+
+      get "/en/merchants/#{@merchant.identifier}", params: { debug: 'true' }
+
+      links = {
+        'edit' => "/en/admin/merchants/#{@merchant.to_param}/edit",
+        'reactivate' => "/en/admin/merchants/#{@merchant.to_param}/reactivate",
+        'destroy' => "/en/admin/merchants/#{@merchant.to_param}"
+      }
+
+      links.each do |action, href|
+        assert_select %(a[href="#{href}"]), count: action.in?(actions) ? 1 : 0, message: action
+      end
+    end
+  end
+
+  test 'should summarize a merchant in the grid of the map' do
+    merchant = FactoryBot.create(:merchant, :with_banner, ask_kyc: false, description: 'Fresh bread',
+                                                          delivery: true, delivery_zone: 'Paris area')
+    FactoryBot.create_list(:comment, 2, commentable: merchant, rating: 4)
+
+    with_feature(:comments, true) { get '/en/map', params: { display: 'grid', search: merchant.name } }
+
+    assert_select %(a.card[href="/en/merchants/#{merchant.to_param}"]) do
+      assert_select 'figure img'
+      assert_select '.kyc-badge-xs.kyc-badge-success'
+      assert_select 'blockquote', text: 'Fresh bread'
+      assert_select '.rating [title$="/5"]'
+    end
   end
 
   # The synchronization is triggered from the back-office only,
