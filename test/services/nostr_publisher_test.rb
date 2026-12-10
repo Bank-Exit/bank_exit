@@ -105,13 +105,18 @@ class NostrPublisherTest < ActiveSupport::TestCase
 
     bakery = merchants.first
 
-    assert_includes event.content, 'Discover **3** newly listed Bitcoin (₿) merchants now featured on the '
     assert_includes event.content, '**[Bitcoin Coffee](http://example.test/en/merchants/' \
                                    "#{bakery.identifier}-bitcoin-coffee)** (Bakery) ₿ Bitcoin"
     assert_includes event.content, 'MM salon de thé, pâtisserie, chocolaterie'
     assert_includes event.content, 'Feel SO light'
-    assert_includes event.content, FOOTER
     assert_not_includes event.content, 'Deleted merchant'
+  end
+
+  test 'should announce the number of new merchants and the source of the data' do
+    publish(create_sync_of(*create_new_merchants))
+
+    assert_includes event.content, 'Discover **3** newly listed Bitcoin (₿) merchants now featured on the '
+    assert_includes event.content, FOOTER
   end
 
   test 'should store the published event and the response' do

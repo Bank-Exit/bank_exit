@@ -58,12 +58,15 @@ module API
         atm = FactoryBot.create(:merchant, category: 'atm')
 
         api_get INDEX_PATH
+
         assert_equal [@merchant.identifier], json['data'].pluck('id')
 
         api_get INDEX_PATH, with_atms: false
+
         assert_equal [@merchant.identifier], json['data'].pluck('id')
 
         api_get INDEX_PATH, with_atms: true
+
         assert_equal [@merchant.identifier, atm.identifier].sort, json['data'].pluck('id').sort
       end
 

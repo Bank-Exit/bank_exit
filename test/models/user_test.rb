@@ -8,7 +8,7 @@ class UserTest < ActiveSupport::TestCase
       password_confirmation: 'password123'
     )
 
-    assert user.valid?
+    assert_predicate user, :valid?
   end
 
   test 'requires password on creation' do
@@ -56,7 +56,7 @@ class UserTest < ActiveSupport::TestCase
 
     user.email_address = 'new@example.com'
 
-    assert user.valid?
+    assert_predicate user, :valid?
   end
 
   test 'requires confirmation when changing password' do
@@ -85,7 +85,7 @@ class UserTest < ActiveSupport::TestCase
     user.password = 'newpassword123'
     user.password_confirmation = 'newpassword123'
 
-    assert user.valid?
+    assert_predicate user, :valid?
   end
 
   test 'should require the current password as challenge when given' do

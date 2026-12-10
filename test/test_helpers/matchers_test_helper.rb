@@ -14,13 +14,17 @@ module MatchersTestHelper
   include ActiveStorageValidations::Matchers
 
   def assert_matches(matcher, subject)
-    assert matcher.matches?(subject), -> { matcher.failure_message }
+    # Built on failure only, as Minitest calls a lambda message.
+    message = -> { matcher.failure_message }
+
+    assert matcher.matches?(subject), message
   end
 
   def assert_not_matches(matcher, subject)
     rejected = matcher.respond_to?(:does_not_match?) ? matcher.does_not_match?(subject) : !matcher.matches?(subject)
+    message = -> { matcher.failure_message_when_negated }
 
-    assert rejected, -> { matcher.failure_message_when_negated }
+    assert rejected, message
   end
 end
 

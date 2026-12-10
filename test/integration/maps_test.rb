@@ -43,19 +43,21 @@ class MapsTest < ActionDispatch::IntegrationTest
     end
   end
 
-  test 'should use the localized PWA screenshot as large sharing image' do
-    I18n.available_locales.each do |locale|
+  I18n.available_locales.each do |locale|
+    test "should use the #{locale} PWA screenshot as large sharing image" do
       get "/#{locale}/map"
 
-      path = "/pwa/screenshot-wide-#{locale}.jpg"
-      url = "http://www.example.com#{path}"
-
-      assert_path_exists Rails.public_path.join(path.delete_prefix('/'))
+      assert_path_exists Rails.public_path.join("pwa/screenshot-wide-#{locale}.jpg")
       assert_select 'meta[property="og:image"]', count: 1
-      assert_select %(meta[property="og:image"][content="#{url}"])
+      assert_select %(meta[property="og:image"][content="#{screenshot_url(locale)}"])
       assert_select 'meta[property="og:image:width"][content="1920"]'
       assert_select 'meta[property="og:image:height"][content="1080"]'
-      assert_select %(meta[name="twitter:image"][content="#{url}"])
+    end
+
+    test "should use the #{locale} PWA screenshot as large Twitter image" do
+      get "/#{locale}/map"
+
+      assert_select %(meta[name="twitter:image"][content="#{screenshot_url(locale)}"])
       assert_select 'meta[name="twitter:card"][content="summary_large_image"]'
     end
   end
@@ -271,5 +273,11 @@ class MapsTest < ActionDispatch::IntegrationTest
     }.each do |selector, name|
       assert_equal name, css_select("#merchants_filter #{selector}").sole['aria-label']
     end
+  end
+
+  private
+
+  def screenshot_url(locale)
+    "http://www.example.com/pwa/screenshot-wide-#{locale}.jpg"
   end
 end

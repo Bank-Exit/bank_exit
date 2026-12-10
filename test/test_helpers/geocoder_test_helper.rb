@@ -19,21 +19,17 @@ module GeocoderTestHelper
 end
 
 # Adds the keys missing from the test results.
-module Geocoder
-  module Result
-    class Test < Base
-      def town
-        data['town']
-      end
+Geocoder::Result::Test.class_eval do
+  def town
+    data['town']
+  end
 
-      def street
-        data['street']
-      end
+  def street
+    data['street']
+  end
 
-      def coordinates
-        [data['latitude'].to_f, data['longitude'].to_f]
-      end
-    end
+  def coordinates
+    [data['latitude'].to_f, data['longitude'].to_f]
   end
 end
 

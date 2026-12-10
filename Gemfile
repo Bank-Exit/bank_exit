@@ -58,6 +58,7 @@ group :development, :test do
   gem 'faker'
   gem 'herb'
   gem 'rubocop'
+  gem 'rubocop-minitest'
   gem 'rubocop-performance'
   gem 'rubocop-rails'
 end
