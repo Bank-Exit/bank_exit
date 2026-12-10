@@ -8,6 +8,25 @@ module Admin
       @merchant_sync = FactoryBot.create(:merchant_sync, :success, :with_payloads)
     end
 
+    test 'should not update a sync with an invalid JSON payload' do
+      sign_in_with_role(:super_admin)
+
+      patch "/admin/merchant_syncs/#{@merchant_sync.id}", params: { merchant_sync: { payload_added_merchants: '{' } }
+
+      assert_response :unprocessable_content
+      assert_equal({ 'foo' => 'bar' }, @merchant_sync.reload.payload_added_merchants)
+    end
+
+    test 'should not update a sync with an invalid JSON Nostr payload' do
+      nostr_event = FactoryBot.create(:nostr_event, nostr_eventable: @merchant_sync)
+      sign_in_with_role(:super_admin)
+
+      patch "/admin/merchant_syncs/#{@merchant_sync.id}",
+            params: { merchant_sync: { nostr_event_attributes: { id: nostr_event.id, payload_event: '{' } } }
+
+      assert_response :unprocessable_content
+    end
+
     test 'should list the syncs to a super_admin' do
       FactoryBot.create(:merchant_sync, :pending)
       FactoryBot.create(:merchant_sync, :error)

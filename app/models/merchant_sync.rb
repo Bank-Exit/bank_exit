@@ -23,7 +23,7 @@ class MerchantSync < ApplicationRecord
 
   accepts_nested_attributes_for :nostr_event
 
-  before_update :parse_json_strings
+  validate :parse_json_strings, on: :update
 
   after_create_commit do
     MerchantSync.broadcast_to_admins do |stream|
@@ -169,6 +169,8 @@ class MerchantSync < ApplicationRecord
     )
   end
 
+  # Parses the JSON payloads edited by hand. The errors of the Nostr event
+  # are added to the sync: its own errors are cleared by its validation.
   def parse_json_strings
     %i[
       payload_added_merchants
@@ -198,7 +200,7 @@ class MerchantSync < ApplicationRecord
       begin
         nostr_event.public_send("#{field}=", JSON.parse(value))
       rescue JSON::ParserError
-        nostr_event.errors.add(field, 'is not a valid JSON')
+        errors.add(:"nostr_event.#{field}", 'is not a valid JSON')
       end
     end
   end
