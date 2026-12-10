@@ -52,6 +52,27 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test 'should update the filtered directories and their count as a Turbo Stream' do
+    get '/en/directories', params: { query: @directory.name }, as: :turbo_stream
+
+    assert_select 'turbo-stream[action="update"][target="directories"]'
+    assert_select 'turbo-stream[action="update"][target="directories_count"]'
+    assert_select 'turbo-stream[target="geocoder_details"]', count: 0
+  end
+
+  {
+    '127.0.0.1' => ['.alert-info', 'Paris'],
+    '127.0.0.3' => ['.alert-warning', 'Unknown geolocation']
+  }.each do |ip, (selector, location)|
+    test "should display the location of #{ip} around which the directories are filtered" do
+      get '/en/directories', params: { around_me: '1' }, env: { 'REMOTE_ADDR' => ip }, as: :turbo_stream
+
+      assert_select %(turbo-stream[action="update"][target="geocoder_details"] #{selector}) do |alerts|
+        assert_includes alerts.text, location
+      end
+    end
+  end
+
   test 'should display the directories as a grid by default' do
     get '/en/directories', params: { display: 'unknown' }
 
