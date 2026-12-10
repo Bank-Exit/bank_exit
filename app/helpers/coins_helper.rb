@@ -105,18 +105,10 @@ module CoinsHelper
     end
   end
 
-  def lightning_logo(size: 'w-8', contact_less: false, striped: false)
+  def lightning_logo(size: 'w-8', striped: false)
     tag.div(class: 'avatar') do
       tag.div(class: "#{size} relative", title: striped ? I18n.t('no_ln') : 'Lightning Network') do
-        elements = if contact_less
-                     [
-                       image_tag('coins/logo-lightning_contactless.svg', alt: 'Logo Lightning Contactless')
-                     ]
-                   else
-                     [
-                       image_tag('coins/logo-lightning.svg', alt: 'Logo Lightning')
-                     ]
-                   end
+        elements = [image_tag('coins/logo-lightning.svg', alt: 'Logo Lightning')]
 
         if striped
           elements << tag.span(
