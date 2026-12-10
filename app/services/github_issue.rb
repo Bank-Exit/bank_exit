@@ -33,7 +33,7 @@ class GithubIssue < ApplicationService
   end
 
   def labels
-    []
+    raise NotImplementedError, "#{self.class} must implement #labels"
   end
 
   # Formats a text as a Markdown blockquote.
