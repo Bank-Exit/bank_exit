@@ -49,6 +49,45 @@ module Admin
       end
     end
 
+    test 'should display the banner and the comments of a merchant' do
+      merchant = FactoryBot.create(:merchant, :with_banner)
+      FactoryBot.create_list(:comment, 2, commentable: merchant)
+      sign_in_with_role(:admin)
+
+      get "/en/admin/merchants/#{merchant.to_param}"
+
+      assert_select 'img[alt="Banner"]'
+      assert_select 'h2', text: Comment.model_name.human(count: 2)
+    end
+
+    test 'should check the coins the merchants are filtered by' do
+      sign_in_with_role(:admin)
+
+      get '/en/admin/merchants', params: { coins: ['monero'] }
+
+      assert_select 'input[name="coins[]"][checked]', count: 1
+      assert_select 'input[name="coins[]"][value="monero"][checked]'
+    end
+
+    test 'should preview the logo and the banner on the form of a merchant' do
+      merchant = FactoryBot.create(:merchant, :with_logo, :with_banner)
+      sign_in_with_role(:admin)
+
+      get "/en/admin/merchants/#{merchant.to_param}/edit"
+
+      assert_select 'img[alt="Logo"]'
+      assert_select 'img[alt="Banner"]'
+    end
+
+    test 'should list the update date of an updated merchant' do
+      @merchant.update_columns(updated_at: 1.day.from_now)
+      sign_in_with_role(:admin)
+
+      get '/en/admin/merchants'
+
+      assert_select %(p.tooltip[data-tip="#{Merchant.human_attribute_name(:updated_at)}"])
+    end
+
     test_access_restricted_to AdminAccessTestHelper::ROLES, 'list the merchants' do
       get '/admin/merchants'
     end

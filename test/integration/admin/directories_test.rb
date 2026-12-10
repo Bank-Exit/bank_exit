@@ -59,6 +59,66 @@ module Admin
       end
     end
 
+    test 'should warn on the form of a disabled directory linked to a merchant' do
+      merchant = FactoryBot.create(:merchant, name: 'Linked shop')
+      @directory.update!(enabled: false, merchant: merchant)
+      sign_in_with_role(:super_admin)
+
+      get "/en/admin/directories/#{@directory.id}/edit", params: { debug: 'true' }
+
+      assert_select '.alert-error', count: 1
+      assert_select '.alert-warning a', text: 'Linked shop'
+      assert_select 'input[name="directory[position]"]'
+    end
+
+    test 'should fill the form with the details of a directory' do
+      directory = FactoryBot.create(:directory, :with_logo, :with_banner)
+      FactoryBot.create(:address, addressable: directory)
+      FactoryBot.create(:coin_wallet, :bitcoin, walletable: directory)
+      FactoryBot.create(:delivery_zone, :department_75, deliverable: directory)
+      FactoryBot.create(:contact_way, :twitter, contactable: directory)
+      FactoryBot.create(:weblink, weblinkable: directory)
+      sign_in_with_role(:super_admin)
+
+      get "/en/admin/directories/#{directory.id}/edit"
+
+      assert_select 'img[alt="Logo"]'
+      assert_select 'img[alt="Banner"]'
+      assert_select 'li', text: 'City: Paris'
+      %w[coin_wallets delivery_zones contact_ways weblinks].each do |association|
+        assert_select %([name^="directory[#{association}_attributes][0]"]), minimum: 1, message: association
+      end
+    end
+
+    test 'should list the spotlight, the coins and the update of a directory' do
+      @directory.update!(spotlight: true)
+      FactoryBot.create(:coin_wallet, :bitcoin, walletable: @directory)
+      @directory.update_columns(updated_at: 1.day.from_now)
+      sign_in_with_role(:super_admin)
+
+      get '/en/admin/directories'
+
+      assert_select %([title="#{I18n.t('spotlight')}"])
+      assert_select 'img[alt="bitcoin"]'
+      assert_select %(p[title="#{Merchant.human_attribute_name(:updated_at)}"])
+    end
+
+    {
+      # Geocoded with its country.
+      'Paris' => ['span[title="Paris"]', /France/],
+      # Not found by the geocoder: only its label is known.
+      'Atlantis' => ['span:not([title])', 'Atlantis']
+    }.each do |label, (selector, text)|
+      test "should list the address of a directory located at #{label}" do
+        FactoryBot.create(:address, addressable: @directory, label: label)
+        sign_in_with_role(:super_admin)
+
+        get '/en/admin/directories'
+
+        assert_select "tbody td #{selector}", text: text
+      end
+    end
+
     ALLOWED_ROLES.each do |role|
       test "should display the new directory form to a #{role}" do
         sign_in_with_role(role)

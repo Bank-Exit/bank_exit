@@ -36,6 +36,25 @@ module Admin
       assert_response :ok
     end
 
+    test 'should list and edit the details of a disabled announcement' do
+      announcement = FactoryBot.create(
+        :announcement,
+        enabled: false, link_to_visit: 'https://example.com', published_at: 1.day.ago, unpublished_at: 1.day.from_now,
+        picture: Rack::Test::UploadedFile.new(file_fixture('1x1.png'), 'image/png')
+      )
+      sign_in_with_role(:super_admin)
+
+      get '/en/admin/announcements'
+
+      assert_select 'a[href="https://example.com"]'
+      assert_select '.status-error'
+      assert_select %(img[alt="#{announcement.title}"])
+
+      get "/en/admin/announcements/#{announcement.id}/edit"
+
+      assert_select 'img[alt="Picture"]'
+    end
+
     test 'should display the new announcement form to a super_admin' do
       sign_in_with_role(:super_admin)
 

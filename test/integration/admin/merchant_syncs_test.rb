@@ -37,6 +37,26 @@ module Admin
       assert_response :ok
     end
 
+    test 'should show the notes of a sync in the list' do
+      @merchant_sync.update!(notes: 'Synced by hand')
+      sign_in_with_role(:super_admin)
+
+      get '/admin/merchant_syncs'
+
+      assert_includes response.parsed_body.text, 'Synced by hand'
+    end
+
+    test 'should link to the Nostr event of a published sync' do
+      FactoryBot.create(:merchant_sync_step, :publish_to_nostr, :success, merchant_sync: @merchant_sync)
+      FactoryBot.create(:nostr_event, nostr_eventable: @merchant_sync, event_identifier: 'note1abc',
+                                      payload_event: { kind: 1 })
+      sign_in_with_role(:super_admin)
+
+      get '/admin/merchant_syncs'
+
+      assert_select 'a[href$="/note1abc"]'
+    end
+
     { 'with' => 'foo', 'without' => nil }.each do |description, query|
       test "should search the syncs #{description} query" do
         FactoryBot.create(:merchant_sync, :success, payload_added_merchants: { foo: 'bar' })

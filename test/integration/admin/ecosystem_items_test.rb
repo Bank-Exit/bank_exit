@@ -18,6 +18,22 @@ module Admin
       assert_response :unprocessable_content
     end
 
+    test 'should list and edit the details of a disabled ecosystem item' do
+      @ecosystem_item.update!(enabled: false, url: 'https://example.com',
+                              picture: Rack::Test::UploadedFile.new(file_fixture('1x1.png'), 'image/png'))
+      sign_in_with_role(:super_admin)
+
+      get '/en/admin/ecosystem_items'
+
+      assert_select 'a[href="https://example.com"]'
+      assert_select '.status-error'
+      assert_select 'tbody img[alt="Picture"]'
+
+      get "/en/admin/ecosystem_items/#{@ecosystem_item.id}/edit"
+
+      assert_select 'img[alt="Picture"]'
+    end
+
     ALLOWED_ROLES.each do |role|
       test "should list the ecosystem items to a #{role}" do
         FactoryBot.create_list(:ecosystem_item, 2)

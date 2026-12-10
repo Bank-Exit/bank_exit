@@ -5,6 +5,14 @@ module Admin
     ALLOWED_ROLES = %i[super_admin admin moderator].freeze
     COMMENT_TRAITS = { 'a comment' => [], 'a flagged comment' => [:flagged] }.freeze
 
+    test 'should warn that the comments are disabled' do
+      sign_in_with_role(:admin)
+
+      with_feature(:comments, false) { get '/en/admin/comments' }
+
+      assert_select 'button[commandfor="comments_disabled_help"]'
+    end
+
     ALLOWED_ROLES.each do |role|
       test "should list the comments to a #{role}" do
         FactoryBot.create_list(:comment, 3)
