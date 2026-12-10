@@ -7,6 +7,20 @@
     }
 }
 
+/*
+ * An open modal locks the page scroll (`overflow: hidden` on `:root`), which
+ * removes the scrollbar. DaisyUI keeps its room with `scrollbar-gutter:
+ * stable`, but only once `--page-has-scroll` tells that the page scrolls, and
+ * the scroll-driven animation setting it only starts with the lock: for a few
+ * frames, the page widens and moves behind the backdrop. Running it all the
+ * time sets the variable beforehand. Unlayered, to override the daisyUI base.
+ * The shorthand resets the timeline, so it must come first.
+ */
+:root {
+    animation: set-page-has-scroll forwards;
+    animation-timeline: scroll();
+}
+
 mark {
     @apply bg-primary text-primary-content rounded-sm;
 }
