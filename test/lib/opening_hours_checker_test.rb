@@ -77,4 +77,42 @@ class OpeningHoursCheckerTest < ActiveSupport::TestCase
       assert_nil OpeningHoursChecker.open_rule_index(opening_hours, Time.zone.parse(time))
     end
   end
+
+  [
+    ['Mo-Sa 10:00-18:00; Su off', '2026-12-13 11:00', 1],
+    ['Mo-Sa 10:00-18:00; Su closed', '2026-12-13 11:00', 1],
+    ['Su off; Mo-Sa 10:00-18:00', '2026-12-13 11:00', 0],
+    # Overridden days
+    ['Mo-Su 09:00-18:00; We off', '2026-12-09 11:00', 1],
+    # Overridden additional rules
+    ['Mo-Fr 09:00-18:00, We off', '2026-12-09 10:00', 1],
+    # Closed after the hours of the day before
+    ['Sa 22:00-02:00; Su off', '2026-12-13 02:00', 1]
+  ].each do |opening_hours, time, index|
+    test "should find the closed rule #{index} of #{opening_hours.inspect} on #{time}" do
+      assert_equal index, OpeningHoursChecker.closed_rule_index(opening_hours, Time.zone.parse(time))
+    end
+  end
+
+  [
+    # Open
+    ['Mo-Sa 10:00-18:00; Su off', '2026-12-07 11:00'],
+    ['24/7', '2026-12-13 03:00'],
+    # Still open from the hours of the day before
+    ['Sa 22:00-02:00; Su off', '2026-12-13 01:00'],
+    # Not open at this time, but not explicitly closed
+    ['Mo-Sa 10:00-18:00; Su off', '2026-12-07 09:00'],
+    ['Mo-Fr 10:00-18:00', '2026-12-13 11:00'],
+    ['Mo-Fr 09:00-12:00, Sa "by appointment"', '2026-12-12 10:00'],
+    # Closed rule with additional hours on the same day
+    ['Mo-Fr 09:00-18:00, We off, We 14:00-16:00', '2026-12-09 10:00'],
+    # Unsupported or missing values
+    ['Su off; Dec off', '2026-12-13 11:00'],
+    ['', '2026-12-13 11:00'],
+    [nil, '2026-12-13 11:00']
+  ].each do |opening_hours, time|
+    test "should find no closed rule of #{opening_hours.inspect} on #{time}" do
+      assert_nil OpeningHoursChecker.closed_rule_index(opening_hours, Time.zone.parse(time))
+    end
+  end
 end

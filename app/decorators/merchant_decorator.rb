@@ -85,9 +85,15 @@ class MerchantDecorator < ProfesionalDecorator
   #
   # @return [Integer, nil] `nil` when the merchant is closed or unknown
   def open_schedule_index
-    indexes = local_times.map { OpeningHoursChecker.open_rule_index(opening_hours, it) }.uniq
+    schedule_index_in_all_time_zones(:open_rule_index)
+  end
 
-    indexes.first unless indexes.many?
+  # Finds the line of {#opening_hours_schedule} which explicitly closes the
+  # merchant today (e.g. `Su off`), like {#open_schedule_index}.
+  #
+  # @return [Integer, nil] `nil` when the merchant is open or unknown
+  def closed_schedule_index
+    schedule_index_in_all_time_zones(:closed_rule_index)
   end
 
   def osm_link
@@ -144,6 +150,14 @@ class MerchantDecorator < ProfesionalDecorator
       city,
       (formatted_country(show_flag: false) if country?)
     ].compact_blank.join(', ')
+  end
+
+  # @param checker_method [Symbol] class method of {OpeningHoursChecker}
+  # @return [Integer, nil] `nil` when the time zones give different lines
+  def schedule_index_in_all_time_zones(checker_method)
+    indexes = local_times.map { OpeningHoursChecker.public_send(checker_method, opening_hours, it) }.uniq
+
+    indexes.first unless indexes.many?
   end
 
   # @return [Array<ActiveSupport::TimeWithZone>] current time in each time

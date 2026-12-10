@@ -70,6 +70,29 @@ class MerchantDecoratorTest < ActiveSupport::TestCase
     end
   end
 
+  # Closed on sundays, in the local time of the country.
+  [
+    ['2026-12-13 12:00', 'FR'],
+    # Closed in all the time zones of the country
+    ['2026-12-13 12:00', 'ES']
+  ].each do |time, country|
+    test "should find the closed schedule in #{country.inspect} on #{time} UTC" do
+      assert_equal 1, closed_schedule_index(time, country)
+    end
+  end
+
+  [
+    ['2026-12-07 12:00', 'FR'],
+    # Sunday in some of the time zones of the country only
+    ['2026-12-14 06:00', 'US'],
+    # Unknown country
+    ['2026-12-13 12:00', nil]
+  ].each do |time, country|
+    test "should find no closed schedule in #{country.inspect} on #{time} UTC" do
+      assert_nil closed_schedule_index(time, country)
+    end
+  end
+
   {
     'without survey' => [nil, false, :unknown],
     'surveyed a year ago' => [1.year, false, :soft],
@@ -118,5 +141,11 @@ class MerchantDecoratorTest < ActiveSupport::TestCase
     travel_to Time.find_zone!('UTC').parse(utc_time)
 
     decorate(country: country, opening_hours: 'Mo-Su 09:00-18:00').open_schedule_index
+  end
+
+  def closed_schedule_index(utc_time, country)
+    travel_to Time.find_zone!('UTC').parse(utc_time)
+
+    decorate(country: country, opening_hours: 'Mo-Sa 09:00-18:00; Su off').closed_schedule_index
   end
 end

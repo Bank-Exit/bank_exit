@@ -2,12 +2,21 @@
 
 <%
   open_index = merchant.open_schedule_index
+  closed_index = merchant.closed_schedule_index
   disclaimer_id = "opening_hours_#{SecureRandom.hex(4)}"
 %>
 
 <dl class="min-w-0 text-start">
   <% merchant.opening_hours_schedule.each_with_index do |(day, hours), index| %>
-    <% open_now = index == open_index %>
+    <%
+      status =
+        case index
+        when open_index
+          "open_now"
+        when closed_index
+          "closed_now"
+        end
+    %>
 
     <%#
       The tooltip is as wide as the line, to not be cut by the map popup.
@@ -18,18 +27,17 @@
       class="
         <%= class_names(
           "flex justify-between gap-3 rounded border px-1.5 py-0.5",
-          if open_now
-            "group tooltip border-success/30 bg-success/5 text-success-strong focus-within:after:opacity-100"
-          else
-            "border-transparent"
-          end
+          "group tooltip focus-within:after:opacity-100" => status,
+          "border-success/30 bg-success/5 text-success-strong" => status == "open_now",
+          "border-error/30 bg-error/5 text-error-strong" => status == "closed_now",
+          "border-transparent" => status.nil?
         ) %>
       "
     >
       <dt class="min-w-0 wrap-anywhere">
         <%= day %>
 
-        <% if open_now %>
+        <% if status %>
           <%#
             The `before` classes extend the touch area to the whole line.
             Safari only focuses a tapped button when it has a `tabindex`.
@@ -38,7 +46,7 @@
             type="button"
             tabindex="0"
             class="cursor-help align-middle before:absolute before:inset-0"
-            aria-label="<%= t("opening_hours.open_now") %>"
+            aria-label="<%= t("opening_hours.#{status}") %>"
             aria-describedby="<%= disclaimer_id %>"
           >
             <%= lucide_icon "info", class: "size-3 opacity-70" %>
@@ -58,14 +66,14 @@
         </dd>
       <% end %>
 
-      <% if open_now %>
+      <% if status %>
         <dd
           id="<%= disclaimer_id %>"
           class="
             tooltip-content w-full p-2 text-xs group-focus-within:opacity-100
           "
         >
-          <strong><%= t("opening_hours.open_now") %></strong>
+          <strong><%= t("opening_hours.#{status}") %></strong>
           <br>
           <%= t("opening_hours.open_now_disclaimer") %>
         </dd>

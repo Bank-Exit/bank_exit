@@ -35,6 +35,17 @@ class OpeningHoursChecker
     new(opening_hours, local_time).open_rule_index
   end
 
+  # A place is closed when the rules of its day explicitly close it, e.g.
+  # `Su off`, and it is not still open from the hours of the day before.
+  #
+  # @param opening_hours [String, nil] the raw OpenStreetMap value
+  # @param local_time [Time] current time at the place
+  # @return [Integer, nil] index of the rule in the result of
+  #   {OpeningHoursParser.call}, `nil` when the place is open or unknown
+  def self.closed_rule_index(opening_hours, local_time)
+    new(opening_hours, local_time).closed_rule_index
+  end
+
   def initialize(opening_hours, local_time)
     @rules = OpeningHoursParser.call(opening_hours)
     @day = (local_time.wday - 1) % DAYS.size
@@ -50,18 +61,32 @@ class OpeningHoursChecker
       find_index((day - 1) % DAYS.size, minutes + MINUTES_PER_DAY)
   end
 
+  def closed_rule_index
+    return if open_rule_index
+    return unless rules.all? { days_of(it).any? }
+
+    indexes = day_rule_indexes(day)
+
+    indexes.first if indexes.any? && indexes.all? { rules[it].closed? }
+  end
+
   private
 
   attr_reader :rules, :day, :minutes
 
   # @param minutes [Integer] minutes since the beginning of the given day
   def find_index(day, minutes)
+    day_rule_indexes(day).find { open_at?(rules[it], minutes) }
+  end
+
+  # @return [Array<Integer>] indexes of the rules which apply on the day
+  def day_rule_indexes(day)
     indexes = rules.each_index.select { applies_on?(rules[it], day) }
     # On OpenStreetMap, the last rule of a day overrides the previous ones,
     # except the additional rules which only add hours to them.
     first = indexes.rindex { overrides?(rules[it]) } || 0
 
-    indexes[first..].find { open_at?(rules[it], minutes) }
+    indexes[first..]
   end
 
   # A closed additional rule (e.g. `We off` in "Mo-Fr 09:00-18:00, We off")

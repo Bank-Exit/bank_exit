@@ -68,6 +68,7 @@ fr:
   opening_hours:
     by_appointment: Sur rendez-vous
     closed: Fermé
+    closed_now: Fermé aujourd'hui
     open_now: Ouvert actuellement
     open_now_disclaimer: "Information indicative, calculée d'après les horaires affichés et l'heure locale du commerce. Elle peut ne pas ou ne plus correspondre à la réalité (jours fériés, congés, changement d'horaires)."
 

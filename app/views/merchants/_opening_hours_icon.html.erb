@@ -15,6 +15,11 @@
         <div class="status status-success animate-ping motion-reduce:animate-none"></div>
         <div class="status status-success"></div>
       </div>
+    <% elsif merchant.closed_schedule_index %>
+      <div
+        class="status status-error absolute -top-1 -right-1"
+        aria-hidden="true"
+      ></div>
     <% end %>
   </div>
 </div>
