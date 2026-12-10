@@ -1,0 +1,40 @@
+require 'test_helper'
+
+class MerchantBlueprintTest < ActiveSupport::TestCase
+  test 'should render the attributes of a merchant' do
+    merchant = FactoryBot.create(
+      :merchant,
+      identifier: '123456', name: 'FooBar', description: 'Lorem ipsum !', category: 'toys',
+      house_number: '1', street: 'Foobar street', postcode: '1234', city: 'Baz', country: 'FR',
+      coins: %w[bitcoin monero], last_survey_on: '2025-09-25', opening_hours: '*',
+      website: 'https://foobar.baz', email: 'foo@bar.baz', phone: '111222333',
+      contact_odysee: 'https://www.odysee.com/FooBar', contact_nostr: 'https://njump.to/npub1foobar'
+    )
+
+    expected = {
+      id: '123456',
+      name: 'FooBar',
+      description: 'Lorem ipsum !',
+      category: 'toys',
+      coins: %w[bitcoin monero],
+      ask_kyc: nil,
+      last_survey_on: '2025-09-25',
+      opening_hours: '*',
+      website: 'https://foobar.baz',
+      email: 'foo@bar.baz',
+      phone: '111222333',
+      merchant_url: Rails.application.routes.url_helpers.merchant_url(merchant),
+      address: { house_number: '1', street: 'Foobar street', postcode: '1234', city: 'Baz', country: 'FR' },
+      social_contacts: { odysee: 'https://www.odysee.com/FooBar', nostr: 'https://njump.to/npub1foobar' }
+    }
+
+    assert_equal expected, MerchantBlueprint.render_as_hash(merchant)
+  end
+
+  test 'should render the URL of the logo and of the banner' do
+    json = MerchantBlueprint.render_as_hash(FactoryBot.create(:merchant, :with_logo, :with_banner))
+
+    assert_includes json.keys, :logo_url
+    assert_includes json.keys, :banner_url
+  end
+end
