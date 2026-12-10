@@ -91,35 +91,21 @@ module ButtonsHelper
 
   def base_link_to(url, label, icon, hotkey, **options, &)
     if hotkey
-      action = if options[:alt_key]
-                 "keydown.#{hotkey}@document->hotkey#click keydown.meta+#{hotkey}@document->hotkey#click keydown.ctrl+#{hotkey}@document->hotkey#click keydown.shift+#{hotkey}@document->hotkey#click"
-               else
-                 "keydown.#{hotkey}@document->hotkey#click"
-               end
-
       options.deep_merge!(
         data: {
           controller: 'hotkey',
-          action: action
+          action: "keydown.#{hotkey}@document->hotkey#click"
         }
       )
-
     end
 
     kbd = build_hotkey_kbd(hotkey, **options.slice(:size))
-    content_for :hotkey, kbd, flush: true if kbd
 
     link_to(url, **options.slice(
       :data, :class, :id, :title, :target
     )) do
       if block_given?
-        content = capture(&)
-
-        if options[:yield_hotkey]
-          content
-        else
-          content + kbd
-        end
+        capture(&) + kbd
       else
         (icon ? lucide_icon(icon, class: 'inline-flex w-4') : '') +
           (label ? tag.span(label, class: 'truncate') : '') +
