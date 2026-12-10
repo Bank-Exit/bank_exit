@@ -202,6 +202,20 @@ class MapsTest < ActionDispatch::IntegrationTest
     assert_response :ok
   end
 
+  {
+    'a one-digit zoom' => '/map/5/123.456/654.321',
+    'a two-digit zoom' => '/map/15/123.456/654.321',
+    'a negative latitude' => '/map/17/-123.456/654.321',
+    'a negative latitude and longitude' => '/map/17/-123.456/-654.321',
+    'an integer latitude and longitude' => '/map/17/-123/-654'
+  }.each do |format, path|
+    test "should display the map at a position with #{format}" do
+      get path
+
+      assert_response :ok
+    end
+  end
+
   test 'should display the map with search options' do
     get '/en/map/6/123.45/-678.90', params: { map: { search: 'bar', category: 'fast_food', coins: %w[bitcoin monero] } }
 

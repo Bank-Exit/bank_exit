@@ -2,12 +2,24 @@ require 'test_helper'
 
 module Admin
   class ProfilesTest < ActionDispatch::IntegrationTest
-    test 'should display the profile form' do
-      sign_in_with_role(:admin)
+    AdminAccessTestHelper::ROLES.each do |role|
+      test "should display the profile form to a #{role}" do
+        sign_in_with_role(role)
 
-      get '/admin/profile/edit'
+        get '/admin/profile/edit'
 
-      assert_response :ok
+        assert_response :ok
+      end
+
+      test "should let a #{role} update its profile" do
+        user = sign_in_with_role(role)
+
+        patch '/admin/profile', params: { user: { email_address: 'newemail@demo.test', password_challenge: 'password' } }
+
+        assert_equal 'newemail@demo.test', user.reload.email_address
+        assert_redirected_to admin_root_path
+        assert_equal I18n.t('admin.profiles.update.notice'), flash[:notice]
+      end
     end
 
     test 'should explain that the current password is always required' do
@@ -20,16 +32,6 @@ module Admin
 
     test_access_restricted_to AdminAccessTestHelper::ROLES, 'display the profile form' do
       get '/admin/profile/edit'
-    end
-
-    test 'should update the profile' do
-      user = sign_in_with_role(:admin)
-
-      patch '/admin/profile', params: { user: { email_address: 'newemail@demo.test', password_challenge: 'password' } }
-
-      assert_equal 'newemail@demo.test', user.reload.email_address
-      assert_redirected_to admin_root_path
-      assert_equal I18n.t('admin.profiles.update.notice'), flash[:notice]
     end
 
     test_access_restricted_to AdminAccessTestHelper::ROLES, 'update the profile' do

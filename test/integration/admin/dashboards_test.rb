@@ -22,6 +22,20 @@ module Admin
       get '/admin/dashboard'
     end
 
+    AdminAccessTestHelper::ROLES.each do |role|
+      test "should display the dashboard at the root of the admin to a #{role}" do
+        sign_in_with_role(role)
+
+        get '/admin'
+
+        assert_response :ok
+      end
+    end
+
+    test_access_restricted_to AdminAccessTestHelper::ROLES, 'display the root of the admin' do
+      get '/admin'
+    end
+
     test 'should log out a user disabled since the login' do
       user = sign_in_with_role(:admin)
       # Skips the callbacks, as for an account disabled before they existed.

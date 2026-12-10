@@ -37,16 +37,22 @@ module AdminAccessTestHelper
   end
 
   def assert_access_denied
-    assert_redirected_to root_path
+    assert_redirected_to main_app.root_path
     assert_equal I18n.t('pundit.default'), flash[:alert]
   end
 
   def assert_access_unauthenticated
-    assert_redirected_to new_session_path
+    assert_redirected_to main_app.new_session_path
     assert_equal I18n.t('pundit.not_authenticated'), flash[:alert]
   end
 
   private
+
+  # Paths of the application, even after a request to a mounted engine, whose
+  # paths would otherwise be prefixed by its mount point.
+  def main_app
+    Rails.application.routes.url_helpers
+  end
 
   # Runs the request given to `test_access_restricted_to` in the test.
   def run_request(request)
