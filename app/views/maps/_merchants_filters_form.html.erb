@@ -251,7 +251,13 @@
                 label: t('simple_form.labels.map.with_atms_html') %>
   </fieldset>
 
-  <footer class="flex justify-end gap-2">
+  <%# Sticky: the buttons stay visible while the modal body scrolls. %>
+  <footer
+    class="
+      sticky bottom-0 z-1 flex justify-end gap-2 -mx-2 -mb-2 p-2 bg-base-100
+      border-t border-base-content/10
+    "
+  >
     <%= f.button :button,
                  type: :reset,
                  class: 'btn-error max-lg:w-1/2',
