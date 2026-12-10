@@ -151,7 +151,10 @@ class FetchMerchants < ApplicationService
       # Only load the needed columns, once per relation.
       added_features = added_merchants.pluck(:raw_feature)
       soft_deleted_features = soft_deleted_merchants.pluck(:raw_feature)
+      # A merchant is updated by the sync itself (country, computed
+      # columns): only keep the ones whose OSM feature changed.
       updated_rows = updated_merchants.pluck(:original_identifier, :raw_feature)
+                                      .reject { |id, feature| @current_features[id] == feature }
 
       if updated_rows.any?
         @merchant_sync.payload_before_updated_merchants = @current_features.values_at(*updated_rows.map(&:first)).compact

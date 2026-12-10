@@ -76,6 +76,20 @@ class FetchMerchantsTest < ActiveSupport::TestCase
     assert_equal ['node/296731584'], merchant_sync.payload_updated_merchants.pluck('id')
   end
 
+  test 'should not list a merchant updated without change on OpenStreetMap' do
+    feature = JSONToGeoJSON.call(JSON.parse(overpass_response))['features'].first
+    FactoryBot.create(:merchant, identifier: '296731584', original_identifier: 'node/296731584',
+                                 name: 'Old name', raw_feature: feature,
+                                 created_at: 2.days.ago, updated_at: 2.days.ago)
+
+    sync
+
+    merchant_sync = MerchantSync.last
+
+    assert_equal 0, merchant_sync.updated_merchants_count
+    assert_predicate merchant_sync.payload_updated_merchants, :blank?
+  end
+
   # Critical steps
 
   test 'should convert the Overpass response to GeoJSON once' do
