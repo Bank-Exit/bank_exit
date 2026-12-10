@@ -56,6 +56,6 @@ class RemovableAttachmentsTest < ActiveSupport::TestCase
   private
 
   def image
-    Rack::Test::UploadedFile.new(Rails.root.join('spec/fixtures/1x1.png'), 'image/png')
+    Rack::Test::UploadedFile.new(file_fixture('1x1.png'), 'image/png')
   end
 end

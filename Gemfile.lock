@@ -145,7 +145,6 @@ GEM
     debug (1.11.1)
       irb (~> 1.10)
       reline (>= 0.3.8)
-    diff-lcs (1.6.2)
     dotenv (3.2.0)
     dotenv-rails (3.2.0)
       dotenv (= 3.2.0)
@@ -455,23 +454,6 @@ GEM
       chunky_png (~> 1.0)
       rqrcode_core (~> 2.0)
     rqrcode_core (2.1.0)
-    rspec-core (3.13.7)
-      rspec-support (~> 3.13.0)
-    rspec-expectations (3.13.6)
-      diff-lcs (>= 1.2.0, < 2.0)
-      rspec-support (~> 3.13.0)
-    rspec-mocks (3.13.9)
-      diff-lcs (>= 1.2.0, < 2.0)
-      rspec-support (~> 3.13.0)
-    rspec-rails (8.1.0)
-      actionpack (>= 7.2)
-      activesupport (>= 7.2)
-      railties (>= 7.2)
-      rspec-core (>= 3.13.0, < 5.0.0)
-      rspec-expectations (>= 3.13.0, < 5.0.0)
-      rspec-mocks (>= 3.13.0, < 5.0.0)
-      rspec-support (>= 3.13.0, < 5.0.0)
-    rspec-support (3.13.8)
     rubocop (1.93.0)
       json (>= 2.3)
       language_server-protocol (~> 3.17.0.2)
@@ -498,9 +480,6 @@ GEM
       rack (>= 1.1)
       rubocop (>= 1.89.0, < 2.0)
       rubocop-ast (>= 1.44.0, < 2.0)
-    rubocop-rspec (3.11.0)
-      lint_roller (~> 1.1)
-      rubocop (~> 1.92)
     ruby-next-core (1.2.1)
     ruby-progressbar (1.13.0)
     ruby-vips (2.3.0)
@@ -655,11 +634,9 @@ DEPENDENCIES
   rails-i18n
   route_translator
   rqrcode
-  rspec-rails
   rubocop
   rubocop-performance
   rubocop-rails
-  rubocop-rspec
   shoulda-matchers
   simple_form
   simplecov

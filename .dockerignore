@@ -46,6 +46,6 @@
 /.dockerignore
 /Dockerfile*
 
-# Ignore RSpec files
+# Ignore test files
 coverage/
-spec/
+test/

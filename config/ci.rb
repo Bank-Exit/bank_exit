@@ -14,7 +14,7 @@ CI.run do
 
   coverage_env = ENV['COVERAGE'] ? "COVERAGE=#{ENV['COVERAGE']} " : ''
 
-  step 'Tests: RSpec', "#{coverage_env}bin/rspec"
+  step 'Tests: Minitest', "#{coverage_env}bin/rails test"
   step 'Tests: Seeds', 'RAILS_ENV=test bin/rails db:seed:replant'
 
   # Optional: set a green GitHub commit status to unblock PR merge.

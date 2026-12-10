@@ -1,7 +1,6 @@
 plugins:
   - rubocop-performance
   - rubocop-rails
-  - rubocop-rspec
 
 AllCops:
   NewCops: enable
@@ -17,10 +16,6 @@ AllCops:
 Rails/RedundantActiveRecordAllMethod:
   AllowedReceivers:
     - FAQ # false positive
-
-RSpec/VariableName:
-  AllowedPatterns:
-    - Authorization # false positive (rswag need the capitalized letter)
 
 Style/RedundantParentheses:
   Exclude:
@@ -44,14 +39,6 @@ Rails/UnknownEnv:
     - staging
     - production
 
-# Check for nested example groups.
-RSpec/NestedGroups:
-  Max: 5
-
-# Use the acronyms of `config/initializers/inflections.rb` (e.g. `FAQsHelper`).
-RSpec/SpecFilePathFormat:
-  EnforcedInflector: active_support
-
 ## Disabled cops
 
 # Check the length of lines in the source code
@@ -71,12 +58,6 @@ Rails/I18nLocaleTexts:
 
 # This cop checks for the use of methods which skip validations.
 Rails/SkipsModelValidations:
-  Enabled: false
-
-RSpec/ExampleLength:
-  Enabled: false
-
-RSpec/MultipleMemoizedHelpers:
   Enabled: false
 
 # Document classes and non-namespace modules.

@@ -88,7 +88,7 @@ jobs:
           RAILS_ENCRYPTION_DETERMINISTIC_KEY: ${{ secrets.RAILS_ENCRYPTION_DETERMINISTIC_KEY }}
           RAILS_ENCRYPTION_KEY_DERIVATION_SALT: ${{ secrets.RAILS_ENCRYPTION_KEY_DERIVATION_SALT }}
           # REDIS_URL: redis://localhost:6379/0
-        run: bin/rspec
+        run: bin/rails test
 
       - name: Keep screenshots from failed system tests
         uses: actions/upload-artifact@v4

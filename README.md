@@ -69,7 +69,6 @@ A voluntary, non-partisan collective whose aim is to offer legal, peaceful and s
 ### 🧪 Testing
 
 - [**Minitest**](https://guides.rubyonrails.org/testing.html) — Rails default testing framework, used for all the new tests (`test/`).
-- [**RSpec**](https://rspec.info/) — Historical test suite (`spec/`), progressively replaced by Minitest.
 - [**openapi_first**](https://github.com/ahx/openapi_first) — Contract tests of the API against its OpenAPI description.
 
 ### 🧹 Other Tools
@@ -189,20 +188,13 @@ Before submitting any changes, please ensure the whole CI passes:
 bin/ci
 ```
 
-It runs, as defined in [config/ci.rb](config/ci.rb): RuboCop, Herb, bundler-audit, the importmap audit, Brakeman, the Minitest and RSpec suites and the seeds.
+It runs, as defined in [config/ci.rb](config/ci.rb): RuboCop, Herb, bundler-audit, the importmap audit, Brakeman, the Minitest and the seeds.
 
 Suites can also be run on their own:
 
 ```bash
 bin/rails test
 ```
-
-```bash
-bin/rspec
-```
-
-> [!NOTE]
-> New tests are written with Minitest in `test/`. The RSpec suite in `spec/` is kept until it is migrated.
 
 ## 🤝 Contributing
 

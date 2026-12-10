@@ -8,11 +8,11 @@ FactoryBot.define do
     category { :food }
 
     trait :with_logo do
-      logo { Rack::Test::UploadedFile.new('spec/fixtures/1x1.png', 'image/png') }
+      logo { Rack::Test::UploadedFile.new(Rails.root.join('test/fixtures/files/1x1.png'), 'image/png') }
     end
 
     trait :with_banner do
-      banner { Rack::Test::UploadedFile.new('spec/fixtures/1x1.png', 'image/png') }
+      banner { Rack::Test::UploadedFile.new(Rails.root.join('test/fixtures/files/1x1.png'), 'image/png') }
     end
   end
 end

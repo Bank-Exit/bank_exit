@@ -1,4 +1,13 @@
 ENV['RAILS_ENV'] ||= 'test'
+
+# Started before the application loads, to measure all its files. The
+# `rails` profile, loaded by `.simplecov`, merges the coverage of the
+# parallel workers.
+if ENV['COVERAGE']
+  require 'simplecov'
+  SimpleCov.start { command_name 'Minitest' }
+end
+
 require_relative '../config/environment'
 require 'rails/test_help'
 

@@ -1,5 +1,6 @@
 # Geocoder results by query, stubbed for the whole suite by
-# `spec/support/geocoder.rb`. A query without stub raises an error.
+# `test/test_helpers/geocoder_test_helper.rb`. A query without stub raises an
+# error.
 #
 # Results mimic the configured lookups:
 # - IP addresses, `ipapi_com`: city, region code and upper case country code;

@@ -12,7 +12,7 @@ Thanks for your interest in contributing! This guide will help you get started a
 
 2. Make your changes, with tests.
 
-3. Run the whole CI locally (RuboCop, Herb, security audits, Minitest and RSpec suites, seeds):
+3. Run the whole CI locally (RuboCop, Herb, security audits, Minitest, seeds):
 
    ```bash
    bin/ci
@@ -39,7 +39,7 @@ Thanks for your interest in contributing! This guide will help you get started a
 - Keep PRs focused and concise: one change per commit.
 - Follow Ruby/Rails conventions (use RuboCop).
 - Write ERB views as the Herb formatter would output them, and lint them with `bundle exec herb lint`.
-- Write new tests with Minitest in `test/`. The RSpec suite in `spec/` is being migrated: do not add new specs.
+- Write new tests with Minitest in `test/`.
 - Avoid adding unnecessary dependencies: small features can live in `lib/` instead of requiring a gem.
 - JavaScript is loaded with Importmap: no bundler and no `package.json`.
 - Be respectful and constructive in all discussions.
