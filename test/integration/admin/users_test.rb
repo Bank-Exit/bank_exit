@@ -190,6 +190,19 @@ module Admin
       assert_not_includes response.body, impersonated_user.email_address
     end
 
+    test 'should not authorize a visitor as the impersonated user after an expired session' do
+      sign_in_with_role(:super_admin)
+      merchant = FactoryBot.create(:merchant)
+
+      post "/admin/users/#{FactoryBot.create(:user, role: :publisher).id}/impersonate"
+      cookies.delete('session_id')
+      # The comments are authorized for the current user, if any.
+      get "/en/merchants/#{merchant.identifier}/comments"
+
+      assert_response :ok
+      assert_nil session[:impersonated_user_id]
+    end
+
     test_access_restricted_to AdminAccessTestHelper::ROLES, 'stop impersonating a user' do
       post '/admin/users/stop_impersonating'
     end

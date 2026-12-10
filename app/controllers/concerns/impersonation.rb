@@ -36,7 +36,7 @@ module Impersonation
     return @impersonated_user if @impersonated_user
     return unless session[SESSION_KEY]
 
-    # The user logged out without stopping the impersonation.
+    # The session of the logged in user expired during the impersonation.
     unless true_user
       stop_impersonating_user
       return
