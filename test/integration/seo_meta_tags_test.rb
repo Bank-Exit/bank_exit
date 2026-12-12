@@ -111,7 +111,7 @@ class SEOMetaTagsTest < ActionDispatch::IntegrationTest
   test 'should share the articles with their own image' do
     {
       '/en/blogs/nostr-protocol' => ['blogs/nostr-protocol/logo.png', 'summary'],
-      '/en/tutorials/monero-nokyc' => ['tutorials/monero-nokyc/logo.png', 'summary'],
+      '/en/tutorials/monero-nokyc' => ['tutorials/monero-nokyc/banner.jpg', 'summary_large_image'],
       '/en/projects/flyer' => ['projects/flyer/banner.jpg', 'summary_large_image']
     }.each do |path, (image, card)|
       get path
@@ -122,9 +122,10 @@ class SEOMetaTagsTest < ActionDispatch::IntegrationTest
     end
   end
 
-  test 'should share the projects page with the collage of their banners' do
+  test 'should share the projects and tutorials pages with the collage of their banners' do
     {
-      '/en/projects' => 'projects/collage.jpg'
+      '/en/projects' => 'projects/collage.jpg',
+      '/en/tutorials' => 'tutorials/collage.jpg'
     }.each do |path, image|
       get path
 

@@ -1,13 +1,51 @@
-<article>
-  <header class="hero bg-fixed bg-banner-tutorials">
-    <div class="hero-overlay"></div>
+<% tutorials_count = @highlighted_tutorials.size + @other_tutorials.size %>
 
-    <div class="hero-content">
-      <div class="max-w-xl space-y-5">
-        <h1 class="text-3xl font-bold">
-          <%= t('.title') %>
-        </h1>
-      </div>
+<article>
+  <%# Full width, like the header of the projects page. %>
+  <header
+    class="
+      relative flex min-h-[30svh] md:min-h-[65svh] items-end overflow-hidden
+      shadow-xl print:min-h-0
+    "
+  >
+    <%= themed_image_tag "tutorials/collage.jpg",
+          alt: "",
+          width: 1600,
+          height: 800,
+          class: "absolute inset-0 size-full object-cover print:hidden" %>
+
+    <div
+      class="
+        absolute inset-0 bg-linear-to-t from-white/95 via-white/45
+        to-white/10 dark:from-black/85 dark:via-black/45 dark:to-black/10
+        print:hidden
+      "
+    ></div>
+
+    <div
+      class="
+        relative w-full max-w-5xl mx-auto px-4 pt-16 pb-6 md:pb-16 space-y-3
+        md:space-y-5 text-black dark:text-white print:text-black fade-up
+      "
+    >
+      <p class="badge badge-primary badge-lg gap-1.5">
+        <%= lucide_icon "graduation-cap", class: "size-4" %>
+        <%= tutorials_count %>
+        <%= Tutorial.model_name.human(count: tutorials_count) %>
+      </p>
+
+      <h1
+        class="
+          max-w-4xl text-3xl md:text-7xl font-black tracking-tight
+          leading-tight text-balance
+        "
+      >
+        <%= t(".title") %>
+      </h1>
+
+      <p class="max-w-3xl md:text-2xl text-black/80 dark:text-white/85 text-pretty">
+        <%= t(".description") %>
+      </p>
     </div>
   </header>
 
@@ -20,7 +58,7 @@
           <%= t('.features_tutorials_title') %>
         </h2>
 
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 content-center align-center">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
           <%= render @highlighted_tutorials %>
         </div>
       </section>
@@ -31,54 +69,77 @@
         <%= t('.other_tutorials_title') %>
       </h2>
 
-      <ul class="list bg-base-200 rounded-box">
+      <ul class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <% @other_tutorials.each do |tutorial| %>
-          <li class="list-row hover:bg-base-300 transition-colors">
-            <% if tutorial.coins.present? %>
-              <%= group_coins_list(tutorial.coins, size: 'size-12') %>
-            <% else %>
-              <div
-                class="
-                  <%= class_names(
-                  "size-12",
-                  "bg-cover",
-                  "bg-#{tutorial.banner}": tutorial.banner,
-                  "bg-banner-default": !tutorial.banner
-                  ) %>
-                "
-              ></div>
-            <% end %>
-
-            <div>
-              <h3 class="font-bold">
-                <%= link_to tutorial.title, tutorial_path(tutorial.identifier) %>
-              </h3>
-
-              <p class="opacity-70"><%= tutorial.overview %></p>
-            </div>
-
-            <div class="max-md:list-col-wrap">
-              <% if tutorial.level? %>
-                <span class="badge badge-sm <%= tutorial_class_by_level(tutorial.level) %>">
-                  <%= t(tutorial.level, scope: 'articles.wrapper') %>
-                </span>
-              <% end %>
-
-              <% if tutorial.time? %>
-                <span
-                  class="badge badge-sm badge-neutral"
-                  title="<%= tutorial.time %>'"
+          <li>
+            <%= link_to tutorial_path(tutorial.identifier),
+                  class: "
+                    group card card-side card-highlight h-full items-center
+                    gap-4 p-4
+                  " do %>
+              <% if tutorial.logo? %>
+                <figure
+                  class="
+                    size-20 sm:size-24 shrink-0 overflow-hidden rounded-box shadow
+                  "
                 >
-                  <%= distance_of_time_in_words(tutorial.time.minutes) %>
-                </span>
+                  <%= themed_image_tag tutorial.logo,
+                        alt: "",
+                        width: 512,
+                        height: 512,
+                        loading: :lazy,
+                        class: "
+                          size-full object-cover motion-safe:transition-transform
+                          motion-safe:duration-500 group-hover:scale-110
+                        " %>
+                </figure>
               <% end %>
 
-              <% if tutorial.created_at? %>
-                <span class="badge badge-sm">
-                  <%= I18n.l(tutorial.created_at) %>
-                </span>
-              <% end %>
-            </div>
+              <div class="min-w-0 flex-1 space-y-1.5">
+                <% if tutorial.level? %>
+                  <span
+                    class="
+                      badge badge-xs <%= tutorial_class_by_level(tutorial.level) %>
+                    "
+                  >
+                    <%= t(tutorial.level, scope: "articles.wrapper") %>
+                  </span>
+                <% end %>
+
+                <h3 class="font-bold leading-snug text-balance">
+                  <%= tutorial.title %>
+                </h3>
+
+                <p class="line-clamp-2 text-sm opacity-70">
+                  <%= tutorial.overview %>
+                </p>
+
+                <div
+                  class="
+                    flex flex-wrap items-center gap-x-3 gap-y-1 pt-1 text-xs
+                    opacity-70
+                  "
+                >
+                  <% if tutorial.time? %>
+                    <span class="inline-flex items-center gap-1">
+                      <%= lucide_icon "clock", class: "size-3.5" %>
+                      <%= distance_of_time_in_words(tutorial.time.minutes) %>
+                    </span>
+                  <% end %>
+
+                  <% if tutorial.created_at? %>
+                    <span class="inline-flex items-center gap-1">
+                      <%= lucide_icon "calendar", class: "size-3.5" %>
+                      <%= l(tutorial.created_at) %>
+                    </span>
+                  <% end %>
+
+                  <% if tutorial.coins.present? %>
+                    <%= group_coins_list(tutorial.coins, size: "w-5", class: "ml-auto") %>
+                  <% end %>
+                </div>
+              </div>
+            <% end %>
           </li>
         <% end %>
       </ul>

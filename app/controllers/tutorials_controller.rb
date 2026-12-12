@@ -15,6 +15,10 @@ class TutorialsController < PublicController
 
     @highlighted_tutorials, @other_tutorials =
       tutorials.partition(&:highlight?)
+
+    # Collage of the banners of the highlighted tutorials, also shown in the
+    # header.
+    set_meta_tags helpers.share_image_tags(helpers.image_url('tutorials/collage.jpg'))
   end
 
   # @route GET /fr/tutorials/:id {locale: "fr"} (tutorial_fr)

@@ -1,39 +1,64 @@
 <%# locals: (tutorial:) %>
 
-<%= link_to tutorial_path(tutorial.identifier), class: "card card-lift" do %>
-  <% if tutorial.logo? %>
-    <div class="bg-base-300 rounded-t-lg p-5">
-      <%= image_tag tutorial.logo,
-            class: 'object-cover size-32 mx-auto',
-            alt: "Logo for #{tutorial.title}",
-            loading: :lazy %>
-    </div>
-  <% end %>
+<%= link_to tutorial_path(tutorial.identifier),
+      class: "group card card-highlight h-full " \
+             "overflow-hidden" do %>
+  <figure class="relative aspect-40/21 bg-base-300">
+    <% if tutorial.illustration? %>
+      <%= themed_image_tag tutorial.illustration,
+            alt: "",
+            width: 1200,
+            height: 630,
+            loading: :lazy,
+            class: "
+              size-full object-cover motion-safe:transition-transform
+              motion-safe:duration-500 group-hover:scale-105
+            " %>
+    <% elsif tutorial.logo? %>
+      <%= themed_image_tag tutorial.logo,
+            alt: "",
+            loading: :lazy,
+            class: "size-24 object-contain" %>
+    <% end %>
 
-  <div class="card-body justify-between gap-3">
-    <div class="card-title text-center">
-      <h3><%= tutorial.title %></h3>
-    </div>
+    <% if tutorial.level %>
+      <span
+        class="
+          badge badge-sm absolute top-3 left-3 shadow
+          <%= tutorial_class_by_level(tutorial.level) %>
+        "
+      >
+        <%= t(tutorial.level, scope: "articles.wrapper") %>
+      </span>
+    <% end %>
+  </figure>
 
-    <div class="flex flex-col items-center gap-2">
-      <p class="badge badge-sm <%= tutorial_class_by_level(tutorial.level) %>">
-        <%= t(tutorial.level, scope: 'articles.wrapper') %>
-      </p>
+  <div class="card-body gap-3">
+    <h3 class="card-title text-lg leading-snug text-balance">
+      <%= tutorial.title %>
+    </h3>
 
-      <% if tutorial.time? %>
-        <p class="badge badge-sm badge-neutral" title="<%= tutorial.time %>">
-          <%= distance_of_time_in_words(tutorial.time.minutes) %>
-        </p>
-      <% end %>
+    <p class="line-clamp-2 opacity-80"><%= tutorial.overview %></p>
 
-      <% if tutorial.created_at %>
-        <p class="badge badge-sm">
-          <%= l(tutorial.created_at) %>
-        </p>
-      <% end %>
+    <div class="flex items-center justify-between gap-3 pt-2 text-sm">
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-1 opacity-80">
+        <% if tutorial.time? %>
+          <span class="inline-flex items-center gap-1">
+            <%= lucide_icon "clock", class: "size-4" %>
+            <%= distance_of_time_in_words(tutorial.time.minutes) %>
+          </span>
+        <% end %>
+
+        <% if tutorial.created_at %>
+          <span class="inline-flex items-center gap-1">
+            <%= lucide_icon "calendar", class: "size-4" %>
+            <%= l(tutorial.created_at) %>
+          </span>
+        <% end %>
+      </div>
 
       <% if tutorial.coins.present? %>
-        <%= group_coins_list(tutorial.coins, size: 'w-8') %>
+        <%= group_coins_list(tutorial.coins, size: "w-7", class: "shrink-0") %>
       <% end %>
     </div>
   </div>

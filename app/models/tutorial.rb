@@ -1,7 +1,5 @@
 class Tutorial < Article
-  attribute :coins, array: true, default: -> { [] }
+  include Illustrated
 
-  def logo
-    "tutorials/#{identifier}/logo.png"
-  end
+  attribute :coins, array: true, default: -> { [] }
 end
