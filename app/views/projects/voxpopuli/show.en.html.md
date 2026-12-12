@@ -7,7 +7,9 @@ This is the purpose of [VoxPopuli](https://vote.libre-market.com): to provide a 
 
 {{toc}}
 
+<% if @record.cover? %>
 [![VoxPopuli illustration](<%= image_path(@record.cover) %>)](https://vote.libre-market.com)
+<% end %>
 
 ## Why a voting tool?
 

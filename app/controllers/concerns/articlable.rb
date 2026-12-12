@@ -28,11 +28,11 @@ module Articlable
     @previous_article, @next_article = article.object.class.neighbors(article)
   end
 
-  # Projects have a wide cover, the other articles a square logo.
+  # Large card for a wide illustration, small one for a square logo.
   def add_article_image(article)
-    card = article.object.is_a?(Project) ? 'summary_large_image' : 'summary'
+    card = article.illustration? ? 'summary_large_image' : 'summary'
 
-    set_meta_tags helpers.share_image_tags(helpers.image_url(article.logo), card: card)
+    set_meta_tags helpers.share_image_tags(helpers.image_url(article.share_image), card: card)
   end
 
   # An article which is not translated displays the content of the default

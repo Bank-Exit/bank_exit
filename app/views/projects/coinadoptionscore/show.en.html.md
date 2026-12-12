@@ -7,7 +7,9 @@ The [CoinAdoptionScore](https://coinadoptionscore.com) project provides an indic
 
 {{toc}}
 
+<% if @record.cover? %>
 [![CoinAdoptionScore illustration](<%= image_path(@record.cover) %>)](https://coinadoptionscore.com)
+<% end %>
 
 ## Why measure real adoption?
 

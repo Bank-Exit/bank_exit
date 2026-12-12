@@ -12,7 +12,9 @@ How can you introduce cryptocurrencies to someone who does not use them yet? How
 
 The [digital cheque](https://monero-map.org/cheque) project provides a practical answer to these questions by using a format everyone understands: a paper document containing a digital value that can be claimed by its recipient.
 
+<% if @record.cover? %>
 [![Cheque illustration](<%= image_path(@record.cover) %>)](https://monero-map.org/cheque)
+<% end %>
 
 ## Why create a cryptocurrency cheque?
 

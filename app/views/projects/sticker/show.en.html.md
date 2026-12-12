@@ -9,7 +9,9 @@ The goal is to enable direct exchanges between contributors and recipients, with
 
 {{toc}}
 
+<% if @record.cover? %>
 [![CryptoBox illustration](<%= image_path(@record.cover) %>)](https://monero-map.org/crypto_box)
+<% end %>
 
 ## What is CryptoBox?
 

@@ -7,7 +7,9 @@ Vous souhaitez acheter des produits locaux, soutenir des producteurs indépendan
 
 {{toc}}
 
+<% if @record.cover? %>
 [![Illustration de L'Épicerie Libre](<%= image_path(@record.cover) %>)](https://libre-market.com/m/epicerie)
+<% end %>
 
 ## Que peut-on acheter ?
 

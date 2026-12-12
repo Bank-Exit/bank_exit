@@ -9,7 +9,9 @@ L'objectif est de permettre des échanges directs entre contributeurs et bénéf
 
 {{toc}}
 
+<% if @record.cover? %>
 [![Illustration CryptoBox](<%= image_path(@record.cover) %>)](https://monero-map.org/crypto_box)
+<% end %>
 
 ## Qu'est-ce que CryptoBox ?
 

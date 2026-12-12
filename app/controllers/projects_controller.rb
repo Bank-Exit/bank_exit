@@ -11,6 +11,9 @@ class ProjectsController < PublicController
   # @route GET /projects
   def index
     @projects = Project.all(decorate: true)
+
+    # Collage of the project banners, also shown in the header.
+    set_meta_tags helpers.share_image_tags(helpers.image_url('projects/collage.jpg'))
   end
 
   # @route GET /fr/projects/:id {locale: "fr"} (project_fr)

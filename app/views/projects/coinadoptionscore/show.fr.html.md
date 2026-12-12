@@ -7,7 +7,9 @@ Le projet [CoinAdoptionScore](https://coinadoptionscore.com) propose un indicate
 
 {{toc}}
 
+<% if @record.cover? %>
 [![Illustration CoinAdoptionScore](<%= image_path(@record.cover) %>)](https://coinadoptionscore.com)
+<% end %>
 
 ## Pourquoi mesurer l'adoption réelle ?
 

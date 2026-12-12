@@ -1,7 +1,9 @@
 > [!IMPORTANT]
 > **[LibreMonero](https://libremonero.com/)** is a service specializing in Monero (XMR) payment detection, designed to help merchants, developers, and content creators easily accept this cryptocurrency.
 
+<% if @record.cover? %>
 [![LibreMonero illustration](<%= image_path(@record.cover) %>)](https://libremonero.com)
+<% end %>
 
 By leveraging view-only wallets and subaddress technology, LibreMonero makes it possible to identify incoming payments individually, without having to share private keys or entrust funds to a third party.
 

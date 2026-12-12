@@ -1,22 +1,56 @@
-<article>
-  <header class="hero bg-fixed bg-banner-projects">
-    <div class="hero-overlay"></div>
+<article class="pb-16">
+  <%# Full width, unlike the framed banner of the article pages. %>
+  <header
+    class="
+      relative flex min-h-[30svh] md:min-h-[65svh] items-end overflow-hidden shadow-xl
+      print:min-h-0
+    "
+  >
+    <%= themed_image_tag "projects/collage.jpg",
+          alt: "",
+          width: 1600,
+          height: 800,
+          class: "absolute inset-0 size-full object-cover print:hidden" %>
 
-    <div class="hero-content">
-      <div class="max-w-xl space-y-5">
-        <h1 class="text-3xl font-bold">
-          <%= t(".title") %>
-        </h1>
+    <div
+      class="
+        absolute inset-0 bg-linear-to-t from-white/95 via-white/45
+        to-white/10 dark:from-black/85 dark:via-black/45 dark:to-black/10
+        print:hidden
+      "
+    ></div>
 
-        <p><%= t(".headline") %></p>
-      </div>
+    <div
+      class="
+        relative w-full max-w-6xl mx-auto px-4 pt-16 pb-6 md:pb-16 space-y-3
+        md:space-y-5 text-black dark:text-white print:text-black fade-up
+      "
+    >
+      <p class="badge badge-primary badge-lg gap-1.5">
+        <%= lucide_icon "sparkles", class: "size-4" %>
+        <%= @projects.size %>
+        <%= Project.model_name.human(count: @projects.size) %>
+      </p>
+
+      <h1
+        class="
+          max-w-4xl text-3xl md:text-7xl font-black tracking-tight
+          leading-tight text-balance
+        "
+      >
+        <%= t(".title") %>
+      </h1>
+
+      <p class="max-w-3xl md:text-2xl text-black/80 dark:text-white/85 text-pretty">
+        <%= t(".headline") %>
+      </p>
     </div>
   </header>
 
-  <div class="article-body max-w-5xl">
-    <%= render 'application/breadcrumb' %>
+  <div class="max-w-6xl mx-auto px-4 pt-4 space-y-8">
+    <%= render "application/breadcrumb", size: "text-sm" %>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       <%= render @projects %>
     </div>
   </div>

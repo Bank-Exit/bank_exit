@@ -7,7 +7,9 @@ C'est l'objectif de [VoxPopuli](https://vote.libre-market.com) : proposer un esp
 
 {{toc}}
 
+<% if @record.cover? %>
 [![Mapa imagen](<%= image_path(@record.cover) %>)](https://vote.libre-market.com)
+<% end %>
 
 ## Pourquoi un outil de vote ?
 

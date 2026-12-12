@@ -7,7 +7,9 @@ Would you like to buy local products, support independent producers, or use your
 
 {{toc}}
 
+<% if @record.cover? %>
 [![Freedom Grocers illustration](<%= image_path(@record.cover) %>)](https://libre-market.com/m/epicerie)
+<% end %>
 
 ## What can you buy?
 

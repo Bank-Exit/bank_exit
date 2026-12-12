@@ -1,27 +1,19 @@
 class Project < Article
-  attribute :image, :string
+  include Illustrated
 
-  def banner
-    super || 'banner-projects'
-  end
+  attribute :image, :string
 
   def cover?
     Rails.root.join("app/assets/images/#{cover}").exist?
   end
 
   def cover
-    extension = 'jpg'
-    extension = 'png' if crypto_box? || libre_monero?
-
-    "projects/#{identifier}/cover.#{extension}"
+    "projects/#{identifier}/cover.jpg"
   end
 
-  def logo?
-    cover?
-  end
-
-  def logo
-    cover
+  # The cover replaces the banner of a project which has none yet.
+  def share_image
+    illustration? ? illustration : cover
   end
 
   private

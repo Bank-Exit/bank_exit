@@ -112,12 +112,23 @@ class SEOMetaTagsTest < ActionDispatch::IntegrationTest
     {
       '/en/blogs/nostr-protocol' => ['blogs/nostr-protocol/logo.png', 'summary'],
       '/en/tutorials/monero-nokyc' => ['tutorials/monero-nokyc/logo.png', 'summary'],
-      '/en/projects/flyer' => ['projects/flyer/cover.jpg', 'summary_large_image']
+      '/en/projects/flyer' => ['projects/flyer/banner.jpg', 'summary_large_image']
     }.each do |path, (image, card)|
       get path
 
       assert_share_image ActionController::Base.helpers.image_path(image), card: card
       assert_select 'meta[property="og:type"][content="article"]'
+      assert_select 'meta[property="og:image:width"]', count: 0
+    end
+  end
+
+  test 'should share the projects page with the collage of their banners' do
+    {
+      '/en/projects' => 'projects/collage.jpg'
+    }.each do |path, image|
+      get path
+
+      assert_share_image ActionController::Base.helpers.image_path(image), card: 'summary_large_image'
       assert_select 'meta[property="og:image:width"]', count: 0
     end
   end

@@ -24,8 +24,8 @@
     </div>
     <% projects.each do |project| %>
       <%= link_to project_path(project, q: query), class: list_item_class, data: { turbo_frame: :_top } do %>
-        <% if project.cover? %>
-          <%= image_tag project.cover, alt: project.title, class: "object-cover w-10 h-10" %>
+        <% if project.logo? %>
+          <%= themed_image_tag project.logo, alt: project.title, class: "object-cover w-10 h-10" %>
         <% end %>
 
         <div>
@@ -56,7 +56,7 @@
     <% tutorials.each do |tutorial| %>
       <%= link_to tutorial_path(tutorial, q: query), class: list_item_class, data: { turbo_frame: :_top } do %>
         <% if tutorial.logo? %>
-          <%= image_tag tutorial.logo, alt: tutorial.title, class: "object-cover w-10 h-10" %>
+          <%= themed_image_tag tutorial.logo, alt: tutorial.title, class: "object-cover w-10 h-10" %>
         <% end %>
 
         <div>
@@ -93,7 +93,7 @@
     <% blogs.each do |blog| %>
       <%= link_to blog_path(blog, q: query), class: list_item_class, data: { turbo_frame: :_top } do %>
         <% if blog.logo? %>
-          <%= image_tag blog.logo, alt: blog.title, class: "object-cover w-10 h-10" %>
+          <%= themed_image_tag blog.logo, alt: blog.title, class: "object-cover w-10 h-10" %>
         <% end %>
 
         <div>

@@ -12,7 +12,9 @@ Comment offrir des cryptomonnaies à quelqu'un qui ne les utilise pas encore ? C
 
 Le projet de [chèque numérique](https://monero-map.org/cheque) apporte une réponse concrète à ces questions en utilisant un format que tout le monde connaît : un document papier contenant une valeur numérique récupérable par son bénéficiaire.
 
+<% if @record.cover? %>
 [![Illustration du chèque](<%= image_path(@record.cover) %>)](https://monero-map.org/cheque)
+<% end %>
 
 ## Pourquoi créer un chèque en cryptomonnaie ?
 

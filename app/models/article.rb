@@ -36,6 +36,16 @@ class Article < StaticContent
     Rails.root.join("app/assets/images/#{logo}").exist?
   end
 
+  # Image shared on the social networks (Open Graph and X).
+  def share_image
+    logo
+  end
+
+  # Wide image shown behind the title of the page, instead of the banner.
+  def illustration?
+    false
+  end
+
   def video?
     video_figure.present?
   end
