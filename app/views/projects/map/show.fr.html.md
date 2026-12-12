@@ -9,7 +9,7 @@ Vous cherchez un restaurant, un artisan, un thérapeute, un hébergement ou un c
 
 {{toc}}
 
-[![La carte](<%= image_path(@record.cover) %>)](<%= maps_path %>)
+[![La carte](/pwa/screenshot-wide-fr.jpg)](<%= maps_path %>)
 
 ## Que permet la carte ?
 

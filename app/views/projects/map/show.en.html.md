@@ -9,7 +9,7 @@ The Collective's [merchant map](<%= maps_path %>) was created to connect cryptoc
 
 {{toc}}
 
-[![Map illustration](<%= image_path(@record.cover) %>)](<%= maps_path %>)
+[![The map](/pwa/screenshot-wide-en.jpg)](<%= maps_path %>)
 
 ## What can you do with the map?
 

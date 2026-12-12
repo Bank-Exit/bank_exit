@@ -9,7 +9,7 @@ El [mapa](<%= maps_path %>) del Colectivo ha sido creado para conectar a los usu
 
 {{toc}}
 
-[![Mapa imagen](<%= image_path(@record.cover) %>)](<%= maps_path %>)
+[![El mapa](/pwa/screenshot-wide-es.jpg)](<%= maps_path %>)
 
 ## ¿Qué ofrece el mapa?
 
