@@ -1,6 +1,8 @@
 .bg-banner-default {
     background-image: url("/banners/banner-default.jpg");
 }
+
+/* Hero of the home page, picked at random by `random_bg_hero_banner`. */
 .bg-banner-1 {
     background-image: url("/banners/home/1.jpg");
 }
@@ -15,10 +17,6 @@
 }
 .bg-banner-5 {
     background-image: url("/banners/home/5.jpg");
-}
-
-.bg-banner-brittany {
-    background-image: url("/banners/banner-brittany.jpeg");
 }
 
 .bg-banner-open-source {
@@ -37,10 +35,6 @@
     background-image: url("/banners/banner-local-groups.jpg");
 }
 
-.bg-banner-accountings {
-    background-image: url("/banners/banner-accountings.jpg");
-}
-
 .bg-banner-farmer {
     background-image: url("/banners/banner-btc-monero-farmer.jpeg");
 }
@@ -53,45 +47,12 @@
     background-image: url("/banners/banner-media.jpg");
 }
 
-.bg-banner-tutorials {
-    background-image: url("/banners/banner-tutorials.jpg");
-}
-
-.bg-banner-cbdc {
-    background-image: url("/banners/banner-cbdc.jpg");
-}
-
-.bg-banner-messaging {
-    background-image: url("/banners/articles/banner-messaging.jpg");
-}
-
-.bg-banner-social-network {
-    background-image: url("/banners/articles/banner-social-network.jpg");
-}
-
 .bg-banner-library {
     background-image: url("/banners/articles/banner-library.jpg");
 }
 
-.bg-banner-blockchain {
-    background-image: url("/banners/articles/banner-blockchain.jpg");
-}
-
 .bg-banner-directories {
     background-image: url("/banners/banner-directories.jpg");
-}
-
-.bg-banner-assembly {
-    background-image: url("/banners/banner-assembly.jpg");
-}
-
-.bg-banner-hacker {
-    background-image: url("/banners/banner-hacker.jpg");
-}
-
-.bg-banner-offline {
-    background-position: top;
-    background-image: url("/banners/banner-offline.jpg");
 }
 
 .bg-banner-ecosystem {
