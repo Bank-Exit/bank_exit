@@ -95,7 +95,6 @@ class SEOMetaTagsTest < ActionDispatch::IntegrationTest
       [
         "/#{locale}",
         public_send("faq_#{locale}_path"),
-        public_send("blog_#{locale}_path", 'france-debt'),
         public_send("merchant_#{locale}_path", merchant),
         public_send("directory_#{locale}_path", directory)
       ].each do |path|
@@ -110,7 +109,7 @@ class SEOMetaTagsTest < ActionDispatch::IntegrationTest
 
   test 'should share the articles with their own image' do
     {
-      '/en/blogs/nostr-protocol' => ['blogs/nostr-protocol/logo.png', 'summary'],
+      '/en/blogs/nostr-protocol' => ['blogs/nostr-protocol/banner.jpg', 'summary_large_image'],
       '/en/tutorials/monero-nokyc' => ['tutorials/monero-nokyc/banner.jpg', 'summary_large_image'],
       '/en/projects/flyer' => ['projects/flyer/banner.jpg', 'summary_large_image']
     }.each do |path, (image, card)|
@@ -122,8 +121,9 @@ class SEOMetaTagsTest < ActionDispatch::IntegrationTest
     end
   end
 
-  test 'should share the projects and tutorials pages with the collage of their banners' do
+  test 'should share the blog, projects and tutorials pages with the collage of their banners' do
     {
+      '/en/blogs' => 'blogs/collage.jpg',
       '/en/projects' => 'projects/collage.jpg',
       '/en/tutorials' => 'tutorials/collage.jpg'
     }.each do |path, image|

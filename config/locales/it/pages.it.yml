@@ -78,6 +78,10 @@ it:
   blogs:
     index:
       title: Blog
+      headline: Notizie, eventi e analisi del Collettivo sull'uscita dalle banche, le criptovalute sovrane e la privacy.
+      posts_count:
+        one: "%{count} articolo"
+        other: "%{count} articoli"
     show:
       subject: "[Collettivo Bank-Exit] Blog %{title}"
       body: "Scopri questo articolo sul blog del Collettivo Bank-Exit: %{link}"

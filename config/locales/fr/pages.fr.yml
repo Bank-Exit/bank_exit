@@ -79,6 +79,10 @@ fr:
   blogs:
     index:
       title: Le blog
+      headline: Actualités, événements et analyses du Collectif sur la débancarisation, les cryptomonnaies souveraines et la vie privée.
+      posts_count:
+        one: "%{count} article"
+        other: "%{count} articles"
     show:
       subject: "[Sortie de Banque] Blog %{title}"
       body: "Viens découvrir cet article de blog sur le site du Collectif Sortie de Banque: %{link}"

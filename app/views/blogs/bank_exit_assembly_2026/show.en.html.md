@@ -7,7 +7,7 @@ After a first edition that gave rise to many discussions, encounters, and initia
 > 💻 Online participation available  
 > 🔗 [https://libre-market.com/asdb](https://libre-market.com/asdb)
 
-[![Presentation visual for Bank-Exit Assembly #2](<%= image_path(@record.logo) %>)](https://libre-market.com/asdb)
+[![Presentation visual for Bank-Exit Assembly #2](<%= image_path("blogs/bank-exit-assembly-2026/logo.png") %>)](https://libre-market.com/asdb)
 
 ## Two days to meet, exchange, and build together
 

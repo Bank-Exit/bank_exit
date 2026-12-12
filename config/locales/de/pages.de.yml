@@ -78,6 +78,10 @@ de:
   blogs:
     index:
       title: Blog
+      headline: Neuigkeiten, Veranstaltungen und Analysen des Kollektivs zum Bankausstieg, zu souveränen Kryptowährungen und zur Privatsphäre.
+      posts_count:
+        one: "%{count} Beitrag"
+        other: "%{count} Beiträge"
     show:
       subject: "[Bank-Exit] Blog %{title}"
       body: "Entdecke diesen Blogartikel auf der Bank-Exit Kollektiv-Webseite: %{link}"

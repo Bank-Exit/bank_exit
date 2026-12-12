@@ -78,6 +78,10 @@ en:
   blogs:
     index:
       title: Blog
+      headline: News, events and analyses from the Collective on leaving the banks, sovereign cryptocurrencies and privacy.
+      posts_count:
+        one: "%{count} post"
+        other: "%{count} posts"
     show:
       subject: "[Bank-Exit] Blog %{title}"
       body: "Discover this blog article on the Bank-Exit collective webpage: %{link}"

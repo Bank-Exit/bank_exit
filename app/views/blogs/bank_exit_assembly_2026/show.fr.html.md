@@ -7,7 +7,7 @@ Après une première édition qui a permis de faire émerger de nombreuses discu
 > 💻 Participation possible en visio  
 > 🔗 [https://libre-market.com/asdb](https://libre-market.com/asdb)
 
-[![Visuel de présentation de l'Assemblée Sortie de Banque #2](<%= image_path(@record.logo) %>)](https://libre-market.com/asdb)
+[![Visuel de présentation de l'Assemblée Sortie de Banque #2](<%= image_path("blogs/bank-exit-assembly-2026/logo.png") %>)](https://libre-market.com/asdb)
 
 ## Deux jours pour se retrouver, échanger et construire
 

@@ -78,6 +78,10 @@ es:
   blogs:
     index:
       title: El blog
+      headline: Noticias, eventos y análisis del Colectivo sobre la salida de los bancos, las criptomonedas soberanas y la privacidad.
+      posts_count:
+        one: "%{count} artículo"
+        other: "%{count} artículos"
     show:
       subject: "[Bank-Exit] Blog %{title}"
       body: "Consulte este artículo de blog en el sitio web del colectivo Bank-Exit: %{link}"

@@ -1,0 +1,35 @@
+<%# locals: (blog:) %>
+
+<%= link_to blog_path(blog.identifier),
+      class: "group card card-highlight h-full overflow-hidden" do %>
+  <figure class="relative aspect-40/21 bg-base-300">
+    <% if blog.illustration? %>
+      <%= themed_image_tag blog.illustration,
+            alt: "",
+            width: 1200,
+            height: 630,
+            loading: :lazy,
+            class: "
+              size-full object-cover motion-safe:transition-transform
+              motion-safe:duration-500 group-hover:scale-105
+            " %>
+    <% end %>
+  </figure>
+
+  <div class="card-body gap-3">
+    <h3 class="card-title text-lg leading-snug text-balance">
+      <%= blog.title %>
+    </h3>
+
+    <% if blog.overview.present? %>
+      <p class="line-clamp-2 opacity-80"><%= blog.overview %></p>
+    <% end %>
+
+    <% if blog.created_at %>
+      <p class="inline-flex items-center gap-1 pt-2 text-sm opacity-80">
+        <%= lucide_icon "calendar", class: "size-4" %>
+        <%= l(blog.created_at) %>
+      </p>
+    <% end %>
+  </div>
+<% end %>
