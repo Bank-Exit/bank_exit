@@ -40,23 +40,38 @@
 }
 
 /*
- * Card raising on hover and on keyboard focus, used on merchants,
- * projects and tutorials lists. The primary background already shows the
- * focus, without the daisyUI `card` ring. It is removed in every state: the
- * transparent ring at rest would fade from the text color on focus change.
+ * Card raising on hover and on keyboard focus, used on merchants, projects
+ * and tutorials lists.
+ *
+ * An element has only one `transition-property`: `card-lift` and
+ * `card-highlight` each add the properties of the other one through a
+ * variable, so that both transitions run whichever utility wins in the
+ * stylesheet.
  */
 @utility card-lift {
-    @apply bg-base-200 shadow-sm outline-none transition-[color,background-color,translate];
-
-    &:hover,
-    &:focus-visible {
-        @apply bg-primary text-primary-content;
-    }
+    @apply shadow-sm transition-[var(--card-highlight-transition,translate),translate];
+    --card-lift-transition: translate;
 
     @variant motion-safe {
         &:hover,
         &:focus-visible {
             @apply -translate-y-2;
         }
+    }
+}
+
+/*
+ * Card colors, primary on hover and on keyboard focus. The primary background
+ * already shows the focus, without the daisyUI `card` ring. It is removed in
+ * every state: the transparent ring at rest would fade from the text color on
+ * focus change.
+ */
+@utility card-highlight {
+    @apply bg-base-200 outline-none transition-[color,background-color,var(--card-lift-transition,color)];
+    --card-highlight-transition: color, background-color;
+
+    &:hover,
+    &:focus-visible {
+        @apply bg-primary text-primary-content;
     }
 }
