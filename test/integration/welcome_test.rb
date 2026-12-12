@@ -63,7 +63,10 @@ class WelcomeTest < ActionDispatch::IntegrationTest
   test 'should name the map preview link' do
     get '/en'
 
-    assert_equal 'Access the map', css_select('#main_menu img[src*="projects/map/cover"]').first['alt']
+    preview = css_select('#main_menu a:has(img[src*="projects/map/banner"])').first
+
+    assert_equal 'Access the map', preview.text.squish
+    assert_equal [''], preview.css('img').pluck('alt').uniq
   end
 
   test 'should name the links of the floating menu' do

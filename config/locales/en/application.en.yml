@@ -19,8 +19,11 @@ en:
       faq: Frequently Asked Questions (FAQ)
       contact: Contact
       pros: Pros
-      freedom_grocers: Freedom Grocers
       access_map: Access the map
+      map_description: Merchants accepting cryptocurrencies near you.
+      directories_description: Online services and actors accepting cryptocurrencies.
+      by_coin: By coin
+      by_country: By country
       skip_to_content: Skip to content
       main_navigation: Main navigation
       menu: Menu

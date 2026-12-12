@@ -19,8 +19,11 @@ it:
       faq: Domande Frequenti (FAQ)
       contact: Contatto
       pros: Professionisti
-      freedom_grocers: Alimentari Libero
       access_map: Accedere alla mappa
+      map_description: I commercianti che accettano criptovalute vicino a te.
+      directories_description: I servizi e gli attori online che accettano criptovalute.
+      by_coin: Per moneta
+      by_country: Per paese
       skip_to_content: Vai al contenuto
       main_navigation: Navigazione principale
       menu: Menu

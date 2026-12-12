@@ -1,25 +1,37 @@
 <%# locals: (show_current_label: true, show_label: true, open_upwards: false) %>
 
-<div class="flex items-center gap-1">
+<div>
   <button
     aria-label="<%= t('.label', language: Rails.configuration.i18n_human_languages[I18n.locale]) %>"
-    class="btn btn-ghost btn-circle"
+    class="btn btn-ghost h-10 gap-1.5 rounded-full px-2.5 sm:px-3"
     popovertarget="popover-language"
     style="anchor-name:--anchor-language"
     data-controller="hotkey"
     data-action="keydown.l@document->hotkey#click"
+    aria-keyshortcuts="L"
   >
-    <span class="text-lg"><%= emoji_by_locale(I18n.locale) %></span>
+    <span class="text-lg leading-none"><%= emoji_by_locale(I18n.locale) %></span>
 
-    <% if show_current_label %>
-      <span class="mx-1">
-        <%= Rails.configuration.i18n_human_languages[locale] %>
-      </span>
-    <% end %>
+    <span class="text-xs font-semibold max-sm:hidden">
+      <% if show_current_label %>
+        <%= Rails.configuration.i18n_human_languages[I18n.locale] %>
+      <% else %>
+        <%= I18n.locale.upcase %>
+      <% end %>
+    </span>
+
+    <%= lucide_icon "chevron-down", class: "size-3.5 opacity-60" %>
+    <span class="shortcut-hint-group max-xl:hidden!"><%= hotkey_label("l", size: "xs") %></span>
   </button>
 
   <ul
-    class="<%= class_names('dropdown menu w-52 rounded-box bg-base-100 shadow-sm', 'dropdown-top': open_upwards) %>"
+    class="
+      <%= class_names(
+      'dropdown menu w-56 gap-0.5 rounded-box bg-base-100 p-2 shadow-lg',
+      'border border-base-300',
+      'dropdown-top': open_upwards
+      ) %>
+    "
     popover
     id="popover-language"
     style="position-anchor:--anchor-language"
@@ -32,22 +44,23 @@
                       locale: locale.to_s,
                       params: request.query_parameters
                     ),
+                    class: "flex items-center gap-3",
                     role: :menuitem,
                     hreflang: locale.to_s,
                     rel: 'alternate' do %>
-          <span>
-            <%= emoji_by_locale(locale) %>
+          <span class="text-lg leading-none"><%= emoji_by_locale(locale) %></span>
 
-            <% if show_label %>
-              <span class="ml-1">
-                <%= Rails.configuration.i18n_human_languages[locale] %>
-              </span>
-            <% end %>
+          <% if show_label %>
+            <span class="flex-1">
+              <%= Rails.configuration.i18n_human_languages[locale] %>
+            </span>
+          <% end %>
+
+          <span class="text-xs font-semibold opacity-50">
+            <%= locale.upcase %>
           </span>
         <% end %>
       </li>
     <% end %>
   </ul>
-
-  <%= hotkey_label('l', size: 'xs') %>
 </div>

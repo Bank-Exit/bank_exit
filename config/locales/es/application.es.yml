@@ -19,8 +19,11 @@ es:
       faq: Preguntas más frecuentes (FAQ)
       contact: Contacto
       pros: Pros
-      freedom_grocers: La Tienda Libre
       access_map: Acceder al mapa
+      map_description: Los comercios que aceptan criptomonedas cerca de ti.
+      directories_description: Los servicios y actores en línea que aceptan criptomonedas.
+      by_coin: Por moneda
+      by_country: Por país
       skip_to_content: Ir al contenido
       main_navigation: Navegación principal
       menu: Menú

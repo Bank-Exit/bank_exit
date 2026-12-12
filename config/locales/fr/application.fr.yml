@@ -19,8 +19,11 @@ fr:
       faq: Foire Aux Questions (FAQ)
       contact: Contact
       pros: Pros
-      freedom_grocers: L'épicerie Libre
       access_map: Accéder à la carte
+      map_description: Les commerçants qui acceptent les cryptomonnaies près de chez vous.
+      directories_description: Les services et acteurs en ligne qui acceptent les cryptomonnaies.
+      by_coin: Par coin
+      by_country: Par pays
       skip_to_content: Aller au contenu
       main_navigation: Navigation principale
       menu: Menu

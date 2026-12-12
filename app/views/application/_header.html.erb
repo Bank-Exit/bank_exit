@@ -1,7 +1,6 @@
 <%# locals: (projects:, tutorials:) %>
 
-<% grocery = projects.find(&:grocery?)
-highlighted_tutorials = tutorials.select(&:highlight?)
+<% highlighted_tutorials = tutorials.select(&:highlight?)
 bitcoin_tutorial = tutorials.find(&:bitcoin_nokyc?)
 business_guide_tutorial = tutorials.find(&:cryptopayment_for_business?)
 accounting_tutorial = tutorials.find(&:accounting?)
@@ -14,7 +13,7 @@ active_merchants = active_map || active_directories
 active_guides = controller_name.in?(%w[blogs tutorials ecosystems]) && params[:id] != 'flyer'
 active_about = controller_name.in?(%w[local_groups collectives media])
 
-megamenu_popover_class = "flex max-lg:flex-col lg:items-center gap-6 lg:py-3"
+megamenu_popover_class = "flex max-lg:flex-col lg:items-stretch gap-6 lg:gap-8 max-lg:px-4 max-lg:pb-4 lg:p-4"
 root_menu_active_class = "lg:bg-base-300 lg:rounded-md"
 
 background_header = "bg-base-100/90 shadow-sm backdrop-blur" %>
@@ -24,6 +23,7 @@ background_header = "bg-base-100/90 shadow-sm backdrop-blur" %>
   Turbo is disabled so that the browser follows the anchor and moves the
   focus, instead of visiting the page again.
 %>
+
 <a
   class="
     btn btn-primary fixed top-2 left-2 z-100 -translate-y-[200%] focus:translate-y-0
@@ -39,37 +39,58 @@ background_header = "bg-base-100/90 shadow-sm backdrop-blur" %>
   class="
     <%= class_names(
     "fixed inset-x-0 z-50 print:hidden transition-colors duration-300",
-    background_header => !current_page?(root_path)
+    background_header => !current_page?(root_path),
+    # Transparent over the hero of the home page until scrolled: the gradient
+    # keeps the search, the languages and the shortcut hints readable.
+    "bg-linear-to-b from-base-100/90 via-base-100/50 to-transparent" =>
+    current_page?(root_path)
     ) %>
   "
   data-controller="<%= 'header' if current_page?(root_path) %>"
   data-header-background-class="<%= background_header %>"
 >
-  <div class="navbar">
-    <div class="navbar-start max-sm:w-full">
+  <div class="navbar gap-2 px-3 sm:px-4">
+    <%#
+      The name is hidden between lg and xl, where the menu needs the room, and
+      the subtitle shows only where it fits on one line.
+    %>
+
+    <div class="flex min-w-0 flex-1 lg:flex-none">
       <%= link_to root_path,
-            class: "flex items-center gap-3",
+            class: "flex min-w-0 items-center gap-2.5",
+            title: "#{t('.home')} (Shift + 0)",
+            aria: { keyshortcuts: "Shift+0" },
             data: {
               controller: "hotkey",
               action: "keydown.shift+0@document->hotkey#click"
             } do %>
-        <%= image_tag logo_by_locale, class: 'w-12', alt: "Logo #{t('.bank_exit')}", width: 48, height: 48 %>
+        <%= image_tag logo_by_locale,
+              class: "size-10 xl:size-11 shrink-0",
+              alt: "Logo #{t('.bank_exit')}",
+              width: 44,
+              height: 44 %>
 
-        <div>
-          <div class="font-bold lg:text-lg">
-            <%= t('.bank_exit') %>
+        <div class="min-w-0 lg:max-xl:hidden">
+          <div class="truncate font-bold leading-tight xl:text-lg">
+            <%= t(".bank_exit") %>
           </div>
 
-          <div class="text-xs opacity-70">
+          <div class="truncate text-xs leading-tight opacity-70 max-sm:hidden">
             <%= t(".subtitle") %>
           </div>
         </div>
       <% end %>
     </div>
 
-    <nav class="navbar-center" aria-label="<%= t('.main_navigation') %>">
+    <nav
+      class="lg:flex lg:flex-1 lg:justify-center"
+      aria-label="<%= t('.main_navigation') %>"
+    >
       <div
-        class="megamenu max-lg:megamenu-vertical lg:gap-2"
+        class="
+          megamenu max-lg:megamenu-vertical lg:gap-1 xl:gap-2
+          lg:max-xl:[--mm-p:0.75rem]
+        "
         id="main_menu"
         popover
       >
@@ -82,84 +103,123 @@ background_header = "bg-base-100/90 shadow-sm backdrop-blur" %>
           <%= t(".merchants") %>
         </button>
 
-        <div id="d1" class="megamenu-popover-item" popover>
-          <div class="<%= megamenu_popover_class %>">
-            <ul class="menu menu-horizontal items-start gap-6">
-              <li>
+        <div
+          id="d1"
+          class="megamenu-popover-item lg:[position-area:block-end]"
+          popover
+        >
+          <div class="<%= class_names(megamenu_popover_class, "lg:w-5xl") %>">
+            <div class="max-lg:hidden w-80 shrink-0">
+              <%= render "application/header_menu_feature",
+                    url: maps_path,
+                    image: "projects/map/banner.jpg",
+                    caption: t(".access_map") %>
+            </div>
+
+            <section class="flex-1 space-y-4">
+              <div class="space-y-1">
                 <%= raw_link_to maps_path,
-                      class: class_names("menu-active": active_map),
-                      hotkey: 'shift+1',
-                      size: 'xs' do %>
-                  <%= t('.map') %>
+                      class: class_names(
+                        "flex flex-wrap items-center gap-x-2 gap-y-1 whitespace-nowrap",
+                        "text-lg font-bold [&>.shortcut-hint]:ml-auto",
+                        "hover:text-primary",
+                        "text-primary": active_map
+                      ),
+                      hotkey: "shift+1",
+                      size: "xs" do %>
+                  <%= lucide_icon "map", class: "size-5" %>
+                  <%= t(".map") %>
                 <% end %>
 
-                <ul class="mb-3">
+                <p class="text-sm opacity-70"><%= t(".map_description") %></p>
+              </div>
+
+              <div class="space-y-2">
+                <p class="text-xs font-semibold uppercase opacity-60">
+                  <%= t(".by_coin") %>
+                </p>
+
+                <ul class="flex flex-wrap gap-2">
                   <% Setting::MERCHANTS_FILTER_COINS.each do |coin| %>
                     <li>
-                      <%= link_to maps_path(coins: [coin]) do %>
-                        <div class="avatar">
-                          <div class="w-5">
-                            <%= image_tag icon_by_coin(coin), alt: "", class: "rounded-full" %>
-                          </div>
-                        </div>
+                      <%= link_to maps_path(coins: [coin]),
+                            class: "btn btn-sm rounded-full bg-base-200" do %>
+                        <%= image_tag icon_by_coin(coin),
+                              alt: "",
+                              class: "size-5 rounded-full" %>
 
                         <%= coin.capitalize %>
                       <% end %>
                     </li>
                   <% end %>
                 </ul>
+              </div>
 
-                <ul class="mb-3">
+              <div class="space-y-2">
+                <p class="text-xs font-semibold uppercase opacity-60">
+                  <%= t(".by_country") %>
+                </p>
+
+                <ul class="flex flex-wrap gap-2">
                   <% I18n.available_locales.each do |locale| %>
-                    <li>
-                      <% locale = :gb if locale == :en %>
+                    <% country = locale == :en ? :gb : locale %>
 
-                      <%= link_to maps_path(country: locale.upcase) do %>
-                        <%= formatted_country(locale) %>
-                      <% end %>
+                    <li>
+                      <%= link_to formatted_country(country),
+                            maps_path(country: country.upcase),
+                            class: "btn btn-sm rounded-full bg-base-200" %>
                     </li>
                   <% end %>
                 </ul>
+              </div>
 
-                <%= link_to statistics_path,
-                        class: class_names(
-                            "btn btn-secondary",
-                        ) do %>
-                  <%= t('statistics.show.title') %>
-                  <%= lucide_icon "chart-line" %>
-                <% end %>
-              </li>
+              <%= link_to statistics_path, class: "btn btn-sm btn-secondary" do %>
+                <%= lucide_icon "chart-line", class: "size-4" %>
+                <%= t("statistics.show.title") %>
+              <% end %>
+            </section>
 
-              <li>
+            <section class="flex-1 space-y-4 lg:border-l lg:border-base-300 lg:pl-8">
+              <div class="space-y-1">
                 <%= raw_link_to directories_path,
-                        class: class_names("menu-active": active_directories),
-                        hotkey: 'shift+2',
-                        size: 'xs' do %>
-                  <%= t('.directories') %>
+                      class: class_names(
+                        "flex flex-wrap items-center gap-x-2 gap-y-1 whitespace-nowrap",
+                        "text-lg font-bold [&>.shortcut-hint]:ml-auto",
+                        "hover:text-primary",
+                        "text-primary": active_directories
+                      ),
+                      hotkey: "shift+2",
+                      size: "xs" do %>
+                  <%= lucide_icon "book-open", class: "size-5" %>
+                  <%= t(".directories") %>
                 <% end %>
 
-                <ul>
+                <p class="text-sm opacity-70">
+                  <%= t(".directories_description") %>
+                </p>
+              </div>
+
+              <div class="space-y-2">
+                <p class="text-xs font-semibold uppercase opacity-60">
+                  <%= t(".by_coin") %>
+                </p>
+
+                <ul class="flex flex-wrap gap-2">
                   <% Setting::MERCHANTS_FILTER_COINS.each do |coin| %>
                     <li>
-                      <%= link_to directories_path(coins: [coin]) do %>
-                        <div class="avatar">
-                          <div class="w-5">
-                            <%= image_tag icon_by_coin(coin), alt: "", class: "rounded-full" %>
-                          </div>
-                        </div>
+                      <%= link_to directories_path(coins: [coin]),
+                            class: "btn btn-sm rounded-full bg-base-200" do %>
+                        <%= image_tag icon_by_coin(coin),
+                              alt: "",
+                              class: "size-5 rounded-full" %>
 
                         <%= coin.capitalize %>
                       <% end %>
                     </li>
                   <% end %>
                 </ul>
-              </li>
-            </ul>
-
-            <%= link_to maps_path, class: "md:max-w-sm max-lg:hidden mr-5" do %>
-              <%= image_tag "projects/map/cover.jpg", class: "rounded-lg dark:hidden", alt: t('.access_map'), loading: :lazy %>
-              <%= image_tag "map_dark.jpg", class: "rounded-lg hidden dark:block", alt: t('.access_map'), loading: :lazy %>
-            <% end %>
+              </div>
+            </section>
           </div>
         </div>
 
@@ -170,32 +230,47 @@ background_header = "bg-base-100/90 shadow-sm backdrop-blur" %>
           <%= t('.projects') %>
         </button>
 
-        <div id="d2" class="megamenu-popover-item" popover>
-          <div class="<%= megamenu_popover_class %>">
-            <ul class="menu">
-              <li>
-                <%= raw_link_to projects_path,
-                                hotkey: 'shift+3',
-                                size: 'xs' do %>
-                  <%= t('.projects') %>
+        <div
+          id="d2"
+          class="megamenu-popover-item lg:[position-area:block-end]"
+          popover
+        >
+          <div class="<%= class_names(megamenu_popover_class, "lg:w-3xl") %>">
+            <div class="max-lg:hidden w-64 shrink-0">
+              <%= render "application/header_menu_feature",
+                    url: projects_path,
+                    image: "projects/collage.jpg",
+                    caption: t(".projects"),
+                    width: 1600,
+                    height: 800 %>
+            </div>
+
+            <section class="flex-1 space-y-3">
+              <%= raw_link_to projects_path,
+                    class: class_names(
+                      "flex flex-wrap items-center gap-x-2 gap-y-1 whitespace-nowrap",
+                        "text-lg font-bold [&>.shortcut-hint]:ml-auto",
+                      "hover:text-primary",
+                      "text-primary": active_projects && params[:id].blank?
+                    ),
+                    hotkey: "shift+3",
+                    size: "xs" do %>
+                <%= lucide_icon "sparkles", class: "size-5" %>
+                <%= t(".projects") %>
+              <% end %>
+
+              <ul class="grid sm:grid-cols-2 gap-1">
+                <% projects.each do |project| %>
+                  <li>
+                    <%= render "application/header_menu_item",
+                          url: project_path(project),
+                          title: project.title,
+                          image: (project.logo if project.logo?),
+                          active: current_page?(project_path(project)) %>
+                  </li>
                 <% end %>
-
-                <ul>
-                  <% projects.each do |project| %>
-                    <li>
-                      <%= link_to project_path(project),
-                                class: ('menu-active' if current_page?(project_path(project))) do %>
-                        <%= project.title %>
-                      <% end %>
-                    </li>
-                  <% end %>
-                </ul>
-              </li>
-            </ul>
-
-            <%= link_to project_path(grocery), class: "md:max-w-sm max-lg:hidden" do %>
-              <%= image_tag "projects/grocery/cover.jpg", class: "rounded-lg", alt: "Epicerie Libre Monero", loading: :lazy %>
-            <% end %>
+              </ul>
+            </section>
           </div>
         </div>
 
@@ -206,82 +281,110 @@ background_header = "bg-base-100/90 shadow-sm backdrop-blur" %>
           <%= t(".guides") %>
         </button>
 
-        <div id="d3" class="megamenu-popover-item" popover>
-          <div class="<%= megamenu_popover_class %>">
-            <ul class="menu menu-horizontal items-start">
-              <li>
-                <span class="text-base-content/70 uppercase">
-                  <%= t('.articles') %>
-                </span>
+        <div
+          id="d3"
+          class="megamenu-popover-item lg:[position-area:block-end]"
+          popover
+        >
+          <div class="<%= class_names(megamenu_popover_class, "lg:w-5xl") %>">
+            <div class="max-lg:hidden flex w-60 shrink-0 flex-col gap-4">
+              <div class="flex-1">
+                <%= render "application/header_menu_feature",
+                      url: blogs_path,
+                      image: "blogs/collage.jpg",
+                      caption: t(".blogs"),
+                      width: 1600,
+                      height: 800 %>
+              </div>
 
-                <ul>
+              <div class="flex-1">
+                <%= render "application/header_menu_feature",
+                      url: tutorials_path,
+                      image: "tutorials/collage.jpg",
+                      caption: t(".tutorials"),
+                      width: 1600,
+                      height: 800 %>
+              </div>
+            </div>
+
+            <section class="flex-1 space-y-3">
+              <%= raw_link_to tutorials_path,
+                    class: class_names(
+                      "flex flex-wrap items-center gap-x-2 gap-y-1 whitespace-nowrap",
+                        "text-lg font-bold [&>.shortcut-hint]:ml-auto",
+                      "hover:text-primary",
+                      "text-primary": controller_name == "tutorials" && params[:id].blank?
+                    ),
+                    hotkey: "shift+5",
+                    size: "xs" do %>
+                <%= lucide_icon "graduation-cap", class: "size-5" %>
+                <%= t(".tutorials") %>
+              <% end %>
+
+              <ul class="space-y-1">
+                <% [*highlighted_tutorials, bitcoin_tutorial].compact.each do |tutorial| %>
                   <li>
-                    <%= raw_link_to blogs_path,
-                                    class: class_names("menu-active": active_blogs),
-                                    hotkey: 'shift+4',
-                                    size: 'xs' do %>
-                      <%= t('.blogs') %>
-                    <% end %>
+                    <%= render "application/header_menu_item",
+                          url: tutorial_path(tutorial.identifier),
+                          title: tutorial.title,
+                          image: (tutorial.logo if tutorial.logo?),
+                          active: current_page?(tutorial_path(tutorial.identifier)) %>
                   </li>
+                <% end %>
+              </ul>
+            </section>
 
-                  <li>
-                    <%= raw_link_to tutorials_path,
-                                    hotkey: 'shift+5',
-                                    size: 'xs' do %>
-                      <%= t('.tutorials') %>
-                    <% end %>
+            <section class="flex-1 space-y-5 lg:border-l lg:border-base-300 lg:pl-8">
+              <div class="space-y-1">
+                <p class="text-xs font-semibold uppercase opacity-60">
+                  <%= t(".articles") %>
+                </p>
 
-                    <ul>
-                      <% highlighted_tutorials.each do |tutorial| %>
-                        <li>
-                          <%= link_to tutorial,
-                                    class: ('menu-active' if current_page?(polymorphic_path(tutorial))) do %>
-                            <%= tutorial.title %>
-                          <% end %>
-                        </li>
-                      <% end %>
+                <%= raw_link_to blogs_path,
+                      class: class_names(
+                        "flex items-center gap-3 rounded-box p-2 text-sm [&>.shortcut-hint]:ml-auto",
+                        "hover:bg-base-200",
+                        "bg-base-200 font-semibold": active_blogs
+                      ),
+                      hotkey: "shift+4",
+                      size: "xs" do %>
+                  <span
+                    class="
+                      grid size-10 shrink-0 place-items-center rounded-lg
+                      bg-base-200 text-primary
+                    "
+                  >
+                    <%= lucide_icon "newspaper", class: "size-5" %>
+                  </span>
 
-                      <li>
-                        <%= link_to bitcoin_tutorial,
-                                class: ('menu-active' if current_page?(polymorphic_path(bitcoin_tutorial))) do %>
-                          <%= bitcoin_tutorial.title %>
-                        <% end %>
-                      </li>
-                    </ul>
-                  </li>
+                  <%= t(".blogs") %>
+                <% end %>
 
-                  <li>
-                    <%= link_to ecosystem_path,
-                      class: ('menu-active' if controller_name == "ecosystems") do %>
-                      <%= t('ecosystems.show.title') %>
-                      <%= image_tag icon_by_coin('monero'), class: 'w-5', alt: "" %>
-                    <% end %>
-                  </li>
+                <%= render "application/header_menu_item",
+                      url: ecosystem_path,
+                      title: t("ecosystems.show.title"),
+                      icon: "sprout",
+                      active: controller_name == "ecosystems" %>
+              </div>
+
+              <div class="space-y-1">
+                <p class="text-xs font-semibold uppercase opacity-60">
+                  <%= t(".pros") %>
+                </p>
+
+                <ul class="space-y-1">
+                  <% [business_guide_tutorial, accounting_tutorial].compact.each do |tutorial| %>
+                    <li>
+                      <%= render "application/header_menu_item",
+                            url: tutorial_path(tutorial.identifier),
+                            title: tutorial.short_title.presence || tutorial.title,
+                            image: (tutorial.logo if tutorial.logo?),
+                            active: current_page?(tutorial_path(tutorial.identifier)) %>
+                    </li>
+                  <% end %>
                 </ul>
-              </li>
-
-              <li>
-                <span class="text-base-content/70 uppercase">
-                  <%= t('.pros') %>
-                </span>
-
-                <ul>
-                  <li>
-                    <%= link_to tutorial_path(business_guide_tutorial.identifier),
-                          class: class_names('menu-active': current_page?(id: 'cryptopayment-for-business')) do %>
-                      <%= business_guide_tutorial.short_title %>
-                    <% end %>
-                  </li>
-
-                  <li>
-                    <%= link_to tutorial_path('accounting'),
-                          class: class_names('menu-active': current_page?(tutorial_path('accounting'))) do %>
-                      <%= accounting_tutorial.title %>
-                    <% end %>
-                  </li>
-                </ul>
-              </li>
-            </ul>
+              </div>
+            </section>
           </div>
         </div>
 
@@ -292,85 +395,113 @@ background_header = "bg-base-100/90 shadow-sm backdrop-blur" %>
           <%= t('about') %>
         </button>
 
-        <div id="d4" class="megamenu-popover-item" popover>
-          <div class="<%= megamenu_popover_class %>">
-            <ul class="menu md:menu-horizontal items-start">
-              <li>
-                <span class="text-base-content/70 uppercase">
-                  <%= t('collectives.show.title') %>
-                </span>
-
-                <ul>
-                  <li>
-                    <%= link_to collective_path,
-                          class: class_names('menu-active': controller_name == "collectives") do %>
-                      <%= t('collectives.show.title') %>
-                    <% end %>
-                  </li>
-
-                  <li>
-                    <%= link_to local_groups_path,
-                          class: class_names('menu-active': controller_name == "local_groups") do %>
-                      <%= t("local_groups.index.title") %>
-                      <%= inline_svg_tag "contacts/telegram.svg", class: 'inline-flex bg-white text-[#27A7E7] w-5 rounded-full', title: 'Telegram', alt: 'Logo Telegram' %>
-                    <% end %>
-                  </li>
-
-                  <li>
-                    <%= link_to media_path,
-                            class: class_names('menu-active': controller_name == 'media') do %>
-                      <%= t('media.index.title') %>
-                    <% end %>
-                  </li>
-
-                  <li>
-                    <%= link_to '#contact', data: { turbo: false }, onclick: "main_menu.hidePopover(); this.closest('[popover]').hidePopover();" do %>
-                      <%= t('.contact') %>
-                      <%= lucide_icon "anchor", class: "w-4" %>
-                    <% end %>
-                  </li>
-                </ul>
-              </li>
-            </ul>
-
-            <div class="avatar-group -space-x-6 md:max-w-sm max-lg:hidden">
-              <div class="avatar">
-                <div class="w-28">
-                  <%= image_tag logo_by_locale, alt: "Bank-Exit logo", loading: :lazy %>
-                </div>
-              </div>
-
-              <div class="avatar">
-                <div class="w-28">
-                  <%= image_tag 'logo_by_mondetta.jpeg', alt: 'Logo Bank-Exit by Mondetta' %>
-                </div>
-              </div>
+        <div
+          id="d4"
+          class="megamenu-popover-item lg:[position-area:block-end]"
+          popover
+        >
+          <div class="<%= class_names(megamenu_popover_class, "lg:w-2xl") %>">
+            <div class="max-lg:hidden w-60 shrink-0">
+              <%= render "application/header_menu_feature",
+                    url: collective_path,
+                    image: "banners/banner-btc-monero-farmer.jpeg",
+                    caption: t("collectives.show.title"),
+                    width: 1200,
+                    height: 800 %>
             </div>
+
+            <section class="flex-1 space-y-3">
+              <div class="flex items-center gap-3">
+                <div class="avatar-group -space-x-4">
+                  <div class="avatar">
+                    <div class="w-10">
+                      <%= image_tag logo_by_locale, alt: "", loading: :lazy %>
+                    </div>
+                  </div>
+
+                  <div class="avatar">
+                    <div class="w-10">
+                      <%= image_tag "logo_by_mondetta.jpeg",
+                            alt: "",
+                            loading: :lazy %>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="text-lg font-bold"><%= t(".bank_exit") %></p>
+              </div>
+
+              <ul class="space-y-1">
+                <li>
+                  <%= render "application/header_menu_item",
+                        url: collective_path,
+                        title: t("collectives.show.title"),
+                        icon: "users",
+                        active: controller_name == "collectives" %>
+                </li>
+
+                <li>
+                  <%= render "application/header_menu_item",
+                        url: local_groups_path,
+                        title: t("local_groups.index.title"),
+                        icon: "map-pinned",
+                        active: controller_name == "local_groups" %>
+                </li>
+
+                <li>
+                  <%= render "application/header_menu_item",
+                        url: media_path,
+                        title: t("media.index.title"),
+                        icon: "mic",
+                        active: controller_name == "media" %>
+                </li>
+
+                <li>
+                  <%= render "application/header_menu_item",
+                        url: "#contact",
+                        title: t(".contact"),
+                        icon: "mail",
+                        link_options: {
+                          data: { turbo: false },
+                          onclick: "main_menu.hidePopover(); this.closest('[popover]').hidePopover();"
+                        } %>
+                </li>
+              </ul>
+            </section>
           </div>
         </div>
       </div>
     </nav>
 
-    <div class="navbar-end gap-1 md:gap-3">
+    <div class="flex shrink-0 items-center justify-end gap-1 sm:gap-2">
+      <%# Its shortcut hint shows beside it once the shortcuts are enabled. %>
       <div class="flex items-center gap-0.5">
         <button
           aria-label="<%= t('search') %>"
+          aria-keyshortcuts="Control+K"
+          title="<%= t('search') %> (Ctrl + K)"
           class="btn btn-ghost btn-circle"
           data-controller="hotkey"
           data-action="keydown.ctrl+k@document->hotkey#click"
           commandfor="search_modal"
           command="show-modal"
         >
-          <%= lucide_icon 'search', class: "h-5 w-5" %>
+          <%= lucide_icon "search", class: "size-5" %>
         </button>
 
-        <%= hotkey_label(['ctrl', 'k'], size: 'xs') %>
+        <span class="shortcut-hint-group">
+          <%= hotkey_label(["ctrl", "k"], size: "xs") %>
+        </span>
       </div>
 
       <%= render 'application/language_switcher', show_current_label: false %>
 
-      <%= link_to maps_path, class: 'btn btn-primary btn-sm max-md:hidden' do %>
-        <%= t(".access_map") %>
+      <%# Reduced to its icon below xl, in the menu on mobile. %>
+      <%= link_to maps_path,
+            class: "btn btn-primary btn-sm max-md:hidden max-xl:btn-square",
+            aria: { label: t(".access_map") } do %>
+        <%= lucide_icon "map", class: "size-4" %>
+        <span class="max-xl:hidden"><%= t(".access_map") %></span>
       <% end %>
 
       <button
