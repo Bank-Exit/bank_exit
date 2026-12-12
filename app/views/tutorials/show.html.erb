@@ -11,18 +11,28 @@
 
 <% content_for :outdated_content do %>
   <% if @tutorial.might_be_outdated? %>
-    <div class="alert alert-warning lg:w-2/3 mx-auto">
-      <p>
-        <%= t('.tutorial_might_be_outdated') %>
-      </p>
-    </div>
+    <p class="article-notice">
+      <%= lucide_icon "triangle-alert", class: "size-4 shrink-0" %>
+      <%= t('.tutorial_might_be_outdated') %>
+    </p>
   <% end %>
 <% end %>
 
 <% content_for :coins do %>
   <% if @coins.present? %>
-    <div class="flex items-center justify-center gap-6">
-      <%= render @coins %>
+    <div class="flex items-center gap-2">
+      <% @coins.each do |coin| %>
+        <%= link_to coin_path(id: coin.identifier),
+              class: "avatar hover:scale-110 motion-safe:transition-transform",
+              title: coin.name,
+              data: { turbo_stream: true } do %>
+          <div class="w-12 rounded-full bg-white shadow-lg ring-2 ring-white">
+            <%= image_tag icon_by_coin(coin.identifier),
+                  alt: coin.name,
+                  loading: :lazy %>
+          </div>
+        <% end %>
+      <% end %>
     </div>
   <% end %>
 <% end %>

@@ -9,6 +9,12 @@ module Markdown
       rel
     ].freeze
 
+    # Table of contents asked by `{{toc}}`, removed from the fragment to be
+    # shown beside it. Nil until {#call}, or without `{{toc}}`.
+    #
+    # @return [Nokogiri::XML::Node, nil]
+    attr_reader :table_of_contents
+
     def self.call(fragment)
       new(fragment).call
     end
@@ -22,7 +28,7 @@ module Markdown
       admonitions
       mermaid
       tables
-      table_of_contents
+      extract_table_of_contents
       headings
 
       @fragment
@@ -105,14 +111,15 @@ module Markdown
       end
     end
 
-    def table_of_contents
+    def extract_table_of_contents
       paragraph = fragment.css('p').find do |p|
         p.text.strip == '{{toc}}'
       end
 
       return unless paragraph
 
-      paragraph.replace(build_table_of_contents)
+      paragraph.unlink
+      @table_of_contents = build_table_of_contents
     end
 
     def build_table_of_contents

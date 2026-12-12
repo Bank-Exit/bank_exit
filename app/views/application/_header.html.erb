@@ -383,5 +383,7 @@ background_header = "bg-base-100/90 shadow-sm backdrop-blur" %>
     </div>
   </div>
 
+  <%= yield :header_bottom %>
+
   <div id="flashes"><%= render 'application/flashes' %></div>
 </header>

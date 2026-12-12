@@ -14,6 +14,16 @@ class MarkdownRendererTest < ActiveSupport::TestCase
     assert render_html(TABLE).at_css('.prose > .overflow-x-auto > table')
   end
 
+  test 'should put the table of contents beside the prose block' do
+    html = render_html("Intro\n\n{{toc}}\n\n## One\n")
+
+    assert html.at_css('.toc-layout[data-controller="table-of-contents"] > ' \
+                       'aside.toc-sidebar[data-table-of-contents-target="sidebar"] > nav.table-of-contents')
+    assert html.at_css('.toc-layout > .prose > h2')
+    assert_nil html.at_css('.prose nav')
+    assert_not_includes html.text, '{{toc}}'
+  end
+
   test 'should render a partial without wrapping nor post-processing it' do
     html = render_html(TABLE, partial: true)
 

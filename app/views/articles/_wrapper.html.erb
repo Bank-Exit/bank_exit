@@ -1,144 +1,205 @@
 <%# locals: (article:, previous_article:, next_article:) %>
 
-<article>
-  <header
-    class="
-      <%= class_names(
-      "hero",
-      "bg-fixed",
-      "bg-#{article.banner}": article.banner,
-      "bg-banner-default": !article.banner
-      ) %>
-    "
-  >
-    <div class="hero-overlay"></div>
+<% content_for :header_bottom do %>
+  <div class="reading-progress" aria-hidden="true"></div>
+<% end %>
 
-    <div class="hero-content">
-      <div class="max-w-5xl space-y-8">
-        <div class="space-y-4">
-          <h1 class="text-3xl font-bold lg:text-4xl">
-            <%= article.title %>
-          </h1>
+<article class="pb-16">
+  <header class="max-w-6xl mx-auto px-4 pt-4 space-y-4">
+    <%= render "application/breadcrumb", size: "text-sm" %>
 
-          <% if article.overview.present? %>
-            <p class="text-lg opacity-90">
-              <%= article.overview %>
-            </p>
-          <% end %>
-        </div>
+    <% illustration = article.illustration? %>
 
-        <div class="flex flex-wrap justify-center gap-2">
-          <div class="badge badge-md gap-2">
-            <% if article.author %>
-              <%= lucide_icon "user" %>
-              <%= t('by') %>
-              <%= article.author %>
-            <% else %>
-              <div class="avatar flex items-center gap-2">
-                <div class="w-12 rounded">
-                  <%= image_tag logo_by_locale,
-                          alt: "Logo Bank-Exit",
-                          width: 48, height: 48 %>
-                </div>
+    <div
+      class="
+        <%= class_names(
+        "relative flex min-h-[30svh] md:min-h-[65svh] items-end overflow-hidden rounded-box",
+        "bg-cover bg-center shadow-xl print:min-h-0 print:bg-none",
+        "bg-banner-default": !illustration
+        ) %>
+      "
+    >
+      <% if illustration %>
+        <%= themed_image_tag article.illustration,
+              alt: "",
+              width: 1200,
+              height: 630,
+              class: "absolute inset-0 size-full object-cover print:hidden" %>
+      <% end %>
 
-                <span>
-                  <%= t('by') %> <%= t('application.header.bank_exit') %>
-                </span>
-              </div>
-            <% end %>
-          </div>
+      <div
+        class="
+          absolute inset-0 bg-linear-to-t from-white/95 via-white/45
+          to-white/10 dark:from-black/85 dark:via-black/45 dark:to-black/10
+          print:hidden
+        "
+      ></div>
 
-          <% if article.created_at? %>
-            <span class="badge badge-md gap-2">
-              <%= lucide_icon "calendar-days" %>
+      <div
+        class="
+          relative w-full p-6 md:p-10 space-y-4 text-black dark:text-white
+          print:text-black fade-up
+        "
+      >
+        <%= yield :coins %>
 
-              <time datetime="<%= article.created_at.iso8601 %>">
-                <%= l(article.created_at, format: :long) %>
-              </time>
-            </span>
-          <% end %>
+        <h1
+          class="
+            max-w-4xl text-3xl md:text-5xl font-black tracking-tight
+            leading-tight text-balance
+          "
+        >
+          <%= article.title %>
+        </h1>
 
-          <% if article.level? %>
-            <span class="badge badge-md gap-2 <%= tutorial_class_by_level(article.level) %>">
-              <%= lucide_icon "signal" %>
-              <%= t(".#{article.level}") %>
-            </span>
-          <% end %>
-
-          <% if article.time? %>
-            <span
-              class="badge badge-neutral badge-md gap-2"
-              title="<%= article.time %> min"
-            >
-              <%= lucide_icon "clock" %>
-              <%= distance_of_time_in_words(article.time.minutes) %>
-            </span>
-          <% end %>
-        </div>
-
-        <%= yield :header_actions %>
-        <%= yield :outdated_content %>
-
-        <% if article.missing_content_for_locale? %>
-          <p class="alert alert-warning lg:w-2/3 mx-auto">
-            <%= t("missing_content_for_locale") %>
+        <% if article.overview.present? %>
+          <p
+            class="
+              max-w-3xl text-lg md:text-xl text-black/80 dark:text-white/85
+              text-pretty
+            "
+          >
+            <%= article.overview %>
           </p>
         <% end %>
       </div>
     </div>
+
+    <div
+      class="
+        flex max-md:flex-col md:items-center justify-between gap-4 pb-4
+        border-b border-base-content/10
+      "
+    >
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-3 text-sm">
+        <div class="flex items-center gap-3">
+          <% if article.author %>
+            <div class="avatar avatar-placeholder">
+              <div class="w-10 rounded-full bg-neutral text-neutral-content">
+                <%= lucide_icon "user", class: "size-5" %>
+              </div>
+            </div>
+
+            <span>
+              <%= t('by') %>
+              <strong class="font-semibold"><%= article.author %></strong>
+            </span>
+          <% else %>
+            <div class="avatar">
+              <div class="w-14 rounded-full">
+                <%= image_tag logo_by_locale,
+                      alt: "Logo Bank-Exit",
+                      width: 40, height: 40 %>
+              </div>
+            </div>
+
+            <span>
+              <%= t('by') %>
+
+              <strong class="font-semibold">
+                <%= t('application.header.bank_exit') %>
+              </strong>
+            </span>
+          <% end %>
+        </div>
+
+        <% if article.created_at? %>
+          <span class="flex items-center gap-1.5 opacity-80">
+            <%= lucide_icon "calendar-days", class: "size-4" %>
+
+            <time datetime="<%= article.created_at.iso8601 %>">
+              <%= l(article.created_at, format: :long) %>
+            </time>
+          </span>
+        <% end %>
+
+        <% if article.time? %>
+          <span
+            class="flex items-center gap-1.5 opacity-80"
+            title="<%= article.time %> min"
+          >
+            <%= lucide_icon "clock", class: "size-4" %>
+            <%= distance_of_time_in_words(article.time.minutes) %>
+          </span>
+        <% end %>
+
+        <% if article.level? %>
+          <span class="badge gap-1.5 <%= tutorial_class_by_level(article.level) %>">
+            <%= lucide_icon "signal", class: "size-4" %>
+            <%= t(".#{article.level}") %>
+          </span>
+        <% end %>
+      </div>
+
+      <%= yield :header_actions %>
+    </div>
   </header>
 
-  <section class="max-w-5xl mx-auto p-5 pb-10 space-y-8">
-    <%= render "application/breadcrumb" %>
-    <%= yield :coins %>
+  <div class="max-w-6xl mx-auto px-4 pt-8 space-y-10 reading-progress-source">
+    <% outdated_content = content_for(:outdated_content) %>
 
-    <%= highlight(article.render_template, sanitize(params[:q]), sanitize: false) %>
+    <% if outdated_content.present? || article.missing_content_for_locale? %>
+      <div class="space-y-2 text-sm">
+        <%= outdated_content %>
 
-    <p class="text-xs italic text-right">
+        <% if article.missing_content_for_locale? %>
+          <p class="article-notice">
+            <%= lucide_icon "languages", class: "size-4 shrink-0" %>
+            <%= t("missing_content_for_locale") %>
+          </p>
+        <% end %>
+      </div>
+    <% end %>
+
+    <%= highlight(article.render_template,
+          sanitize(params[:q]),
+          sanitize: false) %>
+
+    <p class="flex items-center justify-end gap-2 text-xs opacity-80 italic">
       <% icon = article.human? ? "bot-off" : "bot" %>
-      <%= lucide_icon icon, class: 'inline w-3.5' %>
+      <%= lucide_icon icon, class: 'size-4 shrink-0' %>
 
       <%= t(".#{article.content_origin}") %>
     </p>
+  </div>
 
-    <% navigation_justify =
-      if previous_article && next_article
-        "justify-between"
-      elsif previous_article
-        "justify-start"
-      else
-        "justify-end"
-      end %>
-
-    <div class="flex max-md:flex-col <%= navigation_justify %> gap-3">
+  <% if previous_article || next_article %>
+    <div class="max-w-6xl mx-auto px-4 pt-12 grid md:grid-cols-2 gap-4">
       <% if previous_article %>
         <%= link_to polymorphic_path(previous_article),
-                    class: "group card card-side items-start md:w-1/2 lg:w-2/5 min-w-0 gap-0 bg-base-200 hover:text-primary",
-                    data: {
-                      controller: 'hotkey',
-                      action: "keydown.ctrl+left@document->hotkey#click",
-                      hotkey_prevent_focus_scroll_value: "true"
-                    } do %>
+              class: "group card card-side card-highlight " \
+                     "items-stretch min-w-0",
+              data: {
+                controller: 'hotkey',
+                action: "keydown.ctrl+left@document->hotkey#click",
+                hotkey_prevent_focus_scroll_value: "true"
+              } do %>
           <% if previous_article.logo? %>
-            <figure class="shrink-0 overflow-hidden">
-              <%= image_tag previous_article.logo,
-                alt: previous_article.title,
-                class: "size-20 object-cover motion-safe:transition-transform motion-safe:group-hover:scale-115 motion-safe:group-focus-visible:scale-115" %>
+            <figure class="w-24 sm:w-32 shrink-0 self-stretch overflow-hidden">
+              <%= themed_image_tag previous_article.logo,
+                    alt: previous_article.title,
+                    class: "size-full object-cover " \
+                           "motion-safe:transition-transform " \
+                           "motion-safe:group-hover:scale-110 " \
+                           "motion-safe:group-focus-visible:scale-110" %>
             </figure>
           <% end %>
 
-          <div class="card-body py-2 px-3 min-w-0 gap-0">
-            <p class="text-xs uppercase text-base-content/70 mb-1">
-              <%= lucide_icon "arrow-left", class: "inline-flex w-4" %> <%= t('.prev_article') %>
+          <div class="card-body justify-center py-3 px-4 min-w-0 gap-1">
+            <p class="flex items-center gap-1 text-xs uppercase opacity-70">
+              <%= lucide_icon "arrow-left", class: "size-4" %>
+              <%= t('.prev_article') %>
               <%= hotkey_label(['Ctrl', '◀︎'], size: 'xs') %>
             </p>
 
-            <p class="font-semibold truncate">
+            <p class="font-semibold line-clamp-2">
               <%= previous_article.title %>
             </p>
 
             <% if previous_article.created_at %>
-              <time class="text-xs text-base-content/70"><%= l(previous_article.created_at) %></time>
+              <time class="text-xs opacity-70">
+                <%= l(previous_article.created_at) %>
+              </time>
             <% end %>
           </div>
         <% end %>
@@ -146,38 +207,46 @@
 
       <% if next_article %>
         <%= link_to polymorphic_path(next_article),
-                    class: "group card card-side items-start md:w-1/2 lg:w-2/5 min-w-0 gap-0 text-right bg-base-200 hover:text-primary",
-                    data: {
-                      controller: 'hotkey',
-                      action: "keydown.ctrl+right@document->hotkey#click",
-                      hotkey_prevent_focus_scroll_value: "true"
-                    } do %>
-          <div class="card-body py-2 px-3 min-w-0 gap-0">
-            <p class="text-xs uppercase text-base-content/70 mb-1">
-              <%= hotkey_label(['Ctrl', '▶︎'], size: 'xs') %> <%= t('.next_article') %>
-              <%= lucide_icon "arrow-right", class: "inline-flex w-4" %>
+              class: "group card card-side card-highlight " \
+                     "items-stretch min-w-0 justify-end text-right " \
+                     "md:col-start-2",
+              data: {
+                controller: 'hotkey',
+                action: "keydown.ctrl+right@document->hotkey#click",
+                hotkey_prevent_focus_scroll_value: "true"
+              } do %>
+          <div class="card-body justify-center py-3 px-4 min-w-0 gap-1 items-end">
+            <p class="flex items-center gap-1 text-xs uppercase opacity-70">
+              <%= hotkey_label(['Ctrl', '▶︎'], size: 'xs') %>
+              <%= t('.next_article') %>
+              <%= lucide_icon "arrow-right", class: "size-4" %>
             </p>
 
-            <p class="font-semibold truncate">
+            <p class="font-semibold line-clamp-2">
               <%= next_article.title %>
             </p>
 
             <% if next_article.created_at %>
-              <time class="text-xs text-base-content/70"><%= l(next_article.created_at) %></time>
+              <time class="text-xs opacity-70">
+                <%= l(next_article.created_at) %>
+              </time>
             <% end %>
           </div>
 
           <% if next_article.logo? %>
-            <figure class="shrink-0">
-              <%= image_tag next_article.logo,
-                alt: next_article.title,
-                class: "size-20 object-cover motion-safe:transition-transform motion-safe:group-hover:scale-115 motion-safe:group-focus-visible:scale-115" %>
+            <figure class="w-24 sm:w-32 shrink-0 self-stretch overflow-hidden">
+              <%= themed_image_tag next_article.logo,
+                    alt: next_article.title,
+                    class: "size-full object-cover " \
+                           "motion-safe:transition-transform " \
+                           "motion-safe:group-hover:scale-110 " \
+                           "motion-safe:group-focus-visible:scale-110" %>
             </figure>
           <% end %>
         <% end %>
       <% end %>
     </div>
-  </section>
+  <% end %>
 
   <%= yield :footer_actions %>
 </article>

@@ -40,6 +40,43 @@
 }
 
 /*
+ * Reading progress bar at the bottom of the fixed header (4rem high), filled
+ * while the content of the article (`reading-progress-source`) scrolls: from
+ * its top reaching the header to its bottom reaching the bottom of the window.
+ * Hidden by browsers without scroll-driven animations, where it would stay
+ * empty.
+ */
+@utility reading-progress {
+    @apply absolute inset-x-0 top-15 hidden h-1 origin-left bg-primary;
+
+    @supports (animation-timeline: view()) {
+        display: block;
+        animation: reading-progress linear both;
+        animation-timeline: --reading-progress;
+        animation-range: contain 0% contain 100%;
+    }
+}
+
+/* The part of the content under the header is not read yet. */
+@utility reading-progress-source {
+    view-timeline: --reading-progress block;
+    view-timeline-inset: 4rem 0;
+}
+
+/* Lets the bar of the header follow the content, its cousin in the page. */
+@supports (animation-timeline: view()) {
+    html {
+        timeline-scope: --reading-progress;
+    }
+}
+
+@keyframes reading-progress {
+    from {
+        scale: 0 1;
+    }
+}
+
+/*
  * Card raising on hover and on keyboard focus, used on merchants, projects
  * and tutorials lists.
  *

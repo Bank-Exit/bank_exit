@@ -15,9 +15,22 @@ module Markdown
       html = Commonmarker.to_html(Indentation.normalize(markdown), options: Options::VALUE)
       return html if partial
 
-      fragment = PostProcessor.call(Nokogiri::HTML::DocumentFragment.parse(html))
+      processor = PostProcessor.new(Nokogiri::HTML::DocumentFragment.parse(html))
+      prose = %(<div class="prose max-w-none">#{processor.call.to_html}</div>)
 
-      %(<div class="prose max-w-none">#{fragment.to_html}</div>)
+      with_table_of_contents(prose, processor.table_of_contents)
     end
+
+    # Puts the table of contents in a column beside the content, in which it
+    # stays visible while the content scrolls (see `components/markdown.css`),
+    # and marks the section being read (see `table_of_contents_controller.js`).
+    def self.with_table_of_contents(prose, table_of_contents)
+      return prose unless table_of_contents
+
+      sidebar = %(<aside class="toc-sidebar" data-table-of-contents-target="sidebar">#{table_of_contents.to_html}</aside>)
+
+      %(<div class="toc-layout" data-controller="table-of-contents">#{sidebar}#{prose}</div>)
+    end
+    private_class_method :with_table_of_contents
   end
 end

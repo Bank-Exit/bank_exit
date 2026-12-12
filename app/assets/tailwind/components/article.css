@@ -1,3 +1,16 @@
 .article-body {
     @apply mx-auto space-y-5 py-5 px-5 xl:px-0;
 }
+
+/*
+ * Discreet warning above the content of an article (outdated tutorial,
+ * missing translation): a colored edge rather than a full alert.
+ */
+.article-notice {
+    @apply flex items-center gap-2 rounded-box border-l-4 border-warning;
+    @apply bg-warning/10 px-4 py-2 text-base-content/80;
+
+    svg {
+        @apply text-warning-strong;
+    }
+}

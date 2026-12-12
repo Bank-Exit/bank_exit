@@ -11,6 +11,42 @@
         }
     }
 
+    /*
+     * Table of contents in a column on the left of the content, from `lg`.
+     * It stays under the header while the content scrolls, and scrolls on
+     * its own when it is longer than the screen. Above, it precedes the
+     * content.
+     */
+    .toc-layout {
+        @apply lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-8;
+    }
+
+    .toc-sidebar {
+        @apply mb-8 lg:sticky lg:top-20 lg:mb-0 lg:max-h-[calc(100svh-8rem)];
+        @apply lg:self-start lg:overflow-y-auto;
+
+        .table-of-contents {
+            @apply w-full;
+        }
+
+        /*
+         * daisyUI sizes the menu to its content and keeps the nested items on
+         * one line: the long titles would widen the column. They wrap
+         * instead, even inside a long word.
+         */
+        .menu {
+            @apply w-full!;
+        }
+
+        .menu ul {
+            @apply whitespace-normal!;
+        }
+
+        .menu a {
+            @apply wrap-anywhere;
+        }
+    }
+
     .prose :where(a):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
         @apply font-semibold;
     }
@@ -80,17 +116,28 @@
     .prose .admonition-title::before {
         content: var(--admonition-icon, "");
     }
+
+    /* Subtle rounding, which a `rounded-*` class of an image overrides. */
+    .prose :where(img) {
+        @apply rounded-lg;
+    }
 }
 
 /*
  * The typography plugin colors the links in `utilities`, above the base
- * link styles: their hover color is set again at the same level.
+ * link styles: their hover color is set again at the same level. The buttons
+ * keep their own text color, the plugin would give them the link one.
  */
 @layer utilities {
     .prose
         :where(a):not(
+            .btn,
             :where([class~="not-prose"], [class~="not-prose"] *)
         ):hover {
         color: var(--color-primary);
+    }
+
+    .prose a.btn {
+        color: var(--btn-fg);
     }
 }
