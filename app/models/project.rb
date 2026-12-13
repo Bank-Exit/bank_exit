@@ -15,14 +15,4 @@ class Project < Article
   def share_image
     illustration? ? illustration : cover
   end
-
-  private
-
-  def crypto_box?
-    identifier == 'sticker'
-  end
-
-  def libre_monero?
-    identifier == 'libremonero'
-  end
 end
