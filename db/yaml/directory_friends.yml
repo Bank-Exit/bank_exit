@@ -3,9 +3,9 @@
   link: directories#index
   icon: notebook
 
-- name: I18n/application.header.freedom_grocers
+- name: Freedom Grocers
   link: https://libre-market.com/m/epicerie
-  image: freedom_grocers.svg
+  project: grocery
 
 - name: XmrBazaar
   link: https://xmrbazaar.com

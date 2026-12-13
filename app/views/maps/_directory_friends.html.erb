@@ -4,10 +4,7 @@
   aria-labelledby="directory-friends"
   class="flex items-center gap-x-3 max-sm:flex-col max-sm:items-start"
 >
-  <p
-    id="directory-friends"
-    class="shrink-0 text-xs font-semibold text-primary"
-  >
+  <p id="directory-friends" class="shrink-0 text-xs font-semibold text-primary">
     <%= t(".other_directories_to_spend_title") %>
   </p>
 
@@ -26,7 +23,11 @@
               target: :_blank,
               rel: "noopener",
               class: "btn btn-sm rounded-full text-xs font-medium no-blank-icon" do %>
-          <% if directory_friend.icon? %>
+          <% if directory_friend.project? && directory_friend.project.logo? %>
+            <%= themed_image_tag directory_friend.project.logo,
+                  class: "#{image_size} rounded object-cover",
+                  alt: "" %>
+          <% elsif directory_friend.icon? %>
             <%= lucide_icon directory_friend.icon, class: image_size %>
           <% elsif directory_friend.image? %>
             <%= image_tag "directory_friends/#{directory_friend.image}",

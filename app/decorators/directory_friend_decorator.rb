@@ -1,5 +1,7 @@
 class DirectoryFriendDecorator < ApplicationDecorator
   def name
+    return project.title if project?
+
     value = object.name
 
     return value unless value.include?('I18n/')
@@ -27,6 +29,16 @@ class DirectoryFriendDecorator < ApplicationDecorator
       action: action,
       locale: I18n.locale.to_s
     }
+  end
+
+  def project
+    return if object.project.blank?
+
+    @project ||= Project.find(object.project)
+  end
+
+  def project?
+    project.present?
   end
 
   def icon?

@@ -8,6 +8,8 @@ class DirectoryFriend
   attribute :icon, :string
   attribute :image, :string
   attribute :svg_image, :string
+  # Identifier of a project of the Collective, which gives its title and logo.
+  attribute :project, :string
 
   validates :name, presence: true
   validates :link, presence: true
