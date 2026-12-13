@@ -61,6 +61,23 @@ Vous découvrirez notamment comment :
 
 L'objectif n'est pas de remplacer immédiatement les moyens de paiement existants, mais d'offrir une nouvelle possibilité à vos clients.
 
+Pour en parler autour de vous, le collectif propose aussi des **cartes d'accroche** destinées aux commerçants et aux artisans : trois cartes par page, à imprimer et à découper pour les laisser en boutique.
+
+<figure class="print:hidden">
+  <iframe
+    src="/pdfs/Flyers_SDB_2025_V4_9_accroche_pros.pdf"
+    class="w-full rounded-lg lg:h-150"
+    title="Cartes d'accroche pour les commerçants et artisans"
+  ></iframe>
+
+  <figcaption class="text-xs text-center italic mt-2">
+    <%= link_to "/pdfs/Flyers_SDB_2025_V4_9_accroche_pros.pdf", download: true do %>
+      Télécharger les <strong>cartes d'accroche</strong> pour les
+      <strong>commerçants et artisans</strong>
+    <% end %>
+  </figcaption>
+</figure>
+
 ## Pourquoi Bitcoin et Monero ?
 
 Le collectif **Sortie de Banque** encourage l'utilisation de monnaies numériques décentralisées pour faciliter les échanges directs entre particuliers et professionnels.
