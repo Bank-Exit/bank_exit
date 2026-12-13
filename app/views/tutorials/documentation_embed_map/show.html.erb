@@ -62,8 +62,7 @@
       <div class="relative">
         <div class="alert overflow-x-auto w-full">
           <div class="w-full select-all">
-            <%= html_escape_once('<iframe src="') %>
-            <%= maps_embed_url %><mark data-map--embed-generator-target="queryRenderer"></mark><%= html_escape_once('" width="100%" height="100%"></iframe>') %>
+            <%= html_escape_once('<iframe src="') + maps_embed_url %><mark data-map--embed-generator-target="queryRenderer"></mark><%= html_escape_once('" width="100%" height="100%"></iframe>') %>
           </div>
         </div>
 
