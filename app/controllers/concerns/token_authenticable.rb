@@ -13,8 +13,8 @@ module TokenAuthenticable
     render_forbidden_authentication(e)
   end
 
-  # @raise [AuthenticableErrors::Unauthorized] if authentication failed
-  # @raise [AuthenticableErrors::UnauthorizedIp] if authentication succeed but IP not allowed
+  # @raise [AuthenticableErrors::UnauthorizedToken] if the token is missing or unknown
+  # @raise [AuthenticableErrors::ForbiddenToken] if the token is not live
   def authenticate!
     raise AuthenticableErrors::UnauthorizedToken unless current_api_token
     raise AuthenticableErrors::ForbiddenToken unless current_api_token.live?
