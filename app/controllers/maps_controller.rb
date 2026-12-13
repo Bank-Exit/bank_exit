@@ -57,7 +57,7 @@ class MapsController < PublicController
     @pagy, page_ids = pagy(:offset, merchant_ids, limit: 32)
 
     @merchants = MerchantDecorator.wrap(
-      Merchant.in_order_of(:id, page_ids).with_attached_banner
+      Merchant.in_order_of(:id, page_ids).with_attached_banner.with_attached_logo
     )
 
     @map_statistics = map_statistics

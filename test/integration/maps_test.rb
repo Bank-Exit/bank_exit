@@ -251,6 +251,24 @@ class MapsTest < ActionDispatch::IntegrationTest
   end
 
   {
+    'a logo and a banner' => %i[with_logo with_banner],
+    'a logo only' => %i[with_logo],
+    'a banner only' => %i[with_banner],
+    'neither logo nor banner' => []
+  }.each do |description, traits|
+    test "should display the card of a merchant with #{description}" do
+      FactoryBot.create(:merchant, :monero, *traits)
+
+      get '/en/map/6/123.45/-678.90', params: { display: :grid }
+
+      assert_select 'a.card', count: 1 do
+        assert_select 'figure img', count: traits.include?(:with_banner) ? 1 : 0
+        assert_select 'header img', count: traits.include?(:with_logo) ? 1 : 0
+      end
+    end
+  end
+
+  {
     'a full page' => { 'Accept' => 'text/html' },
     # e.g. curl, crawlers and link previews, which get the HTML page.
     'any format' => { 'Accept' => '*/*' }

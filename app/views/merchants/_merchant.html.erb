@@ -1,21 +1,46 @@
 <%# locals: (merchant:, search: nil) %>
 
-<%= link_to merchant_path(merchant), class: class_names("card card-lift card-highlight break-inside-avoid mb-4", "image-full": merchant.banner.attached?) do %>
-  <% if merchant.banner.attached? %>
-    <figure>
-      <%= image_tag merchant.banner.variant(:thumb), alt: "Banner" %>
+<% banner = merchant.banner.attached? %>
+<% logo = merchant.logo.attached? %>
+
+<%= link_to merchant_path(merchant),
+      class: "group card card-lift card-highlight break-inside-avoid mb-4" do %>
+  <% if banner %>
+    <figure class="h-32">
+      <%= image_tag merchant.banner.variant(:thumb),
+            alt: "",
+            loading: "lazy",
+            class: "size-full object-cover" %>
     </figure>
   <% end %>
 
   <div class="card-body">
-    <% if merchant.category.present? %>
-      <span class="badge badge-warning">
-        <%= merchant_icon_svg(merchant.icon, naked: true) %>
-        <%= merchant.friendly_category %>
-      </span>
-    <% end %>
+    <%# Under a banner, the logo straddles its bottom edge. %>
+    <header class="flex flex-col items-start gap-2 mb-3">
+      <% if logo %>
+        <div
+          class="
+            <%= class_names(
+            "size-16 shrink-0 overflow-hidden rounded-full bg-white",
+            "ring-4 ring-base-200 transition-colors",
+            "group-hover:ring-primary group-focus-visible:ring-primary",
+            "-mt-14": banner
+            ) %>
+          "
+        >
+          <%= image_tag merchant.logo.variant(:thumb),
+                alt: "",
+                loading: "lazy",
+                class: "size-full object-contain rounded-full" %>
+        </div>
+      <% end %>
 
-    <span class="card-title block mb-3"><%= highlight(merchant.name, search) %></span>
+      <%= merchant_category_badge(merchant) %>
+
+      <span class="card-title block max-w-full wrap-anywhere">
+        <%= highlight(merchant.name, search) %>
+      </span>
+    </header>
 
     <%= group_coins_list(
           merchant.coins,
