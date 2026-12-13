@@ -184,6 +184,13 @@ class StatisticsTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test 'should show the category of the merchants of the day with its icon' do
+    get '/en/stats/daily_merchants', params: { date: Date.current.to_s }
+
+    assert_select 'tbody .badge svg use[href="/map/spritesheet.svg#shop"]', count: 3
+    assert_select 'tbody .badge', text: /Bakery/, count: 3
+  end
+
   test 'should list the merchants of the day as JSON' do
     get '/en/stats/daily_merchants', params: { date: Date.current.to_s }, as: :json
 
