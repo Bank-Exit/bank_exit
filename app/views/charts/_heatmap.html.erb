@@ -5,8 +5,12 @@
 <% heatmap = Charts::Heatmap.new(data) %>
 
 <%= render 'charts/figure', title: title, empty: heatmap.empty? do %>
+  <%#
+    Right to left, the scroll starts on the last column, the current day, on a
+    small screen. The table itself is back to left to right.
+  %>
   <div
-    class="relative overflow-x-auto overflow-y-hidden"
+    class="relative overflow-x-auto overflow-y-hidden [direction:rtl]"
     role="region"
     aria-label="<%= title %>"
     tabindex="0"

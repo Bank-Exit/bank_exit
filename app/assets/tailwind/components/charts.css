@@ -112,9 +112,13 @@
     }
 }
 
-/* Table with cells colored by their value */
+/*
+ * Table with cells colored by their value. Left to right, inside a right to
+ * left scrolled parent starting on its last column.
+ */
 .chart-heatmap {
     @apply w-full border-separate border-spacing-0 text-xs;
+    direction: ltr;
 
     /* Borders rather than spacing, not to lose the hover between two cells. */
     th,
