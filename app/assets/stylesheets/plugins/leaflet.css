@@ -120,25 +120,3 @@
         margin: initial;
     }
 }
-
-.custom-popup .leaflet-popup-content-wrapper {
-    padding: 0;
-    border-radius: 10px;
-}
-
-.custom-popup .leaflet-popup-content {
-    margin: 0;
-    width: 100% !important;
-}
-
-.method-icons {
-    display: flex;
-    gap: 5px;
-    margin-top: 5px;
-
-    img,
-    svg {
-        width: 24px;
-        height: 24px;
-    }
-}

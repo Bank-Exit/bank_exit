@@ -2,10 +2,6 @@
     .table-of-contents {
         @apply inline-block bg-base-200 rounded-box;
 
-        .toc-title {
-            @apply mb-3 font-bold uppercase tracking-wide;
-        }
-
         .menu li a {
             @apply block!;
         }
