@@ -1,7 +1,7 @@
 import { Controller } from "@hotwired/stimulus";
 
 export default class extends Controller {
-  static targets = ["form", "country", "queryRenderer", "iframe"];
+  static targets = ["form", "queryRenderer", "iframe"];
 
   print(_e) {
     let data = new FormData(this.formTarget);

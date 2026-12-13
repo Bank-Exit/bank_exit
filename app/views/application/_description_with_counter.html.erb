@@ -13,10 +13,7 @@ content_length = f.object.send(input_name)&.length || 0 %>
               as: :text,
               label: f.object.class.human_attribute_name(:description),
               input_html: {
-                data: {
-                  character_counter_target: 'textarea',
-                  action: 'keyup->character-counter#change'
-                }
+                data: { action: 'keyup->character-counter#change' }
               } %>
 
   <p class="text-right text-sm mt-2">

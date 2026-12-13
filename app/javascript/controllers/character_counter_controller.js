@@ -1,17 +1,17 @@
 import { Controller } from "@hotwired/stimulus";
 
 export default class extends Controller {
-  static targets = ["textarea", "counter"];
+  static targets = ["counter"];
   static values = {
     maxCounter: { type: Number, default: 255 },
   };
   static classes = ["within", "near", "out"];
 
   change(e) {
-    this.counter = e.target.value.length;
-    this.counterTarget.innerText = this.counter;
+    const counter = e.target.value.length;
+    this.counterTarget.innerText = counter;
 
-    this.#updateCounter(this.counter);
+    this.#updateCounter(counter);
   }
 
   #updateCounter(currentCounter) {
