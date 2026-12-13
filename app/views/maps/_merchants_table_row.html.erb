@@ -8,10 +8,7 @@
   </th>
 
   <td>
-    <span class="badge badge-sm badge-warning h-auto whitespace-normal py-1 text-left">
-      <%= merchant_icon_svg(merchant.icon, size: 'size-4', naked: true) %>
-      <%= merchant.friendly_category %>
-    </span>
+    <%= merchant_category_badge(merchant, size: :sm) %>
   </td>
 
   <td>

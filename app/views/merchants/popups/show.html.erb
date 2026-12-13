@@ -35,12 +35,9 @@
                 data: { map__popup_target: "merchantLink" } %>
         </h3>
 
-        <% if @merchant.category.present? %>
-          <div class="badge badge-secondary badge-sm h-auto py-0.5">
-            <%= merchant_icon_svg(@merchant.icon, size: "size-4", naked: true) %>
-            <%= @merchant.friendly_category %>
-          </div>
-        <% end %>
+        <%= merchant_category_badge(@merchant,
+              size: :sm,
+              color: "badge-secondary") %>
       </div>
     </header>
 

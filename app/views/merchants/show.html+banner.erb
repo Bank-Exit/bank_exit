@@ -30,12 +30,7 @@
             <%= @merchant.name %>
           </h1>
 
-          <% if @merchant.category.present? %>
-            <div class="badge badge-secondary mx-auto">
-              <%= merchant_icon_svg(@merchant.icon, naked: true) %>
-              <%= @merchant.friendly_category %>
-            </div>
-          <% end %>
+          <%= merchant_category_badge(@merchant, color: "badge-secondary") %>
 
           <div class="avatar-group -space-x-3 justify-center">
             <%= render @merchant.pretty_coins, group: true %>

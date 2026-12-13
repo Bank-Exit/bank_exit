@@ -29,6 +29,28 @@ module MerchantsHelper
     I18n.t('continents').invert
   end
 
+  # Badge and icon sizes of `#merchant_category_badge`.
+  CATEGORY_BADGE_SIZES = {
+    sm: %w[badge-sm size-4],
+    md: [nil, 'size-5']
+  }.freeze
+
+  # Category of the merchant with its icon, nothing without category.
+  #
+  # @param merchant [MerchantDecorator]
+  # @param size [Symbol] :sm or :md
+  # @param color [String] daisyUI color of the badge, e.g. "badge-secondary"
+  def merchant_category_badge(merchant, size: :md, color: 'badge-warning')
+    return if merchant.category.blank?
+
+    badge_size, icon_size = CATEGORY_BADGE_SIZES.fetch(size)
+    classes = ['badge h-auto py-0.5 whitespace-normal text-left', badge_size, color]
+
+    tag.span(class: classes) do
+      safe_join([merchant_icon_svg(merchant.icon, size: icon_size, naked: true), merchant.friendly_category], ' ')
+    end
+  end
+
   def merchant_icon_svg(icon, size: 'size-5', naked: false)
     classes = [size, 'shrink-0']
     classes.push('p-2', 'rounded-full', 'bg-primary', 'text-primary-content') unless naked
