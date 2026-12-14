@@ -7,8 +7,7 @@ class WelcomeTest < ActionDispatch::IntegrationTest
 
     get '/en'
 
-    assert_select %(.list-row a[href="/en/merchants/#{merchant.to_param}"]), count: 2
-    assert_select '.list-row', text: /Fresh bread/
+    assert_select %(#featured_merchants a[href="/en/merchants/#{merchant.to_param}"]), count: 1, text: /Fresh bread/
     assert_not_includes response.body, 'KYC shop'
   end
 

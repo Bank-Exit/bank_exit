@@ -1,6 +1,9 @@
 class WelcomeController < PublicController
   include Statisticable
 
+  # Number of merchants featured next to the map.
+  MERCHANTS_SAMPLE_SIZE = 3
+
   before_action :resume_session
   before_action :set_statistics, only: :index
 
@@ -23,9 +26,9 @@ class WelcomeController < PublicController
     @monero_tutorial = layout_tutorials.find(&:monero_nokyc?)
 
     merchants_sample = Merchant.available.monero.in_france.no_kyc
-                               .includes(:logo_attachment, :banner_attachment)
+                               .with_attached_logo.with_attached_banner
                                .order(Arel.sql('RANDOM()'))
-                               .limit(4)
+                               .limit(MERCHANTS_SAMPLE_SIZE)
     @merchants_sample = MerchantDecorator.wrap(merchants_sample)
   end
 

@@ -205,52 +205,82 @@
 
       <%= link_to t("discover_all", scope: "welcome.index.map"), maps_path, class: "btn btn-primary" %>
     </div>
-  </div>
 
-  <div class="max-xl:container mx-auto px-4">
-    <div class="flex max-md:flex-col gap-3">
-      <div class="w-full lg:w-1/2 xl:w-2/3">
-        <%= render 'maps/map', latitude: @latitude,
-                               longitude: @longitude,
-                               zoom: @zoom,
-                               map_class: "rounded-box" %>
+    <%# From `lg`, the map stretches to the height of the merchants list. %>
+    <div class="grid gap-4 lg:grid-cols-2 xl:grid-cols-3">
+      <div class="lg:min-h-125 xl:col-span-2">
+        <%= render "maps/map",
+              latitude: @latitude,
+              longitude: @longitude,
+              zoom: @zoom,
+              map_class: "max-lg:h-100" %>
       </div>
 
-      <div class="w-full lg:w-1/2 xl:w-1/3">
-        <ul class="list bg-base-200 rounded-box shadow-sm">
-          <% @merchants_sample.each do |merchant| %>
-            <li class="list-row hover:bg-base-100 motion-safe:transition-colors">
-              <div>
-                <%= render 'application/logo_or_initials', model: merchant %>
-              </div>
+      <ul
+        id="featured_merchants"
+        class="grid content-start gap-4 sm:grid-cols-2 lg:grid-cols-1"
+      >
+        <% @merchants_sample.each do |merchant| %>
+          <% banner = merchant.banner.attached? %>
 
-              <div>
-                <p>
-                  <%= link_to merchant.name, merchant_path(merchant), class: "text-lg" %>
-                </p>
-
-                <% if merchant.category.present? %>
-                  <p class="badge badge-sm badge-secondary">
-                    <%= merchant.friendly_category %>
-                  </p>
-                <% end %>
-              </div>
-
-              <% if merchant.description %>
-                <p class="list-col-wrap text-xs opacity-70">
-                  <%= merchant.description.truncate(100) %>
-                </p>
+          <li>
+            <%= link_to merchant_path(merchant),
+                  class: "group card card-lift card-highlight h-full" do %>
+              <% if banner %>
+                <figure class="h-24">
+                  <%= image_tag merchant.banner.variant(:thumb),
+                        alt: "",
+                        loading: "lazy",
+                        class: "size-full object-cover" %>
+                </figure>
               <% end %>
 
-              <div class="flex items-center gap-3">
-                <%= group_coins_list(merchant.coins, size: 'w-8') %>
+              <div class="card-body gap-3 p-4">
+                <header class="<%= class_names( "flex gap-3", banner ? "items-end" : "items-center" ) %>">
+                  <% if merchant.logo.attached? %>
+                    <div
+                      class="
+                        <%= class_names(
+                        "size-14 shrink-0 overflow-hidden rounded-full",
+                        "bg-white ring-4 ring-base-200 transition-colors",
+                        "group-hover:ring-primary",
+                        "group-focus-visible:ring-primary",
+                        "-mt-10": banner
+                        ) %>
+                      "
+                    >
+                      <%= image_tag merchant.logo.variant(:thumb),
+                            alt: "",
+                            loading: "lazy",
+                            class: "size-full object-contain" %>
+                    </div>
+                  <% end %>
 
-                <%= link_to t("see"), merchant_path(merchant), class: "btn btn-primary btn-sm" %>
+                  <h3 class="card-title min-w-0 text-lg wrap-anywhere">
+                    <%= merchant.name %>
+                  </h3>
+                </header>
+
+                <div>
+                  <%= merchant_category_badge(merchant,
+                        size: :sm,
+                        color: "badge-secondary") %>
+                </div>
+
+                <% if merchant.description.present? %>
+                  <p class="line-clamp-2 text-sm opacity-70">
+                    <%= merchant.description.truncate(200) %>
+                  </p>
+                <% end %>
+
+                <footer class="mt-auto">
+                  <%= group_coins_list(merchant.coins, size: "w-8") %>
+                </footer>
               </div>
-            </li>
-          <% end %>
-        </ul>
-      </div>
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
     </div>
   </div>
 </section>
