@@ -52,6 +52,13 @@ class LogScrubberTest < ActiveSupport::TestCase
     assert_includes output.string, 'Started GET "/" for [FILTERED]'
   end
 
+  test 'should scrub every logger of the application' do
+    formatters = Rails.logger.broadcasts.map(&:formatter)
+
+    assert_not_empty formatters
+    assert(formatters.all?(LogScrubber), "Formatters: #{formatters.map(&:class)}")
+  end
+
   test 'should keep the tags of the wrapped formatter' do
     output, logger = build_logger
 
