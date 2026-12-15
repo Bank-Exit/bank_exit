@@ -36,13 +36,32 @@ module Admin
     test 'should fail the Nostr step when the publication fails' do
       sign_in_with_role(:super_admin)
 
-      stub_method(NostrPublisher, :call, ->(*) { raise StandardError, 'CrashTest' }) do
-        post "/admin/merchant_syncs/#{@merchant_sync.id}/nostr_events"
-      end
+      fail_publication
 
       assert_equal 'error', @merchant_sync.merchant_sync_steps.publish_to_nostr.first.status
       assert_redirected_to admin_merchant_syncs_path
-      assert_equal 'CrashTest', flash[:alert]
+      assert_equal I18n.t('admin.nostr_events.create.alert'), flash[:alert]
+    end
+
+    test 'should show the publication error until it is closed, with the focus' do
+      sign_in_with_role(:super_admin)
+
+      fail_publication(format: :turbo_stream)
+
+      assert_response :unprocessable_content
+      assert_includes response.body, I18n.t('admin.nostr_events.create.alert')
+      assert_includes response.body, 'removals#forceRemove'
+      assert_includes response.body, 'data-removals-focus-value="true"'
+    end
+
+    test 'should show the escaped publication error with its backtrace' do
+      sign_in_with_role(:super_admin)
+
+      fail_publication(format: :turbo_stream)
+
+      assert_includes response.body, 'StandardError: Crash &lt;b&gt;Test&lt;/b&gt;'
+      assert_includes response.body, 'nostr_events_test.rb'
+      assert_includes response.body, '<details'
     end
 
     {
@@ -74,6 +93,15 @@ module Admin
       end
 
       publications
+    end
+
+    # @param format [Symbol] :html, or :turbo_stream as Turbo submits the link
+    def fail_publication(format: :html)
+      headers = format == :turbo_stream ? { 'Accept' => "#{Mime[:turbo_stream]}, text/html" } : {}
+
+      stub_method(NostrPublisher, :call, ->(*) { raise StandardError, 'Crash <b>Test</b>' }) do
+        post "/admin/merchant_syncs/#{@merchant_sync.id}/nostr_events", headers: headers
+      end
     end
   end
 end

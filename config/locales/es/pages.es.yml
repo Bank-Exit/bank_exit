@@ -329,10 +329,11 @@ es:
         routing_details: Detalles del viaje (en inglés)
 
     refresh:
-      refresh_success:
+      refresh_success_html:
         zero: La sincronización ha terminado.
         one: 'La sincronización ha terminado, se ha añadido <strong>1</strong> nuevo comerciante al <a href="%{link}">mapa</a> 🎉'
         other: 'La sincronización ha terminado, se han añadido <strong>%{count}</strong> nuevos comerciantes al <a href="%{link}">mapa</a> 🎉'
+      refresh_failure: La sincronización ha fallado.
 
     popups:
       show:

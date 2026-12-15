@@ -2,13 +2,14 @@ require 'test_helper'
 
 class ApplicationHelperTest < ActionView::TestCase
   {
-    'notice' => { alert: 'alert-success', button: 'btn-success' },
-    :info => { alert: 'alert-info', button: 'btn-info' },
-    'warning' => { alert: 'alert-warning', button: 'btn-warning' },
-    'alert' => { alert: 'alert-error', button: 'btn-error' }
-  }.each do |flash_type, classes|
-    test "should give the classes of a #{flash_type.inspect} flash" do
-      assert_equal classes, flash_classes(flash_type)
+    'notice' => 'alert-success',
+    :info => 'alert-info',
+    'warning' => 'alert-warning',
+    'alert' => 'alert-error',
+    'unknown' => 'alert-error'
+  }.each do |flash_type, alert_class|
+    test "should give the alert class of a #{flash_type.inspect} flash" do
+      assert_equal alert_class, flash_classes(flash_type)
     end
   end
 

@@ -73,5 +73,6 @@
 
     <%= turbo_stream_from :flashes %>
     <%= turbo_stream_from [:flashes, I18n.locale] %>
+    <%= turbo_stream_from [:admin, :flashes, I18n.locale] if current_user %>
   </body>
 </html>

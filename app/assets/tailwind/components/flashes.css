@@ -1,3 +1,16 @@
 #flashes {
     @apply space-y-2;
+
+    /* In the text color of the alert: visible whatever its type. */
+    :focus-visible {
+        @apply outline-2 outline-offset-2 outline-current;
+    }
+
+    .collapse-title {
+        @apply py-2 ps-3 text-xs font-semibold;
+    }
+
+    .collapse-content {
+        @apply px-3;
+    }
 }

@@ -3,6 +3,10 @@ de:
     nav:
       admin_area: Adminbereich
 
+    flash:
+      error_details: "Fehlerdetails"
+      backtrace: "Aufrufstapel"
+
     header:
       collectif: Kollektiv
       bank_exit: Bank-Exit

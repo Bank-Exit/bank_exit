@@ -3,6 +3,10 @@ fr:
     nav:
       admin_area: Espace admin
 
+    flash:
+      error_details: "Détails de l'erreur"
+      backtrace: "Pile d'appels"
+
     header:
       collectif: Collectif
       bank_exit: Sortie De Banque

@@ -1,32 +1,74 @@
-<%# locals: (flash_type:, message:, disappear:) %>
-
-<% classes = flash_classes(flash_type) %>
+<%# locals: (flash_type:, message:, disappear:, exception: nil, focus: false) %>
 
 <div
   role="alert"
-  class="<%= class_names(['alert max-w-96 place-items-start items-center gap-2', classes[:alert], 'appear-then-fade': disappear]) %>"
+  class="
+    <%= class_names(
+    'alert alert-soft relative grid-cols-1 w-96 max-w-[calc(100vw-2rem)]',
+    'p-3 shadow-lg border-current/20 text-sm',
+    flash_classes(flash_type),
+    'appear-then-fade': disappear
+    ) %>
+  "
   data-controller="removals"
-  data-action="animationend->removals#remove"
+  data-removals-focus-value="<%= focus %>"
+  data-action="
+    animationend->removals#remove
+    keydown.esc@document->removals#closeOnEscape:capture
+  "
 >
-  <%= lucide_icon 'info', class: 'w-4 h-4' %>
+  <div class="w-full min-w-0 space-y-1">
+    <div class="<%= class_names('max-h-64 overflow-y-auto', 'pr-7': !disappear) %>">
+      <%= message %>
+    </div>
 
-  <div>
-    <% unless disappear %>
-      <p class="text-xs italic mb-1"><%= l(Time.current) %></p>
+    <% if exception %>
+      <details
+        class="
+          collapse collapse-arrow mt-2 rounded-field border
+          border-current/15 bg-current/5
+        "
+      >
+        <summary class="collapse-title"><%= t('.error_details') %></summary>
+
+        <% raw_error = "#{exception.class}: #{exception.message}" %>
+        <% report = [raw_error, *exception.backtrace].join("\n") %>
+
+        <div class="collapse-content">
+          <pre
+            tabindex="0"
+            role="region"
+            aria-label="<%= t('.backtrace') %>"
+            class="max-h-64 overflow-auto text-xs whitespace-pre-wrap break-all"
+          ><%= report %></pre>
+        </div>
+      </details>
     <% end %>
 
-    <div class="max-h-64 overflow-y-auto">
-      <%== message %>
-    </div>
+    <% unless disappear %>
+      <p class="mt-2 flex items-center gap-1 border-t border-current/20 pt-2 text-xs">
+        <%= lucide_icon 'clock', class: 'size-3.5 shrink-0', 'aria-hidden': true %>
+
+        <time datetime="<%= Time.current.iso8601 %>">
+          <%= l(Time.current) %>
+        </time>
+      </p>
+    <% end %>
   </div>
 
   <% unless disappear %>
     <button
-      class="<%= class_names(['btn btn-xs btn-square', classes[:button]]) %>"
+      type="button"
+      class="
+        btn btn-ghost btn-circle btn-xs absolute top-2 right-2
+        hover:bg-current/10 focus-visible:bg-current/10
+      "
+      title="<%= t('close') %>"
       aria-label="<%= t('close') %>"
+      data-removals-target="close"
       data-action="click->removals#forceRemove"
     >
-      <%= lucide_icon 'x' %>
+      <%= lucide_icon 'x', class: 'size-4', 'aria-hidden': true %>
     </button>
   <% end %>
 </div>

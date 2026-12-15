@@ -275,3 +275,4 @@ fr:
     nostr_events:
       create:
         notice: La note a bien été publiée sur Nostr
+        alert: La publication de la note sur Nostr a échoué

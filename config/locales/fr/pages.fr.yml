@@ -330,10 +330,11 @@ fr:
         routing_details: Détails du trajet (en anglais)
 
     refresh:
-      refresh_success:
+      refresh_success_html:
         zero: La synchronisation est terminée.
         one: 'La synchronisation est terminée, <strong>1</strong> nouveau commerçant a été référencé sur <a href="%{link}">la carte</a> 🎉'
         other: 'La synchronisation est terminée, <strong>%{count}</strong> nouveaux commerçants ont été référencés sur <a href="%{link}">la carte</a> 🎉'
+      refresh_failure: La synchronisation a échoué.
 
     popups:
       show:

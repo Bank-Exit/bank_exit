@@ -275,3 +275,4 @@ de:
     nostr_events:
       create:
         notice: Die Notiz wurde erfolgreich auf Nostr veröffentlicht
+        alert: Die Veröffentlichung der Notiz auf Nostr ist fehlgeschlagen

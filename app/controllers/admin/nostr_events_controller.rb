@@ -20,9 +20,14 @@ module Admin
       redirect_to admin_merchant_syncs_path
     rescue StandardError => e
       @nostr_step.mark_as_fail(e)
+      @exception = e
 
-      flash[:alert] = e.message
-      redirect_to admin_merchant_syncs_path
+      respond_to do |format|
+        # The backtrace is too large for the session cookie: the error is
+        # rendered right away, and stays displayed until the admin closes it.
+        format.turbo_stream { render status: :unprocessable_content }
+        format.html { redirect_to admin_merchant_syncs_path, alert: t('.alert') }
+      end
     end
 
     private

@@ -58,7 +58,7 @@ class FetchMerchants < ApplicationService
   rescue StandardError => e
     @merchant_sync.mark_as_fail!
 
-    Merchant.broadcast_flash(:alert, e.message)
+    Merchant.broadcast_admin_error('merchants.refresh.refresh_failure', e)
   end
 
   # The cache is always expired, as data may have been saved
@@ -74,8 +74,10 @@ class FetchMerchants < ApplicationService
   def broadcast_success
     I18n.available_locales.each do |locale|
       I18n.with_locale(locale) do
-        message = I18n.t(
-          'refresh_success',
+        # `I18n.t` gives a plain string, escaped by the flash: the view helper
+        # marks the `_html` translation as safe and escapes its interpolations.
+        message = ApplicationController.helpers.t(
+          'refresh_success_html',
           link: maps_url,
           scope: 'merchants.refresh',
           count: @merchant_sync.added_merchants_count

@@ -275,3 +275,4 @@ en:
     nostr_events:
       create:
         notice: Note has been published to Nostr successfully
+        alert: Publishing the note to Nostr failed

@@ -60,7 +60,29 @@ class FetchMerchantsTest < ActiveSupport::TestCase
     assert_no_difference(-> { Merchant.count }) { sync }
 
     assert_statuses 'error', overpass_api: 'error'
-    assert_equal [:alert], @flashes
+    assert_equal [:alert], @flashes.uniq
+  end
+
+  test 'should show the failure with its error and backtrace to the admins only' do
+    stub_request(:get, /overpass-api.de/).to_raise('Overpass <b>Exception</b>')
+
+    sync
+
+    alert = capture_turbo_stream_broadcasts(%i[admin flashes en]).sole.to_html
+
+    assert_includes alert, I18n.t('merchants.refresh.refresh_failure', locale: :en)
+    assert_includes alert, 'StandardError: Overpass &lt;b&gt;Exception&lt;/b&gt;'
+    assert_includes alert, 'fetch_merchants.rb'
+    assert_includes alert, '<details'
+    assert_no_turbo_stream_broadcasts :flashes
+  end
+
+  test 'should announce the new merchants in HTML' do
+    sync
+
+    notice = capture_turbo_stream_broadcasts(%i[flashes en]).sole.to_html
+
+    assert_includes notice, '<strong>3</strong>'
   end
 
   test 'should store the features before and after the update of a merchant' do

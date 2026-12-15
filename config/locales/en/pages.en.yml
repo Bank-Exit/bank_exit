@@ -329,10 +329,11 @@ en:
         routing_details: Routing details
 
     refresh:
-      refresh_success:
+      refresh_success_html:
         zero: Synchronization is complete.
         one: 'Synchronization is complete, <strong>1</strong> new merchant has been added to <a href="%{link}">the map</a> 🎉'
         other: 'Synchronization is complete, <strong>%{count}</strong> new merchants have been added to <a href="%{link}">the map</a> 🎉'
+      refresh_failure: The synchronization failed.
 
     popups:
       show:

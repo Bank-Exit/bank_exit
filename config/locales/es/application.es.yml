@@ -3,6 +3,10 @@ es:
     nav:
       admin_area: Área de administración
 
+    flash:
+      error_details: "Detalles del error"
+      backtrace: "Pila de llamadas"
+
     header:
       collectif: Colectivo
       bank_exit: Bank-Exit

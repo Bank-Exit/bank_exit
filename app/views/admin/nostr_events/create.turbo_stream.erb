@@ -1,0 +1,8 @@
+<%= turbo_stream.prepend 'flashes' do %>
+  <%= render 'application/flash',
+             flash_type: 'alert',
+             message: t('.alert'),
+             disappear: false,
+             exception: @exception,
+             focus: true %>
+<% end %>

@@ -329,10 +329,11 @@ it:
         routing_details: Dettagli del percorso
 
     refresh:
-      refresh_success:
+      refresh_success_html:
         zero: La sincronizzazione è completata.
         one: 'La sincronizzazione è completata, <strong>1</strong> nuovo commerciante è stato aggiunto alla <a href="%{link}">mappa</a> 🎉'
         other: 'La sincronizzazione è completata, <strong>%{count}</strong> nuovi commercianti sono stati aggiunti alla <a href="%{link}">mappa</a> 🎉'
+      refresh_failure: La sincronizzazione non è riuscita.
 
     popups:
       show:

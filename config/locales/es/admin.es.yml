@@ -275,3 +275,4 @@ es:
     nostr_events:
       create:
         notice: La nota se ha publicado correctamente en Nostr
+        alert: La publicación de la nota en Nostr ha fallado
