@@ -1,4 +1,14 @@
 module MapsHelper
+  LEAFLET_STYLESHEETS = [
+    'https://unpkg.com/leaflet@2.0.0-beta.6/dist/leaflet.css',
+    'https://cdn.jsdelivr.net/npm/leaflet.markercluster@2.0.0-beta.1/dist/MarkerCluster.Default.css'
+  ].freeze
+
+  # Before the application styles, which override them in `plugins/leaflet.css`.
+  def map_stylesheet_tags
+    stylesheet_link_tag(*LEAFLET_STYLESHEETS)
+  end
+
   def map_css_height
     'md:h-[calc(100dvh-64px)]'
   end
