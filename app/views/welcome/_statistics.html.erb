@@ -1,0 +1,61 @@
+<%# locals: (merchants_statistics:, coins_statistics:, directories_statistics:) %>
+
+<section class="py-8">
+  <div class="container mx-auto px-4">
+    <div class="flex max-sm:flex-col justify-between gap-4 mb-8">
+      <div class="space-y-2">
+        <h2 class="text-4xl font-bold">
+          <%= t('statistics.show.title') %>
+        </h2>
+      </div>
+
+      <%= link_to t("welcome.statistics.see_all_statistics"), statistics_path, class: "btn btn-primary" %>
+    </div>
+
+    <div class="grid md:grid-cols-4 gap-6">
+      <div class="stat bg-base-200 rounded-box">
+        <% merchants_count = merchants_statistics[:enabled] %>
+
+        <div class="stat-value text-primary">
+          <%= number_with_delimiter(merchants_count) %>
+        </div>
+
+        <div class="stat-title">
+          <%= Merchant.model_name.human(count: merchants_count).capitalize %>
+        </div>
+      </div>
+
+      <div class="stat bg-base-200 rounded-box">
+        <div class="stat-value">
+          <%= number_with_delimiter(coins_statistics[:bitcoin_world]) %>
+        </div>
+
+        <div class="stat-title">
+          Bitcoin
+        </div>
+      </div>
+
+      <div class="stat bg-base-200 rounded-box">
+        <div class="stat-value">
+          <%= number_with_delimiter(coins_statistics[:monero_world]) %>
+        </div>
+
+        <div class="stat-title">
+          Monero
+        </div>
+      </div>
+
+      <div class="stat bg-base-200 rounded-box">
+        <% directories_count = directories_statistics[:enabled] %>
+
+        <div class="stat-value">
+          <%= number_with_delimiter(directories_count) %>
+        </div>
+
+        <div class="stat-title">
+          <%= Directory.model_name.human(count: directories_count).capitalize %>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

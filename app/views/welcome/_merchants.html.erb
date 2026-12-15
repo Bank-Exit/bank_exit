@@ -1,0 +1,39 @@
+<%# locals: (merchants:, latitude:, longitude:, zoom:) %>
+
+<section class="py-10">
+  <div class="container mx-auto px-4">
+    <div class="flex max-sm:flex-col justify-between gap-4 mb-8">
+      <div class="space-y-2">
+        <h2 class="text-4xl font-bold">
+          <%= t("title", scope: "welcome.index.map") %>
+        </h2>
+
+        <p class="opacity-70">
+          <%= t("subtitle", scope: "welcome.index.map") %>
+        </p>
+      </div>
+
+      <%= link_to t("discover_all", scope: "welcome.index.map"), maps_path, class: "btn btn-primary" %>
+    </div>
+
+    <%# From `lg`, the map stretches to the height of the merchants list. %>
+    <div class="grid gap-4 lg:grid-cols-2 xl:grid-cols-3">
+      <div class="lg:min-h-125 xl:col-span-2">
+        <%= render "maps/map",
+              latitude: latitude,
+              longitude: longitude,
+              zoom: zoom,
+              map_class: "max-lg:h-100" %>
+      </div>
+
+      <ul
+        id="featured_merchants"
+        class="grid content-start gap-4 sm:grid-cols-2 lg:grid-cols-1"
+      >
+        <% merchants.each do |merchant| %>
+          <li><%= render "welcome/featured_merchant", merchant: merchant %></li>
+        <% end %>
+      </ul>
+    </div>
+  </div>
+</section>

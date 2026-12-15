@@ -1,0 +1,136 @@
+<section class="hero bg-fixed overflow-hidden <%= random_bg_hero_banner %>">
+  <div class="hero-overlay"></div>
+
+  <div class="container mx-auto px-4 pt-20 py-12 relative">
+    <div class="space-y-6 lg:space-y-10 mx-auto max-w-4xl text-center">
+      <%= image_tag logo_by_locale,
+            class: "w-48 mx-auto hover:scale-110 motion-safe:transition-transform",
+            alt: "Logo Bank-Exit",
+            width: 192, height: 192 %>
+
+      <div
+        class="
+          max-w-5xl mx-auto text-[clamp(1.5rem,8vw,2.25rem)] md:text-6xl
+          font-black tracking-tight leading-tight
+        "
+      >
+        <span>
+          <span><%= t('welcome.index.headlines.part1') %></span>
+
+          <span class="text-rotate duration-8000">
+            <span class="justify-items-stretch">
+              <span class="headline-badge bg-base-content text-base-100">
+                <%= Merchant.model_name.human(count: 2) %>
+              </span>
+
+              <span class="headline-badge bg-base-content text-base-100">
+                <%= t('welcome.index.headlines.part2.pros') %>
+              </span>
+            </span>
+          </span>
+
+          <br>
+
+          <span class="inline-block"><%= t('welcome.index.headlines.part3') %></span>
+
+          <span class="text-rotate duration-8000 delay-1000">
+            <span class="justify-items-stretch">
+              <span class="headline-badge bg-bitcoin text-base-100">
+                Bitcoin
+              </span>
+
+              <span class="headline-badge bg-monero text-base-100">
+                Monero
+              </span>
+
+              <span class="headline-badge bg-june text-black/90">June</span>
+            </span>
+          </span>
+        </span>
+      </div>
+
+      <p class="text-xl opacity-90 max-w-2xl mx-auto">
+        <%= t('welcome.index.headlines.subtitle') %>
+      </p>
+    </div>
+
+    <div class="mx-auto mt-8 max-w-3xl">
+      <%= simple_form_for '',
+              url: maps_path,
+              method: :get,
+              html: { class: 'join max-md:join-vertical w-full', id: 'home_search' } do |f| %>
+        <%= f.input :search, as: :search, label: false, wrapper: false, input_html: { class: "input input-lg max-md:py-3 md:input-xl join-item", autocomplete: "off", aria: { label: t('search') } }, placeholder: t('simple_form.placeholders.map.search') %>
+
+        <%= f.submit t('search'), class: 'btn md:btn-xl btn-primary join-item' %>
+      <% end %>
+
+      <div class="flex flex-wrap gap-2 mt-4">
+        <div>
+          <input
+            type="checkbox"
+            id="monero-option"
+            value="monero"
+            class="sr-only peer"
+            name="coins[]"
+            form="home_search"
+            checked
+          >
+
+          <label
+            class="
+              badge badge-monero opacity-50 peer-checked:opacity-100
+              cursor-pointer peer-focus-visible:focus-ring
+            "
+            for="monero-option"
+          >
+            ɱ Monero
+          </label>
+        </div>
+
+        <div>
+          <input
+            type="checkbox"
+            id="bitcoin-option"
+            value="bitcoin"
+            class="sr-only peer"
+            name="coins[]"
+            form="home_search"
+            checked
+          >
+
+          <label
+            class="
+              badge badge-bitcoin opacity-50 peer-checked:opacity-100
+              cursor-pointer peer-focus-visible:focus-ring
+            "
+            for="bitcoin-option"
+          >
+            ₿ Bitcoin
+          </label>
+        </div>
+
+        <div>
+          <input
+            type="checkbox"
+            id="june-option"
+            value="june"
+            class="sr-only peer"
+            name="coins[]"
+            form="home_search"
+            checked
+          >
+
+          <label
+            class="
+              badge badge-june opacity-50 peer-checked:opacity-100
+              cursor-pointer peer-focus-visible:focus-ring
+            "
+            for="june-option"
+          >
+            Ğ1 June
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
