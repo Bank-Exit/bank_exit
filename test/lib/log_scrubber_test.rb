@@ -13,6 +13,11 @@ class LogScrubberTest < ActiveSupport::TestCase
     'a phone number' => ['Call (555) 555-5555', 'Call ([FILTERED]'],
     'a social security number' => ['SSN 123-45-6789', 'SSN [FILTERED]'],
     'an IP address' => ['Started GET "/" for 127.0.0.1', 'Started GET "/" for [FILTERED]'],
+    'an IPv6 address' => ['Started GET "/" for 2a01:cb00:1234:5678:9abc:def0:1234:5678',
+                          'Started GET "/" for [FILTERED]'],
+    'a compressed IPv6 address' => ['Started GET "/" for 2a01:cb00::1', 'Started GET "/" for [FILTERED]'],
+    'the IPv6 loopback address' => ['Started GET "/" for ::1', 'Started GET "/" for [FILTERED]'],
+    'an IPv4-mapped IPv6 address' => ['Started GET "/" for ::ffff:192.0.2.1', 'Started GET "/" for ::ffff:[FILTERED]'],
     'a MAC address' => ['Device a0:b1:c2:d3:e4:f5', 'Device [FILTERED]']
   }.each do |data, (message, scrubbed)|
     test "should filter #{data}" do
@@ -22,6 +27,17 @@ class LogScrubberTest < ActiveSupport::TestCase
 
   test 'should keep a message without personal data' do
     assert_equal 'Completed 200 OK in 12ms', LogScrubber.scrub('Completed 200 OK in 12ms')
+  end
+
+  test 'should keep a time looking like an IPv6 address' do
+    message = 'Started GET "/" for ::1 at 2026-12-15 14:28:14 +0100'
+
+    assert_equal 'Started GET "/" for [FILTERED] at 2026-12-15 14:28:14 +0100', LogScrubber.scrub(message)
+  end
+
+  test 'should keep a namespaced constant' do
+    assert_equal 'Processing by Admin::DashboardController#index',
+                 LogScrubber.scrub('Processing by Admin::DashboardController#index')
   end
 
   test 'should return an empty message for nil' do

@@ -1,10 +1,13 @@
+require 'ipaddr'
+
 # Logger formatter hiding personal data in the logs: passwords in URLs,
-# emails, credit card, phone and social security numbers, IP and MAC
-# addresses.
+# emails, credit card, phone and social security numbers, IPv4, IPv6 and
+# MAC addresses.
 #
 #   Rails.logger.formatter = LogScrubber.new(Rails.logger.formatter)
 #
-# Port of the `logstop` gem (MIT License, copyright (c) 2018 Andrew Kane).
+# Port of the `logstop` gem (MIT License, copyright (c) 2018 Andrew Kane),
+# which does not filter the IPv6 addresses.
 class LogScrubber < Logger::Formatter
   FILTERED = '[FILTERED]'.freeze
 
@@ -22,11 +25,31 @@ class LogScrubber < Logger::Formatter
     /\b[0-9a-f]{2}(?:(?::|%3A)[0-9a-f]{2}){5}\b/i => FILTERED
   }.freeze
 
+  # Also matches a time such as `14:28:14`: a candidate is filtered only when
+  # it is a valid IPv6 address.
+  IPV6_CANDIDATE = /(?<![\w:])(?:\h{0,4}:){2,7}\h{0,4}(?![\w:])/
+
   def self.scrub(message)
-    FILTERS.reduce(message.to_s) do |scrubbed, (regex, replacement)|
-      scrubbed.gsub(regex, replacement)
+    scrubbed = FILTERS.reduce(message.to_s) do |filtered, (regex, replacement)|
+      filtered.gsub(regex, replacement)
+    end
+
+    scrub_ipv6(scrubbed)
+  end
+
+  def self.scrub_ipv6(message)
+    message.gsub(IPV6_CANDIDATE) do |candidate|
+      ipv6?(candidate) ? FILTERED : candidate
     end
   end
+  private_class_method :scrub_ipv6
+
+  def self.ipv6?(candidate)
+    IPAddr.new(candidate).ipv6?
+  rescue IPAddr::InvalidAddressError
+    false
+  end
+  private_class_method :ipv6?
 
   # @param formatter [Logger::Formatter] formatter whose output is scrubbed
   def initialize(formatter = nil)
