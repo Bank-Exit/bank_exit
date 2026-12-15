@@ -2,8 +2,10 @@ class ProfesionalDecorator < ApplicationDecorator
   # Returns the initials of a name, using only letters and numbers.
   #
   # - Non-alphanumeric characters (e.g., punctuation, symbols) are removed before processing.
+  #   Letters and numbers of every script are kept, accented ones included.
   # - If the name has only one word, returns the first two alphanumeric characters, uppercased.
   # - If the name has multiple words, returns the first alphanumeric character from the first and last words.
+  # - If the name has no letter nor number, returns its first two characters.
   #
   # @return [String] The initials extracted from the name.
   #
@@ -25,7 +27,11 @@ class ProfesionalDecorator < ApplicationDecorator
   #
   # @example Name with parentheses and question marks
   #   user.name = "Dr. John (Doe)?"
-  #   user.initials # => "DJ"
+  #   user.initials # => "DD"
+  #
+  # @example Name with accented letters
+  #   user.name = "Éclair Ça"
+  #   user.initials # => "ÉÇ"
   #
   # @example Multi-word name with symbols
   #   user.name = "Mary-Kate O'Neil!"
@@ -39,18 +45,17 @@ class ProfesionalDecorator < ApplicationDecorator
   #   user.name = ""
   #   user.initials # => ""
   def initials
-    return '' if name.strip.empty?
+    words = name.split.map { |word| word.gsub(/[^[:alnum:]]/, '') }
+    words = words.compact_blank
 
-    parts = name.strip.split.map do |part|
-      part.gsub(/[^a-zA-Z0-9]/, '')
-    end.reject(&:empty?)
-
-    if parts.length == 1
-      parts.first[0, 2].upcase
+    case words.size
+    when 0
+      name.strip.first(2)
+    when 1
+      words.first.first(2).upcase
     else
-      (parts.first[0] + parts.last[0]).upcase
+      first_letters = words.first.first + words.last.first
+      first_letters.upcase
     end
-  rescue StandardError
-    name.strip.first(2)
   end
 end

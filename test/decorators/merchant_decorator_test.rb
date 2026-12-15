@@ -4,6 +4,25 @@ class MerchantDecoratorTest < ActiveSupport::TestCase
   ADDRESS = { house_number: '12', street: 'Rue Exemple', postcode: '75000', city: 'Paris', country: 'fr' }.freeze
 
   {
+    'Alice' => 'AL',
+    'Alice Smith' => 'AS',
+    'John Ronald Reuel Tolkien' => 'JT',
+    '  Marie Curie  ' => 'MC',
+    'Dr. John (Doe)?' => 'DD',
+    "Mary-Kate O'Neil!" => 'MO',
+    'Q' => 'Q',
+    '' => '',
+    'Éclair Ça' => 'ÉÇ',
+    'École' => 'ÉC',
+    'Кафе Москва' => 'КМ',
+    '!!!' => '!!'
+  }.each do |name, initials|
+    test "should give #{initials.inspect} as initials of #{name.inspect}" do
+      assert_equal initials, decorate(name: name).initials
+    end
+  end
+
+  {
     {} => ['12 Rue Exemple', '75000 Paris', '🇫🇷 France'],
     { multiline: false } => ['12 Rue Exemple 75000 Paris', '🇫🇷 France'],
     { show_country: false } => ['12 Rue Exemple', '75000 Paris'],
