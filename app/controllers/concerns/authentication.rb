@@ -39,7 +39,7 @@ module Authentication
   end
 
   def start_new_session_for(user)
-    user.sessions.create!(user_agent: request.user_agent, ip_address: encrypted_ip).tap do |session|
+    user.sessions.create!(user_agent: request.user_agent, ip_address: hashed_ip).tap do |session|
       Current.session = session
       cookies.signed[:session_id] = {
         value: session.id, expires: Session::DURATION.from_now, httponly: true, same_site: :lax

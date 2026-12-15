@@ -5,7 +5,7 @@ class ApplicationController < ActionController::Base
   prepend ActionPolicy::SimpleDelegator
   include Pagy::Method
 
-  rate_limit to: 100, within: 1.minute, by: -> { encrypted_ip }
+  rate_limit to: 100, within: 1.minute, by: -> { hashed_ip }
 
   rescue_from ActionPolicy::Unauthorized, with: :unauthorized_access
 
@@ -32,8 +32,8 @@ class ApplicationController < ActionController::Base
 
   # Hashes the IP with a secret key: a plain hash could be reversed by
   # hashing every IPv4 address.
-  def encrypted_ip
-    key = Rails.application.key_generator.generate_key('encrypted_ip')
+  def hashed_ip
+    key = Rails.application.key_generator.generate_key('hashed_ip')
 
     OpenSSL::HMAC.hexdigest('SHA256', key, request.remote_ip)
   end

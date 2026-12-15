@@ -4,7 +4,7 @@ class SessionsController < PublicController
 
   rate_limit to: 10, within: 3.minutes, only: :create,
              with: -> { redirect_to new_session_path, alert: 'Try again later.' },
-             by: -> { encrypted_ip }
+             by: -> { hashed_ip }
 
   # @route GET /fr/session/new {locale: "fr"} (new_session_fr)
   # @route GET /es/session/new {locale: "es"} (new_session_es)

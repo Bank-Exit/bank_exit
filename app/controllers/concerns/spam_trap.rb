@@ -9,7 +9,7 @@ module SpamTrap
     # emails or opens a Github issue. Bots ignoring the honeypot field are
     # answered with a `429 Too Many Requests`.
     def rate_limit_submissions
-      rate_limit to: 5, within: 10.minutes, only: :create, by: -> { encrypted_ip }
+      rate_limit to: 5, within: 10.minutes, only: :create, by: -> { hashed_ip }
     end
   end
 

@@ -15,7 +15,7 @@ class MapsController < PublicController
 
   # The GPX export is heavy to generate when not cached yet.
   rate_limit to: 10, within: 10.minutes, only: :export_merchants,
-             by: -> { encrypted_ip }, name: 'export_merchants'
+             by: -> { hashed_ip }, name: 'export_merchants'
 
   before_action :set_zoom, :set_latitude, :set_longitude
   before_action :redirect_to_localized_map, if: :unlocalized_map?, only: :index
