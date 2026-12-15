@@ -63,6 +63,48 @@ class SEOHelperTest < ActionView::TestCase
     assert_not schema_dot_org_project(project).key?(:datePublished)
   end
 
+  test 'should describe the payment of a directory as the one of a merchant' do
+    directory = FactoryBot.create(:directory)
+    FactoryBot.create(:coin_wallet, :bitcoin, walletable: directory)
+    FactoryBot.create(:coin_wallet, :monero, walletable: directory)
+    FactoryBot.create(:coin_wallet, :june, walletable: directory, enabled: false)
+
+    json = schema_dot_org_directory(directory)
+
+    assert_equal 'Cryptocurrency', json[:paymentAccepted]
+    assert_equal 'BTC, XMR', json[:currenciesAccepted]
+    assert_not json.key?(:acceptedPaymentMethod)
+  end
+
+  test 'should give the contacts of a directory their own properties' do
+    directory = FactoryBot.create(:directory)
+    FactoryBot.create(:contact_way, :email, value: 'foo@example.test', contactable: directory)
+    FactoryBot.create(:contact_way, :phone, value: '+33123456789', contactable: directory)
+    FactoryBot.create(:contact_way, :website, value: 'https://foo.example.test', contactable: directory)
+    twitter = FactoryBot.create(:contact_way, :twitter, value: 'foo', contactable: directory)
+
+    json = schema_dot_org_directory(directory)
+
+    assert_equal(
+      { email: 'foo@example.test', telephone: '+33123456789', url: 'https://foo.example.test', sameAs: [twitter.value] },
+      json.slice(:email, :telephone, :url, :sameAs)
+    )
+  end
+
+  test 'should describe a directory with its description, address and logo' do
+    directory = FactoryBot.create(:directory, :with_logo)
+    # Not saved: the geocoding would replace the address.
+    directory.build_address(house_number: '12', street: 'Rue Exemple', postcode: '75000', city: 'Paris',
+                            country_code: 'fr')
+
+    json = schema_dot_org_directory(directory)
+
+    assert_equal directory.description, json[:description]
+    assert_equal({ '@type': 'PostalAddress', streetAddress: '12 Rue Exemple', postalCode: '75000',
+                   addressLocality: 'Paris', addressCountry: 'fr' }, json[:address])
+    assert_predicate json[:logo], :present?
+  end
+
   test 'should rate a merchant from its comments which are not flagged, on the form scale' do
     merchant = merchant_with_comments(ratings: [4, 2], flagged_rating: 1)
 

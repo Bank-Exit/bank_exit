@@ -189,17 +189,20 @@ module SEOHelper
       name: directory.name
     }
 
-    coin_wallets = directory.coin_wallets.enabled
-    contact_ways = directory.contact_ways.enabled
+    json[:description] = directory.description if directory.description.present?
 
-    json[:acceptedPaymentMethod] = coin_wallets.map(&:coin).join(', ') if coin_wallets.any?
-
-    if contact_ways.any?
-      json[:sameAs] = []
-      contact_ways.each do |contact|
-        json[:sameAs] << contact.value
-      end
+    tickers = directory.enabled_coin_wallets.filter_map { MerchantDecorator::TICKERS[it.coin.to_sym] }
+    if tickers.any?
+      json[:paymentAccepted] = 'Cryptocurrency'
+      json[:currenciesAccepted] = tickers.uniq.join(', ')
     end
+
+    json.merge!(schema_dot_org_contacts(directory.enabled_contact_ways))
+
+    json[:logo] = image_url(url_for(directory.logo)) if directory.logo.attached?
+    json[:photo] = image_url(url_for(directory.banner)) if directory.banner.attached?
+
+    json[:address] = schema_dot_org_address(directory.address) if directory.address
 
     json
   end
@@ -256,6 +259,41 @@ module SEOHelper
     json[:description] = article.overview if article.overview
     json[:articleBody] = strip_tags(article.render_template)
     json[:video] = schema_dot_org_video(article) if article.video?
+
+    json
+  end
+
+  # The email, phone and website are properties of their own: only the other
+  # links, such as the social networks, are listed in `sameAs`.
+  #
+  # @param contact_ways [Array<ContactWay>]
+  def schema_dot_org_contacts(contact_ways)
+    json = {}
+
+    email = contact_ways.find(&:email?)
+    phone = contact_ways.find(&:phone?)
+    website = contact_ways.find(&:website?)
+
+    json[:email] = email.value if email
+    json[:telephone] = phone.value if phone
+    json[:url] = website.value if website
+
+    links = contact_ways.reject(&:website?).map(&:value)
+    links = links.grep(%r{\Ahttps?://})
+    json[:sameAs] = links if links.any?
+
+    json
+  end
+
+  # @param address [Address]
+  def schema_dot_org_address(address)
+    street_address = [address.house_number, address.street].compact_blank.join(' ')
+
+    json = { '@type': 'PostalAddress' }
+    json[:streetAddress] = street_address if street_address.present?
+    json[:postalCode] = address.postcode if address.postcode.present?
+    json[:addressLocality] = address.city if address.city.present?
+    json[:addressCountry] = address.country_code if address.country_code.present?
 
     json
   end
