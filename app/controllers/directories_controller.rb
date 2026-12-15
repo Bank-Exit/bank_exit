@@ -37,8 +37,6 @@ class DirectoriesController < PublicController
     @directories = DirectoryDecorator.wrap(directories)
     @directories_spotlight = Directory.enabled.spotlights.includes(:logo_attachment, :string_translations).shuffle
 
-    set_meta_tags canonical: directories_url
-
     respond_to do |format|
       format.html
       format.turbo_stream if filter_params.present? || params[:page].present?

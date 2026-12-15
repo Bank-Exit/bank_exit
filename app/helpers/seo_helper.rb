@@ -2,6 +2,9 @@ module SEOHelper
   ORGANIZATION_NAME = 'Collectif Sortie de Banque'.freeze
 
   def seo_meta_tags(pagy)
+    page = indexed_page(pagy)
+    canonical = canonical_url(page)
+
     display_meta_tags(
       site: site_for_page,
       title: title_for_page,
@@ -9,8 +12,8 @@ module SEOHelper
       reverse: true,
       charset: 'utf-8',
       lang: I18n.locale,
-      alternate: alternate_urls { |locale| url_for(locale: locale, only_path: false) },
-      canonical: canonical_url,
+      alternate: alternate_urls { |locale| url_for(locale: locale, page: page, only_path: false) },
+      canonical: canonical,
       prev: pagy&.page_url(:previous, absolute: true),
       next: pagy&.page_url(:next, absolute: true),
       manifest: pwa_manifest_path(format: :json),
@@ -20,7 +23,7 @@ module SEOHelper
         site_name: :site,
         description: :description,
         image: { _: default_image_url, width: 1920, height: 1080 },
-        url: canonical_url
+        url: canonical
       },
       twitter: {
         card: 'summary_large_image',
@@ -28,7 +31,7 @@ module SEOHelper
         title: :title,
         description: :description,
         image: default_image_url,
-        url: canonical_url
+        url: canonical
       },
       icon: [
         { href: image_url(logo_by_locale), type: 'image/png' },
@@ -385,10 +388,24 @@ module SEOHelper
     image_path("pwa/apple-touch-icon-#{logo_locale}.png")
   end
 
+  # Page kept in the canonical URL: Google indexes each page of a list on its
+  # own, so the page 2 must not point to the first one.
+  #
+  # @param pagy [Pagy, nil]
+  # @return [Integer, nil] nil for the first page, whose URL has no page
+  def indexed_page(pagy)
+    return if pagy.nil? || pagy.page == 1
+
+    pagy.page
+  end
+
   # On the configured host when there is one, as the `Host` header of the
-  # request can be forged.
-  def canonical_url
-    url_for(only_path: false)
+  # request can be forged. The other query parameters, such as the filters,
+  # are left out.
+  #
+  # @param page [Integer, nil] see {#indexed_page}
+  def canonical_url(page = nil)
+    url_for(only_path: false, page: page)
   end
 
   def seo_scope

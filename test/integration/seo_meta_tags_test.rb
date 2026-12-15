@@ -204,6 +204,21 @@ class SEOMetaTagsTest < ActionDispatch::IntegrationTest
     ApplicationController.default_url_options = original_url_options
   end
 
+  test 'should keep the page, without the filters, in the canonical URL of the directories' do
+    FactoryBot.create_list(:directory, Pagy::OPTIONS[:limit] + 1)
+
+    get '/en/directories', params: { page: 2, category: 'food' }
+
+    assert_equal directories_en_url(page: 2), css_select('link[rel="canonical"]').sole['href']
+    assert_equal directories_fr_url(page: 2), css_select('link[rel="alternate"][hreflang="fr"]').sole['href']
+  end
+
+  test 'should leave the page out of the canonical URL of the first page' do
+    get '/en/directories', params: { page: 1 }
+
+    assert_equal directories_en_url, css_select('link[rel="canonical"]').sole['href']
+  end
+
   test 'should only declare the available translations of an article' do
     # Neither its title nor its text is translated in German.
     get '/de/blogs/cbdc-digital-euro'
