@@ -50,6 +50,11 @@ Lint/MissingSuper:
 Metrics:
   Enabled: false
 
+# Except the number of paths through a method.
+Metrics/CyclomaticComplexity:
+  Enabled: true
+  Max: 10
+
 # This cop checks for the use of methods which skip validations.
 Rails/SkipsModelValidations:
   Enabled: false

@@ -6,6 +6,12 @@ class ExtractCategory < ApplicationService
     aliases.each { |category_alias| categories[category_alias] = category }
   end.freeze
 
+  # OpenStreetMap keys holding the category, by priority.
+  CATEGORY_KEYS = %w[
+    healthcare:speciality healthcare amenity amenity_1 amenity_2 craft office sport shop tourism leisure aeroway
+    attraction residential education
+  ].freeze
+
   attr_reader :properties
 
   def initialize(properties)
@@ -13,21 +19,7 @@ class ExtractCategory < ApplicationService
   end
 
   def call
-    category = properties['healthcare:speciality'].presence ||
-               properties['healthcare'].presence ||
-               properties['amenity'].presence ||
-               properties['amenity_1'].presence ||
-               properties['amenity_2'].presence ||
-               properties['craft'].presence ||
-               properties['office'].presence ||
-               properties['sport'].presence ||
-               properties['shop'].presence ||
-               properties['tourism'].presence ||
-               properties['leisure'].presence ||
-               properties['aeroway'].presence ||
-               properties['attraction'].presence ||
-               properties['residential'].presence ||
-               properties['education'].presence
+    category = properties.values_at(*CATEGORY_KEYS).find(&:present?)
 
     return if category.blank?
 

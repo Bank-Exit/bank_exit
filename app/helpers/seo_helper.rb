@@ -147,9 +147,7 @@ module SEOHelper
       currenciesAccepted: merchant.ticker_coins.join(', ')
     }
 
-    json[:email] = merchant.email if merchant.email?
-    json[:url] = merchant.website if merchant.website?
-    json[:telephone] = merchant.phone if merchant.phone?
+    json.merge!(schema_dot_org_merchant_contacts(merchant))
     json[:description] = merchant.description if merchant.description?
 
     json[:logo] = image_url(url_for(merchant.logo)) if merchant.logo.attached?
@@ -165,13 +163,7 @@ module SEOHelper
       longitude: merchant.longitude
     }
 
-    if merchant.address?
-      json[:address] = { '@type': 'PostalAddress' }
-      json[:address][:streetAddress] = "#{merchant.house_number} #{merchant.street}" if merchant.street
-      json[:address][:postalCode] = merchant.postcode if merchant.postcode
-      json[:address][:addressLocality] = merchant.city if merchant.city
-      json[:address][:addressCountry] = merchant.country if merchant.country
-    end
+    json[:address] = schema_dot_org_merchant_address(merchant) if merchant.address?
 
     comments = comments_enabled? ? merchant.available_comments.to_a : []
 
@@ -284,6 +276,27 @@ module SEOHelper
     links = contact_ways.reject(&:website?).map(&:value)
     links = links.grep(%r{\Ahttps?://})
     json[:sameAs] = links if links.any?
+
+    json
+  end
+
+  # @param merchant [Merchant]
+  def schema_dot_org_merchant_contacts(merchant)
+    json = {}
+    json[:email] = merchant.email if merchant.email?
+    json[:url] = merchant.website if merchant.website?
+    json[:telephone] = merchant.phone if merchant.phone?
+
+    json
+  end
+
+  # @param merchant [Merchant]
+  def schema_dot_org_merchant_address(merchant)
+    json = { '@type': 'PostalAddress' }
+    json[:streetAddress] = "#{merchant.house_number} #{merchant.street}" if merchant.street
+    json[:postalCode] = merchant.postcode if merchant.postcode
+    json[:addressLocality] = merchant.city if merchant.city
+    json[:addressCountry] = merchant.country if merchant.country
 
     json
   end

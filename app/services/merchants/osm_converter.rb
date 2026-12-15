@@ -6,6 +6,17 @@ module Merchants
       odysee crowdbunker francelibretv nostr
     ].freeze
 
+    # Coin of the proposal => its OpenStreetMap key.
+    COIN_KEYS = {
+      'bitcoin' => 'currency:XBT',
+      'monero' => 'currency:XMR',
+      'june' => 'currency:XG1',
+      'lightning' => 'payment:lightning',
+      'contact_less' => 'payment:lightning_contactless',
+      'silver' => 'payment:silver',
+      'gold' => 'payment:gold'
+    }.freeze
+
     attr_reader :merchant_proposal
 
     def initialize(merchant_proposal)
@@ -69,13 +80,9 @@ module Merchants
     def set_coins_keys
       @data << ['payment:onchain', 'yes'] if coins.intersect?(%w[bitcoin monero june])
 
-      @data << ['currency:XBT', 'yes'] if 'bitcoin'.in?(coins)
-      @data << ['currency:XMR', 'yes'] if 'monero'.in?(coins)
-      @data << ['currency:XG1', 'yes'] if 'june'.in?(coins)
-      @data << ['payment:lightning', 'yes'] if 'lightning'.in?(coins)
-      @data << ['payment:lightning_contactless', 'yes'] if 'contact_less'.in?(coins)
-      @data << ['payment:silver', 'yes'] if 'silver'.in?(coins)
-      @data << ['payment:gold', 'yes'] if 'gold'.in?(coins)
+      COIN_KEYS.each do |coin, key|
+        @data << [key, 'yes'] if coin.in?(coins)
+      end
 
       return if ask_kyc.nil?
 

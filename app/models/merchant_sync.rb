@@ -172,35 +172,30 @@ class MerchantSync < ApplicationRecord
   # Parses the JSON payloads edited by hand. The errors of the Nostr event
   # are added to the sync: its own errors are cleared by its validation.
   def parse_json_strings
-    %i[
+    sync_fields = %i[
       payload_added_merchants
       payload_updated_merchants
       payload_soft_deleted_merchants
       payload_countries
-    ].each do |field|
-      value = public_send(field)
-      next unless value.is_a?(String)
-
-      begin
-        public_send("#{field}=", JSON.parse(value))
-      rescue JSON::ParserError
-        errors.add(field, 'is not a valid JSON')
-      end
-    end
+    ]
+    parse_json_fields(self, sync_fields)
 
     return if nostr_event.blank?
 
-    %i[
-      payload_event
-      payload_response
-    ].each do |field|
-      value = nostr_event.public_send(field)
+    parse_json_fields(nostr_event, %i[payload_event payload_response], error_prefix: 'nostr_event.')
+  end
+
+  # @param error_prefix [String] prefix of the error attributes, e.g.
+  #   `nostr_event.` for `nostr_event.payload_event`
+  def parse_json_fields(record, fields, error_prefix: '')
+    fields.each do |field|
+      value = record.public_send(field)
       next unless value.is_a?(String)
 
       begin
-        nostr_event.public_send("#{field}=", JSON.parse(value))
+        record.public_send("#{field}=", JSON.parse(value))
       rescue JSON::ParserError
-        errors.add(:"nostr_event.#{field}", 'is not a valid JSON')
+        errors.add(:"#{error_prefix}#{field}", 'is not a valid JSON')
       end
     end
   end

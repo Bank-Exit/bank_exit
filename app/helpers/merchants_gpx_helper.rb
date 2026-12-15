@@ -1,6 +1,8 @@
 module MerchantsGPXHelper
   MERCHANT_PARAM_PLACEHOLDER = '__merchant_param__'.freeze
 
+  CONTACT_ICONS = { phone: '📞', email: '✉️' }.freeze
+
   def merchant_metadata_filename(coins, category, continent, country, query)
     [
       'merchants',
@@ -48,30 +50,20 @@ module MerchantsGPXHelper
   )
     lines = []
 
-    crypto_summary = []
-    crypto_summary << '₿ Bitcoin' if merchant.bitcoin?
-    crypto_summary << '🔒 Monero' if merchant.monero?
-    crypto_summary << '🌀 June' if merchant.june?
-    crypto_summary << '⚡ Lightning' if merchant.lightning? || merchant.contact_less?
-    lines << crypto_summary.join(' + ') unless crypto_summary.empty?
+    coins_summary = merchant_coins_summary(merchant)
+    lines << coins_summary if coins_summary.present?
 
     # Category
     lines << "🏛️ Service: #{category}" if merchant.category.present?
 
-    # Address
-    if merchant.house_number.present? || merchant.street.present?
-      lines << "📍 #{merchant.house_number} #{merchant.street}".strip
-    end
-    lines << "🏙️ #{merchant.postcode} #{merchant.city}".strip if merchant.city.present? || merchant.postcode.present?
+    lines.concat(merchant_address_lines(merchant))
 
     # Opening hours
     lines << "🕒 #{merchant.opening_hours}" if merchant.opening_hours.present?
 
     # Contact info
     merchant.all_contacts.each do |contact_way, contact_value|
-      icon = '🌐'
-      icon = '📞' if contact_way == :phone
-      icon = '✉️' if contact_way == :email
+      icon = CONTACT_ICONS.fetch(contact_way, '🌐')
 
       lines << "#{icon} #{contact_value}"
     end
@@ -104,5 +96,30 @@ module MerchantsGPXHelper
         MERCHANT_PARAM_PLACEHOLDER, ERB::Util.url_encode(merchant.to_param)
       )
     end
+  end
+
+  private
+
+  # @return [String] e.g. "₿ Bitcoin + 🔒 Monero", empty without coin
+  def merchant_coins_summary(merchant)
+    coins = []
+    coins << '₿ Bitcoin' if merchant.bitcoin?
+    coins << '🔒 Monero' if merchant.monero?
+    coins << '🌀 June' if merchant.june?
+    coins << '⚡ Lightning' if merchant.lightning? || merchant.contact_less?
+
+    coins.join(' + ')
+  end
+
+  # @return [Array<String>] the street and city lines that are known
+  def merchant_address_lines(merchant)
+    lines = []
+
+    if merchant.house_number.present? || merchant.street.present?
+      lines << "📍 #{merchant.house_number} #{merchant.street}".strip
+    end
+    lines << "🏙️ #{merchant.postcode} #{merchant.city}".strip if merchant.city.present? || merchant.postcode.present?
+
+    lines
   end
 end

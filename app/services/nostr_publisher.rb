@@ -1,4 +1,12 @@
 class NostrPublisher < ApplicationService
+  # Topic tags of the event => coins of the merchants adding them.
+  COIN_TOPICS = [
+    [%w[XBT Bitcoin], %w[bitcoin lightning lightning_contactless]],
+    [%w[LightningNetwork], %w[lightning lightning_contactless]],
+    [%w[XMR Monero], %w[monero]],
+    [%w[XG1 June], %w[june]]
+  ].freeze
+
   attr_reader :merchant_sync, :identifier
 
   def initialize(merchant_sync, identifier:, relays: [])
@@ -34,14 +42,7 @@ class NostrPublisher < ApplicationService
       client.connect
       response = client.publish_and_wait(@event, close_on_finish: true)
 
-      # `publish_and_wait` returns `false` or `nil` when the event could
-      # not be sent or acknowledged, and relays may reject it with an
-      # `OK` message whose `success` is false.
-      unless response.try(:success)
-        raise "Relay #{relay} did not accept the event: #{response.try(:message).presence || 'no response'}"
-      end
-
-      @responses << response
+      @responses << accepted_response!(relay, response)
     rescue StandardError => e
       Rails.logger.tagged('NostrPublisher') do
         Rails.logger.error { e.message }
@@ -65,6 +66,19 @@ class NostrPublisher < ApplicationService
   end
 
   private
+
+  # `publish_and_wait` returns `false` or `nil` when the event could
+  # not be sent or acknowledged, and relays may reject it with an
+  # `OK` message whose `success` is false.
+  #
+  # @raise [RuntimeError] when the relay did not accept the event
+  def accepted_response!(relay, response)
+    return response if response.try(:success)
+
+    reason = response.try(:message).presence || 'no response'
+
+    raise "Relay #{relay} did not accept the event: #{reason}"
+  end
 
   def validate!
     raise NostrErrors::MissingPrivateKey unless private_key
@@ -90,23 +104,10 @@ class NostrPublisher < ApplicationService
       ['published_at', published_at]
     ]
 
-    lightning = coins_list.include?('lightning') || coins_list.include?('lightning_contactless')
+    COIN_TOPICS.each do |topics, coins|
+      next unless coins.any? { it.in?(coins_list) }
 
-    if coins_list.include?('bitcoin') || lightning
-      default_tags.push(%w[t XBT])
-      default_tags.push(%w[t Bitcoin])
-    end
-
-    default_tags.push(%w[t LightningNetwork]) if lightning
-
-    if coins_list.include?('monero')
-      default_tags.push(%w[t XMR])
-      default_tags.push(%w[t Monero])
-    end
-
-    if coins_list.include?('june')
-      default_tags.push(%w[t XG1])
-      default_tags.push(%w[t June])
+      topics.each { default_tags.push(['t', it]) }
     end
 
     default_tags.push(['p', original_bank_exit_pubkey]) if original_bank_exit_pubkey

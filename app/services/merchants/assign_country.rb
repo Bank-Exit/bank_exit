@@ -38,13 +38,7 @@ module Merchants
 
           next unless country_code
 
-          # Use accurate French DOM/TOM country code
-          # instead of the main country
-          country_code = handle_country_state(result.state) || country_code
-
-          country_code = COUNTRY_CODES_BY_NAME.fetch(country, country_code)
-          # Bonaire, Sint Eustatius and Saba
-          country_code = 'BQ' if result.data.dig('address', 'ISO3166-2-lvl8')&.starts_with?('BQ-')
+          country_code = precise_country_code(result, country_code)
 
           # Assign corresponding continent for the
           # identified `country_code`.
@@ -78,6 +72,20 @@ module Merchants
 
     def merchants
       @merchants ||= @initial_scope || Merchant.where(country: nil)
+    end
+
+    # @return [String] the code of the territory when the geocoder returns
+    #   its parent country
+    def precise_country_code(result, country_code)
+      # Use accurate French DOM/TOM country code
+      # instead of the main country
+      country_code = handle_country_state(result.state) || country_code
+
+      country_code = COUNTRY_CODES_BY_NAME.fetch(result.country, country_code)
+      # Bonaire, Sint Eustatius and Saba
+      country_code = 'BQ' if result.data.dig('address', 'ISO3166-2-lvl8')&.starts_with?('BQ-')
+
+      country_code
     end
 
     def handle_country_state(state)
