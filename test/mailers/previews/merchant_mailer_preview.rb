@@ -45,7 +45,10 @@ class MerchantMailerPreview < ActionMailer::Preview
 
   def send_report_merchant
     @merchant = Merchant.take(5).sample
-    @description = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse ut mauris ultricies tellus cursus commodo. Vestibulum condimentum turpis ac justo consectetur, et posuere quam commodo. Nullam nulla enim, hendrerit nec quam eget, volutpat condimentum nibh.'
+    @description = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. ' \
+                   'Suspendisse ut mauris ultricies tellus cursus commodo. ' \
+                   'Vestibulum condimentum turpis ac justo consectetur, et posuere quam commodo. ' \
+                   'Nullam nulla enim, hendrerit nec quam eget, volutpat condimentum nibh.'
 
     MerchantMailer
       .with(merchant: @merchant, description: @description)

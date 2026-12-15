@@ -9,7 +9,9 @@ class FilterMerchants < ApplicationService
               :delivery, :no_kyc, :with_atms,
               :order_by_survey, :onchain_only
 
-  def initialize(initial_scope = Merchant.available, query: '', category: 'all', country: 'all', continent: 'all', coins: [], onchain_only: false, delivery: false, no_kyc: false, with_atms: false, order_by_survey: false)
+  def initialize(initial_scope = Merchant.available,
+                 query: '', category: 'all', country: 'all', continent: 'all', coins: [],
+                 onchain_only: false, delivery: false, no_kyc: false, with_atms: false, order_by_survey: false)
     @initial_scope = initial_scope
     @query = query
     @category = category

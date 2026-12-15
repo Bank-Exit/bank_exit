@@ -20,7 +20,8 @@ module Addresses
     end
 
     test 'should list the addresses found by the BAN' do
-      result = BanDataGouvFrResult.new(data: { 'features' => [{ 'properties' => { 'label' => '1 Rue de Rivoli 75001 Paris' } }] })
+      feature = { 'properties' => { 'label' => '1 Rue de Rivoli 75001 Paris' } }
+      result = BanDataGouvFrResult.new(data: { 'features' => [feature] })
 
       search_addresses(lookup: 'ban_data_gouv_fr', results: [result])
 

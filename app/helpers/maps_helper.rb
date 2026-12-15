@@ -21,7 +21,9 @@ module MapsHelper
   end
 
   def map_attribution_html
-    "#{image_tag('monero-map-logo.png', class: 'inline w-7 py-1', width: 28, height: 28, alt: 'Monero map logo')} #{URI(root_url).host}"
+    logo = image_tag('monero-map-logo.png', class: 'inline w-7 py-1', width: 28, height: 28, alt: 'Monero map logo')
+
+    "#{logo} #{URI(root_url).host}"
   end
 
   def embed_map_attribution_html

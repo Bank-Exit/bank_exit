@@ -159,7 +159,9 @@ class FetchMerchants < ApplicationService
                                       .reject { |id, feature| @current_features[id] == feature }
 
       if updated_rows.any?
-        @merchant_sync.payload_before_updated_merchants = @current_features.values_at(*updated_rows.map(&:first)).compact
+        updated_identifiers = updated_rows.map(&:first)
+
+        @merchant_sync.payload_before_updated_merchants = @current_features.values_at(*updated_identifiers).compact
         @merchant_sync.payload_updated_merchants = updated_rows.map(&:last)
       end
 

@@ -41,7 +41,9 @@ class MerchantSyncStep < ApplicationRecord
   after_update_commit do
     MerchantSync.broadcast_to_admins { |stream| broadcast_replace_to(stream) }
 
-    merchant_sync.mark_as_success! if status_previously_changed?(from: :error, to: :success) && merchant_sync.merchant_sync_steps.all?(&:success?)
+    recovered = status_previously_changed?(from: :error, to: :success)
+
+    merchant_sync.mark_as_success! if recovered && merchant_sync.merchant_sync_steps.all?(&:success?)
   end
 
   def mark_as_success!

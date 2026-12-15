@@ -20,7 +20,8 @@ module WebMockTestHelper
             distance: 5000,
             duration: 600,
             legs: [],
-            geometry: 'civhHmlcMQzAE^CRADCPqBq@UGe@Qu@WOEOGeBi@SGa@MCAGC_@MWIa@MUIc@Mq@Q_Bc@QGKC[GIC[GIAOEBK@KLgARcAx@sD' \
+            geometry: 'civhHmlcMQzAE^CRADCPqBq@UGe@Qu@WOEOGeBi@SGa@MCAGC_@MWIa@MUIc@Mq@Q_Bc@QGKC[GIC' \
+                      '[GIAOEBK@KLgARcAx@sD' \
                       'Ps@Ns@DSBKPs@Ns@^qBDO@GJ_@DMHm@PcAJg@D]Ls@DQ??'
           }
         ],

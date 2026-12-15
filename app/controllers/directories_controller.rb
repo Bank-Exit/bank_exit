@@ -31,7 +31,9 @@ class DirectoriesController < PublicController
     # would turn every `includes` into an extra `JOIN`.
     directories = directories.preload(:enabled_coin_wallets, :enabled_delivery_zones)
     directories = directories.preload(:contact_ways) if session[:directories_display] == 'table'
-    directories = directories.preload(:enabled_contact_ways, banner_attachment: :blob) if session[:directories_display] == 'grid'
+    if session[:directories_display] == 'grid'
+      directories = directories.preload(:enabled_contact_ways, banner_attachment: :blob)
+    end
 
     @pagy, directories = pagy(:offset, directories.distinct)
     @directories = DirectoryDecorator.wrap(directories)

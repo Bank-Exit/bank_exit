@@ -86,7 +86,8 @@ class SEOHelperTest < ActionView::TestCase
     json = schema_dot_org_directory(directory)
 
     assert_equal(
-      { email: 'foo@example.test', telephone: '+33123456789', url: 'https://foo.example.test', sameAs: [twitter.value] },
+      { email: 'foo@example.test', telephone: '+33123456789', url: 'https://foo.example.test',
+        sameAs: [twitter.value] },
       json.slice(:email, :telephone, :url, :sameAs)
     )
   end

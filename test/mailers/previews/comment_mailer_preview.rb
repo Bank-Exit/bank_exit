@@ -5,7 +5,8 @@ class CommentMailerPreview < ActionMailer::Preview
       id: 123, content: 'Comment spam', flag_reason: :spam
     )
 
-    @description = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse ut mauris ultricies tellus cursus commodo.'
+    @description = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. ' \
+                   'Suspendisse ut mauris ultricies tellus cursus commodo.'
 
     CommentMailer
       .with(comment: @comment, description: @description)

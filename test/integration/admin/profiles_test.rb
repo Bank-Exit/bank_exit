@@ -14,7 +14,8 @@ module Admin
       test "should let a #{role} update its profile" do
         user = sign_in_with_role(role)
 
-        patch '/admin/profile', params: { user: { email_address: 'newemail@demo.test', password_challenge: 'password' } }
+        patch '/admin/profile',
+              params: { user: { email_address: 'newemail@demo.test', password_challenge: 'password' } }
 
         assert_equal 'newemail@demo.test', user.reload.email_address
         assert_redirected_to admin_root_path

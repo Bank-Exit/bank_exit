@@ -86,7 +86,8 @@ module Admin
     end
 
     test 'should link to the JSON of the payloads too large to display' do
-      @merchant_sync.update!(added_merchants_count: 101, updated_merchants_count: 101, soft_deleted_merchants_count: 101)
+      @merchant_sync.update!(added_merchants_count: 101, updated_merchants_count: 101,
+                             soft_deleted_merchants_count: 101)
       sign_in_with_role(:super_admin)
 
       get "/admin/merchant_syncs/#{@merchant_sync.id}", as: :turbo_stream
@@ -97,7 +98,8 @@ module Admin
     end
 
     test 'should display the payloads too large in debug mode' do
-      @merchant_sync.update!(added_merchants_count: 101, updated_merchants_count: 101, soft_deleted_merchants_count: 101)
+      @merchant_sync.update!(added_merchants_count: 101, updated_merchants_count: 101,
+                             soft_deleted_merchants_count: 101)
       sign_in_with_role(:super_admin)
 
       get "/admin/merchant_syncs/#{@merchant_sync.id}", params: { debug: true }, as: :turbo_stream

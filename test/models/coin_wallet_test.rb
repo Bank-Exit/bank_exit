@@ -12,7 +12,8 @@ class CoinWalletTest < ActiveSupport::TestCase
     june: %w[6kUoMgMZzptzKq5VTTK1FhzZkqPVDqZyopbK35aHY7ft FTFfEFSH3GkdsfUeVkRtku4ZbDqUyBCfgzCUepRhVaPv]
   }.each do |coin, addresses|
     test "should accept a valid or blank #{coin} address" do
-      assert_matches allow_values(*addresses, '', nil).for(:public_address), FactoryBot.build_stubbed(:coin_wallet, coin)
+      assert_matches allow_values(*addresses, '', nil).for(:public_address),
+                     FactoryBot.build_stubbed(:coin_wallet, coin)
     end
 
     test "should reject an invalid #{coin} address" do

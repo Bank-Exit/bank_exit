@@ -12,7 +12,8 @@ module Admin
       sign_in_with_role(:super_admin)
 
       assert_no_difference(-> { EcosystemItem.count }) do
-        post '/admin/ecosystem_items', params: { ecosystem_item: FactoryBot.attributes_for(:ecosystem_item, name_en: '') }
+        post '/admin/ecosystem_items',
+             params: { ecosystem_item: FactoryBot.attributes_for(:ecosystem_item, name_en: '') }
       end
 
       assert_response :unprocessable_content

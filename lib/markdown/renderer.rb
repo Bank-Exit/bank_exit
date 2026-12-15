@@ -27,7 +27,8 @@ module Markdown
     def self.with_table_of_contents(prose, table_of_contents)
       return prose unless table_of_contents
 
-      sidebar = %(<aside class="toc-sidebar" data-table-of-contents-target="sidebar">#{table_of_contents.to_html}</aside>)
+      toc = table_of_contents.to_html
+      sidebar = %(<aside class="toc-sidebar" data-table-of-contents-target="sidebar">#{toc}</aside>)
 
       %(<div class="toc-layout" data-controller="table-of-contents">#{sidebar}#{prose}</div>)
     end

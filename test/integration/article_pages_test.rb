@@ -23,7 +23,8 @@ class ArticlePagesTest < ActionDispatch::IntegrationTest
 
       get "/en/#{folder}/#{article.identifier}"
 
-      assert_includes CGI.unescape(css_select('a[href^="mailto:"]').first['href']), "/en/#{folder}/#{article.identifier}"
+      assert_includes CGI.unescape(css_select('a[href^="mailto:"]').first['href']),
+                      "/en/#{folder}/#{article.identifier}"
     end
 
     test "should link the previous and next #{folder}" do

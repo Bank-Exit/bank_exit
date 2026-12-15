@@ -173,7 +173,8 @@ class SEOMetaTagsTest < ActionDispatch::IntegrationTest
 
       assert_response :ok
       assert_select 'html[lang="fr"]'
-      assert_equal public_send(english_route), css_select('head link[rel="alternate"][hreflang="x-default"]').sole['href']
+      assert_equal public_send(english_route),
+                   css_select('head link[rel="alternate"][hreflang="x-default"]').sole['href']
     end
   end
 

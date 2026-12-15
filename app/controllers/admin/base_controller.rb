@@ -14,7 +14,9 @@ module Admin
     def set_bell_counter
       @bell_counter = {}
 
-      @bell_counter[:deleted_merchants] = Merchant.deleted.any? if allowed_to?(:index?, Merchant, with: Admin::MerchantPolicy)
+      if allowed_to?(:index?, Merchant, with: Admin::MerchantPolicy)
+        @bell_counter[:deleted_merchants] = Merchant.deleted.any?
+      end
 
       return unless allowed_to?(:index?, Comment, with: Admin::CommentPolicy)
 

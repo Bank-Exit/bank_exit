@@ -12,7 +12,9 @@ class WelcomeTest < ActionDispatch::IntegrationTest
   end
 
   [true, false].each do |enabled|
-    test "should #{'not ' unless enabled}show the environment ribbon when the feature is #{enabled ? 'en' : 'dis'}abled" do
+    state = enabled ? 'enabled' : 'disabled'
+
+    test "should #{'not ' unless enabled}show the environment ribbon when the feature is #{state}" do
       with_feature(:ribbon, enabled) { get '/en' }
 
       assert_select '#ribbon .env', count: enabled ? 1 : 0, text: 'Test'

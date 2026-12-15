@@ -37,7 +37,8 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
   test 'should link the contact ways with a safe scheme only' do
     FactoryBot.create(:contact_way, :nostr, contactable: @directory, value: 'https://njump.to/osm')
     # Saved before the scheme validation existed.
-    FactoryBot.build(:contact_way, :substack, contactable: @directory, value: 'javascript:alert(1)').save!(validate: false)
+    FactoryBot.build(:contact_way, :substack, contactable: @directory,
+                                              value: 'javascript:alert(1)').save!(validate: false)
 
     get "/en/directories/#{@directory.id}"
 
@@ -198,7 +199,8 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
   test 'should propose a disabled directory and send it by email' do
     assert_enqueued_mail(DirectoryMailer, :send_new_directory) do
       assert_difference -> { Directory.count }, 1 do
-        post_directory(name_en: 'Nouveau', description_en: 'Desc', category: :food, address_attributes: { label: 'Paris' })
+        post_directory(name_en: 'Nouveau', description_en: 'Desc', category: :food,
+                       address_attributes: { label: 'Paris' })
       end
     end
 

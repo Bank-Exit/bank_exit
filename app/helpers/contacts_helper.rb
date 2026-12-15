@@ -16,7 +16,8 @@ module ContactsHelper
     when *LUCIDE_CONTACT_ICONS.keys
       icon = lucide_icon(LUCIDE_CONTACT_ICONS[mode.to_sym], class: icon_klass)
       title ? tag.span(icon, title: title) : icon
-    when :session, :signal, :matrix, :jabber, :telegram, :facebook, :instagram, :twitter, :youtube, :odysee, :tiktok, :linkedin, :substack, :tripadvisor, :simplex, :crowdbunker, :francelibretv, :nostr, :linktree
+    when :session, :signal, :matrix, :jabber, :telegram, :facebook, :instagram, :twitter, :youtube, :odysee,
+         :tiktok, :linkedin, :substack, :tripadvisor, :simplex, :crowdbunker, :francelibretv, :nostr, :linktree
       inline_svg_tag "contacts/#{mode}.svg", class: image_klass, title: label, alt: label
     end
   end

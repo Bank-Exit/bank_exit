@@ -59,7 +59,9 @@ module MerchantsGPXHelper
     lines << "🏛️ Service: #{category}" if merchant.category.present?
 
     # Address
-    lines << "📍 #{merchant.house_number} #{merchant.street}".strip if merchant.house_number.present? || merchant.street.present?
+    if merchant.house_number.present? || merchant.street.present?
+      lines << "📍 #{merchant.house_number} #{merchant.street}".strip
+    end
     lines << "🏙️ #{merchant.postcode} #{merchant.city}".strip if merchant.city.present? || merchant.postcode.present?
 
     # Opening hours

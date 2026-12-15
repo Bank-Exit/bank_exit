@@ -15,8 +15,12 @@ class PWATest < ActionDispatch::IntegrationTest
 
       screenshots = manifest['screenshots'].to_h { it.values_at('form_factor', 'src') }
 
-      assert_equal({ 'wide' => "/pwa/screenshot-wide-#{locale}.jpg", 'narrow' => "/pwa/screenshot-narrow-#{locale}.jpg" },
-                   screenshots)
+      expected = {
+        'wide' => "/pwa/screenshot-wide-#{locale}.jpg",
+        'narrow' => "/pwa/screenshot-narrow-#{locale}.jpg"
+      }
+
+      assert_equal expected, screenshots
       screenshots.each_value { assert_path_exists Rails.public_path.join(it.delete_prefix('/')) }
     end
 

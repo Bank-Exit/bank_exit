@@ -12,7 +12,8 @@ class FilterMerchantsTest < ActiveSupport::TestCase
     FactoryBot.create(:merchant, category: 'shopping')
     FactoryBot.create(:merchant, coins: ['june'])
 
-    assert_contains_exactly [matching], FilterMerchants.call(query: 'foobar', category: 'restaurant', coins: ['bitcoin'])
+    assert_contains_exactly [matching],
+                            FilterMerchants.call(query: 'foobar', category: 'restaurant', coins: ['bitcoin'])
   end
 
   # Coins, onchain only => kinds of the listed merchants
@@ -30,7 +31,8 @@ class FilterMerchantsTest < ActiveSupport::TestCase
         june: FactoryBot.create(:merchant, :june)
       }
 
-      assert_contains_exactly merchants.values_at(*kinds), FilterMerchants.call(onchain_only: onchain_only, coins: coins)
+      assert_contains_exactly merchants.values_at(*kinds),
+                              FilterMerchants.call(onchain_only: onchain_only, coins: coins)
     end
   end
 

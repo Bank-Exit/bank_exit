@@ -37,7 +37,9 @@ class NostrPublisher < ApplicationService
       # `publish_and_wait` returns `false` or `nil` when the event could
       # not be sent or acknowledged, and relays may reject it with an
       # `OK` message whose `success` is false.
-      raise "Relay #{relay} did not accept the event: #{response.try(:message).presence || 'no response'}" unless response.try(:success)
+      unless response.try(:success)
+        raise "Relay #{relay} did not accept the event: #{response.try(:message).presence || 'no response'}"
+      end
 
       @responses << response
     rescue StandardError => e
@@ -120,7 +122,8 @@ class NostrPublisher < ApplicationService
   end
 
   def summary
-    @summary ||= 'A list of merchants that accept Bitcoin, Monero, or June, mapped on the bank-exit.org website during the latest synchronization.'
+    @summary ||= 'A list of merchants that accept Bitcoin, Monero, or June, ' \
+                 'mapped on the bank-exit.org website during the latest synchronization.'
   end
 
   def content

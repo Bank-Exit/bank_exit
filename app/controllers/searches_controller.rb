@@ -25,7 +25,8 @@ class SearchesController < PublicController
       @directories = DirectoryDecorator.wrap(directories)
     end
 
-    @pagy, merchants = pagy(Merchant.available.by_query(query).with_attached_logo.order(last_survey_on: :desc), limit: 32)
+    merchants = Merchant.available.by_query(query).with_attached_logo.order(last_survey_on: :desc)
+    @pagy, merchants = pagy(merchants, limit: 32)
     @merchants = MerchantDecorator.wrap(merchants)
   end
 
