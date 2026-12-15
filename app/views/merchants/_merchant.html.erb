@@ -109,7 +109,11 @@
             <div class="flex items-center gap-1">
               <div class="rating rating-xs">
                 <div
-                  class="mask mask-star bg-primary"
+                  class="
+                    mask mask-star bg-primary
+                    group-hover:bg-primary-content
+                    group-focus-visible:bg-primary-content
+                  "
                   aria-label="<%= merchant.average_rating %> star"
                   aria-current="true"
                   title="<%= merchant.average_rating %>/5"
