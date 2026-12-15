@@ -2,36 +2,14 @@ module API
   class StatisticsPresenter < ::StatisticsPresenter
     private
 
-    def merchants_monero_by_country
-      base_merchants
-        .monero
-        .group(:country)
-        .count
-        .map do |iso, count|
-          {
-            iso: iso,
-            continent: COUNTRY_TO_CONTINENT[iso.to_s.upcase],
-            flag: ISO3166::Country[iso].emoji_flag,
-            name: CountryPresenter.new(iso).name,
-            count: count
-          }
-        end.compact_blank
-    end
-
-    def merchants_june_by_country
-      base_merchants
-        .june
-        .group(:country)
-        .count
-        .map do |iso, count|
-          {
-            iso: iso,
-            continent: COUNTRY_TO_CONTINENT[iso.to_s.upcase],
-            flag: ISO3166::Country[iso].emoji_flag,
-            name: CountryPresenter.new(iso).name,
-            count: count
-          }
-        end.compact_blank
+    def country_entry(code, count)
+      {
+        iso: code,
+        continent: COUNTRY_TO_CONTINENT[code.to_s.upcase],
+        flag: ISO3166::Country[code].emoji_flag,
+        name: CountryPresenter.new(code).name,
+        count: count
+      }
     end
 
     def merchants_categories_podium

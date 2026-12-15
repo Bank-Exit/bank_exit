@@ -108,9 +108,7 @@ class StatisticsPresenter < ApplicationPresenter
   end
 
   def merchants_monero_by_country
-    base_merchants.monero.group(:country).count.map do |k, v|
-      [CountryPresenter.new(k).name, v, k]
-    end
+    merchants_by_country(base_merchants.monero)
   end
 
   # Countries with the most Monero merchants first.
@@ -121,17 +119,24 @@ class StatisticsPresenter < ApplicationPresenter
   end
 
   def merchants_june_by_country
-    base_merchants.june.group(:country).count.map do |k, v|
-      [CountryPresenter.new(k).name, v, k]
-    end
+    merchants_by_country(base_merchants.june)
   end
 
   def merchants_by_countries
-    base_merchants
-      .where(country: WEST_EUROPEAN_COUNTRIES)
-      .group(:country).count.map do |k, v|
-      [CountryPresenter.new(k).name, v, k]
-    end
+    merchants_by_country(base_merchants.where(country: WEST_EUROPEAN_COUNTRIES))
+  end
+
+  # @param merchants [ActiveRecord::Relation<Merchant>]
+  # @return [Array] one entry by country, built by {#country_entry}
+  def merchants_by_country(merchants)
+    counts = merchants.group(:country).count
+
+    counts.map { |code, count| country_entry(code, count) }
+  end
+
+  # @return [Array<(String, Integer, String)>] name, count and code of the country
+  def country_entry(code, count)
+    [CountryPresenter.new(code).name, count, code]
   end
 
   def merchants_west_europe_and_days
