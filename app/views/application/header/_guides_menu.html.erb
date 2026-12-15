@@ -1,0 +1,113 @@
+<%# locals: (tutorials:) %>
+
+<% highlighted_tutorials = tutorials.select(&:highlight?)
+bitcoin_tutorial = tutorials.find(&:bitcoin_nokyc?)
+business_guide_tutorial = tutorials.find(&:cryptopayment_for_business?)
+accounting_tutorial = tutorials.find(&:accounting?)
+
+active_guides = controller_name.in?(%w[blogs tutorials ecosystems]) && params[:id] != 'flyer' %>
+
+<%= render "application/header/menu",
+      id: "d3",
+      name: t("application.header.guides"),
+      active: active_guides,
+      width: "lg:w-5xl" do %>
+  <div class="max-lg:hidden flex w-60 shrink-0 flex-col gap-4">
+    <div class="flex-1">
+      <%= render "application/header_menu_feature",
+            url: blogs_path,
+            image: "blogs/collage.jpg",
+            caption: t("application.header.blogs"),
+            width: 1600,
+            height: 800 %>
+    </div>
+
+    <div class="flex-1">
+      <%= render "application/header_menu_feature",
+            url: tutorials_path,
+            image: "tutorials/collage.jpg",
+            caption: t("application.header.tutorials"),
+            width: 1600,
+            height: 800 %>
+    </div>
+  </div>
+
+  <section class="flex-1 space-y-3">
+    <%= raw_link_to tutorials_path,
+          class: class_names(
+            "flex flex-wrap items-center gap-x-2 gap-y-1 whitespace-nowrap",
+            "text-lg font-bold [&>.shortcut-hint]:ml-auto",
+            "hover:text-primary",
+            "text-primary": controller_name == "tutorials" && params[:id].blank?
+          ),
+          hotkey: "shift+5",
+          size: "xs" do %>
+      <%= lucide_icon "graduation-cap", class: "size-5" %>
+      <%= t("application.header.tutorials") %>
+    <% end %>
+
+    <ul class="space-y-1">
+      <% [*highlighted_tutorials, bitcoin_tutorial].compact.each do |tutorial| %>
+        <li>
+          <%= render "application/header_menu_item",
+                url: tutorial_path(tutorial.identifier),
+                title: tutorial.title,
+                image: (tutorial.logo if tutorial.logo?),
+                active: current_page?(tutorial_path(tutorial.identifier)) %>
+        </li>
+      <% end %>
+    </ul>
+  </section>
+
+  <section class="flex-1 space-y-5 lg:border-l lg:border-base-300 lg:pl-8">
+    <div class="space-y-1">
+      <p class="text-xs font-semibold uppercase opacity-60">
+        <%= t("application.header.articles") %>
+      </p>
+
+      <%= raw_link_to blogs_path,
+            class: class_names(
+              "flex items-center gap-3 rounded-box p-2 text-sm [&>.shortcut-hint]:ml-auto",
+              "hover:bg-base-200",
+              "bg-base-200 font-semibold": controller_name == "blogs"
+            ),
+            hotkey: "shift+4",
+            size: "xs" do %>
+        <span
+          class="
+            grid size-10 shrink-0 place-items-center rounded-lg
+            bg-base-200 text-primary
+          "
+        >
+          <%= lucide_icon "newspaper", class: "size-5" %>
+        </span>
+
+        <%= t("application.header.blogs") %>
+      <% end %>
+
+      <%= render "application/header_menu_item",
+            url: ecosystem_path,
+            title: t("ecosystems.show.title"),
+            icon: "sprout",
+            active: controller_name == "ecosystems" %>
+    </div>
+
+    <div class="space-y-1">
+      <p class="text-xs font-semibold uppercase opacity-60">
+        <%= t("application.header.pros") %>
+      </p>
+
+      <ul class="space-y-1">
+        <% [business_guide_tutorial, accounting_tutorial].compact.each do |tutorial| %>
+          <li>
+            <%= render "application/header_menu_item",
+                  url: tutorial_path(tutorial.identifier),
+                  title: tutorial.short_title.presence || tutorial.title,
+                  image: (tutorial.logo if tutorial.logo?),
+                  active: current_page?(tutorial_path(tutorial.identifier)) %>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+  </section>
+<% end %>

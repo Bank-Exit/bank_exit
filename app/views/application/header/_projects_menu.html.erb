@@ -1,0 +1,45 @@
+<%# locals: (projects:) %>
+
+<% active_projects = controller_name == "projects" %>
+
+<%= render "application/header/menu",
+      id: "d2",
+      name: t("application.header.projects"),
+      active: active_projects,
+      width: "lg:w-3xl" do %>
+  <div class="max-lg:hidden w-64 shrink-0">
+    <%= render "application/header_menu_feature",
+          url: projects_path,
+          image: "projects/collage.jpg",
+          caption: t("application.header.projects"),
+          width: 1600,
+          height: 800 %>
+  </div>
+
+  <section class="flex-1 space-y-3">
+    <%= raw_link_to projects_path,
+          class: class_names(
+            "flex flex-wrap items-center gap-x-2 gap-y-1 whitespace-nowrap",
+            "text-lg font-bold [&>.shortcut-hint]:ml-auto",
+            "hover:text-primary",
+            "text-primary": active_projects && params[:id].blank?
+          ),
+          hotkey: "shift+3",
+          size: "xs" do %>
+      <%= lucide_icon "sparkles", class: "size-5" %>
+      <%= t("application.header.projects") %>
+    <% end %>
+
+    <ul class="grid sm:grid-cols-2 gap-1">
+      <% projects.each do |project| %>
+        <li>
+          <%= render "application/header_menu_item",
+                url: project_path(project),
+                title: project.title,
+                image: (project.logo if project.logo?),
+                active: current_page?(project_path(project)) %>
+        </li>
+      <% end %>
+    </ul>
+  </section>
+<% end %>

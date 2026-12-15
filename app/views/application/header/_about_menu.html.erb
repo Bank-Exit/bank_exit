@@ -1,0 +1,73 @@
+<%= render "application/header/menu",
+      id: "d4",
+      name: t("about"),
+      active: controller_name.in?(%w[local_groups collectives media]),
+      width: "lg:w-2xl" do %>
+  <div class="max-lg:hidden w-60 shrink-0">
+    <%= render "application/header_menu_feature",
+          url: collective_path,
+          image: "banners/banner-btc-monero-farmer.jpeg",
+          caption: t("collectives.show.title"),
+          width: 1200,
+          height: 800 %>
+  </div>
+
+  <section class="flex-1 space-y-3">
+    <div class="flex items-center gap-3">
+      <div class="avatar-group -space-x-4">
+        <div class="avatar">
+          <div class="w-10">
+            <%= image_tag logo_by_locale, alt: "", loading: :lazy %>
+          </div>
+        </div>
+
+        <div class="avatar">
+          <div class="w-10">
+            <%= image_tag "logo_by_mondetta.jpeg",
+                  alt: "",
+                  loading: :lazy %>
+          </div>
+        </div>
+      </div>
+
+      <p class="text-lg font-bold"><%= t("application.header.bank_exit") %></p>
+    </div>
+
+    <ul class="space-y-1">
+      <li>
+        <%= render "application/header_menu_item",
+              url: collective_path,
+              title: t("collectives.show.title"),
+              icon: "users",
+              active: controller_name == "collectives" %>
+      </li>
+
+      <li>
+        <%= render "application/header_menu_item",
+              url: local_groups_path,
+              title: t("local_groups.index.title"),
+              icon: "map-pinned",
+              active: controller_name == "local_groups" %>
+      </li>
+
+      <li>
+        <%= render "application/header_menu_item",
+              url: media_path,
+              title: t("media.index.title"),
+              icon: "mic",
+              active: controller_name == "media" %>
+      </li>
+
+      <li>
+        <%= render "application/header_menu_item",
+              url: "#contact",
+              title: t("application.header.contact"),
+              icon: "mail",
+              link_options: {
+                data: { turbo: false },
+                onclick: "main_menu.hidePopover(); this.closest('[popover]').hidePopover();"
+              } %>
+      </li>
+    </ul>
+  </section>
+<% end %>

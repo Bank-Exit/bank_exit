@@ -1,0 +1,28 @@
+<%# locals: (id:, name:, active:, width:) %>
+
+<%# Button of the main menu, opening its panel: the block. %>
+
+<button
+  popovertarget="<%= id %>"
+  class="<%= class_names("lg:bg-base-300 lg:rounded-md": active) %>"
+>
+  <%= name %>
+</button>
+
+<div
+  id="<%= id %>"
+  class="megamenu-popover-item lg:[position-area:block-end]"
+  popover
+>
+  <div
+    class="
+      <%= class_names(
+      "flex max-lg:flex-col lg:items-stretch gap-6 lg:gap-8",
+      "max-lg:px-4 max-lg:pb-4 lg:p-4",
+      width
+      ) %>
+    "
+  >
+    <%= yield %>
+  </div>
+</div>

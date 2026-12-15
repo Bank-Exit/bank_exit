@@ -1,0 +1,122 @@
+<% active_map = controller_path.in?(%w[maps merchants merchants/itineraries])
+active_directories = controller_name == "directories" %>
+
+<%= render "application/header/menu",
+      id: "d1",
+      name: t("application.header.merchants"),
+      active: active_map || active_directories,
+      width: "lg:w-5xl" do %>
+  <div class="max-lg:hidden w-80 shrink-0">
+    <%= render "application/header_menu_feature",
+          url: maps_path,
+          image: "projects/map/banner.jpg",
+          caption: t("application.header.access_map") %>
+  </div>
+
+  <section class="flex-1 space-y-4">
+    <div class="space-y-1">
+      <%= raw_link_to maps_path,
+            class: class_names(
+              "flex flex-wrap items-center gap-x-2 gap-y-1 whitespace-nowrap",
+              "text-lg font-bold [&>.shortcut-hint]:ml-auto",
+              "hover:text-primary",
+              "text-primary": active_map
+            ),
+            hotkey: "shift+1",
+            size: "xs" do %>
+        <%= lucide_icon "map", class: "size-5" %>
+        <%= t("application.header.map") %>
+      <% end %>
+
+      <p class="text-sm opacity-70">
+        <%= t("application.header.map_description") %>
+      </p>
+    </div>
+
+    <div class="space-y-2">
+      <p class="text-xs font-semibold uppercase opacity-60">
+        <%= t("application.header.by_coin") %>
+      </p>
+
+      <ul class="flex flex-wrap gap-2">
+        <% Setting::MERCHANTS_FILTER_COINS.each do |coin| %>
+          <li>
+            <%= link_to maps_path(coins: [coin]),
+                  class: "btn btn-sm rounded-full bg-base-200" do %>
+              <%= image_tag icon_by_coin(coin),
+                    alt: "",
+                    class: "size-5 rounded-full" %>
+
+              <%= coin.capitalize %>
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+
+    <div class="space-y-2">
+      <p class="text-xs font-semibold uppercase opacity-60">
+        <%= t("application.header.by_country") %>
+      </p>
+
+      <ul class="flex flex-wrap gap-2">
+        <% I18n.available_locales.each do |locale| %>
+          <% country = locale == :en ? :gb : locale %>
+
+          <li>
+            <%= link_to formatted_country(country),
+                  maps_path(country: country.upcase),
+                  class: "btn btn-sm rounded-full bg-base-200" %>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+
+    <%= link_to statistics_path, class: "btn btn-sm btn-secondary" do %>
+      <%= lucide_icon "chart-line", class: "size-4" %>
+      <%= t("statistics.show.title") %>
+    <% end %>
+  </section>
+
+  <section class="flex-1 space-y-4 lg:border-l lg:border-base-300 lg:pl-8">
+    <div class="space-y-1">
+      <%= raw_link_to directories_path,
+            class: class_names(
+              "flex flex-wrap items-center gap-x-2 gap-y-1 whitespace-nowrap",
+              "text-lg font-bold [&>.shortcut-hint]:ml-auto",
+              "hover:text-primary",
+              "text-primary": active_directories
+            ),
+            hotkey: "shift+2",
+            size: "xs" do %>
+        <%= lucide_icon "notebook", class: "size-5" %>
+        <%= t("application.header.directories") %>
+      <% end %>
+
+      <p class="text-sm opacity-70">
+        <%= t("application.header.directories_description") %>
+      </p>
+    </div>
+
+    <div class="space-y-2">
+      <p class="text-xs font-semibold uppercase opacity-60">
+        <%= t("application.header.by_coin") %>
+      </p>
+
+      <ul class="flex flex-wrap gap-2">
+        <% Setting::MERCHANTS_FILTER_COINS.each do |coin| %>
+          <li>
+            <%= link_to directories_path(coins: [coin]),
+                  class: "btn btn-sm rounded-full bg-base-200" do %>
+              <%= image_tag icon_by_coin(coin),
+                    alt: "",
+                    class: "size-5 rounded-full" %>
+
+              <%= coin.capitalize %>
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+  </section>
+<% end %>
