@@ -56,7 +56,7 @@ class Merchant < ApplicationRecord
   before_save :assign_time_zone, if: -> { time_zone.nil? }
 
   # Condition matching the merchants of a time zone open at a minute of the
-  # week, see {OpeningHoursSlots}.
+  # week, see {OpeningHours::Slots}.
   OPEN_IN_TIME_ZONE_SQL = <<~SQL.squish.freeze
     (merchants.time_zone = :time_zone AND EXISTS (
       SELECT 1 FROM json_each(merchants.opening_slots) AS slot
@@ -114,7 +114,7 @@ class Merchant < ApplicationRecord
     return none if time_zones.empty?
 
     conditions = time_zones.map do |time_zone|
-      minute = OpeningHoursSlots.minute_of_week(time.in_time_zone(time_zone))
+      minute = OpeningHours::Slots.minute_of_week(time.in_time_zone(time_zone))
 
       sanitize_sql([OPEN_IN_TIME_ZONE_SQL, { time_zone: time_zone, minute: minute }])
     end
@@ -181,7 +181,7 @@ class Merchant < ApplicationRecord
   private
 
   def assign_opening_slots
-    self.opening_slots = opening_hours.present? ? OpeningHoursSlots.call(opening_hours) : nil
+    self.opening_slots = opening_hours.present? ? OpeningHours::Slots.call(opening_hours) : nil
   end
 
   def assign_time_zone

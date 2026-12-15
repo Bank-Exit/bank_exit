@@ -30,7 +30,7 @@ module Merchants
       return if opening_hours.blank?
 
       @slots_by_opening_hours ||= {}
-      @slots_by_opening_hours[opening_hours] ||= OpeningHoursSlots.call(opening_hours)
+      @slots_by_opening_hours[opening_hours] ||= OpeningHours::Slots.call(opening_hours)
     end
   end
 end

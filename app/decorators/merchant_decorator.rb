@@ -152,10 +152,10 @@ class MerchantDecorator < ProfessionalDecorator
     ].compact_blank.join(', ')
   end
 
-  # @param checker_method [Symbol] class method of {OpeningHoursChecker}
+  # @param checker_method [Symbol] class method of {OpeningHours::Checker}
   # @return [Integer, nil] `nil` when the time zones give different lines
   def schedule_index_in_all_time_zones(checker_method)
-    indexes = local_times.map { OpeningHoursChecker.public_send(checker_method, opening_hours, it) }.uniq
+    indexes = local_times.map { OpeningHours::Checker.public_send(checker_method, opening_hours, it) }.uniq
 
     indexes.first unless indexes.many?
   end

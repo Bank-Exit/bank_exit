@@ -1,4 +1,4 @@
-# Translates the opening hours parsed by {OpeningHoursParser}, with the days
+# Translates the opening hours parsed by {OpeningHours::Parser}, with the days
 # and the hours of each rule apart to display them in separate columns.
 #
 # @example
@@ -10,7 +10,7 @@ class OpeningHoursPresenter
 
   # @param opening_hours [String, nil] the raw OpenStreetMap value
   def initialize(opening_hours)
-    @rules = OpeningHoursParser.call(opening_hours)
+    @rules = OpeningHours::Parser.call(opening_hours)
   end
 
   # @return [Array<Array(String, Array<String>)>] label and hours of each
