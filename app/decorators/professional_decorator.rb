@@ -1,4 +1,4 @@
-class ProfesionalDecorator < ApplicationDecorator
+class ProfessionalDecorator < ApplicationDecorator
   # Returns the initials of a name, using only letters and numbers.
   #
   # - Non-alphanumeric characters (e.g., punctuation, symbols) are removed before processing.

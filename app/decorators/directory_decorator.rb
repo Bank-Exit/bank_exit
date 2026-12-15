@@ -1,4 +1,4 @@
-class DirectoryDecorator < ProfesionalDecorator
+class DirectoryDecorator < ProfessionalDecorator
   def friendly_category
     return I18n.t('unknown') if category.blank?
 

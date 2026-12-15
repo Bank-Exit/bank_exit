@@ -1,4 +1,4 @@
-class MerchantDecorator < ProfesionalDecorator
+class MerchantDecorator < ProfessionalDecorator
   include Rails.application.routes.url_helpers
 
   # Stored coin name => ticker.
