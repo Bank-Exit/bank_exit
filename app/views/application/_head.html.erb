@@ -1,0 +1,16 @@
+<%# locals: (pagy:, turbo_track: false) %>
+
+<%= seo_meta_tags(pagy) %>
+<%= csrf_meta_tags %>
+<%= csp_meta_tag %>
+
+<%= content_for :head %>
+<%= turbo_refresh_method_tag :morph %>
+<%= turbo_refresh_scroll_tag :preserve %>
+
+<%= map_stylesheet_tags %>
+
+<%= stylesheet_link_tag :app, "data-turbo-track": ("reload" if turbo_track) %>
+
+<%= render 'application/initial_javascript' %>
+<%= javascript_importmap_tags %>

@@ -2,20 +2,7 @@
 
 <html lang="<%= I18n.locale %>">
   <head>
-    <%= seo_meta_tags(@pagy) %>
-    <%= csrf_meta_tags %>
-    <%= csp_meta_tag %>
-
-    <%= yield :head %>
-    <%= turbo_refresh_method_tag :morph %>
-    <%= turbo_refresh_scroll_tag :preserve %>
-
-    <%= map_stylesheet_tags %>
-
-    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
-
-    <%= render 'application/initial_javascript' %>
-    <%= javascript_importmap_tags %>
+    <%= render 'application/head', pagy: @pagy, turbo_track: true %>
   </head>
 
   <body

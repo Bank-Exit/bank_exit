@@ -2,9 +2,7 @@
 
 <html lang="<%= I18n.locale %>">
   <head>
-    <%= seo_meta_tags(@pagy) %>
-    <%= csrf_meta_tags %>
-    <%= csp_meta_tag %>
+    <%= render 'application/head', pagy: @pagy %>
 
     <meta content="light dark" name="color-scheme">
 
@@ -19,17 +17,6 @@
       media="(prefers-color-scheme: dark)"
       name="theme-color"
     >
-
-    <%= yield :head %>
-    <%= turbo_refresh_method_tag :morph %>
-    <%= turbo_refresh_scroll_tag :preserve %>
-
-    <%= map_stylesheet_tags %>
-
-    <%= stylesheet_link_tag :app %>
-
-    <%= render 'application/initial_javascript' %>
-    <%= javascript_importmap_tags %>
 
     <script type="application/ld+json">
       <%= json_escape(schema_dot_org_organization.to_json).html_safe %>
