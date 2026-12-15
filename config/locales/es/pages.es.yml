@@ -1,5 +1,5 @@
 es:
-  pundit:
+  authorization:
     default: No tienes permiso para acceder a esta página
     not_authenticated: Debe iniciar sesión para acceder a esta página
 

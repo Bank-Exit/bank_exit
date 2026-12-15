@@ -30,7 +30,7 @@ module Authentication
     session[:return_to_after_authenticating] = request.url
 
     redirect_to main_url_helpers.new_session_path,
-                alert: t('pundit.not_authenticated'),
+                alert: t('authorization.not_authenticated'),
                 status: :see_other
   end
 

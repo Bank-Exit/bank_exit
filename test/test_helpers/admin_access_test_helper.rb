@@ -38,12 +38,12 @@ module AdminAccessTestHelper
 
   def assert_access_denied
     assert_redirected_to main_app.root_path
-    assert_equal I18n.t('pundit.default'), flash[:alert]
+    assert_equal I18n.t('authorization.default'), flash[:alert]
   end
 
   def assert_access_unauthenticated
     assert_redirected_to main_app.new_session_path
-    assert_equal I18n.t('pundit.not_authenticated'), flash[:alert]
+    assert_equal I18n.t('authorization.not_authenticated'), flash[:alert]
   end
 
   private

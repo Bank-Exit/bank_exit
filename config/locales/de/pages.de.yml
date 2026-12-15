@@ -1,5 +1,5 @@
 de:
-  pundit:
+  authorization:
     default: Du hast keine Berechtigung, auf diese Seite zuzugreifen
     not_authenticated: Sie müssen angemeldet sein, um auf diese Seite zuzugreifen
 

@@ -25,7 +25,7 @@ class ApplicationController < ActionController::Base
 
   def unauthorized_access(exception)
     policy_name = exception.policy.class.to_s.underscore
-    message = t("#{policy_name}.#{exception.rule}", scope: 'pundit', default: :default)
+    message = t("#{policy_name}.#{exception.rule}", scope: 'authorization', default: :default)
 
     redirect_to main_url_helpers.root_path, alert: message
   end

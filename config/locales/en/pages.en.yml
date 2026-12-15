@@ -1,5 +1,5 @@
 en:
-  pundit:
+  authorization:
     default: You do not have permission to access this page
     not_authenticated: You must be authenticated to access this page
 

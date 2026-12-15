@@ -1,5 +1,5 @@
 it:
-  pundit:
+  authorization:
     default: Non hai i permessi per accedere a questa pagina
     not_authenticated: È necessario autenticarsi per accedere a questa pagina
 
