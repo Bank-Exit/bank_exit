@@ -197,36 +197,13 @@ module SEOHelper
       json[:address][:addressCountry] = merchant.country if merchant.country
     end
 
-    if comments_enabled? && merchant.comments_count.positive?
-      json[:aggregateRating] = {
-        '@type': 'AggregateRating',
-        ratingValue: merchant.average_rating,
-        reviewCount: merchant.comments_count
-      }
+    comments = comments_enabled? ? merchant.available_comments.to_a : []
 
-      json[:review] = []
-
-      comments = merchant.comments.to_a
-      worst_rating, best_rating = comments.map(&:rating).minmax
-
-      comments.each do |comment|
-        json[:review] << {
-          '@type': 'Review',
-          author: {
-            '@type': 'Person',
-            name: comment.pseudonym.presence || 'John Doe'
-          },
-          discussionUrl: polymorphic_url(comment.commentable),
-          datePublished: comment.created_at.to_date,
-          reviewBody: comment.content,
-          reviewRating: {
-            '@type': 'Rating',
-            bestRating: best_rating,
-            ratingValue: comment.rating,
-            worstRating: worst_rating
-          }
-        }
-      end
+    if comments.any?
+      json[:aggregateRating] = schema_dot_org_rating(
+        merchant.average_rating, type: 'AggregateRating', reviewCount: comments.size
+      )
+      json[:review] = comments.map { schema_dot_org_review(it) }
     end
 
     json
@@ -287,6 +264,32 @@ module SEOHelper
   end
 
   private
+
+  # @param comment [Comment] an available comment
+  def schema_dot_org_review(comment)
+    {
+      '@type': 'Review',
+      author: {
+        '@type': 'Person',
+        name: comment.pseudonym.presence || t('unknown')
+      },
+      discussionUrl: polymorphic_url(comment.commentable),
+      datePublished: comment.created_at.to_date,
+      reviewBody: comment.content,
+      reviewRating: schema_dot_org_rating(comment.rating)
+    }
+  end
+
+  # The scale is the one of the form, not the extremes of the given ratings.
+  def schema_dot_org_rating(value, type: 'Rating', **)
+    {
+      '@type': type,
+      ratingValue: value,
+      bestRating: Comment::RATINGS.max,
+      worstRating: Comment::RATINGS.min,
+      **
+    }
+  end
 
   def schema_dot_org_video(article)
     {

@@ -1,6 +1,22 @@
 require 'test_helper'
 
 class MerchantTest < ActiveSupport::TestCase
+  test 'should average the ratings of the comments which are not flagged' do
+    merchant = FactoryBot.create(:merchant)
+    FactoryBot.create(:comment, commentable: merchant, rating: 5)
+    FactoryBot.create(:comment, commentable: merchant, rating: 4)
+    FactoryBot.create(:comment, :flagged, commentable: merchant, rating: 1)
+
+    assert_in_delta 4.5, merchant.average_rating
+  end
+
+  test 'should not average the ratings of flagged comments only' do
+    merchant = FactoryBot.create(:merchant)
+    FactoryBot.create(:comment, :flagged, commentable: merchant)
+
+    assert_nil merchant.average_rating
+  end
+
   test 'should list the deleted and the available merchants apart' do
     available = FactoryBot.create_list(:merchant, 2)
     deleted = FactoryBot.create(:merchant, :deleted)

@@ -1,10 +1,15 @@
 module CommentsHelper
+  # Options of the rating select, from the best rating to the worst.
+  #
+  # @return [Array<Array(String, Integer)>] e.g. `["⭐⭐ (2/5)", 2]`
   def comment_rating_select_input
-    values = Array.new(5) do |i|
-      i += 1
-      ["#{'⭐' * i} (#{i}/5)", i]
-    end
+    best_rating = Comment::RATINGS.max
 
-    values.reverse
+    Comment::RATINGS.reverse_each.map do |rating|
+      stars = '⭐' * rating
+      label = "#{stars} (#{rating}/#{best_rating})"
+
+      [label, rating]
+    end
   end
 end

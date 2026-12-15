@@ -5,6 +5,8 @@ class Comment < ApplicationRecord
                      hate: 3, harassment: 4, terrorism: 5,
                      child_abuse: 6, illegal: 7, other: 8
 
+  RATINGS = (1..5)
+
   attribute :affidavit, :boolean
   captcha :nickname
 

@@ -22,10 +22,61 @@ class SEOHelperTest < ActionView::TestCase
     end
   end
 
+  test 'should rate a merchant from its comments which are not flagged, on the form scale' do
+    merchant = merchant_with_comments(ratings: [4, 2], flagged_rating: 1)
+
+    assert_equal({ '@type': 'AggregateRating', ratingValue: 3.0, bestRating: 5, worstRating: 1, reviewCount: 2 },
+                 schema_dot_org_merchant(merchant)[:aggregateRating])
+  end
+
+  test 'should list the reviews of a merchant without its flagged comments' do
+    merchant = merchant_with_comments(ratings: [4], flagged_rating: 1)
+
+    reviews = schema_dot_org_merchant(merchant)[:review]
+
+    assert_equal [{ '@type': 'Rating', ratingValue: 4, bestRating: 5, worstRating: 1 }], reviews.pluck(:reviewRating)
+  end
+
+  test 'should name the anonymous author of a review as unknown' do
+    merchant = merchant_with_comments(ratings: [4])
+
+    review = schema_dot_org_merchant(merchant)[:review].sole
+
+    assert_equal I18n.t('unknown'), review.dig(:author, :name)
+  end
+
+  test 'should not rate a merchant with flagged comments only' do
+    merchant = merchant_with_comments(ratings: [], flagged_rating: 1)
+
+    json = schema_dot_org_merchant(merchant)
+
+    assert_nil json[:aggregateRating]
+    assert_nil json[:review]
+  end
+
   test 'should describe the video of a blog' do
     blog = Blog.all(decorate: true).find(&:video?)
 
     assert_equal({ '@type': 'VideoObject', name: blog.video_title, embedUrl: blog.video_url },
                  schema_dot_org_blog(blog)[:video])
+  end
+
+  private
+
+  # Set by `ApplicationController` in the views. Forced to true for
+  # the test.
+  def comments_enabled?
+    true
+  end
+
+  # @param ratings [Array<Integer>] ratings of the available comments
+  # @param flagged_rating [Integer, nil] rating of a flagged comment
+  # @return [MerchantDecorator]
+  def merchant_with_comments(ratings:, flagged_rating: nil)
+    merchant = FactoryBot.create(:merchant)
+    ratings.each { FactoryBot.create(:comment, commentable: merchant, rating: it) }
+    FactoryBot.create(:comment, :flagged, commentable: merchant, rating: flagged_rating) if flagged_rating
+
+    merchant.decorate
   end
 end
