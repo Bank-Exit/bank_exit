@@ -137,6 +137,11 @@ en:
 
       edit:
         title: Edit merchant
+      form:
+        time_zone: Time zone
+        time_zone_hint: "Deduced from the country and the position of the merchant, it may be wrong near the border between two time zones. Choose “Automatic detection” to deduce it again."
+        automatic_time_zone: Automatic detection
+        other_time_zones: Other time zones
       update:
         notice: The merchant was successfully updated
       destroy:

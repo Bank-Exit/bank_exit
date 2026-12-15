@@ -8,6 +8,8 @@ de:
     notify_github: Deaktivierung (Soft Delete) der aus OSM gelöschten Händler und Benachrichtigung der GitHub-API
     reactivate_disabled: Reaktivierung deaktivierter Händler (Soft Delete)
     assign_country: Zuweisung der Länder an die Händler
+    assign_opening_slots: Berechnung der Öffnungszeitfenster der Händler
+    assign_time_zone: Zuweisung der Zeitzonen an die Händler
     diff_change: Prüfung der Unterschiede zwischen alten und neuen Händlern
     purge_old_attachments: Löschen alter GeoJSON-Dateien
     publish_to_nostr: Veröffentlichung auf Nostr als Kind 30023

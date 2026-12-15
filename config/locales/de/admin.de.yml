@@ -137,6 +137,11 @@ de:
 
       edit:
         title: Händler bearbeiten
+      form:
+        time_zone: Zeitzone
+        time_zone_hint: "Aus dem Land und der Position des Händlers ermittelt, kann sie nahe der Grenze zwischen zwei Zeitzonen falsch sein. Wählen Sie „Automatische Erkennung“, um sie neu zu ermitteln."
+        automatic_time_zone: Automatische Erkennung
+        other_time_zones: Andere Zeitzonen
       update:
         notice: Der Händler wurde erfolgreich aktualisiert
       destroy:

@@ -42,6 +42,13 @@
   </div>
 <% end %>
 
+<% if params[:open_now] == '1' %>
+  <p class="badge badge-soft badge-success">
+    <%= lucide_icon "clock", class: "size-4", "aria-hidden": true %>
+    <%= t('opening_hours.open_now') %>
+  </p>
+<% end %>
+
 <% if params[:no_kyc] == '1' %>
   <div class="flex">
     <%= no_kyc_badge(size: :'2xs') %>

@@ -34,7 +34,10 @@ class FetchMerchants < ApplicationService
     geojson, geojson_merchant_ids = convert_to_geojson_step(overpass_response)
 
     save_data_step(geojson)
+    assign_opening_slots_step
     assign_country_step unless skip_countries?
+    # The time zone depends on the country.
+    assign_time_zone_step
 
     notify_github_step(geojson_merchant_ids)
     reactivate_disabled_step(geojson_merchant_ids)
@@ -138,6 +141,14 @@ class FetchMerchants < ApplicationService
 
   def assign_country_step
     run_step(:assign_country) { Merchants::AssignCountry.call }
+  end
+
+  def assign_opening_slots_step
+    run_step(:assign_opening_slots) { Merchants::AssignOpeningSlots.call }
+  end
+
+  def assign_time_zone_step
+    run_step(:assign_time_zone) { Merchants::AssignTimeZone.call }
   end
 
   def diff_change_step

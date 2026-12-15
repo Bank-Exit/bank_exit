@@ -137,6 +137,11 @@ it:
 
       edit:
         title: Modifica commerciante
+      form:
+        time_zone: Fuso orario
+        time_zone_hint: "Calcolato in base al paese e alla posizione del commerciante, può essere errato vicino al confine tra due fusi. Scegli «Rilevamento automatico» per ricalcolarlo."
+        automatic_time_zone: Rilevamento automatico
+        other_time_zones: Altri fusi orari
       update:
         notice: Il commerciante è stato aggiornato con successo
       destroy:

@@ -10,10 +10,11 @@
 #   criteria.cache_key #=> "MERCHANTS_FILTER:coins=monero:...:atms=true:..."
 MerchantSearchCriteria = Data.define(
   :query, :category, :country, :continent, :coins,
-  :onchain_only, :delivery, :no_kyc, :with_atms, :order_by_survey
+  :onchain_only, :delivery, :no_kyc, :with_atms, :order_by_survey, :open_now
 ) do
   def initialize(query: nil, category: nil, country: nil, continent: nil, coins: [],
-                 onchain_only: false, delivery: false, no_kyc: false, with_atms: false, order_by_survey: false)
+                 onchain_only: false, delivery: false, no_kyc: false, with_atms: false, order_by_survey: false,
+                 open_now: false)
     super(
       query: query.presence,
       category: category.presence,
@@ -24,12 +25,16 @@ MerchantSearchCriteria = Data.define(
       delivery: truthy?(delivery),
       no_kyc: truthy?(no_kyc),
       with_atms: truthy?(with_atms),
-      order_by_survey: truthy?(order_by_survey)
+      order_by_survey: truthy?(order_by_survey),
+      open_now: truthy?(open_now)
     )
   end
 
   # Starts with `MERCHANTS_FILTER`. Cache it with {Merchant.cache_version},
   # so that it expires after each synchronization.
+  #
+  # With {#open_now}, it also changes every 5 minutes, so that the merchants
+  # which open or close are listed at most 5 minutes late.
   #
   # @return [String]
   def cache_key
@@ -44,11 +49,19 @@ MerchantSearchCriteria = Data.define(
       "delivery=#{delivery}",
       "no-kyc=#{no_kyc}",
       "atms=#{with_atms}",
-      "order-survey=#{order_by_survey}"
+      "order-survey=#{order_by_survey}",
+      ("open-now=#{open_now_period}" if open_now)
     ].compact.join(':')
   end
 
   private
+
+  # The periods start on the hour, when most of the merchants open and close.
+  #
+  # @return [Integer] number of the current 5 minutes period since the epoch
+  def open_now_period
+    Time.current.to_i / 5.minutes.to_i
+  end
 
   def truthy?(value)
     ActiveModel::Type::Boolean.new.cast(value) == true

@@ -91,6 +91,47 @@ module Admin
       assert_select 'input[name="coins[]"][value="monero"][checked]'
     end
 
+    test 'should offer the time zones of the country of the merchant first' do
+      merchant = FactoryBot.create(:merchant, country: 'ES', latitude: 28.12, longitude: -15.43)
+      sign_in_with_role(:admin)
+
+      get "/en/admin/merchants/#{merchant.to_param}/edit"
+
+      assert_select 'select[name="merchant[time_zone]"]' do
+        assert_select 'option[value=""]', text: 'Automatic detection'
+        assert_select 'optgroup:first-of-type option', count: 3
+        assert_select 'optgroup:first-of-type option[value="Atlantic/Canary"][selected]'
+      end
+    end
+
+    test 'should fix the time zone of a merchant' do
+      merchant = FactoryBot.create(:merchant, country: 'ES', latitude: 28.12, longitude: -15.43)
+      sign_in_with_role(:admin)
+
+      patch "/admin/merchants/#{merchant.to_param}", params: { merchant: { time_zone: 'Europe/Madrid' } }
+
+      assert_redirected_to admin_merchants_path
+      assert_equal 'Europe/Madrid', merchant.reload.time_zone
+    end
+
+    test 'should detect again the time zone of a merchant left blank' do
+      merchant = FactoryBot.create(:merchant, country: 'ES', latitude: 28.12, longitude: -15.43,
+                                              time_zone: 'Europe/Madrid')
+      sign_in_with_role(:admin)
+
+      patch "/admin/merchants/#{merchant.to_param}", params: { merchant: { time_zone: '' } }
+
+      assert_equal 'Atlantic/Canary', merchant.reload.time_zone
+    end
+
+    test 'should not save an unknown time zone' do
+      sign_in_with_role(:admin)
+
+      patch "/admin/merchants/#{@merchant.to_param}", params: { merchant: { time_zone: 'Europe/Atlantis' } }
+
+      assert_response :unprocessable_content
+    end
+
     test 'should preview the logo and the banner on the form of a merchant' do
       merchant = FactoryBot.create(:merchant, :with_logo, :with_banner)
       sign_in_with_role(:admin)

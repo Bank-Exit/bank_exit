@@ -7,6 +7,23 @@ module MerchantsHelper
     hard: %w[triangle-alert text-error-strong]
   }.freeze
 
+  # Time zones of a grouped select: the ones of the country of the merchant
+  # first, then all the other ones.
+  #
+  # @param merchant [MerchantDecorator]
+  # @return [Array<Array(String, Array<String>)>]
+  def merchant_time_zone_groups(merchant)
+    country_zones = country_time_zones(merchant.country)
+    other_zones = TZInfo::Timezone.all_identifiers - country_zones
+
+    groups = [
+      [merchant.formatted_country(show_flag: false), country_zones],
+      [t('admin.merchants.form.other_time_zones'), other_zones]
+    ]
+
+    groups.reject { |_label, zones| zones.empty? }
+  end
+
   # @param level [Symbol] see `Merchant#outdated_level`
   # @param size [String] size classes of the icon, e.g. "w-5 h-5"
   def outdated_level_icon(level, size:)
@@ -59,5 +76,15 @@ module MerchantsHelper
     tag.svg(xmlns: 'http://www.w3.org/2000/svg', class: classes, aria: { hidden: true }) do
       tag.use(href: "/map/spritesheet.svg##{icon}")
     end
+  end
+
+  private
+
+  # @param country [String, nil] ISO 3166-1 alpha-2 code
+  # @return [Array<String>] empty when the country is unknown
+  def country_time_zones(country)
+    TZInfo::Country.get(country.to_s.upcase).zone_identifiers
+  rescue TZInfo::InvalidCountryCode
+    []
   end
 end

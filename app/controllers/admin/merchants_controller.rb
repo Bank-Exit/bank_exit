@@ -123,7 +123,7 @@ module Admin
     def merchant_update_params
       params.expect(
         merchant: %i[
-          logo banner remove_logo remove_banner
+          logo banner remove_logo remove_banner time_zone
         ]
       )
     end

@@ -8,6 +8,8 @@ en:
     notify_github: Soft deleting merchants removed from OSM and notifying Github API
     reactivate_disabled: Reactivating soft deleted merchants
     assign_country: Assigning countries to merchants
+    assign_opening_slots: Computing the opening slots of merchants
+    assign_time_zone: Assigning time zones to merchants
     diff_change: Checking changes between previous and new merchants
     purge_old_attachments: Purging old GeoJSON attachments
     publish_to_nostr: Publishing to Nostr as kind 30023

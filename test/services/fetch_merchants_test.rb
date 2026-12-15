@@ -7,6 +7,8 @@ class FetchMerchantsTest < ActiveSupport::TestCase
   SIDE_SERVICES = [
     Merchants::CheckAndReportRemovedOnOSM,
     Merchants::AssignCountry,
+    Merchants::AssignOpeningSlots,
+    Merchants::AssignTimeZone,
     Merchants::CheckAndReactivate,
     NostrPublisher
   ].freeze
@@ -15,7 +17,9 @@ class FetchMerchantsTest < ActiveSupport::TestCase
   SIDE_STEPS = {
     Merchants::CheckAndReportRemovedOnOSM => :notify_github,
     Merchants::CheckAndReactivate => :reactivate_disabled,
-    Merchants::AssignCountry => :assign_country
+    Merchants::AssignCountry => :assign_country,
+    Merchants::AssignOpeningSlots => :assign_opening_slots,
+    Merchants::AssignTimeZone => :assign_time_zone
   }.freeze
 
   FAILURE = ->(*) { raise StandardError, 'Failure' }

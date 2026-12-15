@@ -44,6 +44,26 @@ class FilterMerchantsTest < ActiveSupport::TestCase
     assert_equal [surveyed_recently, surveyed_long_ago, never_surveyed], FilterMerchants.call(order_by_survey: true)
   end
 
+  test 'should list the merchants open at their local time' do
+    # Wednesday, 9:30 in Paris.
+    travel_to Time.find_zone!('UTC').parse('2026-12-16 08:30')
+
+    open_in_france = FactoryBot.create(:merchant, country: 'FR', opening_hours: 'Mo-Fr 09:00-18:00')
+    FactoryBot.create(:merchant, country: 'GB', opening_hours: 'Mo-Fr 09:00-18:00')
+    FactoryBot.create(:merchant, country: 'FR', opening_hours: 'We off')
+    FactoryBot.create(:merchant, country: 'FR', opening_hours: nil)
+
+    assert_contains_exactly [open_in_france], FilterMerchants.call(open_now: true)
+  end
+
+  test 'should keep the order and the other filters of the merchants open now' do
+    old = FactoryBot.create(:merchant, :monero, country: 'FR', opening_hours: '24/7', created_at: 2.days.ago)
+    recent = FactoryBot.create(:merchant, :monero, country: 'FR', opening_hours: '24/7')
+    FactoryBot.create(:merchant, :bitcoin, country: 'FR', opening_hours: '24/7')
+
+    assert_equal [recent, old], FilterMerchants.call(open_now: true, coins: ['monero']).to_a
+  end
+
   %w[EU SA].each do |continent|
     test "should list the merchants of the continent #{continent}" do
       merchants = %w[EU SA].index_with { FactoryBot.create(:merchant, continent_code: it) }

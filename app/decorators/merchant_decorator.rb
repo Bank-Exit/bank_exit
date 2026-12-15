@@ -79,9 +79,9 @@ class MerchantDecorator < ProfessionalDecorator
   end
 
   # Finds the line of {#opening_hours_schedule} which makes the merchant open
-  # at its own local time. The time zone is deduced from the country: when it
-  # has several ones, they must all give the same line, to never wrongly
-  # display the merchant as open.
+  # at its own local time. Without a {Merchant#time_zone}, the one of the
+  # country is used: when it has several ones, they must all give the same
+  # line, to never wrongly display the merchant as open.
   #
   # @return [Integer, nil] `nil` when the merchant is closed or unknown
   def open_schedule_index
@@ -160,10 +160,13 @@ class MerchantDecorator < ProfessionalDecorator
     indexes.first unless indexes.many?
   end
 
-  # @return [Array<ActiveSupport::TimeWithZone>] current time in each time
-  #   zone of the country, empty when the country is unknown
+  # @return [Array<ActiveSupport::TimeWithZone>] current time in the time zone
+  #   of the merchant, else in each time zone of the country, empty when the
+  #   country is unknown
   def local_times
     now = Time.current
+    return [now.in_time_zone(time_zone)] if time_zone?
+
     time_zones = TZInfo::Country.get(country.to_s.upcase).zone_identifiers
 
     time_zones.map { now.in_time_zone(it) }

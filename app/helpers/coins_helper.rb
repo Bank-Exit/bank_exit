@@ -130,7 +130,7 @@ module CoinsHelper
   def hidden_coins_filter_params
     filters = params.slice(
       :search, :country, :continent, :category,
-      :delivery, :order_by_survey, :onchain_only, :no_kyc
+      :delivery, :order_by_survey, :onchain_only, :no_kyc, :open_now
     ).to_unsafe_h.compact_blank
 
     # Remembered in session, but reset by a search without this param.

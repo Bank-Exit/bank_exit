@@ -9,6 +9,76 @@ class MerchantTest < ActiveSupport::TestCase
     assert_equal [in_france], Merchant.in_france
   end
 
+  test 'should assign the opening slots from the opening hours' do
+    merchant = FactoryBot.create(:merchant, opening_hours: 'Mo 10:00-12:00')
+
+    assert_equal [[600, 720]], merchant.opening_slots
+
+    merchant.update!(opening_hours: 'Mo 10:00-13:00')
+
+    assert_equal [[600, 780]], merchant.opening_slots
+
+    merchant.update!(opening_hours: nil)
+
+    assert_nil merchant.opening_slots
+  end
+
+  test 'should detect the time zone from the country and the coordinates' do
+    merchant = FactoryBot.create(:merchant, country: 'ES', latitude: 28.12, longitude: -15.43)
+
+    assert_equal 'Atlantic/Canary', merchant.time_zone
+  end
+
+  test 'should keep a time zone fixed by hand' do
+    merchant = FactoryBot.create(:merchant, country: 'ES', latitude: 28.12, longitude: -15.43,
+                                            time_zone: 'Europe/Madrid')
+
+    merchant.update!(name: 'Foo')
+
+    assert_equal 'Europe/Madrid', merchant.time_zone
+  end
+
+  test 'should detect again a cleared time zone' do
+    merchant = FactoryBot.create(:merchant, country: 'ES', latitude: 28.12, longitude: -15.43,
+                                            time_zone: 'Europe/Madrid')
+
+    merchant.update!(time_zone: '')
+
+    assert_equal 'Atlantic/Canary', merchant.time_zone
+  end
+
+  test 'should reject an unknown time zone' do
+    merchant = FactoryBot.build(:merchant, time_zone: 'Europe/Atlantis')
+
+    assert_not_predicate merchant, :valid?
+    assert_includes merchant.errors.details[:time_zone], { error: :inclusion, value: 'Europe/Atlantis' }
+  end
+
+  test 'should find the merchants open at a time in their own time zone' do
+    # Wednesday, 9:30 in Paris and 3:30 in New York.
+    time = Time.find_zone!('UTC').parse('2026-12-16 08:30')
+    open_in_paris = FactoryBot.create(:merchant, country: 'FR', opening_hours: 'Mo-Fr 09:00-18:00')
+    FactoryBot.create(:merchant, country: 'US', latitude: 40.71, longitude: -74.01, opening_hours: 'Mo-Fr 09:00-18:00')
+    FactoryBot.create(:merchant, country: 'FR', opening_hours: 'Mo-Fr 10:00-18:00')
+    FactoryBot.create(:merchant, country: nil, opening_hours: '24/7')
+
+    assert_equal [open_in_paris], Merchant.open_at(time)
+  end
+
+  test 'should find the merchants open at a time among a relation' do
+    time = Time.find_zone!('UTC').parse('2026-12-16 08:30')
+    monero = FactoryBot.create(:merchant, :monero, country: 'FR', opening_hours: '24/7')
+    FactoryBot.create(:merchant, :bitcoin, country: 'FR', opening_hours: '24/7')
+
+    assert_equal [monero], Merchant.monero.order(:name).open_at(time)
+  end
+
+  test 'should find no merchant open without time zone' do
+    FactoryBot.create(:merchant, country: nil, opening_hours: '24/7')
+
+    assert_empty Merchant.open_at(Time.current)
+  end
+
   test 'should average the ratings of the comments which are not flagged' do
     merchant = FactoryBot.create(:merchant)
     FactoryBot.create(:comment, commentable: merchant, rating: 5)

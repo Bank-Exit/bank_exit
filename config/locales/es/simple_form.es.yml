@@ -37,6 +37,7 @@ es:
       map:
         onchain_only_html: Solo on-chain
         delivery: Con entrega a domicilio
+        open_now: Abierto ahora
         no_kyc_html: <span>No pida un <abbr title="Know Your Customer">KYC</abbr></span>
         with_atms_html: Incluir <abbr title="Automated Teller Machine (máquina de cajero automatizado)">ATMs</abbr> ?
         order_by_survey: Ordenar por fecha de verificación

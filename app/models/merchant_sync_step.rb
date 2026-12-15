@@ -18,7 +18,10 @@ class MerchantSyncStep < ApplicationRecord
     init_clear: 12,
     fetch_outdated: 13,
     clear_outdated: 14,
-    end_of_clear: 15
+    end_of_clear: 15,
+
+    assign_opening_slots: 16,
+    assign_time_zone: 17
   }, default: :init,
      validate: true
 

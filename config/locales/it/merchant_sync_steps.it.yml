@@ -8,6 +8,8 @@ it:
     notify_github: Disattivazione (soft delete) dei commercianti eliminati da OSM e notifica all'API di GitHub
     reactivate_disabled: Riattivazione dei commercianti disattivati (soft delete)
     assign_country: Assegnazione dei paesi ai commercianti
+    assign_opening_slots: Calcolo delle fasce di apertura dei commercianti
+    assign_time_zone: Assegnazione dei fusi orari ai commercianti
     diff_change: Verifica delle differenze tra i vecchi e i nuovi commercianti
     purge_old_attachments: Eliminazione dei vecchi file GeoJSON
     publish_to_nostr: Pubblicazione su Nostr come kind 30023

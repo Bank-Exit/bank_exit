@@ -11,6 +11,26 @@
     <%= f.input :name, disabled: true %>
   </div>
 
+  <%# The daisyUI `label` of the hint does not wrap its text. %>
+  <% time_zone_hint_html = tag.span(
+       class: "flex items-start gap-1.5 whitespace-normal text-base-content/70"
+     ) do %>
+    <%= lucide_icon "info",
+                    class: "size-4 shrink-0 text-info",
+                    "aria-hidden": true %>
+    <%= t(".time_zone_hint") %>
+  <% end %>
+
+  <%# `grouped_select` has no daisyUI wrapper by default. %>
+  <%= f.input :time_zone,
+              as: :grouped_select,
+              wrapper: :daisy_select,
+              collection: merchant_time_zone_groups(merchant),
+              group_method: :last,
+              include_blank: t(".automatic_time_zone"),
+              label: t(".time_zone"),
+              hint: time_zone_hint_html %>
+
   <div class="flex flex-col lg:flex-row gap-3">
     <div class="space-y-2 lg:w-1/2">
       <%= f.input :logo,

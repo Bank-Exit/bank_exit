@@ -172,6 +172,23 @@ class MapsTest < ActionDispatch::IntegrationTest
     assert_select '#map_results .kyc-badge-2xs', count: 1
   end
 
+  test 'should only serve the markers of the merchants open now' do
+    merchant = FactoryBot.create(:merchant, country: 'FR', opening_hours: '24/7')
+    FactoryBot.create(:merchant, country: 'FR', opening_hours: 'Mo-Su off')
+
+    get '/en/map/fetch_markers', params: { open_now: '1' }
+
+    assert_equal ["/en/merchants/#{merchant.identifier}/popup"], response.parsed_body.pluck('popup_path')
+  end
+
+  test 'should show and keep the filter of the merchants open now' do
+    get '/en/map', params: { open_now: '1' }
+
+    assert_select '#merchants_filter input[name="open_now"][checked]'
+    assert_select '#map_results .badge', text: /Open now/
+    assert_select '#coins_filter input[type="hidden"][name="open_now"][value="1"]'
+  end
+
   test 'should only offer to clear the filters when there are some' do
     get '/en/map'
 

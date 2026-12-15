@@ -45,6 +45,26 @@ class Merchant < ApplicationRecord
   scope :no_kyc, -> { where(ask_kyc: false) }
   scope :not_atms, -> { where.not(category: :atm).or(where(category: nil)) }
 
+  # A blank time zone, e.g. cleared by an admin, is detected again.
+  normalizes :time_zone, with: -> { it.presence }
+
+  validates :time_zone, inclusion: { in: ->(_merchant) { TZInfo::Timezone.all_identifiers } }, allow_nil: true
+
+  # The synchronization upserts the merchants without these callbacks: it
+  # assigns the same columns in dedicated steps.
+  before_save :assign_opening_slots, if: :opening_hours_changed?
+  before_save :assign_time_zone, if: -> { time_zone.nil? }
+
+  # Condition matching the merchants of a time zone open at a minute of the
+  # week, see {OpeningHoursSlots}.
+  OPEN_IN_TIME_ZONE_SQL = <<~SQL.squish.freeze
+    (merchants.time_zone = :time_zone AND EXISTS (
+      SELECT 1 FROM json_each(merchants.opening_slots) AS slot
+      WHERE json_extract(slot.value, '$[0]') <= :minute
+        AND json_extract(slot.value, '$[1]') > :minute
+    ))
+  SQL
+
   # Age of the last survey from which a merchant is considered
   # outdated, see `#outdated_level`.
   MEDIUM_OUTDATED_AFTER = 2.years
@@ -81,6 +101,25 @@ class Merchant < ApplicationRecord
   # @raise [ActiveRecord::RecordNotFound]
   def self.find_by_param!(param)
     find_by!(identifier: param.to_s.split('-').first)
+  end
+
+  # Merchants open at the given time, in their own time zone, from their
+  # {#opening_slots}. The current minute of the week is computed in Ruby for
+  # each time zone of the merchants, as SQLite does not know the time zones.
+  #
+  # @param time [Time]
+  # @return [ActiveRecord::Relation<Merchant>]
+  def self.open_at(time)
+    time_zones = where.not(time_zone: nil).unscope(:order).distinct.pluck(:time_zone)
+    return none if time_zones.empty?
+
+    conditions = time_zones.map do |time_zone|
+      minute = OpeningHoursSlots.minute_of_week(time.in_time_zone(time_zone))
+
+      sanitize_sql([OPEN_IN_TIME_ZONE_SQL, { time_zone: time_zone, minute: minute }])
+    end
+
+    where(conditions.join(' OR '))
   end
 
   def to_param
@@ -140,6 +179,14 @@ class Merchant < ApplicationRecord
   end
 
   private
+
+  def assign_opening_slots
+    self.opening_slots = opening_hours.present? ? OpeningHoursSlots.call(opening_hours) : nil
+  end
+
+  def assign_time_zone
+    self.time_zone = TimeZoneFinder.call(country, latitude, longitude)
+  end
 
   def traditional_contacts
     {
@@ -210,6 +257,8 @@ end
 #  contact_nostr         :string
 #  silver                :boolean          default(FALSE), not null
 #  gold                  :boolean          default(FALSE), not null
+#  time_zone             :string
+#  opening_slots         :json
 #
 # Indexes
 #
@@ -228,5 +277,6 @@ end
 #  index_merchants_on_monero               (monero)
 #  index_merchants_on_name                 (name)
 #  index_merchants_on_original_identifier  (original_identifier) UNIQUE
+#  index_merchants_on_time_zone            (time_zone)
 #  index_merchants_on_updated_at           (updated_at)
 #

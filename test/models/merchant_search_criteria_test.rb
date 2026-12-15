@@ -39,6 +39,32 @@ class MerchantSearchCriteriaTest < ActiveSupport::TestCase
     assert_not_equal MerchantSearchCriteria.new.cache_key, MerchantSearchCriteria.new(with_atms: true).cache_key
   end
 
+  test 'should change the cache key of the merchants open now every 5 minutes' do
+    criteria = MerchantSearchCriteria.new(open_now: true)
+
+    travel_to Time.zone.local(2026, 12, 16, 10, 0)
+    first_cache_key = criteria.cache_key
+
+    travel_to Time.zone.local(2026, 12, 16, 10, 4, 59)
+
+    assert_equal first_cache_key, criteria.cache_key
+
+    travel_to Time.zone.local(2026, 12, 16, 10, 5)
+
+    assert_not_equal first_cache_key, criteria.cache_key
+  end
+
+  test 'should not change the cache key with the time without the merchants open now' do
+    criteria = MerchantSearchCriteria.new
+
+    travel_to Time.zone.local(2026, 12, 16, 10, 0)
+    first_cache_key = criteria.cache_key
+
+    travel_to Time.zone.local(2026, 12, 16, 11, 0)
+
+    assert_equal first_cache_key, criteria.cache_key
+  end
+
   test 'should include the filled criteria in its cache key' do
     cache_key = MerchantSearchCriteria.new(query: 'bread', coins: %w[monero june]).cache_key
 

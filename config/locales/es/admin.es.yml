@@ -137,6 +137,11 @@ es:
 
       edit:
         title: Editar el comerciante
+      form:
+        time_zone: Huso horario
+        time_zone_hint: "Calculado a partir del país y la posición del comercio, puede ser incorrecto cerca de la frontera entre dos husos. Elija «Detección automática» para volver a calcularlo."
+        automatic_time_zone: Detección automática
+        other_time_zones: Otros husos horarios
       update:
         notice: El comerciante se ha modificado correctamente
       destroy:

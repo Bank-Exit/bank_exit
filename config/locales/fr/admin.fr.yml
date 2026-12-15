@@ -137,6 +137,11 @@ fr:
 
       edit:
         title: Modifier le commerçant
+      form:
+        time_zone: Fuseau horaire
+        time_zone_hint: "Calculé d'après le pays et la position du commerçant, il peut être faux près de la frontière entre deux fuseaux. Choisissez « Détection automatique » pour le recalculer."
+        automatic_time_zone: Détection automatique
+        other_time_zones: Autres fuseaux horaires
       update:
         notice: Le commerçant a bien été modifié
       destroy:
