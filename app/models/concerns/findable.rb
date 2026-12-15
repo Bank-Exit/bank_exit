@@ -28,7 +28,7 @@ module Findable
       record
     end
 
-    def where(identifiers, decorate: false)
+    def find_all(identifiers, decorate: false)
       all(decorate: decorate)
         .select { it.identifier.in?(identifiers) }
     end

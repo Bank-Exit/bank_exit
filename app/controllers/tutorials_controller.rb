@@ -38,6 +38,6 @@ class TutorialsController < PublicController
   end
 
   def set_coins
-    @coins = Coin.where(@tutorial.coins)
+    @coins = Coin.find_all(@tutorial.coins)
   end
 end

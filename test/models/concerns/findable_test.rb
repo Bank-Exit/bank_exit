@@ -19,6 +19,18 @@ class FindableTest < ActiveSupport::TestCase
     assert_equal 0, count_calls(ApplicationController.renderer, :render) { search('spreadsheet') }
   end
 
+  test 'should find all the records of the identifiers, in the order of their file' do
+    coins = I18n.with_locale(:en) { Coin.find_all(%w[bitcoin unknown monero]) }
+
+    assert_equal %w[monero bitcoin], coins.map(&:identifier)
+  end
+
+  test 'should decorate all the records found' do
+    tutorials = I18n.with_locale(:en) { Tutorial.find_all(%w[accounting], decorate: true) }
+
+    assert_equal [TutorialDecorator], tutorials.map(&:class)
+  end
+
   private
 
   # @return [Array<String>] the identifiers of the tutorials found
