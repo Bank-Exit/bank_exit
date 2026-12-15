@@ -2,7 +2,8 @@ module Comments
   class ReportsController < PublicController
     rate_limit_submissions
 
-    before_action :set_commentable
+    include Commentable
+
     before_action :set_comment
 
     # @route GET /fr/merchants/:merchant_id/comments/:comment_id/report/new {locale: "fr"} (new_merchant_comment_report_fr)
@@ -61,19 +62,6 @@ module Comments
 
     def comment_report_params
       params.expect(comment_report: %i[flag_reason description nickname])
-    end
-
-    def set_commentable
-      @commentable = find_commentable
-    end
-
-    # @raise [ActiveRecord::RecordNotFound]
-    def find_commentable
-      if params.key?(:merchant_id)
-        Merchant.find_by_param!(params.expect(:merchant_id))
-      else
-        Directory.find(params.expect(:directory_id))
-      end
     end
 
     def set_comment

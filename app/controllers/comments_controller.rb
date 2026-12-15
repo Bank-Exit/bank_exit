@@ -1,7 +1,7 @@
 class CommentsController < PublicController
   rate_limit_submissions
 
-  before_action :set_commentable
+  include Commentable
 
   # @route GET /fr/merchants/:merchant_id/comments {locale: "fr"} (merchant_comments_fr)
   # @route GET /es/merchants/:merchant_id/comments {locale: "es"} (merchant_comments_es)
@@ -78,18 +78,5 @@ class CommentsController < PublicController
 
   def comment_params
     params.expect(comment: %i[content rating pseudonym affidavit nickname])
-  end
-
-  def set_commentable
-    @commentable = find_commentable
-  end
-
-  # @raise [ActiveRecord::RecordNotFound]
-  def find_commentable
-    if params.key?(:merchant_id)
-      Merchant.find_by_param!(params.expect(:merchant_id))
-    else
-      Directory.find(params.expect(:directory_id))
-    end
   end
 end
