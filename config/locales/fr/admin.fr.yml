@@ -205,6 +205,11 @@ fr:
           alert: Une synchronisation est en cours ou s’est terminée il y a moins de %{minutes} minutes. Veuillez réessayer plus tard.
           notice: La liste des commerçants est en cours de rafraîchissement. Veuillez patienter, un message vous informera dès que cela sera terminé.
 
+    merchant_sync_steps:
+      reruns:
+        create:
+          notice: "L'étape « %{step} » a été relancée en arrière-plan"
+
     merchant_syncs:
       edit:
         title: Modifier Synchronisation commerçants
@@ -212,6 +217,14 @@ fr:
         notice: MerchantSync a bien été modifié
       destroy:
         notice: MerchantSync a bien été supprimé
+      show:
+        rerun_failed_steps: Relancer les étapes échouées
+        rerun_failed_steps_confirm: "Voulez-vous relancer les étapes échouées qui peuvent l'être ?"
+      failed_steps_reruns:
+        create:
+          notice:
+            one: "L'étape échouée a été relancée en arrière-plan"
+            other: "%{count} étapes échouées ont été relancées en arrière-plan"
       merchant_syncs:
         empty_results: Il n'y a pas d'historique à afficher
       actions:

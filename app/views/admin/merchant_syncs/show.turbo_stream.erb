@@ -141,5 +141,15 @@
         <% end %>
       <% end %>
     <% end %>
+
+    <% if allowed_to?(:rerun_failed_steps?, @merchant_sync, namespace: Admin) %>
+      <div class="flex justify-end mt-3">
+        <%= create_link_to admin_merchant_sync_failed_steps_rerun_path(@merchant_sync),
+                           turbo_confirm: t(".rerun_failed_steps_confirm") do %>
+          <%= lucide_icon "rotate-ccw", class: "inline-flex w-4" %>
+          <%= t(".rerun_failed_steps") %>
+        <% end %>
+      </div>
+    <% end %>
   <% end %>
 <% end %>

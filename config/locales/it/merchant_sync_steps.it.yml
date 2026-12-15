@@ -25,3 +25,5 @@ it:
       other: "%{count} tentativi falliti"
     next_retry_html: nuovo tentativo tra %{seconds} s
     retry_running: nuovo tentativo in corso
+    rerun: Riesegui il passaggio
+    rerun_confirm: "Vuoi rieseguire il passaggio «%{step}»?"

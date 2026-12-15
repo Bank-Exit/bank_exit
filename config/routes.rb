@@ -152,7 +152,17 @@ Rails.application.routes.draw do
 
       resources :merchant_syncs,
                 only: %i[index show edit update destroy],
-                concerns: :nostr_eventable
+                concerns: :nostr_eventable do
+        scope module: :merchant_syncs do
+          resource :failed_steps_rerun, only: :create
+        end
+      end
+
+      resources :merchant_sync_steps, only: [] do
+        scope module: :merchant_sync_steps do
+          resource :rerun, only: :create
+        end
+      end
 
       resources :comments, only: %i[index update destroy]
       resources :directories, except: :show do

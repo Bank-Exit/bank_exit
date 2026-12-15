@@ -128,6 +128,14 @@ class MerchantSync < ApplicationRecord
     payload_before_updated_merchants == payload_updated_merchants
   end
 
+  # Failed steps which can run again, in the order of the sync, see
+  # {MerchantSyncStep#rerunnable?}.
+  #
+  # @return [Array<MerchantSyncStep>]
+  def rerunnable_steps
+    merchant_sync_steps.error.order(:id).select(&:rerunnable?)
+  end
+
   # Previous version of each updated merchant, matched by OSM id in
   # the order of `payload_updated_merchants`: the previous versions
   # are compacted, so their indexes can differ.

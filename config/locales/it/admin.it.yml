@@ -205,6 +205,11 @@ it:
           alert: Una sincronizzazione è in corso o è terminata da meno di %{minutes} minuti. Riprova più tardi.
           notice: L’elenco dei commercianti è in fase di aggiornamento. Attendere, un messaggio ti informerà al completamento.
 
+    merchant_sync_steps:
+      reruns:
+        create:
+          notice: "Il passaggio «%{step}» viene rieseguito in background"
+
     merchant_syncs:
       edit:
         title: Modifica sincronizzazione commercianti
@@ -212,6 +217,14 @@ it:
         notice: MerchantSync è stato aggiornato con successo
       destroy:
         notice: MerchantSync è stato eliminato con successo
+      show:
+        rerun_failed_steps: Riesegui i passaggi falliti
+        rerun_failed_steps_confirm: "Vuoi rieseguire i passaggi falliti che possono essere ripetuti?"
+      failed_steps_reruns:
+        create:
+          notice:
+            one: "Il passaggio fallito viene rieseguito in background"
+            other: "%{count} passaggi falliti vengono rieseguiti in background"
       merchant_syncs:
         empty_results: Non c'è nessuna cronologia da visualizzare
       actions:

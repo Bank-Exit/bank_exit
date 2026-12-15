@@ -27,6 +27,23 @@
         end if merchant_sync_step.error?
       ),
       (
+        link_to(
+          admin_merchant_sync_step_rerun_path(merchant_sync_step),
+          class: "inline-block text-info",
+          title: t("merchant_sync_steps.rerun"),
+          aria: { label: t("merchant_sync_steps.rerun") },
+          data: {
+            turbo_method: :post,
+            turbo_confirm: t(
+              "merchant_sync_steps.rerun_confirm",
+              step: merchant_sync_step.message_for_step
+            )
+          }
+        ) do
+          lucide_icon("rotate-ccw", class: "inline-flex w-4")
+        end if merchant_sync_step.rerunnable?
+      ),
+      (
         lucide_icon(
           "check",
           class: "inline-flex w-4 text-success-strong"

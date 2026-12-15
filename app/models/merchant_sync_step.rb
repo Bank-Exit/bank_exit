@@ -44,9 +44,30 @@ class MerchantSyncStep < ApplicationRecord
   after_update_commit do
     MerchantSync.broadcast_to_admins { |stream| broadcast_replace_to(stream) }
 
-    recovered = status_previously_changed?(from: :error, to: :success)
+    # A step succeeding after the end of its sync was run again, from the
+    # `pending` status while it runs, see {MerchantSyncSteps::Rerun}.
+    recovered = status_previously_changed?(to: :success) && !merchant_sync.pending?
 
     merchant_sync.mark_as_success! if recovered && merchant_sync.merchant_sync_steps.all?(&:success?)
+  end
+
+  # Non critical steps of {FetchMerchants} which can run again alone, besides
+  # `publish_to_nostr`. Not `diff_change`, which compares with the merchants
+  # before the sync.
+  #
+  # They work on the current merchants, so they only run again for the last
+  # sync, and `purge_old_attachments` keeps the JSON of its own sync only.
+  LAST_SYNC_RERUNNABLE_STEPS = %w[
+    assign_country assign_opening_slots assign_time_zone
+    purge_old_attachments
+  ].freeze
+
+  def rerunnable?
+    return false unless error? && !merchant_sync.pending?
+    # Publishes the added merchants of its own sync: runs again for any sync.
+    return FeatureFlag.enabled?(:nostr) if publish_to_nostr?
+
+    LAST_SYNC_RERUNNABLE_STEPS.include?(step) && merchant_sync == MerchantSync.sync.last
   end
 
   def mark_as_success!

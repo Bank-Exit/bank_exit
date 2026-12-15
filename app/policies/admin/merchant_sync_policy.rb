@@ -21,5 +21,9 @@ module Admin
     def destroy?
       true
     end
+
+    def rerun_failed_steps?
+      record.rerunnable_steps.any?
+    end
   end
 end

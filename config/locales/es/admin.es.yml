@@ -205,6 +205,11 @@ es:
           alert: Hay una sincronización en curso o terminó hace menos de %{minutes} minutos. Por favor, inténtelo de nuevo más tarde.
           notice: La lista de comerciantes se está actualizando actualmente. Por favor espere, un mensaje le informará tan pronto como esto se complete.
 
+    merchant_sync_steps:
+      reruns:
+        create:
+          notice: "El paso «%{step}» se vuelve a ejecutar en segundo plano"
+
     merchant_syncs:
       edit:
         title: Editar la sincronización de comerciantes
@@ -212,6 +217,14 @@ es:
         notice: MerchantSync se ha modificado correctamente
       destroy:
         notice: MerchantSync se ha eliminado correctamente
+      show:
+        rerun_failed_steps: Volver a ejecutar los pasos fallidos
+        rerun_failed_steps_confirm: "¿Desea volver a ejecutar los pasos fallidos que se pueden repetir?"
+      failed_steps_reruns:
+        create:
+          notice:
+            one: "El paso fallido se vuelve a ejecutar en segundo plano"
+            other: "%{count} pasos fallidos se vuelven a ejecutar en segundo plano"
       merchant_syncs:
         empty_results: No hay historial para mostrar
       actions:

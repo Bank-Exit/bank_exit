@@ -25,3 +25,5 @@ de:
       other: "%{count} fehlgeschlagene Versuche"
     next_retry_html: nächster Versuch in %{seconds} s
     retry_running: nächster Versuch läuft
+    rerun: Schritt erneut ausführen
+    rerun_confirm: "Möchten Sie den Schritt „%{step}“ erneut ausführen?"

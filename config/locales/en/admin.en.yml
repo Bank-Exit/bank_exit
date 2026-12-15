@@ -205,6 +205,11 @@ en:
           alert: A synchronization is in progress or ended less than %{minutes} minutes ago. Please try again later.
           notice: The merchant list is currently being refreshed. Please wait, a message will inform you as soon as this is complete.
 
+    merchant_sync_steps:
+      reruns:
+        create:
+          notice: "The step “%{step}” runs again in the background"
+
     merchant_syncs:
       edit:
         title: Edit MerchantSync
@@ -212,6 +217,14 @@ en:
         notice: MerchantSync has been updated
       destroy:
         notice: MerchantSync has been removed
+      show:
+        rerun_failed_steps: Run the failed steps again
+        rerun_failed_steps_confirm: "Do you want to run the failed steps which can be run again?"
+      failed_steps_reruns:
+        create:
+          notice:
+            one: "The failed step runs again in the background"
+            other: "%{count} failed steps run again in the background"
       merchant_syncs:
         empty_results: There is no history to display
       actions:

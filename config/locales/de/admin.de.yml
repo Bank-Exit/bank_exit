@@ -205,6 +205,11 @@ de:
           alert: Eine Synchronisierung läuft gerade oder wurde vor weniger als %{minutes} Minuten beendet. Bitte versuche es später erneut.
           notice: Die Händlerliste wird gerade aktualisiert. Bitte warte, eine Nachricht informiert dich, sobald der Vorgang abgeschlossen ist.
 
+    merchant_sync_steps:
+      reruns:
+        create:
+          notice: "Der Schritt „%{step}“ wird im Hintergrund erneut ausgeführt"
+
     merchant_syncs:
       edit:
         title: Händler-Synchronisierung bearbeiten
@@ -212,6 +217,14 @@ de:
         notice: MerchantSync wurde erfolgreich aktualisiert
       destroy:
         notice: MerchantSync wurde erfolgreich gelöscht
+      show:
+        rerun_failed_steps: Fehlgeschlagene Schritte erneut ausführen
+        rerun_failed_steps_confirm: "Möchten Sie die fehlgeschlagenen Schritte, die wiederholt werden können, erneut ausführen?"
+      failed_steps_reruns:
+        create:
+          notice:
+            one: "Der fehlgeschlagene Schritt wird im Hintergrund erneut ausgeführt"
+            other: "%{count} fehlgeschlagene Schritte werden im Hintergrund erneut ausgeführt"
       merchant_syncs:
         empty_results: Es gibt keinen Verlauf anzuzeigen
       actions:
