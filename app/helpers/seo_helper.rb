@@ -341,12 +341,10 @@ module SEOHelper
     image_path("pwa/apple-touch-icon-#{logo_locale}.png")
   end
 
+  # On the configured host when there is one, as the `Host` header of the
+  # request can be forged.
   def canonical_url
-    url_for(
-      only_path: false,
-      protocol: request.protocol,
-      host: request.host
-    )
+    url_for(only_path: false)
   end
 
   def seo_scope

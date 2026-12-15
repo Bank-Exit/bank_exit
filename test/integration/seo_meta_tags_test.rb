@@ -191,6 +191,19 @@ class SEOMetaTagsTest < ActionDispatch::IntegrationTest
     assert_morphing_refresh_preserving_scroll
   end
 
+  test 'should keep the canonical URL on the configured host, whatever the requested host' do
+    original_url_options = ApplicationController.default_url_options
+    # As in production, where the host is configured.
+    ApplicationController.default_url_options = { host: 'www.example.test' }
+
+    # A page without its own canonical URL.
+    get '/en/faq', headers: { 'Host' => 'forged.test' }
+
+    assert_equal 'http://www.example.test/en/faq', css_select('link[rel="canonical"]').sole['href']
+  ensure
+    ApplicationController.default_url_options = original_url_options
+  end
+
   test 'should only declare the available translations of an article' do
     # Neither its title nor its text is translated in German.
     get '/de/blogs/cbdc-digital-euro'
