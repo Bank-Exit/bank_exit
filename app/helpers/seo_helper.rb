@@ -1,4 +1,6 @@
 module SEOHelper
+  ORGANIZATION_NAME = 'Collectif Sortie de Banque'.freeze
+
   def seo_meta_tags(pagy)
     display_meta_tags(
       site: site_for_page,
@@ -67,7 +69,7 @@ module SEOHelper
     {
       '@context': 'https://schema.org',
       '@type': 'Organization',
-      name: 'Collectif Sortie de Banque',
+      name: ORGANIZATION_NAME,
       url: root_url,
       logo: asset_url(logo_by_locale),
       founder: {
@@ -115,47 +117,20 @@ module SEOHelper
   end
 
   def schema_dot_org_blog(blog)
-    json = {
-      '@context': 'https://schema.org',
-      '@type': 'BlogPosting',
-      name: blog.title,
-      datePublished: blog.created_at,
-      url: blog_url(blog)
-    }
-
-    json[:description] = blog.overview if blog.overview
-
-    json[:articleBody] = strip_tags(blog.render_template)
-    json[:video] = schema_dot_org_video(blog) if blog.video?
-
-    json
+    schema_dot_org_article(blog, type: 'BlogPosting')
   end
 
   def schema_dot_org_tutorial(tutorial)
-    json = {
-      '@context': 'https://schema.org',
-      '@type': 'TechArticle',
-      name: tutorial.title,
-      license: license_url,
-      proficiencyLevel: tutorial.level
-    }
-
-    json[:articleBody] = strip_tags(tutorial.render_template)
-    json[:video] = schema_dot_org_video(tutorial) if tutorial.video?
+    json = schema_dot_org_article(tutorial, type: 'TechArticle')
+    json[:license] = license_url
+    json[:proficiencyLevel] = tutorial.level
 
     json
   end
 
   def schema_dot_org_project(project)
-    json = {
-      '@context': 'https://schema.org',
-      '@type': 'TechArticle',
-      name: project.title,
-      license: license_url
-    }
-
-    json[:articleBody] = strip_tags(project.render_template)
-    json[:video] = schema_dot_org_video(project) if project.video?
+    json = schema_dot_org_article(project, type: 'TechArticle')
+    json[:license] = license_url
 
     json
   end
@@ -262,6 +237,37 @@ module SEOHelper
   end
 
   private
+
+  # Properties recommended by Google for the article rich results.
+  #
+  # @param article [ArticleDecorator] blog, project or tutorial
+  def schema_dot_org_article(article, type:)
+    json = {
+      '@context': 'https://schema.org',
+      '@type': type,
+      headline: article.title,
+      name: article.title,
+      url: polymorphic_url(article),
+      image: image_url(article.share_image),
+      author: schema_dot_org_article_author(article)
+    }
+
+    json[:datePublished] = article.created_at if article.created_at
+    json[:description] = article.overview if article.overview
+    json[:articleBody] = strip_tags(article.render_template)
+    json[:video] = schema_dot_org_video(article) if article.video?
+
+    json
+  end
+
+  # Most articles have no author: they are written by the collective.
+  def schema_dot_org_article_author(article)
+    if article.author.present?
+      { '@type': 'Person', name: article.author }
+    else
+      { '@type': 'Organization', name: ORGANIZATION_NAME, url: root_url }
+    end
+  end
 
   # @param comment [Comment] an available comment
   def schema_dot_org_review(comment)

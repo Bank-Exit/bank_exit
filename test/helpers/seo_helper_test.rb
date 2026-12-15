@@ -22,6 +22,47 @@ class SEOHelperTest < ActionView::TestCase
     end
   end
 
+  {
+    Blog => ['BlogPosting', :blog_url],
+    Project => ['TechArticle', :project_url],
+    Tutorial => ['TechArticle', :tutorial_url]
+  }.each do |model, (type, article_url)|
+    test "should describe a #{model.name.downcase} with the properties of an article" do
+      article = model.all(decorate: true).first
+
+      json = public_send("schema_dot_org_#{model.name.downcase}", article)
+
+      assert_equal type, json[:@type]
+      assert_equal article.title, json[:headline]
+      assert_equal public_send(article_url, article), json[:url]
+      assert_equal image_url(article.share_image), json[:image]
+    end
+  end
+
+  test 'should give the collective as author of an article without author' do
+    blog = Blog.all(decorate: true).find { it.author.blank? }
+
+    author = schema_dot_org_blog(blog)[:author]
+
+    assert_equal({ '@type': 'Organization', name: SEOHelper::ORGANIZATION_NAME, url: root_url }, author)
+  end
+
+  test 'should give the author of an article as a person' do
+    tutorial = Tutorial.all(decorate: true).find { it.author.present? }
+
+    author = schema_dot_org_tutorial(tutorial)[:author]
+
+    assert_equal({ '@type': 'Person', name: tutorial.author }, author)
+  end
+
+  test 'should date an article only when it has a date' do
+    blog = Blog.all(decorate: true).first
+    project = Project.all(decorate: true).first
+
+    assert_equal blog.created_at, schema_dot_org_blog(blog)[:datePublished]
+    assert_not schema_dot_org_project(project).key?(:datePublished)
+  end
+
   test 'should rate a merchant from its comments which are not flagged, on the form scale' do
     merchant = merchant_with_comments(ratings: [4, 2], flagged_rating: 1)
 
