@@ -16,8 +16,13 @@ class SecureCacheStore < Geocoder::CacheStore::Generic
 
   private
 
+  # Hashes the query (an address or an IP) with a secret key: a plain hash of
+  # an IP could be reversed by hashing every IPv4 address.
   def generate_cache_key(query)
-    "geocoder:#{Digest::SHA256.hexdigest(query.to_s)}"
+    key = Rails.application.key_generator.generate_key('geocoder_cache')
+    digest = OpenSSL::HMAC.hexdigest('SHA256', key, query.to_s)
+
+    "geocoder:#{digest}"
   end
 end
 
