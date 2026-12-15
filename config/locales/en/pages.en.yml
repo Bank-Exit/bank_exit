@@ -13,6 +13,7 @@ en:
   sessions:
     create:
       alert: Login failed
+      rate_limited: Too many attempts. Please try again later.
 
   welcome:
     index:

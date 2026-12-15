@@ -13,6 +13,7 @@ fr:
   sessions:
     create:
       alert: Echec de la connexion
+      rate_limited: Trop de tentatives. Veuillez réessayer plus tard.
 
   welcome:
     index:

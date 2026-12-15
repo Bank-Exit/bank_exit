@@ -13,6 +13,7 @@ es:
   sessions:
     create:
       alert: Error de conexión
+      rate_limited: Demasiados intentos. Vuelva a intentarlo más tarde.
 
   welcome:
     index:

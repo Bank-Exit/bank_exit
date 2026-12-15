@@ -13,6 +13,7 @@ it:
   sessions:
     create:
       alert: Connessione non riuscita
+      rate_limited: Troppi tentativi. Riprova più tardi.
 
   welcome:
     index:

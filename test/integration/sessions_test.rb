@@ -44,6 +44,16 @@ class SessionsTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test 'should refuse the logins beyond the limit with a translated message' do
+    # The test cache store is a null store, so the count is stubbed.
+    stub_method(Rails.cache, :increment, ->(*) { 11 }) do
+      post '/fr/session', params: { session: CREDENTIALS }
+    end
+
+    assert_redirected_to new_session_fr_path
+    assert_equal I18n.t('sessions.create.rate_limited', locale: :fr), flash[:alert]
+  end
+
   test 'should not log in a disabled user' do
     FactoryBot.create(:user, **CREDENTIALS, enabled: false)
 

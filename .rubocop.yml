@@ -50,9 +50,6 @@ Lint/MissingSuper:
 Metrics:
   Enabled: false
 
-Rails/I18nLocaleTexts:
-  Enabled: false
-
 # This cop checks for the use of methods which skip validations.
 Rails/SkipsModelValidations:
   Enabled: false
