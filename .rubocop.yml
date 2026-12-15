@@ -14,14 +14,6 @@ AllCops:
     - "vendor/**/*"
     - "tmp/**/*"
 
-Rails/RedundantActiveRecordAllMethod:
-  AllowedReceivers:
-    - FAQ # false positive
-
-Style/RedundantParentheses:
-  Exclude:
-    - config/sitemap.rb # false positive
-
 # This cop makes sure that all numbered variables use the configured style, snake_case, normalcase, or non_integer, for their numbering.
 Naming/VariableNumber:
   EnforcedStyle: snake_case
