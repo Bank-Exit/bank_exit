@@ -78,6 +78,28 @@ module Admin
       end
     end
 
+    test 'should not let a super_admin publish on Nostr when it is disabled' do
+      sign_in_with_role(:super_admin)
+
+      with_feature(:nostr, false) do
+        post "/admin/merchant_syncs/#{@merchant_sync.id}/nostr_events"
+      end
+
+      assert_access_denied
+    end
+
+    { true => 1, false => 0 }.each do |enabled, count|
+      test "should offer to publish on Nostr #{count} time when it is #{enabled ? 'enabled' : 'disabled'}" do
+        # The actions of a running sync are not displayed.
+        @merchant_sync.success!
+        sign_in_with_role(:super_admin)
+
+        with_feature(:nostr, enabled) { get '/en/admin/merchant_syncs' }
+
+        assert_select %(a[href="/en/admin/merchant_syncs/#{@merchant_sync.id}/nostr_events"]), count: count
+      end
+    end
+
     test_access_restricted_to %i[super_admin], 'publish a sync on Nostr' do
       publish
     end
@@ -88,8 +110,10 @@ module Admin
     def publish
       publications = 0
 
-      stub_method(NostrPublisher, :call, ->(*) { publications += 1 }) do
-        post "/admin/merchant_syncs/#{@merchant_sync.id}/nostr_events"
+      with_feature(:nostr, true) do
+        stub_method(NostrPublisher, :call, ->(*) { publications += 1 }) do
+          post "/admin/merchant_syncs/#{@merchant_sync.id}/nostr_events"
+        end
       end
 
       publications
@@ -99,8 +123,10 @@ module Admin
     def fail_publication(format: :html)
       headers = format == :turbo_stream ? { 'Accept' => "#{Mime[:turbo_stream]}, text/html" } : {}
 
-      stub_method(NostrPublisher, :call, ->(*) { raise StandardError, 'Crash <b>Test</b>' }) do
-        post "/admin/merchant_syncs/#{@merchant_sync.id}/nostr_events", headers: headers
+      with_feature(:nostr, true) do
+        stub_method(NostrPublisher, :call, ->(*) { raise StandardError, 'Crash <b>Test</b>' }) do
+          post "/admin/merchant_syncs/#{@merchant_sync.id}/nostr_events", headers: headers
+        end
       end
     end
   end
