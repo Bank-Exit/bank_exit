@@ -104,7 +104,7 @@ class StatisticsPresenter < ApplicationPresenter
   end
 
   def merchants_monero_in_france
-    base_merchants.monero.by_country('FR').count
+    base_merchants.monero.in_france.count
   end
 
   def merchants_monero_by_country

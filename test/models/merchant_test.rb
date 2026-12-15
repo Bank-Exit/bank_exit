@@ -1,6 +1,14 @@
 require 'test_helper'
 
 class MerchantTest < ActiveSupport::TestCase
+  test 'should only find the merchants with the French country code in France' do
+    in_france = FactoryBot.create(:merchant, country: 'FR')
+    FactoryBot.create(:merchant, country: 'France')
+    FactoryBot.create(:merchant, country: 'BE')
+
+    assert_equal [in_france], Merchant.in_france
+  end
+
   test 'should average the ratings of the comments which are not flagged' do
     merchant = FactoryBot.create(:merchant)
     FactoryBot.create(:comment, commentable: merchant, rating: 5)

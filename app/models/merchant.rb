@@ -41,7 +41,7 @@ class Merchant < ApplicationRecord
   scope :silver, -> { where(silver: true) }
   scope :gold, -> { where(gold: true) }
 
-  scope :in_france, -> { where(country: %w[FR France]) }
+  scope :in_france, -> { by_country('FR') }
   scope :no_kyc, -> { where(ask_kyc: false) }
   scope :not_atms, -> { where.not(category: :atm).or(where(category: nil)) }
 
