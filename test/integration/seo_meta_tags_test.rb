@@ -177,6 +177,20 @@ class SEOMetaTagsTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test 'should preserve the scroll of the public pages on a morphing refresh' do
+    get '/en'
+
+    assert_morphing_refresh_preserving_scroll
+  end
+
+  test 'should preserve the scroll of the back-office pages on a morphing refresh' do
+    sign_in_with_role(:super_admin)
+
+    get admin_merchant_syncs_path
+
+    assert_morphing_refresh_preserving_scroll
+  end
+
   test 'should only declare the available translations of an article' do
     # Neither its title nor its text is translated in German.
     get '/de/blogs/cbdc-digital-euro'
@@ -198,6 +212,13 @@ class SEOMetaTagsTest < ActionDispatch::IntegrationTest
   end
 
   private
+
+  # Turbo only reads the first tag of a setting: a second one is ignored.
+  def assert_morphing_refresh_preserving_scroll
+    assert_response :ok
+    assert_equal 'morph', css_select('meta[name="turbo-refresh-method"]').sole['content']
+    assert_equal 'preserve', css_select('meta[name="turbo-refresh-scroll"]').sole['content']
+  end
 
   # The social networks only accept absolute URLs.
   def assert_share_image(path, card:)

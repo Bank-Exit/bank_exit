@@ -21,7 +21,8 @@
     >
 
     <%= yield :head %>
-    <%= turbo_refreshes_with method: :morph, scroll: :preserve %>
+    <%= turbo_refresh_method_tag :morph %>
+    <%= turbo_refresh_scroll_tag :preserve %>
 
     <%= stylesheet_link_tag 'https://unpkg.com/leaflet@2.0.0-beta.6/dist/leaflet.css' %>
     <%= stylesheet_link_tag 'https://cdn.jsdelivr.net/npm/leaflet.markercluster@2.0.0-beta.1/dist/MarkerCluster.Default.css' %>

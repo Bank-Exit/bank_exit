@@ -35,8 +35,6 @@ module SEOHelper
       viewport: 'width=device-width,initial-scale=1',
       'turbo-cache-control': 'no-preview',
       'view-transition': 'same-origin',
-      'turbo-refresh-method': 'morph',
-      'turbo-refresh-scroll': 'scroll',
       'turbo-prefetch': 'false',
       'mobile-web-app-capable': 'yes'
     )
