@@ -118,7 +118,7 @@ class FetchMerchants < ApplicationService
   def attach_json_step(geojson)
     run_step(:attach_json, critical: true) do
       @merchant_sync.raw_json.attach(
-        io: StringIO.new(geojson.to_s),
+        io: StringIO.new(geojson.to_json),
         filename: "overpass_merchants_#{Time.current.to_fs(:number)}.json",
         content_type: 'application/json'
       )

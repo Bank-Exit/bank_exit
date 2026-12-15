@@ -149,6 +149,14 @@ class FetchMerchantsTest < ActiveSupport::TestCase
     assert_statuses 'success', attach_json: 'success'
   end
 
+  test 'should attach the GeoJSON as JSON' do
+    sync
+
+    geojson = JSON.parse(MerchantSync.last.raw_json.download)
+
+    assert_equal 'FeatureCollection', geojson['type']
+  end
+
   test 'should fail the sync when the GeoJSON cannot be attached' do
     # The service creates its own sync: make the attachment of this very sync fail.
     failing_attachment = lambda do |original, *args, **kwargs, &block|
