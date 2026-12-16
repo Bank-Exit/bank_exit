@@ -1,5 +1,6 @@
 class TutorialsController < PublicController
   include Articlable
+  include ArticleFeedable
 
   before_action :set_tutorial, only: :show
   before_action :set_coins, only: :show
@@ -13,12 +14,17 @@ class TutorialsController < PublicController
   def index
     tutorials = Tutorial.all(decorate: true)
 
-    @highlighted_tutorials, @other_tutorials =
-      tutorials.partition(&:highlight?)
+    respond_to do |format|
+      format.html do
+        @highlighted_tutorials, @other_tutorials =
+          tutorials.partition(&:highlight?)
 
-    # Collage of the banners of the highlighted tutorials, also shown in the
-    # header.
-    set_meta_tags helpers.share_image_tags(helpers.image_url('tutorials/collage.jpg'))
+        # Collage of the banners of the highlighted tutorials, also shown in
+        # the header.
+        set_meta_tags helpers.share_image_tags(helpers.image_url('tutorials/collage.jpg'))
+      end
+      format.atom { @articles = feed_articles(tutorials) }
+    end
   end
 
   # @route GET /fr/tutorials/:id {locale: "fr"} (tutorial_fr)

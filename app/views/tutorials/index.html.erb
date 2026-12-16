@@ -46,6 +46,8 @@
       <p class="max-w-3xl md:text-2xl text-black/80 dark:text-white/85 text-pretty">
         <%= t(".description") %>
       </p>
+
+      <%= render "application/feed_link", url: tutorials_path(format: :atom) %>
     </div>
   </header>
 

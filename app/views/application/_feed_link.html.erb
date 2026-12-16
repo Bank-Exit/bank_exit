@@ -1,0 +1,9 @@
+<%# locals: (url:) %>
+
+<%= link_to url,
+            type: "application/atom+xml",
+            target: "_blank",
+            class: "btn btn-sm gap-1.5 print:hidden" do %>
+  <%= lucide_icon "rss", class: "size-4" %>
+  <%= t("subscribe_to_feed") %>
+<% end %>

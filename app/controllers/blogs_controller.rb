@@ -1,5 +1,6 @@
 class BlogsController < PublicController
   include Articlable
+  include ArticleFeedable
 
   before_action :set_blog, only: :show
 
@@ -12,8 +13,13 @@ class BlogsController < PublicController
   def index
     @blogs = Blog.all(decorate: true)
 
-    # Collage of the banners of the posts, also shown in the header.
-    set_meta_tags helpers.share_image_tags(helpers.image_url('blogs/collage.jpg'))
+    respond_to do |format|
+      format.html do
+        # Collage of the banners of the posts, also shown in the header.
+        set_meta_tags helpers.share_image_tags(helpers.image_url('blogs/collage.jpg'))
+      end
+      format.atom { @articles = feed_articles(@blogs) }
+    end
   end
 
   # @route GET /fr/blogs/:id {locale: "fr"} (blog_fr)
