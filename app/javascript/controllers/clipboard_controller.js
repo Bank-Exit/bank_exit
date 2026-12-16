@@ -28,10 +28,8 @@ export default class extends Controller {
           this.element.innerHTML = currentLabel;
         }, 2000);
       },
-      function (err) {
-        this.disabled = false;
-
-        console.error("Async: Could not copy text: ", err);
+      (error) => {
+        console.error("Could not copy the text:", error);
       },
     );
   }
