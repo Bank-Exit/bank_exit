@@ -1,20 +1,27 @@
-<%# locals: (name:, url:, text: nil, btn_klass: "btn-square", icon_klass: "w-6 h-6") %>
+<%# locals: (name:, url:, mail_subject:, mail_body:, text: nil, btn_klass: "btn-square", icon_klass: "w-6 h-6") %>
 
-<%# Share sheet of the device, or copy of the link without one. %>
-<%= tag.button class: ["btn print:hidden", btn_klass],
-               title: t("share"),
-               aria: { label: t("share") },
-               data: {
-                 controller: "share clipboard",
-                 action: "share#share share:unsupported->clipboard#copy",
-                 share_title_value: name,
-                 share_text_value: text.presence || t("share_text", name: name),
-                 share_url_value: url,
-                 clipboard_content_value: url,
-                 clipboard_success_icon_value: html_escape_once(
-                   lucide_icon("check-check", class: "inline-flex #{icon_klass}")
-                 ),
-                 clipboard_success_class: "btn-success"
-               } do %>
+<%# Share sheet of the device, or new email without one. %>
+<%= mail_to "",
+            subject: mail_subject,
+            body: mail_body,
+            class: ["btn relative print:hidden", btn_klass],
+            title: t("share"),
+            aria: { label: t("share") },
+            data: {
+              controller: "share hotkey",
+              action: "share#share keydown.s@document->hotkey#click",
+              share_title_value: name,
+              share_text_value: text.presence || t("share_text", name: name),
+              share_url_value: url
+            } do %>
   <%= lucide_icon "share-2", class: icon_klass %>
+  <span
+    class="
+      absolute -right-1.5 -bottom-1.5 badge badge-primary badge-xs px-0.5
+      hidden
+    "
+    data-share-target="mailIcon"
+  >
+    <%= lucide_icon "mail", class: "size-3" %>
+  </span>
 <% end %>

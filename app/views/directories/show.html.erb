@@ -13,14 +13,6 @@
     <div class="absolute top-3 right-3">
       <% content_for(:dropdown_menu) do %>
         <li>
-          <%= render 'application/actions/share_me',
-                     subject: t('merchants.show.share_by_email.subject', name: @directory.name),
-                     body: t('merchants.show.share_by_email.body', link: directory_url(@directory)),
-                     label_value: t('share_by_email'),
-                     in_menu: true %>
-        </li>
-
-        <li>
           <%= render 'application/actions/print_me', label_value: t('print'), in_menu: true %>
         </li>
 
@@ -42,7 +34,15 @@
       <div class="flex gap-2">
         <%= render "application/actions/share_link",
                    name: @directory.name,
-                   url: directory_url(@directory) %>
+                   url: directory_url(@directory),
+                   mail_subject: t(
+                     "merchants.show.share_by_email.subject",
+                     name: @directory.name
+                   ),
+                   mail_body: t(
+                     "merchants.show.share_by_email.body",
+                     link: directory_url(@directory)
+                   ) %>
 
         <%= render "application/dropdown_actions", item: "directory" %>
       </div>

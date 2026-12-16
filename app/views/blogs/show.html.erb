@@ -1,14 +1,16 @@
 <% content_for :header_actions do %>
   <div class="flex items-center justify-center gap-5 print:hidden">
-    <%= render 'application/actions/share_link',
-               name: @blog.title,
-               text: @blog.overview,
-               url: blog_url(@blog),
-               btn_klass: 'btn-circle' %>
+    <div class="flex items-center gap-2">
+      <%= render 'application/actions/share_link',
+                 name: @blog.title,
+                 text: @blog.overview,
+                 url: blog_url(@blog),
+                 mail_subject: t('.subject', title: @blog.title),
+                 mail_body: t('.body', link: blog_url(@blog)),
+                 btn_klass: 'btn-circle' %>
 
-    <%= render 'application/actions/share_me',
-               subject: t('.subject', title: @blog.title),
-               body: t('.body', link: blog_url(@blog)) %>
+      <%= hotkey_label('s', size: 'xs') %>
+    </div>
 
     <%= render 'application/actions/print_me' %>
     <%= render 'application/actions/report_me', report_url: new_polymorphic_path([@blog, :report]) %>

@@ -6,7 +6,6 @@ it:
   print: Stampa
   share: Condividi
   share_text: "Scopri %{name} sulla pagina del Collettivo Bank-Exit"
-  share_by_email: Condividi via email
   copied: Copiato!
   address: Indirizzo
   description: Descrizione

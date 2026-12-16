@@ -80,14 +80,17 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
     assert_select 'li a[href="https://example.com/a"]', text: 'Our shop'
   end
 
-  test 'should share the link of a directory, or copy it without share sheet' do
+  test 'should share the link of a directory, or by email without share sheet' do
+    url = "http://www.example.com/en/directories/#{@directory.to_param}"
+
     get "/en/directories/#{@directory.id}"
 
-    button = css_select('button[data-controller="share clipboard"]').sole
+    link = css_select('a[data-controller~="share"]').sole
 
-    assert_equal @directory.name, button['data-share-title-value']
-    assert_includes button['data-share-text-value'], @directory.name
-    assert_equal "http://www.example.com/en/directories/#{@directory.to_param}", button['data-share-url-value']
+    assert_equal @directory.name, link['data-share-title-value']
+    assert_includes link['data-share-text-value'], @directory.name
+    assert_equal url, link['data-share-url-value']
+    assert_includes CGI.unescape(link['href']), url
   end
 
   test 'should display when a directory was updated' do

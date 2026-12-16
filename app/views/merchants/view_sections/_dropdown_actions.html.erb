@@ -4,6 +4,14 @@
   <%= render 'application/actions/share_link',
              name: merchant.name,
              url: merchant_url(merchant),
+             mail_subject: t(
+               'merchants.show.share_by_email.subject',
+               name: merchant.name
+             ),
+             mail_body: t(
+               'merchants.show.share_by_email.body',
+               link: merchant_url(merchant)
+             ),
              btn_klass: ['btn-square', btn_klass || 'btn-lg'] %>
 
   <button
@@ -26,14 +34,6 @@
   id="popover-merchant"
   style="position-anchor:--anchor-merchant"
 >
-  <li>
-    <%= render 'application/actions/share_me',
-               subject: t('merchants.show.share_by_email.subject', name: merchant.name),
-               body: t('merchants.show.share_by_email.body', link: merchant_url(merchant)),
-               label_value: t('share_by_email'),
-               in_menu: true %>
-  </li>
-
   <li>
     <%= render 'application/actions/print_me', label_value: t('print'), in_menu: true %>
   </li>

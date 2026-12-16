@@ -6,7 +6,6 @@ en:
   print: Print
   share: Share
   share_text: "Discover %{name} on the Bank-Exit collective webpage"
-  share_by_email: Share by email
   copied: Copied !
   address: Address
   description: Description

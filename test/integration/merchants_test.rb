@@ -80,20 +80,19 @@ class MerchantsTest < ActionDispatch::IntegrationTest
       assert_select '.alert-warning', count: 0
     end
 
-    test "should share the link of a merchant, or copy it without share sheet, #{layout}" do
+    test "should share the link of a merchant, or by email without share sheet, #{layout}" do
       merchant = FactoryBot.create(:merchant, *traits, name: 'Fresh Bakery')
       url = "http://www.example.com/en/merchants/#{merchant.to_param}"
 
       get "/en/merchants/#{merchant.identifier}"
 
-      button = css_select('button[data-controller="share clipboard"]').sole
-      shared_and_copied_urls = [button['data-share-url-value'], button['data-clipboard-content-value']]
+      link = css_select('a[data-controller~="share"]').sole
 
-      assert_equal 'Share', button['aria-label']
-      assert_equal 'share#share share:unsupported->clipboard#copy', button['data-action']
-      assert_equal 'Fresh Bakery', button['data-share-title-value']
-      assert_includes button['data-share-text-value'], 'Fresh Bakery'
-      assert_equal [url, url], shared_and_copied_urls
+      assert_equal 'Share', link['aria-label']
+      assert_equal 'Fresh Bakery', link['data-share-title-value']
+      assert_includes link['data-share-text-value'], 'Fresh Bakery'
+      assert_equal url, link['data-share-url-value']
+      assert_includes CGI.unescape(link['href']), url
     end
 
     KYC_BADGES.each do |ask_kyc, badge|

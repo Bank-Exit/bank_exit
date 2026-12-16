@@ -6,7 +6,6 @@ es:
   print: Imprimir
   share: Compartir
   share_text: "Ven a descubrir %{name} en el sitio web colectivo Sortie de Banque"
-  share_by_email: Compartir por correo electrónico
   copied: ¡Copiado!
   address: Dirección
   description: Descripción

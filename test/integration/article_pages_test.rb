@@ -18,25 +18,18 @@ class ArticlePagesTest < ActionDispatch::IntegrationTest
       assert_match(/\A#{Regexp.escape(article.title.first(40))}/, css_select('head title').sole.text)
     end
 
-    test "should share the #{model.name.downcase} link by email" do
-      article = articles(model).second
-
-      get "/en/#{folder}/#{article.identifier}"
-
-      assert_includes CGI.unescape(css_select('a[href^="mailto:"]').first['href']),
-                      "/en/#{folder}/#{article.identifier}"
-    end
-
-    test "should share the #{model.name.downcase} with its summary, or copy its link without share sheet" do
+    test "should share the #{model.name.downcase} with its summary, or by email without share sheet" do
       article = articles(model).find { it.overview.present? }
+      url = "http://www.example.com/en/#{folder}/#{article.identifier}"
 
       get "/en/#{folder}/#{article.identifier}"
 
-      button = css_select('button[data-controller="share clipboard"]').sole
+      link = css_select('a[data-controller~="share"]').sole
 
-      assert_equal article.title, button['data-share-title-value']
-      assert_equal article.overview, button['data-share-text-value']
-      assert_equal "http://www.example.com/en/#{folder}/#{article.identifier}", button['data-share-url-value']
+      assert_equal article.title, link['data-share-title-value']
+      assert_equal article.overview, link['data-share-text-value']
+      assert_equal url, link['data-share-url-value']
+      assert_includes CGI.unescape(link['href']), url
     end
 
     test "should link the previous and next #{folder}" do
