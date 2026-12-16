@@ -53,11 +53,7 @@
             <%= @directory.name %>
           </h1>
 
-          <% if @directory.category.present? %>
-            <div class="badge mx-auto badge-secondary">
-              <%= @directory.friendly_category %>
-            </div>
-          <% end %>
+          <%= directory_category_badge(@directory) %>
         </div>
       </header>
     </div>

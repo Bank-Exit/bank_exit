@@ -37,11 +37,7 @@
       </div>
     <% end %>
 
-    <% if directory.category.present? %>
-      <div class="badge mx-auto badge-secondary">
-        <%= t(directory.category, scope: :directories_categories) %>
-      </div>
-    <% end %>
+    <%= directory_category_badge(directory) %>
 
     <div class="flex items-center justify-center gap-3">
       <% coin_wallets.each do |coin_wallet| %>
