@@ -219,6 +219,19 @@ class MapsTest < ActionDispatch::IntegrationTest
     assert_includes response.body, 'Your position could not be found.'
   end
 
+  test 'should offer to choose the view of the map when it loads' do
+    get '/en/map'
+
+    views = css_select('[role="radiogroup"][aria-label="Map view on load"]').sole
+    labels = views.css('label').map { it.text.squish }
+    hints = views.css('label').pluck('data-tip')
+
+    assert_equal ['Businesses', 'My position', 'Fixed'], labels
+    assert_equal ['Center the map on the businesses when it loads',
+                  'Center the map on my position when it loads',
+                  "Don't move or zoom the map when it loads"], hints
+  end
+
   test 'should prepare the badge of the merchants near the visitor' do
     get '/en/map'
 

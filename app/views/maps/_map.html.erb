@@ -17,7 +17,7 @@
     metersUnit: t('.meters'),
   }.to_json %>"
   data-map-nearby-radius-label-value="<%= t('.nearby_radius', distance: '{distance}') %>"
-  data-action="map--options:toggleFitBounds@window->map#toggleFitBounds map--options:toggleGestureHandling@window->map#toggleGestureHandling"
+  data-action="map--options:changeView@window->map#changeView map--options:toggleGestureHandling@window->map#toggleGestureHandling"
 >
   <% if current_page?(controller: :maps) %>
     <button

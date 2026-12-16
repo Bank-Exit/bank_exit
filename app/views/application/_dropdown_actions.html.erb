@@ -1,4 +1,4 @@
-<%# locals: (item:, btn_style: '', details_html: {}, button_style: {}, menu_html: '', aria: nil) %>
+<%# locals: (item:, btn_style: '', details_html: {}, button_style: {}, menu_html: '', dropdown_style: '', aria: nil) %>
 
 <% button_attributes = button_style.deep_dup
 button_attributes[:aria] = aria if aria.present?
@@ -16,13 +16,14 @@ anchor_name = "--#{dom_target(item, :anchor)}" %>
 </button>
 
 <div
-  class="dropdown dropdown-end print:hidden"
+  class="dropdown dropdown-end print:hidden <%= dropdown_style %>"
   popover
   id="<%= popover_id %>"
   style="position-anchor:<%= anchor_name %>"
   <%= tag.attributes(dropdown_attributes) %>
 >
   <%= yield :dropdown_header %>
+  <%= yield :dropdown_body %>
 
   <ul class="menu space-y-1 <%= menu_html %>">
     <%= yield :dropdown_menu %>

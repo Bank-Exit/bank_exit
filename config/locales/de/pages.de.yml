@@ -269,7 +269,13 @@ de:
       community_title: Community
       map_title: Karte
       last_updated_at: Aktualisiert am %{last_updated_at}
-      map_fit_bounds: Auf Händler zentrieren
+      map_view_title: Kartenansicht beim Laden
+      map_view_merchants: Händler
+      map_view_merchants_hint: Karte beim Laden auf die Händler zentrieren
+      map_view_visitor: Mein Standort
+      map_view_visitor_hint: Karte beim Laden auf meinen Standort zentrieren
+      map_view_keep: Fest
+      map_view_keep_hint: Karte beim Laden weder verschieben noch zoomen
       map_gesture_handling: Scroll-Sperre aktivieren
       help_embed: Einbettungsdokumentation
 

@@ -269,7 +269,13 @@ en:
       community_title: Community
       map_title: Map
       last_updated_at: Updated on %{last_updated_at}
-      map_fit_bounds: Focus on businesses
+      map_view_title: Map view on load
+      map_view_merchants: Businesses
+      map_view_merchants_hint: Center the map on the businesses when it loads
+      map_view_visitor: My position
+      map_view_visitor_hint: Center the map on my position when it loads
+      map_view_keep: Fixed
+      map_view_keep_hint: Don't move or zoom the map when it loads
       map_gesture_handling: Lock on scroll
       help_embed: Embed documentation
 

@@ -269,7 +269,13 @@ it:
       community_title: Comunità
       map_title: Mappa
       last_updated_at: Aggiornato il %{last_updated_at}
-      map_fit_bounds: Focalizza sulle attività
+      map_view_title: Vista della mappa al caricamento
+      map_view_merchants: Attività
+      map_view_merchants_hint: Centra la mappa sulle attività al caricamento
+      map_view_visitor: Mia posizione
+      map_view_visitor_hint: Centra la mappa sulla mia posizione al caricamento
+      map_view_keep: Fissa
+      map_view_keep_hint: Non spostare né zoomare la mappa al caricamento
       map_gesture_handling: Blocca lo scroll
       help_embed: Documentazione per l’embed
 

@@ -269,7 +269,13 @@ es:
       community_title: Comunidad
       map_title: El mapa
       last_updated_at: Actualizado al %{last_updated_at}
-      map_fit_bounds: Centrarse en las empresas
+      map_view_title: Vista del mapa al cargar
+      map_view_merchants: Empresas
+      map_view_merchants_hint: Centrar el mapa en las empresas al cargar
+      map_view_visitor: Mi posición
+      map_view_visitor_hint: Centrar el mapa en mi posición al cargar
+      map_view_keep: Fijo
+      map_view_keep_hint: No mover ni ampliar el mapa al cargar
       map_gesture_handling: Bloquear el desplazamiento
       help_embed: Documentación de la inserción
 

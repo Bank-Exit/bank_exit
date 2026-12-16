@@ -270,7 +270,13 @@ fr:
       community_title: Communauté
       map_title: La carte
       last_updated_at: A jour au %{last_updated_at}
-      map_fit_bounds: Centrer sur les commerces
+      map_view_title: Vue de la carte au chargement
+      map_view_merchants: Commerces
+      map_view_merchants_hint: Centrer la carte sur les commerces au chargement
+      map_view_visitor: Ma position
+      map_view_visitor_hint: Centrer la carte sur ma position au chargement
+      map_view_keep: Fixe
+      map_view_keep_hint: Ne pas déplacer ni zoomer la carte au chargement
       map_gesture_handling: Verrouiller au scroll
       help_embed: Documentation d'intégration
 

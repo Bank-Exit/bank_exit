@@ -14,23 +14,47 @@
   </div>
 <% end %>
 
-<% content_for(:dropdown_menu) do %>
-  <li class="menu-title px-2.5 text-xs"><%= t(".display_title") %></li>
+<%# Settings, out of the menu: its items get colors on hover and press. %>
+<% content_for(:dropdown_body) do %>
+  <fieldset class="fieldset gap-1 px-4.5 pb-0">
+    <legend class="menu-title px-0 text-xs">
+      <%= t(".display_title") %>
+    </legend>
 
-  <li>
-    <label>
-      <input
-        class="checkbox checkbox-sm checkbox-primary"
-        type="checkbox"
-        data-action="change->map--options#toggleFitBounds"
-        data-map--options-target="fitBounds"
-      >
-      <%= t(".map_fit_bounds") %>
-    </label>
-  </li>
+    <div
+      class="join grid grid-cols-3"
+      role="radiogroup"
+      aria-label="<%= t(".map_view_title") %>"
+    >
+      <% view_icons = { merchants: "store", visitor: "locate-fixed", keep: "lock" } %>
+      <% view_icons.each do |view, icon| %>
+        <% hint = t(".map_view_#{view}_hint") %>
 
-  <li>
-    <label>
+        <%# Narrow tooltips: the last one, centered on its button, would go
+          past the right edge of the screen. %>
+        <label
+          class="
+            join-item btn btn-xs h-auto flex-col gap-0.5 py-1.5 tooltip
+            before:max-w-36 whitespace-nowrap has-checked:btn-primary
+          "
+          data-tip="<%= hint %>"
+        >
+          <input
+            class="sr-only"
+            name="map_view"
+            type="radio"
+            value="<%= view %>"
+            aria-label="<%= hint %>"
+            data-action="change->map--options#changeView"
+            data-map--options-target="view"
+          >
+          <%= lucide_icon icon, class: "size-4" %>
+          <%= t(".map_view_#{view}") %>
+        </label>
+      <% end %>
+    </div>
+
+    <label class="label mt-1 gap-2 py-1 text-base-content">
       <input
         class="checkbox checkbox-sm checkbox-primary"
         type="checkbox"
@@ -39,8 +63,10 @@
       >
       <%= t(".map_gesture_handling") %>
     </label>
-  </li>
+  </fieldset>
+<% end %>
 
+<% content_for(:dropdown_menu) do %>
   <li class="menu-title px-2.5 text-xs"><%= t(".data_title") %></li>
 
   <% if exportable %>
@@ -111,13 +137,16 @@
   <% end %>
 <% end %>
 
+<%# Visible overflow: the tooltips of the views go past its edges. %>
 <%= render "application/dropdown_actions",
       details_html: {
         data: {
-          controller: "map--options"
+          controller: "map--options",
+          action: "beforetoggle->map--options#sync"
         }
       },
       btn_style: "btn-sm btn-soft",
-      menu_html: "menu-sm",
+      menu_html: "menu-sm pt-1",
+      dropdown_style: "overflow-visible",
       item: "map",
       aria: { label: t(".options") } %>

@@ -7,6 +7,7 @@ import {
   fillDistance,
   formatDistance,
 } from "controllers/helpers/distance";
+import { storedMapView, storeMapView } from "controllers/helpers/map_view";
 import { patch } from "@rails/request.js";
 import { useIntersection } from "controllers/helpers/intersection";
 
@@ -82,8 +83,8 @@ export default class MapController extends MapBaseController {
       this.bounds = new LatLngBounds(this.bitcoinMarkers.getBounds());
       this.bounds.extend(this.otherMarkers.getBounds());
 
-      if (this.#forceFitBounds() && this.bounds.isValid()) {
-        this.map.fitBounds(this.bounds, { maxZoom: 14 });
+      if (this.fitBoundsValue || storedMapView() === "merchants") {
+        this.#fitMerchants();
       }
     } catch (error) {
       console.error("Failed to load map data:", error);
@@ -115,9 +116,13 @@ export default class MapController extends MapBaseController {
     super.disconnect();
   }
 
-  toggleFitBounds({ detail: { checked } }) {
-    if (checked && this.bounds?.isValid()) {
-      this.map.fitBounds(this.bounds, { maxZoom: 14 });
+  changeView({ detail: { view } }) {
+    if (view === "merchants") {
+      // Following, the locate control would center on the visitor again.
+      if (this.visitorPosition) this.locateControl.stopFollowing();
+      this.#fitMerchants();
+    } else if (view === "visitor") {
+      this.#centerOnVisitor();
     }
   }
 
@@ -154,6 +159,7 @@ export default class MapController extends MapBaseController {
       onLocationError: ({ code }) => this.#showLocateError(code),
     });
     control.addTo(this.map);
+    this.locateControl = control;
 
     // For the list of the merchants, see `map/nearby_controller.js`.
     this.map.on("locateactivate", () => {
@@ -194,13 +200,18 @@ export default class MapController extends MapBaseController {
       this.dispatch("unlocated", { target: window });
     });
 
+    const view = storedMapView();
+    if (view === "visitor") {
+      control.start();
+      return;
+    }
     if (!locateState) return;
 
     // Read before `start`, which sets it again.
     const centered = locateState === "centered";
     control.start();
-    // Keeps the view of the replaced map, given by the URL.
-    if (!centered) control.stopFollowing();
+    // Keeps the view of the replaced map, given by the URL, or the merchants.
+    if (!centered || view === "merchants") control.stopFollowing();
   }
 
   // Area of the merchants shown as near the visitor, with its radius on its
@@ -264,10 +275,13 @@ export default class MapController extends MapBaseController {
   // timeout comes from the location service of the browser, which may be
   // missing or blocked by a VPN.
   #showLocateError(code) {
-    const template =
-      code === GeolocationPositionError.PERMISSION_DENIED
-        ? this.locateDeniedTarget
-        : this.locateUnavailableTarget;
+    const denied = code === GeolocationPositionError.PERMISSION_DENIED;
+    // Otherwise each map would show the error again when it loads.
+    if (denied && storedMapView() === "visitor") storeMapView("keep");
+
+    const template = denied
+      ? this.locateDeniedTarget
+      : this.locateUnavailableTarget;
     const flash = template.content.firstElementChild.cloneNode(true);
 
     document.getElementById("flashes")?.prepend(flash);
@@ -342,9 +356,20 @@ export default class MapController extends MapBaseController {
     );
   }
 
-  #forceFitBounds() {
-    return (
-      this.fitBoundsValue || localStorage.getItem("force-fit-bounds") === "true"
-    );
+  #fitMerchants() {
+    if (this.bounds?.isValid()) {
+      this.map.fitBounds(this.bounds, { maxZoom: 14 });
+    }
+  }
+
+  // Located, the visitor may have moved the map since.
+  #centerOnVisitor() {
+    if (!this.locateControl) return;
+
+    if (this.visitorPosition) {
+      this.map.fitBounds(this.visitorPosition.toBounds(NEARBY_DISTANCE * 2));
+    } else {
+      this.locateControl.start();
+    }
   }
 }
