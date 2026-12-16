@@ -25,17 +25,7 @@
       </p>
     <% end %>
 
-    <% if @merchant.might_be_outdated? %>
-      <p class="alert alert-warning">
-        <%= lucide_icon 'triangle-alert', class: 'inline-flex w-4 h-4' %>
-
-        <span>
-          <%= t('.last_survey_warning_html',
-                date: time_ago_in_words(@merchant.last_survey_on),
-                raw_date: l(@merchant.last_survey_on)) %>
-        </span>
-      </p>
-    <% end %>
+    <%= render 'merchants/outdated_warning', merchant: @merchant %>
 
     <article class="space-y-6">
       <header class="flex flex-col items-center space-y-3 rounded-lg">

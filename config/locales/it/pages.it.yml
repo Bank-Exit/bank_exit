@@ -317,6 +317,7 @@ it:
       itinerary_title: Itinerario
       meta_description: "%{name} accetta pagamenti in %{coins}."
       last_survey_warning_html: Questo commerciante non è stato verificato dal <span title="%{raw_date}">%{date}</span>. Le informazioni indicate potrebbero non essere più corrette.
+      report_wrong_information: "Segnala un'informazione errata"
       view_on_osm: Visualizza su OpenStreetMap
       soft_deleted_warning: Questo commerciante è stato contrassegnato come pre-eliminato il %{date}. Non comparirà più nei risultati di ricerca finché non sarà riattivato o eliminato definitivamente.
       alert: Questo commerciante non è più disponibile perché è stato contrassegnato come pre-eliminato.

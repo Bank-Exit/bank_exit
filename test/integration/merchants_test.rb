@@ -63,6 +63,23 @@ class MerchantsTest < ActionDispatch::IntegrationTest
       assert_select %(.alert-warning span[title="#{I18n.l(Date.new(2015, 3, 1))}"])
     end
 
+    test "should offer to report the wrong information of an outdated merchant #{layout}" do
+      merchant = FactoryBot.create(:merchant, *traits, last_survey_on: Date.new(2015, 3, 1))
+
+      get "/en/merchants/#{merchant.identifier}"
+
+      assert_select %(.alert-warning a[href="/en/merchants/#{merchant.to_param}/report/new"][data-turbo-stream]),
+                    text: /Report wrong information/
+    end
+
+    test "should not warn about a merchant surveyed recently #{layout}" do
+      merchant = FactoryBot.create(:merchant, *traits, last_survey_on: 1.month.ago.to_date)
+
+      get "/en/merchants/#{merchant.identifier}"
+
+      assert_select '.alert-warning', count: 0
+    end
+
     test "should share the link of a merchant, or copy it without share sheet, #{layout}" do
       merchant = FactoryBot.create(:merchant, *traits, name: 'Fresh Bakery')
       url = "http://www.example.com/en/merchants/#{merchant.to_param}"
