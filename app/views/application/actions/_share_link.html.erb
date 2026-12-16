@@ -1,0 +1,20 @@
+<%# locals: (name:, url:, text: nil, btn_klass: "btn-square", icon_klass: "w-6 h-6") %>
+
+<%# Share sheet of the device, or copy of the link without one. %>
+<%= tag.button class: ["btn print:hidden", btn_klass],
+               title: t("share"),
+               aria: { label: t("share") },
+               data: {
+                 controller: "share clipboard",
+                 action: "share#share share:unsupported->clipboard#copy",
+                 share_title_value: name,
+                 share_text_value: text.presence || t("share_text", name: name),
+                 share_url_value: url,
+                 clipboard_content_value: url,
+                 clipboard_success_icon_value: html_escape_once(
+                   lucide_icon("check-check", class: "inline-flex #{icon_klass}")
+                 ),
+                 clipboard_success_class: "btn-success"
+               } do %>
+  <%= lucide_icon "share-2", class: icon_klass %>
+<% end %>

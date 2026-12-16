@@ -4,6 +4,8 @@ en:
   close: Close
   search: Search
   print: Print
+  share: Share
+  share_text: "Discover %{name} on the Bank-Exit collective webpage"
   share_by_email: Share by email
   copied: Copied !
   address: Address
@@ -54,7 +56,6 @@ en:
   updated_on: Updated %{date} ago
 
   copy_to_clipboard: Copy to clipboard
-  copy_url_to_clipboard: Copy URL to clipboard
 
   empty_results: There are no results
   results_count:

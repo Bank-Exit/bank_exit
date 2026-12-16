@@ -1,5 +1,11 @@
 <% content_for :header_actions do %>
   <div class="flex items-center justify-center gap-5 print:hidden">
+    <%= render 'application/actions/share_link',
+               name: @tutorial.title,
+               text: @tutorial.overview,
+               url: tutorial_url(@tutorial.identifier),
+               btn_klass: 'btn-circle' %>
+
     <%= render 'application/actions/share_me',
                subject: t('.subject', title: @tutorial.title),
                body: t('.body', link: tutorial_url(@tutorial.identifier)) %>

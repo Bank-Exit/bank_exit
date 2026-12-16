@@ -4,6 +4,8 @@ it:
   close: Chiudi
   search: Cerca
   print: Stampa
+  share: Condividi
+  share_text: "Scopri %{name} sulla pagina del Collettivo Bank-Exit"
   share_by_email: Condividi via email
   copied: Copiato!
   address: Indirizzo
@@ -54,7 +56,6 @@ it:
   updated_on: Aggiornato %{date} fa
 
   copy_to_clipboard: Copia negli appunti
-  copy_url_to_clipboard: Copia l'URL negli appunti
 
   empty_results: Nessun risultato
   results_count:

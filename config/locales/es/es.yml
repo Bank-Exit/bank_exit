@@ -4,6 +4,8 @@ es:
   close: Cerrar
   search: Buscar
   print: Imprimir
+  share: Compartir
+  share_text: "Ven a descubrir %{name} en el sitio web colectivo Sortie de Banque"
   share_by_email: Compartir por correo electrónico
   copied: ¡Copiado!
   address: Dirección
@@ -54,7 +56,6 @@ es:
   updated_on: Actualizado hace %{date}
 
   copy_to_clipboard: Copiar al portapapeles
-  copy_url_to_clipboard: Copiar la URL al portapapeles
 
   empty_results: No hay resultados
   results_count:

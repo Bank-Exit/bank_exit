@@ -27,6 +27,18 @@ class ArticlePagesTest < ActionDispatch::IntegrationTest
                       "/en/#{folder}/#{article.identifier}"
     end
 
+    test "should share the #{model.name.downcase} with its summary, or copy its link without share sheet" do
+      article = articles(model).find { it.overview.present? }
+
+      get "/en/#{folder}/#{article.identifier}"
+
+      button = css_select('button[data-controller="share clipboard"]').sole
+
+      assert_equal article.title, button['data-share-title-value']
+      assert_equal article.overview, button['data-share-text-value']
+      assert_equal "http://www.example.com/en/#{folder}/#{article.identifier}", button['data-share-url-value']
+    end
+
     test "should link the previous and next #{folder}" do
       previous_article, article, next_article = articles(model).first(3)
 

@@ -4,6 +4,8 @@ de:
   close: Schließen
   search: Suchen
   print: Drucken
+  share: Teilen
+  share_text: "Entdecke %{name} auf der Webseite des Bank-Exit Kollektivs"
   share_by_email: Per E-Mail teilen
   copied: Kopiert!
   address: Adresse
@@ -54,7 +56,6 @@ de:
   updated_on: Aktualisiert vor %{date}
 
   copy_to_clipboard: In die Zwischenablage kopieren
-  copy_url_to_clipboard: URL in die Zwischenablage kopieren
 
   empty_results: Keine Ergebnisse vorhanden
   results_count:

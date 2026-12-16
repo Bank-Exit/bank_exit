@@ -80,6 +80,16 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
     assert_select 'li a[href="https://example.com/a"]', text: 'Our shop'
   end
 
+  test 'should share the link of a directory, or copy it without share sheet' do
+    get "/en/directories/#{@directory.id}"
+
+    button = css_select('button[data-controller="share clipboard"]').sole
+
+    assert_equal @directory.name, button['data-share-title-value']
+    assert_includes button['data-share-text-value'], @directory.name
+    assert_equal "http://www.example.com/en/directories/#{@directory.to_param}", button['data-share-url-value']
+  end
+
   test 'should display when a directory was updated' do
     @directory.update!(created_at: 1.year.ago, updated_at: 1.day.ago)
 

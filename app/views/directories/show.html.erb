@@ -39,7 +39,13 @@
         <% end %>
       <% end %>
 
-      <%= render "application/dropdown_actions", item: "directory" %>
+      <div class="flex gap-2">
+        <%= render "application/actions/share_link",
+                   name: @directory.name,
+                   url: directory_url(@directory) %>
+
+        <%= render "application/dropdown_actions", item: "directory" %>
+      </div>
     </div>
 
     <div class="hero-overlay"></div>
