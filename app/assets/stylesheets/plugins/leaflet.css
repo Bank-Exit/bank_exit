@@ -89,8 +89,17 @@
     /* 32px disc, readable on a banner, in a 40px touch area. */
     border: 4px solid transparent;
     border-radius: 50%;
-    background: var(--color-base-100) padding-box;
+    /* Stands out from the popup background, in the light and dark themes. */
+    background: var(--color-base-200) padding-box;
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-base-content) 25%, transparent);
     font-size: 1.5rem;
+    color: var(--color-base-content);
+}
+
+/* Leaflet sets a fixed gray on hover and focus, unreadable in a dark theme. */
+.leaflet-container .leaflet-popup a.leaflet-popup-close-button:hover,
+.leaflet-container .leaflet-popup a.leaflet-popup-close-button:focus-visible {
+    background-color: var(--color-base-300);
     color: var(--color-base-content);
 }
 
