@@ -11,9 +11,9 @@ import {
 } from "leaflet";
 import "leaflet/gesture_handling";
 
-// From this zoom level, at neighbourhood scale, the markers are no longer
-// grouped with their neighbours: the chain of clicked clusters stops there.
-const UNCLUSTERED_ZOOM = 14;
+// From this zoom level, at city scale, the markers are no longer grouped with
+// their neighbours: the chain of clicked clusters stops there.
+const UNCLUSTERED_ZOOM = 12;
 
 // Markers closer than this, in pixels, are still clustered from
 // `UNCLUSTERED_ZOOM`: they share the same place and would otherwise stack.
