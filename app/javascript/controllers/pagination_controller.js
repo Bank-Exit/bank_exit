@@ -61,7 +61,8 @@ export default class extends Controller {
     }
 
     current.searchParams.set("page", number);
-    window.history.pushState("id", "", current);
+    // Through Turbo, so that going back and forward restores the page.
+    Turbo.navigator.history.push(current);
   }
 
   scrollToTopResults() {

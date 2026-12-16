@@ -27,7 +27,8 @@ export default class extends Controller {
     const params = new URLSearchParams(formData);
     const url = new URL(this.element.action + "?" + params);
 
-    window.history.pushState({ path: url.href }, "", url.href);
+    // Through Turbo, so that going back and forward restores the search.
+    Turbo.navigator.history.push(url);
 
     this.element.requestSubmit();
   }

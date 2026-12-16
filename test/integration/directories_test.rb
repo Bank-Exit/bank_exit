@@ -136,6 +136,16 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test 'should not let Turbo cache the directories changed by the filters and the pagination' do
+    FactoryBot.create_list(:directory, Pagy::OPTIONS[:limit])
+
+    get '/en/directories'
+
+    assert_select 'nav.pagy'
+    assert_select 'meta[name="turbo-cache-control"]', count: 1
+    assert_select 'meta[name="turbo-cache-control"][content="no-cache"]'
+  end
+
   test 'should put the spotlight directories forward with their logo' do
     spotlight = FactoryBot.create(:directory, :with_logo, spotlight: true, name_en: 'Bright shop')
 

@@ -1,6 +1,8 @@
 <%# locals: (pagy:, pagination_path: nil, use_turbo_stream: false, add_page_to_url: false, scroll_top: false, keyboard_enabled: true, attrs: {}) %>
 
 <% if pagy.last > 1 %>
+  <%= exempt_page_from_turbo_cache if add_page_to_url %>
+
   <div
     class="flex items-center justify-center gap-2 p-2"
     data-controller="pagination"

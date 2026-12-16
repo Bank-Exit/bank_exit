@@ -45,7 +45,8 @@ export default class extends AutocompleteController {
     const url = new URL(this.formTarget.action);
     url.search = params.toString();
 
-    window.history.pushState({}, "", url);
+    // Through Turbo, so that going back and forward restores the filters.
+    Turbo.navigator.history.push(url);
 
     this.formTarget.requestSubmit();
   }
