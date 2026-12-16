@@ -1,14 +1,39 @@
 import MapBaseController from "controllers/map_base_controller";
-import { LatLngBounds } from "leaflet";
+import { Circle, LatLng, LatLngBounds, Tooltip } from "leaflet";
 import { MarkerClusterGroup } from "leaflet.markercluster";
+import { LocateControl } from "leaflet/locate_control";
+import {
+  NEARBY_DISTANCE,
+  fillDistance,
+  formatDistance,
+} from "controllers/helpers/distance";
 import { patch } from "@rails/request.js";
 import { useIntersection } from "controllers/helpers/intersection";
 
+// Located visitor, kept when the map is replaced by the filters: "centered"
+// when the replaced map was centered on the visitor, "active" otherwise.
+// Forgotten by a page visit, which fires `turbo:load` unlike the streams: the
+// visitor would be located again, without asking, when back to the map.
+let locateState = null;
+document.addEventListener("turbo:load", () => {
+  locateState = null;
+});
+
+// In milliseconds, instead of the 10 seconds of Leaflet: the first position
+// can take longer, e.g. through a VPN.
+const LOCATE_TIMEOUT = 30000;
+
+// In pixels: a zoom rounds the center to the pixel, a few meters away.
+const CENTERED_ON_VISITOR_TOLERANCE = 2;
+
 export default class MapController extends MapBaseController {
+  static targets = ["locateDenied", "locateUnavailable"];
   static values = {
     trackGeolocationInUrl: { type: Boolean, default: true },
     fitBounds: { type: Boolean, default: false },
     refererUrl: String,
+    locateStrings: Object,
+    nearbyRadiusLabel: String,
   };
 
   connect() {
@@ -20,6 +45,7 @@ export default class MapController extends MapBaseController {
     super.connect();
 
     this.initMap();
+    this.#addLocateControl();
 
     try {
       const merchants = await this.fetchMerchants();
@@ -66,19 +92,12 @@ export default class MapController extends MapBaseController {
     }
 
     if (this.trackGeolocationInUrlValue) {
-      this.map.on("zoomend", () => {
-        const current = new URL(window.location.href);
-        const newPathname = this.#buildPathname(current, {
-          zoom: this.map.getZoom(),
-        });
-
-        this.#updatePathname(current, newPathname);
-      });
-
+      // Also fired after a zoom.
       this.map.on("moveend", (event) => {
         const coordinates = event.target.getBounds().getCenter();
         const current = new URL(window.location.href);
         const newPathname = this.#buildPathname(current, {
+          zoom: this.map.getZoom(),
           latitude: coordinates.lat,
           longitude: coordinates.lng,
         });
@@ -113,8 +132,152 @@ export default class MapController extends MapBaseController {
     }
   }
 
+  // Follows the visitor until they move the map. Only on the maps whose view
+  // gives the translations.
+  #addLocateControl() {
+    if (!this.hasLocateStringsValue || !("geolocation" in navigator)) return;
+
+    const control = new LocateControl({
+      position: "topright",
+      strings: {
+        ...this.locateStringsValue,
+        popup: (data) => this.#locatePopupContent(data),
+      },
+      // Shows the merchants near the visitor, instead of the accuracy circle.
+      getLocationBounds: ({ latlng }) => latlng.toBounds(NEARBY_DISTANCE * 2),
+      locateOptions: { timeout: LOCATE_TIMEOUT },
+      // The compass would ask iOS visitors for another permission.
+      showCompass: false,
+      // A cached position is shown again without `locatelocationfound`: the
+      // circle and the list would stay empty once reactivated.
+      cacheLocation: false,
+      onLocationError: ({ code }) => this.#showLocateError(code),
+    });
+    control.addTo(this.map);
+
+    // For the list of the merchants, see `map/nearby_controller.js`.
+    this.map.on("locateactivate", () => {
+      locateState = "active";
+    });
+    // The plugin ignores the timeouts while following, to keep the last
+    // position: without any, the button would spin forever, e.g. when the
+    // browser has no location service.
+    this.map.on("locationtimeout", ({ error }) => {
+      if (this.visitorPosition) return;
+
+      control.stop();
+      this.#showLocateError(error.code);
+    });
+    this.map.on("locatelocationfound", ({ latlng }) => {
+      this.visitorPosition = latlng;
+      this.#drawNearbyCircle(latlng);
+      this.dispatch("located", {
+        target: window,
+        detail: { latitude: latlng.lat, longitude: latlng.lng },
+      });
+    });
+    this.map.on("locatedeactivate", () => {
+      // Also deactivated when the map is replaced, e.g. by a filter: the new
+      // map locates the visitor again, and the list keeps the position. The
+      // URL does not have the centered view.
+      if (this.disconnected) {
+        if (this.#centeredOnVisitor()) locateState = "centered";
+        return;
+      }
+
+      locateState = null;
+      this.visitorPosition = null;
+      this.nearbyCircle?.remove();
+      this.nearbyRadiusLabel?.remove();
+      this.nearbyCircle = null;
+      this.nearbyRadiusLabel = null;
+      this.dispatch("unlocated", { target: window });
+    });
+
+    if (!locateState) return;
+
+    // Read before `start`, which sets it again.
+    const centered = locateState === "centered";
+    control.start();
+    // Keeps the view of the replaced map, given by the URL.
+    if (!centered) control.stopFollowing();
+  }
+
+  // Area of the merchants shown as near the visitor, with its radius on its
+  // northern edge. Styled by the theme, see `.map-nearby-circle`.
+  #drawNearbyCircle(latlng) {
+    const labelLatLng = new LatLng(
+      latlng.toBounds(NEARBY_DISTANCE * 2).getNorth(),
+      latlng.lng,
+    );
+
+    if (this.nearbyCircle) {
+      this.nearbyCircle.setLatLng(latlng);
+      this.nearbyRadiusLabel.setLatLng(labelLatLng);
+      return;
+    }
+
+    this.nearbyCircle = new Circle(latlng, {
+      radius: NEARBY_DISTANCE,
+      className: "map-nearby-circle",
+      // The markers inside stay clickable.
+      interactive: false,
+    }).addTo(this.map);
+
+    this.nearbyRadiusLabel = new Tooltip(labelLatLng, {
+      permanent: true,
+      direction: "center",
+      className: "map-nearby-radius",
+      content: this.nearbyRadiusLabelValue.replace(
+        "{distance}",
+        formatDistance(NEARBY_DISTANCE),
+      ),
+    }).addTo(this.map);
+  }
+
+  // Shows the distance to the visitor, when located and near the merchant.
+  completePopup(content, latlng) {
+    const badge = content.querySelector("[data-nearby-distance]");
+    if (!badge || !this.visitorPosition) return;
+
+    const distance = this.visitorPosition.distanceTo(latlng);
+    if (distance > NEARBY_DISTANCE) return;
+
+    fillDistance(badge, distance);
+    badge.hidden = false;
+  }
+
+  // The popups of the map are styled for the merchants, whose content brings
+  // its own margins and colors: plain text would touch the edges, under the
+  // close button, in the dark Leaflet text color.
+  #locatePopupContent({ distance, unit }) {
+    const content = document.createElement("p");
+    content.className = "py-3 pr-12 pl-4 text-sm text-base-content";
+    content.textContent = this.locateStringsValue.popup
+      .replace("{distance}", distance)
+      .replace("{unit}", unit);
+
+    return content;
+  }
+
+  // The visitor can fix a refused permission. An unavailable position or a
+  // timeout comes from the location service of the browser, which may be
+  // missing or blocked by a VPN.
+  #showLocateError(code) {
+    const template =
+      code === GeolocationPositionError.PERMISSION_DENIED
+        ? this.locateDeniedTarget
+        : this.locateUnavailableTarget;
+    const flash = template.content.firstElementChild.cloneNode(true);
+
+    document.getElementById("flashes")?.prepend(flash);
+  }
+
   #updatePathname(current, newPathname) {
     if (newPathname === undefined) return;
+    // The view would give the position of the visitor to the URL, then to the
+    // server and its logs, with the referer and the filters.
+    if (this.#centeredOnVisitor()) return;
 
     current.pathname = newPathname;
     window.history.replaceState(null, "", current);
@@ -160,6 +323,17 @@ export default class MapController extends MapBaseController {
         map_referer_url: value,
       },
     });
+  }
+
+  // Centered by the locate control, until the visitor moves the map. A zoom
+  // keeps the center.
+  #centeredOnVisitor() {
+    if (!this.visitorPosition) return false;
+
+    const center = this.map.getSize().divideBy(2);
+    const position = this.map.latLngToContainerPoint(this.visitorPosition);
+
+    return position.distanceTo(center) < CENTERED_ON_VISITOR_TOLERANCE;
   }
 
   #isBitcoinOnly(merchant) {

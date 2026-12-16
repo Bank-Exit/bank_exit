@@ -189,6 +189,55 @@ class MapsTest < ActionDispatch::IntegrationTest
     assert_select '#coins_filter input[type="hidden"][name="open_now"][value="1"]'
   end
 
+  test 'should offer to show the position of the visitor on the map' do
+    get '/en/map'
+
+    strings = JSON.parse(css_select('#map').sole['data-map-locate-strings-value'])
+
+    assert_equal 'Show my position', strings['title']
+    assert_equal 'You are within {distance} {unit} of this point', strings['popup']
+    assert_equal 'meters', strings['metersUnit']
+  end
+
+  test 'should label the radius of the merchants near the visitor' do
+    get '/en/map'
+
+    assert_select '#map[data-map-nearby-radius-label-value="{distance} radius"]'
+  end
+
+  test 'should prepare the message shown when the access to the position is denied' do
+    get '/en/map'
+
+    assert_select '#map template[data-map-target="locateDenied"]'
+    assert_includes response.body, 'Access to your position is blocked.'
+  end
+
+  test 'should prepare the message shown when the position cannot be found' do
+    get '/en/map'
+
+    assert_select '#map template[data-map-target="locateUnavailable"]'
+    assert_includes response.body, 'Your position could not be found.'
+  end
+
+  test 'should prepare the badge of the merchants near the visitor' do
+    get '/en/map'
+
+    assert_select '.map-layout[data-controller~="map--nearby"] template[data-map--nearby-target="badge"]'
+    assert_includes response.body, '{distance} from you'
+  end
+
+  %w[grid table].each do |display|
+    test "should give the position of the merchants of the #{display} to locate them" do
+      FactoryBot.create(:merchant, latitude: 48.86, longitude: 2.35)
+
+      get '/en/map', params: { display: display }
+
+      assert_select '[data-map--nearby-target="merchant"][data-latitude="48.86"][data-longitude="2.35"]' do
+        assert_select '[data-nearby-slot]'
+      end
+    end
+  end
+
   test 'should only offer to clear the filters when there are some' do
     get '/en/map'
 

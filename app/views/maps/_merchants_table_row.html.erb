@@ -1,10 +1,18 @@
 <%# locals: (merchant:, query:) %>
 
-<tr class="hover:bg-base-300 transition-colors">
+<tr
+  class="hover:bg-base-300 transition-colors"
+  data-map--nearby-target="merchant"
+  data-latitude="<%= merchant.latitude %>"
+  data-longitude="<%= merchant.longitude %>"
+>
   <th>
     <%= link_to merchant_path(merchant) do %>
       <%= highlight(merchant.name, query) %>
     <% end %>
+
+    <%# Distance to the visitor, see `map/nearby_controller.js`. %>
+    <div class="mt-1" data-nearby-slot hidden></div>
   </th>
 
   <td>

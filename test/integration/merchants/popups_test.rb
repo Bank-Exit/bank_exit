@@ -10,6 +10,14 @@ module Merchants
       assert_redirected_to "/en/merchants/#{merchant.identifier}/popup"
     end
 
+    test 'should prepare the hidden distance to the visitor' do
+      merchant = FactoryBot.create(:merchant)
+
+      get "/en/merchants/#{merchant.identifier}/popup"
+
+      assert_select '#map_popup [data-nearby-distance][hidden] [data-distance]', text: '{distance} from you'
+    end
+
     test 'should display the logo, the banner and the opening hours' do
       merchant = FactoryBot.create(:merchant, :with_logo, :with_banner,
                                    opening_hours: 'Mo-Fr 10:00-12:00,14:00-18:00; Su off')

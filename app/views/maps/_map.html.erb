@@ -11,6 +11,12 @@
   data-map-fetch-markers-url-value="<%= map_fetch_markers_path %>"
   data-map-referer-url-value="<%= maps_referer_url %>"
   data-map-attribution-html-value="<%= html_escape_once(map_attribution_html) %>"
+  data-map-locate-strings-value="<%= {
+    title: t('.locate'),
+    popup: t('.locate_popup'),
+    metersUnit: t('.meters'),
+  }.to_json %>"
+  data-map-nearby-radius-label-value="<%= t('.nearby_radius', distance: '{distance}') %>"
   data-action="map--options:toggleFitBounds@window->map#toggleFitBounds map--options:toggleGestureHandling@window->map#toggleGestureHandling"
 >
   <% if current_page?(controller: :maps) %>
@@ -35,6 +41,20 @@
                       class: "hidden w-4" %>
     </button>
   <% end %>
+
+  <template data-map-target="locateDenied">
+    <%= render 'application/flash',
+               flash_type: 'alert',
+               message: t('.locate_denied'),
+               disappear: true %>
+  </template>
+
+  <template data-map-target="locateUnavailable">
+    <%= render 'application/flash',
+               flash_type: 'alert',
+               message: t('.locate_unavailable'),
+               disappear: true %>
+  </template>
 
   <div class="absolute inset-0 z-999" data-map-target="loader">
     <%= render 'maps/loader' %>

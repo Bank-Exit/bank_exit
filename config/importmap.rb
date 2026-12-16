@@ -14,6 +14,7 @@ pin '@rails/request.js', to: 'https://ga.jspm.io/npm:@rails/request.js@0.0.13/sr
 pin 'leaflet', to: 'https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.js'
 pin 'leaflet.markercluster', to: 'https://cdn.jsdelivr.net/npm/leaflet.markercluster@2.0.0-beta.1/dist/leaflet.markercluster.js'
 pin 'leaflet/gesture_handling'
+pin 'leaflet/locate_control'
 pin 'leaflet/polyline_encoded', preload: :application
 
 pin 'sortablejs', to: 'https://ga.jspm.io/npm:sortablejs@1.15.7/modular/sortable.core.esm.js', preload: :application

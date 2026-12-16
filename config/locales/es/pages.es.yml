@@ -219,6 +219,16 @@ es:
 
       expand_map: Ampliar el mapa
       collapse_map: Reducir el mapa
+      nearby: "A %{distance} de ti"
+
+    map:
+      locate: Mostrar mi ubicación
+      # {distance} and {unit} are replaced by the map, not by Rails.
+      locate_popup: Estás a menos de {distance} {unit} de este punto
+      meters: metros
+      nearby_radius: "Radio de %{distance}"
+      locate_denied: El acceso a tu ubicación está bloqueado. Permítelo en los ajustes de tu navegador.
+      locate_unavailable: No se ha podido encontrar tu ubicación. Puede que tu navegador no tenga servicio de localización o que una VPN lo bloquee.
 
     export_merchants:
       description: Puntos de venta que aceptan criptomonedas (exportación Bank-Exit)

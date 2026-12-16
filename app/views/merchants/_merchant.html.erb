@@ -4,7 +4,12 @@
 <% logo = merchant.logo.attached? %>
 
 <%= link_to merchant_path(merchant),
-      class: "group card card-lift card-highlight break-inside-avoid mb-4" do %>
+      class: "group card card-lift card-highlight break-inside-avoid mb-4",
+      data: {
+        map__nearby_target: "merchant",
+        latitude: merchant.latitude,
+        longitude: merchant.longitude
+      } do %>
   <% if banner %>
     <figure class="h-32">
       <%= image_tag merchant.banner.variant(:thumb),
@@ -36,6 +41,9 @@
       <% end %>
 
       <%= merchant_category_badge(merchant) %>
+
+      <%# Distance to the visitor, see `map/nearby_controller.js`. %>
+      <div data-nearby-slot hidden></div>
 
       <span class="card-title block max-w-full wrap-anywhere">
         <%= highlight(merchant.name, search) %>

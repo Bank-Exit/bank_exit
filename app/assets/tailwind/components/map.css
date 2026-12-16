@@ -2,10 +2,38 @@
 .leaflet-layer,
 .leaflet-control-zoom a,
 .leaflet-control-fullscreen a,
+.leaflet-control-locate a,
 .marker-cluster {
     @variant dark {
         filter: invert(100%) hue-rotate(180deg) brightness(0.95) contrast(90%);
     }
+}
+
+/* Leaflet sets the colors of a path as attributes: the CSS overrides them. */
+.map-nearby-circle {
+    stroke: var(--color-success);
+    stroke-width: 2px;
+    stroke-dasharray: 8 6;
+    fill: var(--color-success);
+    fill-opacity: 0.06;
+}
+
+/* Position of the visitor and its accuracy, in the color of the circle
+   around. */
+.leaflet-control-locate-location circle,
+.leaflet-control-locate-circle {
+    fill: var(--color-success);
+}
+
+.leaflet-tooltip.map-nearby-radius {
+    padding: 0.125rem 0.5rem;
+    border: 1px solid var(--color-success);
+    border-radius: var(--radius-selector);
+    background: var(--color-base-100);
+    box-shadow: none;
+    color: var(--color-success);
+    font-size: 0.75rem;
+    font-weight: 600;
 }
 
 img.map-loader {

@@ -26,6 +26,11 @@ const POPUP_MAX_WIDTH = 320;
 // and the tip of the popup.
 const POPUP_MARGIN = { x: 24, y: 90 };
 
+// Space kept free on the right of the map, then at its bottom, when the
+// popup pans it, in pixels: the column of the controls would cover the close
+// button. Leaflet has no top right padding.
+const POPUP_PADDING_BOTTOM_RIGHT = [56, 5];
+
 // Base of the map controllers. Its methods are shared with the subclasses.
 export default class MapBaseController extends Controller {
   static targets = ["loader"];
@@ -55,7 +60,11 @@ export default class MapBaseController extends Controller {
     // Leaflet closes popups on the map `preclick`, which is also fired
     // before the marker `click`: the marker could then never toggle its
     // popup. Clicks on the map close it instead, see `initMap`.
-    this.popup = new Popup({ offset: [0, -43], closeOnClick: false });
+    this.popup = new Popup({
+      offset: [0, -43],
+      closeOnClick: false,
+      autoPanPaddingBottomRight: POPUP_PADDING_BOTTOM_RIGHT,
+    });
   }
 
   disconnect() {
@@ -190,16 +199,24 @@ export default class MapBaseController extends Controller {
 
     // Ignore the response when another marker was clicked meanwhile.
     if (response.ok && this.popupMerchant === merchant) {
-      const body = await response.html;
+      const template = document.createElement("template");
+      template.innerHTML = (await response.html).trim();
+
+      const content = template.content.firstElementChild;
+      this.completePopup(content, sourceTarget.getLatLng());
 
       Object.assign(this.popup.options, this.#popupSize());
 
       this.popup
         .setLatLng(sourceTarget.getLatLng())
-        .setContent(body)
+        .setContent(content)
         .openOn(this.map);
     }
   }
+
+  // Completes the content of the popup of the merchant at the given position,
+  // before it is displayed. Nothing to add by default.
+  completePopup(_content, _latlng) {}
 
   // Fits the popup in the map, whose size may have changed since the last
   // popup. Leaflet makes the content scroll above `maxHeight`.

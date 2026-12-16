@@ -4,11 +4,19 @@
 
 <div
   class="map-layout"
-  data-controller="map-wrapper"
-  data-action="map--filter:mapCollapsed@document->map-wrapper#onMapCollapsed"
+  data-controller="map-wrapper map--nearby"
+  data-action="
+    map--filter:mapCollapsed@document->map-wrapper#onMapCollapsed
+    map:located@window->map--nearby#located
+    map:unlocated@window->map--nearby#unlocated
+  "
   data-map-wrapper-expand-label-value="<%= t('.expand_map') %>"
   data-map-wrapper-collapse-label-value="<%= t('.collapse_map') %>"
 >
+  <template data-map--nearby-target="badge">
+    <%= render "maps/nearby_badge" %>
+  </template>
+
   <%= render "maps/merchants", merchants: @merchants, query: @query, pagy: @pagy %>
 
   <aside class="map-container" data-map-wrapper-target="map">

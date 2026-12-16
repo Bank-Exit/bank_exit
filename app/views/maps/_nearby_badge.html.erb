@@ -1,0 +1,10 @@
+<%# locals: (**attributes) %>
+
+<%# Distance to the visitor: `{distance}` is filled in by the browser. On one
+    line, as the badge has a fixed height: the narrow first column of the
+    table widens instead. %>
+<%= tag.span class: "badge badge-soft badge-success badge-sm whitespace-nowrap",
+      **attributes do %>
+  <%= lucide_icon "navigation", class: "w-3.5 shrink-0" %>
+  <span data-distance><%= t("maps.index.nearby", distance: "{distance}") %></span>
+<% end %>

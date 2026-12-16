@@ -38,6 +38,11 @@
         <%= merchant_category_badge(@merchant,
               size: :sm,
               color: "badge-secondary") %>
+
+        <%# Shown by `map_controller.js` when located. %>
+        <%= render "maps/nearby_badge",
+              data: { nearby_distance: true },
+              hidden: true %>
       </div>
     </header>
 
