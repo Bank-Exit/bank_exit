@@ -15,45 +15,39 @@
 <% end %>
 
 <% content_for(:dropdown_menu) do %>
-  <li class="menu-title"><%= t(".display_title") %></li>
+  <li class="menu-title px-2.5 text-xs"><%= t(".display_title") %></li>
 
   <li>
-    <%= simple_form_for "" do |f| %>
-      <%= f.input :fit_bounds,
-              as: :boolean,
-              wrapper: false,
-              input_html: {
-                data: {
-                  action: "change->map--options#toggleFitBounds",
-                  map__options_target: "fitBounds"
-                }
-              },
-              label: t(".map_fit_bounds") %>
-    <% end %>
+    <label>
+      <input
+        class="checkbox checkbox-sm checkbox-primary"
+        type="checkbox"
+        data-action="change->map--options#toggleFitBounds"
+        data-map--options-target="fitBounds"
+      >
+      <%= t(".map_fit_bounds") %>
+    </label>
   </li>
 
   <li>
-    <%= simple_form_for "" do |f| %>
-      <%= f.input :gesture_handling,
-              as: :boolean,
-              wrapper: false,
-              input_html: {
-                data: {
-                  action: "change->map--options#toggleGestureHandling",
-                  map__options_target: "gestureHandling"
-                }
-              },
-              label: t(".map_gesture_handling") %>
-    <% end %>
+    <label>
+      <input
+        class="checkbox checkbox-sm checkbox-primary"
+        type="checkbox"
+        data-action="change->map--options#toggleGestureHandling"
+        data-map--options-target="gestureHandling"
+      >
+      <%= t(".map_gesture_handling") %>
+    </label>
   </li>
 
-  <li class="menu-title"><%= t(".data_title") %></li>
+  <li class="menu-title px-2.5 text-xs"><%= t(".data_title") %></li>
 
   <% if exportable %>
     <li>
       <%= button_to export_merchants_path(format: :gpx, **request.query_parameters),
                     method: :get,
-                    class: "flex w-full items-center gap-2 px-3 py-1.5 cursor-pointer",
+                    class: "flex w-full items-center gap-2 px-2.5 py-1 cursor-pointer",
                     id: "download_merchants",
                     form: {
                       class: "p-0!",
@@ -64,7 +58,7 @@
                         download_confirm_value: t('maps.merchants_filters.export_as_gpx_confirm')
                       }
                     } do %>
-        <%= lucide_icon "download", class: "w-5" %>
+        <%= lucide_icon "download", class: "size-5" %>
         <%= t('maps.merchants_filters.export_as_gpx') %> (GPX)
       <% end %>
     </li>
@@ -72,19 +66,19 @@
 
   <li>
     <%= link_to tutorial_path("import-merchants-in-comaps") do %>
-      <%= lucide_icon "smartphone", class: "w-5" %>
+      <%= lucide_icon "smartphone", class: "size-5" %>
       <%= t(".import_gpx_to_comaps") %>
     <% end %>
   </li>
 
   <li>
     <%= link_to tutorial_path("documentation-embed-map") do %>
-      <%= lucide_icon "code", class: "w-5" %>
+      <%= lucide_icon "code", class: "size-5" %>
       <%= t(".help_embed") %>
     <% end %>
   </li>
 
-  <li class="menu-title"><%= t(".community_title") %></li>
+  <li class="menu-title px-2.5 text-xs"><%= t(".community_title") %></li>
 
   <li>
     <%= link_to "https://t.me/Monero_map_labelers",
@@ -102,7 +96,7 @@
           target: :_blank,
           rel: "noopener" do %>
       <%= inline_svg_tag "contacts/matrix.svg",
-            class: "size-5",
+            class: "size-5 p-0.5",
             aria_hidden: true %>
       Matrix (#bankexit:matrix.org)
     <% end %>
@@ -124,5 +118,6 @@
         }
       },
       btn_style: "btn-sm btn-soft",
+      menu_html: "menu-sm",
       item: "map",
       aria: { label: t(".options") } %>
