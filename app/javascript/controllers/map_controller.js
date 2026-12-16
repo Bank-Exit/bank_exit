@@ -294,7 +294,9 @@ export default class MapController extends MapBaseController {
     if (this.#centeredOnVisitor()) return;
 
     current.pathname = newPathname;
-    window.history.replaceState(null, "", current);
+    // Through Turbo, which keeps its state in the entry: without it, going back
+    // to the map from another page would only change the URL.
+    Turbo.navigator.history.replace(current);
 
     // Filtering must keep the displayed position
     document

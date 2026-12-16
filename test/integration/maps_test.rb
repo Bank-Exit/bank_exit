@@ -49,6 +49,13 @@ class MapsTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test 'should not let Turbo cache the map changed by the filters' do
+    get '/en/map'
+
+    assert_select 'meta[name="turbo-cache-control"]', count: 1
+    assert_select 'meta[name="turbo-cache-control"][content="no-cache"]'
+  end
+
   test 'should use the short URL of each locale as alternate' do
     get '/en/map/8/10/10'
 

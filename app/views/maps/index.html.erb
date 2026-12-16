@@ -1,3 +1,5 @@
+<%= exempt_page_from_turbo_cache %>
+
 <%= render "maps/merchants_filters", pagy: @pagy,
                                        merchant_sync: @merchant_sync,
                                        coins_count: @map_statistics[:coins] %>

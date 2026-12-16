@@ -69,7 +69,8 @@ export default class extends Controller {
     const url = new URL(window.location.href);
     url.search = newParams.toString();
 
-    window.history.pushState({ path: url.href }, "", url.href);
+    // Through Turbo, so that going back and forward restores the filters.
+    Turbo.navigator.history.push(url);
 
     // Inject filters GET params to the download merchants form. The button
     // (`button_to`) is not rendered when no merchant is found.

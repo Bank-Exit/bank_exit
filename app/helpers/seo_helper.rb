@@ -45,6 +45,17 @@ module SEOHelper
     )
   end
 
+  # For a page whose filters or pagination push their URL to the history
+  # without a Turbo visit: its snapshot would be cached under the URL of an
+  # older entry, and shown when going back to it. To call before the layout,
+  # from the view.
+  #
+  # @return [nil] nothing to output
+  def exempt_page_from_turbo_cache
+    set_meta_tags 'turbo-cache-control': 'no-cache'
+    nil
+  end
+
   # Meta tags replacing the default sharing image of a page on the social
   # networks, to give to `set_meta_tags`.
   #
