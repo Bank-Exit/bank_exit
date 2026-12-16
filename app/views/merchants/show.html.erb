@@ -29,25 +29,15 @@
 
     <article class="space-y-6">
       <header class="flex flex-col items-center space-y-3 rounded-lg">
-        <div class="relative">
-          <%= render 'application/logo_or_initials',
-                     model: @merchant,
-                     mode: :extra_large %>
-
-          <div class="absolute -bottom-4 -right-3">
-            <%= merchant_icon_svg(@merchant.icon, size: "size-14") %>
-          </div>
-        </div>
+        <%= render 'application/logo_or_initials',
+                   model: @merchant,
+                   mode: :extra_large %>
 
         <h1 class="text-3xl text-center">
           <%= @merchant.name %>
         </h1>
 
-        <% if @merchant.category.present? %>
-          <p class="badge badge-secondary">
-            <%= @merchant.friendly_category %>
-          </p>
-        <% end %>
+        <%= merchant_category_badge(@merchant, color: "badge-secondary") %>
 
         <% if @merchant.address? %>
           <div class="alert alert-vertical text-base text-center">
