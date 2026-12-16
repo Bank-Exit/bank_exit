@@ -1,16 +1,19 @@
 import { Controller } from "@hotwired/stimulus";
+import { afterStreamRender } from "controllers/helpers/stream_render";
 
 export default class extends Controller {
   static targets = ["fitBounds", "gestureHandling"];
 
   connect() {
-    if (localStorage.getItem("force-fit-bounds") == "true") {
-      this.fitBoundsTarget.checked = true;
-    }
+    this.#syncCheckboxes();
+    // The filters morph the options unchecked, as rendered by the server.
+    this.removeStreamListener = afterStreamRender(() =>
+      this.#syncCheckboxes(),
+    );
+  }
 
-    if (localStorage.getItem("force-gesture-handling") == "true") {
-      this.gestureHandlingTarget.checked = true;
-    }
+  disconnect() {
+    this.removeStreamListener();
   }
 
   toggleFitBounds(e) {
@@ -33,5 +36,14 @@ export default class extends Controller {
     }
 
     this.dispatch("toggleGestureHandling");
+  }
+
+  // Also unchecks them: the browser can restore a checked box, e.g. on
+  // reload, while the option is disabled.
+  #syncCheckboxes() {
+    this.fitBoundsTarget.checked =
+      localStorage.getItem("force-fit-bounds") === "true";
+    this.gestureHandlingTarget.checked =
+      localStorage.getItem("force-gesture-handling") === "true";
   }
 }
