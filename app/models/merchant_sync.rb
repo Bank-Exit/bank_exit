@@ -128,6 +128,16 @@ class MerchantSync < ApplicationRecord
     payload_before_updated_merchants == payload_updated_merchants
   end
 
+  # OSM ids of the merchants fetched by the sync, read again from its
+  # attached GeoJSON.
+  #
+  # @return [Array<String>]
+  def geojson_merchant_ids
+    geojson = JSON.parse(raw_json.download)
+
+    geojson['features'].pluck('id')
+  end
+
   # Failed steps which can run again, in the order of the sync, see
   # {MerchantSyncStep#rerunnable?}.
   #

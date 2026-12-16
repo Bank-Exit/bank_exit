@@ -58,16 +58,22 @@ class MerchantSyncStep < ApplicationRecord
   # They work on the current merchants, so they only run again for the last
   # sync, and `purge_old_attachments` keeps the JSON of its own sync only.
   LAST_SYNC_RERUNNABLE_STEPS = %w[
+    notify_github reactivate_disabled
     assign_country assign_opening_slots assign_time_zone
     purge_old_attachments
   ].freeze
+
+  # Steps comparing the merchants with the ones fetched by the sync, read
+  # again from its GeoJSON, see {MerchantSync#geojson_merchant_ids}.
+  GEOJSON_RERUNNABLE_STEPS = %w[notify_github reactivate_disabled].freeze
 
   def rerunnable?
     return false unless error? && !merchant_sync.pending?
     # Publishes the added merchants of its own sync: runs again for any sync.
     return FeatureFlag.enabled?(:nostr) if publish_to_nostr?
+    return false unless LAST_SYNC_RERUNNABLE_STEPS.include?(step) && merchant_sync == MerchantSync.sync.last
 
-    LAST_SYNC_RERUNNABLE_STEPS.include?(step) && merchant_sync == MerchantSync.sync.last
+    GEOJSON_RERUNNABLE_STEPS.exclude?(step) || merchant_sync.raw_json.attached?
   end
 
   def mark_as_success!

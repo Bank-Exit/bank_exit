@@ -50,6 +50,37 @@ module MerchantSyncSteps
       assert_instance_of String, options[:identifier]
     end
 
+    test 'should reactivate the merchants fetched again by the sync' do
+      merchant = FactoryBot.create(:merchant, deleted_at: 1.day.ago)
+      attach_geojson(merchant)
+
+      Rerun.call(rerun_step(:reactivate_disabled))
+
+      assert_not_predicate merchant.reload, :deleted?
+    end
+
+    test 'should soft delete the merchants not fetched by the sync' do
+      fetched_merchant = FactoryBot.create(:merchant)
+      removed_merchant = FactoryBot.create(:merchant)
+      attach_geojson(fetched_merchant)
+
+      with_feature(:github, false) { Rerun.call(rerun_step(:notify_github)) }
+
+      assert_not_predicate fetched_merchant.reload, :deleted?
+      assert_predicate removed_merchant.reload, :deleted?
+    end
+
+    test 'should read the GeoJSON of the sync once for both its steps' do
+      attach_geojson(FactoryBot.create(:merchant))
+      steps = [rerun_step(:notify_github), rerun_step(:reactivate_disabled)]
+
+      reads = count_calls(@merchant_sync, :geojson_merchant_ids) do
+        with_feature(:github, false) { Rerun.call(*steps) }
+      end
+
+      assert_equal 1, reads
+    end
+
     test 'should run the next steps when one of them fails again' do
       opening_slots_step = rerun_step(:assign_opening_slots)
       time_zone_step = rerun_step(:assign_time_zone)
@@ -87,6 +118,17 @@ module MerchantSyncSteps
     end
 
     private
+
+    # GeoJSON attached at the end of the sync, as by {FetchMerchants}.
+    def attach_geojson(*merchants)
+      features = merchants.map { { type: 'Feature', id: it.original_identifier } }
+
+      @merchant_sync.raw_json.attach(
+        io: StringIO.new({ type: 'FeatureCollection', features: features }.to_json),
+        filename: 'overpass_merchants.json',
+        content_type: 'application/json'
+      )
+    end
 
     # A failed step, set as running by the admin.
     def rerun_step(step)

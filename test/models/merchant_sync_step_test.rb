@@ -60,6 +60,21 @@ class MerchantSyncStepTest < ActiveSupport::TestCase
     assert_predicate step, :rerunnable?
   end
 
+  %i[notify_github reactivate_disabled].each do |step_name|
+    test "should run again the #{step_name} step of the last sync from its GeoJSON" do
+      last_sync.raw_json.attach(io: StringIO.new('{"features":[]}'), filename: 'merchants.json')
+      step = FactoryBot.create(:merchant_sync_step, step_name, :error, merchant_sync: last_sync)
+
+      assert_predicate step, :rerunnable?
+    end
+
+    test "should not run again the #{step_name} step of a sync without GeoJSON" do
+      step = FactoryBot.create(:merchant_sync_step, step_name, :error, merchant_sync: last_sync)
+
+      assert_not_predicate step, :rerunnable?
+    end
+  end
+
   test 'should not run again a step which did not fail' do
     step = FactoryBot.create(:merchant_sync_step, :assign_time_zone, :success, merchant_sync: last_sync)
 
