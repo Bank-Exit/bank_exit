@@ -9,7 +9,7 @@ class SearchesController < PublicController
     # Any query gives a new page repeating the content of other ones.
     set_meta_tags noindex: true
 
-    if params[:page].nil? || params.expect(:page).to_i == 1
+    if params[:page].blank? || params.expect(:page).to_i == 1
       if query.present?
         tutorials = Tutorial.by_query(query)
         @query_tutorials = TutorialDecorator.wrap(tutorials)

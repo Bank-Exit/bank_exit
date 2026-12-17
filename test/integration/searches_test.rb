@@ -13,6 +13,12 @@ class SearchesTest < ActionDispatch::IntegrationTest
     assert_equal '33 results', results_summary
   end
 
+  test 'should display the first page of results with a blank page' do
+    get '/en/search', params: { query: 'Monero', page: '' }
+
+    assert_response :ok
+  end
+
   test 'should display the second page of results as a Turbo Stream' do
     get '/en/search', params: { query: 'Monero', page: 2 }, as: :turbo_stream
 
