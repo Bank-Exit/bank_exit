@@ -352,7 +352,7 @@ fr:
         start: Départ
         distance: Distance
         duration: Durée
-        routing_details: Détails du trajet (en anglais)
+        routing_details: Détails du trajet
 
     refresh:
       refresh_success_html:

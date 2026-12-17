@@ -351,7 +351,7 @@ es:
         start: Partida
         distance: Distancia
         duration: Duración
-        routing_details: Detalles del viaje (en inglés)
+        routing_details: Detalles del viaje
 
     refresh:
       refresh_success_html:
