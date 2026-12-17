@@ -9,10 +9,17 @@ export default class extends Controller {
     searchUrl: String,
   };
 
+  #lastQuery;
+  #request;
+
   connect() {
     useDebounce(this, { wait: 300 });
 
     this.inputTarget.focus();
+  }
+
+  disconnect() {
+    this.#request?.abort();
   }
 
   toggle() {
@@ -44,6 +51,15 @@ export default class extends Controller {
   async search() {
     const query = this.inputTarget.value.trim();
 
+    // E.g. a space typed then removed.
+    if (query === this.#lastQuery) return;
+
+    this.#lastQuery = query;
+
+    // A slower previous response would replace the results of this query.
+    this.#request?.abort();
+    this.#request = null;
+
     if (query.length < 3) {
       if (this.hasFrameTarget) {
         this.frameTarget.innerHTML = this.initialContent;
@@ -55,15 +71,28 @@ export default class extends Controller {
       return;
     }
 
+    const request = new AbortController();
+    this.#request = request;
+
     this.spinnerTarget.classList.remove("hidden");
 
     try {
       await get(this.searchUrlValue, {
         query: { query },
         responseKind: "turbo-stream",
+        signal: request.signal,
       });
+    } catch (error) {
+      if (error.name === "AbortError") return;
+
+      // The same query can be sent again once failed.
+      this.#lastQuery = null;
+      throw error;
     } finally {
-      this.spinnerTarget.classList.add("hidden");
+      // The spinner belongs to the request which replaced this one.
+      if (this.#request === request) {
+        this.spinnerTarget.classList.add("hidden");
+      }
     }
   }
 }
