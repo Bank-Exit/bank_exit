@@ -56,6 +56,13 @@ class FilterMerchantsTest < ActiveSupport::TestCase
     assert_contains_exactly [open_in_france], FilterMerchants.call(open_now: true)
   end
 
+  test 'should list the merchants added recently' do
+    recent = FactoryBot.create(:merchant, created_at: 1.day.ago)
+    FactoryBot.create(:merchant, created_at: 2.months.ago)
+
+    assert_equal [recent], FilterMerchants.call(recently_added: true).to_a
+  end
+
   test 'should keep the order and the other filters of the merchants open now' do
     old = FactoryBot.create(:merchant, :monero, country: 'FR', opening_hours: '24/7', created_at: 2.days.ago)
     recent = FactoryBot.create(:merchant, :monero, country: 'FR', opening_hours: '24/7')

@@ -11,6 +11,12 @@
       <%= highlight(merchant.name, query) %>
     <% end %>
 
+    <% if merchant.recently_added? %>
+      <div class="mt-1">
+        <%= recently_added_badge(merchant, color: "badge-soft badge-accent") %>
+      </div>
+    <% end %>
+
     <%# Distance to the visitor, see `map/nearby_controller.js`. %>
     <div class="mt-1" data-nearby-slot hidden></div>
   </th>

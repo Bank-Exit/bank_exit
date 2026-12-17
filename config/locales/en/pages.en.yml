@@ -304,6 +304,7 @@ en:
       notice: Thank you, your request to add a merchant has been sent and will be processed by the Collectif as soon as possible!
 
   merchants:
+    recently_added: New
     merchant:
       home_delivery: Home delivery
 

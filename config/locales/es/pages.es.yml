@@ -304,6 +304,7 @@ es:
       notice: ¡Gracias, su solicitud para agregar un comerciante ha sido enviada y será procesada por el Colectivo muy rápidamente!
 
   merchants:
+    recently_added: Nuevo
     merchant:
       home_delivery: Entrega a domicilio
 

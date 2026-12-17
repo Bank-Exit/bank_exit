@@ -20,7 +20,8 @@ module Merchandable
       no_kyc: no_kyc?,
       with_atms: with_atms?,
       order_by_survey: order_by_survey?,
-      open_now: open_now?
+      open_now: open_now?,
+      recently_added: recently_added?
     )
   end
 
@@ -92,6 +93,10 @@ module Merchandable
   end
 
   def open_now?
+    false
+  end
+
+  def recently_added?
     false
   end
 end

@@ -35,9 +35,12 @@
                 data: { map__popup_target: "merchantLink" } %>
         </h3>
 
-        <%= merchant_category_badge(@merchant,
-              size: :sm,
-              color: "badge-secondary") %>
+        <div class="flex flex-wrap gap-1">
+          <%= merchant_category_badge(@merchant,
+                size: :sm,
+                color: "badge-secondary") %>
+          <%= recently_added_badge(@merchant) %>
+        </div>
 
         <%# Shown by `map_controller.js` when located. %>
         <%= render "maps/nearby_badge",

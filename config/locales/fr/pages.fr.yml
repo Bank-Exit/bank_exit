@@ -305,6 +305,7 @@ fr:
       notice: Merci, votre demande d'ajout d'un commerçant a bien été envoyée et sera traitée par le Collectif très rapidement !
 
   merchants:
+    recently_added: Nouveau
     merchant:
       home_delivery: Livraison à domicile
 

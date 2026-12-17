@@ -304,6 +304,7 @@ de:
       notice: Danke! Deine Anfrage wurde an das Kollektiv gesendet und wird so bald wie möglich bearbeitet.
 
   merchants:
+    recently_added: Neu
     merchant:
       home_delivery: Lieferung nach Hause
 

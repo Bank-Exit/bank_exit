@@ -10,11 +10,12 @@
 #   criteria.cache_key #=> "MERCHANTS_FILTER:coins=monero:...:atms=true:..."
 MerchantSearchCriteria = Data.define(
   :query, :category, :country, :continent, :coins,
-  :onchain_only, :delivery, :no_kyc, :with_atms, :order_by_survey, :open_now
+  :onchain_only, :delivery, :no_kyc, :with_atms, :order_by_survey, :open_now,
+  :recently_added
 ) do
   def initialize(query: nil, category: nil, country: nil, continent: nil, coins: [],
                  onchain_only: false, delivery: false, no_kyc: false, with_atms: false, order_by_survey: false,
-                 open_now: false)
+                 open_now: false, recently_added: false)
     super(
       query: query.presence,
       category: category.presence,
@@ -26,7 +27,8 @@ MerchantSearchCriteria = Data.define(
       no_kyc: truthy?(no_kyc),
       with_atms: truthy?(with_atms),
       order_by_survey: truthy?(order_by_survey),
-      open_now: truthy?(open_now)
+      open_now: truthy?(open_now),
+      recently_added: truthy?(recently_added)
     )
   end
 
@@ -50,7 +52,8 @@ MerchantSearchCriteria = Data.define(
       "no-kyc=#{no_kyc}",
       "atms=#{with_atms}",
       "order-survey=#{order_by_survey}",
-      ("open-now=#{open_now_period}" if open_now)
+      ("open-now=#{open_now_period}" if open_now),
+      ("recently-added=#{recently_added}" if recently_added)
     ].compact.join(':')
   end
 

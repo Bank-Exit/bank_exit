@@ -12,6 +12,8 @@ class Merchant < ApplicationRecord
 
   SEARCHABLE_COLUMNS = %i[name description full_address category].freeze
 
+  RECENTLY_ADDED_PERIOD = 14.days
+
   # Social networks stored in `contact_<network>` columns, in display order.
   SOCIAL_NETWORKS = %i[
     session signal matrix jabber telegram
@@ -44,6 +46,7 @@ class Merchant < ApplicationRecord
   scope :in_france, -> { by_country('FR') }
   scope :no_kyc, -> { where(ask_kyc: false) }
   scope :not_atms, -> { where.not(category: :atm).or(where(category: nil)) }
+  scope :recently_added, -> { where(created_at: RECENTLY_ADDED_PERIOD.ago..) }
 
   # A blank time zone, e.g. cleared by an admin, is detected again.
   normalizes :time_zone, with: -> { it.presence }
@@ -128,6 +131,10 @@ class Merchant < ApplicationRecord
 
   def atm?
     category == 'atm'
+  end
+
+  def recently_added?
+    created_at >= RECENTLY_ADDED_PERIOD.ago
   end
 
   def might_be_outdated?

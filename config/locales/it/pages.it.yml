@@ -304,6 +304,7 @@ it:
       notice: Grazie, la tua richiesta di aggiungere un commerciante è stata inviata e sarà elaborata dal Collettivo al più presto!
 
   merchants:
+    recently_added: Nuovo
     merchant:
       home_delivery: Consegna a domicilio
 

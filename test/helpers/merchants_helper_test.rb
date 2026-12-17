@@ -20,6 +20,18 @@ class MerchantsHelperTest < ActionView::TestCase
     assert_empty render_badge({ category: nil }).children
   end
 
+  test 'should show the badge of a recently added merchant' do
+    merchant = FactoryBot.build(:merchant, created_at: 1.day.ago)
+    badge = Nokogiri::HTML.fragment(view.recently_added_badge(merchant).to_s).at_css('span.badge')
+
+    assert_equal %w[badge badge-sm badge-accent], badge.classes.grep(/\Abadge/)
+    assert_equal I18n.t('merchants.recently_added'), badge.text.squish
+  end
+
+  test 'should not show the badge of an older merchant' do
+    assert_nil view.recently_added_badge(FactoryBot.build(:merchant, created_at: 2.months.ago))
+  end
+
   private
 
   def render_badge(attributes, **)

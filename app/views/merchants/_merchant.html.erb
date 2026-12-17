@@ -141,4 +141,17 @@
       <% end %>
     </div>
   </div>
+
+  <% if merchant.recently_added? %>
+    <%# Translucent, to follow the color of the card on hover. %>
+    <p
+      class="
+        flex items-center justify-center gap-1 rounded-b-box bg-accent/15 py-1.5
+        text-xs font-semibold uppercase tracking-wide
+      "
+    >
+      <%= lucide_icon "sparkles", class: "size-3.5", "aria-hidden": true %>
+      <%= t("merchants.recently_added") %>
+    </p>
+  <% end %>
 <% end %>

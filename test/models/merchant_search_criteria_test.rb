@@ -39,6 +39,10 @@ class MerchantSearchCriteriaTest < ActiveSupport::TestCase
     assert_not_equal MerchantSearchCriteria.new.cache_key, MerchantSearchCriteria.new(with_atms: true).cache_key
   end
 
+  test 'should change its cache key when only the recently added merchants are listed' do
+    assert_not_equal MerchantSearchCriteria.new.cache_key, MerchantSearchCriteria.new(recently_added: '1').cache_key
+  end
+
   test 'should change the cache key of the merchants open now every 5 minutes' do
     criteria = MerchantSearchCriteria.new(open_now: true)
 

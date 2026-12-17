@@ -61,6 +61,16 @@ module MerchantsHelper
     end
   end
 
+  # @param color [String] daisyUI color of the badge
+  # @return [ActiveSupport::SafeBuffer, nil] nil for an older merchant
+  def recently_added_badge(merchant, color: 'badge-accent')
+    return unless merchant.recently_added?
+
+    category_badge(t('merchants.recently_added'), size: :sm, color: color) do |icon_size|
+      lucide_icon('sparkles', class: icon_size, 'aria-hidden': true)
+    end
+  end
+
   def merchant_icon_svg(icon, size: 'size-5', naked: false)
     classes = [size, 'shrink-0']
     classes.push('p-2', 'rounded-full', 'bg-primary', 'text-primary-content') unless naked

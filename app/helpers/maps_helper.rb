@@ -46,7 +46,7 @@ module MapsHelper
     count = main_map_merchants_filters_count
     count += 1 if include_atms?
 
-    %i[onchain_only delivery order_by_survey open_now].each do |p|
+    %i[onchain_only delivery order_by_survey open_now recently_added].each do |p|
       count += 1 if params[p].present?
     end
 

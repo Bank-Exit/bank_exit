@@ -9,6 +9,18 @@ class MerchantTest < ActiveSupport::TestCase
     assert_equal [in_france], Merchant.in_france
   end
 
+  test 'should find the merchants added in the last 14 days' do
+    recent = FactoryBot.create(:merchant, created_at: 13.days.ago)
+    FactoryBot.create(:merchant, created_at: 15.days.ago)
+
+    assert_equal [recent], Merchant.recently_added
+  end
+
+  test 'should tell whether the merchant was added in the last 14 days' do
+    assert_predicate FactoryBot.build(:merchant, created_at: 13.days.ago), :recently_added?
+    assert_not_predicate FactoryBot.build(:merchant, created_at: 15.days.ago), :recently_added?
+  end
+
   test 'should assign the opening slots from the opening hours' do
     merchant = FactoryBot.create(:merchant, opening_hours: 'Mo 10:00-12:00')
 

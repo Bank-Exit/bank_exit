@@ -7,12 +7,13 @@ class FilterMerchants < ApplicationService
   attr_reader :initial_scope, :query, :category,
               :country, :continent, :coins,
               :delivery, :no_kyc, :with_atms,
-              :order_by_survey, :onchain_only, :open_now
+              :order_by_survey, :onchain_only, :open_now,
+              :recently_added
 
   def initialize(initial_scope = Merchant.available,
                  query: '', category: 'all', country: 'all', continent: 'all', coins: [],
                  onchain_only: false, delivery: false, no_kyc: false, with_atms: false, order_by_survey: false,
-                 open_now: false)
+                 open_now: false, recently_added: false)
     @initial_scope = initial_scope
     @query = query
     @category = category
@@ -25,6 +26,7 @@ class FilterMerchants < ApplicationService
     @with_atms = with_atms
     @order_by_survey = order_by_survey
     @open_now = open_now
+    @recently_added = recently_added
   end
 
   def call
@@ -37,6 +39,7 @@ class FilterMerchants < ApplicationService
     merchants = merchants.not_atms unless with_atms
     merchants = merchants.merge(Merchant.onchain_only) if onchain_only
     merchants = merchants.open_at(Time.current) if open_now
+    merchants = merchants.recently_added if recently_added
     by_coins(merchants)
   end
 

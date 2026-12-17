@@ -49,6 +49,13 @@
   </p>
 <% end %>
 
+<% if params[:recently_added] == '1' %>
+  <p class="badge badge-accent">
+    <%= lucide_icon "sparkles", class: "size-4", "aria-hidden": true %>
+    <%= t('simple_form.labels.map.recently_added') %>
+  </p>
+<% end %>
+
 <% if params[:no_kyc] == '1' %>
   <div class="flex">
     <%= no_kyc_badge(size: :'2xs') %>

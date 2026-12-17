@@ -196,6 +196,24 @@ class MapsTest < ActionDispatch::IntegrationTest
     assert_select '#coins_filter input[type="hidden"][name="open_now"][value="1"]'
   end
 
+  test 'should only list the recently added merchants with their badge' do
+    recent = FactoryBot.create(:merchant, name: 'Recent', created_at: 1.day.ago)
+    old = FactoryBot.create(:merchant, name: 'Old', created_at: 2.months.ago)
+
+    get '/en/map', params: { recently_added: '1', display: 'grid' }
+
+    assert_select %(a[href="/en/merchants/#{recent.to_param}"] p), text: /New/
+    assert_select %(a[href="/en/merchants/#{old.to_param}"]), count: 0
+  end
+
+  test 'should show and keep the filter of the recently added merchants' do
+    get '/en/map', params: { recently_added: '1' }
+
+    assert_select '#merchants_filter input[name="recently_added"][checked]'
+    assert_select '#map_results .badge', text: /Recently added/
+    assert_select '#coins_filter input[type="hidden"][name="recently_added"][value="1"]'
+  end
+
   test 'should offer to show the position of the visitor on the map' do
     get '/en/map'
 

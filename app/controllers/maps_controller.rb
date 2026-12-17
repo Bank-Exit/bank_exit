@@ -140,7 +140,7 @@ class MapsController < PublicController
   def map_params
     params.permit(
       :search, :category, :country, :continent,
-      :delivery, :no_kyc, :order_by_survey, :open_now,
+      :delivery, :no_kyc, :order_by_survey, :open_now, :recently_added,
       :locale, :page, :zoom, :lat, :lon,
       :display, :onchain_only, :include_atms, coins: []
     )
@@ -184,6 +184,10 @@ class MapsController < PublicController
 
   def open_now?
     map_params[:open_now] == '1'
+  end
+
+  def recently_added?
+    map_params[:recently_added] == '1'
   end
 
   def set_zoom

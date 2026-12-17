@@ -38,6 +38,7 @@ de:
         onchain_only_html: Nur on-chain
         delivery: Mit Hauszustellung
         open_now: Jetzt geöffnet
+        recently_added: Kürzlich hinzugefügt
         no_kyc_html: <span>Keine <abbr title="Know Your Customer">KYC</abbr> erforderlich</span>
         with_atms_html: Inkludiere <abbr title="Automated Teller Machine">Geldautomaten</abbr> ?
         order_by_survey: Nach Prüfdatum sortieren

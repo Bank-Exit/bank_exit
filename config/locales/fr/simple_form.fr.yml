@@ -38,6 +38,7 @@ fr:
         onchain_only_html: Onchain uniquement
         delivery: Avec livraison à domicile
         open_now: Ouvert actuellement
+        recently_added: Ajoutés récemment
         no_kyc_html: <span>Ne demande pas de <abbr title="Know Your Customer">KYC</abbr></span>
         with_atms_html: Inclure les <abbr title="Automated Teller Machine (distributeurs automatiques)">ATMs</abbr> ?
         order_by_survey: Trier par date de vérification

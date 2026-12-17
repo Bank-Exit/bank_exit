@@ -249,6 +249,25 @@
                 },
                 label: open_now_label_html %>
 
+    <% recently_added_label_html = tag.span(
+         class: "inline-flex items-center gap-1"
+       ) do %>
+      <%= lucide_icon "sparkles", class: "size-4 shrink-0", "aria-hidden": true %>
+      <%= t('simple_form.labels.map.recently_added') %>
+    <% end %>
+
+    <%= f.input :recently_added,
+                as: :boolean,
+                include_hidden: false,
+                wrapper: false,
+                input_html: {
+                  checked: params[:recently_added] == '1',
+                  data: {
+                    map__filter_target: 'input'
+                  }
+                },
+                label: recently_added_label_html %>
+
     <%= f.input :order_by_survey,
                 as: :boolean,
                 include_hidden: false,
