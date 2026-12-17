@@ -35,7 +35,8 @@ class Merchant < ApplicationRecord
   scope :by_country, ->(country) { where(country: country) }
   scope :by_continent, ->(continent) { where(continent_code: continent) }
   scope :bitcoin_onchain, -> { where(bitcoin: true) }
-  scope :bitcoin, -> { bitcoin_onchain.or(where(lightning: true)).or(where(contact_less: true)) }
+  scope :lightning, -> { where(lightning: true).or(where(contact_less: true)) }
+  scope :bitcoin, -> { bitcoin_onchain.or(Merchant.lightning) }
   scope :monero, -> { where(monero: true) }
   scope :june, -> { where(june: true) }
   scope :bitcoin_only, -> { where(monero: false, june: false) }

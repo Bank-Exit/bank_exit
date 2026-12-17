@@ -21,7 +21,9 @@ class FilterMerchantsTest < ActiveSupport::TestCase
     [[], true, %i[onchain june]],
     [[], false, %i[onchain lightning contactless june]],
     [['bitcoin'], true, %i[onchain]],
-    [['bitcoin'], false, %i[onchain lightning contactless]]
+    [['bitcoin'], false, %i[onchain lightning contactless]],
+    [['lightning'], false, %i[onchain lightning contactless]],
+    [['lightning'], true, %i[onchain]]
   ].each do |coins, onchain_only, kinds|
     test "should list the #{kinds.to_sentence} merchants for #{coins} with onchain only at #{onchain_only}" do
       merchants = {

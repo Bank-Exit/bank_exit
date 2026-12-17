@@ -1,7 +1,7 @@
 class FilterMerchants < ApplicationService
   # Coins whose name matches a `Merchant` scope. Bitcoin is handled
   # separately as it depends on the `onchain_only` option.
-  COIN_SCOPES = %w[monero june silver gold].freeze
+  COIN_SCOPES = %w[lightning monero june silver gold].freeze
   private_constant :COIN_SCOPES
 
   attr_reader :initial_scope, :query, :category,
