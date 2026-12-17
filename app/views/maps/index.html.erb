@@ -1,5 +1,14 @@
 <%= exempt_page_from_turbo_cache %>
 
+<% content_for :head do %>
+  <%= auto_discovery_link_tag :atom,
+                              export_merchants_url(
+                                format: :atom,
+                                **merchants_feed_params
+                              ),
+                              title: t("maps.export_merchants.title") %>
+<% end %>
+
 <%= render "maps/merchants_filters", pagy: @pagy,
                                        merchant_sync: @merchant_sync,
                                        coins_count: @map_statistics[:coins] %>

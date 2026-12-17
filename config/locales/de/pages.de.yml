@@ -232,6 +232,7 @@ de:
 
     export_merchants:
       description: Verkaufsstellen, die Kryptowährungen akzeptieren (Bank-Exit-Export)
+      title: Neue Händler
 
     merchants:
       suggest: Vorschlagen
@@ -280,6 +281,7 @@ de:
       help_embed: Einbettungsdokumentation
 
       import_gpx_to_comaps: In CoMaps importieren
+      subscribe_to_merchants: "Händler abonnieren"
 
       refresh_confirm_html: Bist du sicher, dass du die Händlerdaten aktualisieren möchtest?<br /> Bitte habe etwas Geduld, das kann einige Minuten dauern.
       view_in_admin: Im Adminbereich ansehen

@@ -233,6 +233,7 @@ fr:
 
     export_merchants:
       description: Points de vente acceptant les cryptomonnaies (export Sortie de Banque)
+      title: Nouveaux commerçants
 
     merchants:
       suggest: Proposer
@@ -281,6 +282,7 @@ fr:
       help_embed: Documentation d'intégration
 
       import_gpx_to_comaps: Importer dans CoMaps
+      subscribe_to_merchants: "S'abonner aux commerçants"
 
       refresh_confirm_html: Voulez-vous rafraîchir la liste des commerçants ? <br /> Soyez patient, cela peut prendre quelques minutes.
       view_in_admin: Voir dans l'admin

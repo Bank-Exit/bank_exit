@@ -91,6 +91,16 @@
   <% end %>
 
   <li>
+    <%= link_to export_merchants_path(format: :atom, **merchants_feed_params),
+          type: "application/atom+xml",
+          target: :_blank,
+          id: "merchants_feed" do %>
+      <%= lucide_icon "rss", class: "size-5" %>
+      <%= t(".subscribe_to_merchants") %>
+    <% end %>
+  </li>
+
+  <li>
     <%= link_to tutorial_path("import-merchants-in-comaps") do %>
       <%= lucide_icon "smartphone", class: "size-5" %>
       <%= t(".import_gpx_to_comaps") %>

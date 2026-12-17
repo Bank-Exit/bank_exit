@@ -232,6 +232,7 @@ it:
 
     export_merchants:
       description: Punti vendita che accettano criptovalute (esportazione Bank-Exit)
+      title: Nuovi commercianti
 
     merchants:
       suggest: Suggerisci
@@ -280,6 +281,7 @@ it:
       help_embed: Documentazione per l’embed
 
       import_gpx_to_comaps: Importa in CoMaps
+      subscribe_to_merchants: "Iscriviti ai commercianti"
 
       refresh_confirm_html: Sei sicuro di voler aggiornare i commercianti? <br /> Attendi qualche minuto, potrebbe richiedere tempo.
       view_in_admin: Vedi nell'admin

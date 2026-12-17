@@ -4,6 +4,11 @@ module MapsHelper
     'https://cdn.jsdelivr.net/npm/leaflet.markercluster@2.0.0-beta.1/dist/MarkerCluster.Default.css'
   ].freeze
 
+  # Filters which change the merchants of the Atom feed. The other params
+  # (page, display, sort, open now...) would only add noise to its URL.
+  MERCHANTS_FEED_TEXT_FILTERS = %w[search category country continent].freeze
+  MERCHANTS_FEED_FLAG_FILTERS = %w[onchain_only delivery no_kyc].freeze
+
   # Before the application styles, which override them in `plugins/leaflet.css`.
   def map_stylesheet_tags
     stylesheet_link_tag(*LEAFLET_STYLESHEETS)
@@ -28,6 +33,20 @@ module MapsHelper
 
   def embed_map_attribution_html
     link_to map_attribution_html, root_url, title: I18n.t('seo.default.title')
+  end
+
+  # Filters of the map given to the Atom feed of its merchants, without the
+  # blank ones nor `all` (kept for old URLs), which do not filter.
+  #
+  # @return [Hash{String => String, Array<String>}]
+  def merchants_feed_params
+    texts = params.slice(*MERCHANTS_FEED_TEXT_FILTERS).to_unsafe_h
+    texts = texts.reject { |_name, value| value.blank? || value == 'all' }
+
+    flags = MERCHANTS_FEED_FLAG_FILTERS.select { params[it] == '1' }
+    flags << 'include_atms' if params[:include_atms] == '1' || include_atms?
+
+    { **texts, 'coins' => selected_map_coins.presence, **flags.index_with('1') }.compact
   end
 
   def merchants_as_table?

@@ -13,9 +13,13 @@ class MapsController < PublicController
     *Merchant::SOCIAL_NETWORKS.map { :"contact_#{it}" }
   ].freeze
 
-  # The GPX export is heavy to generate when not cached yet.
+  # Latest added merchants listed in the Atom feed.
+  FEED_SIZE = 50
+
+  # The GPX export is heavy to generate when not cached yet. The Atom feed,
+  # light, is polled by the feed readers.
   rate_limit to: 10, within: 10.minutes, only: :export_merchants,
-             by: -> { hashed_ip }, name: 'export_merchants'
+             by: -> { hashed_ip }, name: 'export_merchants', if: -> { request.format.gpx? }
 
   before_action :set_zoom, :set_latitude, :set_longitude
   before_action :redirect_to_localized_map, if: :unlocalized_map?, only: :index
@@ -95,13 +99,19 @@ class MapsController < PublicController
   # @route GET /en/map/merchants {locale: "en"} (export_merchants_en)
   # @route GET /map/merchants
   def export_merchants
-    filename = helpers.merchant_metadata_filename(
-      coins, category, continent, country, query
-    )
-
     respond_to do |format|
       format.gpx do
+        filename = helpers.merchant_metadata_filename(
+          coins, category, continent, country, query
+        )
+
         send_data merchants_gpx, filename: "#{filename}.gpx", type: :gpx
+      end
+
+      format.atom do
+        latest_merchants = filtered_merchants.reorder(created_at: :desc).limit(FEED_SIZE)
+
+        @merchants = MerchantDecorator.wrap(latest_merchants)
       end
     end
   end

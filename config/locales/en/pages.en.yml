@@ -232,6 +232,7 @@ en:
 
     export_merchants:
       description: Points of sale accepting cryptocurrencies (Bank-Exit export)
+      title: New merchants
 
     merchants:
       suggest: Suggest
@@ -280,6 +281,7 @@ en:
       help_embed: Embed documentation
 
       import_gpx_to_comaps: Import in CoMaps
+      subscribe_to_merchants: "Subscribe to the merchants"
 
       refresh_confirm_html: Are you sure you want to refresh merchants ? <br /> Please be patient, it could take several minutes.
       view_in_admin: View in admin
