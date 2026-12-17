@@ -77,7 +77,7 @@ module Merchants
         return
       end
 
-      url = @merchant.public_send(:"#{navigation_app}_itinerary_url", start)
+      url = NavigationApp.itinerary_url(navigation_app, start, [@merchant.latitude, @merchant.longitude])
       redirect_to url, allow_other_host: true
     end
 

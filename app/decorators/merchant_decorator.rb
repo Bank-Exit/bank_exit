@@ -110,41 +110,6 @@ class MerchantDecorator < ProfessionalDecorator
     "geo:#{coordinates}?q=#{coordinates}(#{ERB::Util.url_encode(name)})"
   end
 
-  # @param start [Array<Float>] latitude and longitude of the start
-  # @return [String]
-  def google_maps_itinerary_url(start)
-    query = {
-      api: 1,
-      origin: start.join(','),
-      destination: "#{latitude},#{longitude}",
-      travelmode: 'driving'
-    }.to_query
-
-    "https://www.google.com/maps/dir/?#{query}"
-  end
-
-  # @param start [Array<Float>] latitude and longitude of the start
-  # @return [String]
-  def osmand_itinerary_url(start)
-    query = {
-      start: start.join(','),
-      finish: "#{latitude},#{longitude}",
-      profile: 'car'
-    }.to_query
-
-    "https://osmand.net/map/?#{query}"
-  end
-
-  # Mappy does not document this URL: it was checked on fr.mappy.com, which
-  # geocodes both coordinates and computes the route by car. Without start, it
-  # shows its home page.
-  #
-  # @param start [Array<Float>] latitude and longitude of the start
-  # @return [String]
-  def mappy_itinerary_url(start)
-    "https://fr.mappy.com/itineraire#/recherche/#{start.join(',')}/#{latitude},#{longitude}"
-  end
-
   def ticker_coins
     coins.filter_map { TICKERS[it.to_sym] }.uniq
   end
