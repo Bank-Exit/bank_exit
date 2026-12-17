@@ -37,9 +37,46 @@ class SearchesTest < ActionDispatch::IntegrationTest
     assert_empty css_select('[data-research-target="summary"]')
   end
 
+  test 'should filter the merchants by coins and country' do
+    FactoryBot.create(:merchant, :monero, name: 'Berlin XMR', country: 'DE')
+    FactoryBot.create(:merchant, :bitcoin, name: 'Berlin BTC', country: 'DE')
+    FactoryBot.create(:merchant, :june, name: 'Berlin June', country: 'DE')
+    FactoryBot.create(:merchant, :monero, name: 'Paris XMR')
+
+    get '/en/search', params: { query: 'coins:xmr,btc country:de' }
+
+    assert_response :ok
+    assert_equal '2 results', results_summary
+    assert_contains_exactly ['Berlin XMR', 'Berlin BTC'], merchant_names
+  end
+
+  test 'should list no merchant without a known coin' do
+    FactoryBot.create(:merchant, :monero)
+
+    get '/en/search', params: { query: 'coins:doge' }
+
+    assert_response :ok
+    assert_equal 'No results', results_summary
+  end
+
+  test 'should search the text among the filtered merchants' do
+    FactoryBot.create(:merchant, name: 'Monero Berlin', country: 'DE')
+    FactoryBot.create(:merchant, name: 'Bakery Berlin', country: 'DE')
+
+    get '/en/search', params: { query: 'Monero country:DE' }
+
+    assert_response :ok
+    assert_equal ['Monero Berlin'], merchant_names
+  end
+
   private
 
   def results_summary
     css_select('[data-research-target="summary"]').sole.text.squish
+  end
+
+  def merchant_names
+    # The category badge is also in semibold.
+    css_select('a[href^="/en/merchants/"] .font-semibold.text-md').map { it.text.squish }
   end
 end

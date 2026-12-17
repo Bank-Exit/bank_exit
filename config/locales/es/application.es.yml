@@ -35,6 +35,7 @@ es:
     search:
       to_navigate: para navegar,
       to_close_modal: para cerrar
+      filters_hint: "Filtrar los comercios:"
 
     theme_switcher:
       title: Tema

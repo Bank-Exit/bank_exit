@@ -66,6 +66,26 @@
     <footer class="mb-2 text-xs space-y-2">
       <hr class="border-base-content/20">
 
+      <%# Styled like the filters highlighted in the field. %>
+      <p class="flex flex-wrap items-center justify-center gap-1.5 px-2">
+        <span class="inline-flex items-center gap-1 text-base-content/70">
+          <%= lucide_icon 'funnel', class: 'w-3.5 h-3.5' %>
+          <%= t('.filters_hint') %>
+        </span>
+
+        <% filter_examples = {
+          coins: 'xmr,btc',
+          country: 'FR',
+          continent: 'EU',
+          category: t('categories.bakery').parameterize
+        } %>
+        <% filter_examples.each do |key, example| %>
+          <code class="badge badge-sm badge-soft badge-primary gap-0 font-mono">
+            <span class="font-bold"><%= key %>:</span><%= example %>
+          </code>
+        <% end %>
+      </p>
+
       <p
         class="
           shortcut-hint-group hide-on-touch max-sm:hidden md:flex items-center justify-end gap-2

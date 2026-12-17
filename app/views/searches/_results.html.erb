@@ -1,4 +1,4 @@
-<%# locals: (merchants:, directories:, projects:, tutorials:, blogs:, pagy:, query: nil) %>
+<%# locals: (merchants:, directories:, projects:, tutorials:, blogs:, pagy:, query: nil, searched: false) %>
 
 <%#
   The rows touch each other: the focus ring is drawn inside, like the search
@@ -7,7 +7,7 @@
 %>
 <% list_item_class = "list-row outline-primary hover:bg-base-200 hover:text-base-content focus-visible:bg-base-200 focus-visible:-outline-offset-2" %>
 
-<% if query.present? %>
+<% if searched %>
   <%# Only the merchants are paginated: the others are `nil` after page 1. %>
   <% others = [projects, tutorials, blogs, directories].compact %>
   <% results_count = others.sum(&:size) + pagy.count %>
