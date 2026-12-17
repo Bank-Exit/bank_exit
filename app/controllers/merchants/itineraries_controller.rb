@@ -1,5 +1,8 @@
 module Merchants
   class ItinerariesController < PublicController
+    # Identifier => name of the navigation apps, which compute the route themselves.
+    NAVIGATION_APPS = { 'osmand' => 'OsmAnd', 'mappy' => 'Mappy', 'google_maps' => 'Google Maps' }.freeze
+
     # Each itinerary queries Nominatim for the start address, then OSRM.
     rate_limit to: 10, within: 1.minute, only: :create, by: -> { hashed_ip }
 
@@ -21,23 +24,13 @@ module Merchants
     # @route POST /merchants/:merchant_id/itinerary
     def create
       start = start_coordinates
+      return redirect_to_navigation_app(start) if navigation_app
 
       @no_results = start.nil?
       return if @no_results
 
       @my_lat, @my_lon = start
-
-      @routing = OSRMRouterAPI.new.calculate_itinerary(
-        @my_lat, @my_lon, @merchant.latitude, @merchant.longitude,
-        detailed_steps: detailed_steps?
-      )
-
-      if @routing.success?
-        @route = @routing['routes'].first
-        @start_address = @routing['waypoints'].first['name']
-      else
-        @no_results = true
-      end
+      compute_routing
     end
 
     private
@@ -61,6 +54,36 @@ module Merchants
       longitude = Float(params.dig(:itinerary, :longitude), exception: false)
 
       [latitude, longitude] if latitude && longitude
+    end
+
+    def compute_routing
+      @routing = OSRMRouterAPI.new.calculate_itinerary(
+        @my_lat, @my_lon, @merchant.latitude, @merchant.longitude,
+        detailed_steps: detailed_steps?
+      )
+
+      if @routing.success?
+        @route = @routing['routes'].first
+        @start_address = @routing['waypoints'].first['name']
+      else
+        @no_results = true
+      end
+    end
+
+    # @param start [Array<Float>, nil] latitude and longitude of the start
+    def redirect_to_navigation_app(start)
+      if start.nil?
+        redirect_to new_merchant_itinerary_path(@merchant), alert: t('merchants.itineraries.details.no_results')
+        return
+      end
+
+      url = @merchant.public_send(:"#{navigation_app}_itinerary_url", start)
+      redirect_to url, allow_other_host: true
+    end
+
+    # @return [String, nil] a key of {NAVIGATION_APPS}, or `nil` for the itinerary of the site
+    def navigation_app
+      params.dig(:itinerary, :app).presence_in(NAVIGATION_APPS.keys)
     end
 
     def use_my_position?

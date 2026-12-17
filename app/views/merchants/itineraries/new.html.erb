@@ -27,18 +27,12 @@
                               action: 'turbo:submit-start->address#disableInputs turbo:submit-end->address#enableInputs'
                             }
                           } do |f| %>
-        <details
-          class="
-            collapse collapse-arrow bg-base-200 border
-            border-base-content/20
-          "
-          open
-        >
-          <summary class="collapse-title font-semibold text-primary">
+        <fieldset class="fieldset bg-base-200 border border-base-content/20 rounded-box p-4">
+          <legend class="fieldset-legend text-primary text-base">
             <%= t('.start_address') %>
-          </summary>
+          </legend>
 
-          <div class="collapse-content space-y-3">
+          <div class="space-y-3">
             <%= f.input :my_address,
                         required: false,
                         label_html: { class: 'mb-2' },
@@ -77,7 +71,51 @@
               role="status"
               data-address-target="positionStatus"
             ></p>
+          </div>
+        </fieldset>
 
+        <%= lucide_icon 'move-left',
+                        class: 'mx-auto w-12 h-12 -rotate-90 bg-primary text-primary-content rounded-full p-1' %>
+
+        <fieldset class="fieldset bg-base-200 border border-base-content/20 rounded-box p-4">
+          <legend class="fieldset-legend text-primary text-base">
+            <%= t('.end_address') %>
+          </legend>
+
+          <div class="flex items-center gap-2">
+            <%= render 'application/logo_or_initials', model: @merchant %>
+
+            <div>
+              <p class="font-bold">
+                <%= @merchant.name %>
+              </p>
+
+              <% if @merchant.full_address.present? %>
+                <p><%= @merchant.full_address %></p>
+                <p class="mt-1">
+                  <%= merchant_category_badge(@merchant) %>
+                </p>
+              <% end %>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="tabs tabs-box">
+          <input
+            class="tab"
+            name="itinerary_tab"
+            type="radio"
+            aria-label="<%= t('.on_the_site') %>"
+            data-address-target="localTab"
+            checked
+          >
+
+          <div
+            class="
+              tab-content bg-base-100 border-base-300 rounded-box p-4
+              space-y-3
+            "
+          >
             <%= f.input :detailed_steps,
                         as: :boolean,
                         input_html: {
@@ -86,52 +124,50 @@
                             action: 'change->address#rememberDetailedStepsChoice'
                           }
                         } %>
+
+            <%= f.button :submit,
+                         t('search'),
+                         class: 'btn-success w-full',
+                         data: {
+                           address_target: :submit,
+                           turbo_submits_with: '...'
+                         } %>
+
+            <div id="map_details" class="space-y-3"></div>
           </div>
-        </details>
 
-        <%= lucide_icon 'move-left',
-                        class: 'mx-auto w-12 h-12 -rotate-90 bg-primary text-primary-content rounded-full p-1' %>
+          <input
+            class="tab"
+            name="itinerary_tab"
+            type="radio"
+            aria-label="<%= t('.navigation_apps') %>"
+          >
 
-        <details
-          class="
-            collapse collapse-arrow bg-base-200 border
-            border-base-content/20
-          "
-          open
-        >
-          <summary class="collapse-title">
-            <p class="mb-2 font-semibold text-primary">
-              <%= t('.end_address') %>
-            </p>
+          <div
+            class="
+              tab-content bg-base-100 border-base-300 rounded-box p-4
+              space-y-3
+            "
+          >
+            <p><%= t('.navigation_apps_hint') %></p>
 
-            <div class="flex items-center gap-2">
-              <%= render 'application/logo_or_initials', model: @merchant %>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <%= link_to @merchant.geo_uri, class: 'btn btn-primary' do %>
+                <%= lucide_icon 'navigation' %>
+                <%= t('.open_in_my_gps') %>
+              <% end %>
 
-              <div>
-                <p class="font-bold">
-                  <%= @merchant.name %>
-                </p>
-
-                <% if @merchant.full_address.present? %>
-                  <p><%= @merchant.full_address %></p>
-                  <p class="badge badge-secondary">
-                    <%= @merchant.friendly_category %>
-                  </p>
-                <% end %>
-              </div>
+              <% Merchants::ItinerariesController::NAVIGATION_APPS.each do |app, app_name| %>
+                <%= button_tag t('.open_in', app: app_name),
+                               name: 'itinerary[app]',
+                               value: app,
+                               class: 'btn btn-primary',
+                               formtarget: :_blank,
+                               data: { turbo: false, address_target: :submit } %>
+              <% end %>
             </div>
-          </summary>
-
-          <div id="map_details" class="collapse-content space-y-3"></div>
-        </details>
-
-        <%= f.button :submit,
-                     t('search'),
-                     class: 'btn-success',
-                     data: {
-                       address_target: :submit,
-                       turbo_submits_with: '...'
-                     } %>
+          </div>
+        </div>
       <% end %>
     </article>
   </div>

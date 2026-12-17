@@ -15,8 +15,15 @@
         @apply underline decoration-dotted;
     }
 
-    /* External link icon (Lucide "square-arrow-out-up-right") */
-    a[target="_blank"]:not(.no-blank-icon, .anchor, .card):not(:has(img)) {
+    /*
+     * External link icon (Lucide "square-arrow-out-up-right"), also on the
+     * buttons which submit their form to a new tab.
+     */
+    :is(a[target="_blank"], button[formtarget="_blank"]):not(
+            .no-blank-icon,
+            .anchor,
+            .card
+        ):not(:has(img)) {
         &:after {
             content: " ";
             display: inline-block;

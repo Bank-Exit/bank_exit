@@ -33,6 +33,12 @@ module Merchants
       assert_not_requested :get, %r{/route/v1/driving/}
     end
 
+    test 'should redirect to a navigation app from the position of the browser' do
+      post_navigation_app(use_my_position: '1', latitude: '48.8566', longitude: '2.3522', app: 'mappy')
+
+      assert_match %r{/recherche/48\.8566,2\.3522/}, response.location
+    end
+
     test 'should detail the steps of the itinerary' do
       steps = [
         { maneuver: { type: 'turn', modifier: 'left' }, name: 'Main Street', distance: 1200 },
@@ -50,6 +56,44 @@ module Merchants
       assert_select 'tr[data-controller="routings"]', count: 2
       assert_select 'tr td', text: 'Turn left onto Main Street'
       assert_includes response.body, 'Rue de Paris'
+    end
+
+    test 'should offer the itinerary of the site and of each navigation app' do
+      get "/en/merchants/#{@merchant.identifier}/itinerary/new"
+
+      assert_select 'input.tab', count: 2
+      ItinerariesController::NAVIGATION_APPS.each_key do |app|
+        assert_select %(button[name="itinerary[app]"][value="#{app}"][formtarget="_blank"])
+      end
+      assert_select 'a.btn[href^="geo:"]'
+    end
+
+    {
+      'osmand' => 'https://osmand.net/map/?',
+      'mappy' => 'https://fr.mappy.com/itineraire#/recherche/48.8566,2.3522/',
+      'google_maps' => 'https://www.google.com/maps/dir/?'
+    }.each do |app, url|
+      test "should redirect to the itinerary of #{app} from the start address" do
+        post_navigation_app(my_address: 'Paris', app: app)
+
+        assert_response :redirect
+        assert_match(/\A#{Regexp.escape(url)}/, response.location)
+      end
+    end
+
+    test 'should not redirect to a navigation app without a start' do
+      post_navigation_app(my_address: 'Atlantis', app: 'mappy')
+
+      assert_redirected_to "/en/merchants/#{@merchant.to_param}/itinerary/new"
+      assert_equal I18n.t('merchants.itineraries.details.no_results', locale: :en), flash[:alert]
+    end
+
+    test 'should compute the itinerary of the site for an unknown navigation app' do
+      stub_osrm_success
+
+      post_itinerary(my_address: 'Paris', app: 'waze')
+
+      assert_response :ok
     end
 
     test 'should display the routing in debug mode' do
@@ -90,6 +134,11 @@ module Merchants
 
     def post_itinerary(itinerary)
       post "/en/merchants/#{@merchant.identifier}/itinerary", params: { itinerary: itinerary }, as: :turbo_stream
+    end
+
+    # The buttons of the navigation apps submit the form without Turbo.
+    def post_navigation_app(itinerary)
+      post "/en/merchants/#{@merchant.identifier}/itinerary", params: { itinerary: itinerary }
     end
   end
 end

@@ -11,6 +11,7 @@ export default class extends AutocompleteController {
     "longitude",
     "detailedSteps",
     "submit",
+    "localTab",
   ];
   static values = { positionStrings: Object };
 
@@ -27,7 +28,10 @@ export default class extends AutocompleteController {
   select() {
     sessionStorage.setItem("myLocation", this.inputTarget.value);
 
-    this.element.requestSubmit();
+    // The navigation apps leave the site: they open on a click only.
+    if (this.localTabTarget.checked) {
+      this.element.requestSubmit();
+    }
   }
 
   restorePreferences() {

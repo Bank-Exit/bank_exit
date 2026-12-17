@@ -338,6 +338,11 @@ it:
         back_to_merchant: Torna al commerciante
         start_address: Indirizzo di partenza
         end_address: Indirizzo di arrivo
+        open_in_my_gps: Apri nel mio navigatore
+        on_the_site: Sul sito
+        navigation_apps: "App esterne"
+        navigation_apps_hint: "L'app calcola il percorso dalla tua partenza e ti guida."
+        open_in: "Apri in %{app}"
         locating: "Localizzazione in corso…"
         locate_error: "Non è stato possibile ottenere la tua posizione: inserisci il tuo indirizzo."
 

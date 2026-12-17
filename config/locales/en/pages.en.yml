@@ -338,6 +338,11 @@ en:
         back_to_merchant: Back to merchant
         start_address: Departure address
         end_address: Arrival address
+        open_in_my_gps: Open in my GPS
+        on_the_site: On the site
+        navigation_apps: "External apps"
+        navigation_apps_hint: "The app computes the route from your start and guides you."
+        open_in: "Open in %{app}"
         locating: "Locating…"
         locate_error: "Your location could not be found: enter your address."
 

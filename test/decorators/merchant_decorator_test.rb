@@ -150,6 +150,32 @@ class MerchantDecoratorTest < ActiveSupport::TestCase
     assert_includes merchant.all_links, 'https://njump.to/npub1foobar'
   end
 
+  test 'should pin the merchant with its name in the geo URI' do
+    merchant = decorate(name: 'Café & Co', latitude: 1.1, longitude: 2.2)
+
+    assert_equal 'geo:1.1,2.2?q=1.1,2.2(Caf%C3%A9%20%26%20Co)', merchant.geo_uri
+  end
+
+  test 'should drive from the start to the merchant in Google Maps' do
+    merchant = decorate(latitude: 1.1, longitude: 2.2)
+
+    assert_equal 'https://www.google.com/maps/dir/?api=1&destination=1.1%2C2.2&origin=3.3%2C4.4&travelmode=driving',
+                 merchant.google_maps_itinerary_url([3.3, 4.4])
+  end
+
+  test 'should drive from the start to the merchant in OsmAnd' do
+    merchant = decorate(latitude: 1.1, longitude: 2.2)
+
+    assert_equal 'https://osmand.net/map/?finish=1.1%2C2.2&profile=car&start=3.3%2C4.4',
+                 merchant.osmand_itinerary_url([3.3, 4.4])
+  end
+
+  test 'should drive from the start to the merchant in Mappy' do
+    merchant = decorate(latitude: 1.1, longitude: 2.2)
+
+    assert_equal 'https://fr.mappy.com/itineraire#/recherche/3.3,4.4/1.1,2.2', merchant.mappy_itinerary_url([3.3, 4.4])
+  end
+
   private
 
   def decorate(**)
