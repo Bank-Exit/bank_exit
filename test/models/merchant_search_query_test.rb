@@ -5,13 +5,35 @@ class MerchantSearchQueryTest < ActiveSupport::TestCase
     query = MerchantSearchQuery.new('organic coins:xmr,btc bakery country:fr')
 
     assert_equal 'organic bakery', query.text
-    assert_equal({ coins: %w[monero bitcoin], country: 'FR' }, query.filters)
+    assert_equal({ coins: %w[monero bitcoin], country: ['FR'] }, query.filters)
   end
 
   test 'should parse the continent and the category filters' do
     query = MerchantSearchQuery.new('continent:eu category:Bakery')
 
-    assert_equal({ continent: 'EU', category: ['bakery'] }, query.filters)
+    assert_equal({ continent: ['EU'], category: ['bakery'] }, query.filters)
+  end
+
+  {
+    'fr' => %w[FR], 'Allemagne' => %w[DE], 'royaume-uni' => %w[GB], 'allem' => %w[DE],
+    'fr,belgique' => %w[FR BE], 'xk' => %w[XK], 'zz' => %w[ZZ]
+  }.each do |value, codes|
+    test "should read the #{value} country as #{codes.to_sentence} in French" do
+      I18n.with_locale(:fr) do
+        assert_equal codes, MerchantSearchQuery.new("country:#{value}").filters[:country]
+      end
+    end
+  end
+
+  {
+    'eu' => %w[EU], 'Océanie' => %w[OC], 'amerique-du-sud' => %w[SA],
+    'amerique' => %w[NA SA], 'xx' => %w[XX]
+  }.each do |value, codes|
+    test "should read the #{value} continent as #{codes.to_sentence} in French" do
+      I18n.with_locale(:fr) do
+        assert_equal codes, MerchantSearchQuery.new("continent:#{value}").filters[:continent]
+      end
+    end
   end
 
   {
@@ -47,7 +69,7 @@ class MerchantSearchQueryTest < ActiveSupport::TestCase
   end
 
   test 'should keep the last value of a filter given twice' do
-    assert_equal({ country: 'DE' }, MerchantSearchQuery.new('country:FR country:DE').filters)
+    assert_equal({ country: ['DE'] }, MerchantSearchQuery.new('country:FR country:DE').filters)
   end
 
   test 'should keep the unknown filters in the text' do

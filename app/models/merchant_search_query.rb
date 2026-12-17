@@ -1,12 +1,12 @@
 # Text of the header search, split into a free text and the merchants
-# filters written as `key:value` words. The coins, by name or ticker, and
-# the categories, by key or translated label, take several values
-# separated by commas.
+# filters written as `key:value` words. Each filter takes several values
+# separated by commas: the coins by name or ticker, the countries, the
+# continents and the categories by code or translated name.
 #
-# @example
-#   query = MerchantSearchQuery.new('bakery coins:xmr,btc country:fr')
-#   query.text    #=> "bakery"
-#   query.filters #=> { coins: ["monero", "bitcoin"], country: "FR" }
+# @example In French
+#   query = MerchantSearchQuery.new('bio coins:xmr,btc country:allemagne,fr')
+#   query.text    #=> "bio"
+#   query.filters #=> { coins: ["monero", "bitcoin"], country: ["DE", "FR"] }
 class MerchantSearchQuery
   # Also highlighted in the search field by the `research` controller.
   FILTER_KEYS = %w[coins country continent category].freeze
@@ -65,55 +65,79 @@ class MerchantSearchQuery
     end
   end
 
+  # An unknown value is kept as a key: it then lists no merchant, unless
+  # it is a category of the merchants without translation.
   def cast(key, value)
+    values = value.split(',')
+
     case key
     when :coins
-      coins = value.downcase.split(',')
-      coins.filter_map { COINS[it] }.uniq
+      values.filter_map { COINS[it.downcase] }.uniq
     when :category
-      categories = value.split(',')
-      categories.flat_map { category_keys(it) }.uniq
-    when :country, :continent
-      value.upcase
+      values.flat_map { translated_keys(it, category_names) || [it.downcase] }.uniq
+    when :country
+      values.flat_map { translated_keys(it, country_names) || [it.upcase] }.uniq
+    when :continent
+      values.flat_map { translated_keys(it, continent_names) || [it.upcase] }.uniq
     end
   end
 
-  # Keys of the categories named by a key or a label of the current locale,
+  # Keys named by the value, as a key or a label of the current locale,
   # whatever the case and the accents: the exact ones, else the ones
-  # starting with the value. An unknown value is kept as a key, as some
-  # categories of the merchants have no translation.
+  # starting with the value.
   #
   # @example In French
-  #   category_keys('Sage-femme') #=> ["midwife"]
-  #   category_keys('boulang')    #=> ["bakery"]
+  #   translated_keys('Sage-femme', category_names) #=> ["midwife"]
+  #   translated_keys('allem', country_names)       #=> ["DE"]
   #
-  # @return [Array<String>]
-  def category_keys(value)
-    name = normalize_category(value)
-    return [value.downcase] if name.empty?
+  # @param names [Hash{String => Array<String>}] see {names_by_key}
+  # @return [Array<String>, nil] nil when no key matches
+  def translated_keys(value, names)
+    name = normalize_name(value)
+    return if name.empty?
 
-    exact_keys = category_names.filter_map { |key, names| key if names.include?(name) }
+    exact_keys = names.filter_map { |key, key_names| key if key_names.include?(name) }
     return exact_keys if exact_keys.any?
 
-    prefixed_keys = category_names.filter_map do |key, names|
-      key if names.any? { it.start_with?(name) }
+    prefixed_keys = names.filter_map do |key, key_names|
+      key if key_names.any? { it.start_with?(name) }
     end
 
-    prefixed_keys.presence || [value.downcase]
+    prefixed_keys.presence
   end
 
-  # @return [Hash{String => Array<String>}] normalized key and label of
-  #   each category key
   def category_names
-    @category_names ||= I18n.t('categories').to_h do |key, label|
-      [key.to_s, [normalize_category(key.to_s), normalize_category(label)]]
+    @category_names ||= names_by_key(I18n.t('categories'))
+  end
+
+  # Country names come from the `countries` gem, as {CountryPresenter#name}.
+  def country_names
+    @country_names ||= names_by_key(ISO3166::Country.translations(I18n.locale))
+  end
+
+  def continent_names
+    @continent_names ||= names_by_key(I18n.t('continents'))
+  end
+
+  # A key without label is still found by itself, e.g. Kosovo, added by
+  # `config/initializers/country_select.rb`, has no label in the
+  # translations of the `countries` gem.
+  #
+  # @param labels [Hash{Symbol, String => String, nil}] label of each key
+  # @return [Hash{String => Array<String>}] normalized key and label of
+  #   each key
+  def names_by_key(labels)
+    labels.to_h do |key, label|
+      names = [key.to_s, label].compact_blank
+
+      [key.to_s, names.map { normalize_name(it) }]
     end
   end
 
   # @example
-  #   normalize_category('Médecin généraliste') #=> "medecin-generaliste"
-  #   normalize_category('mobile_phone')        #=> "mobile-phone"
-  def normalize_category(name)
+  #   normalize_name('Médecin généraliste') #=> "medecin-generaliste"
+  #   normalize_name('mobile_phone')        #=> "mobile-phone"
+  def normalize_name(name)
     name.parameterize.tr('_', '-')
   end
 end
