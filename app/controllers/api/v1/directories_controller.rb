@@ -41,8 +41,8 @@ module API
       private
 
       def directory_params
-        params.permit(
-          :per, :page,
+        @directory_params ||= params.permit(
+          :per,
           :query, :category, :city, :postcode,
           :department, :region, :country,
           :continent, :world,

@@ -39,8 +39,8 @@ module API
       private
 
       def merchant_params
-        params.permit(
-          :per, :page,
+        @merchant_params ||= params.permit(
+          :per,
           :query, :category, :country, :continent,
           :with_atms, :no_kyc, coins: []
         )

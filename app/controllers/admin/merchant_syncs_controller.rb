@@ -112,7 +112,7 @@ module Admin
     private
 
     def merchant_sync_params
-      params.permit(:query)
+      @merchant_sync_params ||= params.permit(:query)
     end
 
     def merchant_sync_update_params

@@ -148,10 +148,10 @@ class MapsController < PublicController
   end
 
   def map_params
-    params.permit(
+    @map_params ||= params.permit(
       :search, :category, :country, :continent,
       :delivery, :no_kyc, :order_by_survey, :open_now, :recently_added,
-      :locale, :page, :zoom, :lat, :lon,
+      :zoom, :lat, :lon,
       :display, :onchain_only, :include_atms, coins: []
     )
   end

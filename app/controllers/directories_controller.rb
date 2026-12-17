@@ -141,12 +141,12 @@ class DirectoriesController < PublicController
   end
 
   def filter_params
-    params.permit([
-                    :around_me, :query, :category, :city, :postcode,
-                    :department, :region, :country,
-                    :continent, :world, :display,
-                    { coins: [] }
-                  ])
+    @filter_params ||= params.permit([
+                                       :around_me, :query, :category, :city, :postcode,
+                                       :department, :region, :country,
+                                       :continent, :world, :display,
+                                       { coins: [] }
+                                     ])
   end
 
   def around_me?

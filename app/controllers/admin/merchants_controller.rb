@@ -114,7 +114,7 @@ module Admin
     private
 
     def merchant_params
-      params.permit(
+      @merchant_params ||= params.permit(
         :query, :category, :country,
         :with_comments, :show_deleted, coins: []
       )
@@ -149,11 +149,11 @@ module Admin
     end
 
     def with_comments?
-      params[:with_comments] == '1'
+      merchant_params[:with_comments] == '1'
     end
 
     def show_deleted?
-      params[:show_deleted] == 'true'
+      merchant_params[:show_deleted] == 'true'
     end
   end
 end
