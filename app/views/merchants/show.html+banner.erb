@@ -111,6 +111,9 @@
     <%= render 'merchants/view_sections/itinerary',
                merchant: @merchant %>
 
+    <%= render 'merchants/view_sections/first_payment',
+               merchant: @merchant %>
+
     <% if allowed_to?(:index?, Comment) %>
       <div>
         <%= turbo_frame_tag :comments_wrapper,

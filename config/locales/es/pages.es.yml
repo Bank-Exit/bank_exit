@@ -335,6 +335,10 @@ es:
       itinerary:
         calculate_my_itinerary: Calcular mi ruta en coche
 
+      first_payment:
+        title: Primer pago
+        intro: "¿Nunca ha pagado en cripto? Estas guías le acompañan paso a paso:"
+
     itineraries:
       new:
         title: Calcular mi ruta

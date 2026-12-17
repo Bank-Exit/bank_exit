@@ -9,6 +9,15 @@ module MerchantsHelper
     hard: %w[triangle-alert text-error-strong]
   }.freeze
 
+  # Guides of the general public for a first payment, in reading order.
+  FIRST_PAYMENT_GUIDES = [
+    { model: Tutorial, identifier: 'crash-course', coins: %w[bitcoin monero] },
+    { model: Tutorial, identifier: 'cakewallet-monero', coins: %w[monero] },
+    { model: Tutorial, identifier: 'monero-nokyc', coins: %w[monero] },
+    { model: Tutorial, identifier: 'bitcoin-nokyc', coins: %w[bitcoin] },
+    { model: Project, identifier: 'cheque', coins: %w[bitcoin monero june] }
+  ].freeze
+
   # Time zones of a grouped select: the ones of the country of the merchant
   # first, then all the other ones.
   #
@@ -69,6 +78,23 @@ module MerchantsHelper
     category_badge(t('merchants.recently_added'), size: :sm, color: color) do |icon_size|
       lucide_icon('sparkles', class: icon_size, 'aria-hidden': true)
     end
+  end
+
+  # Lightning is paid with a Bitcoin wallet.
+  #
+  # @param merchant [MerchantDecorator]
+  # @return [Array<Hash>] the {FIRST_PAYMENT_GUIDES} of the coins accepted by
+  #   the merchant and translated in the current locale, with their `article`
+  def first_payment_guides(merchant)
+    coins = merchant.pretty_coins.map { it.bitcoin_ln? ? 'bitcoin' : it.identifier }
+    guides = FIRST_PAYMENT_GUIDES.select { it[:coins].intersect?(coins) }
+
+    guides_with_article = guides.map do |guide|
+      article = guide[:model].find(guide[:identifier], decorate: true)
+      guide.merge(article: article)
+    end
+
+    guides_with_article.reject { it[:article].missing_content_for_locale? }
   end
 
   def merchant_icon_svg(icon, size: 'size-5', naked: false)

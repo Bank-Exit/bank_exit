@@ -336,6 +336,10 @@ fr:
       itinerary:
         calculate_my_itinerary: Calculer mon itinéraire en voiture
 
+      first_payment:
+        title: Premier paiement
+        intro: "Jamais payé en crypto ? Ces guides vous accompagnent pas à pas :"
+
     itineraries:
       new:
         title: Calculer mon itinéraire

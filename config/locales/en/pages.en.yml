@@ -335,6 +335,10 @@ en:
       itinerary:
         calculate_my_itinerary: Calculate my itinerary by car
 
+      first_payment:
+        title: First payment
+        intro: "Never paid in crypto? These guides walk you through it step by step:"
+
     itineraries:
       new:
         title: Calculate my itinerary

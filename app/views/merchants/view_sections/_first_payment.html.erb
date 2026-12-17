@@ -1,0 +1,29 @@
+<%# locals: (merchant:) %>
+
+<% guides = first_payment_guides(merchant) %>
+
+<% if guides.any? %>
+  <section id="first_payment">
+    <h2 class="mb-2 uppercase font-bold text-primary">
+      <%= t("merchants.show.first_payment.title") %>
+    </h2>
+
+    <div class="alert alert-vertical items-start text-base gap-2">
+      <p><%= t("merchants.show.first_payment.intro") %></p>
+
+      <ul class="list-disc ps-5 space-y-1">
+        <% guides.each do |guide| %>
+          <li>
+            <span class="badge badge-sm badge-soft badge-primary me-1">
+              <%= guide[:model].model_name.human.upcase_first %>
+            </span>
+
+            <%= link_to guide[:article].title,
+                  polymorphic_path(guide[:article]),
+                  class: "link" %>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+  </section>
+<% end %>

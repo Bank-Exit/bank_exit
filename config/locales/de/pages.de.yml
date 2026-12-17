@@ -335,6 +335,10 @@ de:
       itinerary:
         calculate_my_itinerary: Meine Route mit dem Auto berechnen
 
+      first_payment:
+        title: Erste Zahlung
+        intro: "Noch nie mit Krypto bezahlt? Diese Anleitungen führen dich Schritt für Schritt:"
+
     itineraries:
       new:
         title: Route berechnen

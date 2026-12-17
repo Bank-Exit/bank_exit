@@ -106,6 +106,24 @@ class MerchantsTest < ActionDispatch::IntegrationTest
     end
   end
 
+  [[], [:with_banner]].each do |traits|
+    test "should guide the first payment of a merchant #{traits.any? ? 'with' : 'without'} banner" do
+      merchant = FactoryBot.create(:merchant, :monero, *traits)
+
+      get "/en/merchants/#{merchant.identifier}"
+
+      assert_select '#first_payment a[href="/en/tutorials/cakewallet-monero"]'
+    end
+  end
+
+  test 'should not guide the first payment of a merchant without coin' do
+    merchant = FactoryBot.create(:merchant)
+
+    get "/en/merchants/#{merchant.identifier}"
+
+    assert_select '#first_payment', count: 0
+  end
+
   test 'should show the delivery zone and the itinerary of a merchant' do
     merchant = FactoryBot.create(:merchant, :with_latlon, delivery: true, delivery_zone: 'Paris area')
 
