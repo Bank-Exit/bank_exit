@@ -338,6 +338,8 @@ es:
         back_to_merchant: Volver al comerciante
         start_address: Dirección de inicio
         end_address: Dirección de destino
+        locating: "Localizando…"
+        locate_error: "No se ha podido obtener su ubicación: introduzca su dirección."
 
       details:
         no_results: No se pudo encontrar la dirección.

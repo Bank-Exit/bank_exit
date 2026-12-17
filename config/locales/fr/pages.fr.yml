@@ -339,6 +339,8 @@ fr:
         back_to_merchant: Retour au commerçant
         start_address: Adresse de départ
         end_address: Adresse de destination
+        locating: "Localisation en cours…"
+        locate_error: "Votre position n'a pas pu être obtenue : saisissez votre adresse."
 
       details:
         no_results: L'adresse n'a pu été trouvée.

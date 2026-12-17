@@ -53,7 +53,7 @@ fr:
 
       itinerary:
         my_address: Mon adresse
-        use_my_ip: Me géolocaliser par IP
+        use_my_position: Utiliser ma position
         detailed_steps: Afficher le détail des étapes du trajet ?
 
       category:
@@ -190,7 +190,7 @@ fr:
 
       itinerary:
         my_address: Votre localisation n'est pas logguée sur le serveur
-        use_my_ip: La géolocalisation par IP peut être imprécise et ne pas correspondre si vous passez par un VPN
+        use_my_position: Votre navigateur demande l'autorisation de partager votre position
         detailed_steps: Si coché, les étapes permettant de vous rendre à votre point de destination seront affichées
 
       directory:

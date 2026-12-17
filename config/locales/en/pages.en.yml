@@ -338,6 +338,8 @@ en:
         back_to_merchant: Back to merchant
         start_address: Departure address
         end_address: Arrival address
+        locating: "Locating…"
+        locate_error: "Your location could not be found: enter your address."
 
       details:
         no_results: Address couldn't be found.

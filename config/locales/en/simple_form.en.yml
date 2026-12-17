@@ -53,7 +53,7 @@ en:
 
       itinerary:
         my_address: My adress
-        use_my_ip: Geolocate me by IP
+        use_my_position: Use my location
         detailed_steps: Display driving steps details ?
 
       category:
@@ -190,7 +190,7 @@ en:
 
       itinerary:
         my_address: Your location is not logged on the server
-        use_my_ip: IP geolocation can be inaccurate and may not correspond if you use a VPN.
+        use_my_position: Your browser asks for permission to share your location
         detailed_steps: If checked, steps to reach the destination will be displayed.
 
       directory:

@@ -338,6 +338,8 @@ de:
         back_to_merchant: Zurück zum Händler
         start_address: Startadresse
         end_address: Zieladresse
+        locating: "Standort wird ermittelt…"
+        locate_error: "Dein Standort konnte nicht ermittelt werden: gib deine Adresse ein."
 
       details:
         no_results: Adresse konnte nicht gefunden werden.

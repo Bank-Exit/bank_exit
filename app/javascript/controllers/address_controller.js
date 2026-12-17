@@ -1,10 +1,26 @@
 import AutocompleteController from "controllers/autocomplete_controller";
 
+const LOCATE_OPTIONS = { timeout: 10000, maximumAge: 60000 };
+
 export default class extends AutocompleteController {
-  static targets = ["ip", "detailedSteps", "submit"];
+  static targets = [
+    "position",
+    "positionWrapper",
+    "positionStatus",
+    "latitude",
+    "longitude",
+    "detailedSteps",
+    "submit",
+  ];
+  static values = { positionStrings: Object };
 
   connect() {
     super.connect();
+
+    if ("geolocation" in navigator) {
+      this.positionWrapperTarget.hidden = false;
+    }
+
     this.restorePreferences();
   }
 
@@ -21,9 +37,10 @@ export default class extends AutocompleteController {
       this.inputTarget.value = location;
     }
 
-    if (sessionStorage.getItem("myIp") === "true") {
-      this.ipTarget.checked = true;
-      this.disableAddress();
+    // The position is not stored: the browser gives it again.
+    if (sessionStorage.getItem("myPosition") === "true" && !this.positionWrapperTarget.hidden) {
+      this.positionTarget.checked = true;
+      this.#locate();
     }
 
     if (sessionStorage.getItem("detailedSteps") === "true") {
@@ -31,38 +48,75 @@ export default class extends AutocompleteController {
     }
   }
 
-  toggleInputAddress(event) {
-    if (event.target.checked) {
-      this.disableAddress();
+  togglePosition() {
+    if (this.positionTarget.checked) {
+      sessionStorage.setItem("myPosition", "true");
+      this.#locate();
     } else {
-      this.enableAddress();
+      sessionStorage.setItem("myPosition", "false");
+      this.#forgetPosition();
     }
-  }
-
-  disableAddress() {
-    sessionStorage.setItem("myIp", "true");
-    this.inputTarget.disabled = true;
-  }
-
-  enableAddress() {
-    sessionStorage.setItem("myIp", "false");
-    this.inputTarget.disabled = false;
   }
 
   disableInputs() {
     this.inputTarget.disabled = true;
-    this.submitTarget.disabled = true;
+    this.#toggleSubmits(false);
   }
 
   enableInputs() {
-    if (!this.ipTarget.checked) {
+    if (!this.positionTarget.checked) {
       this.inputTarget.disabled = false;
     }
 
-    this.submitTarget.disabled = false;
+    this.#toggleSubmits(true);
   }
 
   rememberDetailedStepsChoice() {
     sessionStorage.setItem("detailedSteps", this.detailedStepsTarget.checked);
+  }
+
+  #locate() {
+    this.inputTarget.disabled = true;
+    this.#toggleSubmits(false);
+    this.positionStatusTarget.textContent = this.positionStringsValue.locating;
+
+    navigator.geolocation.getCurrentPosition(
+      ({ coords }) => this.#rememberPosition(coords),
+      () => this.#failLocating(),
+      LOCATE_OPTIONS,
+    );
+  }
+
+  #rememberPosition({ latitude, longitude }) {
+    // Unchecked while the browser was locating.
+    if (!this.positionTarget.checked) return;
+
+    this.latitudeTarget.value = latitude;
+    this.longitudeTarget.value = longitude;
+    this.positionStatusTarget.textContent = "";
+    this.#toggleSubmits(true);
+  }
+
+  #failLocating() {
+    if (!this.positionTarget.checked) return;
+
+    this.positionTarget.checked = false;
+    sessionStorage.setItem("myPosition", "false");
+    this.#forgetPosition();
+    this.positionStatusTarget.textContent = this.positionStringsValue.error;
+  }
+
+  #forgetPosition() {
+    this.latitudeTarget.value = "";
+    this.longitudeTarget.value = "";
+    this.positionStatusTarget.textContent = "";
+    this.inputTarget.disabled = false;
+    this.#toggleSubmits(true);
+  }
+
+  #toggleSubmits(enabled) {
+    this.submitTargets.forEach((submit) => {
+      submit.disabled = !enabled;
+    });
   }
 }

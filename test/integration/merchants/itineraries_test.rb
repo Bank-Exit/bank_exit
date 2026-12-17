@@ -13,7 +13,7 @@ module Merchants
     end
 
     {
-      'from the IP location' => { use_my_ip: '1' },
+      'from the position of the browser' => { use_my_position: '1', latitude: '48.8566', longitude: '2.3522' },
       'from an address' => { my_address: 'Paris' }
     }.each do |description, itinerary|
       test "should compute the itinerary #{description}" do
@@ -22,7 +22,15 @@ module Merchants
         post_itinerary(itinerary)
 
         assert_response :ok
+        assert_requested :get, %r{/route/v1/driving/2\.3522,48\.8566;}
       end
+    end
+
+    test 'should not compute the itinerary without the position of the browser' do
+      post_itinerary(use_my_position: '1', my_address: 'Paris')
+
+      assert_select '.alert-warning', text: I18n.t('merchants.itineraries.details.no_results', locale: :en)
+      assert_not_requested :get, %r{/route/v1/driving/}
     end
 
     test 'should detail the steps of the itinerary' do
@@ -56,7 +64,7 @@ module Merchants
     test 'should display the itinerary error' do
       stub_osrm_failure
 
-      post_itinerary(use_my_ip: '1')
+      post_itinerary(my_address: 'Paris')
 
       assert_response :ok
     end

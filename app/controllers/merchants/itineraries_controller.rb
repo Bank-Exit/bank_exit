@@ -1,6 +1,6 @@
 module Merchants
   class ItinerariesController < PublicController
-    # Each itinerary queries Nominatim or ipapi, then OSRM.
+    # Each itinerary queries Nominatim for the start address, then OSRM.
     rate_limit to: 10, within: 1.minute, only: :create, by: -> { hashed_ip }
 
     before_action :set_merchant
@@ -20,17 +20,12 @@ module Merchants
     # @route POST /en/merchants/:merchant_id/itinerary {locale: "en"} (merchant_itinerary_en)
     # @route POST /merchants/:merchant_id/itinerary
     def create
-      if search_by_ip?
-        results = Geocoder.search(request.remote_ip)
-      else
-        my_address = params.dig(:itinerary, :my_address)
-        results = Geocoder.search(my_address)
-      end
+      start = start_coordinates
 
-      @no_results = results.blank?
+      @no_results = start.nil?
       return if @no_results
 
-      @my_lat, @my_lon = results.first.coordinates
+      @my_lat, @my_lon = start
 
       @routing = OSRMRouterAPI.new.calculate_itinerary(
         @my_lat, @my_lon, @merchant.latitude, @merchant.longitude,
@@ -51,8 +46,25 @@ module Merchants
       @merchant = Merchant.find_by_param!(params.expect(:merchant_id)).decorate
     end
 
-    def search_by_ip?
-      params.dig(:itinerary, :use_my_ip) == '1'
+    # @return [Array<Float>, nil] latitude and longitude of the start
+    def start_coordinates
+      return my_position if use_my_position?
+
+      Geocoder.search(params.dig(:itinerary, :my_address)).first&.coordinates
+    end
+
+    # Given by the geolocation of the browser.
+    #
+    # @return [Array<Float>, nil]
+    def my_position
+      latitude = Float(params.dig(:itinerary, :latitude), exception: false)
+      longitude = Float(params.dig(:itinerary, :longitude), exception: false)
+
+      [latitude, longitude] if latitude && longitude
+    end
+
+    def use_my_position?
+      params.dig(:itinerary, :use_my_position) == '1'
     end
 
     def detailed_steps?

@@ -338,6 +338,8 @@ it:
         back_to_merchant: Torna al commerciante
         start_address: Indirizzo di partenza
         end_address: Indirizzo di arrivo
+        locating: "Localizzazione in corso…"
+        locate_error: "Non è stato possibile ottenere la tua posizione: inserisci il tuo indirizzo."
 
       details:
         no_results: Impossibile trovare l’indirizzo.

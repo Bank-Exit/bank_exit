@@ -53,7 +53,7 @@ de:
 
       itinerary:
         my_address: Meine Adresse
-        use_my_ip: Standort per IP bestimmen
+        use_my_position: Meinen Standort verwenden
         detailed_steps: Fahranweisungen detailliert anzeigen?
 
       category:
@@ -190,7 +190,7 @@ de:
 
       itinerary:
         my_address: Dein Standort wird nicht auf dem Server gespeichert
-        use_my_ip: IP-Geolokalisierung kann ungenau sein, besonders bei VPN-Nutzung.
+        use_my_position: Dein Browser fragt nach der Erlaubnis, deinen Standort zu teilen
         detailed_steps: Wenn aktiviert, werden detaillierte Anfahrtsanweisungen angezeigt.
 
       directory:

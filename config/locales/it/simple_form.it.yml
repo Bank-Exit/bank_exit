@@ -54,7 +54,7 @@ it:
 
       itinerary:
         my_address: Il mio indirizzo
-        use_my_ip: Geolocalizzami tramite IP
+        use_my_position: Usa la mia posizione
         detailed_steps: Mostrare i dettagli del percorso?
 
       category:
@@ -191,7 +191,7 @@ it:
 
       itinerary:
         my_address: La tua posizione non è memorizzata sul server
-        use_my_ip: La geolocalizzazione IP può essere imprecisa, specialmente se utilizzi una VPN
+        use_my_position: Il tuo browser chiede il permesso di condividere la tua posizione
         detailed_steps: Se selezionato, verranno mostrati i passaggi per raggiungere la destinazione
 
       directory:
