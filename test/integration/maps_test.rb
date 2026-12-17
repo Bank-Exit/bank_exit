@@ -206,6 +206,13 @@ class MapsTest < ActionDispatch::IntegrationTest
     assert_select %(a[href="/en/merchants/#{old.to_param}"]), count: 0
   end
 
+  test 'should ignore the filters set to all by the old URLs' do
+    get '/en/map', params: { category: 'all', continent: 'all', country: 'all' }
+
+    assert_response :ok
+    assert_select '#map_results p.badge', count: 0
+  end
+
   test 'should show and keep the filter of the recently added merchants' do
     get '/en/map', params: { recently_added: '1' }
 

@@ -35,13 +35,20 @@ module MapsHelper
     link_to map_attribution_html, root_url, title: I18n.t('seo.default.title')
   end
 
+  # @param name [Symbol, String]
+  # @return [String, nil] value of a filter of the map, nil when blank or
+  #   `all` (kept for old URLs), which do not filter
+  def map_filter_param(name)
+    value = params[name]
+    value if value.present? && value != 'all'
+  end
+
   # Filters of the map given to the Atom feed of its merchants, without the
-  # blank ones nor `all` (kept for old URLs), which do not filter.
+  # ones which do not filter.
   #
   # @return [Hash{String => String, Array<String>}]
   def merchants_feed_params
-    texts = params.slice(*MERCHANTS_FEED_TEXT_FILTERS).to_unsafe_h
-    texts = texts.reject { |_name, value| value.blank? || value == 'all' }
+    texts = MERCHANTS_FEED_TEXT_FILTERS.index_with { map_filter_param(it) }
 
     flags = MERCHANTS_FEED_FLAG_FILTERS.select { params[it] == '1' }
     flags << 'include_atms' if params[:include_atms] == '1' || include_atms?
@@ -75,7 +82,11 @@ module MapsHelper
   def main_map_merchants_filters_count
     count = 0
 
-    %i[search country continent category coins no_kyc].each do |p|
+    %i[search country continent category].each do |p|
+      count += 1 if map_filter_param(p)
+    end
+
+    %i[coins no_kyc].each do |p|
       count += 1 if params[p].present?
     end
 

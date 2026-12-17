@@ -10,21 +10,25 @@
   </p>
 <% end %>
 
-<% if params[:category].present? %>
+<% category = map_filter_param(:category) %>
+<% continent = map_filter_param(:continent) %>
+<% country = map_filter_param(:country) %>
+
+<% if category %>
   <p class="badge badge-soft">
     <%= lucide_icon "tag", class: "size-4" %>
-    <%= I18n.t(params[:category], scope: :categories) %>
+    <%= I18n.t(category, scope: :categories) %>
   </p>
 <% end %>
 
-<% if params[:continent].present? %>
+<% if continent %>
   <p class="badge badge-soft">
     <%= lucide_icon "earth", class: "size-4" %>
-    <%= I18n.t(params[:continent], scope: :continents) %>
+    <%= I18n.t(continent, scope: :continents) %>
   </p>
-<% elsif params[:country].present? %>
+<% elsif country %>
   <p class="badge badge-soft">
-    <%= formatted_country(params[:country]) %>
+    <%= formatted_country(country) %>
   </p>
 <% end %>
 
