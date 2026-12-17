@@ -3,23 +3,78 @@ import { useDebounce } from "controllers/helpers/debounce";
 import { get } from "@rails/request.js";
 
 export default class extends Controller {
-  static targets = ["input", "spinner", "frame", "status", "summary"];
+  static targets = [
+    "input",
+    "highlight",
+    "spinner",
+    "frame",
+    "status",
+    "summary",
+  ];
   static debounces = ["search"];
   static values = {
     searchUrl: String,
+    filterKeys: Array,
   };
 
+  #filterWord;
   #lastQuery;
   #request;
 
   connect() {
     useDebounce(this, { wait: 300 });
 
+    // Same words as `MerchantSearchQuery::FILTER_WORD`.
+    this.#filterWord = new RegExp(
+      `^(${this.filterKeysValue.join("|")}):\\S+$`,
+      "i",
+    );
+
+    // Without JavaScript, the field shows its own text.
+    this.element.toggleAttribute("data-highlighting", true);
+
     this.inputTarget.focus();
+    this.highlight();
   }
 
   disconnect() {
     this.#request?.abort();
+    this.element.removeAttribute("data-highlighting");
+  }
+
+  // Copies the field text in its backdrop, the filter words in badges.
+  highlight() {
+    const words = this.inputTarget.value.split(/(\s+)/);
+    const nodes = words.map((word) => this.#highlightedWord(word));
+
+    this.highlightTarget.replaceChildren(...nodes);
+    this.syncScroll();
+  }
+
+  // A text longer than the field scrolls it: the backdrop follows.
+  syncScroll() {
+    this.highlightTarget.scrollLeft = this.inputTarget.scrollLeft;
+  }
+
+  #highlightedWord(word) {
+    if (!this.#filterWord.test(word)) return document.createTextNode(word);
+
+    // The value can also hold a colon.
+    const valueStart = word.indexOf(":") + 1;
+    const filterKey = word.slice(0, valueStart);
+    const value = word.slice(valueStart);
+
+    // A real bold widens the letters: the backdrop would no more be aligned
+    // with the caret of the field.
+    const key = document.createElement("span");
+    key.className = "[text-shadow:0.03em_0_0_currentColor]";
+    key.textContent = filterKey;
+
+    const badge = document.createElement("span");
+    badge.className = "text-primary bg-primary/15 rounded-sm";
+    badge.append(key, value);
+
+    return badge;
   }
 
   toggle() {
@@ -44,6 +99,8 @@ export default class extends Controller {
   // The clear button hides once the field is empty: the focus goes back
   // to the field instead of being lost.
   clear() {
+    // The `reset` event comes before the field is emptied.
+    this.highlightTarget.replaceChildren();
     this.inputTarget.focus();
     this.search();
   }

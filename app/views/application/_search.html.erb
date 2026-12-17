@@ -1,9 +1,10 @@
 <dialog
   id="search_modal"
-  class="modal items-start pt-12"
+  class="modal items-start pt-12 group/research"
   data-controller="research"
   data-action="toggle->research#toggle"
   data-research-search-url-value="<%= search_path %>"
+  data-research-filter-keys-value="<%= MerchantSearchQuery::FILTER_KEYS.to_json %>"
 >
   <div class="modal-box p-0! w-11/12 lg:w-2/3 max-w-3xl">
     <form
@@ -12,15 +13,35 @@
       id="research"
     >
       <div class="relative">
+        <%#
+          Copy of the field text, drawn behind it with the filters
+          highlighted: once the controller is connected, the field text is
+          transparent, only its caret shows. Its box must stay aligned with
+          the field one.
+        %>
+        <div
+          aria-hidden="true"
+          class="
+            absolute inset-0 p-3 pl-12 pr-24 text-lg whitespace-pre
+            overflow-hidden pointer-events-none
+          "
+          data-research-target="highlight"
+        ></div>
+
         <input
           type="text"
           aria-label="<%= t('search') %>"
           autocomplete="off"
           class="
-            p-3 w-full text-lg pl-12 pr-24 peer
+            relative p-3 w-full text-lg pl-12 pr-24 peer
+            caret-base-content placeholder:text-base-content/50
+            group-data-highlighting/research:text-transparent
             focus-visible:outline-2 focus-visible:outline-primary focus-visible:-outline-offset-2 focus-visible:rounded-t-box
           "
-          data-action="input->research#search"
+          data-action="
+            input->research#search input->research#highlight
+            scroll->research#syncScroll
+          "
           data-research-target="input"
           name="query"
           placeholder="<%= t('simple_form.placeholders.research.search') %>"
