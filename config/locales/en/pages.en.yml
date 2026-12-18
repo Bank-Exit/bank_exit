@@ -478,6 +478,7 @@ en:
     results:
       no_filtered_merchant: No merchant for these filters
       remove_a_filter: Remove one to widen the search.
+      results_label: Search results
       # `formatted_count` is the count, formatted and highlighted.
       results_count_html:
         zero: No results

@@ -55,11 +55,12 @@ export default class extends Controller {
         this.#activate((this.#activeIndex - 1 + count) % count);
         break;
       case "Enter":
-      case "Tab":
-        if (event.shiftKey) return;
-
         this.#insert(this.#activeIndex);
         break;
+      // Moves the focus, as announced in the footer of the search.
+      case "Tab":
+        this.close();
+        return;
       case "Escape":
         // Closes the suggestions, not the modal.
         this.close();
@@ -195,21 +196,34 @@ export default class extends Controller {
     option.dataset.action = "mousedown->search-filters#pick";
     option.dataset.searchFiltersIndexParam = index;
     option.className =
-      "flex items-center gap-2 px-2 py-1.5 rounded-field cursor-pointer hover:bg-base-200 aria-selected:bg-primary/15 aria-selected:text-primary";
+      "flex items-center gap-2 px-2 py-1.5 rounded-field cursor-pointer hover:bg-base-200 aria-selected:bg-primary/15";
 
     const name = document.createElement("span");
     // A long label wraps rather than being cut.
     name.className = "grow min-w-0";
-    name.textContent = [flag, label].filter(Boolean).join(" ");
+    name.append(...[this.#flag(flag), label].filter(Boolean));
 
     // What is inserted in the field.
     const code = document.createElement("code");
-    code.className = "text-xs opacity-50";
+    code.className = "text-xs text-base-content/70";
     code.textContent = value;
 
     option.append(...[this.#coinLogo(value), name, code].filter(Boolean));
 
     return option;
+  }
+
+  // Hidden from the screen readers, which would read the country name twice:
+  // "flag: France, France".
+  #flag(flag) {
+    if (!flag) return null;
+
+    const emoji = document.createElement("span");
+    emoji.setAttribute("aria-hidden", "true");
+    emoji.className = "mr-1";
+    emoji.textContent = flag;
+
+    return emoji;
   }
 
   // Decorative: the coin name follows it.

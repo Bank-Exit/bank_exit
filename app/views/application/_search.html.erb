@@ -1,5 +1,6 @@
 <dialog
   id="search_modal"
+  aria-label="<%= t('search') %>"
   class="modal items-start pt-12 group/research"
   data-controller="research search-filters"
   data-action="
@@ -21,13 +22,14 @@
           Copy of the field text, drawn behind it with the filters
           highlighted: once the controller is connected, the field text is
           transparent, only its caret shows. Its box must stay aligned with
-          the field one.
+          the field one. Hidden in forced colors mode, which shows the field
+          text in the system color: both would overlap.
         %>
         <div
           aria-hidden="true"
           class="
             absolute inset-0 p-3 pl-12 pr-24 text-lg whitespace-pre
-            overflow-hidden pointer-events-none
+            overflow-hidden pointer-events-none forced-colors:hidden
           "
           data-research-target="highlight"
         ></div>
@@ -36,13 +38,14 @@
           type="text"
           role="combobox"
           aria-autocomplete="list"
+          aria-describedby="search_filters_hint"
           aria-controls="search_filters_listbox"
           aria-expanded="false"
           aria-label="<%= t('search') %>"
           autocomplete="off"
           class="
             relative p-3 w-full text-lg pl-12 pr-24 peer
-            caret-base-content placeholder:text-base-content/50
+            caret-base-content placeholder:text-base-content/70
             group-data-highlighting/research:text-transparent
             focus-visible:outline-2 focus-visible:outline-primary focus-visible:-outline-offset-2 focus-visible:rounded-t-box
           "
@@ -117,7 +120,10 @@
       <hr class="border-base-content/20">
 
       <%# Styled like the filters highlighted in the field. %>
-      <p class="flex flex-wrap items-center justify-center gap-1.5 px-2">
+      <p
+        id="search_filters_hint"
+        class="flex flex-wrap items-center justify-center gap-1.5 px-2"
+      >
         <span class="inline-flex items-center gap-1 text-base-content/70">
           <%= lucide_icon 'funnel', class: 'w-3.5 h-3.5' %>
           <%= t('.filters_hint') %>

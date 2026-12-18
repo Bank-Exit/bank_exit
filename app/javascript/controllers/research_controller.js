@@ -143,14 +143,14 @@ export default class extends Controller {
 
       this.statusTarget.textContent = "";
 
-      this.spinnerTarget.classList.add("hidden");
+      this.#showLoading(false);
       return;
     }
 
     const request = new AbortController();
     this.#request = request;
 
-    this.spinnerTarget.classList.remove("hidden");
+    this.#showLoading(true);
 
     try {
       await get(this.searchUrlValue, {
@@ -166,9 +166,22 @@ export default class extends Controller {
       throw error;
     } finally {
       // The spinner belongs to the request which replaced this one.
-      if (this.#request === request) {
-        this.spinnerTarget.classList.add("hidden");
-      }
+      if (this.#request === request) this.#showLoading(false);
+    }
+  }
+
+  // The results are also marked busy for the screen readers, which do not
+  // see the spinner.
+  #showLoading(loading) {
+    this.spinnerTarget.classList.toggle("hidden", !loading);
+
+    if (!this.hasFrameTarget) return;
+
+    // An empty `aria-busy` would mean false.
+    if (loading) {
+      this.frameTarget.setAttribute("aria-busy", "true");
+    } else {
+      this.frameTarget.removeAttribute("aria-busy");
     }
   }
 }

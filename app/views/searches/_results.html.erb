@@ -31,14 +31,19 @@
     ) %>"
     data-research-target="summary"
   >
-    <%= t(
-      '.results_count_html',
-      count: results_count,
-      formatted_count: tag.strong(
-        number_with_delimiter(results_count),
-        class: 'text-primary'
-      )
-    ) %>
+    <%# Read instead of the empty results, which the status does not read. %>
+    <% if filtered && results_count.zero? %>
+      <%= t('.no_filtered_merchant') %>. <%= t('.remove_a_filter') %>
+    <% else %>
+      <%= t(
+        '.results_count_html',
+        count: results_count,
+        formatted_count: tag.strong(
+          number_with_delimiter(results_count),
+          class: 'text-primary'
+        )
+      ) %>
+    <% end %>
   </p>
 <% end %>
 
@@ -50,13 +55,14 @@
     list bg-base-100 max-h-[62svh] overflow-y-auto px-2 pb-2
     [&_mark]:bg-primary/15 [&_mark]:text-inherit
   "
+  aria-label="<%= t('.results_label') %>"
 >
   <% { Project => projects, Tutorial => tutorials, Blog => blogs }.each do |model, articles| %>
     <% next if articles.blank? %>
 
-    <div class="<%= section_title_class %>">
+    <h2 class="<%= section_title_class %>">
       <%= human_count(model, articles.count) %>
-    </div>
+    </h2>
     <% articles.each do |article| %>
       <%= render 'searches/article_result',
                  article: article,
@@ -67,9 +73,9 @@
   <% end %>
 
   <% if directories.present? %>
-    <div class="<%= section_title_class %>">
+    <h2 class="<%= section_title_class %>">
       <%= human_count(Directory, directories.count) %>
-    </div>
+    </h2>
     <% directories.each do |directory| %>
       <%= link_to directory_path(directory, q: query), class: list_item_class, data: { turbo_frame: :_top } do %>
         <%= render 'application/logo_or_initials',
@@ -102,9 +108,9 @@
   <% end %>
 
   <% if merchants.any? %>
-    <div class="<%= section_title_class %>">
+    <h2 class="<%= section_title_class %>">
       <%= human_count(Merchant, pagy.count) %>
-    </div>
+    </h2>
     <% merchants.each do |merchant| %>
       <%= link_to merchant_path(merchant), class: list_item_class, data: { turbo_frame: :_top } do %>
         <%= render 'application/logo_or_initials',

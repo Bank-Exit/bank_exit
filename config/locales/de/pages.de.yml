@@ -478,6 +478,7 @@ de:
     results:
       no_filtered_merchant: Kein Händler für diese Filter
       remove_a_filter: Entfernen Sie einen, um die Suche zu erweitern.
+      results_label: Suchergebnisse
       # `formatted_count` is the count, formatted and highlighted.
       results_count_html:
         zero: Keine Ergebnisse

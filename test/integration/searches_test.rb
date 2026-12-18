@@ -69,7 +69,7 @@ class SearchesTest < ActionDispatch::IntegrationTest
     get '/en/search', params: { query: 'coins:doge' }
 
     assert_response :ok
-    assert_equal 'No results', results_summary
+    assert_equal 'No merchant for these filters. Remove one to widen the search.', results_summary
   end
 
   test 'should filter the merchants by state' do
@@ -85,7 +85,7 @@ class SearchesTest < ActionDispatch::IntegrationTest
   test 'should list no merchant without a known state' do
     get '/en/search', params: { query: 'is:closed' }
 
-    assert_equal 'No results', results_summary
+    assert_equal 'No merchant for these filters. Remove one to widen the search.', results_summary
   end
 
   test 'should suggest removing a filter without result' do
@@ -93,6 +93,20 @@ class SearchesTest < ActionDispatch::IntegrationTest
 
     assert_select 'nav p', text: 'No merchant for these filters'
     assert_select 'nav p', text: 'Remove one to widen the search.'
+  end
+
+  test 'should name the results and title their sections' do
+    get '/en/search', params: { query: 'Monero' }
+
+    assert_select 'nav[aria-label="Search results"] h2', minimum: 2
+  end
+
+  test 'should name the search modal and describe its filters' do
+    get '/en/search'
+
+    assert_select 'dialog#search_modal[aria-label="Search"]'
+    assert_select 'input[aria-describedby="search_filters_hint"]'
+    assert_select '#search_filters_hint', text: /Filter the merchants/
   end
 
   test 'should suggest no filter to remove without result of a text' do
