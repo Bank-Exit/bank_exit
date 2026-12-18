@@ -19,6 +19,11 @@
         text-shadow: 0.04em 0 0 currentColor;
     }
 
+    /* Also set on the suggestions of a filter, outside `.search-filter`. */
+    .search-filter-coins {
+        --search-filter-color: var(--color-primary);
+    }
+
     .search-filter-country {
         --search-filter-color: var(--color-info-strong);
     }

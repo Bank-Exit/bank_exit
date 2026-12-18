@@ -18,6 +18,7 @@ export default class extends Controller {
   #activeIndex = -1;
   #inserting = false;
   #measure;
+  #colorClass;
 
   disconnect() {
     this.close();
@@ -182,6 +183,7 @@ export default class extends Controller {
     if (suggestions.length === 0) return this.close();
 
     this.#filter = filter;
+    this.#colorAs(filter);
     this.#options = suggestions.map((suggestion, index) =>
       this.#option(suggestion, index),
     );
@@ -191,6 +193,16 @@ export default class extends Controller {
     this.#alignWith(filter);
     this.inputTarget.setAttribute("aria-expanded", "true");
     this.#activate(0);
+  }
+
+  // Colors the suggestions like the filter in the field, by setting its
+  // `--search-filter-color`.
+  #colorAs({ key }) {
+    const { classList } = this.listboxTarget;
+
+    classList.remove(this.#colorClass);
+    this.#colorClass = `search-filter-${key}`;
+    classList.add(this.#colorClass);
   }
 
   // Moves the suggestions under the value being typed, measured with the
@@ -225,7 +237,7 @@ export default class extends Controller {
     option.dataset.action = "mousedown->search-filters#pick";
     option.dataset.searchFiltersIndexParam = index;
     option.className =
-      "flex items-center gap-2 px-2 py-1.5 rounded-field cursor-pointer hover:bg-base-200 aria-selected:bg-primary/15";
+      "flex items-center gap-2 px-2 py-1.5 rounded-field cursor-pointer hover:bg-(--search-filter-color)/10 aria-selected:bg-(--search-filter-color)/15";
 
     const name = document.createElement("span");
     // A long label wraps rather than being cut.
@@ -234,7 +246,7 @@ export default class extends Controller {
 
     // What is inserted in the field.
     const code = document.createElement("code");
-    code.className = "text-xs text-base-content/70";
+    code.className = "text-xs text-(--search-filter-color)";
     code.textContent = value;
 
     option.append(...[this.#coinLogo(value), name, code].filter(Boolean));
