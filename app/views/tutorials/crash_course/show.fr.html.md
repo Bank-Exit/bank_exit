@@ -1,10 +1,7 @@
-> [!IMPORTANT]
-> Ce replay présente une approche pratique autour de la **résilience financière**, des moyens d’échange alternatifs et de l’utilisation de cryptomonnaies comme outils de souveraineté.
+Cette formation d'une heure et demie, enregistrée par le collectif en janvier 2024, part d'un constat économique pour arriver à des gestes concrets. Elle explique pourquoi préparer des solutions de repli face au système bancaire, compare les moyens d'échange disponibles, puis montre pas à pas comment créer un portefeuille Bitcoin et un portefeuille Monero, les approvisionner, payer avec et les sécuriser. Ce résumé reprend ses grandes étapes, dans l'ordre de la vidéo.
 
 > [!CAUTION]
-> Ce contenu ne constitue pas un conseil financier ou un conseil d’investissement.
-
-{{toc}}
+> Cette formation présente l'analyse et les choix du collectif. Elle ne constitue pas un conseil financier ni un conseil en investissement.
 
 <%= video_embed(
 url: "https://www.youtube.com/embed/hESmJ9Amq7w",
@@ -12,270 +9,64 @@ title: "Atelier formation Bitcoin Monero - Collectif Sortie De Banque",
 created_at: "2024-01-30"
 ) %>
 
-## 1. Contexte économique présenté
+{{toc}}
 
-### Constats évoqués
+## Le contexte économique
 
-Selon les intervenants, plusieurs risques économiques sont à surveiller :
+Les intervenants commencent par dresser un état des lieux qu'ils jugent préoccupant : une dette publique élevée, une industrie affaiblie qui rend le pays dépendant de l'extérieur, et un risque d'inflation qui rognerait le pouvoir d'achat. Ils y ajoutent la fragilité possible du système bancaire.
 
-- 📉 Dette publique élevée
-- 🏭 Désindustrialisation et dépendance extérieure
-- 💶 Risque d’inflation et de perte de pouvoir d’achat
-- 🏦 Fragilité potentielle du système bancaire
-- 💳 Développement des monnaies numériques de banque centrale (CBDC)
+Le développement des [[CBDC|monnaies numériques de banque centrale]], comme le projet d'euro numérique, concentre une bonne partie de leurs critiques. Une monnaie entièrement numérique, émise par une institution centrale, rendrait chaque paiement traçable, ferait disparaître l'anonymat que permettent encore les espèces et accroîtrait la dépendance des citoyens envers les institutions qui la contrôlent.
 
-### Critiques évoquées sur l’euro numérique
+## Ce qu'on attend d'un bon moyen d'échange
 
-Les intervenants expriment des inquiétudes concernant :
+Pour comparer les alternatives, le collectif fixe six critères. Un bon moyen d'échange ne doit pas être une nouvelle monnaie officielle, mais rester décentralisé et contrôlé par ses utilisateurs, sans que personne ne puisse le censurer. Il doit aussi être simple et rapide à utiliser au quotidien, et pouvoir fonctionner à grande échelle.
 
-- La traçabilité complète des paiements
-- Une possible perte d’anonymat financier
-- Une dépendance accrue aux institutions centrales
+## Espèces, métaux précieux et monnaies locales
 
-## 2. Les critères d’un bon moyen d’échange
+Les espèces restent la solution la plus simple : elles sont anonymes et utilisables immédiatement. Mais leur usage recule d'année en année, et elles ne permettent pas de payer à distance.
 
-Le collectif présente plusieurs critères recherchés :
+L'or et l'argent ont fait leurs preuves comme réserve de valeur sur des siècles. Ils sont en revanche peu pratiques pour les achats du quotidien, et leur transport comme leur stockage posent problème.
 
-1. ✅ Ne pas créer une nouvelle monnaie officielle
-2. ✅ Être décentralisé
-3. ✅ Être souverain (contrôlé par les utilisateurs)
-4. ✅ Être difficile à censurer
-5. ✅ Être simple et rapide à utiliser
-6. ✅ Pouvoir fonctionner à grande échelle
+Le troc et les monnaies locales créent du lien entre les habitants d'un territoire. Ils sont toutefois souvent gérés de façon centralisée et peinent à dépasser l'échelle locale.
 
-## 3. Comparaison des solutions possibles
+## Bitcoin, une réserve de valeur numérique
 
-### 💵 Espèces
+Bitcoin répond à une bonne partie des critères. Il repose sur une [[Blockchain|blockchain]] publique, que l'on peut se représenter comme un grand registre partagé entre des milliers d'ordinateurs : chaque transaction y ajoute une ligne, recopiée partout. Aucune autorité centrale ne le contrôle, il fonctionne jour et nuit, résiste à la censure, et son code limite le nombre de bitcoins qui existeront jamais.
 
-**Avantages :**
+Sa principale limite tient à sa transparence : toutes les transactions sont visibles publiquement. Le collectif le considère donc surtout comme une réserve de valeur, moins adaptée aux paiements privés du quotidien.
 
-- Simple
-- Anonyme
-- Utilisable immédiatement
+## Monero, la monnaie des paiements privés
 
-**Limites :**
-
-- Perte progressive d’usage
-- Difficulté pour les échanges à distance
-
-### 🪙 Métaux précieux (or, argent)
-
-**Avantages :**
-
-- Réserve de valeur historique
-
-**Limites :**
-
-- Peu pratiques pour les paiements quotidiens
-- Transport et stockage compliqués
-
-### 🔄 Troc et monnaies locales
-
-**Avantages :**
-
-- Créent du lien local
-
-**Limites :**
-
-- Souvent centralisés
-- Difficulté à changer d’échelle
-
-## 4. Bitcoin : réserve de valeur numérique
-
-### Principes
-
-Bitcoin est présenté comme :
-
-- Une blockchain publique mondiale
-- Un réseau sans autorité centrale
-- Une réserve de valeur numérique
-
-### Fonctionnement simplifié
-
-Une blockchain peut être comparée à un grand fichier partagé entre des milliers d’ordinateurs. Chaque transaction ajoute une nouvelle ligne dans ce fichier, synchronisée partout.
-
-### Points forts
-
-✅ Décentralisé
-✅ Résistant à la censure
-✅ Fonctionne 24h/24
-✅ Offre limitée dans le code
-
-### Limites
-
-⚠️ Bitcoin est transparent :
-
-- Les transactions sont visibles publiquement
-- Il est moins adapté aux paiements privés du quotidien
-
-## 5. Monero : paiement privé
-
-### Présentation
-
-Monero est présenté comme une cryptomonnaie orientée :
-
-- 🔒 Confidentialité
-- 🕵️ Protection de la vie privée
-- 💸 Paiements du quotidien
-
-### Différences avec Bitcoin
+Monero a été conçu pour la confidentialité : l'expéditeur, le destinataire et le montant de chaque transaction sont masqués. C'est ce qui en fait, pour le collectif, le moyen d'échange le plus adapté aux paiements de tous les jours.
 
 | Bitcoin                  | Monero                       |
 | ------------------------ | ---------------------------- |
-| Plutôt réserve de valeur | Plutôt moyen d’échange       |
+| Plutôt réserve de valeur | Plutôt moyen d'échange       |
 | Transactions visibles    | Transactions privées         |
 | Plus connu               | Plus orienté confidentialité |
 
-## 6. Créer un portefeuille Bitcoin
+## Créer vos portefeuilles
 
-### Application présentée
+La formation utilise deux applications. Pour Bitcoin, [Relai](https://relai.app) : on l'installe, on crée un portefeuille, on choisit un code PIN différent de celui du téléphone, puis on sauvegarde les mots de récupération. Pour Monero, [Cake Wallet](https://cakewallet.com) suit les mêmes étapes, avec une [[Seed|phrase de récupération]] de 25 mots ; le tutoriel [Installer et utiliser Cake Wallet avec Monero](<%= tutorial_path("cakewallet-monero") %>) les détaille.
 
-Relai Bitcoin Walletrelai.app
+Ces mots de récupération donnent accès aux fonds : ils ne doivent jamais être partagés ni envoyés par e-mail, et se conservent hors ligne, sur papier ou sur une plaque de métal gravée.
 
-Étapes :
+## Acheter, recevoir et envoyer
 
-1. Installer l’application
-2. Créer un portefeuille
-3. Choisir un code PIN différent du téléphone
-4. Sauvegarder les mots de récupération
+Le Bitcoin s'achète par carte ou par virement bancaire. Le conseil donné est de commencer par de petites sommes et de faire quelques essais avant d'augmenter les montants. Pour le Monero, la formation présente un service intermédiaire comme [DFX](https://dfx.swiss), qui envoie les fonds directement sur votre propre portefeuille : une fois qu'ils y sont, seul le détenteur des mots de récupération les contrôle.
 
-### ⚠️ Sécurité essentielle
+Recevoir un paiement se fait de la même manière sur les deux applications : on touche **Recevoir**, puis on copie l'adresse ou on affiche le QR code pour la personne qui paie. Pour envoyer, on touche **Envoyer**, on scanne le QR code du destinataire ou on colle son adresse, on choisit le montant et on valide. Avec Monero, le paiement est rapide, peu coûteux et privé.
 
-Les mots de récupération :
+## Faire vivre un réseau de commerçants
 
-- 🔑 donnent accès aux fonds
-- ❌ ne doivent jamais être partagés
-- ❌ ne doivent pas être envoyés par email
-- ✅ doivent être conservés hors ligne
+Posséder des cryptomonnaies n'a de sens que si l'on peut s'en servir. La formation invite donc chacun à développer, autour de soi, des commerces qui les acceptent. La démarche est simple : demander « Est-ce que vous acceptez Bitcoin ? ». Face à un refus net, inutile d'insister ; face à de la curiosité, on explique simplement ; et si l'intérêt est réel, on montre une application.
 
-Exemples :
+En attendant que ce réseau grandisse, des services comme [Bitrefill](https://www.bitrefill.com) permettent d'acheter avec ses cryptomonnaies des cartes cadeaux d'enseignes classiques, utilisables en ligne.
 
-- Papier
-- Plaque métallique gravée
+## Les bonnes pratiques de sécurité
 
-## 7. Acheter et envoyer du Bitcoin
+Dès que les montants deviennent importants, il vaut mieux séparer les usages : garder une petite somme sur le téléphone du quotidien, comme dans un porte-monnaie, et le reste sur un appareil distinct. Les mots de récupération se sauvegardent sur papier ou sur métal, en plusieurs copies rangées en lieu sûr, et l'on évite de transporter toute son épargne sur soi.
 
-### Acheter
+## En résumé
 
-Possibilités évoquées :
-
-- Carte bancaire
-- Virement bancaire
-
-Conseil présenté :
-
-- Commencer avec de petites sommes
-- Tester avant d’augmenter les montants
-
-### Recevoir
-
-Principe :
-
-1. Cliquer sur « Recevoir »
-2. Copier l’adresse ou afficher le QR code
-3. Envoyer cette adresse à la personne qui paie
-
-## 8. Créer un portefeuille Monero
-
-### Application présentée
-
-Étapes :
-
-1. Installer [Cake Wallet](https://cakewallet.com/)
-2. Créer un portefeuille Monero
-3. Choisir un code PIN
-4. Sauvegarder les 25 mots de récupération
-
-## 9. Acheter du Monero
-
-Solution présentée :
-
-- Achat via un service intermédiaire comme DFX
-- Possibilité d’utiliser ensuite son propre portefeuille
-
-Principe important :
-
-> Une fois les Monero reçus sur son portefeuille personnel, seul le détenteur des mots de récupération contrôle les fonds.
-
-## 10. Envoyer du Monero
-
-Étapes :
-
-1. Ouvrir le portefeuille
-2. Cliquer sur « Envoyer »
-3. Scanner un QR code ou coller une adresse
-4. Choisir le montant
-5. Valider
-
-Avantages présentés :
-
-- Rapide
-- Peu coûteux
-- Privé
-
-## 11. Faire vivre un réseau local
-
-Objectif présenté :
-
-Créer des commerces acceptant ces moyens de paiement.
-
-Approche proposée :
-
-### Étape 1
-
-Demander simplement :
-
-> « Est-ce que vous acceptez Bitcoin ? »
-
-### Réactions possibles
-
-- ❌ Refus total → inutile d’insister
-- 🤔 Curiosité → expliquer simplement
-- ✅ Intérêt → montrer une application
-
-## 12. Dépenser ses cryptomonnaies
-
-Solutions évoquées :
-
-### Commerce local
-
-Objectif principal :
-
-- Développer des commerces acceptant Bitcoin ou Monero
-
-### Cartes cadeaux
-
-Alternative :
-
-Bitrefillbitrefill.com
-
-Permet d’utiliser des cryptomonnaies pour certains achats en ligne.
-
-## 13. Bonnes pratiques de sécurité
-
-Pour des montants importants :
-
-✅ Séparer les usages :
-
-- Téléphone quotidien → petite somme
-- Stockage principal → appareil séparé
-
-✅ Sauvegarder les clés :
-
-- Papier
-- Métal
-- Copies sécurisées
-
-❌ Ne pas transporter toute son épargne sur soi
-
-## Conclusion
-
-Le tuto présente une stratégie basée sur plusieurs piliers :
-
-1. 💶 Garder une réserve d’espèces
-2. 🪙 Utiliser Bitcoin comme réserve numérique
-3. 🔒 Utiliser Monero pour les paiements privés
-4. 🤝 Développer des échanges locaux
-5. 🛡️ Conserver soi-même ses clés
-
-L’objectif présenté n’est pas seulement de posséder une cryptomonnaie, mais de comprendre comment fonctionner avec des outils financiers plus autonomes.
+La stratégie présentée repose sur cinq piliers : garder une réserve d'espèces, utiliser Bitcoin comme réserve de valeur numérique, payer en Monero pour préserver sa vie privée, développer les échanges locaux et conserver soi-même ses clés. L'objectif n'est pas seulement de posséder des cryptomonnaies, mais d'apprendre à vivre avec des outils financiers plus autonomes.

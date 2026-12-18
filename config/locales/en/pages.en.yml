@@ -169,6 +169,7 @@ en:
 
     cryptopayment_for_business:
       show:
+        intro: "This guide from the collective takes a merchant from start to finish: create a Cake Wallet wallet dedicated to the business, collect the first Monero payments and get added to the map, turn a checkout or the employees' phones into a payment terminal with Bitrequest, then keep the accounts and manage the treasury. The guide is written in French and focuses on Monero; the principle and the tools are the same for Bitcoin."
         caption: Full setup of Monero and Bitcoin payments for your business
     monero_node_easymonerod:
       show:

@@ -169,6 +169,7 @@ it:
 
     cryptopayment_for_business:
       show:
+        intro: "Questa guida del collettivo accompagna un commerciante dall'inizio alla fine: creare un portafoglio Cake Wallet riservato alla propria attività, incassare i primi pagamenti in Monero e farsi aggiungere alla mappa, trasformare una cassa o i telefoni dei dipendenti in un terminale di pagamento con Bitrequest, poi tenere la contabilità e gestire la tesoreria. La guida è in francese e si concentra su Monero; il principio e gli strumenti sono gli stessi per Bitcoin."
         caption: Configurazione completa dei pagamenti in Monero e Bitcoin per la tua attività
     monero_node_easymonerod:
       show:

@@ -169,6 +169,7 @@ de:
 
     cryptopayment_for_business:
       show:
+        intro: "Dieser Leitfaden des Kollektivs begleitet Händler von Anfang bis Ende: eine eigene Cake-Wallet-Wallet für das Geschäft anlegen, die ersten Monero-Zahlungen annehmen und auf die Karte kommen, eine Kasse oder die Telefone der Angestellten mit Bitrequest in ein Zahlungsterminal verwandeln, dann die Buchhaltung führen und die Liquidität verwalten. Der Leitfaden ist auf Französisch und konzentriert sich auf Monero; Prinzip und Werkzeuge sind für Bitcoin dieselben."
         caption: Vollständige Einrichtung von Monero- und Bitcoin-Zahlungen für Ihr Geschäft
     monero_node_easymonerod:
       show:

@@ -1,84 +1,47 @@
-> [!IMPORTANT]
-> Le **Collectif Sortie de Banque** propose un tutoriel destiné aux professionnels qui souhaitent accepter des paiements en **Bitcoin** ou **Monero** tout en conservant un suivi comptable simple. L'objectif est d'aider les commerçants à intégrer ces nouveaux moyens de paiement dans leur activité quotidienne.
+Accepter Bitcoin ou Monero dans son commerce est devenu simple ; enregistrer ces paiements dans sa comptabilité l'est beaucoup moins. À quelle valeur inscrire un paiement reçu en [[XMR]] ? Que déclarer quand le cours a changé à la clôture de l'exercice ? Pour répondre à ces questions, le collectif met à disposition un tableur gratuit et open source, relu par un expert-comptable et un commissaire aux comptes, qui calcule les chiffres à transmettre à votre comptable.
 
-Accepter une cryptomonnaie dans son commerce est aujourd'hui techniquement simple. Mais une question revient souvent chez les professionnels : comment suivre correctement ces paiements dans sa comptabilité ?
+> [!NOTE]
+> Le tableur est conçu pour les entreprises françaises : SAS, SARL, associations, auto-entreprises et entreprises individuelles. Il facilite le travail de votre expert-comptable, mais ne remplace pas son avis.
 
-Le Collectif Sortie de Banque propose un accompagnement pratique pour répondre à cette question et permettre aux commerçants de gérer leurs ventes en Bitcoin et Monero avec des outils accessibles.
+<%= render partial: "tutorials/accounting/accounting_download" %>
 
 {{toc}}
 
-<%= render partial: "tutorials/accounting/accounting_download" %>
+## Les principes comptables appliqués
+
+En France, les cryptomonnaies détenues par une entreprise s'inscrivent au compte 522, « jetons numériques ». Chaque paiement reçu y est enregistré à sa valeur en euros le jour de sa réception, et le total de ces entrées constitue votre chiffre d'affaires en cryptomonnaies.
+
+Tant que vous conservez vos cryptomonnaies, aucune plus-value n'est réalisée : la hausse du cours n'a pas d'effet sur votre résultat fiscal. Une plus-value, ou une moins-value, n'apparaît qu'au moment où vous les vendez ou les dépensez. Le tableur la calcule par défaut selon la méthode du coût unitaire moyen pondéré (CUMP), la plus simple et la plus prudente ; la méthode FIFO, « premier entré, premier sorti », est aussi proposée.
+
+À la clôture de l'exercice, le stock de cryptomonnaies est valorisé au plus bas de son coût d'acquisition et de sa valeur de marché au 31 décembre, conformément au principe de prudence.
+
+## Renseigner les paramètres
+
+Le premier onglet, **01_Parametres**, décrit votre situation : le type d'entreprise, l'année fiscale, la méthode de calcul et le cours du Monero et du Bitcoin au 31 décembre, que vous trouverez sur un site comme CoinGecko. Si vous déteniez déjà des cryptomonnaies au 1er janvier, indiquez aussi ce stock initial.
 
 ![Paramètres et explications](<%= image_path("tutorials/accountings/Compta_fisca_crypto_libre_V1.2_2025.jpg") %>)
-_Paramètres et explications_
+_L'onglet des paramètres et les explications destinées au comptable_
+
+## Saisir vos transactions
+
+Si vous encaissez vos paiements avec Bitrequest, importez simplement l'export CSV de l'application dans l'onglet **02_Bitrequest_import**. Pour tout autre portefeuille, comme Cake Wallet, recopiez vos transactions ligne par ligne dans l'onglet **03_Tout_autre_wallet** : le sens de l'opération (reçue ou envoyée), le montant, la cryptomonnaie, sa valeur en euros à la date de la transaction, et si vous le souhaitez les frais, le client et une description.
+
+Saisissez les transactions dans l'ordre chronologique, sur un portefeuille réservé à votre activité professionnelle. Si cette saisie manuelle devient fastidieuse, c'est plutôt bon signe : vous avez assez de clients pour passer à Bitrequest et à son export comptable.
 
 ![Import manuel des transactions](<%= image_path("tutorials/accountings/Compta_fisca_crypto_libre_V1.2_2025_03.jpg") %>)
-_Import manuel des transactions_
+_La saisie manuelle des transactions d'un portefeuille Cake Wallet_
+
+## Transmettre les résultats à votre comptable
+
+Le dernier onglet, **04_Resultats_Comptables**, se remplit tout seul. Il retrace les mouvements du compte 522, les plus-values et moins-values de l'exercice et votre trésorerie en cryptomonnaies. Il indique aussi si votre chiffre d'affaires en cryptomonnaies dépasse le seuil de la franchise de TVA, fixé à 85 800 € en 2025.
+
+Trois montants suffisent à votre comptable pour la liasse fiscale : le chiffre d'affaires en cryptomonnaies, les plus-values imposables et la valeur du stock final au bilan.
 
 ![Résultats comptables](<%= image_path("tutorials/accountings/Compta_fisca_crypto_libre_V1.2_2025_04.jpg") %>)
-_Résultats comptables_
+_Les résultats de l'exercice, calculés automatiquement_
+
+## Les limites de la version actuelle
+
+La version 1.2 calcule entièrement les résultats pour Monero ; la prise en charge complète du Bitcoin, dont le stock initial, est en cours d'ajout. Si vous rencontrez un cas que le tableur ne couvre pas, ou si vous souhaitez l'améliorer, n'hésitez pas à contacter le collectif.
 
 <%= render partial: "tutorials/accounting/accounting_download" %>
-
-## Pourquoi un suivi comptable est nécessaire ?
-
-Comme pour tout moyen de paiement, les transactions réalisées en cryptomonnaies doivent pouvoir être suivies et intégrées dans la gestion de l'entreprise.
-
-Un commerçant doit notamment pouvoir :
-
-- identifier les ventes réalisées ;
-- conserver un historique des transactions ;
-- connaître la valeur des montants reçus ;
-- transmettre les informations nécessaires à son suivi comptable.
-
-L'objectif n'est pas de remplacer les outils comptables existants, mais de faciliter l'intégration des paiements en monnaies numériques.
-
-## Un outil simple pour les commerçants
-
-Le Collectif met à disposition un fichier de suivi permettant d'automatiser le calcul des revenus reçus en Bitcoin et Monero.
-
-Cet outil permet notamment de :
-
-- enregistrer les paiements reçus ;
-- suivre les montants en cryptomonnaies ;
-- convertir les valeurs selon les besoins du suivi comptable ;
-- préparer un récapitulatif pour son activité.
-
-L'objectif est de proposer une solution simple, adaptée aux petites structures et aux indépendants.
-
-## Comment intégrer Bitcoin ou Monero dans son activité ?
-
-La démarche peut se faire progressivement :
-
-1. Choisir un portefeuille adapté pour recevoir les paiements.
-2. Informer ses clients que Bitcoin ou Monero sont acceptés.
-3. Enregistrer les transactions reçues.
-4. Effectuer régulièrement le suivi comptable nécessaire.
-
-Le commerçant conserve ainsi une vision claire de son activité tout en proposant un nouveau moyen de paiement à ses clients.
-
-## Un accompagnement pour les commerçants
-
-Le tutoriel comptabilité fait partie d'un ensemble d'outils développés par le **Collectif Sortie de Banque** pour aider les professionnels :
-
-- à découvrir les paiements en cryptomonnaies ;
-- à installer les outils nécessaires ;
-- à être référencés sur la carte des commerçants ;
-- à échanger avec une communauté d'utilisateurs.
-
-L'objectif est de rendre l'utilisation de Bitcoin et Monero concrète, au-delà de leur simple détention.
-
-## Une approche pragmatique
-
-L'utilisation de monnaies numériques dans un commerce ne nécessite pas forcément de changer toute son organisation.
-
-Comme pour un nouveau moyen de paiement, il s'agit avant tout :
-
-- de choisir les bons outils ;
-- de comprendre leur fonctionnement ;
-- de mettre en place un suivi adapté.
-
-Avec des ressources simples et une communauté d'entraide, les commerçants peuvent expérimenter progressivement ces nouvelles possibilités.
-
-> [!TIP]
-> Vous êtes commerçant et vous souhaitez accepter Bitcoin ou Monero ? Commencez simplement : installez un portefeuille, réalisez quelques tests, puis mettez en place un suivi régulier adapté à votre activité.

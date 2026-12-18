@@ -2,7 +2,7 @@ require 'test_helper'
 
 class FindableTest < ActiveSupport::TestCase
   test 'should find the articles whose title matches the query' do
-    assert_includes search('company accountings'), 'accounting'
+    assert_includes search('cryptocurrency payments'), 'accounting'
   end
 
   test 'should find the articles whose content matches the query' do

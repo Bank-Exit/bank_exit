@@ -18,13 +18,13 @@
   overview: Install Cake Wallet, create your Monero wallet and learn how to receive, send, buy and spend your XMR without any intermediary.
   content_origin: transcript
 
-- title: Complete Bank-Exit formation
+- title: Follow the complete Bitcoin and Monero training
   identifier: crash-course
   level: 0
   time: 90
   created_at: "2024-01-30"
   banner: banner-library
-  overview: Watch the complete Bitcoin and Monero training course from the Sortie de Banque collective.
+  overview: "Watch the collective's hour-and-a-half training again: economic context, Bitcoin and Monero, wallet setup, payments and security."
   coins: ["bitcoin", "monero"]
   content_origin: transcript
 
@@ -96,18 +96,18 @@
   banner: banner-map
   overview: Generate the embed code of the merchant map, filtered by country or cryptocurrency, and add it to your website.
 
-- title: Company accountings
+- title: Keep the accounts of your cryptocurrency payments
   identifier: accounting
   level: 0
   created_at: "2025-12-06"
   banner: banner-accountings
-  overview: Manage your Bitcoin and Monero accounting with an automated spreadsheet.
+  overview: Calculate the revenue, gains and holdings of your Monero payments with a free spreadsheet reviewed by a chartered accountant.
 
-- title: Full Setup of Monero and Bitcoin Payments for Your Business
-  short_title: Complete Guide for Your Business
+- title: Accept Monero and Bitcoin in your business
+  short_title: Complete guide for your business
   identifier: cryptopayment-for-business
   level: 0
   created_at: "2025-12-06"
   banner: banner-accountings
   coins: ["bitcoin", "monero"]
-  overview: Set up Bitcoin and Monero payments for your business from start to finish.
+  overview: From the wallet to the Bitrequest payment terminal, set up Monero and Bitcoin payments in your business, accounting included.

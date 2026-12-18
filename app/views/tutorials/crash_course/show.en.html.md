@@ -1,10 +1,7 @@
-> [!IMPORTANT]
-> This replay presents a practical approach to **financial resilience**, alternative means of exchange, and the use of cryptocurrencies as tools for sovereignty.
+This hour-and-a-half training, recorded by the collective in January 2024, starts from an economic assessment and ends with concrete actions. It explains why to prepare fallback solutions to the banking system, compares the available means of exchange, then shows step by step how to create a Bitcoin wallet and a Monero wallet, fund them, pay with them and secure them. This summary follows its main steps, in the order of the video.
 
 > [!CAUTION]
-> This content does not constitute financial advice or investment advice.
-
-{{toc}}
+> This training presents the collective's analysis and choices. It does not constitute financial or investment advice.
 
 <%= video_embed(
 url: "https://www.youtube.com/embed/hESmJ9Amq7w",
@@ -12,270 +9,64 @@ title: "Bitcoin Monero training workshop - Bank-Exit Collectif",
 created_at: "2024-01-30"
 ) %>
 
-## 1. Economic context presented
+{{toc}}
 
-### Issues discussed
+## The economic context
 
-According to the speakers, several economic risks should be monitored:
+The speakers start with an assessment they consider worrying: high public debt, a weakened industry that makes the country dependent on others, and a risk of inflation that would erode purchasing power. They add the possible fragility of the banking system.
 
-- 📉 High public debt
-- 🏭 Deindustrialization and external dependency
-- 💶 Risk of inflation and loss of purchasing power
-- 🏦 Potential fragility of the banking system
-- 💳 Development of central bank digital currencies (CBDCs)
+The development of [[CBDC|central bank digital currencies]], such as the digital euro project, draws much of their criticism. A fully digital currency issued by a central institution would make every payment traceable, remove the anonymity that cash still allows and increase citizens' dependence on the institutions that control it.
 
-### Concerns raised about the digital euro
+## What makes a good means of exchange
 
-The speakers express concerns regarding:
+To compare the alternatives, the collective sets six criteria. A good means of exchange should not be a new official currency, but remain decentralized and controlled by its users, without anyone being able to censor it. It should also be simple and fast to use every day, and able to work at scale.
 
-- Complete traceability of payments
-- A possible loss of financial anonymity
-- Increased dependence on central institutions
+## Cash, precious metals and local currencies
 
-## 2. Criteria for a good means of exchange
+Cash remains the simplest solution: it is anonymous and usable immediately. But its use declines year after year, and it cannot be used to pay remotely.
 
-The group presents several desired criteria:
+Gold and silver have proven themselves as stores of value over centuries. They are, however, impractical for everyday purchases, and both transporting and storing them are a problem.
 
-1. ✅ Does not create a new official currency
-2. ✅ Is decentralized
-3. ✅ Is sovereign (controlled by users)
-4. ✅ Is difficult to censor
-5. ✅ Is simple and fast to use
-6. ✅ Can operate at a large scale
+Barter and local currencies create bonds between the people of an area. They are, however, often managed centrally and struggle to grow beyond the local scale.
 
-## 3. Comparison of possible solutions
+## Bitcoin, a digital store of value
 
-### 💵 Cash
+Bitcoin meets many of the criteria. It relies on a public [[Blockchain|blockchain]], which can be pictured as a large ledger shared among thousands of computers: each transaction adds a line, copied everywhere. No central authority controls it, it runs day and night, resists censorship, and its code limits the number of bitcoins that will ever exist.
 
-**Advantages:**
+Its main limit is its transparency: all transactions are publicly visible. The collective therefore sees it mainly as a store of value, less suited to everyday private payments.
 
-- Simple
-- Anonymous
-- Immediately usable
+## Monero, the currency of private payments
 
-**Limitations:**
+Monero was designed for privacy: the sender, the recipient and the amount of each transaction are hidden. In the collective's view, this makes it the most suitable means of exchange for everyday payments.
 
-- Gradual decline in usage
-- Difficult for remote exchanges
+| Bitcoin                  | Monero                  |
+| ------------------------ | ----------------------- |
+| Rather a store of value  | Rather a means of trade |
+| Visible transactions     | Private transactions    |
+| Better known             | More privacy-oriented   |
 
-### 🪙 Precious metals (gold, silver)
+## Create your wallets
 
-**Advantages:**
+The training uses two apps. For Bitcoin, [Relai](https://relai.app): you install it, create a wallet, choose a PIN code different from your phone's, then back up the recovery words. For Monero, [Cake Wallet](https://cakewallet.com) follows the same steps, with a 25-word [[Seed|recovery phrase]]; the tutorial [Install and use Cake Wallet with Monero](<%= tutorial_path("cakewallet-monero") %>) details them.
 
-- Historical store of value
+These recovery words give access to the funds: they must never be shared or sent by email, and are kept offline, on paper or on an engraved metal plate.
 
-**Limitations:**
+## Buy, receive and send
 
-- Not very practical for everyday payments
-- Difficult transportation and storage
+Bitcoin can be bought by card or bank transfer. The advice given is to start with small amounts and make a few tests before increasing them. For Monero, the training presents an intermediary service such as [DFX](https://dfx.swiss), which sends the funds straight to your own wallet: once they are there, only the holder of the recovery words controls them.
 
-### 🔄 Barter and local currencies
+Receiving a payment works the same way in both apps: tap **Receive**, then copy the address or show the QR code to the person paying. To send, tap **Send**, scan the recipient's QR code or paste their address, choose the amount and confirm. With Monero, the payment is fast, cheap and private.
 
-**Advantages:**
+## Grow a network of merchants
 
-- Create local connections
+Owning cryptocurrencies only makes sense if you can use them. The training therefore invites everyone to develop, around them, businesses that accept them. The approach is simple: ask "Do you accept Bitcoin?". Faced with a flat refusal, there is no point insisting; faced with curiosity, explain simply; and if the interest is real, show an app.
 
-**Limitations:**
+Until this network grows, services such as [Bitrefill](https://www.bitrefill.com) let you buy gift cards from mainstream stores with your cryptocurrencies, usable online.
 
-- Often centralized
-- Difficult to scale
+## Security best practices
 
-## 4. Bitcoin: digital store of value
+As soon as the amounts become significant, it is better to separate uses: keep a small amount on your everyday phone, like in a wallet, and the rest on a separate device. Recovery words are backed up on paper or metal, in several copies kept in safe places, and you avoid carrying all your savings with you.
 
-### Principles
+## In summary
 
-Bitcoin is presented as:
-
-- A global public blockchain
-- A network without a central authority
-- A digital store of value
-
-### Simplified explanation of how it works
-
-A blockchain can be compared to a large file shared between thousands of computers. Each transaction adds a new line to this file, synchronized everywhere.
-
-### Strengths
-
-✅ Decentralized  
-✅ Resistant to censorship  
-✅ Operates 24/7  
-✅ Limited supply defined in the code
-
-### Limitations
-
-⚠️ Bitcoin is transparent:
-
-- Transactions are publicly visible
-- It is less suitable for private everyday payments
-
-## 5. Monero: private payments
-
-### Overview
-
-Monero is presented as a cryptocurrency focused on:
-
-- 🔒 Privacy
-- 🕵️ Protection of personal data
-- 💸 Everyday payments
-
-### Differences with Bitcoin
-
-| Bitcoin                    | Monero                        |
-| -------------------------- | ----------------------------- |
-| Primarily a store of value | Primarily a means of exchange |
-| Visible transactions       | Private transactions          |
-| More widely known          | More privacy-focused          |
-
-## 6. Creating a Bitcoin wallet
-
-### Application presented
-
-Relai Bitcoin Wallet: relai.app
-
-Steps:
-
-1. Install the application
-2. Create a wallet
-3. Choose a PIN different from the phone PIN
-4. Back up the recovery words
-
-### ⚠️ Essential security
-
-Recovery words:
-
-- 🔑 Provide access to funds
-- ❌ Must never be shared
-- ❌ Must not be sent by email
-- ✅ Must be stored offline
-
-Examples:
-
-- Paper
-- Engraved metal plate
-
-## 7. Buying and sending Bitcoin
-
-### Buying
-
-Options discussed:
-
-- Bank card
-- Bank transfer
-
-Advice presented:
-
-- Start with small amounts
-- Test before increasing the amounts
-
-### Receiving
-
-Process:
-
-1. Click “Receive”
-2. Copy the address or display the QR code
-3. Send this address to the person making the payment
-
-## 8. Creating a Monero wallet
-
-### Application presented
-
-Steps:
-
-1. Install [Cake Wallet](https://cakewallet.com/)
-2. Create a Monero wallet
-3. Choose a PIN
-4. Back up the 25 recovery words
-
-## 9. Buying Monero
-
-Solution presented:
-
-- Purchase through an intermediary service such as DFX
-- Then use one's own wallet
-
-Important principle:
-
-> Once Monero is received in a personal wallet, only the holder of the recovery words controls the funds.
-
-## 10. Sending Monero
-
-Steps:
-
-1. Open the wallet
-2. Click “Send”
-3. Scan a QR code or paste an address
-4. Choose the amount
-5. Confirm
-
-Advantages presented:
-
-- Fast
-- Low cost
-- Private
-
-## 11. Building a local network
-
-Presented goal:
-
-Create businesses that accept these payment methods.
-
-Suggested approach:
-
-### Step 1
-
-Simply ask:
-
-> “Do you accept Bitcoin?”
-
-### Possible reactions
-
-- ❌ Complete refusal → no need to insist
-- 🤔 Curiosity → explain simply
-- ✅ Interest → demonstrate an application
-
-## 12. Spending cryptocurrencies
-
-Solutions discussed:
-
-### Local businesses
-
-Main objective:
-
-- Develop businesses accepting Bitcoin or Monero
-
-### Gift cards
-
-Alternative:
-
-Bitrefill: bitrefill.com
-
-Allows the use of cryptocurrencies for certain online purchases.
-
-## 13. Security best practices
-
-For larger amounts:
-
-✅ Separate uses:
-
-- Daily phone → small amounts
-- Main storage → separate device
-
-✅ Back up keys:
-
-- Paper
-- Metal
-- Secure copies
-
-❌ Do not carry all your savings with you
-
-## Conclusion
-
-The tutorial presents a strategy based on several pillars:
-
-1. 💶 Keep a cash reserve
-2. 🪙 Use Bitcoin as a digital store of value
-3. 🔒 Use Monero for private payments
-4. 🤝 Develop local exchanges
-5. 🛡️ Keep control of your own keys
-
-The stated goal is not only to own cryptocurrency, but to understand how to operate with more autonomous financial tools.
+The strategy presented rests on five pillars: keep a cash reserve, use Bitcoin as a digital store of value, pay in Monero to protect your privacy, develop local trade and hold your own keys. The goal is not only to own cryptocurrencies, but to learn to live with more autonomous financial tools.
