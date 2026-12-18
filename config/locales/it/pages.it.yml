@@ -479,6 +479,7 @@ it:
       no_filtered_merchant: Nessun commerciante per questi filtri
       remove_a_filter: Rimuovine uno per ampliare la ricerca.
       results_label: Risultati della ricerca
+      show_on_map: Mostra questi commercianti sulla mappa
       # `formatted_count` is the count, formatted and highlighted.
       results_count_html:
         zero: Nessun risultato

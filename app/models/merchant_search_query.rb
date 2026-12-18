@@ -64,6 +64,31 @@ class MerchantSearchQuery
     filters.except(:is).merge(state_options)
   end
 
+  # Parameters of the map (`MapsController`) listing the same merchants. Its
+  # form selects a single country, continent and category.
+  #
+  # @example
+  #   MerchantSearchQuery.new('bio coins:xmr is:open').map_params
+  #   #=> { search: "bio", coins: ["monero"], open_now: "1" }
+  #
+  # @return [Hash, nil] nil without filter, or with several values for a
+  #   filter the map selects once
+  def map_params
+    return if filters.empty?
+
+    single_filters = filters.slice(:country, :continent, :category)
+    return if single_filters.values.any? { it.size > 1 }
+
+    states = merchant_filters.select { |_key, value| value == true }
+
+    {
+      search: text.presence,
+      coins: filters[:coins],
+      **single_filters.transform_values(&:first),
+      **states.transform_values { '1' }
+    }.compact
+  end
+
   # {FilterMerchants} ignores an empty coins list or no state: the search
   # must rather list no merchant, as with an unknown country.
   #

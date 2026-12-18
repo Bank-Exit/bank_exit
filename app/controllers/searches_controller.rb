@@ -54,6 +54,27 @@ class SearchesController < PublicController
     render json: suggestions
   end
 
+  # Opens the map with the filters of the search, sent by the Enter key. The
+  # map can not select several countries, continents or categories: the
+  # search page lists these merchants instead.
+  #
+  # @route GET /fr/search/map {locale: "fr"} (map_search_fr)
+  # @route GET /es/search/map {locale: "es"} (map_search_es)
+  # @route GET /de/search/map {locale: "de"} (map_search_de)
+  # @route GET /it/search/map {locale: "it"} (map_search_it)
+  # @route GET /en/search/map {locale: "en"} (map_search_en)
+  # @route GET /search/map
+  def map
+    query = params[:query].to_s
+    map_params = MerchantSearchQuery.new(query).map_params
+
+    if map_params
+      redirect_to maps_path(map_params)
+    else
+      redirect_to search_path(query: query)
+    end
+  end
+
   private
 
   def filtered_merchants

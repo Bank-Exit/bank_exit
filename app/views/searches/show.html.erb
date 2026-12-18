@@ -8,5 +8,6 @@
              pagy: @pagy,
              query: @query,
              searched: @search_query.present?,
-             filtered: @search_query.filters.present? %>
+             filtered: @search_query.filters.present?,
+             map_params: @search_query.map_params %>
 <% end %>

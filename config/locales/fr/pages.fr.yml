@@ -480,6 +480,7 @@ fr:
       no_filtered_merchant: Aucun commerçant pour ces filtres
       remove_a_filter: Retirez-en un pour élargir la recherche.
       results_label: Résultats de la recherche
+      show_on_map: Voir ces commerçants sur la carte
       # `formatted_count` is the count, formatted and highlighted.
       results_count_html:
         zero: Aucun résultat

@@ -92,6 +92,25 @@ class MerchantSearchQueryTest < ActiveSupport::TestCase
     assert_equal expected, query.merchant_filters
   end
 
+  test 'should give the parameters of the map listing the same merchants' do
+    query = MerchantSearchQuery.new('bio coins:xmr,btc country:FR category:bakery is:open,nokyc')
+
+    expected = {
+      search: 'bio', coins: %w[monero bitcoin], country: 'FR', category: 'bakery',
+      open_now: '1', no_kyc: '1'
+    }
+
+    assert_equal expected, query.map_params
+  end
+
+  test 'should give no parameters of the map without filter' do
+    assert_nil MerchantSearchQuery.new('bio').map_params
+  end
+
+  test 'should give no parameters of the map with several countries' do
+    assert_nil MerchantSearchQuery.new('country:FR,BE').map_params
+  end
+
   test 'should give the filters without state as options of FilterMerchants' do
     query = MerchantSearchQuery.new('country:FR')
 

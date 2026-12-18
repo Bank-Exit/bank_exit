@@ -82,6 +82,42 @@ class SearchesTest < ActionDispatch::IntegrationTest
     assert_equal ['Berlin New'], merchant_names
   end
 
+  test 'should link to the map with the filters of the merchants' do
+    get '/en/search', params: { query: 'Monero country:FR' }
+
+    href = css_select('[data-map-link] a').sole['href']
+
+    assert_equal '/en/map', URI(href).path
+    assert_equal(
+      { 'search' => 'Monero', 'country' => 'FR' },
+      Rack::Utils.parse_nested_query(URI(href).query)
+    )
+  end
+
+  test 'should open the map with the filters of the search' do
+    get '/en/search/map', params: { query: 'bio coins:xmr is:open' }
+
+    assert_redirected_to '/en/map?coins%5B%5D=monero&open_now=1&search=bio'
+  end
+
+  test 'should list the merchants of several countries instead of the map' do
+    get '/en/search/map', params: { query: 'country:FR,BE' }
+
+    assert_redirected_to '/en/search?query=country%3AFR%2CBE'
+  end
+
+  test 'should send the search field to the map' do
+    get '/en/search'
+
+    assert_select 'form#research[action="/en/search/map"] input[name="query"]'
+  end
+
+  test 'should not link to the map without filter' do
+    get '/en/search', params: { query: 'Monero' }
+
+    assert_empty css_select('[data-map-link] a')
+  end
+
   test 'should list no merchant without a known state' do
     get '/en/search', params: { query: 'is:closed' }
 

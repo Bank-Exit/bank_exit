@@ -12,9 +12,11 @@
   data-search-filters-coin-logos-value="<%= search_filter_coin_logos.to_json %>"
 >
   <div class="modal-box p-0! w-11/12 lg:w-2/3 max-w-3xl">
+    <%# Sent by the Enter key with a filter, see `research#submit`. %>
     <form
+      action="<%= map_search_path %>"
       class="bg-base-200"
-      data-action="reset->research#clear"
+      data-action="reset->research#clear submit->research#submit"
       id="research"
     >
       <div class="relative">

@@ -479,6 +479,7 @@ es:
       no_filtered_merchant: Ningún comercio para estos filtros
       remove_a_filter: Quita uno para ampliar la búsqueda.
       results_label: Resultados de la búsqueda
+      show_on_map: Ver estos comercios en el mapa
       # `formatted_count` is the count, formatted and highlighted.
       results_count_html:
         zero: Ningún resultado

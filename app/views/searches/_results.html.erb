@@ -1,4 +1,4 @@
-<%# locals: (merchants:, directories:, projects:, tutorials:, blogs:, pagy:, query: nil, searched: false, filtered: false) %>
+<%# locals: (merchants:, directories:, projects:, tutorials:, blogs:, pagy:, query: nil, searched: false, filtered: false, map_params: nil) %>
 
 <%#
   The rows touch each other: the focus ring is drawn inside, like the search
@@ -49,11 +49,14 @@
 
 <%#
   Softer than the global `mark`: a query can match many words of the list.
+  The last merchant has no separator above the link to the map, which is
+  not a row.
 %>
 <nav
   class="
     list bg-base-100 max-h-[62svh] overflow-y-auto px-2 pb-2
     [&_mark]:bg-primary/15 [&_mark]:text-inherit
+    [&_.list-row:has(+[data-map-link])]:after:hidden
   "
   aria-label="<%= t('.results_label') %>"
 >
@@ -177,6 +180,17 @@
           </span>
         </div>
       <% end %>
+    <% end %>
+
+    <% if map_params %>
+      <div class="flex justify-center p-2" data-map-link>
+        <%= link_to maps_path(map_params),
+                    class: 'btn btn-sm btn-soft btn-primary',
+                    data: { turbo_frame: :_top } do %>
+          <%= lucide_icon 'map', class: 'w-4 h-4' %>
+          <%= t('.show_on_map') %>
+        <% end %>
+      </div>
     <% end %>
   <% end %>
 

@@ -112,6 +112,12 @@ export default class extends Controller {
     this.initialContent = this.frameTarget.innerHTML;
   }
 
+  // The Enter key opens the map with the filters of the field. Without
+  // filter, the results are already listed below.
+  submit(event) {
+    if (!this.element.hasAttribute("data-filtering")) event.preventDefault();
+  }
+
   // The clear button hides once the field is empty: the focus goes back
   // to the field instead of being lost.
   clear() {

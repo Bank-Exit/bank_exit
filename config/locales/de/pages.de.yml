@@ -479,6 +479,7 @@ de:
       no_filtered_merchant: Kein Händler für diese Filter
       remove_a_filter: Entfernen Sie einen, um die Suche zu erweitern.
       results_label: Suchergebnisse
+      show_on_map: Diese Händler auf der Karte anzeigen
       # `formatted_count` is the count, formatted and highlighted.
       results_count_html:
         zero: Keine Ergebnisse

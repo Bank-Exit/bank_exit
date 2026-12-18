@@ -109,6 +109,7 @@ Rails.application.routes.draw do
 
     resource :search, only: :show do
       get :filters
+      get :map
     end
 
     resource :statistics, only: :show, path: 'stats' do
