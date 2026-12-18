@@ -13,6 +13,7 @@ class Merchant < ApplicationRecord
   SEARCHABLE_COLUMNS = %i[name description full_address category].freeze
 
   RECENTLY_ADDED_PERIOD = 14.days
+  COUNTRY_PAGE_MIN_MERCHANTS = 3
 
   # Social networks stored in `contact_<network>` columns, in display order.
   SOCIAL_NETWORKS = %i[
@@ -97,6 +98,27 @@ class Merchant < ApplicationRecord
     Rails.cache.fetch('MERCHANTS_FILTER:countries', expires_in: 6.hours, version: cache_version) do
       available.where.not(country: [nil, '']).distinct.order(:country).pluck(:country)
     end
+  end
+
+  # Merchants count of each country with a valid ISO 3166 code.
+  #
+  # @return [Hash{String => Integer}]
+  def self.count_by_country
+    Rails.cache.fetch('MERCHANTS:count_by_country', expires_in: 6.hours, version: cache_version) do
+      counts = available.where.not(country: [nil, '']).group(:country).count
+
+      counts.select { |country, _count| ISO3166::Country[country] }
+    end
+  end
+
+  # Countries with enough merchants for their page to be indexed and linked:
+  # the pages of the other countries are too thin for the search engines.
+  #
+  # @return [Array<String>]
+  def self.countries_with_page
+    countries_count = count_by_country.select { |_country, count| count >= COUNTRY_PAGE_MIN_MERCHANTS }
+
+    countries_count.keys
   end
 
   # Finds a merchant from a {#to_param} value (`<identifier>-<slug>`).

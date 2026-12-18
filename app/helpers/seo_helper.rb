@@ -130,6 +130,22 @@ module SEOHelper
     }
   end
 
+  # @param merchants [Array<MerchantDecorator>] merchants of the current page
+  def schema_dot_org_merchants_list(merchants)
+    {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      itemListElement: merchants.map.with_index(1) do |merchant, position|
+        {
+          '@type': 'ListItem',
+          position: position,
+          name: merchant.name,
+          url: merchant_url(merchant)
+        }
+      end
+    }
+  end
+
   def schema_dot_org_blog(blog)
     schema_dot_org_article(blog, type: 'BlogPosting')
   end

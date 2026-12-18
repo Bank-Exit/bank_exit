@@ -76,6 +76,23 @@ en:
         introduction: Please describe any issues or anomalies you have identified in this content. A GitHub issue will be created automatically so our team can review and address them if necessary.
         submit: Report the anomaly
 
+  countries:
+    index:
+      title: Merchants by country
+      headline: Find the shops accepting Bitcoin, Monero or June in your country.
+      description: Find the shops accepting Bitcoin, Monero or June in your country.
+      other_countries: Other countries
+    show:
+      heading: "%{country}: merchants accepting crypto"
+      headline:
+        one: "%{count} merchant accepts Bitcoin, Monero or June in this country."
+        other: "%{count} merchants accept Bitcoin, Monero or June in this country."
+      meta_description:
+        one: "%{count} merchant accepts Bitcoin, Monero or June: %{country}."
+        other: "%{count} merchants accept Bitcoin, Monero or June: %{country}."
+      neighbor_countries: Other countries of the continent
+      show_on_map: Show on the map
+
   blogs:
     index:
       title: Blog

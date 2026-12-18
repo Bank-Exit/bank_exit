@@ -76,6 +76,23 @@ de:
         introduction: Bitte beschreiben Sie alle Probleme oder Unstimmigkeiten, die Sie in diesem Inhalt festgestellt haben. Es wird automatisch ein GitHub-Issue erstellt, damit unser Team diese prüfen und gegebenenfalls beheben kann.
         submit: Fehler melden
 
+  countries:
+    index:
+      title: Händler nach Land
+      headline: Finde die Geschäfte, die Bitcoin, Monero oder June in deinem Land akzeptieren.
+      description: Finde die Geschäfte, die Bitcoin, Monero oder June in deinem Land akzeptieren.
+      other_countries: Weitere Länder
+    show:
+      heading: "%{country}: Händler, die Krypto akzeptieren"
+      headline:
+        one: "%{count} Händler akzeptiert Bitcoin, Monero oder June in diesem Land."
+        other: "%{count} Händler akzeptieren Bitcoin, Monero oder June in diesem Land."
+      meta_description:
+        one: "%{count} Händler akzeptiert Bitcoin, Monero oder June: %{country}."
+        other: "%{count} Händler akzeptieren Bitcoin, Monero oder June: %{country}."
+      neighbor_countries: Weitere Länder des Kontinents
+      show_on_map: Auf der Karte anzeigen
+
   blogs:
     index:
       title: Blog

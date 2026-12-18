@@ -76,6 +76,23 @@ it:
         introduction: Descrivi eventuali problemi o anomalie che hai individuato in questo contenuto. Verrà creato automaticamente un ticket su GitHub affinché il nostro team possa esaminarlo e correggerlo, se necessario.
         submit: Segnala l’anomalia
 
+  countries:
+    index:
+      title: Commercianti per paese
+      headline: Trova i negozi che accettano Bitcoin, Monero o June nel tuo paese.
+      description: Trova i negozi che accettano Bitcoin, Monero o June nel tuo paese.
+      other_countries: Altri paesi
+    show:
+      heading: "%{country}: commercianti che accettano cripto"
+      headline:
+        one: "%{count} commerciante accetta Bitcoin, Monero o June in questo paese."
+        other: "%{count} commercianti accettano Bitcoin, Monero o June in questo paese."
+      meta_description:
+        one: "%{count} commerciante accetta Bitcoin, Monero o June: %{country}."
+        other: "%{count} commercianti accettano Bitcoin, Monero o June: %{country}."
+      neighbor_countries: Altri paesi del continente
+      show_on_map: Mostra sulla mappa
+
   blogs:
     index:
       title: Blog

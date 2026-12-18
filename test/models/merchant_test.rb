@@ -21,6 +21,22 @@ class MerchantTest < ActiveSupport::TestCase
     assert_not_predicate FactoryBot.build(:merchant, created_at: 15.days.ago), :recently_added?
   end
 
+  test 'should count the available merchants of each valid country' do
+    FactoryBot.create_list(:merchant, 2, country: 'FR')
+    FactoryBot.create(:merchant, country: 'FR', deleted_at: Time.current)
+    FactoryBot.create(:merchant, country: 'ZZ')
+    FactoryBot.create(:merchant, country: nil)
+
+    assert_equal({ 'FR' => 2 }, Merchant.count_by_country)
+  end
+
+  test 'should give a page to the countries with enough merchants' do
+    FactoryBot.create_list(:merchant, Merchant::COUNTRY_PAGE_MIN_MERCHANTS, country: 'FR')
+    FactoryBot.create_list(:merchant, Merchant::COUNTRY_PAGE_MIN_MERCHANTS - 1, country: 'CH')
+
+    assert_equal %w[FR], Merchant.countries_with_page
+  end
+
   test 'should assign the opening slots from the opening hours' do
     merchant = FactoryBot.create(:merchant, opening_hours: 'Mo 10:00-12:00')
 

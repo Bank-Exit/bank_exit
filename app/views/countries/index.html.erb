@@ -1,0 +1,45 @@
+<article>
+  <header class="hero bg-banner-countries">
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content text-center">
+      <div class="max-w-xl space-y-5">
+        <h1 class="text-3xl font-bold"><%= t(".title") %></h1>
+        <p><%= t(".headline") %></p>
+      </div>
+    </div>
+  </header>
+
+  <div class="article-body max-w-5xl">
+    <%= render "application/breadcrumb" %>
+
+    <% @countries_by_continent.each do |continent, countries| %>
+      <section class="mb-8">
+        <h2 class="mb-3 uppercase font-bold text-primary">
+          <%= continent ? t(continent, scope: :continents) : t(".other_countries") %>
+        </h2>
+
+        <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+          <% countries.each do |country, count| %>
+            <li>
+              <%= link_to country_path(country.downcase),
+                    class: "btn btn-ghost w-full justify-between" do %>
+                <span><%= formatted_country(country) %></span>
+                <span class="badge badge-soft"><%= count %></span>
+              <% end %>
+            </li>
+          <% end %>
+        </ul>
+      </section>
+    <% end %>
+  </div>
+</article>
+
+<script type="application/ld+json">
+  <%= json_escape(
+        schema_dot_org_breadcrumb(
+          [t("application.header.home"), root_url],
+          [t("countries.index.title"), countries_url]
+        ).to_json
+      ).html_safe %>
+</script>

@@ -36,6 +36,12 @@ SitemapGenerator::Sitemap.create(**options) do
           add merchant_path(merchant), alternates: alternates.call(:merchant, merchant)
         end
 
+        add countries_path, alternates: alternates.call(:countries)
+
+        Merchant.countries_with_page.each do |country|
+          add country_path(country.downcase), alternates: alternates.call(:country, country.downcase)
+        end
+
         add directories_path, priority: 1, alternates: alternates.call(:directories)
         add new_directory_path, changefreq: 'yearly', alternates: alternates.call(:new_directory)
 

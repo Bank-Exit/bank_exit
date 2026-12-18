@@ -43,6 +43,7 @@ Rails.application.routes.draw do
     resource :collective, only: :show
     resource :ecosystem, only: :show
     resources :coins, only: :show
+    resources :countries, only: %i[index show], constraints: { id: /[a-z]{2}/ }
     resources :local_groups, only: %i[index]
 
     resources :questions, only: [] do
