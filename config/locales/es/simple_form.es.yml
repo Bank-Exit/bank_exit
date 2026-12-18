@@ -102,7 +102,7 @@ es:
       map:
         search: nombre, dirección o descripción
       research:
-        search: nombre, dirección o descripción
+        search: "Comercio, tutorial, directorio… o filtro coins:xmr"
 
       itinerary:
         my_address: 1 calle de la Iglesia, Madrid

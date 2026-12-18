@@ -102,7 +102,7 @@ de:
       map:
         search: Name, Adresse oder Beschreibung
       research:
-        search: Name, Adresse oder Beschreibung suchen
+        search: "Händler, Tutorial, Verzeichnis… oder Filter coins:xmr"
 
       itinerary:
         my_address: Musterstraße 1, Berlin

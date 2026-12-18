@@ -103,7 +103,7 @@ it:
       map:
         search: nome, indirizzo o descrizione
       research:
-        search: nome, indirizzo o descrizione
+        search: "Commerciante, tutorial, directory… o filtro coins:xmr"
 
       itinerary:
         my_address: Via Roma, 123 00100 Roma

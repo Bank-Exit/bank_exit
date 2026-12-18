@@ -102,7 +102,7 @@ fr:
       map:
         search: nom, adresse ou description
       research:
-        search: titre, nom, adresse ou description
+        search: "Commerçant, tutoriel, annuaire… ou filtre coins:xmr"
 
       itinerary:
         my_address: 1 rue de l'Eglise, Paris
