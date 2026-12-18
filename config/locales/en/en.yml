@@ -57,10 +57,6 @@ en:
   copy_to_clipboard: Copy to clipboard
 
   empty_results: There are no results
-  results_count:
-    zero: No results
-    one: 1 result
-    other: "%{count} results"
 
   # Values of the `is:` filter of the header search, see `MerchantSearchQuery`.
   merchant_states:

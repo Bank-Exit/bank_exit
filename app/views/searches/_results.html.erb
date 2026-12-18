@@ -18,11 +18,27 @@
   <% others = [projects, tutorials, blogs, directories].compact %>
   <% results_count = others.sum(&:size) + pagy.count %>
 
+  <%#
+    Each section title gives its count: the total is only shown above
+    several sections, but always read by the screen readers.
+  %>
+  <% sections_count = others.count(&:present?) + (merchants.any? ? 1 : 0) %>
+
   <p
-    class="px-4 pt-3 text-xs text-base-content/70"
+    class="<%= class_names(
+      'px-4 pt-3 text-xs text-base-content/70',
+      'sr-only': sections_count < 2
+    ) %>"
     data-research-target="summary"
   >
-    <%= t('results_count', count: results_count) %>
+    <%= t(
+      '.results_count_html',
+      count: results_count,
+      formatted_count: tag.strong(
+        number_with_delimiter(results_count),
+        class: 'text-primary'
+      )
+    ) %>
   </p>
 <% end %>
 

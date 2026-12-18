@@ -57,10 +57,6 @@ de:
   copy_to_clipboard: In die Zwischenablage kopieren
 
   empty_results: Keine Ergebnisse vorhanden
-  results_count:
-    zero: Keine Ergebnisse
-    one: 1 Ergebnis
-    other: "%{count} Ergebnisse"
 
   # Values of the `is:` filter of the header search, see `MerchantSearchQuery`.
   merchant_states:

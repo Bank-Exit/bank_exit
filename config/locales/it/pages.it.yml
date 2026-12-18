@@ -478,6 +478,11 @@ it:
     results:
       no_filtered_merchant: Nessun commerciante per questi filtri
       remove_a_filter: Rimuovine uno per ampliare la ricerca.
+      # `formatted_count` is the count, formatted and highlighted.
+      results_count_html:
+        zero: Nessun risultato
+        one: "%{formatted_count} risultato"
+        other: "%{formatted_count} risultati"
 
   statistics:
     show:

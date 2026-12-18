@@ -31,6 +31,19 @@ class SearchesTest < ActionDispatch::IntegrationTest
     assert_equal 'No results', results_summary
   end
 
+  test 'should show the total above several kinds of results' do
+    get '/en/search', params: { query: 'Monero' }
+
+    assert_select '[data-research-target="summary"]:not(.sr-only)', text: /results/
+    assert_select '[data-research-target="summary"] strong.text-primary', text: /\A\d+\z/
+  end
+
+  test 'should only read the total of a single kind of results' do
+    get '/en/search', params: { query: 'country:FR' }
+
+    assert_select '[data-research-target="summary"].sr-only', text: /results/
+  end
+
   test 'should not count the results without query' do
     get '/en/search'
 
