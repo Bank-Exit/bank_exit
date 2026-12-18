@@ -1,16 +1,7 @@
+Laisser ses cryptomonnaies sur une plateforme d'échange revient à les confier à un tiers, qui peut geler un compte, faire faillite ou transmettre vos données. Ce tutoriel vous montre comment reprendre la main avec **Cake Wallet**, un [[Wallet|portefeuille non custodial]] gratuit et open source : vous y créez votre propre portefeuille Monero, vous sauvegardez votre [[Seed|phrase de récupération]], puis vous apprenez à recevoir, envoyer, acheter et dépenser vos [[XMR]].
+
 > [!IMPORTANT]
-> L'objectif de ce tutoriel est de vous permettre de reprendre le contrôle de vos paiements numériques en utilisant un portefeuille non custodial.
-
-Vous allez apprendre à :
-
-- installer un portefeuille Monero ;
-- créer votre propre portefeuille ;
-- sauvegarder votre phrase de récupération ;
-- recevoir et envoyer des Monero ;
-- acheter du XMR avec des euros ;
-- utiliser vos cryptomonnaies chez des commerçants.
-
-{{toc}}
+> Ce tutoriel reprend la vidéo « Vivre sans banque ! » du collectif. Comptez environ un quart d'heure, en suivant les étapes sur votre téléphone.
 
 <%= video_embed(
 url: "https://youtube.com/embed/e7dywiZIpWg",
@@ -18,195 +9,78 @@ title: 'Tutoriel "Vivre sans banque !" en 15 Min - Cake Wallet et Monero',
 created_at: "2024-05-12"
 ) %>
 
-## Les applications recommandées
+{{toc}}
 
-Voici les applications utilisées dans ce tutoriel :
+## Pourquoi un portefeuille non custodial ?
 
-| Application | Utilité                                                   |
-| ----------- | --------------------------------------------------------- |
-| Cake Wallet | Portefeuille Monero et Bitcoin                            |
-| Relai       | Portefeuille Bitcoin souverain                            |
-| BTC Map     | Trouver les commerces acceptant Bitcoin                   |
-| Bitrefill   | Dépenser ses cryptomonnaies dans des enseignes classiques |
+Un portefeuille non custodial est un portefeuille dont vous êtes seul à détenir les clés privées. Personne d'autre ne peut bloquer vos fonds ni vous demander de justifier une dépense : l'application se contente de signer, sur votre téléphone, les transactions que vous décidez d'envoyer. C'est tout le sens de l'adage « pas vos clés, pas vos cryptos ».
 
-## Pourquoi utiliser un portefeuille souverain ?
+Cette liberté a une contrepartie : la sécurité de vos fonds repose sur vous. Il n'y a pas de service client pour réinitialiser un mot de passe, et c'est pourquoi la sauvegarde de la phrase de récupération, décrite plus bas, est l'étape la plus importante de ce tutoriel.
 
-Un portefeuille non custodial signifie que vous contrôlez directement vos fonds.
+Quatre applications sont utilisées dans la vidéo :
 
-Vous possédez :
-
-- vos clés privées ;
-- votre phrase de récupération ;
-- la capacité d'envoyer vos fonds sans autorisation d'un intermédiaire.
-
-À l'inverse, laisser vos cryptomonnaies sur une plateforme d'échange signifie que vous dépendez d'un tiers.
+| Application | Utilité                                                        |
+| ----------- | -------------------------------------------------------------- |
+| Cake Wallet | Portefeuille Monero et Bitcoin                                 |
+| Relai       | Achat de Bitcoin vers un portefeuille non custodial            |
+| BTC Map     | Carte des commerces acceptant Bitcoin                          |
+| Bitrefill   | Cartes cadeaux d'enseignes classiques payées en cryptomonnaies |
 
 ## Installer Cake Wallet
 
-### Télécharger l'application
-
-Rendez-vous sur le site officiel: [https://cakewallet.com](https://cakewallet.com)
-
-Cake Wallet est disponible sur plusieurs plateformes :
-
-- Android via Google Play ;
-- Android via fichier APK ;
-- F-Droid.
-
-Android permet notamment d'installer l'application indépendamment du Play Store grâce au fichier APK.
+Téléchargez l'application depuis le site officiel, [cakewallet.com](https://cakewallet.com), qui renvoie vers les différentes sources d'installation. Sur Android, vous avez le choix entre Google Play, F-Droid et le fichier APK téléchargé directement : ces deux dernières options vous évitent de dépendre du magasin d'applications de Google. Cake Wallet existe aussi sur iPhone et sur ordinateur.
 
 > [!WARNING]
-> Évitez de conserver vos fonds importants sur un portefeuille installé uniquement via un écosystème fermé.
+> Installez Cake Wallet uniquement depuis les liens de son site officiel. De fausses applications de portefeuille circulent régulièrement sur les magasins d'applications pour voler les fonds de leurs utilisateurs.
 
-## Créer un nouveau portefeuille
+## Créer votre portefeuille Monero
 
-Ouvrez Cake Wallet puis :
+À l'ouverture de l'application, acceptez les conditions d'utilisation, choisissez **Créer un nouveau portefeuille**, puis définissez un code PIN. Ce code ne protège que l'accès à l'application sur votre téléphone : il ne permet pas de restaurer le portefeuille. Choisissez-en un différent de celui qui déverrouille votre téléphone, pour qu'une personne qui vous l'aurait vu taper ne puisse pas ouvrir aussi votre portefeuille.
 
-1. Acceptez les conditions d'utilisation.
-2. Sélectionnez **Créer un nouveau portefeuille**.
-3. Définissez un code PIN.
+Cake Wallet gère plusieurs cryptomonnaies. Sélectionnez **Monero (XMR)**, donnez un nom à votre portefeuille, puis choisissez le format de la phrase de récupération. La vidéo utilise le format **Legacy de 25 mots** en français, le plus répandu parmi les portefeuilles Monero.
 
-Ce code PIN protège uniquement l'application sur votre téléphone.
+## Sauvegarder votre phrase de récupération
 
-> [!WARNING]
-> N'utilisez pas le même code que celui de votre téléphone.
+Cake Wallet affiche ensuite votre phrase de récupération de 25 mots. Ces mots sont votre portefeuille : ils permettent de le restaurer sur un nouveau téléphone, après une perte, un vol ou une panne. À l'inverse, quiconque les connaît peut vider vos fonds sans jamais toucher à votre téléphone.
 
-## Choisir Monero
+Recopiez-les à la main, sur papier, dans l'ordre, et vérifiez chaque mot. Pour des montants importants, une plaque métallique gravée résiste mieux au feu et à l'eau, et plusieurs copies rangées dans des lieux différents vous protègent d'un sinistre.
 
-Cake Wallet permet de gérer plusieurs cryptomonnaies.
+> [!CAUTION]
+> Ne prenez jamais votre phrase de récupération en photo ou en capture d'écran, ne la stockez pas dans un cloud ou un gestionnaire de notes, et ne la communiquez à personne, pas même à quelqu'un qui se présente comme le support de Cake Wallet.
 
-Pour ce tutoriel :
+## Afficher les montants en euros
 
-1. Sélectionnez **Monero (XMR)**.
-2. Donnez un nom à votre portefeuille.
-3. Choisissez le format de sauvegarde :
-
-- **Legacy 25 mots** ;
-- langue française.
-
-## Sauvegarder votre portefeuille
-
-Cake Wallet va afficher une phrase de récupération de 25 mots.
-
-Ces mots permettent de restaurer votre portefeuille :
-
-- sur un nouveau téléphone ;
-- après une perte ou un changement d'appareil.
-
-## Règles importantes
-
-✅ Notez ces mots sur papier.
-
-Encore mieux :
-
-- utilisez une plaque métallique résistante ;
-- conservez plusieurs copies dans des endroits sécurisés.
-
-❌ Ne faites pas de capture d'écran.
-
-❌ Ne stockez pas cette phrase dans un cloud.
-
-❌ Ne partagez jamais ces mots.
-
-Toute personne possédant cette phrase possède votre portefeuille.
-
-## Configurer l'affichage en euros
-
-Par défaut, Cake Wallet peut afficher les montants en dollars.
-
-Pour passer en euros :
-
-1. Ouvrez les paramètres.
-2. Allez dans **Affichage**.
-3. Sélectionnez **EUR** comme devise.
+Par défaut, Cake Wallet peut afficher la contre-valeur de votre solde en dollars. Pour passer en euros, ouvrez les paramètres, allez dans **Affichage** et sélectionnez **EUR** comme devise.
 
 ## Recevoir des Monero
 
-Dans Cake Wallet :
+Pour recevoir un paiement, touchez **Recevoir** : l'application affiche votre adresse Monero sous forme de texte et de QR code. Les deux représentent la même adresse ; transmettez l'une ou l'autre à la personne qui doit vous payer, en copiant l'adresse ou en lui faisant scanner le QR code.
 
-1. Cliquez sur **Recevoir**.
-2. Copiez votre adresse Monero.
-3. Partagez-la avec la personne qui doit vous envoyer des XMR.
-
-Vous pouvez également utiliser le QR code.
-
-Les deux méthodes correspondent à la même adresse.
+Le paiement apparaît dans l'application peu après son envoi, mais il doit encore être confirmé par le réseau Monero. Le solde correspondant reste indisponible pendant une vingtaine de minutes, le temps que la transaction soit inscrite dans plusieurs blocs.
 
 ## Envoyer des Monero
 
-Pour envoyer des XMR :
+Pour payer, touchez **Envoyer**, puis saisissez l'adresse du destinataire ou, mieux, scannez son QR code : une adresse Monero compte près d'une centaine de caractères, et une erreur de saisie est vite arrivée. Indiquez ensuite le montant, ajoutez une note si vous le souhaitez, et validez.
 
-1. Cliquez sur **Envoyer**.
-2. Saisissez l'adresse du destinataire.
-3. Indiquez le montant.
-4. Ajoutez éventuellement une note.
-5. Validez la transaction.
+Les frais de transaction de Monero sont faibles, généralement de l'ordre de quelques centimes. Cake Wallet vous permet d'augmenter la priorité de la transaction, et donc ses frais, si vous êtes pressé.
 
-Vous pouvez scanner directement un QR code pour éviter les erreurs.
-
-### Les frais de transaction
-
-Les frais Monero sont généralement très faibles.
-
-Cake Wallet permet d'ajuster le niveau de priorité de la transaction selon votre besoin de rapidité.
-
-## Confirmation d'une transaction
-
-Une transaction apparaît rapidement après son envoi.
-
-Cependant :
-
-- elle doit ensuite être confirmée par le réseau ;
-- le solde peut rester temporairement indisponible pendant la synchronisation.
-
-Vérifiez que Cake Wallet est correctement synchronisé avant d'effectuer un paiement.
+> [!TIP]
+> Avant d'envoyer un paiement, vérifiez que l'application est bien synchronisée avec le réseau. Un portefeuille qui n'est pas à jour peut afficher un solde inexact ou ne pas parvenir à envoyer la transaction.
 
 ## Acheter du Monero avec des euros
 
-Cake Wallet permet d'acheter du Monero directement depuis l'application.
+Cake Wallet permet d'acheter du Monero sans quitter l'application. Touchez **Acheter**, choisissez l'un des prestataires proposés et le montant souhaité, puis effectuez le virement bancaire demandé. Votre adresse Monero est renseignée automatiquement : les XMR arrivent directement dans votre portefeuille.
 
-### Procédure
+Ces prestataires prélèvent en général entre 1 et 3 % de frais, et ils peuvent exiger une vérification d'identité ([[KYC]]) selon le montant. Si vous préférez éviter cette vérification, le tutoriel [Acheter du Monero sans KYC](<%= tutorial_path("monero-nokyc") %>) présente une autre méthode.
 
-1. Cliquez sur **Acheter**.
-2. Choisissez le prestataire disponible.
-3. Sélectionnez le montant souhaité.
-4. Effectuez le virement bancaire demandé.
+## Dépenser vos Monero
 
-Votre adresse Monero est automatiquement utilisée pour recevoir les fonds.
+Le plus simple pour dépenser vos XMR est de payer directement un commerçant qui les accepte. La [carte de Sortie de Banque](<%= maps_path %>) recense les commerces qui acceptent Monero ou Bitcoin, près de chez vous comme en ligne.
 
-### À propos des achats
-
-Selon le montant et le prestataire, une procédure de vérification d'identité peut être demandée.
-
-Les frais varient généralement entre 1 et 3 %.
-
-## Dépenser ses Monero
-
-Monero peut être utilisé auprès de certains commerçants.
-
-Pour trouver des commerces acceptant les cryptomonnaies :
-
-- utilisez la carte Sortie de Banque ;
-- recherchez les commerces proches de chez vous.
-
-Si aucun commerce n'accepte directement Bitcoin ou Monero dans votre région, des services comme Bitrefill permettent d'utiliser des cryptomonnaies pour acheter certains services et cartes cadeaux.
+Si aucun commerce n'est encore à votre portée, des services comme Bitrefill vendent des cartes cadeaux et des recharges de nombreuses enseignes classiques, payables en cryptomonnaies.
 
 ## Les bonnes pratiques de sécurité
 
-Pour rester souverain :
+Une fois votre portefeuille en place, quelques habitudes suffisent à le garder sûr : conservez votre phrase de récupération hors ligne, vérifiez l'adresse du destinataire avant chaque envoi, et mettez l'application à jour régulièrement. Gardez sur votre téléphone ce que vous accepteriez de perdre, comme l'argent d'un porte-monnaie, et n'utilisez jamais un portefeuille dont vous ne détenez pas les clés.
 
-- gardez toujours votre phrase de récupération hors ligne ;
-- vérifiez les adresses avant d'envoyer une transaction ;
-- maintenez votre application à jour ;
-- n'utilisez jamais un portefeuille dont vous ne possédez pas les clés.
-
-## Conclusion
-
-En quelques étapes, vous disposez maintenant :
-
-- d'un portefeuille Monero personnel ;
-- de la capacité d'envoyer et recevoir des paiements ;
-- d'un moyen d'acheter du XMR ;
-- d'une solution pour utiliser vos fonds directement chez certains commerçants.
-
-La souveraineté financière commence par le contrôle de ses propres clés.
+Vous disposez maintenant d'un portefeuille Monero personnel, avec lequel vous pouvez recevoir, envoyer, acheter et dépenser des XMR sans dépendre d'aucun intermédiaire. La souveraineté financière commence par là : le contrôle de vos propres clés.

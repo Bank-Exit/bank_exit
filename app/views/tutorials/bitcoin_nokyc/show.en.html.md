@@ -1,31 +1,38 @@
-> [!IMPORTANT]
-> There are several ways to buy bitcoin. The best option depends on your priorities: privacy, simplicity, liquidity, and the level of autonomy you are looking for.
+Buying Bitcoin on a traditional exchange almost always requires identity verification ([[KYC]]). Your name then stays tied to your purchases and, since all Bitcoin transactions are public, to everything you later do with those bitcoins. This guide presents the solutions that let you avoid this verification, then those that require it, to help you choose according to your priorities: privacy, simplicity or autonomy.
 
 > [!WARNING]
-> **Services requiring identity verification (KYC)** permanently associate your identity with your bitcoin purchases. This information may be retained by the service and shared with authorities upon legal request. If privacy is important to you, consider using peer-to-peer (P2P) alternatives instead.
+> A provider that verifies your identity keeps this information and may hand it over to the authorities, or lose it in a data breach. If your privacy matters, favor P2P solutions whenever possible.
 
 {{toc}}
 
-## Peer-to-peer (P2P) solutions
+## P2P solutions
 
-P2P platforms allow you to buy bitcoin directly from other individuals, without relying on a traditional exchange. They generally offer greater privacy and autonomy, although ease of use and decentralization vary.
+[[P2P]] (peer-to-peer) platforms connect you with other individuals who sell their bitcoins. The platform matches buyers and sellers and secures the trade, usually by locking the seller's bitcoins until they confirm they received your payment. You gain privacy and autonomy, at the cost of a slightly longer learning curve and prices often a little above the market.
 
-### Mobile
+### On a phone
 
-- **[Peach Bitcoin](https://peachbitcoin.com/)**: a mobile-first P2P marketplace that connects buyers and sellers directly, without mandatory KYC.
-- **[RoboSats](https://learn.robosats.com/)**: a privacy-focused P2P marketplace accessible from both mobile and desktop through the Tor network. No account or identity verification is required.
+[**Peach Bitcoin**](https://peachbitcoin.com/) is the simplest app to get started: it lets you buy Bitcoin from other users, without KYC, with common payment methods such as bank transfers.
 
-### Desktop / Web
+[**RoboSats**](https://learn.robosats.com/) goes further in privacy: you access it through the [[Tor]] network, without creating an account, and trades are settled over the [[LN|Lightning Network]].
 
-- **[Noones](https://noones.com/)**: a P2P marketplace offering a wide range of payment methods for buying bitcoin directly from other users.
-- **[RetoSwap](https://retoswap.com/)**: an open-source, decentralized P2P marketplace designed for users seeking greater autonomy.
-- **[Bisq](https://bisq.network/)**: a fully decentralized desktop application for buying and selling bitcoin. It offers a high level of privacy and censorship resistance, but is intended for more experienced users.
+### On a computer
 
-## Centralized services (KYC)
+[**Bisq**](https://bisq.network/) is a fully decentralized desktop application, with no central server and no KYC. Very respectful of privacy and resistant to censorship, it nevertheless requires some experience and a security deposit in bitcoins for each trade.
 
-These services are generally easier to use and may offer better liquidity, but they usually require identity verification (Know Your Customer, or KYC), making your bitcoin purchases traceable.
+[**RetoSwap**](https://retoswap.com/) is a decentralized, open source marketplace built around Monero. Among other things, it lets you trade Monero for Bitcoin, and is meant for users already comfortable with wallets.
 
-- **[Pocket Bitcoin](https://pocketbitcoin.com/)**: a simple service for buying bitcoin with identity verification.
-- **[ChangeNOW](https://changenow.io/)**: may allow bitcoin purchases using various payment methods, including bank cards, depending on local regulations and service availability.
+[**Noones**](https://noones.com/) is an online P2P marketplace that accepts a very wide range of payment methods. Check its terms before using it: platforms of this kind may require identity verification depending on the country or the amount.
 
-There is no one-size-fits-all solution. Consider the trade-offs between convenience, privacy, and sovereignty before choosing how to acquire your bitcoin.
+## Services with identity verification
+
+Centralized services are easier to use and often offer better prices, but in most cases they require identity verification, which makes your purchases traceable. If you use them, have the bitcoins sent to a [[Wallet|non-custodial wallet]] rather than leaving them on the platform.
+
+[**Pocket Bitcoin**](https://pocketbitcoin.com/) lets you buy Bitcoin by bank transfer, once or every month, and receive it directly in your own wallet.
+
+[**ChangeNOW**](https://changenow.io/) lets you buy Bitcoin, depending on the country and the regulations in force, with various payment methods, including bank cards.
+
+## Which solution to choose?
+
+No solution is perfect. For a small first purchase, Peach Bitcoin offers a good balance between simplicity and privacy. If privacy is your priority, RoboSats and Bisq better protect your identity. Services with KYC remain an option when simplicity comes first, knowing that your purchases will be tied to your name.
+
+If you are looking to buy Monero instead, the tutorial [Buy Monero without KYC](<%= tutorial_path("monero-nokyc") %>) presents a suitable method.

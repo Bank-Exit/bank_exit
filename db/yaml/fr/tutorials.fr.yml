@@ -7,14 +7,14 @@
   banner: banner-offline
   overview: Importez facilement les commerçants dans CoMaps à partir d'un fichier existant.
 
-- title: Cake Wallet et Monero
+- title: Installer et utiliser Cake Wallet avec Monero
   identifier: cakewallet-monero
   level: 0
   time: 15
   created_at: "2024-05-12"
   highlight: true
   banner: banner-library
-  overview: Découvrez comment installer, configurer et utiliser Cake Wallet avec Monero.
+  overview: Installez Cake Wallet, créez votre portefeuille Monero et apprenez à recevoir, envoyer, acheter et dépenser vos XMR sans intermédiaire.
   coins: ["monero"]
   content_origin: transcript
 
@@ -37,24 +37,24 @@
   overview: Découvrez Nostr, un réseau social décentralisé, libre et résistant à la censure.
   content_origin: ai_assisted
 
-- title: Acheter du Bitcoin non KYC
+- title: Acheter du Bitcoin sans KYC
   identifier: bitcoin-nokyc
   level: 2
   time: 10
   created_at: "2026-07-31"
   banner: banner-library
-  overview: Apprenez à acheter du Bitcoin sans KYC tout en préservant votre vie privée.
+  overview: Comparez les plateformes P2P et les services centralisés pour acheter du Bitcoin sans vérification d'identité et protéger votre vie privée.
   coins: ["bitcoin"]
   content_origin: ai_assisted
 
-- title: Acheter du Monero non KYC
+- title: Acheter du Monero sans KYC
   identifier: monero-nokyc
   level: 2
   time: 10
   created_at: "2026-07-11"
   highlight: true
   banner: banner-library
-  overview: Découvrez les meilleures méthodes pour acheter du Monero sans KYC.
+  overview: Achetez vos premiers Monero par virement bancaire sur BIM Exchange, sans pièce d'identité, et recevez-les directement sur votre portefeuille.
   coins: ["monero"]
   content_origin: transcript
 
@@ -75,7 +75,7 @@
   created_at: "2024-08-07"
   banner: banner-library
   coins: ["monero"]
-  overview: Créez une cagnotte en Monero et recevez des dons de manière simple et privée.
+  overview: Créez une cagnotte Monero avec Kuno pour recevoir des dons que personne ne peut bloquer, sans jamais confier vos fonds à un intermédiaire.
   content_origin: transcript
 
 - title: Faire tourner un noeud EasyMonerod

@@ -1,31 +1,38 @@
-> [!IMPORTANT]
-> Il existe plusieurs façons d'acheter du bitcoin. Le meilleur choix dépend de vos priorités : confidentialité, simplicité, liquidité ou encore niveau d'autonomie recherché.
+Acheter du Bitcoin sur une plateforme d'échange classique impose presque toujours une vérification d'identité ([[KYC]]). Votre nom reste alors associé à vos achats, et comme toutes les transactions Bitcoin sont publiques, à tout ce que vous ferez ensuite de ces bitcoins. Ce guide présente les solutions qui permettent d'éviter cette vérification, puis celles qui l'exigent, pour vous aider à choisir selon vos priorités : confidentialité, simplicité ou autonomie.
 
 > [!WARNING]
-> **Les services exigeant une vérification d'identité (KYC)** associent durablement votre identité à vos achats de bitcoins. Ces informations peuvent être conservées par le prestataire et communiquées aux autorités sur demande. Si la confidentialité est importante pour vous, privilégiez autant que possible les solutions en pair à pair (P2P).
+> Un prestataire qui vérifie votre identité conserve ces informations et peut les transmettre aux autorités, ou les perdre lors d'une fuite de données. Si votre vie privée compte, privilégiez autant que possible les solutions P2P.
 
 {{toc}}
 
-## Solutions P2P (pair à pair)
+## Les solutions P2P
 
-Les plateformes P2P permettent d'acheter du bitcoin directement auprès d'autres particuliers, sans passer par une plateforme d'échange traditionnelle. Elles offrent généralement davantage de confidentialité et d'autonomie, avec des compromis différents en matière de simplicité d'utilisation et de décentralisation.
+Les plateformes [[P2P]] (pair-à-pair) vous mettent en relation avec d'autres particuliers qui vendent leurs bitcoins. La plateforme rapproche acheteurs et vendeurs et sécurise l'échange, en général en bloquant les bitcoins du vendeur jusqu'à ce qu'il confirme avoir reçu votre paiement. Vous gagnez en confidentialité et en autonomie, au prix d'une prise en main un peu plus longue et de prix souvent légèrement supérieurs à ceux du marché.
 
-### Mobile
+### Sur téléphone
 
-- **[Peach Bitcoin](https://peachbitcoin.com/)** : une application mobile permettant d'acheter du bitcoin directement auprès d'autres utilisateurs, sans KYC obligatoire.
-- **[RoboSats](https://learn.robosats.com/)** : une place de marché P2P axée sur la confidentialité, accessible via le réseau Tor, sans création de compte ni vérification d'identité.
+[**Peach Bitcoin**](https://peachbitcoin.com/) est l'application la plus simple pour débuter : elle permet d'acheter du Bitcoin à d'autres utilisateurs, sans KYC, avec des moyens de paiement courants comme le virement.
 
-### Ordinateur / Web
+[**RoboSats**](https://learn.robosats.com/) va plus loin dans la confidentialité : on y accède par le réseau [[Tor]], sans créer de compte, et les échanges se règlent par le [[LN|réseau Lightning]].
 
-- **[Noones](https://noones.com/)** : une place de marché P2P proposant de nombreux moyens de paiement pour acheter du bitcoin directement auprès d'autres particuliers.
-- **[RetoSwap](https://retoswap.com/)** : une solution P2P open source et décentralisée destinée aux utilisateurs recherchant davantage d'autonomie.
-- **[Bisq](https://bisq.network/)** : une application de bureau entièrement décentralisée permettant d'acheter et de vendre du bitcoin en pair à pair. Très respectueuse de la vie privée et résistante à la censure, elle s'adresse plutôt aux utilisateurs expérimentés.
+### Sur ordinateur
 
-## Services centralisés (KYC)
+[**Bisq**](https://bisq.network/) est une application de bureau entièrement décentralisée, sans serveur central ni KYC. Très respectueuse de la vie privée et résistante à la censure, elle demande toutefois un peu d'expérience et un dépôt de garantie en bitcoins pour chaque échange.
 
-Ces services sont généralement plus simples d'utilisation et offrent souvent une meilleure liquidité, mais nécessitent dans la plupart des cas une vérification d'identité (KYC), rendant vos achats de bitcoins traçables.
+[**RetoSwap**](https://retoswap.com/) est une place de marché décentralisée et open source, construite autour de Monero. Elle permet notamment d'échanger du Monero contre du Bitcoin, et s'adresse aux utilisateurs qui maîtrisent déjà les portefeuilles.
 
-- **[Pocket Bitcoin](https://pocketbitcoin.com/)** : une solution simple pour acheter du bitcoin, avec une procédure de vérification d'identité.
-- **[ChangeNOW](https://changenow.io/)** : permet, selon les pays et les réglementations en vigueur, d'acheter du bitcoin via différents moyens de paiement, notamment par carte bancaire.
+[**Noones**](https://noones.com/) est une place de marché P2P en ligne qui accepte un très grand nombre de moyens de paiement. Vérifiez ses conditions avant de l'utiliser : les plateformes de ce type peuvent demander une vérification d'identité selon le pays ou le montant.
 
-Il n'existe pas de solution universelle. Prenez le temps de comparer les compromis entre simplicité, confidentialité et souveraineté afin de choisir la méthode la plus adaptée à vos besoins.
+## Les services avec vérification d'identité
+
+Les services centralisés sont plus simples à utiliser et offrent souvent de meilleurs prix, mais ils exigent dans la plupart des cas une vérification d'identité qui rend vos achats traçables. Si vous les utilisez, faites envoyer les bitcoins sur un [[Wallet|portefeuille non custodial]] plutôt que de les laisser sur la plateforme.
+
+[**Pocket Bitcoin**](https://pocketbitcoin.com/) permet d'acheter du Bitcoin par virement, ponctuellement ou chaque mois, et de le recevoir directement sur votre propre portefeuille.
+
+[**ChangeNOW**](https://changenow.io/) permet, selon les pays et la réglementation en vigueur, d'acheter du Bitcoin avec différents moyens de paiement, dont la carte bancaire.
+
+## Quelle solution choisir ?
+
+Aucune solution n'est parfaite. Pour un premier achat de petit montant, Peach Bitcoin offre un bon équilibre entre simplicité et confidentialité. Si la vie privée est votre priorité, RoboSats et Bisq protègent davantage votre identité. Les services avec KYC restent une option lorsque la simplicité prime, en sachant que vos achats seront liés à votre nom.
+
+Si vous cherchez plutôt à acheter du Monero, le tutoriel [Acheter du Monero sans KYC](<%= tutorial_path("monero-nokyc") %>) présente une méthode adaptée.

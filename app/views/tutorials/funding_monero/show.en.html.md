@@ -1,237 +1,56 @@
-> [!IMPORTANT]
-> This tutorial explains how to create a Monero fundraiser using **Kuno**, an open source platform that allows you to collect donations without relying on a centralized intermediary.
-
-Monero is a cryptocurrency designed to provide strong transaction privacy. Unlike many traditional crowdfunding platforms, a Monero fundraiser allows you to receive funds without the risk of arbitrary blocking by a company or authority.
-
-{{toc}}
+Crowdfunding platforms such as Leetchi or GoFundMe belong to private companies. They can suspend a fundraiser they dislike, demand supporting documents or block access to the funds, and they have already done so for perfectly legal causes. A Monero fundraiser avoids this risk: donations go straight to your wallet, with no financial intermediary able to hold them back. This tutorial shows you how to create one with **Kuno**, a dedicated open source platform.
 
 <%= video_embed(
 url: "https://youtube.com/embed/76vxvYrFar4",
-title: "Create an INSTOPPABLE kitty in 10 minutes with Monero and KUNO!",
+title: "Create an UNSTOPPABLE fundraiser in 10 minutes with Monero and KUNO!",
 created_at: "2024-08-07"
 ) %>
 
-## About Kuno
+{{toc}}
 
-[Kuno](https://kuno.anne.media) is an open source platform that allows users to create Monero fundraisers.
+## Why a Monero fundraiser?
 
-The platform hosts various types of projects:
+With a Monero fundraiser, each donation is a transaction sent directly to your address. Once confirmed, it can be neither reversed nor blocked, and no company holds the money on your behalf. Kuno only presents the project and displays the donations received: if the website went down, the funds already raised would remain in your wallet, and your supporters could keep sending donations to the same address.
 
-- documentaries;
-- artistic projects;
-- citizen initiatives;
-- humanitarian aid;
-- translations;
-- community projects.
+On top of this censorship resistance, Monero keeps its transactions private. Donors remain anonymous, yet you can prove the amounts received and their dates, which lets you stay accountable without exposing anyone.
 
-Each fundraiser contains:
+## Discover Kuno
 
-- a project description;
-- a funding goal;
-- the Monero receiving address;
-- the donation history;
-- information identifying the project creator.
+[Kuno](https://kuno.anne.media) hosts all kinds of fundraisers: documentaries, artistic projects, citizen initiatives, humanitarian aid, translations or community projects. Each page presents the project and its organizer, the funding goal, the Monero receiving address with its QR code, and the history of donations. To contribute, a donor only has to scan the QR code or copy the address from their own wallet.
 
-Donors can participate simply by scanning a QR code or copying the Monero address associated with the fundraiser.
+The collective's first fundraiser, set up to support farmers, is a good example. It raised more than 5.65 [[XMR]] from about thirty contributors, several hundred euros at the time. Its page details how the funds are meant to be used, with photos, and anyone can follow the history of donations there.
 
-### Example of a fundraiser
+## Prepare your Monero wallet
 
-One of the first fundraisers created by the Collective was dedicated to supporting farmers.
+Kuno needs two pieces of information from your wallet: your primary address, to receive the donations, and your private view key, to display them. If you do not have a wallet yet, first follow the tutorial [Install and use Cake Wallet with Monero](<%= tutorial_path("cakewallet-monero") %>). Ideally, create a wallet dedicated to the fundraiser, separate from the one you use every day.
 
-It raised:
+### Get your primary address
 
-- more than 5.65 XMR;
-- from around thirty contributors;
-- representing several hundred euros depending on the Monero price at the time of donations.
+In Cake Wallet, tap **Receive** on the main screen and copy your address. Make sure it is the primary address, which starts with `4`, and not a subaddress, which starts with `8`: Kuno can only track donations with the primary address.
 
-Contributors remain anonymous, but the Monero blockchain allows verification of received amounts and transaction dates.
+### Get your private view key
 
-The fundraiser also contains:
+The private view key lets you see the payments received by a wallet, but not spend them. It is what allows Kuno to detect donations and compute the amount raised, without ever being able to touch your funds.
 
-- a description explaining how the funds will be used;
-- photos;
-- a history of received donations;
-- optional comments.
+To display it in Cake Wallet, open the settings, go to **Security and backup**, choose **Show seed and keys** and enter your PIN code. Scroll down to the `Secret view key` line and copy only this key.
 
-### Why use a Monero fundraiser?
+> [!CAUTION]
+> Never share your [[Seed|recovery phrase]] or your private spend key (`Secret spend key`), with Kuno or anyone else: they give full access to your funds.
 
-Traditional platforms such as Leetchi or GoFundMe rely on private companies.
+## Create the fundraiser
 
-They may potentially:
+Go to [Kuno](https://kuno.anne.media) and click **Start a Kuno**. Start with the title, then the description, which will earn you most of the donors' trust. Explain who you are, why you are launching this fundraiser, how the money will be used and what you hope to achieve. Also say how to contact you or check your identity, for example by linking to your website or social networks if you already have a community. Images, tags and contact links complete the page.
 
-- block a fundraiser;
-- request additional documentation;
-- suspend an account;
-- prevent access to funds.
+Then set the goal, in Monero. A realistic amount is best: a first fundraiser that reaches its goal reassures contributors and gives momentum to the next ones.
 
-With a Monero fundraiser:
+Finally, enter your Monero address, your private view key and a password. The email address is optional, but it will let you edit the fundraiser later and get a notification for each donation. Click **Start**: your fundraiser is online.
 
-- received funds cannot be reversed;
-- no financial intermediary controls payments;
-- the fundraiser remains accessible even if the website disappears.
+## Receive and track donations
 
-The Kuno platform itself could theoretically become unavailable, but funds already sent remain permanently recorded on the Monero blockchain.
+Your page now displays the QR code, the address, the goal and the progress of the fundraiser. To donate, your supporters open their Monero wallet, scan the QR code, choose an amount and send the transaction. Thanks to the private view key, each donation appears automatically on the fundraiser.
 
-This technology therefore enables the creation of fundraising tools that are more resistant to censorship.
-
-## Create a Kuno fundraiser
-
-Go to: https://kuno.anne.media, then click **Start a Kuno**. Creating a fundraiser involves several steps.
-
-### General information
-
-You need to provide:
-
-- the fundraiser title;
-- a description;
-- a funding goal;
-- a Monero address;
-- a private view key;
-- optionally an email address and password.
-
-### Title and description
-
-The description is an essential element.
-
-It should explain:
-
-- why you are creating this fundraiser;
-- who you are;
-- how the funds will be used;
-- what results are expected;
-- how people can contact you or verify your identity.
-
-If you already have an existing community, mention it to increase trust.
-
-You can also add:
-
-- images;
-- tags;
-- contact links.
-
-### Setting a goal
-
-The goal corresponds to the amount of Monero you want to raise.
-
-It is preferable to start with a realistic objective.
-
-An initial success helps:
-
-- demonstrate that the project works;
-- reassure contributors;
-- build momentum around the fundraiser.
-
-### Create a Monero wallet with Cake Wallet
-
-[See the Cake Wallet tutorial](<%= url_for tutorial_path("cakewallet-monero") %>)
-
-### Retrieve your Monero address
-
-In Cake Wallet:
-
-1. Open the main screen.
-2. Click **Receive**.
-3. Copy your Monero address.
-
-This address will be used to receive donations.
-
-A standard Monero address generally starts with `4`.
-
-Do not use:
-
-- a subaddress starting with `8`;
-- another secondary address.
-
-Kuno must use the primary address in order to correctly track payments.
-
-### Retrieve your private view key
-
-Kuno requires your **private view key** to detect incoming transactions.
-
-This key only allows:
-
-- observing incoming transactions;
-- calculating the amount received.
-
-It does not allow:
-
-- sending funds;
-- spending your Monero.
-
-In Cake Wallet:
-
-1. Open the settings.
-2. Go to **Security and Backup**.
-3. Select **Show seed phrase and keys**.
-4. Enter your PIN code.
-5. Scroll down until you find:
-
-`Secret view key`
-
-Copy only this key.
-
-Never share:
-
-- your recovery phrase;
-- your private spend key.
-
-### Finalize the fundraiser
-
-Return to Kuno and provide:
-
-- your Monero address;
-- your private view key;
-- an optional email address;
-- a password.
-
-The email address can allow you to modify the fundraiser later.
-
-You can also enable notifications when new donations are received.
-
-Click **Start**.
-
-Your fundraiser is now created.
-
-## Receiving donations
-
-Your fundraiser will display:
-
-- a QR code;
-- your Monero address;
-- your funding goal;
-- your progress.
-
-Contributors can then:
-
-1. open their Monero wallet;
-2. scan the QR code;
-3. choose an amount;
-4. send the transaction.
-
-Donations will automatically appear on the fundraiser thanks to the private view key.
-
-## Tracking funds
-
-Incoming transactions will be visible on Kuno.
-
-However, Kuno cannot see spending activity from your wallet.
-
-The platform only displays:
-
-- received donations;
-- collected amounts;
-- incoming transaction history.
-
-Your expenses remain private.
+Kuno, however, only sees incoming payments: what you spend from this wallet stays private. If you want to report on how the funds are used, post updates about the project in the description yourself.
 
 ## Best practices
 
-To keep your fundraiser secure:
-
-- keep your recovery phrase offline;
-- never share your private keys;
-- use a dedicated Monero address for the fundraiser;
-- clearly explain how funds will be used;
-- provide verification methods for contributors.
-
-A Monero fundraiser allows you to regain control over crowdfunding by removing intermediaries and providing stronger resistance to censorship.
+A successful fundraiser relies on trust. Keep your recovery phrase offline, use a wallet dedicated to the fundraiser, explain clearly how the funds will be used and give contributors ways to check who you are. You take back control of how your projects are funded, with no intermediary able to stop them.

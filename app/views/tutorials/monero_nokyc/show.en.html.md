@@ -1,22 +1,7 @@
-> [!IMPORTANT]
-> This tutorial explains how to buy Monero (XMR) using [**BIM Exchange**](http://exchange.bim.finance), taking into account recent changes in exchange services and current regulations.
->
-> Before getting started, keep in mind that cryptocurrencies are volatile assets. This tutorial only explains how the platform works and does not constitute investment advice.
+Most exchanges require identity verification ([[KYC]]) before selling cryptocurrencies, and many have delisted Monero under pressure from regulators. There are still simple ways to get some without showing an ID document. This tutorial presents the most accessible one for beginners: a purchase by bank transfer on [**BIM Exchange**](https://exchange.bim.finance).
 
 > [!WARNING]
-> The collective does not receive any payment for selecting these projects or featuring them in its strategy or on this website. All of these recommendations are made on a voluntary basis.
-
-{{toc}}
-
-## Available solutions to buy Monero
-
-There are several ways to acquire Monero:
-
-- **BIM Exchange**, the solution presented in this tutorial, which allows you to easily buy or sell Bitcoin and Monero through a bank transfer.
-- **Peer-to-peer (P2P)** platforms, which directly connect individuals with each other.
-- More advanced decentralized solutions, such as **RetoSwap**, designed for experienced users who want to perform exchanges in a decentralized way.
-
-In this guide, we focus on using **BIM Exchange**.
+> Cryptocurrencies are volatile assets. This tutorial describes how a platform works and does not constitute investment advice. The collective receives no payment for presenting it: this recommendation is made on a voluntary basis.
 
 <%= video_embed(
 url: "https://youtube.com/embed/q61XhYwMrK0",
@@ -24,87 +9,44 @@ title: "Buy/sell Monero in 2026 - No KYC (BIM - P2P)",
 created_at: "2026-01-13"
 ) %>
 
-## Step 1 – Access BIM Exchange
+{{toc}}
 
-Go to **BIM Exchange**.
+## Ways to buy Monero
 
-Click on **Buy**, then select **Monero (XMR)**.
+Three main kinds of solutions let you buy Monero without going through a traditional exchange. Transfer-based purchase services, such as **BIM Exchange**, are the simplest: you pay in euros from your bank and receive [[XMR]] in your wallet. **[[P2P]]** (peer-to-peer) platforms put buyers and sellers in direct contact, which better protects your privacy but takes a little more practice. Finally, decentralized marketplaces such as **RetoSwap** are meant for experienced users who want to trade without any intermediary.
 
-## Step 2 – Choose the amount to purchase
+This tutorial covers the first solution, the best suited to a first purchase.
 
-Enter the amount you would like to pay in euros.
+## Prepare your Monero wallet
 
-The platform automatically calculates the amount of Monero you will receive based on the current exchange rate.
+The Monero you buy are sent straight to your wallet, so you need one before you start. If you do not have one yet, the tutorial [Install and use Cake Wallet with Monero](<%= tutorial_path("cakewallet-monero") %>) guides you step by step. You will need your Monero receiving address, which you will find by tapping **Receive** in your wallet.
 
-For your first purchase, it is recommended to start with a small amount (for example, **€50**) to become familiar with the platform before making larger transactions.
+## Place an order on BIM Exchange
 
-Then click **Next**.
+Go to [BIM Exchange](https://exchange.bim.finance), click **Buy**, then select **Monero (XMR)**. Enter the amount you want to pay in euros: the platform immediately calculates how much Monero you will receive at the current exchange rate. The first time, start with a small amount, for example €50, to get familiar with the process.
 
-## Step 3 – Enter your information
-
-Fill in the requested information:
-
-- your first name
-- your last name
-- your email address (useful to receive order tracking information)
-
-You will also need to provide **your Monero receiving address**.
+Click **Next**, then enter your first name, last name and email address, which is used to send you order updates. Finally, paste your Monero receiving address.
 
 > [!NOTE]
-> This is not your postal address, but the public address of your Monero wallet.
+> The address requested is not your postal address but the public address of your Monero wallet. Check its first and last characters after pasting it: Monero sent to a wrong address are lost.
 
-If you do not have a wallet yet, create one before continuing. You can then copy your public address and paste it into the form.
+## Review the order summary
 
-Once all information has been entered, click **Next**.
+After you click **Next**, the platform displays your order summary: the amount to transfer, BIM Exchange's IBAN, the BIC code if your bank needs it and, above all, a **unique payment reference**. Take the time to read everything again before making the transfer.
 
-## Step 4 – Review the order summary
+## Make the bank transfer
 
-The platform will display a summary of your order.
+From your online bank, add BIM Exchange as a payee with the IBAN shown, then prepare a transfer for the exact amount of the order. Copy the payment reference, unchanged, into the field intended for it; depending on the bank, it is called "reference", "description" or "message to the payee".
 
-You will find:
+> [!IMPORTANT]
+> This reference is what allows BIM Exchange to link your transfer to your order, and therefore to your Monero address. Without it, your order will be delayed.
 
-- the amount to send;
-- the BIM Exchange IBAN;
-- the BIC/SWIFT code if required;
-- a **unique payment reference**.
+## Receive your Monero
 
-Take the time to verify all this information before making the bank transfer.
+As soon as your transfer is received, BIM Exchange sends the Monero to the address you entered. The delay mostly depends on the banks: expect anywhere from an hour to a few business days. The XMR then appear in your wallet, like any incoming payment.
 
-## Step 5 – Make the bank transfer
+## After your first purchase
 
-Log in to your online banking service.
+Your Monero now belong to you: you can keep them in your wallet or spend them with the merchants who accept them, listed on the [Bank-Exit map](<%= maps_path %>) and in its directories of online shops.
 
-If necessary, add BIM Exchange as a new beneficiary using the provided IBAN.
-
-When making your transfer:
-
-- enter the indicated amount;
-- copy **exactly** the payment reference into the appropriate field (reference or transfer description, depending on your bank).
-
-> [!NOTE]
-> **This reference is essential.** It allows BIM Exchange to match your payment with your order and send the Monero to the correct wallet.
-
-Without this reference, your order processing may be delayed.
-
-## Step 6 – Receive your Monero
-
-After receiving your bank transfer, BIM Exchange processes your order.
-
-The processing time may vary depending on your bank, but Monero is generally received within **one hour to a few business days**.
-
-The funds will appear directly in your Monero wallet.
-
-## After your purchase
-
-Once you have received your Monero, you can:
-
-- keep it in your wallet;
-- use it as a payment method with merchants that accept Monero;
-- browse Bank Exit directories to find physical stores and online shops that accept this payment method.
-
-## Best practices
-
-- Start with a small amount to become familiar with how the platform works.
-- Carefully verify your receiving address before confirming your order.
-- Never forget to include the required payment reference when making your bank transfer.
-- Make sure you comply with the legal and tax obligations related to cryptoassets in your country.
+For your next purchases, keep the same habits: check your receiving address before confirming, never forget the payment reference, and comply with your country's tax rules on crypto-assets.

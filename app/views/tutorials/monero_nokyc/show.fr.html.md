@@ -1,22 +1,7 @@
-> [!IMPORTANT]
-> Ce tutoriel explique comment acheter du Monero (XMR) avec [**BIM Exchange**](http://exchange.bim.finance), en tenant compte des évolutions des services d'échange et des réglementations en vigueur.
->
-> Avant de commencer, gardez à l'esprit que les cryptomonnaies sont des actifs volatils. Ce tutoriel présente uniquement le fonctionnement de la plateforme et ne constitue pas un conseil en investissement.
+La plupart des plateformes d'échange exigent une vérification d'identité ([[KYC]]) avant de vendre des cryptomonnaies, et beaucoup ont retiré Monero de leur catalogue sous la pression des régulateurs. Il reste pourtant des moyens simples d'en obtenir sans fournir de pièce d'identité. Ce tutoriel présente le plus accessible pour débuter : un achat par virement bancaire sur [**BIM Exchange**](https://exchange.bim.finance).
 
 > [!WARNING]
-> Le collectif ne perçoit aucune rémunération pour avoir sélectionné ce projet ou le mettre en avant dans sa stratégie et sur ce site. Toutes ces recommandations sont faites de manière bénévole.
-
-{{toc}}
-
-## Les solutions disponibles pour acheter du Monero
-
-Plusieurs méthodes permettent d'obtenir du Monero :
-
-- **BIM Exchange**, la solution présentée dans ce tutoriel, qui permet d'acheter ou de vendre facilement du Bitcoin et du Monero par virement bancaire.
-- Les plateformes **pair à pair (P2P)**, qui mettent directement en relation des particuliers.
-- Des solutions décentralisées plus avancées, comme **RetoSwap**, destinées aux utilisateurs expérimentés souhaitant effectuer des échanges de manière décentralisée.
-
-Dans ce guide, nous nous concentrons sur l'utilisation de **BIM Exchange**.
+> Les cryptomonnaies sont des actifs volatils. Ce tutoriel décrit le fonctionnement d'une plateforme et ne constitue pas un conseil en investissement. Le collectif ne perçoit aucune rémunération pour la présenter : cette recommandation est faite de manière bénévole.
 
 <%= video_embed(
 url: "https://youtube.com/embed/q61XhYwMrK0",
@@ -24,86 +9,44 @@ title: "Acheter/vendre du Monero en 2026 - No KYC (BIM - P2P)",
 created_at: "2026-01-13"
 ) %>
 
-## Étape 1 – Accéder à BIM Exchange
+{{toc}}
 
-Rendez-vous sur [**BIM Exchange**](http://exchange.bim.finance).
-Cliquez sur **Buy**, puis sélectionnez **Monero (XMR)**.
+## Les solutions pour acheter du Monero
 
-## Étape 2 – Choisir le montant à acheter
+Trois grandes familles de solutions permettent d'acheter du Monero sans passer par une plateforme d'échange classique. Les services d'achat par virement, comme **BIM Exchange**, sont les plus simples : vous payez en euros depuis votre banque et vous recevez des [[XMR]] sur votre portefeuille. Les plateformes **[[P2P]]** (pair-à-pair) mettent directement en relation acheteurs et vendeurs, ce qui protège mieux votre vie privée mais demande un peu plus de pratique. Enfin, des places de marché décentralisées comme **RetoSwap** s'adressent aux utilisateurs expérimentés qui veulent échanger sans aucun intermédiaire.
 
-Indiquez le montant que vous souhaitez payer en euros.
+Ce tutoriel détaille la première solution, la plus adaptée à un premier achat.
 
-La plateforme calcule automatiquement la quantité de Monero que vous recevrez en fonction du taux de change en vigueur.
+## Préparer votre portefeuille Monero
 
-Pour une première utilisation, il est conseillé de commencer avec un petit montant (par exemple **50 €**) afin de découvrir le fonctionnement de la plateforme avant d'effectuer des opérations plus importantes.
+Les Monero achetés sont envoyés directement sur votre portefeuille : vous devez donc en avoir un avant de commencer. Si ce n'est pas encore le cas, le tutoriel [Installer et utiliser Cake Wallet avec Monero](<%= tutorial_path("cakewallet-monero") %>) vous guide pas à pas. Vous aurez besoin de votre adresse de réception Monero, que vous trouverez en touchant **Recevoir** dans votre portefeuille.
 
-Cliquez ensuite sur **Suivant**.
+## Passer commande sur BIM Exchange
 
-## Étape 3 – Renseigner vos informations
+Rendez-vous sur [BIM Exchange](https://exchange.bim.finance), cliquez sur **Buy**, puis sélectionnez **Monero (XMR)**. Indiquez le montant que vous souhaitez payer en euros : la plateforme calcule aussitôt la quantité de Monero que vous recevrez au taux de change du moment. Pour une première fois, commencez par un petit montant, par exemple 50 €, afin de vous familiariser avec le processus.
 
-Remplissez les informations demandées :
-
-- votre prénom
-- votre nom
-- votre adresse e-mail (utile pour recevoir le suivi de votre commande)
-
-Vous devrez également renseigner **votre adresse de réception Monero**.
+Cliquez sur **Suivant**, puis renseignez votre prénom, votre nom et votre adresse e-mail, qui sert à vous envoyer le suivi de la commande. Collez enfin votre adresse de réception Monero.
 
 > [!NOTE]
-> Il ne s'agit pas de votre adresse postale mais de l'adresse publique de votre portefeuille Monero.
+> L'adresse demandée n'est pas votre adresse postale, mais l'adresse publique de votre portefeuille Monero. Vérifiez-en le début et la fin après l'avoir collée : des Monero envoyés à une mauvaise adresse sont perdus.
 
-Si vous ne possédez pas encore de portefeuille, créez-en un avant de poursuivre. Vous pourrez ensuite copier votre adresse publique et la coller dans le formulaire.
+## Vérifier le récapitulatif
 
-Une fois toutes les informations renseignées, cliquez sur **Suivant**.
+Après avoir cliqué sur **Suivant**, la plateforme affiche le récapitulatif de votre commande : le montant à virer, l'IBAN de BIM Exchange, le code BIC si votre banque le demande, et surtout une **référence de paiement unique**. Prenez le temps de tout relire avant de passer au virement.
 
-## Étape 4 – Vérifier le récapitulatif
+## Effectuer le virement bancaire
 
-La plateforme affiche alors un récapitulatif de votre commande.
+Depuis votre banque en ligne, ajoutez BIM Exchange comme bénéficiaire avec l'IBAN indiqué, puis préparez un virement du montant exact de la commande. Recopiez la référence de paiement, sans la modifier, dans le champ prévu à cet effet ; selon les banques, il s'appelle « libellé », « motif » ou « référence ».
 
-Vous y trouverez notamment :
+> [!IMPORTANT]
+> C'est cette référence qui permet à BIM Exchange de relier votre virement à votre commande, et donc à votre adresse Monero. Sans elle, le traitement de la commande sera retardé.
 
-- le montant à envoyer ;
-- l'IBAN de BIM Exchange ;
-- le code BIC/SWIFT si nécessaire ;
-- une **référence de paiement unique**.
+## Recevoir vos Monero
 
-Prenez le temps de vérifier toutes ces informations avant d'effectuer le virement.
+Dès que votre virement est reçu, BIM Exchange envoie les Monero à l'adresse indiquée. Le délai dépend surtout des banques : comptez entre une heure et quelques jours ouvrés. Les XMR apparaissent alors dans votre portefeuille, comme n'importe quel paiement entrant.
 
-## Étape 5 – Effectuer le virement bancaire
+## Après votre premier achat
 
-Connectez-vous à votre banque en ligne.
+Vos Monero vous appartiennent désormais : vous pouvez les conserver dans votre portefeuille ou les dépenser chez les commerçants qui les acceptent, que vous trouverez sur la [carte de Sortie de Banque](<%= maps_path %>) et dans ses annuaires de boutiques en ligne.
 
-Si nécessaire, ajoutez BIM Exchange comme nouveau bénéficiaire en utilisant l'IBAN fourni.
-
-Lors de votre virement :
-
-- saisissez le montant indiqué ;
-- recopiez **exactement** la référence de paiement dans le champ prévu (libellé ou référence du virement selon votre banque).
-
-> [!NOTE]
-> **Cette référence est indispensable.** Elle permet à BIM Exchange d'associer votre virement à votre commande et d'envoyer les Monero vers le bon portefeuille.
-
-Sans cette référence, le traitement de votre commande risque d'être retardé.
-
-## Étape 6 – Réception du Monero
-
-Après réception de votre virement bancaire, BIM Exchange traite votre commande.
-
-Le délai peut varier selon les banques, mais les Monero sont généralement reçus dans un délai compris entre **une heure et quelques jours ouvrés**.
-
-Ils apparaîtront directement dans votre portefeuille Monero.
-
-## Après votre achat
-
-Une fois vos Monero reçus, vous pouvez :
-
-- les conserver dans votre portefeuille ;
-- les utiliser comme moyen de paiement auprès des commerçants qui acceptent le Monero ;
-- consulter les annuaires de Bank Exit afin de trouver des commerces physiques et des boutiques en ligne qui acceptent ce moyen de paiement.
-
-## Bonnes pratiques
-
-- Commencez avec un faible montant pour vous familiariser avec le fonctionnement de la plateforme.
-- Vérifiez soigneusement votre adresse de réception avant de valider votre commande.
-- N'oubliez jamais d'ajouter la référence demandée lors du virement bancaire.
-- Respectez les obligations légales et fiscales applicables dans votre pays concernant les cryptoactifs.
+Pour vos prochains achats, gardez les mêmes réflexes : vérifiez votre adresse de réception avant de valider, n'oubliez jamais la référence de paiement, et respectez les obligations fiscales de votre pays en matière de cryptoactifs.
