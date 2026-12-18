@@ -1,29 +1,16 @@
-> [!IMPORTANT]
-> Internet repose aujourd’hui sur de grandes plateformes qui centralisent une grande partie de nos échanges : réseaux sociaux, services de messagerie, plateformes de publication ou espaces communautaires.
->
-> Nostr propose une approche différente : un protocole ouvert permettant de publier et d’échanger des informations sans dépendre d’un serveur ou d’une entreprise unique. Pensé comme une infrastructure simple et décentralisée, Nostr donne aux utilisateurs davantage de contrôle sur leur identité numérique et leurs contenus.
+Une grande partie de nos échanges en ligne passe aujourd'hui par quelques plateformes : réseaux sociaux, messageries, espaces de publication. Elles fixent les règles, gardent nos données et peuvent fermer un compte du jour au lendemain. [[Nostr]] part d'une autre idée : plutôt qu'une plateforme de plus, un protocole ouvert, qui permet de publier et d'échanger sans dépendre d'un serveur ni d'une entreprise. Cet article explique comment il fonctionne, ce qu'il apporte et ce qui lui manque encore.
 
 {{toc}}
 
-## Qu’est-ce que Nostr ?
+## Un protocole, pas une application
 
-Nostr signifie **Notes and Other Stuff Transmitted by Relays**. Il ne s’agit pas d’un réseau social particulier, mais d’un **protocole** : un ensemble de règles permettant à différentes applications de communiquer entre elles.
+Nostr signifie _Notes and Other Stuff Transmitted by Relays_, « des notes et autres choses transmises par des relais ». Ce n'est pas un réseau social, mais un ensemble de règles communes qui permettent à des applications différentes de se comprendre, comme le font HTTP pour le web ou SMTP pour l'e-mail. On peut écrire depuis une application Android et être lu par quelqu'un qui utilise un client web, sans que l'une ou l'autre ne contrôle l'ensemble.
 
-Comme HTTP pour le web ou SMTP pour les emails, Nostr définit une manière standardisée d’échanger des informations entre utilisateurs.
+Cette séparation entre le protocole et les applications est au cœur du projet. Votre identité et votre réseau ne sont plus liés à un outil : vous pouvez changer d'application sans perdre vos abonnés ni vos publications.
 
-L’objectif est de permettre à chacun de :
+## Pourquoi un nouveau protocole
 
-- posséder son identité numérique ;
-- publier des messages sans dépendre d’une plateforme centrale ;
-- choisir ses applications ;
-- conserver son réseau en changeant d’outil.
-
-> [!NOTE]
-> Nostr n’est pas une application. C’est une technologie sur laquelle différentes applications peuvent être construites.
-
-## Pourquoi un nouveau protocole ?
-
-Les réseaux sociaux traditionnels fonctionnent généralement avec une architecture centralisée :
+Sur un réseau social classique, tout passe par le serveur d'une seule entreprise. Elle stocke les données, choisit par ses algorithmes ce que chacun voit, et peut à tout moment modifier ses règles, restreindre un compte ou changer la façon dont les contenus circulent.
 
 ```mermaid
 flowchart LR
@@ -48,11 +35,7 @@ flowchart LR
     Bob --> P
 ```
 
-Cette architecture offre une expérience simple, mais elle crée une dépendance envers une plateforme unique.
-
-Une entreprise peut modifier ses règles, limiter l’accès à un compte ou changer la manière dont les contenus sont distribués.
-
-Nostr propose une architecture différente :
+Nostr remplace ce serveur unique par une multitude de **relais** indépendants. Chacun choisit son application et les relais auxquels il se connecte ; tant que deux personnes partagent au moins un relais, elles peuvent se lire.
 
 ```mermaid
 flowchart TB
@@ -87,29 +70,11 @@ flowchart TB
     R2 --- R3
 ```
 
-Dans ce modèle, les utilisateurs communiquent grâce à plusieurs relais indépendants.
+## Une identité fondée sur la cryptographie
 
-## Comment fonctionne Nostr ?
+Nostr ne demande ni adresse e-mail ni mot de passe. Votre identité tient dans une paire de clés. La [[nsec|clé privée]] est votre secret : elle reste sur votre appareil et sert à signer tout ce que vous publiez. La [[npub|clé publique]] est votre identifiant : vous la partagez librement pour que les autres retrouvent votre profil et vérifient que vos messages viennent bien de vous.
 
-Nostr permet de publier des messages sans dépendre d'une plateforme centrale. Au lieu d'envoyer vos publications vers un seul serveur, votre application les transmet à un ou plusieurs **relais**. Les autres utilisateurs peuvent ensuite les consulter à partir de ces relais.
-
-Le fonctionnement est simple :
-
-1. vous rédigez un message dans votre application ;
-2. votre application signe automatiquement ce message avec votre **clé privée** ;
-3. le message signé est publié sur un ou plusieurs **relais** ;
-4. les autres utilisateurs peuvent vérifier son authenticité grâce à votre **clé publique**, puis le consulter avec l'application de leur choix.
-
-## Une identité numérique basée sur la cryptographie
-
-Contrairement aux réseaux sociaux traditionnels, Nostr ne nécessite pas de créer un compte avec une adresse e-mail et un mot de passe.
-
-Votre identité est représentée par une **paire de clés cryptographiques** :
-
-- **la clé privée** est votre secret. Elle reste sur votre appareil et permet de signer vos publications ;
-- **la clé publique** est votre identifiant. Vous pouvez la partager librement afin que les autres puissent retrouver votre profil et vérifier que vos publications proviennent bien de vous.
-
-Les relais ne connaissent jamais votre clé privée. Ils stockent et transmettent simplement les messages signés. Chaque application peut ensuite vérifier la signature à l'aide de votre clé publique afin de garantir l'authenticité des publications.
+Quand vous publiez, votre application signe le message avec votre clé privée, puis l'envoie à vos relais. Ceux-ci ne connaissent jamais cette clé : ils se contentent de stocker et de transmettre des messages déjà signés. L'application de votre lecteur vérifie la signature avec votre clé publique, ce qui garantit que personne n'a pu se faire passer pour vous ni modifier votre texte en chemin.
 
 ```mermaid
 sequenceDiagram
@@ -127,131 +92,48 @@ sequenceDiagram
     AliceApp-->>Alice: Affichage du message
 ```
 
-## Les événements
+## Événements et relais
 
-Dans Nostr, les actions sont représentées sous forme d’événements :
+Tout ce qui se passe sur Nostr prend la forme d'un **événement** : une publication, une réaction, un abonnement, la mise à jour d'un profil. Chaque événement réunit un auteur, un contenu, une date et une signature, si bien qu'il reste vérifiable où qu'il soit recopié.
 
-- publication d’un message ;
-- réaction ;
-- abonnement ;
-- mise à jour d’un profil ;
-- partage de contenu.
+Les relais sont les serveurs qui reçoivent, conservent et redistribuent ces événements. N'importe qui peut en faire tourner un, public, privé ou réservé à une communauté, et chaque utilisateur en utilise généralement plusieurs à la fois : si l'un ferme ou le censure, ses messages restent disponibles ailleurs.
 
-Chaque événement contient notamment :
+## Ce que Nostr apporte
 
-- un auteur ;
-- un contenu ;
-- une date ;
-- une signature cryptographique.
+Le premier apport est la portabilité. Parce que votre identité est une clé et non un compte, elle vous suit d'une application à l'autre, avec vos abonnements et votre historique.
 
-## Les relais
+Le protocole est aussi entièrement ouvert : chacun peut créer une application, un relais ou un service complémentaire sans demander d'autorisation. Cette liberté a déjà fait naître bien plus que des réseaux sociaux : outils de publication longue, messageries, places de marché, et jusqu'à des paiements en Bitcoin intégrés aux publications. Enfin, l'absence de serveur central rend le réseau difficile à couper ou à censurer dans son ensemble.
 
-Les relais sont des serveurs qui transportent les événements.
+## Les limites actuelles
 
-Ils peuvent :
-
-- recevoir des messages ;
-- stocker des informations ;
-- transmettre des contenus.
-
-Un utilisateur peut utiliser plusieurs relais en même temps.
-
-> [!TIP]
-> Cette architecture permet de créer des relais publics, privés ou spécialisés selon les besoins.
-
-## Utiliser Nostr au quotidien
-
-Pour découvrir Nostr :
-
-1. choisir une application compatible ;
-2. créer une identité ;
-3. suivre d’autres utilisateurs ;
-4. publier des messages.
-
-L’expérience ressemble à celle d’un réseau social classique, mais l’identité appartient à l’utilisateur.
-
-## Les avantages de Nostr
-
-### Une identité portable
-
-L’utilisateur garde la même identité même lorsqu’il change d’application.
-
-### Un protocole ouvert
-
-N’importe qui peut créer :
-
-- une application ;
-- un relais ;
-- un service complémentaire.
-
-### Une infrastructure distribuée
-
-Le réseau ne dépend pas d’un serveur unique.
-
-### De nouveaux usages possibles
-
-Nostr peut servir de base à :
-
-- des réseaux sociaux décentralisés ;
-- des communautés spécialisées ;
-- des outils de publication ;
-- de nouveaux services numériques.
-
-## Les limites de Nostr
-
-### La gestion des clés
-
-La clé privée est indispensable.
+Cette autonomie a un prix. Tout repose sur la clé privée : si vous la perdez, vous perdez votre identité, et si quelqu'un la vole, il peut publier à votre place, sans service client pour vous la rendre.
 
 > [!WARNING]
-> Une clé privée Nostr doit rester secrète. Sa perte peut entraîner la perte de l’identité associée.
+> Ne partagez jamais votre clé privée, qui commence par `nsec`, et sauvegardez-la hors ligne. Aucun relais ni aucune application ne pourra la récupérer pour vous.
 
-### Une expérience encore technique
+L'expérience reste aussi plus technique qu'un réseau social classique : comprendre les clés et choisir ses relais demande un petit apprentissage. Quant à la modération, il n'existe pas d'autorité centrale pour l'assurer ; ce sont les applications et les relais qui proposent leurs propres filtres, et chaque utilisateur qui choisit ceux qui lui conviennent.
 
-La création d’une identité et la compréhension des relais peuvent demander un apprentissage.
+## Nostr parmi les technologies ouvertes
 
-### La modération
-
-Il n’existe pas de modération centrale unique.
-
-Les applications et les relais doivent donc mettre en place leurs propres mécanismes de filtrage.
-
-## Nostr et les technologies ouvertes
+Nostr s'inscrit dans une longue tradition d'outils fondés sur des standards communs plutôt que sur une entreprise :
 
 | Technologie                | Approche                                                    |
 | -------------------------- | ----------------------------------------------------------- |
-| Email                      | Plusieurs fournisseurs compatibles avec un protocole commun |
+| E-mail                     | Plusieurs fournisseurs compatibles avec un protocole commun |
 | Web                        | Des sites indépendants reliés par des standards ouverts     |
 | Nostr                      | Des identités et messages échangés via un protocole ouvert  |
 | Réseaux sociaux classiques | Une plateforme contrôle généralement les comptes            |
 
-Le principe fondamental de Nostr est de séparer le protocole des applications.
-
-## Quel avenir pour Nostr ?
-
-Nostr est encore une technologie émergente.
-
-Son développement dépendra notamment de sa capacité à devenir accessible au grand public tout en conservant ses principes :
-
-- ouverture ;
-- portabilité ;
-- contrôle utilisateur ;
-- absence de dépendance envers une plateforme unique.
+Son avenir dépendra de sa capacité à devenir accessible au grand public sans renoncer à ce qui fait sa force : l'ouverture, la portabilité et le contrôle laissé à l'utilisateur.
 
 ## Aller plus loin
 
-Si vous souhaitez découvrir Nostr de manière pratique, un [tutoriel dédié](<%= tutorial_path("nostr-social-network") %>) est déjà disponible sur ce site pour vous accompagner dans vos premiers pas.
-
-Ce guide explique notamment comment démarrer avec Nostr en utilisant le client web Snort, créer votre identité, configurer vos premiers relais et publier vos premiers messages.
-
-Une fois ces bases acquises, vous pourrez explorer les différentes applications compatibles avec Nostr et découvrir un écosystème en constante évolution.
+Pour passer à la pratique, le tutoriel [Débuter sur Nostr avec Snort](<%= tutorial_path("nostr-social-network") %>) vous accompagne pas à pas : créer votre identité, sauvegarder votre clé privée, choisir vos premiers relais et publier un premier message. Vous pourrez ensuite essayer les autres applications et découvrir un écosystème qui évolue vite.
 
 ## Liens utiles
 
-- Site officiel de Nostr : https://nostr.com/
-- Trouver des contacts Twitter ayant rejoint Nostr : https://nostr.directory/
-- Spécifications du protocole Nostr (NIPs) : https://github.com/nostr-protocol/nips
-- Ressources Nostr : https://nostr.net/
-- Client web Nostr Primal : https://primal.net/
-- Client Android Nostr Amethyst : https://amethyst.social/
-- Client iOS Nostr Damus : https://damus.io/
+- [Site officiel de Nostr](https://nostr.com/)
+- [Ressources sur Nostr](https://nostr.net/)
+- [Spécifications du protocole (NIPs)](https://github.com/nostr-protocol/nips)
+- [Retrouver ses contacts Twitter présents sur Nostr](https://nostr.directory/)
+- Applications : [Primal](https://primal.net/) (web), [Amethyst](https://amethyst.social/) (Android), [Damus](https://damus.io/) (iPhone)

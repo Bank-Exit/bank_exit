@@ -6,7 +6,7 @@ module Articles
 
     {
       tutorials: ['session-messaging', 'Communicate privately with Session', 'tutorial'],
-      blogs: ['nostr-protocol', 'Discover Nostr: A new protocol for sharing information on the Internet', 'blog'],
+      blogs: ['nostr-protocol', 'Nostr, an open protocol to publish without a platform', 'blog'],
       projects: %w[map Map project]
     }.each do |resource, (identifier, title, type)|
       path = "/en/#{resource}/#{identifier}"

@@ -1,33 +1,27 @@
-L'€uro numérique « Cash+ » est un projet de la Banque Centrale Européenne (BCE) visant à améliorer les services bancaires numériques et à simplifier les paiements dans toute l'Europe.
+L'euro numérique est le projet de [[CBDC|monnaie numérique de banque centrale]] de la [[BCE|Banque centrale européenne]]. Présenté comme un équivalent numérique des espèces, il serait accepté partout dans la zone euro, gratuit pour les particuliers et utilisable en ligne comme hors connexion. La BCE promet un moyen de paiement plus simple, moins coûteux et respectueux de la vie privée.
 
-Ce projet vise à créer un système universel, sécurisé et facile à utiliser, permettant aux citoyens d'accéder à leurs comptes et d'effectuer des transactions financières en ligne, même sans connexion internet ou dans des zones rurales.
-
-L'objectif est de rendre les paiements plus fluides et moins coûteux pour les utilisateurs, tout en garantissant la sécurité et la confidentialité des informations financières.
-
-La phase de préparation doit se terminer en octobre 2025, pour un lancement prévu avant 2030.
+Le projet avance. Après deux années de préparation, la BCE a décidé fin octobre 2025 de passer à la phase suivante ; elle visait alors une première émission possible en 2029. La décision d'émettre ne sera toutefois prise qu'une fois adopté le règlement européen qui doit encadrer cette monnaie. Pour le collectif, cette nouvelle monnaie soulève des questions qu'il faut poser dès maintenant, avant qu'elle ne s'impose.
 
 <%= render partial: "blogs/cbdc_digital_euro/countdown" %>
 
-## Les dangers ⚠️
+{{toc}}
 
-Les Monnaies Numériques de Banque Centrale (MNBC) soulèvent plusieurs questions concernant la confidentialité, l'accès aux services financiers et la dépendance technologique.
+## Les dangers d'une monnaie numérique de banque centrale
 
-- **Perte de confidentialité** : L'utilisation généralisée des comptes numériques et des paiements électroniques pourrait conduire à une augmentation de la surveillance et de la collecte de données personnelles par les autorités et les entreprises.
+Le premier risque concerne la vie privée. Contrairement aux espèces, un paiement numérique laisse une trace. Même si la BCE promet de ne pas voir l'identité des payeurs, les intermédiaires qui distribueront l'euro numérique, eux, la connaîtront, et un cadre juridique peut toujours évoluer. Une monnaie qui enregistre chaque transaction ouvre la voie à une surveillance des dépenses que les espèces rendaient impossible.
 
-- **Déséquilibre du pouvoir** : Une monnaie unique et universellement acceptée pourrait donner davantage de pouvoir aux institutions financières et aux gouvernements, avec un risque de décisions politiques contraignantes ou contraires à l'intérêt public.
+Le deuxième tient à l'équilibre des pouvoirs. Une monnaie programmable, émise et contrôlée par une institution centrale, donnerait aux autorités des leviers inédits : plafonner les avoirs, restreindre certains achats, bloquer un compte en quelques secondes. Ces outils pourraient servir des décisions politiques contraires à l'intérêt de ceux qui les subissent.
 
-- **Problèmes d'accès** : Les populations n'ayant pas accès à internet ou aux technologies numériques pourraient être exclues de la monnaie numérique, entraînant une forme de ségrégation financière et sociale.
+La dépendance à la technologie pose enfin plusieurs problèmes. Les personnes peu à l'aise avec le numérique, ou mal couvertes par le réseau, risquent d'être tenues à l'écart. Un système utilisé par des centaines de millions de personnes devient une cible de choix pour les attaques informatiques et l'hameçonnage. Et une économie qui reposerait largement sur lui deviendrait vulnérable à la moindre panne.
 
-- **Cyber-risques et vulnérabilités** : L'utilisation massive d'un système numérique pourrait exposer les utilisateurs à des risques importants en matière de sécurité informatique, comme les attaques de phishing, les failles techniques ou l'extorsion.
+## La feuille de route de la BCE
 
-- **Dépendance excessive à la technologie** : Une économie reposant largement sur un système numérique pourrait devenir vulnérable aux perturbations techniques et aux pannes de réseau.
-
-## Feuille de route Cash+ de la BCE
+La frise ci-dessous reprend les principales étapes de la phase de préparation, telles que la BCE les a publiées.
 
 <%= render "blogs/cbdc_digital_euro/cbdc_timeline" %>
 
-## Sources utiles
+## Liens utiles
 
-- [L'€uro numérique de la BCE](https://www.ecb.europa.eu/euro/digital_euro/html/index.fr.html#timeline)
-- [Feuille de route de l'€uro numérique par la BCE (PDF)](https://www.ecb.europa.eu/euro/digital_euro/progress/shared/pdf/241202-timeline-digital-euro-project.fr.pdf)
-- [La BCE publie un troisième rapport d'étape sur la phase préparatoire de l'euro numérique](https://www.ecb.europa.eu/press/pr/date/2025/html/ecb.pr250716~463e72bbcb.fr.html)
+- [L'euro numérique, présenté par la BCE](https://www.ecb.europa.eu/euro/digital_euro/html/index.fr.html#timeline)
+- [Feuille de route de l'euro numérique (PDF de la BCE)](https://www.ecb.europa.eu/euro/digital_euro/progress/shared/pdf/241202-timeline-digital-euro-project.fr.pdf)
+- [Troisième rapport d'étape sur la phase préparatoire](https://www.ecb.europa.eu/press/pr/date/2025/html/ecb.pr250716~463e72bbcb.fr.html)

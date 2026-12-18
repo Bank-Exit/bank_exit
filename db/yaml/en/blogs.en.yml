@@ -3,33 +3,34 @@
   identifier: bank-exit-assembly-2026
   banner: banner-brittany
   created_at: "2026-08-24"
-  overview: The second Bank-Exit Assembly in 2026, featuring volunteer-led workshops hosted by experts.
+  overview: A look back at the second Bank-Exit Assembly, held on October 10 and 11, 2026 in Brittany to think together about leaving the banks.
   content_origin: ai_assisted
 
-- title: "Anti-censorship Workshop #KipInTouche - Session Matrix Nostr Mastodon"
+- title: "#KipInTouche workshop: communicate without censorship with Session, Matrix, Nostr and Mastodon"
   identifier: workshop-kipintouche
   created_at: "2026-07-25"
   level: 0
-  overview: "A recap of the #KipInTouche workshop dedicated to free and censorship-resistant communication tools."
+  overview: "Encrypted messaging and decentralized social networks: the tools presented at the #KipInTouche workshop to communicate without fear of censorship."
   content_origin: transcript
 
-- title: "Discover Nostr: A new protocol for sharing information on the Internet"
+- title: "Nostr, an open protocol to publish without a platform"
   identifier: nostr-protocol
   created_at: "2026-07-17"
   level: 1
   banner: banner-social-network
-  overview: Discover Nostr, an open and decentralized protocol for publishing and sharing information without a central platform.
+  overview: How Nostr works, the decentralized protocol that lets you publish without a central platform, what it brings and its current limits.
   content_origin: ai_generated
 
-- title: France debt in 2026
+- title: The public debt of France in real time
   identifier: france-debt
   created_at: "2026-01-01"
+  overview: Follow the public debt of France in real time, growing by more than €5,000 per second, and its evolution since 1974.
 
-- title: "Qubic vs Monero: Should We Worry About AI Mining?"
+- title: "Qubic versus Monero: should we worry about AI mining?"
   identifier: qubic-vs-monero-08-2025
   created_at: "2025-08-21"
   banner: banner-hacker
-  overview: Qubic may be launching an attack on Monero via hybrid AI mining. Risk analysis, project inconsistencies, and tips to protect your XMR transactions.
+  overview: "A summary of the August 20, 2025 discussion on Qubic, its hybrid mining mixing Monero and AI, and the real risks it poses to the network."
   content_origin: transcript
 
 - title: Bank-Exit Assembly 2025
@@ -38,13 +39,13 @@
   created_at: "2025-08-01"
   overview: The first Bank-Exit Assembly in 2025, featuring volunteer-led workshops hosted by experts.
 
-- title: Bank-Exit Presentation
+- title: Presentation of the Bank-Exit collective
   identifier: presentation-bank-exit
   created_at: "2025-01-31"
   overview: Discover the Bank-Exit collective, its mission, its initiatives, and the solutions it offers to help people regain financial independence.
 
-- title: Digital €uro "Cash+"
+- title: The digital euro and its dangers
   identifier: cbdc-digital-euro
   banner: banner-cbdc
   created_at: "2025-04-15"
-  overview: An overview of the European Central Bank's digital euro project and the risks associated with this technology.
+  overview: What the ECB's digital euro project plans, where its timeline stands and the risks it poses to privacy and freedoms.

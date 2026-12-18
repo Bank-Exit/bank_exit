@@ -1,33 +1,27 @@
-The digital euro "Cash+" is a project by the European Central Bank (ECB) aimed at improving digital banking services and simplifying payments across Europe.
+The digital euro is the [[CBDC|central bank digital currency]] project of the [[ECB|European Central Bank]]. Presented as a digital equivalent of cash, it would be accepted throughout the euro area, free for individuals and usable online as well as offline. The ECB promises a simpler, cheaper means of payment that respects privacy.
 
-This project aims to create a universal, secure, and easy-to-use system that will allow citizens to access their accounts and carry out financial transactions online, even without an internet connection or in rural areas.
+The project is moving forward. After two years of preparation, the ECB decided at the end of October 2025 to move to the next phase; it was then aiming for a possible first issuance in 2029. The decision to issue will, however, only be taken once the European regulation meant to govern this currency has been adopted. For the collective, this new currency raises questions that need to be asked now, before it takes hold.
 
-The goal is to make payments smoother and less expensive for users while ensuring the security and confidentiality of financial information.
+<%= render partial: "blogs/cbdc_digital_euro/countdown" %>
 
-The preparation phase is expected to end in October 2025, with a launch planned before 2030.
+{{toc}}
 
-<%= render "blogs/cbdc_digital_euro/countdown" %>
+## The dangers of a central bank digital currency
 
-## The Risks ⚠️
+The first risk concerns privacy. Unlike cash, a digital payment leaves a trace. Even if the ECB promises not to see payers' identities, the intermediaries that will distribute the digital euro will know them, and a legal framework can always change. A currency that records every transaction opens the way to a surveillance of spending that cash made impossible.
 
-Central Bank Digital Currencies (CBDCs) raise several questions regarding privacy, access to financial services, and technological dependency.
+The second has to do with the balance of power. A programmable currency, issued and controlled by a central institution, would give the authorities unprecedented levers: capping holdings, restricting certain purchases, freezing an account in seconds. These tools could serve political decisions contrary to the interests of those subject to them.
 
-- **Loss of privacy**: The widespread use of digital accounts and electronic payments could lead to increased surveillance and the collection of personal data by authorities and companies.
+Finally, dependence on technology raises several problems. People who are uncomfortable with digital tools, or poorly covered by the network, risk being left out. A system used by hundreds of millions of people becomes a prime target for cyberattacks and phishing. And an economy that relied heavily on it would become vulnerable to the slightest outage.
 
-- **Power imbalance**: A single, universally accepted currency could give more power to financial institutions and governments, with the risk of restrictive political decisions that may conflict with the public interest.
+## The ECB's roadmap
 
-- **Access issues**: People without access to the internet or digital technologies could be excluded from the digital currency system, creating a form of financial and social segregation.
-
-- **Cyber risks and vulnerabilities**: The massive use of a digital system could expose users to significant cybersecurity risks, such as phishing attacks, technical vulnerabilities, or extortion.
-
-- **Excessive dependence on technology**: An economy relying heavily on a digital system could become vulnerable to technical disruptions and network outages.
-
-## ECB Cash+ Roadmap
+The timeline below sets out the main steps of the preparation phase, as published by the ECB.
 
 <%= render "blogs/cbdc_digital_euro/cbdc_timeline" %>
 
-## Useful Links
+## Useful links
 
-- [The ECB Digital Euro](https://www.ecb.europa.eu/euro/digital_euro/html/index.fr.html#timeline)
-- [ECB Digital Euro Roadmap (PDF)](https://www.ecb.europa.eu/euro/digital_euro/progress/shared/pdf/241202-timeline-digital-euro-project.fr.pdf)
-- [ECB publishes third progress report on the digital euro preparation phase](https://www.ecb.europa.eu/press/pr/date/2025/html/ecb.pr250716~463e72bbcb.fr.html)
+- [The digital euro, presented by the ECB](https://www.ecb.europa.eu/euro/digital_euro/html/index.en.html#timeline)
+- [Digital euro roadmap (ECB PDF)](https://www.ecb.europa.eu/euro/digital_euro/progress/shared/pdf/241202-timeline-digital-euro-project.en.pdf)
+- [Third progress report on the preparation phase](https://www.ecb.europa.eu/press/pr/date/2025/html/ecb.pr250716~463e72bbcb.en.html)

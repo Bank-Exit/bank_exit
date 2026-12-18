@@ -3,33 +3,34 @@
   identifier: bank-exit-assembly-2026
   banner: banner-brittany
   created_at: "2026-08-24"
-  overview: Seconde assemblée Sortie de Banque 2026 avec des ateliers bénévoles encadrés par des experts.
+  overview: Retour sur la deuxième Assemblée Sortie de Banque, réunie les 10 et 11 octobre 2026 en Bretagne pour réfléchir ensemble à la sortie de la banque.
   content_origin: ai_assisted
 
-- title: "Atelier anti-censure #KipInTouche — Session, Matrix, Nostr & Mastodon"
+- title: "Atelier #KipInTouche : communiquer sans censure avec Session, Matrix, Nostr et Mastodon"
   identifier: workshop-kipintouche
   created_at: "2026-07-25"
   level: 0
-  overview: "Retour sur l'atelier #KipInTouche consacré aux outils de communication libres et résistants à la censure."
+  overview: "Messageries chiffrées et réseaux sociaux décentralisés : les outils présentés lors de l'atelier #KipInTouche pour communiquer sans craindre la censure."
   content_origin: transcript
 
-- title: "Découvrir Nostr : un nouveau protocole pour partager de l’information sur Internet"
+- title: "Nostr, un protocole ouvert pour publier sans plateforme"
   identifier: nostr-protocol
   created_at: "2026-07-17"
   level: 1
   banner: banner-social-network
-  overview: Découvrez Nostr, un protocole ouvert et décentralisé pour publier et partager de l'information sans plateforme centrale.
+  overview: Comment fonctionne Nostr, le protocole décentralisé qui permet de publier sans plateforme centrale, ce qu'il apporte et ses limites actuelles.
   content_origin: ai_generated
 
-- title: La dette de la France en 2026
+- title: La dette publique de la France en temps réel
   identifier: france-debt
   created_at: "2026-01-01"
+  overview: Suivez en temps réel la dette publique de la France, qui augmente de plus de 5 000 € par seconde, et son évolution depuis 1974.
 
-- title: "Qubic vs Monero : Faut-il s'inquiéter du minage IA ?"
+- title: "Qubic contre Monero : faut-il s'inquiéter du minage par l'IA ?"
   identifier: qubic-vs-monero-08-2025
   created_at: "2025-08-21"
   banner: banner-hacker
-  overview: Qubic mène une possible attaque contre Monero via un minage hybride IA. Analyse des risques, incohérences du projet et conseils pour protéger vos transactions XMR.
+  overview: "Synthèse du débat du 20 août 2025 sur Qubic, son minage hybride mêlant Monero et IA, et les risques réels qu'il fait peser sur le réseau."
   content_origin: transcript
 
 - title: Assemblée Sortie de Banque 2025
@@ -38,13 +39,13 @@
   created_at: "2025-08-01"
   overview: Première assemblée Sortie de Banque 2025 avec des ateliers bénévoles encadrés par des experts.
 
-- title: Présentation Sortie de Banque
+- title: Présentation du collectif Sortie de Banque
   identifier: presentation-bank-exit
   created_at: "2025-01-31"
   overview: Découvrez le collectif Sortie de Banque, ses objectifs, ses actions et les solutions qu'il propose pour retrouver son autonomie financière.
 
-- title: L'€uro numérique "Cash+"
+- title: "L'euro numérique et ses dangers"
   identifier: cbdc-digital-euro
   banner: banner-cbdc
   created_at: "2025-04-15"
-  overview: Page de présentation de l'€uro numérique par la BCE et les dangers encourus avec cette technologie
+  overview: Ce que prévoit le projet d'euro numérique de la BCE, où en est son calendrier et les risques qu'il fait peser sur la vie privée et les libertés.

@@ -1,189 +1,102 @@
-> [!IMPORTANT]
-> This workshop presents free and resilient digital tools in response to growing threats to privacy: European regulations like "Chat Control" (institutional message decryption), mandatory ID cards for social media in France starting September for new accounts and January for existing accounts, institutional censorship. The goal is to regain control of your communications — individual conversations, restricted groups, public posts — without relying on a single jurisdiction or actor who could be forced to disclose your data.
+European "Chat Control" projects that would let institutions read private messages, identity checks announced in France to open a social media account, growing pressure on platforms: our communications are increasingly exposed. In July 2026, the #KipInTouche workshop presented free tools to take back control of them, whether private conversations, groups or public posts, without depending on a single jurisdiction or actor that could be forced to hand over your data.
 
-Two families of tools are explored: **encrypted messaging** (Session, Matrix) and **decentralized social networks** (Nostr, Mastodon). SimpleX is mentioned as a bonus but not recommended as a priority to avoid fragmentation.
+Two families of tools were covered: encrypted messaging, with Session and Matrix, and decentralized social networks, with Nostr and Mastodon. This article sums up the essentials.
 
 <%= video_embed(
 url: "https://www.youtube.com/embed/OWYkYrSJuck",
-title: "
-Anti-censorship Workshop #KipInTouche - Session Matrix Nostr Mastodon 07-2026",
+title: "Anti-censorship Workshop #KipInTouche - Session Matrix Nostr Mastodon 07-2026",
 created_at: "2026-07-25"
 ) %>
 
 {{toc}}
 
-## Understanding the Two Architectures: Decentralized vs Federated
+## Decentralized or federated
 
-Before choosing a tool, it's essential to distinguish between two network organization models.
+Before choosing a tool, you need to understand how its network is organized, because that is where its resistance to censorship comes from.
 
-- **Decentralized** (Session, Nostr) — The network is entirely horizontal: no central server has a hierarchical role. Your account exists independently of any particular node. If a relay goes offline, your account survives. Resilience depends however on the overall vitality of the network: if no one runs nodes anymore, the network dies.
+In a **decentralized** network, such as Session or Nostr, no server has a special role: your account exists independently of each of them and survives if one shuts down. There is nothing to administer, but the strength of the whole depends on the vitality of the network: if no one is left to run nodes, it dies out.
 
-- **Federated** (Matrix, Mastodon) — The network consists of independent servers connected to each other. You create your account on a specific server. If that server goes down, your account goes down with it. However, you can launch your own server and retain full control. Resilience rests on the person or collective that administers the server.
+In a **federated** network, such as Matrix or Mastodon, independent servers talk to each other. Your account is created on one of them and disappears with it if it goes down. In return, you can run your own server and keep full control of it: resilience then rests on the person or collective that administers it.
 
-| Criterion                  | Decentralized     | Federated                |
-| -------------------------- | ----------------- | ------------------------ |
-| Dependency on a server     | None              | Linked to chosen server  |
-| Setup                      | Nothing to manage | One server to administer |
-| If a node/server goes down | Account survives  | Account may disappear    |
-| Self-hosting               | Not necessary     | Possible and recommended |
+| Criterion                | Decentralized         | Federated                  |
+| ------------------------ | --------------------- | -------------------------- |
+| Dependence on a server   | None                  | Tied to the chosen server  |
+| Getting started          | Nothing to manage     | A server to administer     |
+| If a node/server fails   | The account survives  | The account may disappear  |
+| Self-hosting             | Not necessary         | Possible and recommended   |
 
-## Encrypted Messaging
+## Encrypted messaging
 
-### Session — Decentralized Messaging
+### Session
 
-Session is a decentralized encrypted messaging app, inspired by Signal's code but without its drawbacks. Signal is centralized and hosted on Amazon servers in the United States, subject to the Cloud Act (the NSA and CIA can demand access to messages). Session adopts Signal's encryption principles but applies them on a decentralized global network.
+Session takes up Signal's encryption principles, but without its weak point: Signal is centralized and hosted by Amazon in the United States, where the Cloud Act lets the authorities demand access to data. Session instead applies [[E2EE|end-to-end encryption]] over a worldwide network of nodes, with no central server, no single domain name and no jurisdiction it depends on. Shutting it down would be extremely hard for a censor.
 
-**Main features:**
-
-- End-to-end encryption (protocol derived from Signal)
-- Decentralized network: no central server, no single jurisdiction
-- Groups up to 50 people encrypted (beyond that, encryption is limited)
-- Available on phone (iOS, Android) and computer (Windows, Mac, Linux)
-- Audio calls supported
-- No phone number or email required
-
-**Getting started:**
-
-See the complete [Session tutorial](<%= tutorial_path("session-messaging") %>) on Sortie de Banque.
-
-**Censorship resistance:** Session is not based on a domain name, a particular server, or a jurisdiction. Cutting off the network is extremely difficult for a censor.
+Signing up requires neither a phone number nor an email address. The app works on phones and computers, supports audio calls and encrypts groups of up to 50 people. The [Session tutorial](<%= tutorial_path("session-messaging") %>) details its installation.
 
 > [!NOTE]
-> **Funding transparency:** The foundation maintaining Session faced funding difficulties but obtained funds to continue for approximately 6 to 12 more months. Even if the foundation stopped, the decentralized network would continue functioning as long as relay nodes remain active — just like the Bitcoin network continues if the Bitcoin foundation disappears.
+> The foundation that maintains Session has had funding difficulties, but secured enough to continue for another six to twelve months. Even if it stopped, the network would keep running as long as nodes remain active, just as Bitcoin works without depending on an organization.
 
-### Matrix (client: Element) — Federated Messaging
+### Matrix and Element
 
-Matrix is a federated messaging protocol. The most well-known client is **Element** (formerly Element Classic, and **Element X** for recent mobile versions).
+Matrix is a federated, end-to-end encrypted messaging protocol, whose best-known client is Element. Its main strength is group size: a well-sized server can host rooms of several tens of thousands of people. Element is available on the web without installation at [app.element.io](https://app.element.io), as a desktop app for Windows, macOS and Linux, and on mobile as Element X.
 
-**Main features:**
-
-- End-to-end encryption
-- Federated architecture: you choose a server (or create your own)
-- Potentially very large groups (up to tens of thousands of users on a big server)
-- Available as web version (no installation needed), desktop application (Windows, Mac, Linux) and mobile (iOS: Element X, Android: Element X)
-- Encrypted session backup for multi-device recovery
-
-**Available clients:**
-
-| Platform              | Recommended Client                                            |
-| --------------------- | ------------------------------------------------------------- |
-| Web                   | [app.element.io](https://app.element.io) (nothing to install) |
-| Windows / Mac / Linux | Element Desktop                                               |
-| iOS                   | Element X                                                     |
-| Android               | Element X                                                     |
-| F-Droid               | Element                                                       |
-
-**Getting started:**
-
-1. Visit [matrix.org](https://matrix.org) or use the web version [app.element.io](https://app.element.io).
-2. Click "Create Account".
-3. **Choose your homeserver:**
+To create an account, you first choose your **homeserver**, then a username and a strong password, before confirming your email address. When setting preferences, it is better to refuse data sharing to limit metadata.
 
 > [!IMPORTANT]
-> By default, Matrix.org is the main server, based in the United Kingdom. If this server complies with a legal injunction, all its users are affected. Ideally, use an independent server (collective, association) or launch your own. Example: the "Bank-Exit" community server is [matrix.bank-exit.org](https://matrix.to/#/#go:matrix.bank-exit.org).
+> The default server, matrix.org, is based in the United Kingdom: if it had to comply with a court order, all its users would be affected. Prefer an independent server run by a collective or an association, such as the community's [matrix.bank-exit.org](https://matrix.to/#/#go:matrix.bank-exit.org), or run your own.
 
-4. Enter a username and a strong password.
-5. Confirm your email via the received link.
-6. Choose your preferences (notifications, data sharing — disable if you wish to limit metadata).
+Once registered, you can join public rooms, create your own public or private space, and share your profile link so people can reach you. Matrix also asks you to create a recovery key: keep it safe, as it lets you recover your messages on a new device and revoke a compromised session, for example on a stolen phone.
 
-**Usage:**
+To host your own server, the community provides an automatic installation script: you only need to enter the server's name. A modest machine, with about 100 GB of disk and 4 GB of memory, can host several thousand users, and a simple backup of the files is enough to move to another machine.
 
-- **Join a public room:** Search for a room (e.g., Matrix Community at `community2.matrix.org`) and click "Join".
-- **Create your own group:** Choose "Create Space", set it as public or private, then follow the steps.
-- **Share your contact:** Click your profile in the top left, copy your personal link and share it.
-- **Security backup:** Matrix will ask you to create a recovery key to restore your sessions and messages in case of device loss.
+## Decentralized social networks
 
-> [!WARNING]
-> Safely save your recovery key. It allows you to manage sessions across multiple devices and revoke compromised sessions (e.g., stolen phone) to prevent identity theft.
+### Nostr
 
-**Self-hosting:**
+[[Nostr]] is a decentralized social network protocol. It offers the uses of Twitter, profiles, reactions, reposts and comments, but without a central server: once published and copied to several relays, a message becomes practically impossible to remove, even for its author. This is its main strength against censorship.
 
-To host your own Matrix server: an automated installation script is available from the "Sortie de Banque" community. Simply specify the desired server name, and the script configures everything. A standard configuration (approximately 100 GB disk and 4 GB RAM) can accommodate several thousand users. Matrix works like a database (not a blockchain): backing up the files is enough to migrate to a new server transparently.
+As with email, where Thunderbird and Outlook read the same protocol, Nostr is used through apps called clients:
 
-## Decentralized Social Networks
+| Platform | Recommended client                       | Note                                                                    |
+| -------- | ---------------------------------------- | ----------------------------------------------------------------------- |
+| Web      | [phoenix.social](https://phoenix.social) | Direct access, no account required                                      |
+| iPhone   | Damus or Primal                          | Primal = smoother, Damus = more resilient                               |
+| Android  | Amethyst or Primal                       | Amethyst = slower but resilient, Primal = smooth but relies on a cache  |
 
-### Nostr — Decentralized Social Network
+Primal offers the smoothest everyday experience, but relies on a cache server; Amethyst is preferable when resilience comes first. To get started, read the [presentation of the Nostr protocol](<%= blog_path("nostr-protocol") %>), then follow the tutorial [Get started on Nostr with Snort](<%= tutorial_path("nostr-social-network") %>).
 
-Nostr (Notes and Other Stuff Transmitted by Relays) is a decentralized social network protocol. It works like Twitter (likes, reposts, comments, personal profile) but without a central server. Once a message is published, it becomes **uncensorable**: even the author cannot remove it. This is Nostr's main strength against institutional censorship.
+Nostr also supports _zaps_, Bitcoin micropayments over the [[LN|Lightning Network]] to directly support an author or a media outlet, without a bank card. The community prefers Monero for privacy reasons, and clients accepting Monero zaps are under development. Finally, bridges relay the posts of many media outlets to Nostr: even if Twitter were blocked, you could keep following the news.
 
-> [!NOTE]
-> **Protocol vs client:** Nostr is the protocol (the network), not an application. Clients are the software/apps you use to access it — just as Outlook or Thunderbird are clients for the email protocol. For example, the website [phoenix.social](https://phoenix.social) is a Nostr client, just like Damus on iOS or Amethyst on Android.
+To find the community, search for the [#KipInTouche](https://phoenix.social/t/Kipintouche) hashtag in your client.
 
-**Available clients:**
+### Mastodon
 
-| Platform     | Recommended Client                       | Note                                                                        |
-| ------------ | ---------------------------------------- | --------------------------------------------------------------------------- |
-| Web          | [phoenix.social](https://phoenix.social) | Direct access, no account required                                          |
-| iPhone / iOS | Damus or Primal                          | Primal = smoother, Damus = more resilient                                   |
-| Android      | Amethyst or Primal                       | Amethyst = slower but resilient, Primal = fluid but depends on cache server |
+Mastodon works on the same federated model as Matrix, with an interface close to Twitter's. You create your account on [mastodon.social](https://mastodon.social) or another server, then choose an app among the many clients available on phone, computer or the web.
 
-> [!TIP]
-> For daily use, **Primal** offers a smooth Twitter-like experience. For maximum resilience, **Amethyst** is preferable because it doesn't depend on a centralized cache server.
-
-**Getting started:**
-
-See the [Nostr protocol presentation](<%= blog_path("nostr-protocol") %>) and the complete [Snort tutorial](<%= tutorial_path("nostr-social-network") %>) on Bank-Exit.
-
-**Notable features:**
-
-- **Zaps in Bitcoin Lightning:** Nostr integrates direct micropayments in Bitcoin Lightning. You can support an author or media outlet by clicking the zap icon and selecting an amount. No credit card, crypto payment directly.
-
-> [!NOTE]
-> The community prefers **Monero** over Bitcoin Lightning for financial sovereignty reasons. Nostr versions enabling Zaps in Monero are in development.
-
-- **Media relays:** Bridges between Nostr and traditional media (well-known newspapers) exist. Even if Twitter is blocked or suspended, you can continue following news uncensorably via Nostr.
-
-**Finding the "Bank-Exit" community on Nostr:**
-
-Search the community's [#KipInTouche](https://phoenix.social/t/Kipintouche) hashtag in the Nostr client's search bar to access their posts, followers, and followings directly.
-
-### Mastodon — Federated Social Network
-
-Mastodon operates on the same federated model as Matrix: you create an account on a chosen server, and servers communicate with each other.
-
-**Main features:**
-
-- Federated architecture (like Matrix)
-- Interface similar to Twitter
-- Server-level moderation: administrators and moderators enforce rules and expel disruptors
-- Rooms/groups configurable as public, invitation-only, etc.
-- Numerous clients available (Android, iPhone, web, computer, even retro systems)
-
-**Getting started:**
-
-1. Visit [mastodon.social](https://mastodon.social) (main server) or choose another server.
-2. Click "Join".
-3. Choose a client application among the many options listed on the site.
+Contrary to a common belief, Mastodon is not a space without rules: each server has its administrators, moderators and code of conduct, and can exclude abusive accounts. Groups can be public, invitation-only or restricted.
 
 > [!IMPORTANT]
-> As with Matrix, server choice is crucial. The main server ([mastodon.social](https://mastodon.social)) is subject to a jurisdiction. If the server complies with legal pressure, all its users are affected. Ideally, have a server managed by your collective for full control over moderation and resilience.
+> As with Matrix, the choice of server is decisive: mastodon.social depends on a jurisdiction, and legal pressure on it would affect all its users. The ideal remains a server run by your collective.
 
-**Moderation:**
+### SimpleX, as a bonus
 
-> [!TIP]
-> Mastodon is not anarchic despite its open nature. Each server has its own administrators, moderators, and rules. You can configure your groups as public, invitation-only, or restricted. In case of abusive behavior, administrators can remove users, just like on Telegram.
+SimpleX, an advanced messaging app that lets you manage several identities, was mentioned at the end of the workshop. The community does not promote it for a simple reason: multiplying tools scatters users and prevents each platform from reaching a critical mass.
 
-## Bonus: SimpleX
+## Summary of the tools
 
-SimpleX is mentioned as a bonus option. It is a technically advanced messaging app allowing multiple identities. The community does not prioritize it to avoid fragmentation: too many tools dilute efforts and prevent critical mass from forming on each platform.
-
-## Summary Table of Tools
-
-| Tool                  | Type                                                      | Architecture                                        | Usage                         | Tutorial                                             |
+| Tool                  | Type                                                      | Architecture                                        | Use                           | Tutorial                                             |
 | --------------------- | --------------------------------------------------------- | --------------------------------------------------- | ----------------------------- | ---------------------------------------------------- |
 | **Session**           | <span class="badge badge-primary">Messaging</span>        | <span class="badge badge-info">Decentralized</span> | 1-to-1 and groups ≤ 50        | [Link](<%= tutorial_path("session-messaging") %>)    |
 | **Matrix / Element**  | <span class="badge badge-primary">Messaging</span>        | <span class="badge badge-success">Federated</span>  | Large groups, scalable        | /                                                    |
-| **Nostr**             | <span class="badge badge-secondary">Social Network</span> | <span class="badge badge-info">Decentralized</span> | Uncensorable publication      | [Link](<%= tutorial_path("nostr-social-network") %>) |
-| **Mastodon**          | <span class="badge badge-secondary">Social Network</span> | <span class="badge badge-success">Federated</span>  | Moderated Twitter alternative | /                                                    |
-| **SimpleX** _(bonus)_ | <span class="badge badge-primary">Messaging</span>        | <span class="badge badge-info">Decentralized</span> | Multi-identities              | /                                                    |
+| **Nostr**             | <span class="badge badge-secondary">Social network</span> | <span class="badge badge-info">Decentralized</span> | Censorship-resistant posts    | [Link](<%= tutorial_path("nostr-social-network") %>) |
+| **Mastodon**          | <span class="badge badge-secondary">Social network</span> | <span class="badge badge-success">Federated</span>  | Moderated Twitter alternative | /                                                    |
+| **SimpleX** _(bonus)_ | <span class="badge badge-primary">Messaging</span>        | <span class="badge badge-info">Decentralized</span> | Multiple identities           | /                                                    |
 
-## Practical Recommendations
+## Where to start
 
-- **Migration priority:** Start with **Session** for daily messaging (simple, nothing to manage) and **Nostr** for following news uncensorably. Add **Matrix** if you have a collective capable of administering a server, and **Mastodon** for a Twitter-like presence with moderation.
+The simplest is to start with Session for everyday conversations, since there is nothing to administer, and with Nostr to follow and publish news without fear of censorship. Matrix makes full sense if your collective can run its own server, and Mastodon if you want a public presence with moderation.
 
-- **On iOS (Apple):** The App Store is a closed environment. Apple decides unilaterally which applications are allowed. This is a dead end for resilience. If you want to go further, consider leaving iOS. Android is more open but also begins tightening restrictions on free apps. The coming years may see Google restrict installing apps outside the Play Store. Computers remain the most open platforms.
-
-- **[OnlyOffice](https://www.onlyoffice.com/en):** Mentioned during the workshop as a free alternative to Microsoft Office (documents, spreadsheets, presentations, PDF forms). Modern design, advantageously replaces Office subscriptions at 7–12 €/month. LibreOffice is also a viable option, though its design is more archaic.
+The choice of phone matters too. On iPhone, Apple alone decides which apps are allowed, which makes it a dead end for anyone seeking resilience. Android is more open, even though Google is starting to restrict installing apps outside the Play Store; the computer remains the freest platform. In the same spirit, the workshop mentioned [OnlyOffice](https://www.onlyoffice.com), a free alternative to Microsoft Office, or LibreOffice, with a more dated interface.
 
 > [!IMPORTANT]
-> The goal is not to use all these tools simultaneously but to focus on a few to reach critical mass. If Pierre is on Session, Paul on SimpleX, and Jacques on Matrix, no one finds each other. Choose collectively and converge.
+> The goal is not to use all these tools at once, but to converge on a few. If Peter is on Session, Paul on SimpleX and James on Matrix, no one finds each other: choose together.

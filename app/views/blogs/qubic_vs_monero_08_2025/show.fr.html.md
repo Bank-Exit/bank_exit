@@ -1,82 +1,37 @@
-> [!IMPORTANT]
-> Le 20 août 2025, un débat vocal s’est tenu sur X/Twitter autour d’un sujet qui agite actuellement la communauté crypto : le projet Qubic et son approche de minage mêlant Monero et calculs d’intelligence artificielle (IA).
-
-Voici une synthèse claire et factuelle pour comprendre les enjeux.
+Depuis l'été 2025, le projet Qubic agite la communauté Monero : il revendique une part croissante de la puissance de [[Mining|minage]] du réseau, avec un modèle qui mêle minage de Monero et calculs d'intelligence artificielle. Faut-il y voir une menace pour Monero ? Le 20 août 2025, le collectif a organisé un débat vocal sur X pour faire le point. Cet article en reprend les principaux arguments, tels qu'ils ont été exposés à cette date.
 
 {{toc}}
 
-## Qubic : comment ça fonctionne ?
+## Le modèle de Qubic
 
-Le logiciel de Qubic permettrait de miner à la fois Monero (XMR) et d'effectuer des tâches liées à l'intelligence artificielle, avec une alternance automatique entre les deux activités.
+Le logiciel de Qubic fait alterner automatiquement deux activités : miner du Monero ([[XMR]]) et exécuter des calculs destinés à l'intelligence artificielle. Les mineurs ne sont pas payés en Monero mais en jetons $Qubic, la cryptomonnaie du projet. Qubic appelle ce mécanisme _uPoW_, pour _Unified Proof of Work_ : une variante de la [[PoW|preuve de travail]] qui prétend combiner plusieurs types de calcul.
 
-Les mineurs sont ensuite rémunérés en **$Qubic**, le token natif du projet.
+## Trois lectures possibles
 
-Cette approche, appelée **uPoW (Unified Proof of Work)** par le projet, vise à combiner plusieurs types de calculs afin de proposer un modèle de minage différent de celui utilisé traditionnellement par Monero.
+Les participants ont envisagé trois hypothèses sur ce que cherche réellement le projet. Si le uPoW fonctionne comme annoncé, il pourrait, à long terme, attirer une part importante de la puissance de calcul de Monero et peser sur sa sécurité. Mais le modèle peut aussi reposer avant tout sur la spéculation : les mineurs restent tant que le jeton $Qubic monte, et l'intérêt s'effondre avec son cours. Enfin, il peut s'agir surtout d'une opération marketing, qui gonfle la puissance de calcul annoncée pour attirer mineurs et investisseurs.
 
-## Trois scénarios possibles autour de Qubic
+## Un modèle qui pose question
 
-Plusieurs hypothèses existent concernant l'objectif réel et l'impact potentiel de Qubic :
+Plusieurs incohérences ressortent. Si les calculs d'IA sont vraiment bien plus rentables que le minage de Monero, comme le projet l'affirme, pourquoi ne pas leur consacrer toute la puissance disponible ? Cette question nourrit le soupçon d'un objectif caché visant Monero.
 
-- **uPoW est réellement fonctionnel :** il pourrait alors représenter une menace à long terme pour Monero en attirant une partie importante de sa puissance de calcul.
-- **Le modèle repose principalement sur la hausse spéculative du token Qubic :** dans ce cas, l'intérêt des mineurs pourrait rapidement diminuer si la valeur du token baisse.
-- **Il s'agit principalement d'une opération marketing :** l'objectif serait alors de gonfler artificiellement la puissance de calcul annoncée afin d'attirer de nouveaux mineurs et investisseurs.
+Le choix de la cible surprend aussi. Miner du Monero rapporte peu, sauf avec une électricité très bon marché, et sa communauté est réputée pour sa résilience et son attachement à la décentralisation. Ce n'est pas, a priori, le réseau le plus facile ni le plus rentable à attaquer.
 
-## Des incohérences dans leur modèle
+## Des résultats limités, à cette date
 
-Plusieurs points soulèvent des interrogations.
+Deux semaines après sa première tentative d'augmentation massive, début août, Qubic n'avait pas réussi à prendre le contrôle du réseau. Une anomalie d'environ 1 GH/s observée sur un pool laissait penser que la puissance annoncée était en partie gonflée.
 
-### Une question de rentabilité
+Les participants ont surtout rappelé ce qu'une majorité de la puissance de calcul permettrait réellement. Même avec 60 à 70 % du _hashrate_, un attaquant ne pourrait pas dépenser l'argent des autres : il pourrait au plus annuler ses propres paiements récents, sur une fenêtre de vingt à trente minutes, ou refuser d'inclure certaines transactions. L'opération coûterait cher pour un gain limité.
 
-Si les calculs d'intelligence artificielle sont réellement beaucoup plus rentables que le minage de Monero, pourquoi ne pas consacrer l'ensemble de la puissance de calcul à l'IA ?
+## Un projet hostile ou simplement opaque
 
-Cette question alimente les spéculations sur un éventuel objectif caché visant Monero.
+Qubic affirme ne pas être hostile à Monero. Plusieurs éléments invitent pourtant à la prudence : ses financeurs restent anonymes, son dirigeant a un passé controversé, notamment autour de la revente d'IOTA à sa propre communauté, et sa communication emprunte parfois à des références mystiques, comme les « colonnes de Salomon ». Rien de cela ne prouve une intention malveillante, mais rien ne rassure non plus.
 
-### Pourquoi cibler Monero ?
+## Ce qu'il faut en retenir
 
-Monero est une cryptomonnaie dont le minage est peu rentable dans la majorité des situations, sauf avec un accès à une électricité très bon marché ou gratuite.
+Le débat a conclu qu'il n'y avait pas lieu de paniquer. Le plus sage est de laisser Qubic et son jeton faire leurs preuves dans la durée, sans leur accorder plus d'importance qu'ils n'en ont. Par précaution, mieux vaut toutefois attendre davantage de confirmations, ou différer les paiements importants, lorsqu'une attaque est en cours ou soupçonnée.
 
-De plus, sa communauté est historiquement connue pour sa résilience et son attachement aux principes de décentralisation et de résistance à la censure.
-
-Cela rend le choix de Monero comme cible particulièrement questionnable.
-
-## Des résultats peu convaincants
-
-Deux semaines après leur première tentative d’augmentation massive de puissance de minage (début août), Qubic n’a pas réussi à accroître significativement son influence sur le réseau Monero.
-
-Une anomalie d’environ **1 GH/s** a été détectée sur un pool, ce qui pourrait suggérer une tentative de gonfler artificiellement le hashrate annoncé. Cependant, cette puissance reste très loin des niveaux nécessaires pour représenter une menace réelle de contrôle du réseau.
-
-Même avec **60 à 70 % du hashrate**, Qubic ne pourrait pas effectuer une double dépense généralisée sur Monero. L’impact potentiel serait limité à l’annulation de leurs propres paiements sur une courte période (environ 20 à 30 minutes maximum), ce qui rendrait une telle opération peu intéressante économiquement.
-
-## Qubic : hostile ou simplement opaque ?
-
-Le projet affirme ne pas être hostile envers Monero.
-
-Cependant, plusieurs éléments alimentent les interrogations :
-
-- les financeurs du projet restent anonymes ;
-- son dirigeant possède un historique controversé, notamment avec la revente d'Iota à sa propre communauté ;
-- certains éléments de communication du projet peuvent sembler inhabituels, comme des références mystiques telles que les « colonnes de Salomon ».
-
-Ces éléments ne constituent pas en eux-mêmes une preuve d'intention malveillante, mais ils invitent à rester prudent.
-
-## Que penser de tout ça ?
-
-Le consensus ressortant du débat est plutôt clair : il n'y a pas de raison de paniquer actuellement.
-
-La meilleure approche consiste à laisser le projet Qubic et son token faire leurs preuves sur la durée, sans lui accorder une importance excessive.
-
-Par simple précaution, il peut néanmoins être judicieux d’éviter les transactions importantes lorsqu'une attaque potentielle est en cours ou suspectée.
-
-## La vraie menace à surveiller
-
-La principale menace à long terme pour Monero ne serait probablement pas un projet de minage hybride comme Qubic.
-
-Le danger réel serait plutôt une tentative de faire évoluer Monero vers un modèle **Proof of Stake (PoS)**.
-
-Un tel changement pourrait introduire des risques de centralisation et aller à l’encontre des principes fondamentaux du projet.
-
-Si ce type de discours commence à apparaître autour de Monero, il convient donc de rester particulièrement vigilant : il pourrait provenir d'acteurs cherchant à affaiblir ses propriétés de décentralisation.
+Pour les participants, la vraie menace à long terme serait ailleurs : dans une tentative de faire passer Monero de la preuve de travail à la [[PoS|preuve d'enjeu]]. Ce changement concentrerait le pouvoir entre les mains des plus gros détenteurs et irait contre les principes du projet. Si ce discours venait à gagner du terrain, il faudrait se demander à qui il profite.
 
 ## Source
 
-- [Space X/Twitter du 20/08/2025](https://x.com/SortieDeBanque/status/1958243439159751167)
+- [Débat vocal du collectif sur X, le 20 août 2025](https://x.com/SortieDeBanque/status/1958243439159751167)
