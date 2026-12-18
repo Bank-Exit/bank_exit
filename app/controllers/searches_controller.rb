@@ -57,12 +57,12 @@ class SearchesController < PublicController
   private
 
   def filtered_merchants
-    return Merchant.none if @search_query.only_unknown_coins?
+    return Merchant.none if @search_query.only_unknown_values?
 
     FilterMerchants.call(
       Merchant.available.with_attached_logo,
       query: @query,
-      **@search_query.filters,
+      **@search_query.merchant_filters,
       with_atms: true,
       order_by_survey: true
     )

@@ -59,6 +59,22 @@ class SearchesTest < ActionDispatch::IntegrationTest
     assert_equal 'No results', results_summary
   end
 
+  test 'should filter the merchants by state' do
+    FactoryBot.create(:merchant, name: 'Berlin New', country: 'DE', delivery: true)
+    FactoryBot.create(:merchant, name: 'Berlin Old', country: 'DE', delivery: true, created_at: 1.year.ago)
+    FactoryBot.create(:merchant, name: 'Berlin Shop', country: 'DE')
+
+    get '/en/search', params: { query: 'country:DE is:new,delivery' }
+
+    assert_equal ['Berlin New'], merchant_names
+  end
+
+  test 'should list no merchant without a known state' do
+    get '/en/search', params: { query: 'is:closed' }
+
+    assert_equal 'No results', results_summary
+  end
+
   test 'should suggest removing a filter without result' do
     get '/en/search', params: { query: 'country:DE' }
 
@@ -106,13 +122,14 @@ class SearchesTest < ActionDispatch::IntegrationTest
     assert_equal %w[Bakery Café], filters['category'].pluck('label')
   end
 
-  test 'should suggest every continent and coin' do
+  test 'should suggest every continent, coin and state' do
     get '/en/search/filters'
 
     filters = response.parsed_body
 
     assert_includes filters['continent'], { 'value' => 'EU', 'label' => 'Europe' }
     assert_includes filters['coins'], { 'value' => 'monero', 'label' => 'Monero', 'aliases' => ['xmr'] }
+    assert_equal %w[open new delivery nokyc onchain], filters['is'].pluck('value')
   end
 
   test 'should suggest the filters values in the locale of the page' do

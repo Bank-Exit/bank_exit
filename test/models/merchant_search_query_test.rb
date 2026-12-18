@@ -62,10 +62,40 @@ class MerchantSearchQueryTest < ActiveSupport::TestCase
     assert_equal ['monero'], MerchantSearchQuery.new('coins:doge,xmr,monero').filters[:coins]
   end
 
-  test 'should only have unknown coins without a known one' do
-    assert_predicate MerchantSearchQuery.new('coins:doge'), :only_unknown_coins?
-    assert_not_predicate MerchantSearchQuery.new('coins:doge,xmr'), :only_unknown_coins?
-    assert_not_predicate MerchantSearchQuery.new('bakery'), :only_unknown_coins?
+  test 'should only have unknown values without a known coin or state' do
+    assert_predicate MerchantSearchQuery.new('coins:doge'), :only_unknown_values?
+    assert_predicate MerchantSearchQuery.new('coins:xmr is:closed'), :only_unknown_values?
+    assert_not_predicate MerchantSearchQuery.new('coins:doge,xmr is:closed,open'), :only_unknown_values?
+    assert_not_predicate MerchantSearchQuery.new('bakery'), :only_unknown_values?
+  end
+
+  {
+    'open' => %w[open], 'NoKYC' => %w[nokyc], 'new,delivery' => %w[new delivery],
+    'ouvert' => %w[open], 'sans-kyc' => %w[nokyc], 'livraison' => %w[delivery],
+    'closed,onchain' => %w[onchain], 'closed' => []
+  }.each do |value, states|
+    test "should read the #{value} states as #{states.to_sentence.presence || 'none'} in French" do
+      I18n.with_locale(:fr) do
+        assert_equal states, MerchantSearchQuery.new("is:#{value}").filters[:is]
+      end
+    end
+  end
+
+  test 'should give the states as options of FilterMerchants' do
+    query = MerchantSearchQuery.new('coins:xmr is:open,new,delivery,nokyc,onchain')
+
+    expected = {
+      coins: ['monero'],
+      open_now: true, recently_added: true, delivery: true, no_kyc: true, onchain_only: true
+    }
+
+    assert_equal expected, query.merchant_filters
+  end
+
+  test 'should give the filters without state as options of FilterMerchants' do
+    query = MerchantSearchQuery.new('country:FR')
+
+    assert_equal({ country: ['FR'] }, query.merchant_filters)
   end
 
   test 'should keep the last value of a filter given twice' do

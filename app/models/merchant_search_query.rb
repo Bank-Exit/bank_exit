@@ -1,15 +1,18 @@
 # Text of the header search, split into a free text and the merchants
 # filters written as `key:value` words. Each filter takes several values
 # separated by commas: the coins by name or ticker, the countries, the
-# continents and the categories by code or translated name.
+# continents, the categories and the states (`is:`) by code or translated
+# name.
 #
 # @example In French
-#   query = MerchantSearchQuery.new('bio coins:xmr,btc country:allemagne,fr')
+#   query = MerchantSearchQuery.new('bio coins:xmr,btc country:allemagne,fr is:open')
 #   query.text    #=> "bio"
-#   query.filters #=> { coins: ["monero", "bitcoin"], country: ["DE", "FR"] }
+#   query.filters #=> { coins: ["monero", "bitcoin"], country: ["DE", "FR"], is: ["open"] }
+#   query.merchant_filters
+#   #=> { coins: ["monero", "bitcoin"], country: ["DE", "FR"], open_now: true }
 class MerchantSearchQuery
   # Also highlighted in the search field by the `research` controller.
-  FILTER_KEYS = %w[coins country continent category].freeze
+  FILTER_KEYS = %w[coins country continent category is].freeze
   FILTER_WORD = /\A(#{FILTER_KEYS.join('|')}):(\S+)\z/i
 
   # Coins handled by {FilterMerchants}, with their tickers.
@@ -28,6 +31,16 @@ class MerchantSearchQuery
   end.freeze
   private_constant :COINS
 
+  # Option of {FilterMerchants} of each value of the `is:` filter, whose
+  # labels are translated in `merchant_states`.
+  STATE_OPTIONS = {
+    'open' => :open_now,
+    'new' => :recently_added,
+    'delivery' => :delivery,
+    'nokyc' => :no_kyc,
+    'onchain' => :onchain_only
+  }.freeze
+
   attr_reader :text, :filters
 
   # @param query [String, nil]
@@ -43,19 +56,28 @@ class MerchantSearchQuery
     text.present? || filters.any?
   end
 
-  # {FilterMerchants} ignores an empty coins list: the search must
-  # rather list no merchant, as with an unknown country.
+  # @return [Hash{Symbol => Array<String>, true}] arguments of {FilterMerchants}
+  def merchant_filters
+    states = filters.fetch(:is, [])
+    state_options = states.to_h { [STATE_OPTIONS.fetch(it), true] }
+
+    filters.except(:is).merge(state_options)
+  end
+
+  # {FilterMerchants} ignores an empty coins list or no state: the search
+  # must rather list no merchant, as with an unknown country.
   #
-  # @return [Boolean] true when the coins filter names no known coin
-  def only_unknown_coins?
-    filters[:coins] == []
+  # @return [Boolean] true when the coins or the states filter names no
+  #   known value
+  def only_unknown_values?
+    filters[:coins] == [] || filters[:is] == []
   end
 
   private
 
   # The last value of a filter given twice wins.
   #
-  # @return [Hash{Symbol => String, Array<String>}] arguments of {FilterMerchants}
+  # @return [Hash{Symbol => Array<String>}]
   def parse_filters(words)
     words.to_h do |word|
       key, value = FILTER_WORD.match(word).captures
@@ -79,6 +101,8 @@ class MerchantSearchQuery
       values.flat_map { translated_keys(it, country_names) || [it.upcase] }.uniq
     when :continent
       values.flat_map { translated_keys(it, continent_names) || [it.upcase] }.uniq
+    when :is
+      values.flat_map { translated_keys(it, state_names) || [] }.uniq
     end
   end
 
@@ -117,6 +141,10 @@ class MerchantSearchQuery
 
   def continent_names
     @continent_names ||= names_by_key(I18n.t('continents'))
+  end
+
+  def state_names
+    @state_names ||= names_by_key(I18n.t('merchant_states'))
   end
 
   # A key without label is still found by itself, e.g. Kosovo, added by

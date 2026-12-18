@@ -28,4 +28,9 @@
     .search-filter-category {
         --search-filter-color: var(--color-warning-strong);
     }
+
+    /* Neutral: a state (open, no KYC...) is no kind of place or coin. */
+    .search-filter-is {
+        --search-filter-color: var(--color-base-content);
+    }
 }

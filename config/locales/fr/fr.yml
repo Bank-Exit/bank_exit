@@ -62,6 +62,14 @@ fr:
     one: 1 résultat
     other: "%{count} résultats"
 
+  # Values of the `is:` filter of the header search, see `MerchantSearchQuery`.
+  merchant_states:
+    open: "Ouvert actuellement"
+    new: "Ajouté récemment"
+    delivery: "Livraison à domicile"
+    nokyc: "Sans KYC"
+    onchain: "Onchain uniquement"
+
   destroy_confirm: Etes-vous sûr de vouloir supprimer cet élément ?
   create_confirm: Etes-vous sûr de vouloir créer cet élément ?
   update_confirm: Etes-vous sûr de vouloir mettre à jour cet élément ?

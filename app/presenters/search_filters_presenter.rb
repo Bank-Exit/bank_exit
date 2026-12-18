@@ -14,11 +14,19 @@ class SearchFiltersPresenter < ApplicationPresenter
       'coins' => coins,
       'country' => countries,
       'continent' => continents,
-      'category' => categories
+      'category' => categories,
+      'is' => states
     }
   end
 
   private
+
+  # In the order of the `merchant_states` translations.
+  def states
+    I18n.t('merchant_states').map do |state, label|
+      { value: state.to_s, label: label }
+    end
+  end
 
   def coins
     MerchantSearchQuery::COIN_ALIASES.map do |coin, aliases|
