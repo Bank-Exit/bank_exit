@@ -41,13 +41,17 @@ export default class extends Controller {
   disconnect() {
     this.#request?.abort();
     this.element.removeAttribute("data-highlighting");
+    this.element.removeAttribute("data-filtering");
   }
 
   // Copies the field text in its backdrop, the filter words in badges.
+  // `data-filtering` widens the spaces between them, see the field.
   highlight() {
     const words = this.inputTarget.value.split(/(\s+)/);
     const nodes = words.map((word) => this.#highlightedWord(word));
+    const filtering = nodes.some((node) => node instanceof Element);
 
+    this.element.toggleAttribute("data-filtering", filtering);
     this.highlightTarget.replaceChildren(...nodes);
     this.syncScroll();
   }
@@ -113,6 +117,7 @@ export default class extends Controller {
   clear() {
     // The `reset` event comes before the field is emptied.
     this.highlightTarget.replaceChildren();
+    this.element.removeAttribute("data-filtering");
     this.inputTarget.focus();
     this.search();
   }

@@ -181,7 +181,14 @@ export default class extends Controller {
     this.#measure ??= document.createElement("canvas").getContext("2d");
     this.#measure.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
 
-    const textWidth = this.#measure.measureText(field.value.slice(0, start)).width;
+    const text = field.value.slice(0, start);
+
+    // The canvas ignores the `word-spacing` of the field, added to its spaces.
+    const spacesCount = text.match(/ /g)?.length ?? 0;
+    const wordSpacing = parseFloat(style.wordSpacing) || 0;
+
+    const textWidth =
+      this.#measure.measureText(text).width + spacesCount * wordSpacing;
     const caretLeft = parseFloat(style.paddingLeft) + textWidth - field.scrollLeft;
     const maxLeft = field.clientWidth - this.listboxTarget.offsetWidth;
 

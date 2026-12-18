@@ -24,12 +24,16 @@
           transparent, only its caret shows. Its box must stay aligned with
           the field one. Hidden in forced colors mode, which shows the field
           text in the system color: both would overlap.
+
+          With a filter, both have wider spaces, which separate the filters:
+          their background can not have a horizontal padding.
         %>
         <div
           aria-hidden="true"
           class="
             absolute inset-0 p-3 pl-12 pr-24 text-lg whitespace-pre
             overflow-hidden pointer-events-none forced-colors:hidden
+            group-data-filtering/research:[word-spacing:0.2em]
           "
           data-research-target="highlight"
         ></div>
@@ -45,6 +49,7 @@
           autocomplete="off"
           class="
             relative p-3 w-full text-lg pl-12 pr-24 peer
+            group-data-filtering/research:[word-spacing:0.2em]
             caret-base-content placeholder:text-base-content/70
             group-data-highlighting/research:text-transparent
             focus-visible:outline-2 focus-visible:outline-primary focus-visible:-outline-offset-2 focus-visible:rounded-t-box

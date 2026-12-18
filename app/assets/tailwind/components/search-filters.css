@@ -1,14 +1,16 @@
 /*
  * Filter words of the header search (`MerchantSearchQuery`), one color by key.
- * In the field, the text is drawn over its backdrop: a padding would shift the
- * words from the caret, so a ring extends the background around them instead.
+ * In the field, the text is drawn over its backdrop: a horizontal padding would
+ * shift the words from the caret. A vertical padding does not move the
+ * words, a 1px ring extends the background on the sides: the space between
+ * two filters stays visible.
  */
 @layer utilities {
     .search-filter {
         --search-filter-color: var(--color-primary);
 
-        @apply rounded-sm bg-(--search-filter-color)/10;
-        @apply ring-2 ring-(--search-filter-color)/10;
+        @apply rounded-sm py-px bg-(--search-filter-color)/10;
+        @apply ring-1 ring-(--search-filter-color)/10;
     }
 
     /* A real bold widens the letters: the backdrop would leave the caret. */
