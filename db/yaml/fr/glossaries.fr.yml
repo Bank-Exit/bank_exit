@@ -1,112 +1,235 @@
 - A:
+    - acronym: AML
+      original_full_title: Anti-Money Laundering
+      translated_full_title: Lutte contre le blanchiment d’argent (LCB-FT)
+      description:
+        - "Ensemble des lois qui obligent banques et plateformes à vérifier l’identité de leurs clients (KYC), à surveiller leurs transactions et à signaler les opérations jugées suspectes."
+        - "Dans l’Union européenne, le règlement AMLR interdira à partir de juillet 2027 aux plateformes régulées de proposer des comptes anonymes et des cryptomonnaies confidentielles comme Monero."
+
     - acronym: ATM
       original_full_title: Automated Teller Machine
+      translated_full_title: Distributeur automatique de billets (DAB)
       description:
-        - Appareil permettant de retirer de l’argent ou de consulter son solde bancaire sans entrer dans une banque.
-        - Certains distributeurs spéciaux permettent aussi d’acheter ou de vendre des cryptomonnaies comme le Bitcoin.
+        - "Appareil permettant de retirer de l’argent liquide ou de consulter son solde sans passer au guichet d’une banque."
+        - "Certains distributeurs permettent d’acheter ou de vendre des cryptomonnaies comme le Bitcoin, souvent avec des frais élevés et une vérification d’identité au-delà d’un certain montant."
 
 - B:
+    - acronym: BCE
+      original_full_title: Banque centrale européenne
+      description:
+        - "Institution qui émet l’euro et décide de la politique monétaire des pays de la zone euro."
+        - "Elle fixe les taux d’intérêt directeurs pour maintenir la stabilité des prix et pilote le projet d’euro numérique."
+
+    - acronym: Blockchain
+      translated_full_title: Chaîne de blocs
+      description:
+        - "Registre public où les transactions sont regroupées en blocs, chaque bloc étant lié au précédent par son empreinte (hash) : modifier un bloc passé casserait toute la chaîne."
+        - "Une copie de ce registre est conservée par des milliers de nœuds, sans autorité centrale."
+        - "Sur la blockchain de Bitcoin, toutes les transactions sont visibles par tous ; celle de Monero en masque les montants et les participants."
+
     - acronym: BTC
       original_full_title: Bitcoin
       description:
-        - Monnaie numérique créée en 2009 qui permet d’envoyer de l’argent à quelqu’un via Internet, sans passer par une banque.
-        - Elle fonctionne grâce à un système informatique partagé entre des milliers d’ordinateurs dans le monde.
+        - "Première cryptomonnaie, lancée en 2009 par une personne ou un groupe sous le pseudonyme Satoshi Nakamoto, qui permet d’échanger de l’argent sur Internet sans banque ni intermédiaire."
+        - "Son nombre d’unités est limité à 21 millions, et ses transactions sont validées par le minage (PoW)."
+        - "Ses transactions sont publiques et traçables : Bitcoin est pseudonyme, pas anonyme."
 
-    - acronym: BCE
-      original_full_title: Banque Centrale Européenne
+- C:
+    - acronym: CBDC
+      original_full_title: Central Bank Digital Currency
+      translated_full_title: Monnaie numérique de banque centrale (MNBC)
       description:
-        - Institution qui gère l’euro et supervise la politique monétaire des pays de la zone euro.
-        - Elle veille à ce que les prix restent stables et contrôle les taux d’intérêt pour l’économie.
+        - "Forme numérique d’une monnaie nationale, émise et contrôlée directement par une banque centrale, comme le projet d’euro numérique de la BCE."
+        - "Contrairement aux espèces, chaque paiement peut être enregistré, ce qui soulève des craintes de surveillance et de restrictions sur l’usage de l’argent."
+
+- D:
+    - acronym: DEX
+      original_full_title: Decentralized Exchange
+      translated_full_title: Plateforme d’échange décentralisée
+      description:
+        - "Plateforme qui permet d’échanger des cryptomonnaies directement entre utilisateurs, sans entreprise qui détient les fonds."
+        - "Comme chacun garde le contrôle de ses fonds, elle ne demande généralement pas de vérification d’identité. Bisq et Haveno en sont des exemples."
+
+- E:
+    - acronym: E2EE
+      original_full_title: End-to-End Encryption
+      translated_full_title: Chiffrement de bout en bout
+      description:
+        - "Méthode de chiffrement où seuls l’expéditeur et le destinataire peuvent lire un message : ni le serveur qui le transmet, ni l’entreprise qui gère le service n’y ont accès."
+        - "Elle est utilisée par des messageries comme Session ou Signal. Les métadonnées (qui parle à qui, et quand) peuvent toutefois rester visibles."
+
+- F:
+    - acronym: Fiat
+      translated_full_title: Monnaie fiduciaire
+      description:
+        - "Monnaie émise par un État, comme l’euro ou le dollar, qui n’est adossée à aucune ressource physique comme l’or."
+        - "Sa valeur repose sur la confiance et son cours légal. Elle peut être créée en grande quantité par les banques centrales et les banques commerciales, ce qui peut réduire son pouvoir d’achat."
+
+    - acronym: FOSS
+      original_full_title: Free and Open Source Software
+      translated_full_title: Logiciel libre et open source
+      description:
+        - "Logiciel dont le code source est public : chacun peut le lire, le modifier et le redistribuer."
+        - "Pour un portefeuille ou une messagerie, c’est un gage de confiance, car n’importe qui peut vérifier qu’il ne contient ni porte dérobée ni pistage."
 
 - G:
     - acronym: G1
       original_full_title: Ğ1
       translated_full_title: June
       description:
-        - Monnaie alternative conçue pour être équitablement répartie entre ses utilisateurs.
-        - Chaque membre reçoit une part régulière appelée "dividende universel", sans condition de revenu ou de travail.
+        - "Monnaie libre lancée en 2017, dont les membres sont reconnus par une toile de confiance, où chacun certifie des personnes qu’il connaît."
+        - "Chaque membre co-crée chaque jour une part égale de nouvelle monnaie, appelée « dividende universel », sans condition de revenu ou de travail."
+
+    - acronym: GPG
+      original_full_title: GNU Privacy Guard
+      description:
+        - "Logiciel libre et gratuit qui met en œuvre la norme OpenPGP, pour chiffrer et signer des courriels ou des fichiers."
+        - "Il permet aussi de vérifier la signature d’un logiciel téléchargé, comme un portefeuille Monero ou Bitcoin, pour s’assurer qu’il n’a pas été modifié par un tiers."
+
+- H:
+    - acronym: Hash
+      translated_full_title: Empreinte (fonction de hachage)
+      description:
+        - "Calcul qui transforme n’importe quelle donnée en une courte suite de caractères de taille fixe, comme une empreinte digitale."
+        - "La moindre modification de la donnée change complètement l’empreinte, et il est impossible de retrouver la donnée à partir de son empreinte."
+        - "Les hash servent à relier les blocs d’une blockchain, au minage et à vérifier l’intégrité des fichiers téléchargés."
 
 - I:
     - acronym: IP
       original_full_title: Internet Protocol
       description:
-        - Système utilisé pour identifier et localiser les appareils connectés à Internet.
-        - Chaque appareil possède une adresse IP, un peu comme une adresse postale, qui permet de recevoir des informations.
+        - "Système utilisé pour identifier et localiser les appareils connectés à Internet."
+        - "Chaque connexion utilise une adresse IP, un peu comme une adresse postale, qui révèle le fournisseur d’accès et la localisation approximative. Un VPN ou Tor permettent de la masquer."
 
 - K:
     - acronym: KYC
       original_full_title: Know Your Customer
+      translated_full_title: Connaissance du client
       description:
-        - Règle qui oblige les banques et plateformes financières à vérifier l’identité de leurs clients.
-        - Elle sert à éviter les fraudes, le blanchiment d’argent et les activités illégales.
+        - "Obligation pour les banques et plateformes financières de vérifier l’identité de leurs clients, avec une pièce d’identité, un justificatif de domicile ou un selfie."
+        - "Ces données sont conservées et peuvent fuiter lors d’un piratage. Acheter des cryptomonnaies « sans KYC » permet d’éviter de les fournir."
 
 - L:
     - acronym: LN
       original_full_title: Lightning Network
       description:
-        - Système qui permet d’envoyer des bitcoins rapidement et avec très peu de frais.
-        - Il agit comme une autoroute express pour les paiements, sans encombrer le réseau principal.
+        - "Réseau construit au-dessus de Bitcoin, qui permet d’envoyer des bitcoins quasi instantanément et avec très peu de frais."
+        - "Les paiements passent par des canaux ouverts entre utilisateurs et ne sont pas tous inscrits sur la blockchain, ce qui évite d’encombrer le réseau principal."
+
+- M:
+    - acronym: Mining
+      translated_full_title: Minage
+      description:
+        - "Activité d’ordinateurs, appelés mineurs, qui regroupent les transactions en blocs et les ajoutent à la blockchain en résolvant un calcul difficile (PoW)."
+        - "Le premier qui trouve la solution reçoit des cryptomonnaies nouvellement créées et les frais des transactions."
+        - "Si un acteur contrôle plus de la moitié de la puissance de calcul, il peut réécrire les blocs récents : c’est l’attaque des 51 %."
 
 - N:
-    - acronym: Node
-      translated_full_title: Noeud
+    - acronym: NFC
+      original_full_title: Near Field Communication
+      translated_full_title: Communication en champ proche
       description:
-        - Ordinateur connecté à un réseau de cryptomonnaie pour aider à faire fonctionner le système.
-        - Il peut stocker des données, vérifier des transactions ou aider d’autres utilisateurs à accéder au réseau.
+        - "Technologie sans fil à très courte portée (quelques centimètres) utilisée pour les paiements sans contact."
+        - "Des cartes et téléphones compatibles permettent de payer en bitcoins via Lightning d’un simple geste, comme avec une carte bancaire."
+
+    - acronym: Node
+      translated_full_title: Nœud
+      description:
+        - "Ordinateur qui fait tourner le logiciel d’une cryptomonnaie et conserve une copie de sa blockchain."
+        - "Il vérifie lui-même chaque transaction et chaque bloc, et les relaie aux autres nœuds."
+        - "Utiliser son propre nœud évite de faire confiance à un tiers et de lui révéler ses adresses et son adresse IP."
 
     - acronym: Nostr
       original_full_title: Notes and Other Stuff Transmitted by Relays
       translated_full_title: Notes et autres éléments transmis par relais
       description:
-        - Système pour créer un réseau social décentralisé, sans entreprise qui contrôle tout.
-        - Chacun peut publier et lire des messages via des relais, sans que personne ne puisse censurer ou interdire l’accès.
+        - "Protocole ouvert pour créer des réseaux sociaux décentralisés, sans entreprise qui contrôle tout."
+        - "Chaque utilisateur est identifié par une paire de clés et publie ses messages signés sur les relais de son choix. Un relais peut refuser un message, mais on peut toujours en utiliser d’autres, ce qui rend la censure très difficile."
 
 - O:
     - acronym: OSM
       original_full_title: OpenStreetMap
       description:
-        - Carte du monde en ligne, libre et faite par des bénévoles, un peu comme Wikipédia pour les routes et les lieux.
-        - Elle est utilisée dans de nombreuses applications comme la navigation GPS ou les jeux.
+        - "Carte du monde libre et collaborative, faite par des bénévoles, un peu comme Wikipédia pour les routes et les lieux."
+        - "La carte des commerçants de ce site est alimentée par ses données : chacun peut y ajouter un commerce qui accepte les cryptomonnaies."
 
 - P:
+    - acronym: P2P
+      original_full_title: Peer-to-Peer
+      translated_full_title: Pair-à-pair
+      description:
+        - "Échange direct entre utilisateurs, sans serveur ni intermédiaire central."
+        - "Le réseau Bitcoin fonctionne en P2P, et on parle d’achat P2P quand on achète des cryptomonnaies directement à une autre personne."
+
     - acronym: PGP
       original_full_title: Pretty Good Privacy
       description:
-        - PGP est un algorithme cryptographique de chiffrement et de signature de données.
-        - Très utile pour envoyer des courriels confidentiels ou protéger des fichiers importants.
-
-    - acronym: PoW
-      original_full_title: Proof of Work
-      translated_full_title: Preuve de Travail
-      description:
-        - Méthode utilisée par certaines cryptomonnaies pour garantir que les transactions sont valides.
-        - Des ordinateurs doivent résoudre des calculs complexes, ce qui consomme beaucoup d’énergie.
+        - "Logiciel de chiffrement créé en 1991 par Phil Zimmermann, à l’origine de la norme OpenPGP, aujourd’hui surtout utilisée via GPG."
+        - "Chacun possède une clé publique, que l’on partage pour recevoir des messages chiffrés, et une clé privée, gardée secrète pour les déchiffrer et signer."
+        - "Très utile pour envoyer des courriels confidentiels ou prouver qu’un fichier vient bien de son auteur."
 
     - acronym: PoS
       original_full_title: Proof of Stake
-      translated_full_title: Preuve d’Enjeu
+      translated_full_title: Preuve d’enjeu
       description:
-        - Autre méthode pour valider les transactions sur une cryptomonnaie, plus économe en énergie.
-        - Plus une personne possède de monnaie, plus elle a de chances d’être choisie pour valider des échanges.
+        - "Méthode de validation des transactions, plus économe en énergie que la preuve de travail, utilisée notamment par Ethereum."
+        - "Les validateurs bloquent une partie de leurs cryptomonnaies en garantie : plus leur mise est grande, plus ils ont de chances de valider un bloc. Ce système avantage les plus gros détenteurs."
+
+    - acronym: PoW
+      original_full_title: Proof of Work
+      translated_full_title: Preuve de travail
+      description:
+        - "Méthode de validation utilisée par Bitcoin et Monero, où les mineurs doivent résoudre un calcul difficile pour ajouter un bloc à la blockchain."
+        - "Elle consomme beaucoup d’énergie, mais rend très coûteuse toute tentative de falsifier l’historique des transactions."
+
+- S:
+    - acronym: Sats
+      original_full_title: Satoshis
+      description:
+        - "Plus petite unité du bitcoin, nommée d’après son créateur, Satoshi Nakamoto."
+        - "Un bitcoin vaut 100 millions de satoshis, ce qui permet de payer de très petits montants, notamment via Lightning."
+
+    - acronym: Seed
+      original_full_title: Seed phrase
+      translated_full_title: Phrase de récupération
+      description:
+        - "Liste de 12 à 25 mots générée par un portefeuille, qui permet de le restaurer et de récupérer ses fonds en cas de perte ou de panne."
+        - "Quiconque la connaît contrôle les fonds. Elle doit être notée sur papier ou sur métal, jamais prise en photo ni partagée."
+
+- T:
+    - acronym: Tor
+      original_full_title: The Onion Router
+      description:
+        - "Réseau qui fait passer la connexion par trois relais successifs, avec plusieurs couches de chiffrement, pour masquer l’adresse IP de l’utilisateur."
+        - "Il s’utilise avec le navigateur Tor Browser et donne accès aux sites en « .onion ». Gratuit et libre, il protège l’anonymat sans avoir à faire confiance à un seul fournisseur."
 
 - V:
     - acronym: VPN
       original_full_title: Virtual Private Network
-      translated_full_title: Réseau Privé Virtuel
+      translated_full_title: Réseau privé virtuel
       description:
-        - Un VPN est un service qui protège la connexion Internet et rend les données personnelles plus sûres.
-        - Il peut aussi faire croire que la connexion vient d’un autre pays.
+        - "Service qui chiffre la connexion Internet jusqu’à un serveur du fournisseur de VPN, et masque ainsi l’adresse IP aux sites visités et le trafic au fournisseur d’accès."
+        - "Le fournisseur de VPN voit le trafic : il faut donc le choisir avec soin, idéalement payé en cryptomonnaie et sans fournir d’informations personnelles."
 
     - acronym: VPS
       original_full_title: Virtual Private Server
-      translated_full_title: Serveur Privé Virtuel
+      translated_full_title: Serveur privé virtuel
       description:
-        - Ordinateur virtuel que l’on peut louer sur Internet pour faire fonctionner un site web ou une application.
-        - C’est un peu comme avoir son propre petit serveur sans avoir besoin d’acheter une machine.
+        - "Ordinateur virtuel que l’on peut louer sur Internet pour faire fonctionner un site web, une application ou un nœud."
+        - "C’est un peu comme avoir son propre petit serveur sans avoir besoin d’acheter une machine."
+
+- W:
+    - acronym: Wallet
+      translated_full_title: Portefeuille
+      description:
+        - "Application ou appareil qui conserve les clés privées permettant de dépenser ses cryptomonnaies. Les fonds, eux, restent inscrits sur la blockchain."
+        - "Avec un portefeuille non custodial, on est seul à détenir ses clés ; sur une plateforme d’échange, c’est elle qui les détient : « pas vos clés, pas vos cryptos »."
+        - "Un portefeuille matériel (hardware wallet) garde les clés hors ligne pour plus de sécurité."
 
 - X:
     - acronym: XMR
       original_full_title: Monero
       description:
-        - Monnaie numérique conçue pour que les transactions restent totalement privées.
-        - Contrairement à d'autres cryptomonnaies, elle cache automatiquement les montants, les adresses et l’origine des paiements.
+        - "Cryptomonnaie lancée en 2014, conçue pour que les transactions restent confidentielles."
+        - "Contrairement à Bitcoin, elle masque par défaut l’expéditeur, le destinataire et le montant de chaque paiement."
+        - "Elle peut être minée avec un simple processeur d’ordinateur, ce qui favorise la décentralisation."
