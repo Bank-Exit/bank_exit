@@ -117,6 +117,22 @@ class MerchantsTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test 'should link a merchant to the page of its country' do
+    merchant, = FactoryBot.create_list(:merchant, Merchant::COUNTRY_PAGE_MIN_MERCHANTS, country: 'FR')
+
+    get "/en/merchants/#{merchant.identifier}"
+
+    assert_select 'a[href="/en/countries/fr"]'
+  end
+
+  test 'should not link a merchant to the page of a country with too few merchants' do
+    merchant = FactoryBot.create(:merchant, country: 'CH')
+
+    get "/en/merchants/#{merchant.identifier}"
+
+    assert_select 'a[href="/en/countries/ch"]', count: 0
+  end
+
   test 'should not guide the first payment of a merchant without coin' do
     merchant = FactoryBot.create(:merchant)
 

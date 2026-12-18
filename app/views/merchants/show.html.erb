@@ -41,7 +41,7 @@
 
         <% if @merchant.address? %>
           <div class="alert alert-vertical text-base text-center">
-            <%= formatted_address(@merchant.address_lines) %>
+            <%= render "merchants/address", merchant: @merchant %>
           </div>
         <% end %>
       </header>

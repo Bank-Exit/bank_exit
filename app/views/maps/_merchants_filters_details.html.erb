@@ -27,9 +27,15 @@
     <%= I18n.t(continent, scope: :continents) %>
   </p>
 <% elsif country %>
-  <p class="badge badge-soft">
-    <%= formatted_country(country) %>
-  </p>
+  <% if country.in?(Merchant.countries_with_page) %>
+    <%= link_to formatted_country(country),
+          country_path(country.downcase),
+          class: "badge badge-soft hover:badge-primary" %>
+  <% else %>
+    <p class="badge badge-soft">
+      <%= formatted_country(country) %>
+    </p>
+  <% end %>
 <% end %>
 
 <% selected_map_coins.each do |coin| %>

@@ -1,0 +1,13 @@
+<%# locals: (merchant:) %>
+
+<% lines = merchant.address_lines(show_country: false) %>
+
+<% if merchant.country.in?(Merchant.countries_with_page) %>
+  <% lines << link_to(merchant.formatted_country,
+                      country_path(merchant.country.downcase),
+                      class: "link link-hover") %>
+<% elsif merchant.country.present? %>
+  <% lines << merchant.formatted_country %>
+<% end %>
+
+<span><%= formatted_address(lines) %></span>

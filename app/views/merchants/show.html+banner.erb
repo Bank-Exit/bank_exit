@@ -84,7 +84,7 @@
         </h2>
 
         <div class="alert text-base">
-          <%= formatted_address(@merchant.address_lines) %>
+          <%= render "merchants/address", merchant: @merchant %>
         </div>
       </section>
     <% end %>
