@@ -1,7 +1,11 @@
 <%# locals: (merchant:) %>
 
 <% if merchant.might_be_outdated? %>
-  <div class="alert alert-warning alert-soft items-start" role="alert">
+  <div
+    id="merchant_outdated_warning"
+    class="alert alert-warning alert-soft items-start"
+    role="alert"
+  >
     <%= lucide_icon "triangle-alert", class: "size-4 shrink-0 mt-0.5" %>
 
     <div class="space-y-1">

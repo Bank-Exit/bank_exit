@@ -60,7 +60,7 @@ class MerchantsTest < ActionDispatch::IntegrationTest
       get "/en/merchants/#{merchant.identifier}", params: { debug: 'true' }
 
       assert_select '.alert-error', text: /#{I18n.l(Date.new(2026, 1, 15))}/
-      assert_select %(.alert-warning span[title="#{I18n.l(Date.new(2015, 3, 1))}"])
+      assert_select %(#merchant_outdated_warning span[title="#{I18n.l(Date.new(2015, 3, 1))}"])
     end
 
     test "should offer to report the wrong information of an outdated merchant #{layout}" do
@@ -68,8 +68,9 @@ class MerchantsTest < ActionDispatch::IntegrationTest
 
       get "/en/merchants/#{merchant.identifier}"
 
-      assert_select %(.alert-warning a[href="/en/merchants/#{merchant.to_param}/report/new"][data-turbo-stream]),
-                    text: /Report wrong information/
+      report_link = %(a[href="/en/merchants/#{merchant.to_param}/report/new"][data-turbo-stream])
+
+      assert_select "#merchant_outdated_warning #{report_link}", text: /Report wrong information/
     end
 
     test "should not warn about a merchant surveyed recently #{layout}" do
@@ -77,7 +78,7 @@ class MerchantsTest < ActionDispatch::IntegrationTest
 
       get "/en/merchants/#{merchant.identifier}"
 
-      assert_select '.alert-warning', count: 0
+      assert_select '#merchant_outdated_warning', count: 0
     end
 
     test "should share the link of a merchant, or by email without share sheet, #{layout}" do
