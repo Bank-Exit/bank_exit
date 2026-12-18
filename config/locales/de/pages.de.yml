@@ -190,19 +190,15 @@ de:
     index:
       title: Haftungsausschluss
       body_html: |
-        <p>Die dargestellten Informationen werden "wie sie sind" und nur zu Informationszwecken bereitgestellt und sollten in keiner Weise als Anlageberatung jeglicher Art oder als Empfehlung zum Kauf oder Verkauf betrachtet werden.</p>
+        <p>Die auf dieser Website veröffentlichten Informationen (Händlerkarte, Verzeichnis, Artikel, Tutorials, Projekte) werden ohne Gewähr und nur zu Informationszwecken bereitgestellt. Sie stellen keinesfalls eine Anlageberatung oder eine Kauf- oder Verkaufsempfehlung dar.</p>
 
-         <p><strong>Die enthaltenen Informationen können im Laufe der Zeit <u>veraltet</u> sein</strong>.</p>
+        <p><strong>Diese Informationen können unvollständig sein oder <u>veralten</u>.</strong> Die Händler der Karte stammen aus OpenStreetMap und aus Beiträgen der Community: Frag bei einem Geschäft nach, ob es noch Zahlungen in Kryptowährungen akzeptiert, bevor du dich auf den Weg machst.</p>
 
-         <p>Investitionen in Finanzprodukte (Kryptowährungen, Edelmetalle usw.) sind von Natur aus riskant und sollten langfristig betrachtet werden.</p>
+        <p>Das Kollektiv ist mit keinem der aufgeführten Händler, Dienste oder externen Websites verbunden und garantiert weder ihre Zuverlässigkeit noch die Qualität ihrer Leistungen.</p>
 
-         <p>Es ist zwingend erforderlich, dass du deine eigenen Recherchen durchführst, bevor du eine Investitionsentscheidung triffst, oder einen Fachmann im Finanzsektor für eine fundierte Meinung zur Eignung dieser Investitionen für deine persönliche Situation konsultierst.</p>
+        <p>Kryptowährungen und andere Anlagen (Edelmetalle usw.) sind riskante Investitionen, die zum teilweisen oder vollständigen Verlust des Kapitals führen können. Recherchiere selbst vor jeder Entscheidung oder wende dich an einen Finanzfachmann, um zu erfahren, ob sie zu deiner Situation passt.</p>
 
-         <p><strong>Das Kollektiv hat keine Absicht und ist nicht in der Lage, Anlageberatung zu leisten</strong>.</p>
-
-         <p><strong>Das Kollektiv übernimmt keine Verantwortung</strong> für den Inhalt dieser Präsentation und die darin enthaltenen Informationen.</p>
-
-         <p><strong>Das Kollektiv schließt jede Haftung</strong> im Zusammenhang mit persönlichen Handlungen und Konsequenzen aus, die du möglicherweise aufgrund der Informationen in dieser Präsentation oder unserer Medien-/Social-Media-Inhalte, die anderweitig öffentlich verfügbar sind, vorgenommen hast.</p>
+        <p><strong>Das Kollektiv ist nicht befugt, Anlageberatung zu leisten</strong>, und übernimmt keine Haftung für die Nutzung der auf dieser Website, in seinen sozialen Netzwerken und Medien veröffentlichten Informationen.</p>
 
   projects:
     index:

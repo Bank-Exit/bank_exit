@@ -190,19 +190,15 @@ en:
     index:
       title: Disclaimer of liability
       body_html: |
-        <p>The information presented is given as is and for information purposes only and should in no way be considered as investment advice of any kind, or a recommendation to buy or sell.</p>
+        <p>The information published on this website (merchant map, directory, articles, tutorials, projects) is provided as is, for information purposes only. It is in no way investment advice, nor a recommendation to buy or sell.</p>
 
-         <p><strong>The information contained may become <u>obsolete</u> over time</strong>.</p>
+        <p><strong>This information may be incomplete or become <u>outdated</u>.</strong> The merchants of the map come from OpenStreetMap and from contributions of the community: check with a shop that it still accepts cryptocurrency payments before going there.</p>
 
-         <p>Investing in financial products (cryptocurrencies, precious metals, etc...) is risky by nature and should be considered over the long term.</p>
+        <p>The Collective is not affiliated with any of the listed merchants, services or external websites, and guarantees neither their reliability nor the quality of their services.</p>
 
-         <p>It is imperative that you do your own research before making any investment decision, or approach a professional in the financial sector for an informed opinion on the suitability of these investments for your personal situation.</p>
+        <p>Cryptocurrencies and other assets (precious metals, etc.) are risky investments, which may result in the loss of all or part of the capital. Do your own research before any decision, or consult a financial professional to know whether it suits your situation.</p>
 
-         <p><strong>The collective has no intention and is not abled to make any investment advice</strong>.</p>
-
-         <p><strong>The collective accepts no responsibility</strong> for the content of this presentation and the information it contains.</p>
-
-         <p><strong>The collective disclaims all liability</strong> related to any personal actions and consequences you may have performed pretexting the information in this presentation or our media/social content, otherwise publicly available.</p>
+        <p><strong>The Collective is not qualified to give investment advice</strong> and accepts no liability for the use made of the information published on this website, its social networks and its media.</p>
 
   projects:
     index:

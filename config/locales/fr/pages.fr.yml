@@ -185,19 +185,15 @@ fr:
     index:
       title: Avis de non-responsabilité
       body_html: |
-        <p>Les informations présentées sont données telles quelles et à titre informatif et ne doivent être en aucun cas considérées comme un quelconque conseil en investissement, ou une recommandation d’achat ou de vente.</p>
+        <p>Les informations publiées sur ce site (carte des commerçants, annuaire, articles, tutoriels, projets) sont fournies telles quelles, à titre informatif uniquement. Elles ne constituent en aucun cas un conseil en investissement, ni une recommandation d'achat ou de vente.</p>
 
-        <p><strong>Les informations contenues peuvent devenir <u>obsolètes</u> avec le temps.</strong></p>
+        <p><strong>Ces informations peuvent être incomplètes ou devenir <u>obsolètes</u>.</strong> Les commerçants de la carte proviennent d'OpenStreetMap et des contributions de la communauté : vérifiez auprès d'un commerce qu'il accepte toujours les paiements en cryptomonnaies avant de vous déplacer.</p>
 
-        <p>L'investissement dans des produits financiers (cryptomonnaies, métaux précieux, etc..) est risqué par nature et doit s'envisager à long terme.</p>
+        <p>Le Collectif n'est lié à aucun des commerçants, services ou sites externes référencés et ne garantit ni leur fiabilité, ni la qualité de leurs prestations.</p>
 
-        <p>Il est impératif que vous fassiez vos propres recherches avant toute décision d'investissement, ou rapprochez-vous d'un professionnel du secteur financier pour avoir un avis éclairé sur l’adéquation de ces investissements à votre situation personnelle.</p>
+        <p>Les cryptomonnaies et les autres actifs (métaux précieux, etc.) sont des investissements risqués, qui peuvent entraîner la perte de tout ou partie du capital. Faites vos propres recherches avant toute décision, ou consultez un professionnel de la finance pour savoir si elle convient à votre situation.</p>
 
-        <p></strong>Le Collectif n'a pas l'intention et n'est pas abilité à faire des conseils d'investissement</strong>.</p>
-
-        <p><strong>Le Collectif décline toute responsabilité</strong> quant au contenu de cette présentation et des informations qu'elle comporte.</p>
-
-        <p><strong>Le Collectif décline toute responsabilité</strong> liée aux actes et conséquences personnels que vous aurez réalisés prétextant les informations de cette présentation ou de nos contenus médias/sociaux, par ailleurs disponibles publiquement.</p>
+        <p><strong>Le Collectif n'est pas habilité à donner des conseils en investissement</strong> et décline toute responsabilité quant à l'usage fait des informations publiées sur ce site, ses réseaux sociaux et ses médias.</p>
 
   local_groups:
     index:

@@ -184,19 +184,15 @@ es:
     index:
       title: Exoneración de responsabilidad
       body_html: |
-        <p>La información presentada se proporciona tal cual y sólo con fines informativos y no debe considerarse como asesoramiento de inversión ni una recomendación de compra o venta.</p>
+        <p>La información publicada en este sitio (mapa de comercios, directorio, artículos, tutoriales, proyectos) se proporciona tal cual, solo con fines informativos. En ningún caso constituye un asesoramiento de inversión, ni una recomendación de compra o venta.</p>
 
-        <p><strong>La información contenida puede quedar obsoleta con el tiempo.</strong></p>
+        <p><strong>Esta información puede estar incompleta o quedar <u>obsoleta</u>.</strong> Los comercios del mapa proceden de OpenStreetMap y de las contribuciones de la comunidad: compruebe con un comercio que sigue aceptando pagos en criptomonedas antes de desplazarse.</p>
 
-        <p>Invertir en productos financieros (criptomonedas, metales preciosos, etc.) es intrínsecamente riesgoso y debe considerarse a largo plazo.</p>
+        <p>El Colectivo no está vinculado a ninguno de los comercios, servicios o sitios externos referenciados, y no garantiza ni su fiabilidad ni la calidad de sus servicios.</p>
 
-        <p>Es imperativo que realice su propia investigación antes de tomar cualquier decisión de inversión, o consulte a un profesional financiero para obtener una opinión informada sobre la idoneidad de estas inversiones para su situación personal.</p>
+        <p>Las criptomonedas y los demás activos (metales preciosos, etc.) son inversiones arriesgadas, que pueden provocar la pérdida total o parcial del capital. Haga su propia investigación antes de cualquier decisión, o consulte a un profesional financiero para saber si se adapta a su situación.</p>
 
-        <p></strong>El colectivo no pretende ni está autorizado a proporcionar asesoramiento en materia de inversiones.</p>
-
-        <p><strong>El colectivo declina toda responsabilidad</strong> por el contenido de esta presentación y la información que contiene.</p>
-
-        <p><strong>El colectivo declina toda responsabilidad</strong> relacionada con las acciones personales y las consecuencias que usted haya llevado a cabo utilizando la información de esta presentación o nuestro contenido multimedia/social, que de otro modo esté disponible públicamente.</p>
+        <p><strong>El Colectivo no está habilitado para dar asesoramiento de inversión</strong> y declina toda responsabilidad por el uso que se haga de la información publicada en este sitio, sus redes sociales y sus medios.</p>
 
   local_groups:
     index:

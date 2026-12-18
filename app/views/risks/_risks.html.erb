@@ -2,15 +2,16 @@
 
 <details
   class="
-    alert alert-soft alert-vertical collapse collapse-arrow mb-10
+    alert alert-soft alert-warning alert-vertical collapse collapse-arrow
     justify-center gap-0 max-w-3xl mx-auto
   "
   <% if force_open %>
     open
   <% end %>
 >
-  <summary class="collapse-title font-semibold text-center text-lg">
-    <%= t("application.footer.warning_title") %>
+  <summary class="collapse-title font-semibold text-center">
+    <%= lucide_icon "triangle-alert", class: "w-5 inline-flex mr-1" %>
+    <%= t("risks.index.title") %>
   </summary>
 
   <div class="collapse-content space-y-2">

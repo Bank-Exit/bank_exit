@@ -190,19 +190,15 @@ it:
     index:
       title: Esclusione di responsabilità
       body_html: |
-        <p>Le informazioni presentate sono fornite così come sono e a scopo informativo e non devono in alcun modo essere considerate come consigli d’investimento o raccomandazioni di acquisto o vendita.</p>
+        <p>Le informazioni pubblicate su questo sito (mappa degli esercenti, elenco, articoli, tutorial, progetti) sono fornite così come sono, a solo scopo informativo. Non costituiscono in alcun caso un consiglio d'investimento, né una raccomandazione di acquisto o di vendita.</p>
 
-         <p><strong>Le informazioni contenute possono diventare <u>obsolete</u> nel tempo</strong>.</p>
+        <p><strong>Queste informazioni possono essere incomplete o diventare <u>obsolete</u>.</strong> Gli esercenti della mappa provengono da OpenStreetMap e dai contributi della comunità: verifica con un esercizio che accetti ancora i pagamenti in criptovalute prima di spostarti.</p>
 
-         <p>Investire in prodotti finanziari (criptovalute, metalli preziosi, ecc...) è rischioso per natura e deve essere considerato nel lungo termine.</p>
+        <p>Il Collettivo non è legato a nessuno degli esercenti, servizi o siti esterni elencati e non ne garantisce né l'affidabilità, né la qualità delle prestazioni.</p>
 
-         <p>È fondamentale fare le proprie ricerche prima di prendere qualsiasi decisione d’investimento o consultare un professionista del settore finanziario per un’opinione informata sulla compatibilità di tali investimenti con la propria situazione personale.</p>
+        <p>Le criptovalute e gli altri beni (metalli preziosi, ecc.) sono investimenti rischiosi, che possono comportare la perdita totale o parziale del capitale. Fai le tue ricerche prima di qualsiasi decisione, o consulta un professionista della finanza per sapere se è adatta alla tua situazione.</p>
 
-         <p><strong>Il collettivo non ha intenzione e non è in grado di fornire consigli d’investimento</strong>.</p>
-
-         <p><strong>Il collettivo declina ogni responsabilità</strong> per il contenuto di questa presentazione e le informazioni in essa contenute.</p>
-
-         <p><strong>Il collettivo declina ogni responsabilità</strong> per azioni personali e conseguenze che potresti aver intrapreso basandoti sulle informazioni contenute in questa presentazione o nei nostri contenuti media/social, altrimenti disponibili pubblicamente.</p>
+        <p><strong>Il Collettivo non è abilitato a fornire consigli d'investimento</strong> e declina ogni responsabilità per l'uso delle informazioni pubblicate su questo sito, sui suoi social network e sui suoi media.</p>
 
   projects:
     index:
