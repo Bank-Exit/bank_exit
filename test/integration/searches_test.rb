@@ -59,6 +59,15 @@ class SearchesTest < ActionDispatch::IntegrationTest
     assert_equal 'No results', results_summary
   end
 
+  test 'should truncate the description before highlighting it' do
+    # Highlighted first, the description was cut in its `<mark>` tag.
+    FactoryBot.create(:merchant, name: 'Long', description: "#{'a' * 95} Longer")
+
+    get '/en/search', params: { query: 'Long' }
+
+    assert_select 'nav p', text: "#{'a' * 95} L..."
+  end
+
   test 'should search the text among the filtered merchants' do
     FactoryBot.create(:merchant, name: 'Monero Berlin', country: 'DE')
     FactoryBot.create(:merchant, name: 'Bakery Berlin', country: 'DE')
@@ -109,7 +118,6 @@ class SearchesTest < ActionDispatch::IntegrationTest
   end
 
   def merchant_names
-    # The category badge is also in semibold.
-    css_select('a[href^="/en/merchants/"] .font-semibold.text-md').map { it.text.squish }
+    css_select('a[href^="/en/merchants/"] .font-semibold:not(.badge)').map { it.text.squish }
   end
 end

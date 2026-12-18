@@ -29,7 +29,7 @@
         <% end %>
 
         <div>
-          <div class="font-semibold text-md">
+          <div class="font-semibold">
             <%== highlight(project.title, query) %>
           </div>
 
@@ -60,7 +60,7 @@
         <% end %>
 
         <div>
-          <div class="font-semibold text-md">
+          <div class="font-semibold">
             <%== highlight(tutorial.title, query) %>
           </div>
 
@@ -97,7 +97,7 @@
         <% end %>
 
         <div>
-          <div class="font-semibold text-md">
+          <div class="font-semibold">
             <%== highlight(blog.title, query) %>
           </div>
 
@@ -132,7 +132,7 @@
         <%= render 'application/logo_or_initials', model: directory, mode: :medium %>
 
         <div>
-          <div class="font-semibold text-md">
+          <div class="font-semibold">
             <%== highlight(directory.name, query, sanitize: true) %>
           </div>
 
@@ -144,8 +144,8 @@
 
           <% if directory.description.present? %>
             <p class="list-col-wrap text-xs opacity-70 mt-2">
-              <%== highlight(directory.description,
-              query, sanitize: true).truncate(100) %>
+              <%== highlight(directory.description.truncate(100),
+              query, sanitize: true) %>
             </p>
           <% end %>
         </div>
@@ -164,7 +164,7 @@
         <%= render 'application/logo_or_initials', model: merchant, mode: :small %>
 
         <div>
-          <div class="font-semibold text-md">
+          <div class="font-semibold">
             <%== highlight(merchant.name, query, sanitize: true) %>
           </div>
 
@@ -177,8 +177,8 @@
 
         <% if merchant.description.present? %>
           <p class="list-col-wrap text-xs opacity-70 mt-2">
-            <%== highlight(merchant.description,
-            query, sanitize: true).truncate(100) %>
+            <%== highlight(merchant.description.truncate(100),
+            query, sanitize: true) %>
           </p>
         <% end %>
 
@@ -207,18 +207,16 @@
   <% end %>
 
   <% if projects.blank? && blogs.blank? && tutorials.blank? && directories.blank? && merchants.blank? %>
-    <li>
-      <div
-        class="
-          flex flex-col items-center justify-center text-base-content/70
-          py-5 gap-2
-        "
-      >
-        <%= lucide_icon 'store', class: 'w-20 h-auto' %>
+    <div
+      class="
+        flex flex-col items-center justify-center text-base-content/70 py-5
+        gap-2
+      "
+    >
+      <%= lucide_icon 'store', class: 'w-20 h-auto' %>
 
-        <p class="text-lg"><%= t('empty_results') %></p>
-      </div>
-    </li>
+      <p class="text-lg"><%= t('empty_results') %></p>
+    </div>
   <% end %>
 </nav>
 
