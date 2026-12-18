@@ -100,6 +100,12 @@ class SearchesTest < ActionDispatch::IntegrationTest
     assert_redirected_to '/en/map?coins%5B%5D=monero&open_now=1&search=bio'
   end
 
+  test 'should open the map without the filters without value' do
+    get '/en/search/map', params: { query: 'continent: category:wood' }
+
+    assert_redirected_to '/en/map?category=wood'
+  end
+
   test 'should list the merchants of several countries instead of the map' do
     get '/en/search/map', params: { query: 'country:FR,BE' }
 

@@ -15,6 +15,9 @@ class MerchantSearchQuery
   FILTER_KEYS = %w[coins country continent category is].freeze
   FILTER_WORD = /\A(#{FILTER_KEYS.join('|')}):(\S+)\z/i
 
+  # A filter without value yet, e.g. `continent:` or `coins:,`.
+  EMPTY_FILTER_WORD = /\A(#{FILTER_KEYS.join('|')}):,*\z/i
+
   # Coins handled by {FilterMerchants}, with their tickers.
   COIN_ALIASES = {
     'bitcoin' => %w[btc xbt],
@@ -43,9 +46,12 @@ class MerchantSearchQuery
 
   attr_reader :text, :filters
 
+  # Empty filters are left out: they are neither filters nor searched words.
+  #
   # @param query [String, nil]
   def initialize(query)
-    filter_words, text_words = query.to_s.split.partition { FILTER_WORD.match?(it) }
+    words = query.to_s.split.grep_v(EMPTY_FILTER_WORD)
+    filter_words, text_words = words.partition { FILTER_WORD.match?(it) }
 
     @text = text_words.join(' ')
     @filters = parse_filters(filter_words)

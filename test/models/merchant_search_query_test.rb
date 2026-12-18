@@ -103,6 +103,13 @@ class MerchantSearchQueryTest < ActiveSupport::TestCase
     assert_equal expected, query.map_params
   end
 
+  test 'should leave out the filters without value' do
+    query = MerchantSearchQuery.new('continent: bio coins:, category:wood')
+
+    assert_equal 'bio', query.text
+    assert_equal({ category: ['wood'] }, query.filters)
+  end
+
   test 'should give no parameters of the map without filter' do
     assert_nil MerchantSearchQuery.new('bio').map_params
   end
@@ -121,10 +128,10 @@ class MerchantSearchQueryTest < ActiveSupport::TestCase
     assert_equal({ country: ['DE'] }, MerchantSearchQuery.new('country:FR country:DE').filters)
   end
 
-  test 'should keep the unknown filters in the text' do
+  test 'should keep the unknown filters in the text, without the empty ones' do
     query = MerchantSearchQuery.new('city:Paris country:')
 
-    assert_equal 'city:Paris country:', query.text
+    assert_equal 'city:Paris', query.text
     assert_empty query.filters
   end
 
