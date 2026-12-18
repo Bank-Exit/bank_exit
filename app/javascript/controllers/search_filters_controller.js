@@ -80,6 +80,28 @@ export default class extends Controller {
     this.#insert(event.params.index);
   }
 
+  // Adds a filter key from the hint of the search, to choose its value in
+  // the suggestions. A key already typed gets the caret at its end instead.
+  addFilter({ params: { key } }) {
+    const field = this.inputTarget;
+    const typedFilter = field.value.match(new RegExp(`(?:^|\\s)${key}:\\S*`, "i"));
+
+    if (!typedFilter) {
+      const separator = field.value === "" || /\s$/.test(field.value) ? "" : " ";
+      field.value += `${separator}${key}:`;
+    }
+
+    const caret = typedFilter
+      ? typedFilter.index + typedFilter[0].length
+      : field.value.length;
+
+    field.focus();
+    field.setSelectionRange(caret, caret);
+
+    // Highlights the field and suggests the values, as when typing.
+    field.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+
   close() {
     this.#filter = null;
     this.#options = [];

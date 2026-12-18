@@ -106,6 +106,15 @@ class SearchesTest < ActionDispatch::IntegrationTest
     assert_redirected_to '/en/search?query=country%3AFR%2CBE'
   end
 
+  test 'should add the filters of the hint to the search field' do
+    get '/en/search'
+
+    keys = css_select('#search_filters_hint button').pluck('data-search-filters-key-param')
+
+    assert_equal MerchantSearchQuery::FILTER_KEYS.sort, keys.sort
+    assert_select '#search_filters_hint button[aria-label="Add the country filter"]'
+  end
+
   test 'should send the search field to the map' do
     get '/en/search'
 

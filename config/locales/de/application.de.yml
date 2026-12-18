@@ -37,6 +37,8 @@ de:
       to_close_modal: zum Schließen
       filters_hint: "Händler filtern:"
       filters_suggestions: Filtervorschläge
+      to_open_map: für die gefilterte Karte,
+      add_filter: "Filter %{filter} hinzufügen"
 
     theme_switcher:
       title: Design

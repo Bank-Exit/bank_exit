@@ -123,13 +123,14 @@
       <%= render "application/loader_noscript", message_noscript: "JavaScript is required to display results" %>
     <% end %>
 
-    <footer class="mb-2 text-xs space-y-2">
-      <hr class="border-base-content/20">
-
-      <%# Styled like the filters highlighted in the field. %>
-      <p
+    <footer class="text-xs border-t border-base-content/20">
+      <%#
+        Styled like the filters highlighted in the field. A click adds the
+        key of the filter to the field, with the suggestions of its values.
+      %>
+      <div
         id="search_filters_hint"
-        class="flex flex-wrap items-center justify-center gap-1.5 px-2"
+        class="flex flex-wrap items-center justify-center gap-1.5 px-3 py-2.5"
       >
         <span class="inline-flex items-center gap-1 text-base-content/70">
           <%= lucide_icon 'funnel', class: 'w-3.5 h-3.5' %>
@@ -144,21 +145,29 @@
           is: 'open'
         } %>
         <% filter_examples.each do |key, example| %>
-          <code
+          <button
+            type="button"
             class="<%= class_names(
               'badge badge-sm border-0 gap-0 font-mono search-filter',
-              "search-filter-#{key}"
+              "search-filter-#{key}",
+              'cursor-pointer hover:bg-(--search-filter-color)/20',
+              'focus-visible:outline-2 focus-visible:outline-offset-2',
+              'focus-visible:outline-(--search-filter-color)'
             ) %>"
+            aria-label="<%= t('.add_filter', filter: key) %>"
+            data-action="search-filters#addFilter"
+            data-search-filters-key-param="<%= key %>"
           >
             <span class="search-filter-key"><%= key %>:</span><%= example %>
-          </code>
+          </button>
         <% end %>
-      </p>
+      </div>
 
       <p
         class="
-          shortcut-hint-group hide-on-touch max-sm:hidden md:flex items-center justify-end gap-2
-          px-2 js-only
+          shortcut-hint-group hide-on-touch max-sm:hidden md:flex flex-wrap
+          items-center justify-center gap-x-2 gap-y-1 px-3 pb-2.5
+          text-base-content/70 js-only
         "
       >
         <span>
@@ -168,12 +177,17 @@
         </span>
 
         <span>
+          <%== hotkey_label('enter', size: 'xs') %>&nbsp;
+          <%= t('.to_open_map') %>
+        </span>
+
+        <span>
           <%== hotkey_label('esc', size: 'xs') %>&nbsp;
           <%= t('.to_close_modal') %>
         </span>
       </p>
 
-      <p class="text-center text-xs">
+      <p class="px-3 py-2 text-center bg-base-200/50 text-base-content/70">
         <% heart = lucide_icon('heart', class: 'h-4 w-4 stroke-red-600 fill-red-600 inline-flex mx-0.5 hover:scale-150 motion-safe:transition-transform') %><%= t('application.footer.developed_by_html', heart: heart) %>
       </p>
     </footer>

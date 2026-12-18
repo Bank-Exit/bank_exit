@@ -37,6 +37,8 @@ it:
       to_close_modal: per chiudere
       filters_hint: "Filtra i commercianti:"
       filters_suggestions: Suggerimenti di filtri
+      to_open_map: per la mappa filtrata,
+      add_filter: "Aggiungi il filtro %{filter}"
 
     theme_switcher:
       title: Tema
