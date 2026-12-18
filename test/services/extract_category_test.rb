@@ -140,6 +140,27 @@ class ExtractCategoryTest < ActiveSupport::TestCase
     assert_equal 'foo', ExtractCategory.call({ 'amenity' => 'foo;bar,baz' })
   end
 
+  test 'should read the next key instead of a free text' do
+    properties = {
+      'healthcare:speciality' => '•_exámenes_de_rutina._•_exámenes_especiales_•_serología',
+      'healthcare' => 'laboratory'
+    }
+
+    assert_equal 'laboratory', ExtractCategory.call(properties)
+  end
+
+  test 'should read no category from a free text only' do
+    assert_nil ExtractCategory.call({ 'healthcare:speciality' => '• exámenes de rutina.' })
+  end
+
+  test 'should read the next key instead of an empty first category' do
+    assert_equal 'bakery', ExtractCategory.call({ 'amenity' => ';foo', 'shop' => 'bakery' })
+  end
+
+  test 'should keep a category with accents and spaces' do
+    assert_equal 'clínica médica', ExtractCategory.call({ 'healthcare' => 'clínica médica' })
+  end
+
   ALIASES.each do |category_alias, category|
     test "should merge #{category_alias} into #{category}" do
       assert_equal category, ExtractCategory.call({ 'shop' => category_alias })

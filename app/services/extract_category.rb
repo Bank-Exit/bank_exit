@@ -12,6 +12,11 @@ class ExtractCategory < ApplicationService
     attraction residential education
   ].freeze
 
+  # Characters of a category, such as `fast_food` or `clínica médica`. A free
+  # text, such as a list of specialities written with bullets and periods,
+  # is not a category: the next key is read instead.
+  CATEGORY_FORMAT = %r{\A[\p{L}\p{M}\p{N}_\-/&': ]+\z}
+
   attr_reader :properties
 
   def initialize(properties)
@@ -19,15 +24,19 @@ class ExtractCategory < ApplicationService
   end
 
   def call
-    category = properties.values_at(*CATEGORY_KEYS).find(&:present?)
+    values = properties.values_at(*CATEGORY_KEYS).compact_blank
+    categories = values.map { first_category(it) }
 
-    return if category.blank?
+    categories.find { CATEGORY_FORMAT.match?(it.to_s) }
+  end
 
-    # Some merchants have multiple categories. Only keep first
-    category = category.split(';').first
-                       .split(',').first
+  private
 
-    # Merge categories sharing the same meaning.
+  # Some merchants have multiple categories: only keep the first one, merged
+  # with the categories sharing the same meaning.
+  def first_category(value)
+    category = value.split(';').first.to_s.split(',').first
+
     CATEGORIES_BY_ALIAS.fetch(category, category)
   end
 end
