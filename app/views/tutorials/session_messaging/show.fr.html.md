@@ -1,9 +1,4 @@
-> [!IMPORTANT]
-> Session est une messagerie chiffrée conçue pour protéger votre vie privée et constitue une alternative à WhatsApp ou Telegram.
-
-Le Collectif recommande **Session** comme logiciel de messagerie au quotidien. Vous pouvez trouver un comparatif des différentes applications de messagerie sur [PrivacySpreadsheet](https://privacyspreadsheet.com/messaging-apps).
-
-{{toc}}
+WhatsApp, Telegram ou Signal exigent un numéro de téléphone pour créer un compte, et ce numéro suffit souvent à relier une messagerie à une identité réelle. **Session** fait autrement : l'application ne demande ni numéro ni adresse e-mail, [[E2EE|chiffre les messages de bout en bout]] et les fait transiter par un réseau décentralisé qui masque votre [[IP|adresse IP]]. C'est la messagerie que le collectif recommande au quotidien ; ce tutoriel vous montre comment l'installer et envoyer votre premier message.
 
 <%= video_embed(
 url: "https://youtube.com/embed/OHnuD3m45SY",
@@ -11,62 +6,58 @@ title: "Tutoriel messagerie SESSION incensurable ! - 12 min - stop censure Teleg
 created_at: "2024-08-28"
 ) %>
 
+{{toc}}
+
+## Pourquoi choisir Session ?
+
+Les messageries grand public reposent sur les serveurs d'une seule entreprise, soumise aux lois d'un seul pays. Elles peuvent être contraintes de livrer des métadonnées, comme qui parle à qui et quand, ou être bloquées du jour au lendemain. Session fonctionne sur un réseau de [[Node|nœuds]] répartis dans le monde entier, sans serveur central : il n'existe ni annuaire des utilisateurs à saisir, ni point unique à couper.
+
+Le site [PrivacySpreadsheet](https://privacyspreadsheet.com/messaging-apps) compare en détail les messageries selon leur respect de la vie privée, si vous souhaitez situer Session parmi les autres.
+
 ## Installer Session
 
-Téléchargez l'application correspondant à votre plateforme puis installez-la.
+Session est disponible sur téléphone comme sur ordinateur. Téléchargez la version qui correspond à votre appareil :
 
 <%= render "tutorials/session_messaging/session_download" %>
 
-Dans cet exemple, nous utilisons Windows, mais le processus reste similaire sur les autres plateformes.
+Les captures de ce tutoriel ont été réalisées sur Windows, mais les étapes sont les mêmes sur les autres plateformes.
 
-Une fois l'application installée, cliquez sur **Créer un compte**.
+## Créer votre compte
 
-Un identifiant public vous est attribué : une longue chaîne de caractères commençant par `0` (ex. : `0057`…). C’est l’équivalent d’un long numéro de téléphone.
+Au premier lancement, cliquez sur **Créer un compte**. Session vous attribue aussitôt un identifiant public, l'Account ID : une longue suite de caractères qui commence par `05`. Il joue le rôle d'un numéro de téléphone, sans rien révéler de vous, et c'est lui que vous communiquerez à vos contacts.
 
 ![Créer un compte](<%= image_path("tutorials/messaging/1_create_account.jpg") %>)
 
-## Choisir un pseudonyme
-
-Choisissez ensuite votre pseudonyme.
+Choisissez ensuite un pseudonyme. C'est le nom que verront vos interlocuteurs ; il n'a pas besoin d'être unique ni de correspondre à votre vrai nom.
 
 ![Choisir un pseudonyme](<%= image_path("tutorials/messaging/2_choose_username.jpg") %>)
 
-## Accéder à l'accueil Session
-
-Félicitations 🎉 ! Vous êtes maintenant sur votre page d'accueil Session.
+Vous arrivez alors sur l'écran d'accueil de Session, qui listera vos conversations.
 
 ![Accès à l'accueil des messages](<%= image_path("tutorials/messaging/3_session_dashboard.jpg") %>)
 
-## Ajouter un contact
+## Ajouter un contact et envoyer un message
 
-Avant de pouvoir envoyer un message, vous devez ajouter un nouveau contact.
-
-Cliquez sur **Nouveau message**.
+Pour écrire à quelqu'un, cliquez sur **Nouveau message**, puis collez l'Account ID de votre correspondant ou scannez son QR code.
 
 ![Créer un nouveau message](<%= image_path("tutorials/messaging/4_new_message.jpg") %>)
 
-Vous pouvez ensuite renseigner la clé publique (identifiant) du destinataire.
-
 ![Ajouter un contact](<%= image_path("tutorials/messaging/5_add_contact.jpg") %>)
 
-## Envoyer un message
-
-Vous pouvez maintenant envoyer un premier message texte à votre destinataire ou bien initier un appel vocal.
+Il ne vous reste plus qu'à écrire votre premier message. Session permet aussi d'envoyer des fichiers et des messages vocaux, et de passer des appels.
 
 ![Envoi du premier message](<%= image_path("tutorials/messaging/6_send_message.jpg") %>)
 
-## Sauvegarder votre clé privée
+## Sauvegarder votre mot de passe de récupération
 
-N'oubliez pas de noter votre propre clé privée sur papier. Pour cela, rendez-vous dans les paramètres de l'application.
+Comme Session ne connaît ni votre numéro ni votre adresse e-mail, il n'existe aucune procédure de « mot de passe oublié ». Votre compte repose entièrement sur votre **mot de passe de récupération**, une suite de mots que vous trouverez dans les paramètres de l'application. Il vous permet de retrouver votre compte et vos contacts sur un nouvel appareil, ou d'utiliser Session à la fois sur votre téléphone et votre ordinateur : il suffit d'installer l'application et de choisir de restaurer un compte existant.
 
-![Sauvegarde de la clé privée](<%= image_path("tutorials/messaging/7_backup_seed.jpg") %>)
+![Sauvegarde du mot de passe de récupération](<%= image_path("tutorials/messaging/7_backup_seed.jpg") %>)
 
 > [!CAUTION]
-> Ne faites **jamais** de capture d'écran de votre clé privée, et ne le stockez pas sur votre téléphone ou ordinateur. Écrivez-le à la main ou conservez-le dans un gestionnaire de mots de passe sécurisé. Sans lui, impossible de récupérer vos conversations en cas de perte d'appareil.
+> Recopiez votre mot de passe de récupération à la main, ou conservez-le dans un gestionnaire de mots de passe sécurisé. N'en faites jamais de capture d'écran et ne le communiquez à personne : quiconque le connaît peut se faire passer pour vous. Sans lui, un appareil perdu signifie un compte perdu.
 
-> [!TIP]
-> Le mot de passe de récupération permet de synchroniser vos conversations entre plusieurs appareils (téléphone, ordinateurs) et de récupérer l'accès si vous perdez un appareil. Téléchargez simplement Session sur un nouvel appareil et saisissez votre clé privée.
-
-## Lien utile
+## Liens utiles
 
 - [Site officiel de Session](https://getsession.org/)
+- [Comparatif des messageries sur PrivacySpreadsheet](https://privacyspreadsheet.com/messaging-apps)

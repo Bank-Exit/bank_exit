@@ -172,6 +172,7 @@ de:
         caption: Vollständige Einrichtung von Monero- und Bitcoin-Zahlungen für Ihr Geschäft
     monero_node_easymonerod:
       show:
+        intro: "Ein Monero-Knoten speichert eine vollständige Kopie der Blockchain und prüft jede Transaktion selbst. Wenn sich deine Wallet mit deinem eigenen Knoten synchronisiert, musst du deine Adressen und deine IP-Adresse nicht mehr dem Knoten eines Dritten anvertrauen, und du stärkst die Dezentralisierung des Netzwerks. EasyMonerod, entwickelt von Kerlann, vereinfacht die Installation und Konfiguration eines vollständigen Knotens: Das Video unten zeigt die einzelnen Schritte."
         image_caption: Oberfläche des Knotens
         video_caption: Video-Tutorial zu EasyMonerod
 

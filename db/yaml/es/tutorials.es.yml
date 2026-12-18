@@ -1,10 +1,10 @@
 ---
-- title: Integración del mapa en su sitio
+- title: Integrar el mapa de comercios en tu sitio
   identifier: documentation-embed-map
   level: 0
   created_at: "2026-02-15"
   banner: banner-map
-  overview: Integra fácilmente el mapa personalizado de comercios en tu sitio web.
+  overview: Genera el código de integración del mapa de comercios, filtrado por país o por criptomoneda, y añádelo a tu sitio web.
 
 - title: Contabilidad empresarial
   identifier: accounting

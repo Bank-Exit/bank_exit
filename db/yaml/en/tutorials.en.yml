@@ -1,11 +1,11 @@
 ---
-- title: Import merchants to CoMaps
+- title: Import the merchants into CoMaps
   identifier: import-merchants-in-comaps
   level: 0
   time: 10
   created_at: "2025-08-24"
   banner: banner-offline
-  overview: Easily import merchants into CoMaps from an existing file.
+  overview: Export the merchants from the map and import them into CoMaps to find them offline, when traveling or without a network.
 
 - title: Install and use Cake Wallet with Monero
   identifier: cakewallet-monero
@@ -28,13 +28,13 @@
   coins: ["bitcoin", "monero"]
   content_origin: transcript
 
-- title: Nostr social network
+- title: Get started on Nostr with Snort
   identifier: nostr-social-network
   level: 0
   time: 10
   created_at: "2024-08-17"
   banner: banner-social-network
-  overview: Discover Nostr, a decentralized, censorship-resistant social network.
+  overview: Create your Nostr account on Snort, back up your private key and publish your first note on this decentralized social network.
   content_origin: ai_assisted
 
 - title: Buy Bitcoin without KYC
@@ -58,14 +58,14 @@
   coins: ["monero"]
   content_origin: transcript
 
-- title: Private Session messaging
+- title: Communicate privately with Session
   identifier: session-messaging
   level: 0
   time: 10
   created_at: "2024-08-28"
   highlight: true
   banner: banner-messaging
-  overview: Install and use Session to communicate without a phone number.
+  overview: Install the Session encrypted messaging app, create an account without a phone number and send your first message.
   content_origin: transcript
 
 - title: Create a Monero fundraiser
@@ -78,7 +78,7 @@
   coins: ["monero"]
   content_origin: transcript
 
-- title: Running an EasyMonerod Node
+- title: Run a Monero node with EasyMonerod
   identifier: monero-node-easymonerod
   highlight: true
   level: 0
@@ -87,14 +87,14 @@
   created_at: "2025-02-24"
   banner: banner-blockchain
   coins: ["monero"]
-  overview: Install and configure a full Monero node with EasyMonerod in just a few minutes.
+  overview: Install and configure your own full Monero node with EasyMonerod, to sync your wallet without relying on a third party.
 
-- title: Embed map on your website
+- title: Embed the merchant map on your website
   identifier: documentation-embed-map
   level: 0
   created_at: "2026-02-15"
   banner: banner-map
-  overview: Easily embed the customized merchant map into your website.
+  overview: Generate the embed code of the merchant map, filtered by country or cryptocurrency, and add it to your website.
 
 - title: Company accountings
   identifier: accounting

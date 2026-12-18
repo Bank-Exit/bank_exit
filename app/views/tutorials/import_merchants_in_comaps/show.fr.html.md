@@ -1,68 +1,44 @@
-> [!IMPORTANT]
-> Il est possible d'exporter les commerçants affichés sur la carte et de les importer dans une application de cartographie comme [CoMaps](https://www.comaps.app/fr), qui fonctionne même sans connexion Internet.
-
-Ce tutoriel vous guide étape par étape afin que vous puissiez accéder aux données des commerçants à tout moment, que vous soyez en voyage, dans un train ou hors ligne.
+La carte de Sortie de Banque a besoin d'une connexion Internet, qui fait souvent défaut en voyage, dans le train ou à l'étranger. Pour garder les commerçants sous la main en toutes circonstances, vous pouvez les exporter dans un fichier [[GPX]] et les importer dans [CoMaps](https://www.comaps.app/fr), une application de cartographie libre, basée sur [[OSM|OpenStreetMap]], qui fonctionne entièrement hors ligne. Ce tutoriel détaille les deux étapes.
 
 {{toc}}
 
 ## Exporter les commerçants depuis la carte
 
-Sélectionnez vos filtres de recherche sur la page de la carte, ou laissez-les inchangés pour exporter tous les commerçants.
+Sur la [carte](<%= maps_path %>), commencez par choisir les commerçants à exporter à l'aide des filtres de recherche ; sans filtre, tous les commerçants sont exportés. Dans cet exemple, on exporte ceux qui acceptent Monero en France.
 
-Dans cet exemple, nous allons exporter les commerçants acceptant Monero situés en France.
-
-Ouvrez le menu en cliquant sur les trois points verticaux, puis cliquez sur **Télécharger les commerçants**.
+Ouvrez ensuite le menu en cliquant sur les trois points verticaux, puis sur **Télécharger les commerçants** : votre navigateur enregistre un fichier `.gpx`, en général dans le dossier **Téléchargements**.
 
 ![Exporter les commerçants au format GPX](<%= image_path("tutorials/import-merchants-in-comaps/fr/00_export_merchants_as_gpx.png") %>)
 
-## Ouvrir CoMaps
+## Importer le fichier dans CoMaps
 
-Ouvrez l'application **CoMaps** sur votre smartphone.
+Ouvrez l'application **CoMaps** sur votre téléphone, après l'avoir installée depuis son [site officiel](https://www.comaps.app/fr) si nécessaire.
 
 ![Logo de CoMaps](<%= image_path("tutorials/import-merchants-in-comaps/logo_comaps.webp") %>)
 
-## Ouvrir les Favoris et les traces
-
-Depuis la vue de la carte, appuyez sur l'**icône en forme d'étoile** dans le menu inférieur pour accéder à l'écran **Favoris et traces**.
+Depuis la carte, touchez l'**icône en forme d'étoile** dans le menu du bas pour ouvrir l'écran **Favoris et traces**.
 
 ![Carte vide](<%= image_path("tutorials/import-merchants-in-comaps/fr/01_empty_map.png") %>)
 
-## Importer le fichier GPX
-
-Dans le menu des options, sélectionnez **Importer des favoris et des traces**.
+Dans le menu des options, choisissez **Importer des favoris et des traces**, puis sélectionnez le fichier `.gpx` que vous venez de télécharger. L'importation démarre aussitôt ; elle peut prendre un peu de temps si le fichier contient beaucoup de commerçants.
 
 ![Paramètres d'importation GPX](<%= image_path("tutorials/import-merchants-in-comaps/fr/02_settings_import_gpx.png") %>)
 
-Parcourez les fichiers de votre appareil jusqu'au fichier `.gpx` que vous venez de télécharger (généralement situé dans le dossier **Téléchargements**), puis sélectionnez-le. L'importation démarrera automatiquement.
+## Retrouver les commerçants sur la carte
 
-> [!NOTE]
-> Selon le nombre de commerçants contenus dans le fichier, l'importation peut prendre plus ou moins de temps.
-
-## Afficher les commerçants importés
-
-Une fois l'importation terminée, les commerçants apparaîtront sur la carte.
-
-Vous pouvez désormais les consulter ou les modifier afin de les utiliser pour la navigation hors ligne.
+Une fois l'importation terminée, les commerçants apparaissent sur la carte de CoMaps. Touchez un marqueur pour afficher ses informations, ou lancez un itinéraire vers lui, même sans réseau.
 
 ![Carte avec un marqueur ouvert](<%= image_path("tutorials/import-merchants-in-comaps/fr/04_maps_with_opened_marker.png") %>)
 
-## Masquer ou afficher les commerçants importés
-
-Pour masquer les commerçants nouvellement importés, appuyez de nouveau sur l'**icône en forme d'étoile** en bas de la carte, puis désactivez la petite **icône en forme d'œil verte** située à gauche de l'entrée correspondant au fichier importé.
-
-Appuyez à nouveau sur cette icône pour les réafficher.
+Pour les masquer temporairement, revenez sur l'écran **Favoris et traces** et touchez la petite **icône en forme d'œil** à gauche du fichier importé. Touchez-la de nouveau pour les réafficher.
 
 ![Paramètres du fichier GPX importé](<%= image_path("tutorials/import-merchants-in-comaps/fr/03_settings_gpx_imported.png") %>)
 
 > [!WARNING]
-> Il n'existe pas de synchronisation automatique. Pour mettre à jour les données des commerçants, vous devrez télécharger à nouveau les commerçants puis les importer manuellement dans CoMaps.
-
-## Besoin d'aide ?
-
-Si vous rencontrez un problème, n'hésitez pas à contacter la communauté sur Telegram, Matrix ou Session. 😉
+> Le fichier importé ne se met pas à jour tout seul. Pour profiter des nouveaux commerçants et des dernières corrections, téléchargez un nouveau fichier depuis la carte et importez-le à nouveau dans CoMaps, en supprimant l'ancien.
 
 ## Liens utiles
 
-- [Site web de CoMaps](https://www.comaps.app/fr)
-- [Support technique sur Telegram](http://t.me/SortieDeBanque)
-- [Support technique sur Matrix](https://matrix.to/#/#bankexit:matrix.org)
+- [Site officiel de CoMaps](https://www.comaps.app/fr)
+- [Aide de la communauté sur Telegram](https://t.me/SortieDeBanque)
+- [Aide de la communauté sur Matrix](https://matrix.to/#/#bankexit:matrix.org)

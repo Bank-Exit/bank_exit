@@ -5,7 +5,7 @@ module Articles
     VALID_REPORT = { title: 'Foo Bar Baz', description: 'Foobar' }.freeze
 
     {
-      tutorials: ['session-messaging', 'Private Session messaging', 'tutorial'],
+      tutorials: ['session-messaging', 'Communicate privately with Session', 'tutorial'],
       blogs: ['nostr-protocol', 'Discover Nostr: A new protocol for sharing information on the Internet', 'blog'],
       projects: %w[map Map project]
     }.each do |resource, (identifier, title, type)|

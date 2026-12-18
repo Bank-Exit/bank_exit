@@ -133,7 +133,7 @@ fr:
 
     documentation_embed_map:
       show:
-        integration_description_html: Pour intégrer la carte Bitcoin, Monero, June sur votre site internet, choisissez la version %{url} ou %{iframe}.
+        integration_description_html: Pour intégrer la carte des commerçants qui acceptent Bitcoin, Monero ou June sur votre site, copiez son %{url} ou le code %{iframe} ci-dessous.
         parameters_description: Vous pouvez utiliser les paramètres suivants pour adapter le rendu de la carte.
         iframe: <iframe>
         url_to_embed: Copier l'URL d'intégration
@@ -160,12 +160,12 @@ fr:
           continent_html: Filtre par continent pour n'afficher que les résultats localisés (format <strong>CC</strong>).
           country_info_html: Les pays listés sont ceux disposant d'au moins un commerçant référencé.<br /> N'importe quel pays spécifié dans le bon format est valide.
           continent_info_html: Ce paramètre ignore <b>country</b> s'il est également spécifié
-          coins: Cryptommonnaies à filtrer pour n'afficher que les résultats correspondants
+          coins: Cryptomonnaies à filtrer pour n'afficher que les résultats correspondants
           gesture_handling: Empêche les utilisateurs de rester coincés sur la carte lorsqu'ils font défiler une longue page
           fit_bounds: Centre automatiquement la carte pour que tous les marqueurs soient visibles à l'écran.
           fit_bounds_warning: Remplace les valeurs latitude, longitude et zoom si présentes
           clusters: Regroupe les marqueurs proches en clusters pour réduire le nombre d'éléments affichés.
-          clusters_warning: Peut ralentir le navigateur si il y a beaucoup de marqueurs à afficher
+          clusters_warning: Peut ralentir le navigateur s'il y a beaucoup de marqueurs à afficher
           attribution: Affiche les mentions du Collectif en bas à droite de la carte
 
     cryptopayment_for_business:
@@ -173,7 +173,8 @@ fr:
         caption: Mise en place complète des paiements Monero et Bitcoin pour votre commerce
     monero_node_easymonerod:
       show:
-        image_caption: Interface du noeud
+        intro: "Un nœud Monero conserve une copie complète de la blockchain et vérifie lui-même chaque transaction. Quand votre portefeuille se synchronise sur votre propre nœud, vous n'avez plus à confier vos adresses ni votre adresse IP au nœud d'un tiers, et vous renforcez la décentralisation du réseau. EasyMonerod, développé par Kerlann, simplifie l'installation et la configuration d'un nœud complet : la vidéo ci-dessous en présente les étapes."
+        image_caption: Interface du nœud
         video_caption: Tutoriel vidéo EasyMonerod
 
     accounting:

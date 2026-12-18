@@ -132,7 +132,7 @@ en:
 
     documentation_embed_map:
       show:
-        integration_description_html: To embed the Bitcoin, Monero and June map on your website, choose the version %{url} or %{iframe}.
+        integration_description_html: To embed the map of merchants accepting Bitcoin, Monero or June on your website, copy its %{url} or the %{iframe} code below.
         parameters_description: You can use the following settings to adjust the map rendering.
         iframe: <iframe>
         url_to_embed: Copy embed URL link
@@ -140,7 +140,7 @@ en:
         parameters: Parameters
 
         generator:
-          title: Automatic Generator
+          title: Automatic generator
           description: Use the form below to create your own version of the embeddable map.
 
       table:
@@ -172,6 +172,7 @@ en:
         caption: Full setup of Monero and Bitcoin payments for your business
     monero_node_easymonerod:
       show:
+        intro: "A Monero node keeps a full copy of the blockchain and checks every transaction itself. When your wallet syncs with your own node, you no longer have to entrust your addresses or your IP address to someone else's node, and you strengthen the decentralization of the network. EasyMonerod, developed by Kerlann, simplifies installing and configuring a full node: the video below walks through the steps."
         image_caption: Node interface
         video_caption: EasyMonerod video tutorial
 

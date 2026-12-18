@@ -6,7 +6,6 @@ class MarkdownPartialsTest < ActionDispatch::IntegrationTest
 
     assert_response :ok
     assert_select '.prose .prose', count: 0
-    assert_select '.overflow-x-auto > .overflow-x-auto', count: 0
-    assert_select '.overflow-x-auto > table a[href="https://getsession.org/android"][target="_blank"]'
+    assert_select '.prose li a[href="https://getsession.org/android"][target="_blank"]'
   end
 end

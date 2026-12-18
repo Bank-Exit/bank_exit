@@ -1,68 +1,44 @@
-> [!IMPORTANT]
-> It is possible to export the merchants displayed on the map and import them into a mapping application such as [CoMaps](https://www.comaps.app), which works even without an internet connection.
-
-This tutorial walks you through the steps required to access merchant data at any time, whether you are traveling, on a train, or without network access.
+The Bank-Exit map needs an Internet connection, which is often missing when traveling, on a train or abroad. To keep the merchants at hand in all circumstances, you can export them to a [[GPX]] file and import them into [CoMaps](https://www.comaps.app), a free mapping app based on [[OSM|OpenStreetMap]] that works entirely offline. This tutorial details both steps.
 
 {{toc}}
 
-## Export Merchants from the Map
+## Export the merchants from the map
 
-Select your search filters on the map page, or leave them unchanged to export all merchants.
+On the [map](<%= maps_path %>), start by choosing the merchants to export with the search filters; without any filter, all merchants are exported. In this example, we export those accepting Monero in France.
 
-In this example, we will export Monero merchants located in France.
-
-Open the menu by clicking on the three vertical dots, then click **Download merchants**.
+Then open the menu by clicking the three vertical dots, and click **Download merchants**: your browser saves a `.gpx` file, usually in the **Downloads** folder.
 
 ![Export merchants as GPX](<%= image_path("tutorials/import-merchants-in-comaps/en/00_export_merchants_as_gpx.png") %>)
 
-## Open CoMaps
+## Import the file into CoMaps
 
-Open the **CoMaps** application on your smartphone.
+Open the **CoMaps** app on your phone, after installing it from its [official website](https://www.comaps.app) if needed.
 
 ![CoMaps logo](<%= image_path("tutorials/import-merchants-in-comaps/logo_comaps.webp") %>)
 
-## Open Bookmarks and Tracks
-
-From the map view, click on the **star icon** in the bottom menu to access the **Bookmarks and tracks** screen.
+From the map, tap the **star icon** in the bottom menu to open the **Bookmarks and tracks** screen.
 
 ![Empty map](<%= image_path("tutorials/import-merchants-in-comaps/en/01_empty_map.png") %>)
 
-## Import the GPX File
-
-In the options menu, select **Import bookmarks and tracks**.
+In the options menu, choose **Import bookmarks and tracks**, then select the `.gpx` file you just downloaded. The import starts right away; it may take a while if the file contains many merchants.
 
 ![Import GPX settings](<%= image_path("tutorials/import-merchants-in-comaps/en/02_settings_import_gpx.png") %>)
 
-Browse to the `.gpx` file you just downloaded (usually located in your device's **Downloads** folder) and select it. The import process will start automatically.
+## Find the merchants on the map
 
-> [!NOTE]
-> Depending on the number of merchants contained in the file, the import process may take more or less time.
-
-## View Imported Merchants
-
-Once imported, merchants will appear on the map.
-
-You can now view or edit them for offline navigation.
+Once the import is complete, the merchants appear on the CoMaps map. Tap a marker to display its details, or start a route to it, even without a network.
 
 ![Map with opened marker](<%= image_path("tutorials/import-merchants-in-comaps/en/04_maps_with_opened_marker.png") %>)
 
-## Hide or Show Imported Merchants
-
-To hide the newly imported merchants, click again on the **star icon** at the bottom of the map and uncheck the small green eye icon on the left side of the imported file entry.
-
-Click the eye icon again to display them.
+To hide them temporarily, go back to the **Bookmarks and tracks** screen and tap the small **eye icon** to the left of the imported file. Tap it again to show them.
 
 ![Imported GPX settings](<%= image_path("tutorials/import-merchants-in-comaps/en/03_settings_gpx_imported.png") %>)
 
 > [!WARNING]
-> There is no automatic synchronization. To update the merchant data, you will need to download the merchants again and import them into CoMaps manually.
+> The imported file does not update itself. To get the new merchants and the latest corrections, download a new file from the map and import it again into CoMaps, deleting the old one.
 
-## Need Help?
+## Useful links
 
-If you encounter any issues, feel free to contact the community for support on Telegram, Matrix, or Session ;)
-
-## Useful Links
-
-- [CoMaps website](https://www.comaps.app/fr)
-- [Technical support on Telegram](http://t.me/SortieDeBanque)
-- [Technical support on Matrix](https://matrix.to/#/#bankexit:matrix.org)
+- [Official CoMaps website](https://www.comaps.app)
+- [Community help on Telegram](https://t.me/SortieDeBanque)
+- [Community help on Matrix](https://matrix.to/#/#bankexit:matrix.org)

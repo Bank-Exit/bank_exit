@@ -172,6 +172,7 @@ es:
         caption: Configuración completa de los pagos en Monero y Bitcoin para su comercio
     monero_node_easymonerod:
       show:
+        intro: "Un nodo de Monero guarda una copia completa de la blockchain y verifica por sí mismo cada transacción. Cuando su monedero se sincroniza con su propio nodo, ya no tiene que confiar sus direcciones ni su dirección IP al nodo de un tercero, y refuerza la descentralización de la red. EasyMonerod, desarrollado por Kerlann, simplifica la instalación y la configuración de un nodo completo: el vídeo de abajo presenta los pasos."
         image_caption: Interfaz del nodo
         video_caption: Tutorial en vídeo de EasyMonerod
 

@@ -1,11 +1,4 @@
-> [!IMPORTANT]
-> **Nostr** (_Notes and Other Stuff Transmitted by Relays_) is a decentralized network protocol that acts as a distributed social network. Anyone can run their own relay (server), helping to prevent censorship through the redundancy of published messages.
-
-In this tutorial, we will use the **Snort** client, but the process is similar on most Nostr websites and applications.
-
-{{toc}}
-
-Once your account has been created with Snort, you can switch to another application or website at any time by importing your account using the private key generated during setup.
+[[Nostr]] is an open protocol on which decentralized social networks are built. Your posts are not stored by a company but broadcast to relays, servers that anyone can run: if one of them deletes them, they remain available on the others. Your account, for its part, is just a pair of cryptographic keys that you alone control. This tutorial walks you through your first steps with **Snort**, a Nostr client that runs directly in the browser.
 
 <%= video_embed(
 url: "https://youtube.com/embed/yHMxIHuUu1w",
@@ -13,102 +6,81 @@ title: "Tuto NOSTR - decentralised, incensurable twitter!",
 created_at: "2024-08-17"
 ) %>
 
-## Create Your Nostr Account
+{{toc}}
 
-Go to https://snort.social and click **Sign Up**.
+## Create your account on Snort
 
-The registration process will then begin through several steps described below.
+Go to [snort.social](https://snort.social) and click **Sign Up**. Signing up takes a few screens, and the steps are very similar on most other Nostr clients.
 
 ![Snort homepage](<%= image_path("tutorials/nostr-social-network/1_home.jpg") %>)
 
-Choose a username.
+Start by choosing a username, then an avatar.
 
 ![Create account](<%= image_path("tutorials/nostr-social-network/2_create_account.jpg") %>)
 
-Choose an avatar.
-
 ![Choose picture](<%= image_path("tutorials/nostr-social-network/3_choose_picture.jpg") %>)
 
-Select your interests.
+Snort then suggests selecting your interests and a few accounts to follow, so that your feed is not empty when you arrive.
 
 ![Select interests](<%= image_path("tutorials/nostr-social-network/4_select_interests.jpg") %>)
 
-Select Nostr contacts to follow.
-
 ![Follow friends](<%= image_path("tutorials/nostr-social-network/5_follow_friends.jpg") %>)
 
-Choose the options that allow you to hide certain types of content from your feed (adult content, politics, etc.).
+Finally, you can hide some types of content from your feed, such as adult content or politics. All these choices can be changed later.
 
-Once confirmed, your registration will be complete, but you will still be able to modify your information later.
+## An identity that belongs to you
 
-## Your Account Belongs to You
+You may have noticed: Snort asked for neither an email address nor a phone number. On Nostr, your identity comes down to two keys generated when you sign up. The public key, called [[npub]] after its first letters, is your identifier: it lets others find you and check that your posts really come from you. The private key, called [[nsec]], signs those posts and must stay secret.
 
-> [!NOTE]
-> You will notice that the website never asks for your email address or phone number.
->
-> This is because Nostr is based on cryptography and does not require any personal information. Your account belongs entirely to you!
+This identity does not depend on Snort. You can import your private key into another Nostr app at any time and find your profile and follows there.
 
 ![Clean feed](<%= image_path("tutorials/nostr-social-network/6_clean_feed.jpg") %>)
 
-## Discover Your Nostr Feed
+## Explore your feed and follow profiles
 
-Congratulations 🎉! You are now on your Nostr feed homepage.
-
-You can start searching for content by clicking **Search** in the menu.
+Here is your news feed. To find people or topics, use **Search** in the menu, then click **Follow** on the profiles that interest you: their posts will now appear in your feed.
 
 ![Search content](<%= image_path("tutorials/nostr-social-network/7_search_content.jpg") %>)
 
-You can now follow any profile by clicking the **Follow** button.
-
 ![Follow profiles](<%= image_path("tutorials/nostr-social-network/8_follow_profiles.jpg") %>)
 
-## Back Up Your Private Key
+## Back up your private key
 
-It is now time to back up your private key.
-
-To do this, click **Export keys** from the settings.
-
-> [!CAUTION]
-> It is extremely important to write down your private key and/or mnemonic phrase. This is the only way to restore your account.
-> If you lose them, you will no longer be able to access your Nostr messages and contacts.
->
-> **Never share this key with anyone.**
+Before going any further, back up your private key: it is the only way to recover your account if you change devices or clear your browser. In the settings, click **Export keys** and write down the key shown, or the recovery phrase if Snort offers one.
 
 ![Export keys](<%= image_path("tutorials/nostr-social-network/9_export_keys.jpg") %>)
 
 ![Export keys confirmation](<%= image_path("tutorials/nostr-social-network/10_export_keys.jpg") %>)
 
-## Edit Your Profile
+> [!CAUTION]
+> Nobody can reset a lost private key: without it, your account, contacts and messages are gone. Conversely, anyone who knows it can post in your name. Keep it offline and never share it.
 
-You can edit your profile at any time to change your picture or description.
+## Edit your profile
+
+You can complete your profile at any time by changing your picture, banner or description.
 
 ![Edit profile](<%= image_path("tutorials/nostr-social-network/11_edit_your_profile.jpg") %>)
 
-## Publish Your First Message
+## Publish your first note
 
-It is now time to publish your first message.
-
-Click the **New note** button in the bottom-left corner, enter your content in the popup window, and confirm.
-
-> [!NOTE]
-> From now on, you should consider that any content published on a Nostr relay may remain available permanently.
-> Even though a deletion feature exists, there is no guarantee that relays will honor the request.
->
-> Additionally, since a message can be republished on any relay, it becomes difficult to know where the message is stored.
-> This is also one of Nostr's strengths.
+On Nostr, a post is called a note. Click the **New note** button in the bottom-left corner, write your message in the window that opens, then confirm.
 
 ![Publish message](<%= image_path("tutorials/nostr-social-network/12_publish_message.jpg") %>)
 
 ![Publish message confirmation](<%= image_path("tutorials/nostr-social-network/13_publish_message.jpg") %>)
 
-## Your First Nostr Message Is Published
-
-Congratulations 🎉! Your first message has just been published on the Nostr network!
+Your note is immediately broadcast to the relays Snort is connected to, and visible from any Nostr client.
 
 ![Message broadcasted](<%= image_path("tutorials/nostr-social-network/14_message_broadcasted.jpg") %>)
 
-## Learn More
+> [!NOTE]
+> Assume that anything you publish on Nostr may stay online forever. A deletion request exists, but nothing forces relays to honor it, and a note can be copied to relays you do not know. This is what makes Nostr so resistant to censorship: keep it in mind before posting.
 
-If you'd like to gain a better theoretical understanding of Nostr, a [dedicated blog post](<%= blog_path("nostr-protocol") %>) is already available on this site to guide you through the fundamentals.
+## Going further
 
-Once you've learned the basics, you'll be ready to explore the various applications compatible with Nostr and discover an ecosystem that is constantly evolving.
+To understand in detail how keys, relays and events work, read the article [Discover Nostr](<%= blog_path("nostr-protocol") %>). You can then try other clients with the same identity, such as Amethyst on Android, Damus on iPhone or Primal on the web and mobile.
+
+## Useful links
+
+- [Snort](https://snort.social)
+- [Official Nostr website](https://nostr.com/)
