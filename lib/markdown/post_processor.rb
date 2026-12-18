@@ -9,6 +9,13 @@ module Markdown
       rel
     ].freeze
 
+    # `[[KYC]]`, or `[[Seed|phrase de récupération]]` to show another text.
+    # The `|` must be escaped (`\|`) in a table cell.
+    GLOSSARY_TERM = /\[\[([^\[\]|]+)(?:\|([^\[\]]+))?\]\]/
+
+    # Elements whose text is shown as written, or which cannot hold a button.
+    GLOSSARY_TERM_EXCLUDED_ANCESTORS = 'a, code, pre, h1, h2, h3, h4, h5, h6'.freeze
+
     # Table of contents asked by `{{toc}}`, removed from the fragment to be
     # shown beside it. Nil until {#call}, or without `{{toc}}`.
     #
@@ -21,9 +28,11 @@ module Markdown
 
     def initialize(fragment)
       @fragment = fragment
+      @glossary_terms_count = 0
     end
 
     def call
+      glossary_terms
       external_links
       admonitions
       mermaid
@@ -37,6 +46,67 @@ module Markdown
     private
 
     attr_reader :fragment
+
+    # Turns the marked terms of the glossary into a button whose tooltip, a
+    # daisyUI dropdown opened on hover or focus, loads their definition the
+    # first time it is shown (lazy Turbo Frame). A term missing from the
+    # glossary of the locale keeps its text only.
+    def glossary_terms
+      glossary_term_texts.each do |text|
+        nodes = glossary_term_nodes(text.content)
+        text.replace(Nokogiri::XML::NodeSet.new(fragment.document, nodes))
+      end
+    end
+
+    # Collected before being replaced, not to change the traversed tree.
+    def glossary_term_texts
+      texts = []
+
+      fragment.traverse do |node|
+        texts << node if node.text? && GLOSSARY_TERM.match?(node.content)
+      end
+
+      texts.reject { it.ancestors(GLOSSARY_TERM_EXCLUDED_ANCESTORS).any? }
+    end
+
+    # @return [Array<Nokogiri::XML::Node>] the text around the marks, and a
+    #   tooltip in place of each mark
+    def glossary_term_nodes(content)
+      nodes = []
+      position = 0
+
+      content.scan(GLOSSARY_TERM) do
+        match = Regexp.last_match
+        acronym = match[1].strip
+        label = (match[2] || acronym).strip
+
+        nodes << text_node(content[position...match.begin(0)])
+        nodes << glossary_term(acronym, label)
+        position = match.end(0)
+      end
+
+      nodes << text_node(content[position..])
+    end
+
+    def glossary_term(acronym, label)
+      return text_node(label) unless glossary_acronyms.include?(acronym)
+
+      @glossary_terms_count += 1
+      frame = node('turbo-frame', {
+                     'id' => "glossary-term-#{@glossary_terms_count}",
+                     'src' => url_helpers.glossaries_term_path(acronym),
+                     'loading' => 'lazy'
+                   }, [node('span', { 'class' => 'loading loading-spinner loading-sm' })])
+
+      node('span', { 'class' => 'glossary-term dropdown dropdown-hover' }, [
+             node('span', { 'class' => 'glossary-term-trigger', 'role' => 'button', 'tabindex' => '0' }, text: label),
+             node('span', { 'class' => 'glossary-term-definition dropdown-content not-prose' }, [frame])
+           ])
+    end
+
+    def glossary_acronyms
+      @glossary_acronyms ||= Glossary.load_from_yaml_file.map(&:acronym)
+    end
 
     def external_links
       fragment.css('a[href]').each do |link|
@@ -200,8 +270,16 @@ module Markdown
       element
     end
 
+    def text_node(content)
+      Nokogiri::XML::Text.new(content, fragment.document)
+    end
+
     def helpers
       ApplicationController.helpers
+    end
+
+    def url_helpers
+      Rails.application.routes.url_helpers
     end
   end
 end

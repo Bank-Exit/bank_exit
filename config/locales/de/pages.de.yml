@@ -542,3 +542,6 @@ de:
       permalink: Link zu %{term}
       headline: Die Fachbegriffe rund um Kryptowährungen, Privatsphäre und den Ausstieg aus dem Bankensystem, einfach erklärt.
       description: "Bitcoin, Monero, Lightning, KYC, GPG, Tor, Seed… Begriffe rund um Kryptowährungen und Privatsphäre im Netz, einfach erklärt."
+    terms:
+      show:
+        see_in_glossary: Im Glossar ansehen

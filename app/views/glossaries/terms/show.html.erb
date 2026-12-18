@@ -1,0 +1,30 @@
+<%# Each mark of an article has its own frame (see
+    `Markdown::PostProcessor#glossary_terms`). %>
+<%= turbo_frame_tag turbo_frame_request_id || :glossary_term do %>
+  <div class="space-y-2">
+    <p>
+      <dfn class="font-bold not-italic"><%= @glossary.acronym %></dfn>
+
+      <% if @glossary.original_full_title %>
+        <span class="font-semibold text-base-content/70">
+          <%= @glossary.original_full_title %>
+        </span>
+      <% end %>
+
+      <% if @glossary.translated_full_title %>
+        <span class="block italic text-base-content/70">
+          <%= @glossary.translated_full_title %>
+        </span>
+      <% end %>
+    </p>
+
+    <% @glossary.description.each do |sentence| %>
+      <p><%= sentence %></p>
+    <% end %>
+
+    <%= link_to t(".see_in_glossary"),
+                glossaries_path(anchor: @glossary.acronym),
+                class: "link link-primary",
+                data: { turbo: false } %>
+  </div>
+<% end %>

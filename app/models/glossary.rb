@@ -27,6 +27,11 @@ class Glossary
     terms
   end
 
+  # @return [Glossary, nil] the term of the current locale
+  def self.find_by(acronym:)
+    load_from_yaml_file.find { it.acronym == acronym }
+  end
+
   # @return [Array<String>] full titles of the term, original then translated
   def alternate_names
     [original_full_title, translated_full_title].compact_blank

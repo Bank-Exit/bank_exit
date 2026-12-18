@@ -29,4 +29,27 @@ class GlossaryTest < ActiveSupport::TestCase
   test 'should have no alternate names without full titles' do
     assert_empty Glossary.new(acronym: 'Node').alternate_names
   end
+
+  test 'should find a term by its acronym in the current locale' do
+    I18n.with_locale(:en) do
+      assert_equal 'ECB', Glossary.find_by(acronym: 'ECB').acronym
+      assert_nil Glossary.find_by(acronym: 'BCE')
+    end
+  end
+
+  # A template without locale, such as a partial, is shown in every locale.
+  Rails.root.glob('app/views/{blogs,projects,tutorials}/**/*.md').each do |path|
+    template = path.relative_path_from(Rails.root)
+    locales = Array(template.basename.to_s[/\.(\w{2})\.html\.md\z/, 1] || I18n.available_locales)
+
+    test "should define the glossary terms marked in #{template}" do
+      marked_acronyms = path.read.scan(Markdown::PostProcessor::GLOSSARY_TERM).map { it.first.strip }
+
+      locales.each do |locale|
+        acronyms = I18n.with_locale(locale) { Glossary.load_from_yaml_file.map(&:acronym) }
+
+        assert_empty marked_acronyms - acronyms, "#{template} in #{locale}"
+      end
+    end
+  end
 end

@@ -543,3 +543,6 @@ es:
       permalink: Enlace a %{term}
       headline: Los términos técnicos de las criptomonedas, la privacidad y la salida del sistema bancario, explicados de forma sencilla.
       description: "Bitcoin, Monero, Lightning, KYC, GPG, Tor, seed… Los términos de las criptomonedas y de la privacidad en línea, explicados de forma sencilla."
+    terms:
+      show:
+        see_in_glossary: Ver en el glosario

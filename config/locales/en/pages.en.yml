@@ -542,3 +542,6 @@ en:
       permalink: Link to %{term}
       headline: The technical terms of cryptocurrencies, privacy and leaving the banking system, explained in plain language.
       description: "Bitcoin, Monero, Lightning, KYC, GPG, Tor, seed… Cryptocurrency and online privacy terms, explained in plain language."
+    terms:
+      show:
+        see_in_glossary: See in the glossary

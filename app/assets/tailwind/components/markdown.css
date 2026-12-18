@@ -113,6 +113,17 @@
         content: var(--admonition-icon, "");
     }
 
+    /* Term of the glossary, whose definition opens on hover or focus. */
+    .glossary-term-trigger {
+        @apply cursor-help underline decoration-dotted decoration-primary underline-offset-4;
+    }
+
+    .glossary-term-definition {
+        @apply block w-80 max-w-[calc(100vw-2rem)] p-4 space-y-2;
+        @apply rounded-box bg-base-100 shadow-lg ring-1 ring-base-300;
+        @apply text-sm font-normal not-italic text-base-content;
+    }
+
     /* Subtle rounding, which a `rounded-*` class of an image overrides. */
     .prose :where(img) {
         @apply rounded-lg;
@@ -135,5 +146,10 @@
 
     .prose a.btn {
         color: var(--btn-fg);
+    }
+
+    /* A glossary term stays in the text: no frame of the other dropdowns. */
+    .prose .glossary-term {
+        @apply rounded-none border-0 bg-transparent;
     }
 }
