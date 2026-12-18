@@ -18,4 +18,15 @@ class GlossaryTest < ActiveSupport::TestCase
       assert_equal acronyms.uniq, acronyms
     end
   end
+
+  test 'should give the original then the translated full title as alternate names' do
+    glossary = Glossary.new(acronym: 'VPN', original_full_title: 'Virtual Private Network',
+                            translated_full_title: 'Réseau privé virtuel')
+
+    assert_equal ['Virtual Private Network', 'Réseau privé virtuel'], glossary.alternate_names
+  end
+
+  test 'should have no alternate names without full titles' do
+    assert_empty Glossary.new(acronym: 'Node').alternate_names
+  end
 end

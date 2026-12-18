@@ -536,5 +536,9 @@ en:
 
   glossaries:
     show:
-      title: Glossary
-      description: "An easy-to-understand glossary of key terms in cryptocurrency, blockchain, digital finance, and decentralized networks: Bitcoin, KYC, Lightning Network, IP, Monero, and more."
+      title: Crypto and privacy glossary
+      short_title: Glossary
+      letters: Alphabetical index
+      permalink: Link to %{term}
+      headline: The technical terms of cryptocurrencies, privacy and leaving the banking system, explained in plain language.
+      description: "Bitcoin, Monero, Lightning, KYC, GPG, Tor, seed… Cryptocurrency and online privacy terms, explained in plain language."

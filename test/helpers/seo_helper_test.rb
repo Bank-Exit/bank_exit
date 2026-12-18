@@ -145,6 +145,29 @@ class SEOHelperTest < ActionView::TestCase
                  schema_dot_org_blog(blog)[:video])
   end
 
+  test 'should describe each term of the glossary with its anchor and full titles' do
+    glossaries = Glossary.load_from_yaml_file
+    monero = glossaries.find { it.acronym == 'XMR' }
+
+    json = schema_dot_org_glossary(glossaries)
+
+    assert_equal 'DefinedTermSet', json[:@type]
+    assert_equal glossaries.size, json[:hasDefinedTerm].size
+    assert_equal(
+      { '@type': 'DefinedTerm', name: 'XMR', description: monero.description.join(' '),
+        url: glossaries_url(anchor: 'XMR'), alternateName: ['Monero'] },
+      json[:hasDefinedTerm].find { it[:name] == 'XMR' }
+    )
+  end
+
+  test 'should give no alternate name to a glossary term without full title' do
+    json = schema_dot_org_glossary(Glossary.load_from_yaml_file)
+
+    node = json[:hasDefinedTerm].find { it[:name] == 'Node' }
+
+    assert_not node.key?(:alternateName)
+  end
+
   private
 
   # Set by `ApplicationController` in the views. Forced to true for

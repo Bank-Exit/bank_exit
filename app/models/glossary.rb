@@ -26,4 +26,9 @@ class Glossary
 
     terms
   end
+
+  # @return [Array<String>] full titles of the term, original then translated
+  def alternate_names
+    [original_full_title, translated_full_title].compact_blank
+  end
 end

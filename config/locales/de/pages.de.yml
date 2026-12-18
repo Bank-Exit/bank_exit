@@ -536,5 +536,9 @@ de:
 
   glossaries:
     show:
-      title: Glossar
-      description: "Ein leicht verständliches Glossar mit Schlüsselbegriffen zu Kryptowährungen, Blockchain, digitaler Finanzwelt und dezentralen Netzwerken: Bitcoin, KYC, Lightning Network, IP, Monero und mehr."
+      title: Glossar zu Krypto und Privatsphäre
+      short_title: Glossar
+      letters: Alphabetischer Index
+      permalink: Link zu %{term}
+      headline: Die Fachbegriffe rund um Kryptowährungen, Privatsphäre und den Ausstieg aus dem Bankensystem, einfach erklärt.
+      description: "Bitcoin, Monero, Lightning, KYC, GPG, Tor, Seed… Begriffe rund um Kryptowährungen und Privatsphäre im Netz, einfach erklärt."

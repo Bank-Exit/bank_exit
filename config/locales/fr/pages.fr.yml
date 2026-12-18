@@ -538,5 +538,9 @@ fr:
 
   glossaries:
     show:
-      title: Glossaire
-      description: "Glossaire accessible des termes clés liés aux cryptomonnaies, à la blockchain, à la finance numérique et aux réseaux décentralisés : Bitcoin, KYC, Lightning Network, IP, Monero, et plus."
+      title: Glossaire crypto et vie privée
+      short_title: Glossaire
+      letters: Index alphabétique
+      permalink: Lien vers %{term}
+      headline: Les termes techniques des cryptomonnaies, de la vie privée et de la sortie du système bancaire, expliqués simplement.
+      description: "Bitcoin, Monero, Lightning, KYC, GPG, Tor, seed… Les termes des cryptomonnaies et de la vie privée en ligne, expliqués simplement."

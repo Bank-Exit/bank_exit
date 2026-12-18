@@ -2,65 +2,96 @@
   <header class="hero bg-fixed bg-banner-library">
     <div class="hero-overlay"></div>
 
-    <div class="hero-content">
-      <div class="max-w-5xl">
-        <div class="text-center space-y-6">
-          <h1 class="text-3xl font-bold"><%= t(".title") %></h1>
-        </div>
+    <div class="hero-content text-center">
+      <div class="max-w-xl space-y-5">
+        <h1 class="text-3xl font-bold"><%= t(".title") %></h1>
+        <p><%= t(".headline") %></p>
       </div>
     </div>
   </header>
 
-  <div class="article-body max-w-5xl space-y-10!">
-    <nav class="text-center space-x-2">
-      <% @glossaries.keys.each do |letter| %>
-        <%= link_to letter, url_for(anchor: letter),
-                    class: "badge badge-soft badge-primary hover:badge-secondary badge-xl",
-                    data: { turbo: false } %>
+  <div class="article-body max-w-3xl">
+    <%= render "application/breadcrumb" %>
+
+    <nav
+      aria-label="<%= t(".letters") %>"
+      class="flex flex-wrap justify-center gap-1"
+    >
+      <% ("A".."Z").each do |letter| %>
+        <% if @glossaries.key?(letter) %>
+          <%= link_to letter, url_for(anchor: letter),
+                      class: "btn btn-sm btn-square btn-soft btn-primary",
+                      data: { turbo: false } %>
+        <% else %>
+          <span class="btn btn-sm btn-square btn-disabled" aria-hidden="true">
+            <%= letter %>
+          </span>
+        <% end %>
       <% end %>
     </nav>
 
     <% @glossaries.each do |letter, glossaries| %>
-      <section
-        id="<%= letter %>"
-        class="space-y-3 before:block before:h-24 before:-mt-24"
-      >
-        <%= link_to letter, url_for(anchor: letter),
-                    class: "badge badge-soft badge-primary hover:badge-secondary badge-xl",
-                    data: { turbo: false } %>
+      <section id="<%= letter %>" class="scroll-mt-20">
+        <h2 class="mb-3 text-2xl font-bold text-primary"><%= letter %></h2>
 
-        <div class="space-y-3">
+        <dl class="space-y-3">
           <% glossaries.each do |glossary| %>
-            <article
+            <div
               id="<%= glossary.acronym %>"
-              class="alert alert-vertical scroll-mt-20"
+              class="
+                card card-body gap-3 bg-base-200 scroll-mt-20 target:ring-2
+                target:ring-primary
+              "
             >
-              <header class="border-b border-dotted pb-2">
-                <h3 class="text-lg font-bold">
-                  <%= link_to "##{glossary.acronym}",
-                              data: { turbo: false } do %>
-                    <%= glossary.acronym %>
+              <dt class="flex flex-wrap items-baseline gap-x-2">
+                <dfn class="text-lg font-bold not-italic">
+                  <%= glossary.acronym %>
+                </dfn>
 
-                    <% if glossary.original_full_title %>
-                      - <%= glossary.original_full_title %>
-                    <% end %>
-                  <% end %>
-                </h3>
+                <% if glossary.original_full_title %>
+                  <span class="font-semibold text-base-content/70">
+                    <%= glossary.original_full_title %>
+                  </span>
+                <% end %>
+
+                <%= link_to "#", url_for(anchor: glossary.acronym),
+                            class: "ml-auto link link-hover opacity-50",
+                            aria: {
+                              label: t(".permalink", term: glossary.acronym)
+                            },
+                            data: { turbo: false } %>
 
                 <% if glossary.translated_full_title %>
-                  <h4 class="font-semibold italic">
-                    [<%= glossary.translated_full_title %>]
-                  </h4>
+                  <span class="w-full text-sm italic text-base-content/70">
+                    <%= glossary.translated_full_title %>
+                  </span>
                 <% end %>
-              </header>
+              </dt>
 
-              <div>
-                <%= simple_format(glossary.description.join("\n")) %>
-              </div>
-            </article>
+              <dd class="space-y-2 leading-relaxed text-base-content/80">
+                <% glossary.description.each do |sentence| %>
+                  <p><%= sentence %></p>
+                <% end %>
+              </dd>
+            </div>
           <% end %>
-        </div>
+        </dl>
       </section>
     <% end %>
   </div>
 </article>
+
+<script type="application/ld+json">
+  <%= json_escape(
+        schema_dot_org_breadcrumb(
+          [t("application.header.home"), root_url],
+          [t("glossaries.show.short_title"), glossaries_url]
+        ).to_json
+      ).html_safe %>
+</script>
+
+<script type="application/ld+json">
+  <%= json_escape(
+        schema_dot_org_glossary(@glossaries.values.flatten).to_json
+      ).html_safe %>
+</script>

@@ -261,7 +261,34 @@ module SEOHelper
     json
   end
 
+  # @param glossaries [Array<Glossary>]
+  def schema_dot_org_glossary(glossaries)
+    {
+      '@context': 'https://schema.org',
+      '@type': 'DefinedTermSet',
+      name: I18n.t('glossaries.show.title'),
+      description: I18n.t('glossaries.show.description'),
+      url: glossaries_url,
+      inLanguage: I18n.locale,
+      hasDefinedTerm: glossaries.map { schema_dot_org_defined_term(it) }
+    }
+  end
+
   private
+
+  # @param glossary [Glossary]
+  def schema_dot_org_defined_term(glossary)
+    json = {
+      '@type': 'DefinedTerm',
+      name: glossary.acronym,
+      description: glossary.description.join(' '),
+      url: glossaries_url(anchor: glossary.acronym)
+    }
+
+    json[:alternateName] = glossary.alternate_names if glossary.alternate_names.any?
+
+    json
+  end
 
   # Properties recommended by Google for the article rich results.
   #
