@@ -24,6 +24,14 @@ module CoinsHelper
     "coins/logo-#{COIN_LOGO_ALIASES.fetch(coin.to_s, coin)}.svg"
   end
 
+  # Logos of the coins suggested by the header search. Not in the cached
+  # suggestions: their path changes with the assets of each deployment.
+  #
+  # @return [Hash{String => String}] logo path by coin
+  def search_filter_coin_logos
+    MerchantSearchQuery::COIN_ALIASES.keys.index_with { image_path(icon_by_coin(it)) }
+  end
+
   # Map filtered by one of the `Merchant#coins`. Lightning has no filter of its
   # own on the map: it is included in the Bitcoin one, unless `onchain_only`.
   def map_path_for_coin(coin)

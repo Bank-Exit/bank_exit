@@ -107,7 +107,9 @@ Rails.application.routes.draw do
     resources :blogs, only: %i[index show], concerns: :reportable
     resources :tutorials, only: %i[index show], concerns: :reportable
 
-    resource :search, only: :show
+    resource :search, only: :show do
+      get :filters
+    end
 
     resource :statistics, only: :show, path: 'stats' do
       get :daily_merchants

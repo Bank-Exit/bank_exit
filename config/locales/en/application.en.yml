@@ -36,6 +36,7 @@ en:
       to_navigate: to navigate,
       to_close_modal: to close
       filters_hint: "Filter the merchants:"
+      filters_suggestions: Filter suggestions
 
     theme_switcher:
       title: Theme

@@ -18,17 +18,18 @@ export default class extends Controller {
   };
 
   #filterWord;
+  #filterStart;
   #lastQuery;
   #request;
 
   connect() {
     useDebounce(this, { wait: 300 });
 
+    const keys = this.filterKeysValue.join("|");
+
     // Same words as `MerchantSearchQuery::FILTER_WORD`.
-    this.#filterWord = new RegExp(
-      `^(${this.filterKeysValue.join("|")}):\\S+$`,
-      "i",
-    );
+    this.#filterWord = new RegExp(`^(${keys}):\\S+$`, "i");
+    this.#filterStart = new RegExp(`^(${keys}):`, "i");
 
     // Without JavaScript, the field shows its own text.
     this.element.toggleAttribute("data-highlighting", true);
@@ -54,6 +55,17 @@ export default class extends Controller {
   // A text longer than the field scrolls it: the backdrop follows.
   syncScroll() {
     this.highlightTarget.scrollLeft = this.inputTarget.scrollLeft;
+  }
+
+  // Read when the debounced search runs, not when it is called: a filter
+  // typed in the meantime is not searched either.
+  #isTypingFilter() {
+    const { value, selectionStart, selectionEnd } = this.inputTarget;
+    if (selectionStart !== selectionEnd) return false;
+
+    const wordBeforeCaret = value.slice(0, selectionStart).match(/\S*$/)[0];
+
+    return this.#filterStart.test(wordBeforeCaret);
   }
 
   #highlightedWord(word) {
@@ -105,7 +117,14 @@ export default class extends Controller {
     this.search();
   }
 
-  async search() {
+  // Debounced: only the last call runs, with its event. A filter is searched
+  // once its value is typed in full (`search-filters:complete` event), chosen
+  // in the suggestions or followed by a space, which moves the caret out of
+  // it.
+  async search(event) {
+    const completeFilter = event?.type === "search-filters:complete";
+    if (!completeFilter && this.#isTypingFilter()) return;
+
     const query = this.inputTarget.value.trim();
 
     // E.g. a space typed then removed.

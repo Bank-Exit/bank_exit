@@ -36,6 +36,7 @@ fr:
       to_navigate: pour naviguer,
       to_close_modal: pour fermer
       filters_hint: "Filtrer les commerçants :"
+      filters_suggestions: Suggestions de filtres
 
     theme_switcher:
       title: Thème

@@ -36,6 +36,24 @@ class SearchesController < PublicController
     @merchants = MerchantDecorator.wrap(merchants)
   end
 
+  # @route GET /fr/search/filters {locale: "fr"} (filters_search_fr)
+  # @route GET /es/search/filters {locale: "es"} (filters_search_es)
+  # @route GET /de/search/filters {locale: "de"} (filters_search_de)
+  # @route GET /it/search/filters {locale: "it"} (filters_search_it)
+  # @route GET /en/search/filters {locale: "en"} (filters_search_en)
+  # @route GET /search/filters
+  def filters
+    suggestions = Rails.cache.fetch(
+      "searches/filters:locale=#{I18n.locale}",
+      expires_in: Merchandable::CACHE_EXPIRES_IN,
+      version: Merchant.cache_version
+    ) do
+      SearchFiltersPresenter.new.suggestions
+    end
+
+    render json: suggestions
+  end
+
   private
 
   def filtered_merchants

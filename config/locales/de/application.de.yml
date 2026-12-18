@@ -36,6 +36,7 @@ de:
       to_navigate: zum Navigieren,
       to_close_modal: zum Schließen
       filters_hint: "Händler filtern:"
+      filters_suggestions: Filtervorschläge
 
     theme_switcher:
       title: Design

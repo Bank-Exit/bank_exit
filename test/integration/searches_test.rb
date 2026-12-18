@@ -69,6 +69,39 @@ class SearchesTest < ActionDispatch::IntegrationTest
     assert_equal ['Monero Berlin'], merchant_names
   end
 
+  test 'should suggest the filters values of the available merchants' do
+    FactoryBot.create(:merchant, country: 'DE', category: 'cafe')
+    FactoryBot.create(:merchant, country: 'BE', category: 'pharmacy', deleted_at: Time.current)
+
+    get '/en/search/filters'
+
+    assert_response :ok
+
+    filters = response.parsed_body
+
+    assert_equal %w[France Germany], filters['country'].pluck('label')
+    assert_equal %w[FR DE], filters['country'].pluck('value')
+    assert_equal %w[Bakery Café], filters['category'].pluck('label')
+  end
+
+  test 'should suggest every continent and coin' do
+    get '/en/search/filters'
+
+    filters = response.parsed_body
+
+    assert_includes filters['continent'], { 'value' => 'EU', 'label' => 'Europe' }
+    assert_includes filters['coins'], { 'value' => 'monero', 'label' => 'Monero', 'aliases' => ['xmr'] }
+  end
+
+  test 'should suggest the filters values in the locale of the page' do
+    FactoryBot.create(:merchant, country: 'DE')
+
+    get '/fr/search/filters'
+
+    assert_equal %w[Allemagne France], response.parsed_body['country'].pluck('label')
+    assert_equal ['Boulangerie'], response.parsed_body['category'].pluck('label')
+  end
+
   private
 
   def results_summary
