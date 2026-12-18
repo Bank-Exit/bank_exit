@@ -86,6 +86,13 @@
         - "Software libre y gratuito que implementa el estándar OpenPGP, para cifrar y firmar correos electrónicos o archivos."
         - "También permite verificar la firma de un programa descargado, como una billetera de Monero o Bitcoin, para asegurarse de que nadie lo ha modificado."
 
+    - acronym: GPX
+      original_full_title: GPS Exchange Format
+      translated_full_title: Formato de intercambio GPS
+      description:
+        - "Formato de archivo abierto que describe puntos, rutas y trazados, legible por la mayoría de las aplicaciones de mapas."
+        - "El mapa de Bank-Exit exporta sus comercios en un archivo GPX, que se puede importar en una aplicación sin conexión como CoMaps."
+
 - H:
     - acronym: Hash
       translated_full_title: Huella (función hash)
@@ -146,6 +153,20 @@
       description:
         - "Protocolo abierto para crear redes sociales descentralizadas, sin ninguna empresa que lo controle todo."
         - "Cada usuario se identifica con un par de claves y publica sus mensajes firmados en los relés que elige. Un relé puede rechazar un mensaje, pero siempre se pueden usar otros, lo que dificulta mucho la censura."
+
+    - acronym: npub
+      original_full_title: Nostr public key
+      translated_full_title: Clave pública de Nostr
+      description:
+        - "Clave pública de una cuenta de Nostr, escrita en una forma legible que empieza por «npub1»."
+        - "Es el identificador que se comparte para que te encuentren y te sigan: también permite a cualquiera comprobar que una publicación viene de su autor."
+
+    - acronym: nsec
+      original_full_title: Nostr secret key
+      translated_full_title: Clave privada de Nostr
+      description:
+        - "Clave privada de una cuenta de Nostr, escrita en una forma legible que empieza por «nsec1»."
+        - "Firma las publicaciones y da el control total de la cuenta: quien la conozca puede publicar en tu nombre, y nadie puede restablecerla si se pierde. Nunca debe compartirse."
 
 - O:
     - acronym: OSM

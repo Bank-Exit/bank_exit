@@ -84,6 +84,13 @@
         - "Software libero e gratuito che implementa lo standard OpenPGP, per cifrare e firmare email o file."
         - "Permette anche di verificare la firma di un software scaricato, come un portafoglio Monero o Bitcoin, per assicurarsi che non sia stato manomesso."
 
+    - acronym: GPX
+      original_full_title: GPS Exchange Format
+      translated_full_title: Formato di scambio GPS
+      description:
+        - "Formato di file aperto che descrive punti, percorsi e tracce, leggibile dalla maggior parte delle app di mappe."
+        - "La mappa di Bank-Exit esporta i suoi commercianti in un file GPX, che si può importare in un’app offline come CoMaps."
+
 - H:
     - acronym: Hash
       original_full_title: Funzione di hash
@@ -142,6 +149,20 @@
       description:
         - "Un protocollo aperto per creare social network decentralizzati, senza un’azienda che controlli tutto."
         - "Ogni utente è identificato da una coppia di chiavi e pubblica messaggi firmati sui relay che sceglie. Un relay può rifiutare un messaggio, ma se ne possono sempre usare altri, il che rende la censura molto difficile."
+
+    - acronym: npub
+      original_full_title: Nostr public key
+      translated_full_title: Chiave pubblica Nostr
+      description:
+        - "La chiave pubblica di un account Nostr, scritta in una forma leggibile che inizia con «npub1»."
+        - "È l’identificativo che si condivide per essere trovati e seguiti: permette anche a chiunque di verificare che una pubblicazione provenga davvero dal suo autore."
+
+    - acronym: nsec
+      original_full_title: Nostr secret key
+      translated_full_title: Chiave privata Nostr
+      description:
+        - "La chiave privata di un account Nostr, scritta in una forma leggibile che inizia con «nsec1»."
+        - "Firma le pubblicazioni e dà il controllo completo dell’account: chiunque la conosca può pubblicare a tuo nome, e nessuno può reimpostarla se viene persa. Non va mai condivisa."
 
 - O:
     - acronym: OSM

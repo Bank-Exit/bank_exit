@@ -84,6 +84,13 @@
         - "Freie und kostenlose Software, die den OpenPGP-Standard umsetzt, um E-Mails oder Dateien zu verschlüsseln und zu signieren."
         - "Sie prüft auch die Signatur heruntergeladener Software, etwa einer Monero- oder Bitcoin-Wallet, um sicherzustellen, dass sie nicht manipuliert wurde."
 
+    - acronym: GPX
+      original_full_title: GPS Exchange Format
+      translated_full_title: GPS-Austauschformat
+      description:
+        - "Offenes Dateiformat, das Wegpunkte, Routen und Tracks beschreibt und von den meisten Karten-Apps gelesen wird."
+        - "Die Bank-Exit-Karte exportiert ihre Händler in eine GPX-Datei, die sich in eine Offline-App wie CoMaps importieren lässt."
+
 - H:
     - acronym: Hash
       original_full_title: Hashfunktion
@@ -141,6 +148,20 @@
       description:
         - "Ein offenes Protokoll für dezentrale soziale Netzwerke, ohne ein Unternehmen, das alles kontrolliert."
         - "Jeder Nutzer wird durch ein Schlüsselpaar identifiziert und veröffentlicht signierte Nachrichten auf Relays seiner Wahl. Ein Relay kann eine Nachricht ablehnen, aber andere lassen sich jederzeit nutzen, was Zensur sehr schwer macht."
+
+    - acronym: npub
+      original_full_title: Nostr public key
+      translated_full_title: Öffentlicher Nostr-Schlüssel
+      description:
+        - "Der öffentliche Schlüssel eines Nostr-Kontos in lesbarer Form, die mit „npub1“ beginnt."
+        - "Er ist die Kennung, die man teilt, um gefunden und abonniert zu werden: Mit ihm kann außerdem jeder prüfen, dass ein Beitrag wirklich von seinem Autor stammt."
+
+    - acronym: nsec
+      original_full_title: Nostr secret key
+      translated_full_title: Privater Nostr-Schlüssel
+      description:
+        - "Der private Schlüssel eines Nostr-Kontos in lesbarer Form, die mit „nsec1“ beginnt."
+        - "Er signiert die Beiträge und gibt volle Kontrolle über das Konto: Wer ihn kennt, kann in deinem Namen veröffentlichen, und niemand kann ihn zurücksetzen, wenn er verloren geht. Er darf niemals geteilt werden."
 
 - O:
     - acronym: OSM

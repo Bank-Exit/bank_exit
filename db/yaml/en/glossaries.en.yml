@@ -78,6 +78,12 @@
         - "Free software implementing the OpenPGP standard, for encrypting and signing emails or files."
         - "It also verifies the signature of downloaded software, like a Monero or Bitcoin wallet, to make sure it has not been tampered with."
 
+    - acronym: GPX
+      original_full_title: GPS Exchange Format
+      description:
+        - "Open file format describing waypoints, routes and tracks, readable by most mapping apps."
+        - "The Bank-Exit map exports its merchants to a GPX file, which can be imported into an offline app such as CoMaps."
+
 - H:
     - acronym: Hash
       original_full_title: Hash function
@@ -132,6 +138,18 @@
       description:
         - "An open protocol for building decentralized social networks, with no company in control."
         - "Each user is identified by a key pair and publishes signed messages to the relays of their choice. A relay can reject a message, but other relays can always be used, which makes censorship very hard."
+
+    - acronym: npub
+      original_full_title: Nostr public key
+      description:
+        - "The public key of a Nostr account, written in a readable form starting with “npub1”."
+        - "It is the identifier you share to be found and followed: it also lets anyone check that a post really comes from its author."
+
+    - acronym: nsec
+      original_full_title: Nostr secret key
+      description:
+        - "The private key of a Nostr account, written in a readable form starting with “nsec1”."
+        - "It signs posts and gives full control over the account: anyone who knows it can post in your name, and nobody can reset it if it is lost. It must never be shared."
 
 - O:
     - acronym: OSM

@@ -86,6 +86,13 @@
         - "Logiciel libre et gratuit qui met en œuvre la norme OpenPGP, pour chiffrer et signer des courriels ou des fichiers."
         - "Il permet aussi de vérifier la signature d’un logiciel téléchargé, comme un portefeuille Monero ou Bitcoin, pour s’assurer qu’il n’a pas été modifié par un tiers."
 
+    - acronym: GPX
+      original_full_title: GPS Exchange Format
+      translated_full_title: Format d’échange GPS
+      description:
+        - "Format de fichier ouvert qui décrit des points, des itinéraires et des traces, lisible par la plupart des applications de cartographie."
+        - "La carte de Sortie de Banque exporte ses commerçants dans un fichier GPX, que l’on peut importer dans une application hors ligne comme CoMaps."
+
 - H:
     - acronym: Hash
       translated_full_title: Empreinte (fonction de hachage)
@@ -145,6 +152,20 @@
       description:
         - "Protocole ouvert pour créer des réseaux sociaux décentralisés, sans entreprise qui contrôle tout."
         - "Chaque utilisateur est identifié par une paire de clés et publie ses messages signés sur les relais de son choix. Un relais peut refuser un message, mais on peut toujours en utiliser d’autres, ce qui rend la censure très difficile."
+
+    - acronym: npub
+      original_full_title: Nostr public key
+      translated_full_title: Clé publique Nostr
+      description:
+        - "Clé publique d’un compte Nostr, écrite sous une forme lisible qui commence par « npub1 »."
+        - "C’est l’identifiant que l’on partage pour être retrouvé et suivi : elle permet aussi à chacun de vérifier qu’une publication vient bien de son auteur."
+
+    - acronym: nsec
+      original_full_title: Nostr secret key
+      translated_full_title: Clé privée Nostr
+      description:
+        - "Clé privée d’un compte Nostr, écrite sous une forme lisible qui commence par « nsec1 »."
+        - "Elle signe les publications et donne un contrôle total sur le compte : quiconque la connaît peut publier à votre place, et personne ne peut la réinitialiser si elle est perdue. Elle ne doit jamais être partagée."
 
 - O:
     - acronym: OSM
