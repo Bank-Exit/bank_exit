@@ -38,6 +38,7 @@
 @import "./components/article.css";
 @import "./components/charts.css";
 @import "./components/flashes.css";
+@import "./components/search-filters.css";
 @import "./components/json.css";
 @import "./components/shortcuts.css";
 
@@ -59,11 +60,17 @@
 
 /*
  * Generates `text-success-strong`, ... for texts and icons on the page
- * background: in the light theme, success, warning and error are below 3:1.
+ * background: in the light theme, info, success, warning and error are below
+ * 3:1.
  * Mixed with the text color like the soft variants, they are above 5:1 in
  * both themes. Inlined to follow the theme of the element.
  */
 @theme inline {
+    --color-info-strong: color-mix(
+        in oklab,
+        var(--color-info) 50%,
+        var(--color-base-content)
+    );
     --color-success-strong: color-mix(
         in oklab,
         var(--color-success) 50%,

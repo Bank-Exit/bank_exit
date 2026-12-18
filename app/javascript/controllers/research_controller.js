@@ -76,14 +76,14 @@ export default class extends Controller {
     const filterKey = word.slice(0, valueStart);
     const value = word.slice(valueStart);
 
-    // A real bold widens the letters: the backdrop would no more be aligned
-    // with the caret of the field.
     const key = document.createElement("span");
-    key.className = "[text-shadow:0.03em_0_0_currentColor]";
+    key.className = "search-filter-key";
     key.textContent = filterKey;
 
+    // See `components/search-filters.css`.
     const badge = document.createElement("span");
-    badge.className = "text-primary bg-primary/15 rounded-sm";
+    const keyName = filterKey.slice(0, -1).toLowerCase();
+    badge.className = `search-filter search-filter-${keyName}`;
     badge.append(key, value);
 
     return badge;

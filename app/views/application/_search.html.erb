@@ -130,8 +130,13 @@
           category: t('categories.bakery').parameterize
         } %>
         <% filter_examples.each do |key, example| %>
-          <code class="badge badge-sm badge-soft badge-primary gap-0 font-mono">
-            <span class="font-bold"><%= key %>:</span><%= example %>
+          <code
+            class="<%= class_names(
+              'badge badge-sm border-0 gap-0 font-mono search-filter',
+              "search-filter-#{key}"
+            ) %>"
+          >
+            <span class="search-filter-key"><%= key %>:</span><%= example %>
           </code>
         <% end %>
       </p>

@@ -1,0 +1,31 @@
+/*
+ * Filter words of the header search (`MerchantSearchQuery`), one color by key.
+ * In the field, the text is drawn over its backdrop: a padding would shift the
+ * words from the caret, so a ring extends the background around them instead.
+ */
+@layer utilities {
+    .search-filter {
+        --search-filter-color: var(--color-primary);
+
+        @apply rounded-sm bg-(--search-filter-color)/10;
+        @apply ring-2 ring-(--search-filter-color)/10;
+    }
+
+    /* A real bold widens the letters: the backdrop would leave the caret. */
+    .search-filter-key {
+        color: var(--search-filter-color);
+        text-shadow: 0.04em 0 0 currentColor;
+    }
+
+    .search-filter-country {
+        --search-filter-color: var(--color-info-strong);
+    }
+
+    .search-filter-continent {
+        --search-filter-color: var(--color-success-strong);
+    }
+
+    .search-filter-category {
+        --search-filter-color: var(--color-warning-strong);
+    }
+}
