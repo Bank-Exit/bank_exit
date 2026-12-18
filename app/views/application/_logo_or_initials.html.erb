@@ -1,8 +1,11 @@
-<%# locals: (model:, mode: :medium) %>
+<%# locals: (model:, mode: :medium, thumbnail: false) %>
 <%#
   To use this partial, you must send `model` params and
   it must respond to `#logo` (active_storage attachment),
   `#name` and `#initials`.
+
+  `thumbnail` loads the 100px `:thumb` variant of the logo, lazily: for the
+  long lists, up to the medium size, of a model with `WithLogoAndBanner`.
 %>
 
 <% case mode
@@ -26,7 +29,13 @@ end %>
 <% if model.logo.persisted? && model.logo.attached? %>
   <div class="avatar">
     <div class="<%= class_names(["rounded-full bg-white", size]) %>">
-      <%= image_tag url_for(model.logo), alt: "Logo for #{model.name}" %>
+      <% if thumbnail %>
+        <%= image_tag url_for(model.logo.variant(:thumb)),
+                      alt: "Logo for #{model.name}",
+                      loading: :lazy %>
+      <% else %>
+        <%= image_tag url_for(model.logo), alt: "Logo for #{model.name}" %>
+      <% end %>
     </div>
   </div>
 <% else %>

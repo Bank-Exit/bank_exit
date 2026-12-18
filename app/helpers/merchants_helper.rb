@@ -43,6 +43,13 @@ module MerchantsHelper
     lucide_icon(icon, class: class_names(size, color))
   end
 
+  # @param merchant [MerchantDecorator]
+  def last_survey_label(merchant)
+    return t('merchants.last_survey_on.last_survey_unknown') if merchant.last_survey_on.blank?
+
+    t('merchants.last_survey_on.last_survey_on', date: time_ago_in_words(merchant.last_survey_on))
+  end
+
   def merchant_categories_select_helper
     # Some categories are defined with different key but
     # translation is the same (alias). To avoid duplicated
@@ -60,7 +67,7 @@ module MerchantsHelper
   # Category of the merchant with its icon, nothing without category.
   #
   # @param merchant [MerchantDecorator]
-  # @param size [Symbol] :sm or :md
+  # @param size [Symbol] :xs, :sm or :md
   # @param color [String] daisyUI color of the badge, e.g. "badge-secondary"
   def merchant_category_badge(merchant, size: :md, color: 'badge-warning')
     return if merchant.category.blank?
@@ -70,12 +77,13 @@ module MerchantsHelper
     end
   end
 
+  # @param size [Symbol] :xs or :sm
   # @param color [String] daisyUI color of the badge
   # @return [ActiveSupport::SafeBuffer, nil] nil for an older merchant
-  def recently_added_badge(merchant, color: 'badge-accent')
+  def recently_added_badge(merchant, size: :sm, color: 'badge-accent')
     return unless merchant.recently_added?
 
-    category_badge(t('merchants.recently_added'), size: :sm, color: color) do |icon_size|
+    category_badge(t('merchants.recently_added'), size: size, color: color) do |icon_size|
       lucide_icon('sparkles', class: icon_size, 'aria-hidden': true)
     end
   end

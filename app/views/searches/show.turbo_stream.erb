@@ -7,5 +7,6 @@
              blogs: @query_blogs,
              pagy: @pagy,
              query: @query,
-             searched: @search_query.present? %>
+             searched: @search_query.present?,
+             filtered: @search_query.filters.present? %>
 <% end %>

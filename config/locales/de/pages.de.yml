@@ -475,6 +475,9 @@ de:
   searches:
     show:
       title: Suche
+    results:
+      no_filtered_merchant: Kein Händler für diese Filter
+      remove_a_filter: Entfernen Sie einen, um die Suche zu erweitern.
 
   statistics:
     show:

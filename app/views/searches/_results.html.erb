@@ -1,4 +1,4 @@
-<%# locals: (merchants:, directories:, projects:, tutorials:, blogs:, pagy:, query: nil, searched: false) %>
+<%# locals: (merchants:, directories:, projects:, tutorials:, blogs:, pagy:, query: nil, searched: false, filtered: false) %>
 
 <%#
   The rows touch each other: the focus ring is drawn inside, like the search
@@ -7,129 +7,59 @@
 %>
 <% list_item_class = "list-row outline-primary hover:bg-base-200 hover:text-base-content focus-visible:bg-base-200 focus-visible:-outline-offset-2" %>
 
+<%#
+  Opaque to hide the rows scrolled under it. The list has no top padding: a
+  sticky title stops below it, the rows would show through.
+%>
+<% section_title_class = "sticky top-0 z-10 p-2 text-xs tracking-wide text-base-content/70 bg-base-100" %>
+
 <% if searched %>
   <%# Only the merchants are paginated: the others are `nil` after page 1. %>
   <% others = [projects, tutorials, blogs, directories].compact %>
   <% results_count = others.sum(&:size) + pagy.count %>
 
-  <p hidden data-research-target="summary">
+  <p
+    class="px-4 pt-3 text-xs text-base-content/70"
+    data-research-target="summary"
+  >
     <%= t('results_count', count: results_count) %>
   </p>
 <% end %>
 
-<nav class="list bg-base-100 max-h-[62svh] overflow-y-auto p-2">
-  <% if projects.present? %>
-    <div class="p-2 text-xs opacity-70 tracking-wide">
-      <%= human_count(Project, projects.count) %>
+<%#
+  Softer than the global `mark`: a query can match many words of the list.
+%>
+<nav
+  class="
+    list bg-base-100 max-h-[62svh] overflow-y-auto px-2 pb-2
+    [&_mark]:bg-primary/15 [&_mark]:text-inherit
+  "
+>
+  <% { Project => projects, Tutorial => tutorials, Blog => blogs }.each do |model, articles| %>
+    <% next if articles.blank? %>
+
+    <div class="<%= section_title_class %>">
+      <%= human_count(model, articles.count) %>
     </div>
-    <% projects.each do |project| %>
-      <%= link_to project_path(project, q: query), class: list_item_class, data: { turbo_frame: :_top } do %>
-        <% if project.logo? %>
-          <%= themed_image_tag project.logo, alt: project.title, class: "object-cover w-10 h-10" %>
-        <% end %>
-
-        <div>
-          <div class="font-semibold">
-            <%== highlight(project.title, query) %>
-          </div>
-
-          <% if project.overview.present? %>
-            <p class="list-col-wrap text-xs opacity-70 mt-2">
-              <%== sanitize(
-                  highlight(
-                    project.overview,
-                    query
-                  ),
-                  tags: %w[mark]
-                ).delete_prefix("\nImportant\n") %>
-            </p>
-          <% end %>
-        </div>
-      <% end %>
-    <% end %>
-  <% end %>
-
-  <% if tutorials.present? %>
-    <div class="p-2 text-xs opacity-70 tracking-wide">
-      <%= human_count(Tutorial, tutorials.count) %>
-    </div>
-    <% tutorials.each do |tutorial| %>
-      <%= link_to tutorial_path(tutorial, q: query), class: list_item_class, data: { turbo_frame: :_top } do %>
-        <% if tutorial.logo? %>
-          <%= themed_image_tag tutorial.logo, alt: tutorial.title, class: "object-cover w-10 h-10" %>
-        <% end %>
-
-        <div>
-          <div class="font-semibold">
-            <%== highlight(tutorial.title, query) %>
-          </div>
-
-          <% if tutorial.level? %>
-            <span class="badge badge-xs inline-block <%= tutorial_class_by_level(tutorial.level) %>">
-              <%= t("articles.wrapper.#{tutorial.level}") %>
-            </span>
-          <% end %>
-
-          <% if tutorial.overview.present? %>
-            <p class="list-col-wrap text-xs opacity-70 mt-2">
-              <%== sanitize(
-                highlight(
-                  tutorial.overview,
-                  query
-                ),
-                tags: %w[mark]
-              ).delete_prefix("\nImportant\n") %>
-            </p>
-          <% end %>
-        </div>
-      <% end %>
-    <% end %>
-  <% end %>
-
-  <% if blogs.present? %>
-    <div class="p-2 text-xs opacity-70 tracking-wide">
-      <%= human_count(Blog, blogs.count) %>
-    </div>
-    <% blogs.each do |blog| %>
-      <%= link_to blog_path(blog, q: query), class: list_item_class, data: { turbo_frame: :_top } do %>
-        <% if blog.logo? %>
-          <%= themed_image_tag blog.logo, alt: blog.title, class: "object-cover w-10 h-10" %>
-        <% end %>
-
-        <div>
-          <div class="font-semibold">
-            <%== highlight(blog.title, query) %>
-          </div>
-
-          <% if blog.level? %>
-            <span class="badge badge-xs inline-block <%= tutorial_class_by_level(blog.level) %>">
-              <%= t("articles.wrapper.#{blog.level}") %>
-            </span>
-          <% end %>
-
-          <% if blog.overview.present? %>
-            <p class="list-col-wrap text-xs opacity-70 mt-2">
-              <%== sanitize(
-                highlight(
-                  blog.overview,
-                  query
-                ),
-                tags: %w[mark]
-              ).delete_prefix("\nImportant\n") %>
-            </p>
-          <% end %>
-        </div>
-      <% end %>
+    <% articles.each do |article| %>
+      <%= render 'searches/article_result',
+                 article: article,
+                 path: polymorphic_path(article, q: query),
+                 query: query,
+                 item_class: list_item_class %>
     <% end %>
   <% end %>
 
   <% if directories.present? %>
-    <div class="p-2 text-xs opacity-70 tracking-wide">
+    <div class="<%= section_title_class %>">
       <%= human_count(Directory, directories.count) %>
     </div>
     <% directories.each do |directory| %>
       <%= link_to directory_path(directory, q: query), class: list_item_class, data: { turbo_frame: :_top } do %>
-        <%= render 'application/logo_or_initials', model: directory, mode: :medium %>
+        <%= render 'application/logo_or_initials',
+                   model: directory,
+                   mode: :medium,
+                   thumbnail: true %>
 
         <div>
           <div class="font-semibold">
@@ -150,29 +80,41 @@
           <% end %>
         </div>
 
-        <%= group_coins_list(directory.enabled_coin_wallets.map(&:coin), size: 'w-5') %>
+        <%= group_coins_list(directory.enabled_coin_wallets.map(&:coin), size: 'w-6') %>
       <% end %>
     <% end %>
   <% end %>
 
   <% if merchants.any? %>
-    <div class="p-2 text-xs opacity-70 tracking-wide">
+    <div class="<%= section_title_class %>">
       <%= human_count(Merchant, pagy.count) %>
     </div>
     <% merchants.each do |merchant| %>
       <%= link_to merchant_path(merchant), class: list_item_class, data: { turbo_frame: :_top } do %>
-        <%= render 'application/logo_or_initials', model: merchant, mode: :small %>
+        <%= render 'application/logo_or_initials',
+                   model: merchant,
+                   mode: :medium,
+                   thumbnail: true %>
 
         <div>
           <div class="font-semibold">
             <%== highlight(merchant.name, query, sanitize: true) %>
           </div>
 
-          <% if merchant.category.present? %>
-            <div class="badge badge-soft badge-secondary badge-xs font-semibold">
-              <%= merchant.friendly_category %>
-            </div>
-          <% end %>
+          <div class="flex flex-wrap items-center gap-1 mt-1">
+            <%= merchant_category_badge(merchant,
+                                        size: :xs,
+                                        color: 'badge-soft badge-warning') %>
+            <%= recently_added_badge(merchant,
+                                     size: :xs,
+                                     color: 'badge-soft badge-accent') %>
+
+            <% if merchant.city.present? %>
+              <span class="text-xs text-base-content/70">
+                <%= merchant.city %>
+              </span>
+            <% end %>
+          </div>
         </div>
 
         <% if merchant.description.present? %>
@@ -182,7 +124,7 @@
           </p>
         <% end %>
 
-        <%= group_coins_list(merchant.coins, size: 'w-5') %>
+        <%= group_coins_list(merchant.coins, size: 'w-6') %>
 
         <div class="flex items-center">
           <div class="tooltip tooltip-left">
@@ -190,14 +132,24 @@
               <%= formatted_address(merchant.address_lines) %>
             </div>
 
-            <%= merchant.formatted_country(show_label: false, show_flag: true) %>
+            <%# The flag is an emoji: sized by the font. %>
+            <span class="text-xl">
+              <%= merchant.formatted_country(
+                show_label: false,
+                show_flag: true
+              ) %>
+            </span>
           </div>
         </div>
 
         <div class="flex items-center">
+          <% survey_label = last_survey_label(merchant) %>
+
           <span
             class="tooltip tooltip-left"
-            data-tip="<%= t('merchants.last_survey_on.last_survey_on', date: merchant.last_survey_on ? time_ago_in_words(merchant.last_survey_on) : ": " + t('unknown')) %>"
+            aria-label="<%= survey_label %>"
+            data-tip="<%= survey_label %>"
+            role="img"
           >
             <%= outdated_level_icon(merchant.outdated_level, size: "w-5 h-5") %>
           </span>
@@ -210,12 +162,19 @@
     <div
       class="
         flex flex-col items-center justify-center text-base-content/70 py-5
-        gap-2
+        gap-2 text-center
       "
     >
       <%= lucide_icon 'store', class: 'w-20 h-auto' %>
 
-      <p class="text-lg"><%= t('empty_results') %></p>
+      <% if filtered %>
+        <div>
+          <p class="text-lg"><%= t('.no_filtered_merchant') %></p>
+          <p class="text-sm"><%= t('.remove_a_filter') %></p>
+        </div>
+      <% else %>
+        <p class="text-lg"><%= t('empty_results') %></p>
+      <% end %>
     </div>
   <% end %>
 </nav>

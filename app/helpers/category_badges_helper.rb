@@ -1,6 +1,7 @@
 module CategoryBadgesHelper
   # Badge and icon sizes of `#category_badge`.
   CATEGORY_BADGE_SIZES = {
+    xs: %w[badge-xs size-3],
     sm: %w[badge-sm size-4],
     md: [nil, 'size-5']
   }.freeze
@@ -8,7 +9,7 @@ module CategoryBadgesHelper
   # Badge of a category, on several lines when too long.
   #
   # @param label [String]
-  # @param size [Symbol] :sm or :md
+  # @param size [Symbol] :xs, :sm or :md
   # @param color [String] daisyUI color of the badge, e.g. "badge-secondary"
   # @param centered [Boolean] centered in a flex column
   # @yieldparam icon_size [String] size class of the icon to show before the

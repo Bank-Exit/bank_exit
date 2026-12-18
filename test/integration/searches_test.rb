@@ -59,6 +59,19 @@ class SearchesTest < ActionDispatch::IntegrationTest
     assert_equal 'No results', results_summary
   end
 
+  test 'should suggest removing a filter without result' do
+    get '/en/search', params: { query: 'country:DE' }
+
+    assert_select 'nav p', text: 'No merchant for these filters'
+    assert_select 'nav p', text: 'Remove one to widen the search.'
+  end
+
+  test 'should suggest no filter to remove without result of a text' do
+    get '/en/search', params: { query: 'zzz-no-result-zzz' }
+
+    assert_select 'nav p', text: 'There are no results'
+  end
+
   test 'should truncate the description before highlighting it' do
     # Highlighted first, the description was cut in its `<mark>` tag.
     FactoryBot.create(:merchant, name: 'Long', description: "#{'a' * 95} Longer")

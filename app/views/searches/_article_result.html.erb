@@ -1,0 +1,37 @@
+<%# locals: (article:, path:, query:, item_class:) %>
+
+<%# A project, a tutorial or a blog article, only the last two have a level. %>
+<% level = article.try(:level) %>
+
+<%= link_to path, class: item_class, data: { turbo_frame: :_top } do %>
+  <% if article.logo? %>
+    <%= themed_image_tag article.logo,
+                         alt: "",
+                         loading: :lazy,
+                         class: "object-contain w-12 h-12 rounded-box" %>
+  <% end %>
+
+  <div>
+    <div class="font-semibold"><%== highlight(article.title, query) %></div>
+
+    <% if level.present? %>
+      <span
+        class="<%= class_names(
+          'badge badge-xs inline-block',
+          tutorial_class_by_level(level)
+        ) %>"
+      >
+        <%= t("articles.wrapper.#{level}") %>
+      </span>
+    <% end %>
+
+    <% if article.overview.present? %>
+      <p class="list-col-wrap text-xs opacity-70 mt-2">
+        <%== sanitize(
+          highlight(article.overview, query),
+          tags: %w[mark]
+        ).delete_prefix("\nImportant\n") %>
+      </p>
+    <% end %>
+  </div>
+<% end %>
