@@ -124,9 +124,19 @@
         @apply text-sm font-normal not-italic text-base-content;
     }
 
-    /* Subtle rounding, which a `rounded-*` class of an image overrides. */
+    /*
+     * Subtle rounding, which a `rounded-*` class of an image overrides.
+     * Centered, an illustration stays narrower than the text and shorter
+     * than the screen: a phone screenshot would fill several of them.
+     */
     .prose :where(img) {
-        @apply rounded-lg;
+        @apply mx-auto block h-auto w-auto max-w-full rounded-lg;
+        @apply lg:max-h-[70vh] lg:max-w-2xl;
+    }
+
+    /* The caption written under an image is centered with it. */
+    .prose :where(p:has(> img)) {
+        @apply text-center;
     }
 }
 
