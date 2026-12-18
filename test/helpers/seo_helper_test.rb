@@ -1,6 +1,8 @@
 require 'test_helper'
 
 class SEOHelperTest < ActionView::TestCase
+  include ApplicationHelper
+
   {
     Blog => %i[blogs_url blog_url],
     Project => %i[projects_url project_url],
@@ -143,6 +145,40 @@ class SEOHelperTest < ActionView::TestCase
 
     assert_equal({ '@type': 'VideoObject', name: blog.video_title, embedUrl: blog.video_url },
                  schema_dot_org_blog(blog)[:video])
+  end
+
+  test 'should give the language of a translated article' do
+    I18n.with_locale(:fr) do
+      tutorial = Tutorial.find_all(%w[accounting], decorate: true).sole
+
+      assert_equal :fr, schema_dot_org_tutorial(tutorial)[:inLanguage]
+    end
+  end
+
+  test 'should give the default language to an article not translated in the current locale' do
+    I18n.with_locale(:de) do
+      tutorial = Tutorial.find_all(%w[accounting], decorate: true).sole
+
+      assert_equal I18n.default_locale, schema_dot_org_tutorial(tutorial)[:inLanguage]
+    end
+  end
+
+  test 'should give the collective as publisher of an article' do
+    blog = Blog.all(decorate: true).first
+
+    publisher = schema_dot_org_blog(blog)[:publisher]
+
+    assert_equal({ '@type': 'Organization', name: SEOHelper::ORGANIZATION_NAME, url: root_url,
+                   logo: { '@type': 'ImageObject', url: asset_url(logo_by_locale) } }, publisher)
+  end
+
+  test 'should leave the source code of the Mermaid diagrams out of the body of an article' do
+    blog = Blog.find_all(%w[nostr-protocol], decorate: true).sole
+
+    body = schema_dot_org_blog(blog)[:articleBody]
+
+    assert_match 'Nostr', body
+    assert_no_match 'flowchart', body
   end
 
   test 'should describe each term of the glossary with its anchor and full titles' do

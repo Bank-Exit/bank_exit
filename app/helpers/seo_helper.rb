@@ -301,15 +301,45 @@ module SEOHelper
       name: article.title,
       url: polymorphic_url(article),
       image: image_url(article.share_image),
-      author: schema_dot_org_article_author(article)
+      inLanguage: schema_dot_org_article_language(article),
+      author: schema_dot_org_article_author(article),
+      publisher: schema_dot_org_publisher
     }
 
     json[:datePublished] = article.created_at if article.created_at
     json[:description] = article.overview if article.overview
-    json[:articleBody] = strip_tags(article.render_template)
+    json[:articleBody] = schema_dot_org_article_body(article)
     json[:video] = schema_dot_org_video(article) if article.video?
 
     json
+  end
+
+  # An article not translated in the current locale displays the text of the
+  # default one.
+  def schema_dot_org_article_language(article)
+    if I18n.locale.in?(article.translated_locales)
+      I18n.locale
+    else
+      I18n.default_locale
+    end
+  end
+
+  def schema_dot_org_publisher
+    {
+      '@type': 'Organization',
+      name: ORGANIZATION_NAME,
+      url: root_url,
+      logo: { '@type': 'ImageObject', url: asset_url(logo_by_locale) }
+    }
+  end
+
+  # The source code of the Mermaid diagrams is not part of the text read by
+  # the visitors.
+  def schema_dot_org_article_body(article)
+    fragment = Nokogiri::HTML.fragment(article.render_template)
+    fragment.css('.mermaid-container').each(&:remove)
+
+    strip_tags(fragment.to_html)
   end
 
   # The email, phone and website are properties of their own: only the other
