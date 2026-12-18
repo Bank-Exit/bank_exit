@@ -32,7 +32,9 @@ export default class MapEmbedController extends MapBaseController {
       if (this.disconnected) return;
 
       merchants.forEach((merchant) => {
-        this.markers.addLayer(this.buildMerchantMarker(merchant));
+        this.buildMerchantMarkers(merchant).forEach((marker) => {
+          this.markers.addLayer(marker);
+        });
       });
 
       if (this.showAttributionValue) {
@@ -42,7 +44,7 @@ export default class MapEmbedController extends MapBaseController {
       this.map.addLayer(this.markers);
 
       if (this.fitBoundsValue) {
-        this.map.fitBounds(this.markers.getBounds(), { maxZoom: 15 });
+        this.map.fitBounds(this.merchantsBounds(merchants), { maxZoom: 15 });
       }
     } catch (error) {
       console.error("Failed to load map data:", error);

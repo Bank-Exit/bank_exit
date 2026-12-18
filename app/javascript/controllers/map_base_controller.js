@@ -8,8 +8,16 @@ import {
   TileLayer,
   DivIcon,
   FullscreenControl,
+  LatLngBounds,
 } from "leaflet";
 import "leaflet/gesture_handling";
+
+// Longitudes added to the markers, for the world and its copy on each side.
+// `worldCopyJump` keeps the center of the view within one world of where it
+// started, but the edges of the view show the copies, which Leaflet leaves
+// without markers: e.g. Asia, east of the Pacific, or the whole world on each
+// side at the smallest zoom.
+const WORLD_COPY_OFFSETS = [-360, 0, 360];
 
 // From this zoom level, at city scale, the markers are no longer grouped with
 // their neighbours: the chain of clicked clusters stops there.
@@ -129,9 +137,26 @@ export default class MapBaseController extends Controller {
     return response.json;
   }
 
+  // Builds the markers of a merchant in the world and in its copies.
+  buildMerchantMarkers(merchant) {
+    return WORLD_COPY_OFFSETS.map((offset) =>
+      this.buildMerchantMarker(merchant, offset),
+    );
+  }
+
+  // Bounds of the merchants in the world, without its copies.
+  merchantsBounds(merchants) {
+    return new LatLngBounds(
+      merchants.map(({ latitude, longitude }) => [latitude, longitude]),
+    );
+  }
+
   // Builds the marker of a merchant, toggling its popup on click.
-  buildMerchantMarker(merchant) {
-    const marker = new Marker([merchant.latitude, merchant.longitude], {
+  buildMerchantMarker(merchant, longitudeOffset = 0) {
+    const latitude = merchant.latitude;
+    const longitude = merchant.longitude + longitudeOffset;
+
+    const marker = new Marker([latitude, longitude], {
       icon: this.assignMarker(merchant.icon),
       // The hovered marker grows: show it above its neighbors.
       riseOnHover: true,

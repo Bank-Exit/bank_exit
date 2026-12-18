@@ -1,5 +1,5 @@
 import MapBaseController from "controllers/map_base_controller";
-import { Circle, LatLng, LatLngBounds, Tooltip } from "leaflet";
+import { Circle, LatLng, Tooltip } from "leaflet";
 import { MarkerClusterGroup } from "leaflet.markercluster";
 import { LocateControl } from "leaflet/locate_control";
 import {
@@ -68,20 +68,19 @@ export default class MapController extends MapBaseController {
       });
 
       merchants.forEach((merchant) => {
-        const marker = this.buildMerchantMarker(merchant);
+        const group = this.#isBitcoinOnly(merchant)
+          ? this.bitcoinMarkers
+          : this.otherMarkers;
 
-        if (this.#isBitcoinOnly(merchant)) {
-          this.bitcoinMarkers.addLayer(marker);
-        } else {
-          this.otherMarkers.addLayer(marker);
-        }
+        this.buildMerchantMarkers(merchant).forEach((marker) => {
+          group.addLayer(marker);
+        });
       });
 
       this.map.addLayer(this.bitcoinMarkers);
       this.map.addLayer(this.otherMarkers);
 
-      this.bounds = new LatLngBounds(this.bitcoinMarkers.getBounds());
-      this.bounds.extend(this.otherMarkers.getBounds());
+      this.bounds = this.merchantsBounds(merchants);
 
       if (this.fitBoundsValue || storedMapView() === "merchants") {
         this.#fitMerchants();
