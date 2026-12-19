@@ -6,6 +6,7 @@
   created_at: "2025-08-24"
   banner: banner-offline
   overview: Exportez les commerçants de la carte et importez-les dans CoMaps pour les retrouver hors ligne, en voyage comme sans réseau.
+  content_origin: ai_assisted
 
 - title: Installer et utiliser Cake Wallet avec Monero
   identifier: cakewallet-monero
@@ -16,7 +17,7 @@
   banner: banner-library
   overview: Installez Cake Wallet, créez votre portefeuille Monero et apprenez à recevoir, envoyer, acheter et dépenser vos XMR sans intermédiaire.
   coins: ["monero"]
-  content_origin: transcript
+  content_origin: ai_assisted
 
 - title: Suivre la formation complète Bitcoin et Monero
   identifier: crash-course
@@ -26,7 +27,7 @@
   banner: banner-library
   overview: "Revoyez la formation d'une heure et demie du collectif : contexte économique, Bitcoin et Monero, création des portefeuilles, paiements et sécurité."
   coins: ["bitcoin", "monero"]
-  content_origin: transcript
+  content_origin: ai_assisted
 
 - title: Débuter sur Nostr avec Snort
   identifier: nostr-social-network
@@ -56,7 +57,7 @@
   banner: banner-library
   overview: Achetez vos premiers Monero par virement bancaire sur BIM Exchange, sans pièce d'identité, et recevez-les directement sur votre portefeuille.
   coins: ["monero"]
-  content_origin: transcript
+  content_origin: ai_assisted
 
 - title: Communiquer en privé avec Session
   identifier: session-messaging
@@ -66,7 +67,7 @@
   highlight: true
   banner: banner-messaging
   overview: Installez la messagerie chiffrée Session, créez un compte sans numéro de téléphone et envoyez votre premier message.
-  content_origin: transcript
+  content_origin: ai_assisted
 
 - title: Créer une cagnotte en Monero
   identifier: funding-monero
@@ -76,7 +77,7 @@
   banner: banner-library
   coins: ["monero"]
   overview: Créez une cagnotte Monero avec Kuno pour recevoir des dons que personne ne peut bloquer, sans jamais confier vos fonds à un intermédiaire.
-  content_origin: transcript
+  content_origin: ai_assisted
 
 - title: Faire tourner un nœud Monero avec EasyMonerod
   identifier: monero-node-easymonerod
@@ -102,6 +103,7 @@
   created_at: "2025-12-06"
   banner: banner-accountings
   overview: Calculez le chiffre d'affaires, les plus-values et le stock de vos paiements Monero avec un tableur gratuit relu par un expert-comptable.
+  content_origin: ai_assisted
 
 - title: Accepter Monero et Bitcoin dans son commerce
   short_title: Guide complet pour votre commerce

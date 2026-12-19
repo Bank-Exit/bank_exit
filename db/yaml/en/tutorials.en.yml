@@ -6,6 +6,7 @@
   created_at: "2025-08-24"
   banner: banner-offline
   overview: Export the merchants from the map and import them into CoMaps to find them offline, when traveling or without a network.
+  content_origin: ai_assisted
 
 - title: Install and use Cake Wallet with Monero
   identifier: cakewallet-monero
@@ -16,7 +17,7 @@
   banner: banner-library
   coins: ["monero"]
   overview: Install Cake Wallet, create your Monero wallet and learn how to receive, send, buy and spend your XMR without any intermediary.
-  content_origin: transcript
+  content_origin: ai_assisted
 
 - title: Follow the complete Bitcoin and Monero training
   identifier: crash-course
@@ -26,7 +27,7 @@
   banner: banner-library
   overview: "Watch the collective's hour-and-a-half training again: economic context, Bitcoin and Monero, wallet setup, payments and security."
   coins: ["bitcoin", "monero"]
-  content_origin: transcript
+  content_origin: ai_assisted
 
 - title: Get started on Nostr with Snort
   identifier: nostr-social-network
@@ -56,7 +57,7 @@
   banner: banner-library
   overview: Buy your first Monero by bank transfer on BIM Exchange, without an ID document, and receive them straight in your wallet.
   coins: ["monero"]
-  content_origin: transcript
+  content_origin: ai_assisted
 
 - title: Communicate privately with Session
   identifier: session-messaging
@@ -66,7 +67,7 @@
   highlight: true
   banner: banner-messaging
   overview: Install the Session encrypted messaging app, create an account without a phone number and send your first message.
-  content_origin: transcript
+  content_origin: ai_assisted
 
 - title: Create a Monero fundraiser
   identifier: funding-monero
@@ -76,7 +77,7 @@
   banner: banner-library
   overview: Create a Monero fundraiser with Kuno to receive donations that nobody can block, without ever entrusting your funds to an intermediary.
   coins: ["monero"]
-  content_origin: transcript
+  content_origin: ai_assisted
 
 - title: Run a Monero node with EasyMonerod
   identifier: monero-node-easymonerod
@@ -102,6 +103,7 @@
   created_at: "2025-12-06"
   banner: banner-accountings
   overview: Calculate the revenue, gains and holdings of your Monero payments with a free spreadsheet reviewed by a chartered accountant.
+  content_origin: ai_assisted
 
 - title: Accept Monero and Bitcoin in your business
   short_title: Complete guide for your business

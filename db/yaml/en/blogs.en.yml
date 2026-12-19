@@ -17,7 +17,7 @@
   identifier: workshop-kipintouche
   created_at: "2026-07-25"
   overview: "Encrypted messaging and decentralized social networks: the tools presented at the #KipInTouche workshop to communicate without fear of censorship."
-  content_origin: transcript
+  content_origin: ai_assisted
 
 - title: "Nostr, an open protocol to publish without a platform"
   identifier: nostr-protocol
@@ -36,7 +36,7 @@
   created_at: "2025-08-21"
   banner: banner-hacker
   overview: "A summary of the August 20, 2025 discussion on Qubic, its hybrid mining mixing Monero and AI, and the real risks it poses to the network."
-  content_origin: transcript
+  content_origin: ai_assisted
 
 - title: Bank-Exit Assembly 2025
   identifier: bank-exit-assembly-2025
@@ -54,3 +54,4 @@
   banner: banner-cbdc
   created_at: "2025-04-15"
   overview: What the ECB's digital euro project plans, where its timeline stands and the risks it poses to privacy and freedoms.
+  content_origin: ai_assisted
