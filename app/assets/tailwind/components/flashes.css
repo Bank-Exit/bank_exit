@@ -1,5 +1,5 @@
 #flashes {
-    @apply space-y-2;
+    @apply fixed top-4 right-4 z-50 space-y-2;
 
     /* In the text color of the alert: visible whatever its type. */
     :focus-visible {
@@ -12,5 +12,36 @@
 
     .collapse-content {
         @apply px-3;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    /* Opaque for 4 seconds, then a fade of 1 second. */
+    .appear-then-fade {
+        animation: appear-then-fade 5s both;
+    }
+
+    .fade-out {
+        animation: fade-out 0.3s both;
+    }
+}
+
+@keyframes appear-then-fade {
+    0%,
+    100% {
+        opacity: 0;
+    }
+    5%,
+    80% {
+        opacity: 1;
+    }
+}
+
+@keyframes fade-out {
+    0% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
     }
 }
