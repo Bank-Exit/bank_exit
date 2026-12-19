@@ -128,6 +128,14 @@ class MerchantSync < ApplicationRecord
     payload_before_updated_merchants == payload_updated_merchants
   end
 
+  # Merchants added by the sync and still available, found by the OSM
+  # ids of its payload.
+  #
+  # @return [ActiveRecord::Relation<Merchant>]
+  def added_merchants
+    Merchant.available.where(original_identifier: payload_added_merchants.pluck('id'))
+  end
+
   # OSM ids of the merchants fetched by the sync, read again from its
   # attached GeoJSON.
   #

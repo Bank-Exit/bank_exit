@@ -28,6 +28,13 @@
     <%= render "maps/merchants_filters_details", query: query %>
   </div>
 
+  <%#
+    Filled by the broadcast of a sync which adds merchants, instead of the
+    flashes, see `FetchMerchants`.
+  %>
+
+  <div id="added_merchants" class="flex justify-center empty:hidden"></div>
+
   <% if merchants.size.zero? %>
     <div
       class="

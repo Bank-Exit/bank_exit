@@ -37,7 +37,6 @@ class FetchMerchantsTest < ActiveSupport::TestCase
     assert_difference(-> { Merchant.count }, 3) { sync }
 
     assert_statuses 'success', overpass_api: 'success'
-    assert_includes @flashes, :notice
   end
 
   test 'should retry Overpass when it is at capacity' do
@@ -81,12 +80,37 @@ class FetchMerchantsTest < ActiveSupport::TestCase
     assert_no_turbo_stream_broadcasts :flashes
   end
 
-  test 'should announce the new merchants in HTML' do
+  test 'should announce the new merchants above the merchants of the map, otherwise as a flash' do
     sync
 
-    notice = capture_turbo_stream_broadcasts(%i[flashes en]).sole.to_html
+    targets = capture_turbo_stream_broadcasts(%i[flashes en]).map { [it['action'], it['targets']] }
 
-    assert_includes notice, '<strong>3</strong>'
+    assert_equal [%w[update #added_merchants], ['prepend', 'body:not(:has(#added_merchants)) #flashes']], targets
+  end
+
+  test 'should announce the new merchants with a link to them on the map' do
+    sync
+
+    flash = capture_turbo_stream_broadcasts(%i[flashes en]).find { it['action'] == 'prepend' }
+    link = Nokogiri::HTML5.fragment(flash.to_html).at_css('a[href="/en/map"]')
+
+    assert_equal 'See 3 new merchants', link.text.squish
+    assert_equal 3, link.css('.avatar').size
+  end
+
+  test 'should only let close the new merchants announced as a flash' do
+    sync
+
+    streams = capture_turbo_stream_broadcasts(%i[flashes en]).index_by { it['action'] }
+
+    assert_includes streams['prepend'].to_html, 'data-removals-target="close"'
+    assert_not_includes streams['update'].to_html, 'data-removals-target="close"'
+  end
+
+  test 'should not announce a sync without new merchants' do
+    sync
+
+    assert_empty capture_turbo_stream_broadcasts(%i[flashes en]) { sync }
   end
 
   test 'should store the features before and after the update of a merchant' do

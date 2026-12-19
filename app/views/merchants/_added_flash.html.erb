@@ -1,0 +1,80 @@
+<%# locals: (merchants:, count:, closable: true) %>
+
+<%#
+  Closable as a flash, on the right, with a shadow and a stronger border to
+  stand out from the header. Above the merchants of the map, it is
+  smaller, centered by its container, and not closable.
+%>
+
+<div
+  role="status"
+  class="
+    <%= class_names(
+    'aura duration-3000 text-success block w-fit max-w-[calc(100vw-2rem)]',
+    '[--aura-radius:calc(infinity*1px)] motion-reduce:animate-none',
+    'ms-auto': closable
+    ) %>
+  "
+  data-controller="removals"
+  data-action="
+    animationend->removals#remove
+    keydown.esc@document->removals#closeOnEscape:capture
+  "
+>
+  <%= link_to maps_path,
+              class: class_names(
+                "group flex w-fit items-center gap-1 rounded-full ps-1.5",
+                "border bg-base-100 text-base-content whitespace-nowrap",
+                "transition-colors hover:bg-base-200",
+                "py-1.5 pe-10 text-sm": closable,
+                "shadow-lg border-base-content/20": closable,
+                "py-1 pe-2 text-xs border-base-300": !closable
+              ) do %>
+    <% if merchants.any? %>
+      <div class="avatar-group -space-x-3" aria-hidden="true">
+        <% merchants.each do |merchant| %>
+          <%# Ringed in `base-100` by daisyUI: the background of the pill. %>
+          <div
+            class="
+              avatar avatar-placeholder transition-colors
+              group-hover:border-base-200
+            "
+          >
+            <div
+              class="
+                <%= class_names(
+                'rounded-full bg-primary text-primary-content',
+                closable ? 'w-9' : 'w-6'
+                ) %>
+              "
+            >
+              <%= merchant_icon_svg(
+                merchant.icon,
+                size: closable ? "size-5" : "size-4",
+                naked: true
+              ) %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+
+    <span class="px-1"><%= t(".see_merchants", count: count) %></span>
+  <% end %>
+
+  <% if closable %>
+    <button
+      type="button"
+      class="
+        btn btn-circle btn-xs absolute top-1/2 -translate-y-1/2 right-2
+        shadow-sm
+      "
+      title="<%= t("close") %>"
+      aria-label="<%= t("close") %>"
+      data-removals-target="close"
+      data-action="click->removals#forceRemove"
+    >
+      <%= lucide_icon "x", class: "size-3", "aria-hidden": true %>
+    </button>
+  <% end %>
+</div>

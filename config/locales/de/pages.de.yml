@@ -322,6 +322,10 @@ de:
 
   merchants:
     recently_added: Neu
+    added_flash:
+      see_merchants:
+        one: 1 neuen Händler ansehen
+        other: "%{count} neue Händler ansehen"
     merchant:
       home_delivery: Lieferung nach Hause
 
@@ -376,10 +380,6 @@ de:
         routing_details: Routeninformationen
 
     refresh:
-      refresh_success_html:
-        zero: Die Synchronisierung ist abgeschlossen.
-        one: 'Die Synchronisierung ist abgeschlossen, <strong>1</strong> neuer Händler wurde zur <a href="%{link}">Karte</a> hinzugefügt 🎉'
-        other: 'Die Synchronisierung ist abgeschlossen, <strong>%{count}</strong> neue Händler wurden zur <a href="%{link}">Karte</a> hinzugefügt 🎉'
       refresh_failure: Die Synchronisierung ist fehlgeschlagen.
 
     popups:

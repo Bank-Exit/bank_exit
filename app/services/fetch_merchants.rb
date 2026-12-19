@@ -3,7 +3,6 @@ require 'retry'
 # This service is responsible to fetch merchants map data from
 # the Overpass API.
 class FetchMerchants < ApplicationService
-  include Rails.application.routes.url_helpers
   include Mixin::SyncSteppable
 
   RETRYABLE_ERRORS = [HTTParty::Error, Timeout::Error].freeze
@@ -75,22 +74,36 @@ class FetchMerchants < ApplicationService
 
   # Broadcast with message scoped by locale
   def broadcast_success
-    I18n.available_locales.each do |locale|
-      I18n.with_locale(locale) do
-        # `I18n.t` gives a plain string, escaped by the flash: the view helper
-        # marks the `_html` translation as safe and escapes its interpolations.
-        message = ApplicationController.helpers.t(
-          'refresh_success_html',
-          link: maps_url,
-          scope: 'merchants.refresh',
-          count: @merchant_sync.added_merchants_count
-        )
+    return unless @merchant_sync.added_merchants_count.positive?
 
-        Merchant.broadcast_flash(
-          :notice, message, locale: locale, disappear: false
-        )
-      end
+    I18n.available_locales.each do |locale|
+      I18n.with_locale(locale) { broadcast_added_merchants(locale) }
     end
+  end
+
+  # Shows the icons of a few new merchants in a link to all of them, as the
+  # new posts of a social network: above the merchants of the map, otherwise
+  # as a flash. The selectors choose the destination in the page itself.
+  def broadcast_added_merchants(locale)
+    stream = [:flashes, locale]
+    locals = {
+      merchants: @merchant_sync.added_merchants.limit(3).to_a,
+      count: @merchant_sync.added_merchants_count
+    }
+
+    Turbo::StreamsChannel.broadcast_update_to(
+      stream,
+      targets: '#added_merchants',
+      partial: 'merchants/added_flash',
+      locals: locals.merge(closable: false)
+    )
+
+    Turbo::StreamsChannel.broadcast_prepend_to(
+      stream,
+      targets: 'body:not(:has(#added_merchants)) #flashes',
+      partial: 'merchants/added_flash',
+      locals: locals
+    )
   end
 
   # Critical steps: the sync stops when they fail.
