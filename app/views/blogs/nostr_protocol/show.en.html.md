@@ -4,7 +4,7 @@ Much of our online communication now goes through a handful of platforms: social
 
 ## A protocol, not an app
 
-Nostr stands for _Notes and Other Stuff Transmitted by Relays_. It is not a social network, but a set of shared rules that let different apps understand each other, as HTTP does for the web or SMTP for email. You can write from an Android app and be read by someone using a web client, without either of them controlling the whole.
+Nostr stands for _Notes and Other Stuff Transmitted by Relays_. It is not a social network, but a set of shared rules that let different apps understand each other, as [[HTTP]] does for the web or [[SMTP]] for email. You can write from an Android app and be read by someone using a web client, without either of them controlling the whole.
 
 This separation between the protocol and the apps is at the heart of the project. Your identity and your network are no longer tied to a tool: you can switch apps without losing your followers or your posts.
 
@@ -35,7 +35,7 @@ flowchart LR
     Bob --> P
 ```
 
-Nostr replaces this single server with many independent **relays**. Everyone chooses their app and the relays they connect to; as long as two people share at least one relay, they can read each other.
+Nostr replaces this single server with many independent **[[Relay|relays]]**. Everyone chooses their app and the relays they connect to; as long as two people share at least one relay, they can read each other.
 
 ```mermaid
 flowchart TB

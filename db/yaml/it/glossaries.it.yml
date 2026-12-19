@@ -78,6 +78,12 @@
         - "Una moneta libera lanciata nel 2017, i cui membri sono riconosciuti da una rete di fiducia, in cui ognuno certifica persone che conosce."
         - "Ogni membro co-crea ogni giorno una parte uguale di nuova moneta, chiamata “dividendo universale”, indipendentemente dal reddito o dal lavoro."
 
+    - acronym: GAFAM
+      original_full_title: Google, Apple, Facebook, Amazon, Microsoft
+      description:
+        - "Indica i giganti tecnologici americani e, più in generale, le grandi piattaforme che concentrano i nostri dati, le nostre comunicazioni e i nostri strumenti di lavoro."
+        - "La degafamizzazione consiste nel sostituire i loro servizi con alternative libere, rispettose della privacy o ospitate in proprio, per riconquistare la propria sovranità digitale."
+
     - acronym: GPG
       original_full_title: GNU Privacy Guard
       description:
@@ -98,6 +104,12 @@
         - "Un calcolo che trasforma qualsiasi dato in una breve stringa di caratteri di lunghezza fissa, come un’impronta digitale."
         - "La minima modifica del dato cambia completamente l’hash, ed è impossibile risalire al dato partendo dal suo hash."
         - "Gli hash collegano i blocchi di una blockchain, sono alla base del mining e verificano l’integrità dei file scaricati."
+    - acronym: HTTP
+      original_full_title: Hypertext Transfer Protocol
+      description:
+        - "Il protocollo che permette a un browser di richiedere una pagina a un sito web e di riceverla."
+        - "Aperto e standardizzato, permette a qualsiasi browser di mostrare qualsiasi sito, chiunque ne sia l’editore."
+        - "La sua versione cifrata, HTTPS, impedisce agli intermediari di leggere o modificare le pagine scambiate."
 
 - I:
     - acronym: IP
@@ -200,6 +212,13 @@
         - "Un metodo di convalida usato da Bitcoin e Monero, in cui i miner devono risolvere un calcolo difficile per aggiungere un blocco alla blockchain."
         - "Consuma molta energia, ma rende molto costoso qualsiasi tentativo di falsificare la cronologia delle transazioni."
 
+- R:
+    - acronym: Relay
+      description:
+        - "Server che riceve, conserva e inoltra i messaggi della rete Nostr."
+        - "Ognuno sceglie i relay su cui pubblica e quelli che legge, e può cambiarli in qualsiasi momento senza perdere la propria identità, legata alla propria chiave e non a un server."
+        - "Un relay non conosce mai la chiave privata: può rifiutare un messaggio, ma non falsificarlo, perché ogni messaggio è firmato."
+
 - S:
     - acronym: Sats
       original_full_title: Satoshi
@@ -213,6 +232,12 @@
       description:
         - "Un elenco da 12 a 25 parole generato da un portafoglio, che permette di ripristinarlo e recuperare i fondi in caso di perdita o guasto."
         - "Chi la conosce controlla i fondi. Va scritta su carta o metallo, mai fotografata né condivisa."
+    - acronym: SMTP
+      original_full_title: Simple Mail Transfer Protocol
+      description:
+        - "Il protocollo che trasporta le email da un server di posta all’altro."
+        - "È grazie a lui che un indirizzo Gmail può scrivere a un indirizzo Proton o Tuta: tutti i fornitori parlano la stessa lingua."
+        - "Non cifra i messaggi end-to-end: il fornitore può leggerne il contenuto, a meno che il mittente non lo cifri da sé, per esempio con PGP."
 
 - T:
     - acronym: Tor

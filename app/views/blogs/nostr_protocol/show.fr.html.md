@@ -4,7 +4,7 @@ Une grande partie de nos échanges en ligne passe aujourd'hui par quelques plate
 
 ## Un protocole, pas une application
 
-Nostr signifie _Notes and Other Stuff Transmitted by Relays_, « des notes et autres choses transmises par des relais ». Ce n'est pas un réseau social, mais un ensemble de règles communes qui permettent à des applications différentes de se comprendre, comme le font HTTP pour le web ou SMTP pour l'e-mail. On peut écrire depuis une application Android et être lu par quelqu'un qui utilise un client web, sans que l'une ou l'autre ne contrôle l'ensemble.
+Nostr signifie _Notes and Other Stuff Transmitted by Relays_, « des notes et autres choses transmises par des relais ». Ce n'est pas un réseau social, mais un ensemble de règles communes qui permettent à des applications différentes de se comprendre, comme le font [[HTTP]] pour le web ou [[SMTP]] pour l'e-mail. On peut écrire depuis une application Android et être lu par quelqu'un qui utilise un client web, sans que l'une ou l'autre ne contrôle l'ensemble.
 
 Cette séparation entre le protocole et les applications est au cœur du projet. Votre identité et votre réseau ne sont plus liés à un outil : vous pouvez changer d'application sans perdre vos abonnés ni vos publications.
 
@@ -35,7 +35,7 @@ flowchart LR
     Bob --> P
 ```
 
-Nostr remplace ce serveur unique par une multitude de **relais** indépendants. Chacun choisit son application et les relais auxquels il se connecte ; tant que deux personnes partagent au moins un relais, elles peuvent se lire.
+Nostr remplace ce serveur unique par une multitude de **[[Relay|relais]]** indépendants. Chacun choisit son application et les relais auxquels il se connecte ; tant que deux personnes partagent au moins un relais, elles peuvent se lire.
 
 ```mermaid
 flowchart TB

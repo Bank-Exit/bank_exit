@@ -53,7 +53,7 @@ To host your own server, the community provides an automatic installation script
 
 ### Nostr
 
-[[Nostr]] is a decentralized social network protocol. It offers the uses of Twitter, profiles, reactions, reposts and comments, but without a central server: once published and copied to several relays, a message becomes practically impossible to remove, even for its author. This is its main strength against censorship.
+[[Nostr]] is a decentralized social network protocol. It offers the uses of Twitter, profiles, reactions, reposts and comments, but without a central server: once published and copied to several [[Relay|relays]], a message becomes practically impossible to remove, even for its author. This is its main strength against censorship.
 
 As with email, where Thunderbird and Outlook read the same protocol, Nostr is used through apps called clients:
 

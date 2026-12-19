@@ -1,4 +1,4 @@
-[[Nostr]] est un protocole ouvert sur lequel reposent des réseaux sociaux décentralisés. Vos publications ne sont pas stockées par une entreprise, mais diffusées sur des relais, des serveurs que n'importe qui peut faire tourner : si l'un d'eux les supprime, elles restent disponibles sur les autres. Votre compte, lui, n'est qu'une paire de clés cryptographiques, que vous seul contrôlez. Ce tutoriel vous accompagne dans vos premiers pas avec **Snort**, un client Nostr qui fonctionne directement dans le navigateur.
+[[Nostr]] est un protocole ouvert sur lequel reposent des réseaux sociaux décentralisés. Vos publications ne sont pas stockées par une entreprise, mais diffusées sur des [[Relay|relais]], des serveurs que n'importe qui peut faire tourner : si l'un d'eux les supprime, elles restent disponibles sur les autres. Votre compte, lui, n'est qu'une paire de clés cryptographiques, que vous seul contrôlez. Ce tutoriel vous accompagne dans vos premiers pas avec **Snort**, un client Nostr qui fonctionne directement dans le navigateur.
 
 <%= video_embed(
 url: "https://youtube.com/embed/yHMxIHuUu1w",

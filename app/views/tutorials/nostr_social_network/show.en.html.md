@@ -1,4 +1,4 @@
-[[Nostr]] is an open protocol on which decentralized social networks are built. Your posts are not stored by a company but broadcast to relays, servers that anyone can run: if one of them deletes them, they remain available on the others. Your account, for its part, is just a pair of cryptographic keys that you alone control. This tutorial walks you through your first steps with **Snort**, a Nostr client that runs directly in the browser.
+[[Nostr]] is an open protocol on which decentralized social networks are built. Your posts are not stored by a company but broadcast to [[Relay|relays]], servers that anyone can run: if one of them deletes them, they remain available on the others. Your account, for its part, is just a pair of cryptographic keys that you alone control. This tutorial walks you through your first steps with **Snort**, a Nostr client that runs directly in the browser.
 
 <%= video_embed(
 url: "https://youtube.com/embed/yHMxIHuUu1w",
