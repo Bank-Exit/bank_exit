@@ -16,14 +16,12 @@
 - title: "#KipInTouche workshop: communicate without censorship with Session, Matrix, Nostr and Mastodon"
   identifier: workshop-kipintouche
   created_at: "2026-07-25"
-  level: 0
   overview: "Encrypted messaging and decentralized social networks: the tools presented at the #KipInTouche workshop to communicate without fear of censorship."
   content_origin: transcript
 
 - title: "Nostr, an open protocol to publish without a platform"
   identifier: nostr-protocol
   created_at: "2026-07-17"
-  level: 1
   banner: banner-social-network
   overview: How Nostr works, the decentralized protocol that lets you publish without a central platform, what it brings and its current limits.
   content_origin: ai_generated

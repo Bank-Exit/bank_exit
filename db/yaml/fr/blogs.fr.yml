@@ -16,14 +16,12 @@
 - title: "Atelier #KipInTouche : communiquer sans censure avec Session, Matrix, Nostr et Mastodon"
   identifier: workshop-kipintouche
   created_at: "2026-07-25"
-  level: 0
   overview: "Messageries chiffrées et réseaux sociaux décentralisés : les outils présentés lors de l'atelier #KipInTouche pour communiquer sans craindre la censure."
   content_origin: transcript
 
 - title: "Nostr, un protocole ouvert pour publier sans plateforme"
   identifier: nostr-protocol
   created_at: "2026-07-17"
-  level: 1
   banner: banner-social-network
   overview: Comment fonctionne Nostr, le protocole décentralisé qui permet de publier sans plateforme centrale, ce qu'il apporte et ses limites actuelles.
   content_origin: ai_generated
