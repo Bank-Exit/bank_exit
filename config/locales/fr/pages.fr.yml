@@ -108,7 +108,7 @@ fr:
     france_debt:
       show:
         title: Dette publique de la France 🇫🇷 en temps réel
-        headline_html: La dette publique augmente de <strong>5 136 €</strong> par seconde (<strong>443,7 millions €</strong> par jour)
+        headline_html: La dette publique augmente de <strong>5&#8239;136&nbsp;€</strong> par seconde (<strong>443,7&nbsp;millions&nbsp;€</strong> par jour)
         source_label: Source
         source_link: https://horloge-de-la-dette-publique.com
         chart_debt_title: Dette (en milliards)

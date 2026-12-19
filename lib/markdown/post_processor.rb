@@ -16,6 +16,9 @@ module Markdown
     # Elements whose text is shown as written, or which cannot hold a button.
     GLOSSARY_TERM_EXCLUDED_ANCESTORS = 'a, code, pre, h1, h2, h3, h4, h5, h6'.freeze
 
+    # Elements whose text is code.
+    BOUND_PUNCTUATION_EXCLUDED_ANCESTORS = 'code, pre, script, style'.freeze
+
     # Table of contents asked by `{{toc}}`, removed from the fragment to be
     # shown beside it. Nil until {#call}, or without `{{toc}}`.
     #
@@ -33,6 +36,7 @@ module Markdown
 
     def call
       glossary_terms
+      bound_punctuation
       external_links
       admonitions
       mermaid
@@ -58,6 +62,16 @@ module Markdown
       end
     end
 
+    # See `Typography`. Before `#mermaid`, whose diagrams are still code.
+    def bound_punctuation
+      fragment.traverse do |node|
+        next unless node.text?
+        next if node.ancestors(BOUND_PUNCTUATION_EXCLUDED_ANCESTORS).any?
+
+        node.content = Typography.bind_punctuation(node.content)
+      end
+    end
+
     # Collected before being replaced, not to change the traversed tree.
     def glossary_term_texts
       texts = []
@@ -80,12 +94,26 @@ module Markdown
         acronym = match[1].strip
         label = (match[2] || acronym).strip
 
-        nodes << text_node(content[position...match.begin(0)])
-        nodes << glossary_term(acronym, label)
+        text = content[position...match.begin(0)]
+        nodes.concat(bound_to_opening_bracket(text, glossary_term(acronym, label)))
         position = match.end(0)
       end
 
       nodes << text_node(content[position..])
+    end
+
+    # The tooltip is an inline block, before which the browser can break the
+    # line: an opening bracket ending the text is kept with it.
+    #
+    # @return [Array<Nokogiri::XML::Node>]
+    def bound_to_opening_bracket(text, term)
+      opening_bracket = text[Typography::OPENING_BRACKET]
+      return [text_node(text), term] unless opening_bracket && term.element?
+
+      [
+        text_node(text.delete_suffix(opening_bracket)),
+        node('span', { 'class' => 'glossary-term-bound' }, [text_node(opening_bracket), term])
+      ]
     end
 
     def glossary_term(acronym, label)

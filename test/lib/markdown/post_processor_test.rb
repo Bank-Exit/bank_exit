@@ -89,10 +89,36 @@ class MarkdownPostProcessorTest < ActiveSupport::TestCase
     assert_equal 'Un terme inconnu.', fragment.text.squish
   end
 
+  test 'should keep an opening bracket with the glossary term that follows it' do
+    paragraph = process_glossary_terms('<p>Une vérification ([[KYC]]).</p>').at_css('p')
+    bound = paragraph.at_css('.glossary-term-bound')
+
+    assert_equal '(', bound.children.first.text
+    assert_equal 'KYC', bound.at_css('.glossary-term [role="button"]').text
+    assert_equal 'Une vérification (KYC).', paragraph.text.squish
+  end
+
+  test 'should not bind an opening bracket to a term missing from the glossary' do
+    fragment = process_glossary_terms('<p>Un terme ([[Inconnu]]).</p>')
+
+    assert_nil fragment.at_css('.glossary-term-bound')
+    assert_equal 'Un terme (Inconnu).', fragment.text.squish
+  end
+
   test 'should not mark a glossary term in code, links and headings' do
     html = '<h2>[[KYC]]</h2><p><a href="/">[[KYC]]</a> <code>[[KYC]]</code></p>'
 
     assert_nil process_glossary_terms(html).at_css('.glossary-term')
+  end
+
+  test 'should bind the punctuation of the text to its words, except in code' do
+    fragment = Markdown::PostProcessor.call(
+      Nokogiri::HTML::DocumentFragment.parse('<h2>Pourquoi ?</h2><p>Note : <code>a : b</code></p>')
+    )
+
+    assert_equal "Pourquoi\u202F?", fragment.at_css('h2').text
+    assert_equal "Note\u00A0: ", fragment.at_css('p').children.first.text
+    assert_equal 'a : b', fragment.at_css('code').text
   end
 
   private

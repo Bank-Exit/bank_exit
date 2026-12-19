@@ -118,6 +118,15 @@
         @apply cursor-help underline decoration-dotted decoration-primary underline-offset-4;
     }
 
+    /* Opening bracket kept on the line of the term that follows it. */
+    .glossary-term-bound {
+        @apply whitespace-nowrap;
+    }
+
+    .glossary-term-bound .glossary-term {
+        @apply whitespace-normal;
+    }
+
     .glossary-term-definition {
         @apply block w-80 max-w-[calc(100vw-2rem)] p-4 space-y-2;
         @apply rounded-box bg-base-100 shadow-lg ring-1 ring-base-300;
