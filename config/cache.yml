@@ -4,6 +4,7 @@ default: &default
     max_age: <%= 10.minutes.to_i %>
     max_size: <%= 256.megabytes %>
     namespace: <%= Rails.env %>
+    encrypt: true
 
 development:
   database: cache
