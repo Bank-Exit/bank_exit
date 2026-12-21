@@ -16,6 +16,7 @@
     would scroll it. They overflow it instead, over the backdrop, with its
     rounded corners kept by its first and last blocks.
   %>
+
   <div
     class="
       modal-box p-0! w-11/12 lg:w-2/3 max-w-3xl
@@ -40,6 +41,7 @@
           With a filter, both have wider spaces, which separate the filters:
           their background can not have a horizontal padding.
         %>
+
         <div
           aria-hidden="true"
           class="
@@ -107,6 +109,7 @@
           Values of the filter typed at the caret, see `MerchantSearchQuery`.
           Moved under the typed value by the `search-filters` controller.
         %>
+
         <ul
           id="search_filters_listbox"
           class="
@@ -139,6 +142,7 @@
         Styled like the filters highlighted in the field. A click adds the
         key of the filter to the field, with the suggestions of its values.
       %>
+
       <div
         id="search_filters_hint"
         class="flex flex-wrap items-center justify-center gap-1.5 px-3 py-2.5"
@@ -150,21 +154,24 @@
 
         <% filter_examples = {
           coins: 'xmr,btc',
+          category: t('categories.bakery').parameterize,
           country: 'FR',
           continent: 'EU',
-          category: t('categories.bakery').parameterize,
           is: 'open'
         } %>
+
         <% filter_examples.each do |key, example| %>
           <button
             type="button"
-            class="<%= class_names(
+            class="
+              <%= class_names(
               'badge badge-sm border-0 gap-0 font-mono search-filter',
               "search-filter-#{key}",
               'cursor-pointer hover:bg-(--search-filter-color)/20',
               'focus-visible:outline-2 focus-visible:outline-offset-2',
               'focus-visible:outline-(--search-filter-color)'
-            ) %>"
+              ) %>
+            "
             aria-label="<%= t('.add_filter', filter: key) %>"
             data-action="search-filters#addFilter"
             data-search-filters-key-param="<%= key %>"
