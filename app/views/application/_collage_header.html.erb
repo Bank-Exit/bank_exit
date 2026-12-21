@@ -1,0 +1,56 @@
+<%# locals: (image:, icon:, badge:, title:, headline:, feed_url: nil, width: "max-w-5xl") %>
+
+<%# Full width, unlike the framed banner of the article pages. %>
+<header
+  class="
+    relative flex min-h-[30svh] md:min-h-[65svh] items-end overflow-hidden
+    shadow-xl print:min-h-0
+  "
+>
+  <%= themed_image_tag image,
+        alt: "",
+        width: 1600,
+        height: 800,
+        class: "absolute inset-0 size-full object-cover print:hidden" %>
+
+  <div
+    class="
+      absolute inset-0 bg-linear-to-t from-white/95 via-white/45 to-white/10
+      dark:from-black/85 dark:via-black/45 dark:to-black/10 print:hidden
+    "
+  ></div>
+
+  <div
+    class="
+      <%= class_names(
+        "relative w-full mx-auto px-4 pt-16 pb-6 md:pb-16 space-y-3",
+        "md:space-y-5 text-black dark:text-white print:text-black fade-up",
+        width
+      ) %>
+    "
+  >
+    <p class="badge badge-primary badge-lg gap-1.5">
+      <%= lucide_icon icon, class: "size-4" %>
+      <%= badge %>
+    </p>
+
+    <h1
+      class="
+        max-w-4xl text-3xl md:text-7xl font-black tracking-tight leading-tight
+        text-balance
+      "
+    >
+      <%= title %>
+    </h1>
+
+    <p
+      class="max-w-3xl md:text-2xl text-black/80 dark:text-white/85 text-pretty"
+    >
+      <%= headline %>
+    </p>
+
+    <% if feed_url %>
+      <%= render "application/feed_link", url: feed_url %>
+    <% end %>
+  </div>
+</header>

@@ -1,55 +1,13 @@
 <% tutorials_count = @highlighted_tutorials.size + @other_tutorials.size %>
 
 <article>
-  <%# Full width, like the header of the projects page. %>
-  <header
-    class="
-      relative flex min-h-[30svh] md:min-h-[65svh] items-end overflow-hidden
-      shadow-xl print:min-h-0
-    "
-  >
-    <%= themed_image_tag "tutorials/collage.jpg",
-          alt: "",
-          width: 1600,
-          height: 800,
-          class: "absolute inset-0 size-full object-cover print:hidden" %>
-
-    <div
-      class="
-        absolute inset-0 bg-linear-to-t from-white/95 via-white/45
-        to-white/10 dark:from-black/85 dark:via-black/45 dark:to-black/10
-        print:hidden
-      "
-    ></div>
-
-    <div
-      class="
-        relative w-full max-w-5xl mx-auto px-4 pt-16 pb-6 md:pb-16 space-y-3
-        md:space-y-5 text-black dark:text-white print:text-black fade-up
-      "
-    >
-      <p class="badge badge-primary badge-lg gap-1.5">
-        <%= lucide_icon "graduation-cap", class: "size-4" %>
-        <%= tutorials_count %>
-        <%= Tutorial.model_name.human(count: tutorials_count) %>
-      </p>
-
-      <h1
-        class="
-          max-w-4xl text-3xl md:text-7xl font-black tracking-tight
-          leading-tight text-balance
-        "
-      >
-        <%= t(".title") %>
-      </h1>
-
-      <p class="max-w-3xl md:text-2xl text-black/80 dark:text-white/85 text-pretty">
-        <%= t(".description") %>
-      </p>
-
-      <%= render "application/feed_link", url: tutorials_path(format: :atom) %>
-    </div>
-  </header>
+  <%= render "application/collage_header",
+             image: "tutorials/collage.jpg",
+             icon: "graduation-cap",
+             badge: "#{tutorials_count} #{Tutorial.model_name.human(count: tutorials_count)}",
+             title: t(".title"),
+             headline: t(".description"),
+             feed_url: tutorials_path(format: :atom) %>
 
   <div class="article-body max-w-5xl space-y-8">
     <%= render 'application/breadcrumb' %>
