@@ -28,6 +28,7 @@ module Merchants
 
       @my_lat, @my_lon = start
       @use_my_position = use_my_position?
+      @detailed_steps = detailed_steps?
       compute_routing
     end
 
@@ -57,7 +58,7 @@ module Merchants
     def compute_routing
       @routing = OSRMRouterAPI.new.calculate_itinerary(
         @my_lat, @my_lon, @merchant.latitude, @merchant.longitude,
-        detailed_steps: detailed_steps?
+        detailed_steps: @detailed_steps
       )
 
       if @routing.success?
@@ -89,7 +90,7 @@ module Merchants
     end
 
     def detailed_steps?
-      @detailed_steps = params.dig(:itinerary, :detailed_steps) == '1'
+      params.dig(:itinerary, :detailed_steps) == '1'
     end
   end
 end

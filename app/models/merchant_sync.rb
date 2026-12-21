@@ -93,10 +93,12 @@ class MerchantSync < ApplicationRecord
     ended_at.before?(Setting::MERCHANTS_DELTA_SYNC_TIME.ago)
   end
 
-  def mark_as_success!
+  # @param attributes [Hash] other attributes saved at the end of the sync
+  def mark_as_success!(**attributes)
     update!(
       status: :success,
-      ended_at: Time.current
+      ended_at: Time.current,
+      **attributes
     )
   end
 

@@ -12,24 +12,11 @@ class SearchesController < PublicController
     @search_query = MerchantSearchQuery.new(params[:query])
     @query = @search_query.text
 
-    if params[:page].blank? || params.expect(:page).to_i == 1
-      if @query.present?
-        tutorials = Tutorial.by_query(@query)
-        @query_tutorials = TutorialDecorator.wrap(tutorials)
-
-        blogs = Blog.by_query(@query)
-        @query_blogs = BlogDecorator.wrap(blogs)
-
-        projects = Project.by_query(@query)
-        @query_projects = ProjectDecorator.wrap(projects)
-      end
-
+    if first_page?
+      load_articles if @query.present?
       # The filters only apply to the merchants: without text, listing
       # every directory would hide the filtered merchants.
-      if @query.present? || @search_query.filters.empty?
-        directories = Directories::Filter.call(query: @query).preload(:enabled_coin_wallets)
-        @directories = DirectoryDecorator.wrap(directories)
-      end
+      load_directories if @query.present? || @search_query.filters.empty?
     end
 
     @pagy, merchants = pagy(filtered_merchants, limit: Merchant::PER_PAGE)
@@ -76,6 +63,28 @@ class SearchesController < PublicController
   end
 
   private
+
+  # Only the merchants are paginated: the other results are listed on the
+  # first page.
+  def first_page?
+    params[:page].blank? || params.expect(:page).to_i == 1
+  end
+
+  def load_articles
+    tutorials = Tutorial.by_query(@query)
+    @query_tutorials = TutorialDecorator.wrap(tutorials)
+
+    blogs = Blog.by_query(@query)
+    @query_blogs = BlogDecorator.wrap(blogs)
+
+    projects = Project.by_query(@query)
+    @query_projects = ProjectDecorator.wrap(projects)
+  end
+
+  def load_directories
+    directories = Directories::Filter.call(query: @query).preload(:enabled_coin_wallets)
+    @directories = DirectoryDecorator.wrap(directories)
+  end
 
   def filtered_merchants
     return Merchant.none if @search_query.only_unknown_values?

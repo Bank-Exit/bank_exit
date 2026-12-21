@@ -32,9 +32,7 @@ module Merchants
 
       @merchant_sync.merchant_sync_steps.create!(step: :end_of_clear, status: :success)
 
-      @merchant_sync.update!(
-        status: :success,
-        ended_at: Time.current,
+      @merchant_sync.mark_as_success!(
         soft_deleted_merchants_count: payload_soft_deleted_merchants.size,
         payload_soft_deleted_merchants: payload_soft_deleted_merchants
       )

@@ -87,27 +87,19 @@ module MapsHelper
   end
 
   def map_merchants_filters_count
-    count = main_map_merchants_filters_count
+    options = %i[onchain_only delivery order_by_survey open_now recently_added]
+    options_count = options.count { |key| params[key].present? }
+
+    count = main_map_merchants_filters_count + options_count
     count += 1 if include_atms?
-
-    %i[onchain_only delivery order_by_survey open_now recently_added].each do |p|
-      count += 1 if params[p].present?
-    end
-
     count
   end
 
   def main_map_merchants_filters_count
-    count = 0
+    search_filters = %i[search country continent category]
+    payment_filters = %i[coins no_kyc]
 
-    %i[search country continent category].each do |p|
-      count += 1 if map_filter_param(p)
-    end
-
-    %i[coins no_kyc].each do |p|
-      count += 1 if params[p].present?
-    end
-
-    count
+    search_filters.count { |key| map_filter_param(key) } +
+      payment_filters.count { |key| params[key].present? }
   end
 end
