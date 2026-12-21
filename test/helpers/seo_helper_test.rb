@@ -108,6 +108,12 @@ class SEOHelperTest < ActionView::TestCase
     assert_predicate json[:logo], :present?
   end
 
+  test 'should give the street of a merchant without house number' do
+    merchant = FactoryBot.build(:merchant, house_number: nil, street: 'Rue Exemple')
+
+    assert_equal 'Rue Exemple', schema_dot_org_merchant_address(merchant)[:streetAddress]
+  end
+
   test 'should rate a merchant from its comments which are not flagged, on the form scale' do
     merchant = merchant_with_comments(ratings: [4, 2], flagged_rating: 1)
 

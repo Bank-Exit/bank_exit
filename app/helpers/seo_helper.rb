@@ -380,7 +380,7 @@ module SEOHelper
   # @param merchant [Merchant]
   def schema_dot_org_merchant_address(merchant)
     json = { '@type': 'PostalAddress' }
-    json[:streetAddress] = "#{merchant.house_number} #{merchant.street}" if merchant.street
+    json[:streetAddress] = [merchant.house_number, merchant.street].compact_blank.join(' ') if merchant.street
     json[:postalCode] = merchant.postcode if merchant.postcode
     json[:addressLocality] = merchant.city if merchant.city
     json[:addressCountry] = merchant.country if merchant.country
