@@ -128,7 +128,7 @@ Its future will depend on its ability to become accessible to the general public
 
 ## Going further
 
-To put this into practice, the tutorial [Get started on Nostr with Snort](<%= tutorial_path("nostr-social-network") %>) guides you step by step: create your identity, back up your private key, choose your first relays and publish a first message. You can then try the other apps and discover a fast-moving ecosystem.
+To put this into practice, the tutorial <%= article_link_to(Tutorial, "nostr-social-network") %> guides you step by step: create your identity, back up your private key, choose your first relays and publish a first message. You can then try the other apps and discover a fast-moving ecosystem.
 
 ## Useful links
 

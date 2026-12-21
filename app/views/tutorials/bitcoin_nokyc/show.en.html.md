@@ -35,4 +35,4 @@ Centralized services are easier to use and often offer better prices, but in mos
 
 No solution is perfect. For a small first purchase, Peach Bitcoin offers a good balance between simplicity and privacy. If privacy is your priority, RoboSats and Bisq better protect your identity. Services with KYC remain an option when simplicity comes first, knowing that your purchases will be tied to your name.
 
-If you are looking to buy Monero instead, the tutorial [Buy Monero without KYC](<%= tutorial_path("monero-nokyc") %>) presents a suitable method.
+If you are looking to buy Monero instead, the tutorial <%= article_link_to(Tutorial, "monero-nokyc") %> presents a suitable method.

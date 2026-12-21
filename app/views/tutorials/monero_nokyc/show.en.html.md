@@ -19,7 +19,7 @@ This tutorial covers the first solution, the best suited to a first purchase.
 
 ## Prepare your Monero wallet
 
-The Monero you buy are sent straight to your wallet, so you need one before you start. If you do not have one yet, the tutorial [Install and use Cake Wallet with Monero](<%= tutorial_path("cakewallet-monero") %>) guides you step by step. You will need your Monero receiving address, which you will find by tapping **Receive** in your wallet.
+The Monero you buy are sent straight to your wallet, so you need one before you start. If you do not have one yet, the tutorial <%= article_link_to(Tutorial, "cakewallet-monero") %> guides you step by step. You will need your Monero receiving address, which you will find by tapping **Receive** in your wallet.
 
 ## Place an order on BIM Exchange
 

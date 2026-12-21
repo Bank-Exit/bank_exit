@@ -19,7 +19,7 @@ Ce tutoriel détaille la première solution, la plus adaptée à un premier acha
 
 ## Préparer votre portefeuille Monero
 
-Les Monero achetés sont envoyés directement sur votre portefeuille : vous devez donc en avoir un avant de commencer. Si ce n'est pas encore le cas, le tutoriel [Installer et utiliser Cake Wallet avec Monero](<%= tutorial_path("cakewallet-monero") %>) vous guide pas à pas. Vous aurez besoin de votre adresse de réception Monero, que vous trouverez en touchant **Recevoir** dans votre portefeuille.
+Les Monero achetés sont envoyés directement sur votre portefeuille : vous devez donc en avoir un avant de commencer. Si ce n'est pas encore le cas, le tutoriel <%= article_link_to(Tutorial, "cakewallet-monero") %> vous guide pas à pas. Vous aurez besoin de votre adresse de réception Monero, que vous trouverez en touchant **Recevoir** dans votre portefeuille.
 
 ## Passer commande sur BIM Exchange
 

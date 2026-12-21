@@ -71,7 +71,7 @@ Monero transaction fees are low, usually a few cents. Cake Wallet lets you raise
 
 Cake Wallet lets you buy Monero without leaving the app. Tap **Buy**, choose one of the providers offered and the amount you want, then make the requested bank transfer. Your Monero address is filled in automatically: the XMR arrive straight in your wallet.
 
-These providers usually charge between 1 and 3% in fees, and they may require identity verification ([[KYC]]) depending on the amount. If you would rather avoid it, the tutorial [Buy Monero without KYC](<%= tutorial_path("monero-nokyc") %>) presents another method.
+These providers usually charge between 1 and 3% in fees, and they may require identity verification ([[KYC]]) depending on the amount. If you would rather avoid it, the tutorial <%= article_link_to(Tutorial, "monero-nokyc") %> presents another method.
 
 ## Spend your Monero
 

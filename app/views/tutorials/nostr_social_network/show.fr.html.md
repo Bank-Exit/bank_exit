@@ -78,7 +78,7 @@ Votre note est aussitôt diffusée sur les relais auxquels Snort est connecté, 
 
 ## Aller plus loin
 
-Pour comprendre en détail le fonctionnement des clés, des relais et des événements, lisez l'article [Découvrir Nostr](<%= blog_path("nostr-protocol") %>). Vous pourrez ensuite essayer d'autres clients avec la même identité, comme Amethyst sur Android, Damus sur iPhone ou Primal sur le web et le mobile.
+Pour comprendre en détail le fonctionnement des clés, des relais et des événements, lisez l'article <%= article_link_to(Blog, "nostr-protocol") %>. Vous pourrez ensuite essayer d'autres clients avec la même identité, comme Amethyst sur Android, Damus sur iPhone ou Primal sur le web et le mobile.
 
 ## Liens utiles
 

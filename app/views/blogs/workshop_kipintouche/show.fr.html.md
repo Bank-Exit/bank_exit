@@ -63,7 +63,7 @@ Comme pour l'e-mail, où Thunderbird et Outlook lisent le même protocole, Nostr
 | iPhone     | Damus ou Primal                          | Primal = plus fluide, Damus = plus résilient                                      |
 | Android    | Amethyst ou Primal                       | Amethyst = plus lent mais résilient, Primal = fluide mais dépend du cache serveur |
 
-Primal offre l'expérience la plus fluide au quotidien, mais s'appuie sur un serveur de cache ; Amethyst est préférable si la résilience prime. Pour bien démarrer, lisez la [présentation du protocole Nostr](<%= blog_path("nostr-protocol") %>), puis suivez le tutoriel [Débuter sur Nostr avec Snort](<%= tutorial_path("nostr-social-network") %>).
+Primal offre l'expérience la plus fluide au quotidien, mais s'appuie sur un serveur de cache ; Amethyst est préférable si la résilience prime. Pour bien démarrer, lisez la [présentation du protocole Nostr](<%= blog_path("nostr-protocol") %>), puis suivez le tutoriel <%= article_link_to(Tutorial, "nostr-social-network") %>.
 
 Nostr permet aussi les _zaps_, des micropaiements en Bitcoin via le [[LN|réseau Lightning]] pour soutenir directement un auteur ou un média, sans carte bancaire. La communauté leur préfère Monero pour des raisons de confidentialité, et des clients acceptant les zaps en Monero sont en développement. Enfin, des passerelles relaient sur Nostr les publications de nombreux médias : même si Twitter venait à être bloqué, on pourrait continuer à suivre l'actualité.
 

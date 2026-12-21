@@ -128,7 +128,7 @@ Son avenir dépendra de sa capacité à devenir accessible au grand public sans 
 
 ## Aller plus loin
 
-Pour passer à la pratique, le tutoriel [Débuter sur Nostr avec Snort](<%= tutorial_path("nostr-social-network") %>) vous accompagne pas à pas : créer votre identité, sauvegarder votre clé privée, choisir vos premiers relais et publier un premier message. Vous pourrez ensuite essayer les autres applications et découvrir un écosystème qui évolue vite.
+Pour passer à la pratique, le tutoriel <%= article_link_to(Tutorial, "nostr-social-network") %> vous accompagne pas à pas : créer votre identité, sauvegarder votre clé privée, choisir vos premiers relais et publier un premier message. Vous pourrez ensuite essayer les autres applications et découvrir un écosystème qui évolue vite.
 
 ## Liens utiles
 

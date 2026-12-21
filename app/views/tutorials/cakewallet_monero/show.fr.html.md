@@ -71,7 +71,7 @@ Les frais de transaction de Monero sont faibles, généralement de l'ordre de qu
 
 Cake Wallet permet d'acheter du Monero sans quitter l'application. Touchez **Acheter**, choisissez l'un des prestataires proposés et le montant souhaité, puis effectuez le virement bancaire demandé. Votre adresse Monero est renseignée automatiquement : les XMR arrivent directement dans votre portefeuille.
 
-Ces prestataires prélèvent en général entre 1 et 3 % de frais, et ils peuvent exiger une vérification d'identité ([[KYC]]) selon le montant. Si vous préférez éviter cette vérification, le tutoriel [Acheter du Monero sans KYC](<%= tutorial_path("monero-nokyc") %>) présente une autre méthode.
+Ces prestataires prélèvent en général entre 1 et 3 % de frais, et ils peuvent exiger une vérification d'identité ([[KYC]]) selon le montant. Si vous préférez éviter cette vérification, le tutoriel <%= article_link_to(Tutorial, "monero-nokyc") %> présente une autre méthode.
 
 ## Dépenser vos Monero
 

@@ -22,7 +22,7 @@ La première cagnotte du collectif, destinée à soutenir des agriculteurs, en d
 
 ## Préparer votre portefeuille Monero
 
-Kuno a besoin de deux informations tirées de votre portefeuille : votre adresse principale, pour recevoir les dons, et votre clé de vue privée, pour les afficher. Si vous n'avez pas encore de portefeuille, suivez d'abord le tutoriel [Installer et utiliser Cake Wallet avec Monero](<%= tutorial_path("cakewallet-monero") %>). Idéalement, créez un portefeuille dédié à la cagnotte, distinct de celui que vous utilisez au quotidien.
+Kuno a besoin de deux informations tirées de votre portefeuille : votre adresse principale, pour recevoir les dons, et votre clé de vue privée, pour les afficher. Si vous n'avez pas encore de portefeuille, suivez d'abord le tutoriel <%= article_link_to(Tutorial, "cakewallet-monero") %>. Idéalement, créez un portefeuille dédié à la cagnotte, distinct de celui que vous utilisez au quotidien.
 
 ### Récupérer votre adresse principale
 

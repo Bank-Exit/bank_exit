@@ -22,7 +22,7 @@ The collective's first fundraiser, set up to support farmers, is a good example.
 
 ## Prepare your Monero wallet
 
-Kuno needs two pieces of information from your wallet: your primary address, to receive the donations, and your private view key, to display them. If you do not have a wallet yet, first follow the tutorial [Install and use Cake Wallet with Monero](<%= tutorial_path("cakewallet-monero") %>). Ideally, create a wallet dedicated to the fundraiser, separate from the one you use every day.
+Kuno needs two pieces of information from your wallet: your primary address, to receive the donations, and your private view key, to display them. If you do not have a wallet yet, first follow the tutorial <%= article_link_to(Tutorial, "cakewallet-monero") %>. Ideally, create a wallet dedicated to the fundraiser, separate from the one you use every day.
 
 ### Get your primary address
 

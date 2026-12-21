@@ -78,7 +78,7 @@ Your note is immediately broadcast to the relays Snort is connected to, and visi
 
 ## Going further
 
-To understand in detail how keys, relays and events work, read the article [Discover Nostr](<%= blog_path("nostr-protocol") %>). You can then try other clients with the same identity, such as Amethyst on Android, Damus on iPhone or Primal on the web and mobile.
+To understand in detail how keys, relays and events work, read the article <%= article_link_to(Blog, "nostr-protocol") %>. You can then try other clients with the same identity, such as Amethyst on Android, Damus on iPhone or Primal on the web and mobile.
 
 ## Useful links
 

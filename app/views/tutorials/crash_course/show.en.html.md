@@ -47,7 +47,7 @@ Monero was designed for privacy: the sender, the recipient and the amount of eac
 
 ## Create your wallets
 
-The training uses two apps. For Bitcoin, [Relai](https://relai.app): you install it, create a wallet, choose a PIN code different from your phone's, then back up the recovery words. For Monero, [Cake Wallet](https://cakewallet.com) follows the same steps, with a 25-word [[Seed|recovery phrase]]; the tutorial [Install and use Cake Wallet with Monero](<%= tutorial_path("cakewallet-monero") %>) details them.
+The training uses two apps. For Bitcoin, [Relai](https://relai.app): you install it, create a wallet, choose a PIN code different from your phone's, then back up the recovery words. For Monero, [Cake Wallet](https://cakewallet.com) follows the same steps, with a 25-word [[Seed|recovery phrase]]; the tutorial <%= article_link_to(Tutorial, "cakewallet-monero") %> details them.
 
 These recovery words give access to the funds: they must never be shared or sent by email, and are kept offline, on paper or on an engraved metal plate.
 

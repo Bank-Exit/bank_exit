@@ -47,7 +47,7 @@ Monero a été conçu pour la confidentialité : l'expéditeur, le destinataire 
 
 ## Créer vos portefeuilles
 
-La formation utilise deux applications. Pour Bitcoin, [Relai](https://relai.app) : on l'installe, on crée un portefeuille, on choisit un code PIN différent de celui du téléphone, puis on sauvegarde les mots de récupération. Pour Monero, [Cake Wallet](https://cakewallet.com) suit les mêmes étapes, avec une [[Seed|phrase de récupération]] de 25 mots ; le tutoriel [Installer et utiliser Cake Wallet avec Monero](<%= tutorial_path("cakewallet-monero") %>) les détaille.
+La formation utilise deux applications. Pour Bitcoin, [Relai](https://relai.app) : on l'installe, on crée un portefeuille, on choisit un code PIN différent de celui du téléphone, puis on sauvegarde les mots de récupération. Pour Monero, [Cake Wallet](https://cakewallet.com) suit les mêmes étapes, avec une [[Seed|phrase de récupération]] de 25 mots ; le tutoriel <%= article_link_to(Tutorial, "cakewallet-monero") %> les détaille.
 
 Ces mots de récupération donnent accès aux fonds : ils ne doivent jamais être partagés ni envoyés par e-mail, et se conservent hors ligne, sur papier ou sur une plaque de métal gravée.
 
