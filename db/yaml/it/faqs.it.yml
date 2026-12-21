@@ -77,3 +77,17 @@
     - map
     - directory
   identifier: map_vs_directory
+
+- question: Come funziona la geolocalizzazione sulla mappa, sull'itinerario e nella directory?
+  content:
+    - answer: La tua posizione è sempre fornita dal tuo browser, che prima ti chiede il permesso. Se rifiuti, puoi inserire un indirizzo o scegliere una zona di consegna. Il tuo indirizzo IP non viene mai usato per localizzarti.
+    - answer:
+        - "<b>Mappa</b>: la tua posizione resta nel tuo browser. Serve a centrare la mappa e a elencare i commercianti vicini, senza essere inviata a Bank-Exit."
+        - "<b>Itinerario</b>: la tua posizione viene inviata a Bank-Exit all’avvio della ricerca. Per calcolare il percorso, viene trasmessa al servizio web esterno OSRM. Con un’app esterna (OsmAnd, Mappy, Google Maps), è quest’app a riceverla, nell’indirizzo della sua pagina, che resta poi nella cronologia del tuo browser."
+        - "<b>Directory</b>: la tua posizione, arrotondata a un centinaio di metri, viene inviata a Bank-Exit. Il servizio web esterno Nominatim ne deduce la tua città, il tuo dipartimento, la tua regione e il tuo paese. La sua risposta viene memorizzata in cache criptata per 10 minuti."
+    - answer: Bank-Exit non conserva la tua posizione. Non compare né nell’indirizzo delle pagine del sito, né nella cronologia del tuo browser per queste pagine, né nei log del server.
+  categories:
+    - map
+    - directory
+    - merchant
+  identifier: geolocation

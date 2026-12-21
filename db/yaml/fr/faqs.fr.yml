@@ -88,6 +88,20 @@
     - directory
   identifier: map_vs_directory
 
+- question: Comment fonctionne la géolocalisation sur la carte, l'itinéraire et l'annuaire ?
+  content:
+    - answer: Votre position est toujours donnée par votre navigateur, qui vous demande d'abord l'autorisation. Si vous la refusez, vous pouvez saisir une adresse ou choisir une zone de livraison. Votre adresse IP n'est jamais utilisée pour vous localiser.
+    - answer:
+        - "<b>Carte</b> : votre position reste dans votre navigateur. Elle sert à centrer la carte et à lister les commerçants proches, sans être envoyée à Sortie de Banque."
+        - "<b>Itinéraire</b> : votre position est envoyée à Sortie de Banque au lancement de la recherche. Pour calculer le trajet, elle est transmise au webservice externe OSRM. Avec une application externe (OsmAnd, Mappy, Google Maps), c'est cette application qui la reçoit, dans l'adresse de sa page : elle reste alors dans l'historique de votre navigateur."
+        - "<b>Annuaire</b> : votre position, arrondie à une centaine de mètres, est envoyée à Sortie de Banque. Le webservice externe Nominatim en déduit votre ville, votre département, votre région et votre pays. Sa réponse est stockée en cache chiffré pendant 10 minutes."
+    - answer: Votre position n'est pas conservée par Sortie de Banque. Elle n'apparaît ni dans l'adresse des pages du site, ni dans l'historique de votre navigateur pour ces pages, ni dans les journaux du serveur.
+  categories:
+    - map
+    - directory
+    - merchant
+  identifier: geolocation
+
 - question: Comment envoyer un message et un pourboire en utilisant Monero ?
   content:
     - answer: Avec <a href="https://xmrchat.com/fr" target="_blank">XMRChat</a>, les spectateurs peuvent envoyer un message et un pourboire en Monero de façon anonyme, sans créer de compte ni fournir d’infos personnelles. Les streamers reçoivent 100% des pourboires, sans frais ni intermédiaires. Le tout est privé, résistant à la censure, et open source.

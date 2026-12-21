@@ -88,6 +88,20 @@
     - directory
   identifier: map_vs_directory
 
+- question: How does geolocation work on the map, the itinerary and the directory?
+  content:
+    - answer: Your position is always given by your browser, which first asks for your permission. If you refuse, you can enter an address or choose a delivery area. Your IP address is never used to locate you.
+    - answer:
+        - "<b>Map</b>: your position stays in your browser. It centers the map and lists the nearby merchants, without being sent to Bank-Exit."
+        - "<b>Itinerary</b>: your position is sent to Bank-Exit when you start the search. To compute the route, it is passed to the external webservice OSRM. With an external app (OsmAnd, Mappy, Google Maps), that app receives it in the address of its page, which then stays in the history of your browser."
+        - "<b>Directory</b>: your position, rounded to about a hundred meters, is sent to Bank-Exit. The external webservice Nominatim deduces your city, department, region and country from it. Its response is stored in an encrypted cache for 10 minutes."
+    - answer: Your position is not kept by Bank-Exit. It appears neither in the address of the pages of the site, nor in the history of your browser for these pages, nor in the server logs.
+  categories:
+    - map
+    - directory
+    - merchant
+  identifier: geolocation
+
 - question: How do I send a message and a tip using Monero?
   content:
     - answer: With <a href="https://xmrchat.com" target="_blank">XMRChat</a>, viewers can send a message and a Monero tip anonymously, without creating an account or providing personal information. Streamers receive 100% of the tips, with no fees or intermediaries. It’s private, censorship-resistant, and open source.

@@ -78,3 +78,17 @@
     - map
     - directory
   identifier: map_vs_directory
+
+- question: Wie funktioniert die Standortbestimmung auf der Karte, bei der Route und im Verzeichnis?
+  content:
+    - answer: Dein Standort wird immer von deinem Browser ermittelt, der dich zuerst um Erlaubnis bittet. Lehnst du ab, kannst du eine Adresse eingeben oder ein Liefergebiet wählen. Deine IP-Adresse wird nie verwendet, um dich zu lokalisieren.
+    - answer:
+        - "<b>Karte</b>: Dein Standort bleibt in deinem Browser. Er dient dazu, die Karte zu zentrieren und die Händler in der Nähe aufzulisten, ohne an Bank-Exit gesendet zu werden."
+        - "<b>Route</b>: Dein Standort wird beim Start der Suche an Bank-Exit gesendet. Um die Route zu berechnen, wird er an den externen Dienst OSRM übermittelt. Mit einer externen App (OsmAnd, Mappy, Google Maps) erhält diese App ihn in der Adresse ihrer Seite, die dann im Verlauf deines Browsers bleibt."
+        - "<b>Verzeichnis</b>: Dein Standort, auf etwa hundert Meter gerundet, wird an Bank-Exit gesendet. Der externe Dienst Nominatim leitet daraus deine Stadt, dein Département, deine Region und dein Land ab. Seine Antwort wird 10 Minuten lang verschlüsselt zwischengespeichert."
+    - answer: Bank-Exit speichert deinen Standort nicht. Er erscheint weder in der Adresse der Seiten der Website noch im Verlauf deines Browsers für diese Seiten noch in den Serverprotokollen.
+  categories:
+    - map
+    - directory
+    - merchant
+  identifier: geolocation
