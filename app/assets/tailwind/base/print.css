@@ -4,7 +4,7 @@
     }
 
     a[target="_blank"]::after {
-        display: none !important;
-        content: none !important;
+        display: none;
+        content: none;
     }
 }
