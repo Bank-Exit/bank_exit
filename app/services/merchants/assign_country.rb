@@ -22,53 +22,38 @@ module Merchants
 
     def call
       merchants.find_in_batches(batch_size: 300) do |group|
-        @updated_merchants = []
+        data = group.filter_map { country_attributes(it) }
+        next if data.empty?
 
-        group.each do |merchant|
-          latitude = merchant.latitude
-          longitude = merchant.longitude
+        Merchant.upsert_all(data, unique_by: :id)
 
-          next unless latitude && longitude
-
-          results = Geocoder.search([latitude, longitude])
-
-          result = results.first
-          country = result&.country
-          country_code = result&.country_code&.upcase
-
-          next unless country_code
-
-          country_code = precise_country_code(result, country_code)
-
-          # Assign corresponding continent for the
-          # identified `country_code`.
-          continent_code = COUNTRY_TO_CONTINENT[country_code]
-
-          @updated_merchants << {
-            id: merchant.id,
-            osm_id: merchant.identifier,
-            name: merchant.name,
-            country: country_code,
-            country_full_name: country,
-            continent_code: continent_code
-          }
-
-          sleep lookup_delay
-        end
-
-        if @updated_merchants.present?
-          data = @updated_merchants.map { it.slice(:id, :country, :continent_code) }
-
-          Merchant.upsert_all(data, unique_by: :id)
-
-          payload_countries << data
-        end
+        payload_countries.concat(data)
       end
 
-      payload_countries.flatten
+      payload_countries
     end
 
     private
+
+    # @return [Hash, nil] id, country and continent of the merchant, nil when
+    #   its location or its country is unknown
+    def country_attributes(merchant)
+      return unless merchant.latitude && merchant.longitude
+
+      result = Geocoder.search([merchant.latitude, merchant.longitude]).first
+      country_code = result&.country_code&.upcase
+      return unless country_code
+
+      country_code = precise_country_code(result, country_code)
+
+      sleep lookup_delay
+
+      {
+        id: merchant.id,
+        country: country_code,
+        continent_code: COUNTRY_TO_CONTINENT[country_code]
+      }
+    end
 
     def merchants
       @merchants ||= @initial_scope || Merchant.where(country: nil)
