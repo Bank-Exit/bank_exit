@@ -72,13 +72,17 @@ export default class extends Controller {
     // Through Turbo, so that going back and forward restores the filters.
     Turbo.navigator.history.push(url);
 
-    // Inject filters GET params to the download merchants form. The button
-    // (`button_to`) is not rendered when no merchant is found.
-    const $downloadForm = document.getElementById("download_merchants")?.form;
-    if (!$downloadForm) return;
+    this.#updateDownloadForm(url.search);
+  }
 
-    const baseUrl = $downloadForm.action.split("?")[0];
-    $downloadForm.action = `${baseUrl}${url.search}`;
+  // The download of the merchants exports the filtered ones. Its button
+  // (`button_to`) is not rendered when no merchant is found.
+  #updateDownloadForm(search) {
+    const downloadForm = document.getElementById("download_merchants")?.form;
+    if (!downloadForm) return;
+
+    const baseUrl = downloadForm.action.split("?")[0];
+    downloadForm.action = `${baseUrl}${search}`;
   }
 
   // Synchronize select category option with quick
