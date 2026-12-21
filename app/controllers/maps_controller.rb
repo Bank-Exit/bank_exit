@@ -124,7 +124,7 @@ class MapsController < PublicController
 
     Rails.cache.fetch(
       "maps/statistics:locale=#{I18n.locale}:with_atms=#{include_atms}",
-      expires_in: CACHE_EXPIRES_IN,
+      expires_in: Merchant::CACHE_EXPIRES_IN,
       version: Merchant.cache_version
     ) do
       StatisticsPresenter.new(include_atms: include_atms).map_statistics
@@ -137,7 +137,7 @@ class MapsController < PublicController
   def merchants_gpx
     Rails.cache.fetch(
       "#{I18n.locale}:#{search_criteria.cache_key}:gpx",
-      expires_in: CACHE_EXPIRES_IN,
+      expires_in: Merchant::CACHE_EXPIRES_IN,
       version: Merchant.cache_version
     ) do
       # Waypoints order does not matter, skip the useless `ORDER BY`.

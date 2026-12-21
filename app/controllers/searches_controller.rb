@@ -45,7 +45,7 @@ class SearchesController < PublicController
   def filters
     suggestions = Rails.cache.fetch(
       "searches/filters:locale=#{I18n.locale}",
-      expires_in: Merchandable::CACHE_EXPIRES_IN,
+      expires_in: Merchant::CACHE_EXPIRES_IN,
       version: Merchant.cache_version
     ) do
       SearchFiltersPresenter.new.suggestions

@@ -23,7 +23,7 @@ module API
       def statistics_data
         Rails.cache.fetch(
           "api/v1/statistics:locale=#{I18n.locale}:with_atms=#{with_atms?}",
-          expires_in: Statisticable::CACHE_EXPIRES_IN,
+          expires_in: Merchant::CACHE_EXPIRES_IN,
           version: Merchant.cache_version
         ) do
           presenter = API::StatisticsPresenter.new(include_atms: with_atms?)

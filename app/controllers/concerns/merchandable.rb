@@ -1,8 +1,6 @@
 module Merchandable
   extend ActiveSupport::Concern
 
-  CACHE_EXPIRES_IN = 6.hours
-
   private
 
   # Controllers customize the criteria by overriding the readers below.
@@ -38,7 +36,7 @@ module Merchandable
   def merchant_ids
     @merchant_ids ||= Rails.cache.fetch(
       "#{search_criteria.cache_key}:ids",
-      expires_in: CACHE_EXPIRES_IN,
+      expires_in: Merchant::CACHE_EXPIRES_IN,
       version: Merchant.cache_version
     ) do
       filtered_merchants.ids
@@ -48,7 +46,7 @@ module Merchandable
   def merchants_markers
     @merchants_markers ||= Rails.cache.fetch(
       "#{I18n.locale}:#{search_criteria.cache_key}:json",
-      expires_in: CACHE_EXPIRES_IN,
+      expires_in: Merchant::CACHE_EXPIRES_IN,
       version: Merchant.cache_version
     ) do
       # Markers order does not matter, skip the useless `ORDER BY`.

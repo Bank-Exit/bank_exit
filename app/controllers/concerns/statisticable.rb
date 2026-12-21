@@ -1,8 +1,6 @@
 module Statisticable
   extend ActiveSupport::Concern
 
-  CACHE_EXPIRES_IN = 6.hours
-
   private
 
   def set_statistics
@@ -11,7 +9,7 @@ module Statisticable
 
     @merchants_statistics = Rails.cache.fetch(
       "concerns/statistics:merchants:#{cache_key_suffix}",
-      expires_in: CACHE_EXPIRES_IN,
+      expires_in: Merchant::CACHE_EXPIRES_IN,
       version: cache_version
     ) do
       @statistics_presenter.merchants_statistics
@@ -19,7 +17,7 @@ module Statisticable
 
     @countries_statistics = Rails.cache.fetch(
       "concerns/statistics:countries:#{cache_key_suffix}",
-      expires_in: CACHE_EXPIRES_IN,
+      expires_in: Merchant::CACHE_EXPIRES_IN,
       version: cache_version
     ) do
       @statistics_presenter.countries_statistics
@@ -27,7 +25,7 @@ module Statisticable
 
     @categories_statistics = Rails.cache.fetch(
       "concerns/statistics:categories:#{cache_key_suffix}",
-      expires_in: CACHE_EXPIRES_IN,
+      expires_in: Merchant::CACHE_EXPIRES_IN,
       version: cache_version
     ) do
       @statistics_presenter.categories_statistics
@@ -35,7 +33,7 @@ module Statisticable
 
     @coins_statistics = Rails.cache.fetch(
       "concerns/statistics:grouped_coins:#{cache_key_suffix}",
-      expires_in: CACHE_EXPIRES_IN,
+      expires_in: Merchant::CACHE_EXPIRES_IN,
       version: cache_version
     ) do
       @statistics_presenter.coins_statistics
@@ -43,7 +41,7 @@ module Statisticable
 
     @directories_statistics = Rails.cache.fetch(
       "concerns/statistics:directories:#{cache_key_suffix}",
-      expires_in: CACHE_EXPIRES_IN,
+      expires_in: Merchant::CACHE_EXPIRES_IN,
       version: cache_version
     ) do
       @statistics_presenter.directories_statistics

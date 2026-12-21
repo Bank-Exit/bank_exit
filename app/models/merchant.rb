@@ -77,6 +77,10 @@ class Merchant < ApplicationRecord
 
   CACHE_VERSION_KEY = 'merchants/cache_version'.freeze
 
+  # Duration of the caches built from the merchants, which also expire with
+  # their {.cache_version}.
+  CACHE_EXPIRES_IN = 6.hours
+
   # Version of every cache built from the merchants (filters, map markers,
   # countries, statistics). Pass it as the `version:` of these caches.
   #
@@ -95,7 +99,7 @@ class Merchant < ApplicationRecord
   #
   # @return [Array<String>]
   def self.available_countries
-    Rails.cache.fetch('MERCHANTS_FILTER:countries', expires_in: 6.hours, version: cache_version) do
+    Rails.cache.fetch('MERCHANTS_FILTER:countries', expires_in: CACHE_EXPIRES_IN, version: cache_version) do
       available.where.not(country: [nil, '']).distinct.order(:country).pluck(:country)
     end
   end
@@ -104,7 +108,7 @@ class Merchant < ApplicationRecord
   #
   # @return [Hash{String => Integer}]
   def self.count_by_country
-    Rails.cache.fetch('MERCHANTS:count_by_country', expires_in: 6.hours, version: cache_version) do
+    Rails.cache.fetch('MERCHANTS:count_by_country', expires_in: CACHE_EXPIRES_IN, version: cache_version) do
       counts = available.where.not(country: [nil, '']).group(:country).count
 
       counts.select { |country, _count| ISO3166::Country[country] }
