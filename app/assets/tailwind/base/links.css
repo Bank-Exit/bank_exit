@@ -40,9 +40,5 @@
             mask-position: center;
             mask-size: 80% 80%;
         }
-
-        &:hover:after {
-            background-color: currentColor;
-        }
     }
 }

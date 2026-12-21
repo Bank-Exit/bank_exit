@@ -19,12 +19,6 @@
     color: var(--color-secondary);
 }
 
-.json-brace,
-.json-bracket {
-    color: var(--color-base-content);
-    opacity: 0.7;
-}
-
 .json-punct {
     color: var(--color-base-content);
     opacity: 0.5;

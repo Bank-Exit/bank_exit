@@ -98,8 +98,7 @@ label.pretty-checkbox {
     white-space: normal;
 }
 
-.with-error,
-span.error {
+.with-error {
     color: var(--color-error);
     font-size: 0.75rem;
 }

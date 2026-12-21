@@ -53,7 +53,7 @@
     }
 
     .kyc-badge-success {
-        @apply bg-success text-success-content font-bold;
+        @apply bg-success text-success-content;
     }
 
     /* Its label ("Non specificato", ...) is longer than "KYC". */

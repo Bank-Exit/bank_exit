@@ -43,8 +43,6 @@
 @import "./components/shortcuts.css";
 
 @theme {
-    --breakpoint-xs: 35rem;
-
     /* Tailwind default stack, with the country flags first (see `base/fonts.css`). */
     --font-sans:
         "Twemoji Country Flags", ui-sans-serif, system-ui, sans-serif,
