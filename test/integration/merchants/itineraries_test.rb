@@ -79,6 +79,12 @@ module Merchants
         assert_response :redirect
         assert_match(/\A#{Regexp.escape(url)}/, response.location)
       end
+
+      test "should filter the itinerary of #{app} out of the logs" do
+        post_navigation_app(my_address: 'Paris', app: app)
+
+        assert_equal '[FILTERED]', response.filtered_location
+      end
     end
 
     test 'should not redirect to a navigation app without a start' do

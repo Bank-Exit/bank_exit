@@ -179,6 +179,13 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
     assert_select 'turbo-stream[target="geocoder_details"]', count: 0
   end
 
+  test 'should filter the position out of the logs' do
+    filter = ActiveSupport::ParameterFilter.new(Rails.application.config.filter_parameters)
+    position = { 'latitude' => '48.857', 'longitude' => '2.352' }
+
+    assert_equal({ 'latitude' => '[FILTERED]', 'longitude' => '[FILTERED]' }, filter.filter(position))
+  end
+
   test 'should not let Turbo cache the directories changed by the filters and the pagination' do
     FactoryBot.create_list(:directory, Pagy::OPTIONS[:limit])
 

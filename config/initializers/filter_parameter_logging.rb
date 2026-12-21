@@ -5,4 +5,9 @@
 # See the ActiveSupport::ParameterFilter documentation for supported notations and behaviors.
 Rails.application.config.filter_parameters += %i[
   passw email secret token _key crypt salt certificate otp ssn cvv cvc my_address remote_ip
+  latitude longitude
 ]
+
+# The itineraries of the navigation apps (see `NavigationApp`) hold the start
+# position in their URL, under other names than the parameters filtered above.
+Rails.application.config.filter_redirect += %w[google.com/maps osmand.net mappy.com]
