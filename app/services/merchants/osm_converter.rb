@@ -50,30 +50,27 @@ module Merchants
     def set_main_properties_keys
       @data << ['name', name]
       @data << ['category', category]
-      @data << ['description', description&.squish] if description
+      @data << ['description', description&.squish]
     end
 
     def set_address_and_location_keys
-      @data << ['addr:street', street] if street
-      @data << ['addr:postcode', postcode] if postcode
-      @data << ['addr:city', city] if city
-
-      return unless country
-
+      @data << ['addr:street', street]
+      @data << ['addr:postcode', postcode]
+      @data << ['addr:city', city]
       @data << ['addr:country', country]
     end
 
     def set_main_contact_keys
-      @data << ['email', email] if email
-      @data << ['phone', phone] if phone
-      @data << ['website', website] if website
+      @data << ['email', email]
+      @data << ['phone', phone]
+      @data << ['website', website]
     end
 
     def set_social_contact_keys
       SOCIAL_NETWORKS.each do |social|
-        next unless merchant_proposal.public_send("contact_#{social}")
+        value = merchant_proposal.public_send("contact_#{social}")
 
-        @data << ["contact:#{social}", send("contact_#{social}_url")]
+        @data << ["contact:#{social}", SocialUrlPrefixer.call(social, value)]
       end
     end
 
@@ -96,25 +93,18 @@ module Merchants
     def set_other_keys
       if delivery
         @data << %w[delivery yes]
-        @data << ['delivery:zone', delivery_zone] if delivery_zone
+        @data << ['delivery:zone', delivery_zone]
       end
 
-      @data << ['opening_hours', opening_hours] if opening_hours
-      @data << ['survey:date', last_survey_on] if last_survey_on
+      @data << ['opening_hours', opening_hours]
+      @data << ['survey:date', last_survey_on]
     end
 
+    # Blank values are left out.
     def transform_to_key_equal_value
-      @data.map do |key, value|
-        next if value.blank?
+      lines = @data.filter_map { |key, value| "#{key}=#{value}" if value.present? }
 
-        "#{key}=#{value}"
-      end.compact_blank.join("\n").chomp
-    end
-
-    SOCIAL_NETWORKS.each do |social|
-      define_method "contact_#{social}_url" do
-        SocialUrlPrefixer.call(social, merchant_proposal.public_send("contact_#{social}"))
-      end
+      lines.join("\n")
     end
 
     def category
