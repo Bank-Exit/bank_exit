@@ -1,0 +1,9 @@
+<%# locals: (size: "size-5", animated: true) %>
+
+<% heart = lucide_icon "heart",
+                       class: class_names(
+                         "inline-flex mx-0.5 stroke-red-600 fill-red-600",
+                         size,
+                         "hover:scale-150 motion-safe:transition-transform": animated
+                       ) %>
+<%= t("application.footer.developed_by_html", heart: heart) %>

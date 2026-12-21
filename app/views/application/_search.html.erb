@@ -211,7 +211,7 @@
           rounded-b-box
         "
       >
-        <% heart = lucide_icon('heart', class: 'h-4 w-4 stroke-red-600 fill-red-600 inline-flex mx-0.5 hover:scale-150 motion-safe:transition-transform') %><%= t('application.footer.developed_by_html', heart: heart) %>
+        <%= render 'application/developed_by', size: 'size-4' %>
       </p>
     </footer>
   </div>

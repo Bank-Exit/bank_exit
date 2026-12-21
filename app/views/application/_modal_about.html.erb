@@ -46,8 +46,7 @@
   <div class="divider"></div>
 
   <p class="text-center text-xs">
-    <% heart = lucide_icon('heart', class: 'h-5 w-5 stroke-red-600 fill-red-600 inline-flex mx-0.5') %>
-    <%= t('application.footer.developed_by_html', heart: heart) %>
+    <%= render 'application/developed_by', animated: false %>
   </p>
 
   <%= render 'ribbon' if FeatureFlag.enabled?(:ribbon) %>

@@ -156,8 +156,7 @@
 
         <br>
 
-        <% heart = lucide_icon('heart', class: 'h-5 w-5 stroke-red-600 fill-red-600 inline-flex mx-0.5 hover:scale-150 motion-safe:transition-transform') %>
-        <%= t('.developed_by_html', heart: heart) %>
+        <%= render 'application/developed_by' %>
 
         <% unless authenticated? %>
           <%= link_to '.', new_session_path %>
