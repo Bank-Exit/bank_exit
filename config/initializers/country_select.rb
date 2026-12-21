@@ -1,3 +1,11 @@
+# NOTE: without explicit locales, "countries" memoizes `I18n.available_locales`
+# on its first use, here, before Rails sets it: it then only contains the
+# locales of the gems already loaded (Faker's in development, English only in
+# production) and the countries names stay in English.
+ISO3166.configure do |config|
+  config.locales = Rails.application.config.i18n.available_locales
+end
+
 # NOTE: Kosovo does not have an ISO 3166-1 alpha-2 code yet and as such
 # is not included in the "countries" gem.
 ISO3166::Data.register(
