@@ -81,6 +81,9 @@ class Merchant < ApplicationRecord
   # their {.cache_version}.
   CACHE_EXPIRES_IN = 6.hours
 
+  # Merchants listed by page on the map and in the search results.
+  PER_PAGE = 32
+
   # Version of every cache built from the merchants (filters, map markers,
   # countries, statistics). Pass it as the `version:` of these caches.
   #

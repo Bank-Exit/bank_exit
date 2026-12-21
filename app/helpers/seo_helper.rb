@@ -1,6 +1,9 @@
 module SEOHelper
   ORGANIZATION_NAME = 'Collectif Sortie de Banque'.freeze
 
+  # Search engines cut the longer descriptions in their results.
+  META_DESCRIPTION_LENGTH = 150
+
   def seo_meta_tags(pagy)
     page = indexed_page(pagy)
     canonical = canonical_url(page)
@@ -456,14 +459,14 @@ module SEOHelper
   def description_for_page
     desc = t('description', scope: seo_scope, default: '')
 
-    return desc.truncate(150) unless desc.empty?
+    return desc.truncate(META_DESCRIPTION_LENGTH) unless desc.empty?
 
     desc_html = t('description_html', scope: seo_scope, default: '')
 
     if desc_html.present?
-      strip_tags(desc_html).truncate(150)
+      strip_tags(desc_html).truncate(META_DESCRIPTION_LENGTH)
     else
-      default_description.truncate(150)
+      default_description.truncate(META_DESCRIPTION_LENGTH)
     end
   end
 

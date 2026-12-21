@@ -8,6 +8,22 @@ module Merchants
       'Sint Maarten' => 'SX'
     }.freeze
 
+    # Overseas territories that Geocoder returns as a state of France or of
+    # the United States.
+    COUNTRY_CODES_BY_STATE = {
+      'French Polynesia' => 'PF',
+      'Guadeloupe' => 'GP',
+      'Martinique' => 'MQ',
+      'Reunion' => 'RE',
+      'Mayotte' => 'YT',
+      'Guam' => 'GU',
+      'Puerto Rico' => 'PR'
+    }.freeze
+
+    # Merchants saved together: an interrupted step keeps the countries of
+    # the previous batches.
+    BATCH_SIZE = 300
+
     # Delay in seconds between two Geocoder lookups, to prevent
     # `429 Too Many Requests`. The tests, whose lookups are stubbed,
     # remove it.
@@ -21,7 +37,7 @@ module Merchants
     end
 
     def call
-      merchants.find_in_batches(batch_size: 300) do |group|
+      merchants.find_in_batches(batch_size: BATCH_SIZE) do |group|
         data = group.filter_map { country_attributes(it) }
         next if data.empty?
 
@@ -64,27 +80,12 @@ module Merchants
     # @return [String] the code of the territory when the geocoder returns
     #   its parent country
     def precise_country_code(result, country_code)
-      # Use accurate French DOM/TOM country code
-      # instead of the main country
-      country_code = handle_country_state(result.state) || country_code
-
+      country_code = COUNTRY_CODES_BY_STATE.fetch(result.state, country_code)
       country_code = COUNTRY_CODES_BY_NAME.fetch(result.country, country_code)
       # Bonaire, Sint Eustatius and Saba
       country_code = 'BQ' if result.data.dig('address', 'ISO3166-2-lvl8')&.starts_with?('BQ-')
 
       country_code
-    end
-
-    def handle_country_state(state)
-      {
-        'French Polynesia' => 'PF',
-        'Guadeloupe' => 'GP',
-        'Martinique' => 'MQ',
-        'Reunion' => 'RE',
-        'Mayotte' => 'YT',
-        'Guam' => 'GU',
-        'Puerto Rico' => 'PR'
-      }[state]
     end
   end
 end

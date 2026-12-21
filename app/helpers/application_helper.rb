@@ -49,12 +49,17 @@ module ApplicationHelper
     locale.to_sym == :fr ? 'fr' : 'en'
   end
 
-  # English has no flag of its own: the British one is used.
   def emoji_by_locale(locale)
-    locale = locale.to_s.upcase
-    country = { 'EN' => 'GB' }.fetch(locale, locale)
+    ISO3166::Country[country_by_locale(locale)]&.emoji_flag
+  end
 
-    ISO3166::Country[country]&.emoji_flag
+  # English has no country of its own: the United Kingdom is used.
+  #
+  # @return [String] e.g. "FR" for `:fr`, "GB" for `:en`
+  def country_by_locale(locale)
+    country = locale.to_s.upcase
+
+    country == 'EN' ? 'GB' : country
   end
 
   def display_url(value)

@@ -5,6 +5,8 @@ class StatisticsPresenter < ApplicationPresenter
   AFRICA_COUNTRIES = %w[ZA KE ZM RE].freeze
   BITCOIN_COINS = %w[bitcoin lightning lightning_contactless].freeze
   MAIN_COUNTRIES_LIMIT = 12
+  MAIN_CATEGORIES = %w[bar cafe restaurant grocery farm].freeze
+  PODIUM_SIZE = 3
 
   attr_reader :today, :yesterday, :include_atms
 
@@ -183,7 +185,7 @@ class StatisticsPresenter < ApplicationPresenter
 
   def merchants_main_categories
     base_merchants
-      .where(category: %w[bar cafe restaurant grocery farm])
+      .where(category: MAIN_CATEGORIES)
       .group(:category).count
       .map do |k, v|
         [I18n.t(k, scope: :categories), v, k]
@@ -194,7 +196,7 @@ class StatisticsPresenter < ApplicationPresenter
     base_merchants
       .group(:category)
       .order(count_all: :desc)
-      .limit(3)
+      .limit(PODIUM_SIZE)
       .count
       .map do |k, v|
         [k, I18n.t(k, scope: :categories), v]
@@ -224,7 +226,7 @@ class StatisticsPresenter < ApplicationPresenter
   def merchants_world_coins
     other_coins = merchants_coins.reject { |_, _, coin| BITCOIN_COINS.include?(coin) }
 
-    [['Bitcoin & LN', merchants_bitcoin_world, 'bitcoin'], *other_coins]
+    [bitcoin_and_lightning_entry(merchants_bitcoin_world), *other_coins]
   end
 
   def merchants_bitcoin_coins
@@ -244,7 +246,13 @@ class StatisticsPresenter < ApplicationPresenter
       [Merchant.human_attribute_name(k), v, k]
     end
 
-    [['Bitcoin & LN', merchants.bitcoin.count, 'bitcoin'], *other_coins]
+    [bitcoin_and_lightning_entry(merchants.bitcoin.count), *other_coins]
+  end
+
+  # @param count [Integer] merchants accepting Bitcoin onchain or with Lightning
+  # @return [Array] entry of the coins charts, as one coin
+  def bitcoin_and_lightning_entry(count)
+    ['Bitcoin & LN', count, 'bitcoin']
   end
 
   def directories_enabled

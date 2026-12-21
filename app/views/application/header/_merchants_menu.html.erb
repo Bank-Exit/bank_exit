@@ -61,11 +61,11 @@ active_directories = controller_name == "directories" %>
 
       <ul class="flex flex-wrap gap-2">
         <% I18n.available_locales.each do |locale| %>
-          <% country = locale == :en ? :gb : locale %>
+          <% country = country_by_locale(locale) %>
 
           <li>
             <%= link_to formatted_country(country),
-                  maps_path(country: country.upcase),
+                  maps_path(country: country),
                   class: "btn btn-sm rounded-full bg-base-200" %>
           </li>
         <% end %>

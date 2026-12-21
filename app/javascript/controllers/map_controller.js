@@ -145,7 +145,7 @@ export default class MapController extends MapBaseController {
         popup: (data) => this.#locatePopupContent(data),
       },
       // Shows the merchants near the visitor, instead of the accuracy circle.
-      getLocationBounds: ({ latlng }) => latlng.toBounds(NEARBY_DISTANCE * 2),
+      getLocationBounds: ({ latlng }) => this.#nearbyBounds(latlng),
       locateOptions: { timeout: LOCATE_TIMEOUT },
       // The compass would ask iOS visitors for another permission.
       showCompass: false,
@@ -210,11 +210,17 @@ export default class MapController extends MapBaseController {
     if (!centered || view === "merchants") control.stopFollowing();
   }
 
+  // Square around the area of the merchants shown as near the visitor:
+  // `toBounds` takes the length of its side.
+  #nearbyBounds(latlng) {
+    return latlng.toBounds(NEARBY_DISTANCE * 2);
+  }
+
   // Area of the merchants shown as near the visitor, with its radius on its
   // northern edge. Styled by the theme, see `.map-nearby-circle`.
   #drawNearbyCircle(latlng) {
     const labelLatLng = new LatLng(
-      latlng.toBounds(NEARBY_DISTANCE * 2).getNorth(),
+      this.#nearbyBounds(latlng).getNorth(),
       latlng.lng,
     );
 
@@ -364,7 +370,7 @@ export default class MapController extends MapBaseController {
     if (!this.locateControl) return;
 
     if (this.visitorPosition) {
-      this.map.fitBounds(this.visitorPosition.toBounds(NEARBY_DISTANCE * 2));
+      this.map.fitBounds(this.#nearbyBounds(this.visitorPosition));
     } else {
       this.locateControl.start();
     }

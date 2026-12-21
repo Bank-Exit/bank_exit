@@ -1,4 +1,12 @@
 module CoinsHelper
+  # `Coin` identifier or `Merchant` column => `Merchant#coins` name sharing
+  # the same logo.
+  COIN_LOGO_ALIASES = {
+    'bitcoin-lightning-network' => 'lightning',
+    'bitcoin-lightning-network-contactless' => 'lightning_contactless',
+    'contact_less' => 'lightning_contactless'
+  }.freeze
+
   def name_with_ticker(coin)
     value = image_tag(icon_by_coin(coin.identifier),
                       title: coin.name,
@@ -11,14 +19,6 @@ module CoinsHelper
 
     value + tag.span(" (#{coin.ticker})", class: 'opacity-70')
   end
-
-  # `Coin` identifier or `Merchant` column => `Merchant#coins` name sharing
-  # the same logo.
-  COIN_LOGO_ALIASES = {
-    'bitcoin-lightning-network' => 'lightning',
-    'bitcoin-lightning-network-contactless' => 'lightning_contactless',
-    'contact_less' => 'lightning_contactless'
-  }.freeze
 
   def icon_by_coin(coin)
     "coins/logo-#{COIN_LOGO_ALIASES.fetch(coin.to_s, coin)}.svg"

@@ -27,6 +27,10 @@ const UNCLUSTERED_ZOOM = 12;
 // `UNCLUSTERED_ZOOM`: they share the same place and would otherwise stack.
 const SAME_PLACE_RADIUS = 1;
 
+// Size of the pin of a merchant, in pixels. Its tip is on the merchant.
+const PIN_WIDTH = 32;
+const PIN_HEIGHT = 43;
+
 // Largest width of the popup, in pixels.
 const POPUP_MAX_WIDTH = 320;
 
@@ -69,7 +73,7 @@ export default class MapBaseController extends Controller {
     // before the marker `click`: the marker could then never toggle its
     // popup. Clicks on the map close it instead, see `initMap`.
     this.popup = new Popup({
-      offset: [0, -43],
+      offset: [0, -PIN_HEIGHT],
       closeOnClick: false,
       autoPanPaddingBottomRight: POPUP_PADDING_BOTTOM_RIGHT,
     });
@@ -191,7 +195,7 @@ export default class MapBaseController extends Controller {
     return new DivIcon({
       html: `
         <div class="custom-pin" aria-label="${icon} icon">
-          <svg width="32" height="43" viewBox="0 0 32 43" xmlns="http://www.w3.org/2000/svg">
+          <svg width="${PIN_WIDTH}" height="${PIN_HEIGHT}" viewBox="0 0 ${PIN_WIDTH} ${PIN_HEIGHT}" xmlns="http://www.w3.org/2000/svg">
             <path d="M16 0C7.16 0 0 7.16 0 16c0 9.9 16 27 16 27s16-17.1 16-27c0-8.84-7.16-16-16-16z" fill="currentColor"/>
             <svg x="6" y="6" width="20" height="20" class="merchant-icon">
               <use href="/map/spritesheet.svg#${icon}"/>
@@ -200,9 +204,9 @@ export default class MapBaseController extends Controller {
         </div>
       `,
       className: `custom-pin-icon ${extraClass}`,
-      iconSize: [32, 43],
-      iconAnchor: [16, 43],
-      popupAnchor: [0, -43],
+      iconSize: [PIN_WIDTH, PIN_HEIGHT],
+      iconAnchor: [PIN_WIDTH / 2, PIN_HEIGHT],
+      popupAnchor: [0, -PIN_HEIGHT],
     });
   }
 

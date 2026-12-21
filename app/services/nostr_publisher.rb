@@ -7,6 +7,9 @@ class NostrPublisher < ApplicationService
     [%w[XG1 June], %w[june]]
   ].freeze
 
+  # Long-form content event, see NIP-23.
+  LONG_FORM_CONTENT_KIND = 30_023
+
   attr_reader :merchant_sync, :identifier
 
   def initialize(merchant_sync, identifier:, relays: [])
@@ -86,7 +89,7 @@ class NostrPublisher < ApplicationService
 
   def build_event(pubkey)
     Nostr::Event.new(
-      kind: 30_023, # Long-form Content
+      kind: LONG_FORM_CONTENT_KIND,
       pubkey: pubkey,
       tags: tags,
       content: content

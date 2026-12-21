@@ -58,7 +58,7 @@ class MapsController < PublicController
     session[:map_referer_url] = url_without_blank_params(request.url)
     session[:include_atms] = map_params[:include_atms] == '1' if request.format.turbo_stream?
 
-    @pagy, page_ids = pagy(:offset, merchant_ids, limit: 32)
+    @pagy, page_ids = pagy(:offset, merchant_ids, limit: Merchant::PER_PAGE)
 
     @merchants = MerchantDecorator.wrap(
       Merchant.in_order_of(:id, page_ids).with_attached_banner.with_attached_logo

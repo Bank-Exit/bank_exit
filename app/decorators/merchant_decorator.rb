@@ -23,8 +23,6 @@ class MerchantDecorator < ProfessionalDecorator
     gold?: 'gold'
   }.freeze
 
-  META_DESCRIPTION_LENGTH = 150
-
   # @param category [String, nil]
   # @return [String]
   def self.friendly_category(category)
@@ -141,7 +139,7 @@ class MerchantDecorator < ProfessionalDecorator
   def meta_description
     details = [summary, description].compact_blank.join('. ')
 
-    "#{accepted_coins_sentence} #{details}".squish.truncate(META_DESCRIPTION_LENGTH)
+    "#{accepted_coins_sentence} #{details}".squish.truncate(SEOHelper::META_DESCRIPTION_LENGTH)
   end
 
   private

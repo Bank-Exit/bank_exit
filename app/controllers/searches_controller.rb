@@ -32,7 +32,7 @@ class SearchesController < PublicController
       end
     end
 
-    @pagy, merchants = pagy(filtered_merchants, limit: 32)
+    @pagy, merchants = pagy(filtered_merchants, limit: Merchant::PER_PAGE)
     @merchants = MerchantDecorator.wrap(merchants)
   end
 
