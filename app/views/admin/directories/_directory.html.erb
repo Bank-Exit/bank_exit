@@ -78,7 +78,7 @@
     <%= render 'directories/contact_ways_list', directory: directory %>
   </td>
 
-  <td class="<%= class_names("min-w-[200px]", "text-center": directory.updated?) %>">
+  <td class="<%= class_names("min-w-50", "text-center": directory.updated?) %>">
     <p title="<%= Merchant.human_attribute_name(:created_at) %>">
       <%= l(directory.created_at) %>
     </p>
