@@ -14,6 +14,8 @@ module Admin
       authorize!
 
       @dashboard_presenter = Admin::DashboardPresenter.new
+      @available_comments_count = Comment.available.count
+      @flagged_comments_count = Comment.flagged.count
 
       comments = Comment.includes(:commentable)
       comments = comments.flagged if show_flagged?
