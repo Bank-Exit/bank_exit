@@ -143,15 +143,7 @@ class NostrPublisher < ApplicationService
   end
 
   def merchants
-    @merchants ||=
-      MerchantDecorator.wrap(
-        Merchant
-        .available
-        .where.not(country: nil)
-        .where(
-          original_identifier: merchant_sync.payload_added_merchants.pluck('id')
-        )
-      )
+    @merchants ||= MerchantDecorator.wrap(merchant_sync.added_merchants.where.not(country: nil))
   end
 
   def merchants_count
