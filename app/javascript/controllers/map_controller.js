@@ -24,6 +24,10 @@ document.addEventListener("turbo:load", () => {
 // can take longer, e.g. through a VPN.
 const LOCATE_TIMEOUT = 30000;
 
+// "/map" or "/:locale/map", followed by the view of the map in the "keep"
+// view: "/:zoom/:lat/:lon".
+const MAP_PATHNAME = /^((?:\/[a-z]{2})?\/map)(?:\/[^/]+\/[^/]+\/[^/]+)?\/?$/;
+
 // In pixels: a zoom rounds the center to the pixel, a few meters away.
 const CENTERED_ON_VISITOR_TOLERANCE = 2;
 
@@ -91,20 +95,11 @@ export default class MapController extends MapBaseController {
       this.hideLoader();
     }
 
-    if (this.trackGeolocationInUrlValue) {
-      // Also fired after a zoom.
-      this.map.on("moveend", (event) => {
-        const coordinates = event.target.getBounds().getCenter();
-        const current = new URL(window.location.href);
-        const newPathname = this.#buildPathname(current, {
-          zoom: this.map.getZoom(),
-          latitude: coordinates.lat,
-          longitude: coordinates.lng,
-        });
-
-        this.#updatePathname(current, newPathname);
-      });
-    }
+    // Also fired after a zoom.
+    this.map.on("moveend", () => this.#syncPathname());
+    // The "keep" view comes from the URL, already given to the referer by the
+    // server. The other views remove it, e.g. from a shared link.
+    if (storedMapView() !== "keep") this.#syncPathname();
   }
 
   disconnect() {
@@ -123,6 +118,8 @@ export default class MapController extends MapBaseController {
     } else if (view === "visitor") {
       this.#centerOnVisitor();
     }
+
+    this.#syncPathname();
   }
 
   toggleGestureHandling() {
@@ -286,11 +283,35 @@ export default class MapController extends MapBaseController {
     document.getElementById("flashes")?.prepend(flash);
   }
 
+  // Gives the view of the map to the URL, the referer and the filters in the
+  // "keep" view only, which loads the map from the URL: the other views
+  // remove it.
+  #syncPathname() {
+    if (!this.map || !this.trackGeolocationInUrlValue) return;
+
+    const current = new URL(window.location.href);
+    const match = current.pathname.match(MAP_PATHNAME);
+    if (!match) return;
+
+    const [, prefix] = match;
+    let pathname = prefix;
+
+    if (storedMapView() === "keep") {
+      // Located, the view would give the position of the visitor, or a close
+      // one, to the server and its logs: the URL keeps the previous view until
+      // the map moves once the locate control is stopped. The locate control
+      // is available in every view.
+      if (this.visitorPosition) return;
+
+      const { lat, lng } = this.map.getCenter();
+      pathname = [prefix, this.map.getZoom(), lat, lng].join("/");
+    }
+
+    this.#updatePathname(current, pathname);
+  }
+
   #updatePathname(current, newPathname) {
-    if (newPathname === undefined) return;
-    // The view would give the position of the visitor to the URL, then to the
-    // server and its logs, with the referer and the filters.
-    if (this.#centeredOnVisitor()) return;
+    if (newPathname === current.pathname) return;
 
     current.pathname = newPathname;
     // Through Turbo, which keeps its state in the entry: without it, going back
@@ -305,31 +326,6 @@ export default class MapController extends MapBaseController {
       });
 
     this.#updateRefererUrl(current.href);
-  }
-
-  // Replaces the given coordinates in a "/map/:zoom/:lat/:lon"
-  // or "/:locale/map/:zoom/:lat/:lon" pathname. They are added
-  // to the short "/:locale/map" pathname, which has none yet.
-  #buildPathname(current, { zoom, latitude, longitude }) {
-    const match = current.pathname.match(
-      /^((?:\/[a-z]{2})?\/map)(?:\/([^/]+)\/([^/]+)\/([^/]+))?\/?$/,
-    );
-    if (!match) return;
-
-    const [
-      ,
-      prefix,
-      currentZoom = this.zoomValue,
-      currentLatitude = this.latitudeValue,
-      currentLongitude = this.longitudeValue,
-    ] = match;
-
-    return [
-      prefix,
-      zoom ?? currentZoom,
-      latitude ?? currentLatitude,
-      longitude ?? currentLongitude,
-    ].join("/");
   }
 
   #updateRefererUrl(value) {
