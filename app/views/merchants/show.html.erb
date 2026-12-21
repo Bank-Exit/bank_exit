@@ -17,7 +17,7 @@
 
     <% if @merchant.deleted? %>
       <p class="alert alert-error">
-        <%= lucide_icon 'info', class: 'inline-flex w-4 h-4' %>
+        <%= lucide_icon 'info', class: 'inline-flex size-4' %>
 
         <span>
           <%= t('.soft_deleted_warning', date: l(@merchant.deleted_at.to_date)) %>

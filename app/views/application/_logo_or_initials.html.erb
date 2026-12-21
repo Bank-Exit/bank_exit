@@ -10,19 +10,19 @@
 
 <% case mode
 when :tiny
-  size = 'w-5 h-5'
+  size = 'size-5'
   font_size = 'text-xs'
 when :small
-  size = 'w-8 h-8'
+  size = 'size-8'
   font_size = 'text-md'
 when :medium
-  size = 'w-12 h-12'
+  size = 'size-12'
   font_size = 'text-2xl'
 when :extra_large
-  size = 'w-32 h-32'
+  size = 'size-32'
   font_size = 'text-7xl'
 else # :large (fallback value)
-  size = 'w-16 h-16'
+  size = 'size-16'
   font_size = 'text-3xl'
 end %>
 

@@ -36,7 +36,7 @@ module MerchantsHelper
   end
 
   # @param level [Symbol] see `Merchant#outdated_level`
-  # @param size [String] size classes of the icon, e.g. "w-5 h-5"
+  # @param size [String] size classes of the icon, e.g. "size-5"
   def outdated_level_icon(level, size:)
     icon, color = OUTDATED_LEVEL_ICONS.fetch(level)
 

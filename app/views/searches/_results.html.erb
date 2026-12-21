@@ -176,7 +176,7 @@
             data-tip="<%= survey_label %>"
             role="img"
           >
-            <%= outdated_level_icon(merchant.outdated_level, size: "w-5 h-5") %>
+            <%= outdated_level_icon(merchant.outdated_level, size: "size-5") %>
           </span>
         </div>
       <% end %>
@@ -187,7 +187,7 @@
         <%= link_to maps_path(map_params),
                     class: 'btn btn-sm btn-soft btn-primary',
                     data: { turbo_frame: :_top } do %>
-          <%= lucide_icon 'map', class: 'w-4 h-4' %>
+          <%= lucide_icon 'map', class: 'size-4' %>
           <%= t('.show_on_map') %>
         <% end %>
       </div>

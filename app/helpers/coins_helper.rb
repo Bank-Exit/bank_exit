@@ -106,7 +106,7 @@ module CoinsHelper
     if show_logo
       tag.div(class: 'relative') do
         concat raw(svg) # rubocop:disable Rails/OutputSafety
-        concat image_tag(icon_by_coin(coin_wallet.coin), class: 'absolute-center w-12 h-12')
+        concat image_tag(icon_by_coin(coin_wallet.coin), class: 'absolute-center size-12')
       end
     else
       raw(svg) # rubocop:disable Rails/OutputSafety

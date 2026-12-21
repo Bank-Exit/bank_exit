@@ -10,7 +10,7 @@
         <%= link_to admin_merchant_sync_path(merchant_sync),
                     data: { turbo_stream: true } do %>
           <%= lucide_icon 'check-check',
-                          class: "w-12 h-12 #{merchant_sync.success? ? 'text-success-strong' : 'text-warning-strong'}" %>
+                          class: "size-12 #{merchant_sync.success? ? 'text-success-strong' : 'text-warning-strong'}" %>
         <% end %>
       </div>
     <% elsif merchant_sync.error? %>
@@ -20,7 +20,7 @@
       >
         <%= link_to admin_merchant_sync_path(merchant_sync),
                     data: { turbo_stream: true } do %>
-          <%= lucide_icon 'triangle-alert', class: 'w-12 h-12 text-error-strong' %>
+          <%= lucide_icon 'triangle-alert', class: 'size-12 text-error-strong' %>
         <% end %>
       </div>
     <% else %>
@@ -28,12 +28,12 @@
         class="stat-figure tooltip tooltip-bottom"
         data-tip="<%= MerchantSync.human_enum_name(:status, merchant_sync.status) %>"
       >
-        <%= lucide_icon 'refresh-cw', class: 'w-12 h-12 animate-rotating' %>
+        <%= lucide_icon 'refresh-cw', class: 'size-12 animate-rotating' %>
       </div>
     <% end %>
   <% else %>
     <div class="stat-figure">
-      <%= lucide_icon 'refresh-cw', class: 'w-12 h-12' %>
+      <%= lucide_icon 'refresh-cw', class: 'size-12' %>
     </div>
   <% end %>
 
@@ -84,7 +84,7 @@
                       action: 'keydown.f@document->hotkey#click',
                       turbo_confirm: t('.assign_countries_confirm_html')
                     } do %>
-        <%= lucide_icon 'flag', class: 'w-3 h-3' %>
+        <%= lucide_icon 'flag', class: 'size-3' %>
         <%= t('.assign_countries') %>
         <%= hotkey_label('f', size: 'xs') %>
       <% end %>

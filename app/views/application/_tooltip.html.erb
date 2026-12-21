@@ -20,7 +20,7 @@
     error: "tooltip-error"
   }[mode&.to_sym]
 
-  icon = lucide_icon(lucide_ikon.presence || "info", class: 'text-base-content/70 w-5 h-5 cursor-pointer')
+  icon = lucide_icon(lucide_ikon.presence || "info", class: 'text-base-content/70 size-5 cursor-pointer')
   content_id = "tooltip_#{SecureRandom.hex(4)}"
 %>
 

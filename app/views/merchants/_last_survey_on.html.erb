@@ -5,14 +5,14 @@
     class="flex items-center justify-end gap-1"
     title="<%= l(merchant.created_at) %>"
   >
-    <%= lucide_icon "clock", class: "w-3 h-3" %>
+    <%= lucide_icon "clock", class: "size-3" %>
     <%= t(".referenced_on", date: time_ago_in_words(merchant.created_at)) %>
   </p>
 
   <p class="flex items-center justify-end gap-1">
     <% outdated_level = merchant.outdated_level %>
 
-    <%= outdated_level_icon(outdated_level, size: "w-3.5 h-3.5") %>
+    <%= outdated_level_icon(outdated_level, size: "size-3.5") %>
 
     <% if outdated_level == :unknown %>
       <%= t(".last_survey_unknown") %>

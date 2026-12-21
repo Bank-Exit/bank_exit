@@ -1,6 +1,6 @@
 module IconsHelper
   def status_icon(type = :success)
-    base_class = 'status status-lg flex items-center justify-center w-5 h-5 rounded-full'
+    base_class = 'status status-lg flex items-center justify-center size-5 rounded-full'
 
     case type
     when :error

@@ -54,7 +54,7 @@
                 <%= link_to directory_path(spotlight), class: "btn btn-primary" do %>
                   <% if spotlight.logo.attached? %>
                     <%= image_tag url_for(spotlight.logo),
-                                  class: "bg-white w-8 h-8 rounded-full object-cover",
+                                  class: "bg-white size-8 rounded-full object-cover",
                                   alt: "Logo #{spotlight.name}" %>
                   <% end %>
 
