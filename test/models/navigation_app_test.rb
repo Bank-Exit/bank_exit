@@ -19,7 +19,7 @@ class NavigationAppTest < ActiveSupport::TestCase
   end
 
   test 'should know the URL of each navigation app of the itineraries' do
-    Merchants::ItinerariesController::NAVIGATION_APPS.each_key do |app|
+    NavigationApp::NAMES.each_key do |app|
       assert_match %r{\Ahttps://}, NavigationApp.itinerary_url(app, START, FINISH)
     end
   end

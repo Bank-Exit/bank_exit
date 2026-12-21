@@ -93,7 +93,7 @@ module Merchants
       get "/en/merchants/#{@merchant.identifier}/itinerary/new"
 
       assert_select 'input.tab', count: 2
-      ItinerariesController::NAVIGATION_APPS.each_key do |app|
+      NavigationApp::NAMES.each_key do |app|
         assert_select %(button[name="itinerary[app]"][value="#{app}"][formtarget="_blank"])
       end
       assert_select 'a.btn[href^="geo:"]'

@@ -1,8 +1,5 @@
 module Merchants
   class ItinerariesController < PublicController
-    # Identifier => name of the navigation apps, which compute the route themselves.
-    NAVIGATION_APPS = { 'osmand' => 'OsmAnd', 'mappy' => 'Mappy', 'google_maps' => 'Google Maps' }.freeze
-
     # Each itinerary queries Nominatim for the start address, then OSRM.
     rate_limit to: 10, within: 1.minute, only: :create, by: -> { hashed_ip }
 
@@ -82,9 +79,9 @@ module Merchants
       redirect_to url, allow_other_host: true
     end
 
-    # @return [String, nil] a key of {NAVIGATION_APPS}, or `nil` for the itinerary of the site
+    # @return [String, nil] a key of {NavigationApp::NAMES}, or `nil` for the itinerary of the site
     def navigation_app
-      params.dig(:itinerary, :app).presence_in(NAVIGATION_APPS.keys)
+      params.dig(:itinerary, :app).presence_in(NavigationApp::NAMES.keys)
     end
 
     def use_my_position?

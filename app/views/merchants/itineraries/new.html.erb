@@ -168,7 +168,7 @@
                 <%= t('.open_in_my_gps') %>
               <% end %>
 
-              <% Merchants::ItinerariesController::NAVIGATION_APPS.each do |app, app_name| %>
+              <% NavigationApp::NAMES.each do |app, app_name| %>
                 <%= button_tag t('.open_in', app: app_name),
                                name: 'itinerary[app]',
                                value: app,

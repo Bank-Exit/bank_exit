@@ -2,9 +2,12 @@
 #
 # The coordinates are `[latitude, longitude]` arrays.
 module NavigationApp
+  # Identifier => name of each navigation app.
+  NAMES = { 'osmand' => 'OsmAnd', 'mappy' => 'Mappy', 'google_maps' => 'Google Maps' }.freeze
+
   module_function
 
-  # @param app [String] a key of `Merchants::ItinerariesController::NAVIGATION_APPS`
+  # @param app [String] a key of {NAMES}
   # @param start [Array<Float>]
   # @param finish [Array<Float>]
   # @return [String]
