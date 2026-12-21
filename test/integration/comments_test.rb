@@ -28,6 +28,14 @@ class CommentsTest < ActionDispatch::IntegrationTest
       assert_response :redirect
     end
 
+    test "should redirect the HTML comment form of a #{factory} to the #{factory}" do
+      commentable = FactoryBot.create(factory)
+
+      get "/en#{commentable_path.call(commentable)}/comments/new"
+
+      assert_redirected_to "/en/#{factory.to_s.pluralize}/#{commentable.to_param}"
+    end
+
     test "should comment a #{factory}" do
       path = "/en#{commentable_path.call(FactoryBot.create(factory))}/comments"
 

@@ -8,6 +8,7 @@ module Articles
     REPORTABLE_CLASSES = [Tutorial, Blog, Project].freeze
 
     before_action :set_article
+    turbo_stream_only :new, fallback: -> { @article }
 
     # @route GET /fr/projects/:project_id/report/new {locale: "fr"} (new_project_report_fr)
     # @route GET /es/projects/:project_id/report/new {locale: "es"} (new_project_report_es)
@@ -28,10 +29,7 @@ module Articles
     # @route GET /en/tutorials/:tutorial_id/report/new {locale: "en"} (new_tutorial_report_en)
     # @route GET /tutorials/:tutorial_id/report/new
     def new
-      respond_to do |format|
-        format.html { redirect_to @article }
-        format.turbo_stream { @article_report = ArticleReport.new(article: @article) }
-      end
+      @article_report = ArticleReport.new(article: @article)
     end
 
     # @route POST /fr/projects/:project_id/report {locale: "fr"} (project_report_fr)

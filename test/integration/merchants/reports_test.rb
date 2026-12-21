@@ -18,6 +18,12 @@ module Merchants
       assert_response :not_found
     end
 
+    test 'should redirect the HTML report form to the merchant' do
+      get "/en/merchants/#{@merchant.identifier}/report/new"
+
+      assert_redirected_to "/en/merchants/#{@merchant.to_param}"
+    end
+
     test 'should label the description field for screen readers' do
       get "/en/merchants/#{@merchant.identifier}/report/new", as: :turbo_stream
 

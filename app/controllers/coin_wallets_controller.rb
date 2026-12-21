@@ -1,5 +1,6 @@
 class CoinWalletsController < PublicController
   before_action :set_coin_wallet
+  turbo_stream_only :show, fallback: -> { @coin_wallet.walletable }
 
   # @route GET /fr/coin_wallets/:id {locale: "fr"} (coin_wallet_fr)
   # @route GET /es/coin_wallets/:id {locale: "es"} (coin_wallet_es)
@@ -7,12 +8,7 @@ class CoinWalletsController < PublicController
   # @route GET /it/coin_wallets/:id {locale: "it"} (coin_wallet_it)
   # @route GET /en/coin_wallets/:id {locale: "en"} (coin_wallet_en)
   # @route GET /coin_wallets/:id
-  def show
-    respond_to do |format|
-      format.html { redirect_to @coin_wallet.walletable }
-      format.turbo_stream
-    end
-  end
+  def show; end
 
   private
 

@@ -47,6 +47,14 @@ class QuestionsTest < ActionDispatch::IntegrationTest
     assert_response :ok
   end
 
+  %w[fetch_levels fetch_services].each do |action|
+    test "should redirect the HTML #{action} to the home page" do
+      post "/en/questions/#{action}", params: { questions: { profile: :company, level: :beginner } }
+
+      assert_redirected_to root_en_path
+    end
+  end
+
   private
 
   def get_results(service:)

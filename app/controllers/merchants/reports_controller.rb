@@ -5,6 +5,7 @@ module Merchants
     rate_limit_submissions
 
     before_action :set_merchant
+    turbo_stream_only :new, fallback: -> { @merchant }
 
     # @route GET /fr/merchants/:merchant_id/report/new {locale: "fr"} (new_merchant_report_fr)
     # @route GET /es/merchants/:merchant_id/report/new {locale: "es"} (new_merchant_report_es)
@@ -13,10 +14,7 @@ module Merchants
     # @route GET /en/merchants/:merchant_id/report/new {locale: "en"} (new_merchant_report_en)
     # @route GET /merchants/:merchant_id/report/new
     def new
-      respond_to do |format|
-        format.html { redirect_to @merchant || maps_path }
-        format.turbo_stream { @merchant_report = MerchantReport.new }
-      end
+      @merchant_report = MerchantReport.new
     end
 
     # @route POST /fr/merchants/:merchant_id/report {locale: "fr"} (merchant_report_fr)

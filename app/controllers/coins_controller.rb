@@ -1,5 +1,6 @@
 class CoinsController < PublicController
   before_action :set_coin
+  turbo_stream_only :show
 
   # @route GET /fr/coins/:id {locale: "fr"} (coin_fr)
   # @route GET /es/coins/:id {locale: "es"} (coin_es)
@@ -7,12 +8,7 @@ class CoinsController < PublicController
   # @route GET /it/coins/:id {locale: "it"} (coin_it)
   # @route GET /en/coins/:id {locale: "en"} (coin_en)
   # @route GET /coins/:id
-  def show
-    respond_to do |format|
-      format.html { redirect_to root_path }
-      format.turbo_stream
-    end
-  end
+  def show; end
 
   private
 

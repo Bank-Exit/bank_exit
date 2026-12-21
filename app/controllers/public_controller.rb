@@ -5,6 +5,7 @@ class PublicController < ApplicationController
   include Analyticable
   include Themable
   include SpamTrap
+  include TurboStreamOnly
 
   helper_method :layout_projects, :layout_contacts, :layout_tutorials
 

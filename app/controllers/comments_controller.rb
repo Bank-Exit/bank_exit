@@ -3,6 +3,8 @@ class CommentsController < PublicController
 
   include Commentable
 
+  turbo_stream_only :new, fallback: -> { @commentable }
+
   # @route GET /fr/merchants/:merchant_id/comments {locale: "fr"} (merchant_comments_fr)
   # @route GET /es/merchants/:merchant_id/comments {locale: "es"} (merchant_comments_es)
   # @route GET /de/merchants/:merchant_id/comments {locale: "de"} (merchant_comments_de)
@@ -36,13 +38,7 @@ class CommentsController < PublicController
   def new
     authorize! Comment
 
-    respond_to do |format|
-      format.html { redirect_to @commentable || maps_path }
-
-      format.turbo_stream do
-        @comment = @commentable.comments.new(rating: nil)
-      end
-    end
+    @comment = @commentable.comments.new(rating: nil)
   end
 
   # @route POST /fr/merchants/:merchant_id/comments {locale: "fr"} (merchant_comments_fr)

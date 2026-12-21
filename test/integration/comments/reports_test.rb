@@ -13,6 +13,15 @@ module Comments
       assert_response :ok
     end
 
+    test 'should redirect the HTML report form of a comment to its merchant' do
+      merchant = FactoryBot.create(:merchant)
+      comment = FactoryBot.create(:comment, commentable: merchant)
+
+      get "/en/merchants/#{merchant.to_param}/comments/#{comment.id}/report/new"
+
+      assert_redirected_to "/en/merchants/#{merchant.to_param}"
+    end
+
     test 'should not find a merchant whose identifier is only in the slug' do
       merchant = FactoryBot.create(:merchant)
       comment = FactoryBot.create(:comment, commentable: merchant)

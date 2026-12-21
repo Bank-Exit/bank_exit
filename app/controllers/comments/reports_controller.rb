@@ -5,6 +5,7 @@ module Comments
     include Commentable
 
     before_action :set_comment
+    turbo_stream_only :new, fallback: -> { @commentable }
 
     # @route GET /fr/merchants/:merchant_id/comments/:comment_id/report/new {locale: "fr"} (new_merchant_comment_report_fr)
     # @route GET /es/merchants/:merchant_id/comments/:comment_id/report/new {locale: "es"} (new_merchant_comment_report_es)

@@ -1,4 +1,6 @@
 class QuestionsController < PublicController
+  turbo_stream_only :fetch_levels, :fetch_services
+
   # @route GET /fr/questions/results {locale: "fr"} (results_questions_fr)
   # @route GET /es/questions/results {locale: "es"} (results_questions_es)
   # @route GET /de/questions/results {locale: "de"} (results_questions_de)
@@ -29,10 +31,6 @@ class QuestionsController < PublicController
   # @route POST /questions/fetch_levels
   def fetch_levels
     @levels = Questions::BuildLevels.call
-
-    respond_to do |format|
-      format.turbo_stream
-    end
   end
 
   # @route POST /fr/questions/fetch_services {locale: "fr"} (fetch_services_questions_fr)
@@ -43,10 +41,6 @@ class QuestionsController < PublicController
   # @route POST /questions/fetch_services
   def fetch_services
     @services = Questions::BuildServices.call(level)
-
-    respond_to do |format|
-      format.turbo_stream
-    end
   end
 
   private

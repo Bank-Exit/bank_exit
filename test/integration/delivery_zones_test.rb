@@ -23,4 +23,10 @@ class DeliveryZonesTest < ActionDispatch::IntegrationTest
       assert_select %(#{selector}[name="#{VALUE_NAME}"])
     end
   end
+
+  test 'should redirect the HTML values of a mode to the home page' do
+    get '/en/delivery_zones/mode_values', params: { mode: :region, target: 'foo', name: 'bar' }
+
+    assert_redirected_to root_en_path
+  end
 end

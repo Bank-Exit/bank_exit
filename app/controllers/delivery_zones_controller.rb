@@ -1,6 +1,8 @@
 class DeliveryZonesController < PublicController
   include DeliveryZonesHelper
 
+  turbo_stream_only :mode_values
+
   # @route GET /fr/delivery_zones/mode_values {locale: "fr"} (mode_values_delivery_zones_fr)
   # @route GET /es/delivery_zones/mode_values {locale: "es"} (mode_values_delivery_zones_es)
   # @route GET /de/delivery_zones/mode_values {locale: "de"} (mode_values_delivery_zones_de)
@@ -20,9 +22,5 @@ class DeliveryZonesController < PublicController
             when 'continent'
               continents_select_helper
             end
-
-    respond_to do |format|
-      format.turbo_stream
-    end
   end
 end

@@ -14,4 +14,12 @@ class CoinWalletsTest < ActionDispatch::IntegrationTest
 
     assert_response :not_found
   end
+
+  test 'should redirect the HTML wallet to its directory' do
+    coin_wallet = FactoryBot.create(:coin_wallet)
+
+    get "/en/coin_wallets/#{coin_wallet.id}"
+
+    assert_redirected_to "/en/directories/#{coin_wallet.walletable.to_param}"
+  end
 end
