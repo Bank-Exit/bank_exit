@@ -51,7 +51,7 @@ module MapsHelper
     texts = MERCHANTS_FEED_TEXT_FILTERS.index_with { map_filter_param(it) }
 
     flags = MERCHANTS_FEED_FLAG_FILTERS.select { params[it] == '1' }
-    flags << 'include_atms' if params[:include_atms] == '1' || include_atms?
+    flags << 'include_atms' if with_atms?
 
     { **texts, 'coins' => selected_map_coins.presence, **flags.index_with('1') }.compact
   end

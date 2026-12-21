@@ -26,7 +26,7 @@ class MapsController < PublicController
   before_action :redirect_with_coordinates, if: :partial_coordinates?, only: :index
   before_action :set_page_display, only: :index
 
-  helper_method :current_map_path, :fit_map_to_location?
+  helper_method :current_map_path, :fit_map_to_location?, :with_atms?
 
   skip_after_action :record_page_view, only: :fetch_markers
 
