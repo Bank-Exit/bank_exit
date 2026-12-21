@@ -5,14 +5,7 @@ class CommentMailer < ApplicationMailer
 
     @merchant = @comment.commentable.decorate
 
-    # Store a TXT copy version of the mail in backup waiting
-    # to have a working SMTP configuration.
-    EmailAsTextFile.call(
-      'comment_mailer/send_report_comment',
-      comment: @comment,
-      merchant: @merchant,
-      description: @description
-    )
+    store_text_copy(comment: @comment, merchant: @merchant, description: @description)
 
     mail
   end
