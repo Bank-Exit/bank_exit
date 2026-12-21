@@ -2,43 +2,12 @@
 # `test/test_helpers/geocoder_test_helper.rb`. A query without stub raises an
 # error.
 #
-# Results mimic the configured lookups:
-# - IP addresses, `ipapi_com`: city, region code and upper case country code;
-# - addresses and coordinates, `nominatim`: lower case country code, ISO
-#   3166-2 codes in `address` (`lvl4` region, `lvl6` department) and `town`
-#   instead of `city` for small towns.
+# Results mimic the configured `nominatim` lookup, for addresses and
+# coordinates: lower case country code, ISO 3166-2 codes in `address` (`lvl4`
+# region, `lvl6` department) and `town` instead of `city` for small towns.
 #
 # An empty list stubs a query without result.
 ---
-
-# IP addresses (ipapi_com)
-
-# France, Paris
-"127.0.0.1":
-  - city: Paris
-    region: IDF
-    country_code: FR
-    latitude: 48.8566
-    longitude: 2.3522
-
-# Japan, Tokyo
-"127.0.0.2":
-  - city: Tokyo
-    region: "13"
-    country_code: JP
-    latitude: 35.6895
-    longitude: 139.6917
-
-# Unknown location
-"127.0.0.3": []
-
-# Spain, Madrid
-"127.0.0.4":
-  - city: Madrid
-    region: MD
-    country_code: ES
-    latitude: 40.4168
-    longitude: -3.7038
 
 # Addresses (nominatim)
 
@@ -118,6 +87,22 @@ Tokyo:
 Atlantis: []
 
 # Coordinates (nominatim), written as JSON arrays
+
+# Positions given by the browser, rounded to 3 decimals
+# Paris
+"[48.857, 2.352]": *paris
+
+# Madrid
+"[40.417, -3.704]": *madrid
+
+# Tokyo
+"[35.69, 139.692]":
+  - city: Tokyo
+    state: Tokyo
+    country: Japan
+    country_code: jp
+    address:
+      ISO3166-2-lvl4: JP-13
 
 # Metropolitan France
 "[1.1, 2.2]":

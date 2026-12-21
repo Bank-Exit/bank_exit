@@ -3,15 +3,15 @@
 <% location = formatted_geocoder_location(geocoder) %>
 
 <% if location %>
-  <div class="alert alert-info">
+  <div class="alert alert-success alert-soft px-3 py-2 text-xs">
     <p>
       <%= location %>
     </p>
   </div>
 <% else %>
-  <div class="alert alert-warning">
+  <div class="alert alert-error alert-soft px-3 py-2 text-xs">
     <p>
-      Unknown geolocation
+      <%= t("directories.filters.unknown_location") %>
     </p>
   </div>
 <% end %>

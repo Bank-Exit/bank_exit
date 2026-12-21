@@ -18,7 +18,7 @@ module DeliveryZonesHelper
     end
   end
 
-  # Human readable location of a geocoder result, from the city
+  # Human readable location of a Nominatim result, from the city
   # to the continent. French regions are translated.
   #
   # @param geocoder [Geocoder::Result::Base, nil] nil when the geocoder found nothing
@@ -26,16 +26,27 @@ module DeliveryZonesHelper
   def formatted_geocoder_location(geocoder)
     return unless geocoder
 
-    region = geocoder.region
-    region = t("FR-#{region}", scope: 'regions') if geocoder.country_code == 'FR'
+    country_code = geocoder.country_code&.upcase
+    continent_code = COUNTRY_TO_CONTINENT[country_code]
 
     parts = [
-      geocoder.city,
-      region,
-      formatted_country(geocoder.country_code),
-      t(geocoder.data['continentCode'], scope: 'continents')
+      geocoder.city || geocoder.town,
+      geocoder_region(geocoder),
+      formatted_country(country_code),
+      (t(continent_code, scope: 'continents') if continent_code)
     ]
 
     parts.compact_blank.join(', ').presence
+  end
+
+  private
+
+  # Nominatim names the regions in English: the French ones are translated
+  # from their ISO 3166-2 code, when the locales list it.
+  def geocoder_region(geocoder)
+    region_code = geocoder.data.dig('address', 'ISO3166-2-lvl4')
+    return geocoder.state unless region_code&.start_with?('FR-')
+
+    t(region_code, scope: 'regions', default: geocoder.state)
   end
 end

@@ -478,10 +478,13 @@ en:
     show:
       title: Directory
     filters:
-      tooltip_geocoder_ip_html:
-        - <p>To deduce your geolocation from your IP address, Bank-Exit uses the external webservice <b>https://ip-api.com</b> by transmitting your IP address <b>in plain text</b> (not encrypted).</p>
-        - <p>To reduce the number of external requests, the geolocation response is then stored in <b>encrypted cache</b> for 10 minutes.</p>
-        - <p>For better anonymity, it is recommended to use a <b>VPN</b>, at the expense of filtering accuracy.</p>
+      tooltip_my_position_html:
+        - <p>Your browser asks for your permission to send your position, rounded to about a hundred meters, to Bank-Exit.</p>
+        - <p>To deduce your city, region and country, Bank-Exit uses the external webservice <b>Nominatim</b> by sending it this position.</p>
+        - <p>To reduce the number of external requests, the response is then stored in <b>encrypted cache</b> for 10 minutes. Your position is not kept in the address of the page.</p>
+      locating: "Locating…"
+      locate_error: "Your location could not be found."
+      unknown_location: "No place found for your position."
 
   charts:
     no_data: No data

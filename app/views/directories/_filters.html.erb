@@ -1,4 +1,4 @@
-<%# locals: (my_geocoder:, pagy:) %>
+<%# locals: (my_location:, around_my_position:, pagy:) %>
 
 <%= simple_form_for '',
                     url: directories_path,
@@ -25,11 +25,13 @@
                 value: params[:query]
               } %>
 
-  <div class="space-y-1">
-    <div class="flex items-center justify-between">
+  <div class="space-y-1" hidden data-directories-target="aroundMeWrapper">
+    <div class="flex items-center justify-between gap-2">
       <%= f.input :around_me,
                   as: :boolean,
                   include_hidden: false,
+                  wrapper_html: { class: 'min-w-0' },
+                  hint_html: { class: 'whitespace-normal' },
                   input_html: {
                     data: {
                       directories_target: 'aroundMe',
@@ -40,15 +42,24 @@
 
       <p>
         <%= render 'application/tooltip',
-                   text: t('.tooltip_geocoder_ip_html').join('<br />'),
+                   text: t('.tooltip_my_position_html').join('<br />'),
                    position: :left %>
       </p>
     </div>
 
+    <%# Always rendered: a hidden live region would not announce its alert. %>
+    <div role="status">
+      <div
+        class="alert alert-soft px-3 py-2 text-xs"
+        hidden
+        data-directories-target="positionStatus"
+      ></div>
+    </div>
+
     <div id="geocoder_details" data-directories-target="geocoderDetails">
-      <% if around_me? %>
+      <% if around_my_position %>
         <%= render 'delivery_zones/formatted_geocoder_details',
-                   geocoder: my_geocoder %>
+                   geocoder: my_location %>
       <% end %>
     </div>
   </div>

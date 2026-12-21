@@ -2,11 +2,11 @@ require 'test_helper'
 
 module Directories
   class FilterTest < ActiveSupport::TestCase
-    # Geocoded IP addresses (see `test/fixtures/files/geocoder_stubs.yaml`)
-    PARIS_IP = '127.0.0.1'.freeze
-    JAPAN_IP = '127.0.0.2'.freeze
-    UNKNOWN_IP = '127.0.0.3'.freeze
-    MADRID_IP = '127.0.0.4'.freeze
+    # Geocoded positions (see `test/fixtures/files/geocoder_stubs.yaml`)
+    PARIS = { latitude: '48.857', longitude: '2.352' }.freeze
+    TOKYO = { latitude: '35.69', longitude: '139.692' }.freeze
+    OCEAN = { latitude: '0.0', longitude: '-30.0' }.freeze
+    MADRID = { latitude: '40.417', longitude: '-3.704' }.freeze
 
     setup do
       @food = FactoryBot.create(:directory, name: 'Food', category: :food, position: 2)
@@ -37,35 +37,62 @@ module Directories
       assert_equal [@without_delivery_zone], filter(coins: ['bitcoin'])
     end
 
-    test 'should list the directories delivering around a French IP address' do
+    test 'should list the directories delivering around a French position' do
       ile_de_france, = create_regional_directories
 
-      assert_contains_exactly [@food, ile_de_france], filter(around_me: '1', ip: PARIS_IP)
+      assert_contains_exactly [@food, ile_de_france], filter(around_me: '1', **PARIS)
     end
 
-    test 'should list the directories delivering around a Spanish IP address' do
+    test 'should list the directories delivering around a Spanish position' do
       _, madrid = create_regional_directories
 
-      assert_contains_exactly [madrid], filter(around_me: '1', ip: MADRID_IP)
+      assert_contains_exactly [madrid], filter(around_me: '1', **MADRID)
     end
 
-    test 'should list the directories delivering around a Japanese IP address' do
+    test 'should list the directories delivering around a Japanese position' do
       create_regional_directories
 
-      assert_contains_exactly [@japan], filter(around_me: '1', ip: JAPAN_IP)
+      assert_contains_exactly [@japan], filter(around_me: '1', **TOKYO)
     end
 
-    test 'should list all the directories around an IP address which cannot be located' do
+    test 'should list all the directories around a position which cannot be located' do
       regional_directories = create_regional_directories
 
       assert_contains_exactly [@media, @food, @without_delivery_zone, @japan, *regional_directories],
-                              filter(around_me: '1', ip: UNKNOWN_IP)
+                              filter(around_me: '1', **OCEAN)
+    end
+
+    test 'should round an exact position before locating it' do
+      ile_de_france, = create_regional_directories
+
+      assert_contains_exactly [@food, ile_de_france],
+                              filter(around_me: '1', latitude: '48.85661', longitude: '2.35222')
+    end
+
+    {
+      'a latitude beyond the poles' => { latitude: '90.1', longitude: '2.352' },
+      'a longitude beyond the antimeridian' => { latitude: '48.857', longitude: '-180.1' },
+      'an infinite coordinate' => { latitude: 'Infinity', longitude: '2.352' },
+      'a coordinate which is not a number' => { latitude: 'NaN', longitude: '2.352' }
+    }.each do |data, position|
+      test "should not locate #{data}" do
+        filter = Filter.new(around_me: '1', **position)
+
+        assert_not filter.around_me?
+      end
+    end
+
+    test 'should list all the directories around me without position' do
+      regional_directories = create_regional_directories
+
+      assert_contains_exactly [@media, @food, @without_delivery_zone, @japan, *regional_directories],
+                              filter(around_me: '1')
     end
 
     private
 
-    def filter(ip: PARIS_IP, **)
-      Filter.call(**, ip: ip)
+    def filter(**)
+      Filter.call(**)
     end
 
     # @return [Array(Directory, Directory)] the directories of Île-de-France and of Madrid

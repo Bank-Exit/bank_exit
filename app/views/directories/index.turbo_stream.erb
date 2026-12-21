@@ -6,8 +6,8 @@
   <%= render 'maps/merchants_count', pagy: @pagy %>
 <% end %>
 
-<% if around_me? %>
+<% if @around_my_position %>
   <%= turbo_stream.update :geocoder_details do %>
-    <%= render 'delivery_zones/formatted_geocoder_details', geocoder: @my_geocoder %>
+    <%= render 'delivery_zones/formatted_geocoder_details', geocoder: @my_location %>
   <% end %>
 <% end %>

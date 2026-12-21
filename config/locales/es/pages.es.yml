@@ -478,10 +478,13 @@ es:
     show:
       title: Anuario
     filters:
-      tooltip_geocoder_ip_html:
-        - <p>Para deducir su geolocalización a partir de su dirección IP, Bank-Exit utiliza el servicio web externo <b>https://ip-api.com</b> transmitiendo su dirección IP <b>en texto plano</b> (no cifrada).</p>
-        - <p>Para reducir el número de solicitudes externas, la respuesta de geolocalización se almacena luego en <b>caché cifrada</b> durante 10 minutos.</p>
-        - <p>Se recomienda usar una <b>VPN</b> para una mejor anonimidad, a costa de la precisión del filtrado.</p>
+      tooltip_my_position_html:
+        - <p>Su navegador le pide permiso para transmitir su posición, redondeada a unos cien metros, a Bank-Exit.</p>
+        - <p>Para deducir su ciudad, su región y su país, Bank-Exit utiliza el servicio web externo <b>Nominatim</b> transmitiéndole esta posición.</p>
+        - <p>Para reducir el número de solicitudes externas, la respuesta se almacena luego en <b>caché cifrada</b> durante 10 minutos. Su posición no se conserva en la dirección de la página.</p>
+      locating: "Localizando…"
+      locate_error: "No se ha podido obtener su ubicación."
+      unknown_location: "No se ha encontrado ningún lugar para su posición."
 
   charts:
     no_data: Sin datos

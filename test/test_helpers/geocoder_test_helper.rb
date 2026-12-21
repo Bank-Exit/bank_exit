@@ -3,7 +3,7 @@ module GeocoderTestHelper
   FIXTURE_PATH = Pathname(ActiveSupport::TestCase.file_fixture_path).join('geocoder_stubs.yaml')
 
   def self.load_stubs!
-    Geocoder.configure(lookup: :test, ip_lookup: :test)
+    Geocoder.configure(lookup: :test)
     Geocoder::Lookup::Test.reset
 
     YAML.load_file(FIXTURE_PATH, aliases: true).each do |query, results|

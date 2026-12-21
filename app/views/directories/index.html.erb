@@ -2,7 +2,12 @@
 
 <article
   data-controller="directories"
+  data-action="turbo:before-fetch-request@document->directories#sendPosition"
   data-directories-search-url-value="<%= addresses_search_path %>"
+  data-directories-position-strings-value="<%= {
+    locating: t("directories.filters.locating"),
+    error: t("directories.filters.locate_error")
+  }.to_json %>"
 >
   <header class="hero bg-fixed bg-banner-directories">
     <div class="hero-overlay"></div>
@@ -77,7 +82,10 @@
         <%= t(".new_entry_title") %>
       <% end %>
 
-      <%= render "directories/filters", pagy: @pagy, my_geocoder: @my_geocoder %>
+      <%= render "directories/filters",
+                 pagy: @pagy,
+                 my_location: @my_location,
+                 around_my_position: @around_my_position %>
     </div>
 
     <div

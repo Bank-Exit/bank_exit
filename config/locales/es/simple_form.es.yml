@@ -179,7 +179,7 @@ es:
 
     hints:
       defaults:
-        around_me: Resultados determinados a partir de su dirección IP
+        around_me: Resultados determinados a partir de la posición dada por su navegador
 
       merchant_proposal:
         email: Correo electrónico público visible para todos

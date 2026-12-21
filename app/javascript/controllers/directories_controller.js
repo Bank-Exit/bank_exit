@@ -10,10 +10,46 @@ const LOCATION_FIELDS = [
   "aroundMe",
 ];
 
+const LOCATE_OPTIONS = { timeout: 10000, maximumAge: 60000 };
+
+// About 100 m: enough to find the city, without sending the exact position.
+const POSITION_DECIMALS = 3;
+
+// Status of the geolocation => classes of its alert. Once located, the server
+// shows the location.
+const STATUS_CLASSES = {
+  locating: ["alert-info", "animate-pulse"],
+  error: ["alert-error"],
+};
+
 export default class extends AutocompleteController {
-  static targets = ["form", ...LOCATION_FIELDS, "geocoderDetails"];
+  static targets = [
+    "form",
+    ...LOCATION_FIELDS,
+    "aroundMeWrapper",
+    "positionStatus",
+    "geocoderDetails",
+  ];
+
+  static values = { positionStrings: Object };
 
   static debounces = ["search", "submit", "deliveryZoneChanged"];
+
+  // "latitude,longitude", sent in a header: see `sendPosition`.
+  #position = null;
+
+  connect() {
+    super.connect();
+
+    if (!("geolocation" in navigator)) return;
+
+    this.aroundMeWrapperTarget.hidden = false;
+
+    // The position is not in the URL: the browser gives it again.
+    if (this.aroundMeTarget.checked) {
+      this.#locate();
+    }
+  }
 
   get inputTarget() {
     return this.cityTarget;
@@ -26,33 +62,39 @@ export default class extends AutocompleteController {
       (field) => this.resetField(field),
     );
 
-    if (selectedField !== "aroundMe" || !this.aroundMeTarget.checked) {
-      this.clearGeocoder();
+    if (selectedField === "aroundMe" && this.aroundMeTarget.checked) {
+      this.#locate();
+      return;
     }
 
+    this.#forgetPosition();
     this.submit(event);
   }
 
   submit(event) {
+    // Submitted once the browser gives the position.
+    if (event.target === this.aroundMeTarget && this.aroundMeTarget.checked) {
+      return;
+    }
+
     if (event.target === this.cityTarget && this.cityTarget.value !== "") {
       if (!this.isSelectedSuggestion()) return;
     }
 
-    const params = new URLSearchParams(
-      [...new FormData(this.formTarget)].filter(([, value]) => value),
-    );
-
-    const url = new URL(this.formTarget.action);
-    url.search = params.toString();
-
-    // Through Turbo, so that going back and forward restores the filters.
-    Turbo.navigator.history.push(url);
-
-    this.formTarget.requestSubmit();
+    this.#submitForm();
   }
 
-  clearGeocoder() {
-    this.geocoderDetailsTarget.textContent = "";
+  // Out of the URL, the position does not reach the history, the shared links
+  // and the logs of the proxies and of the server. Listened on the document:
+  // Turbo submits the pagination and display links, which keep the filters,
+  // with a form added to the body.
+  sendPosition(event) {
+    const { url, fetchOptions } = event.detail;
+    const directoriesPath = new URL(this.formTarget.action).pathname;
+
+    if (!this.#position || url.pathname !== directoriesPath) return;
+
+    fetchOptions.headers["X-My-Position"] = this.#position;
   }
 
   resetField(field) {
@@ -77,5 +119,74 @@ export default class extends AutocompleteController {
     return [...this.datalistTarget.options].some(
       (option) => option.value === this.cityTarget.value,
     );
+  }
+
+  #submitForm() {
+    const params = new URLSearchParams(
+      [...new FormData(this.formTarget)].filter(([, value]) => value),
+    );
+
+    const url = new URL(this.formTarget.action);
+    url.search = params.toString();
+
+    // Through Turbo, so that going back and forward restores the filters. The
+    // same filters, e.g. located again on reload, would add a history entry.
+    if (url.href !== window.location.href) {
+      Turbo.navigator.history.push(url);
+    }
+
+    this.formTarget.requestSubmit();
+  }
+
+  #locate() {
+    this.geocoderDetailsTarget.textContent = "";
+    this.#showStatus("locating");
+
+    navigator.geolocation.getCurrentPosition(
+      ({ coords }) => this.#rememberPosition(coords),
+      () => this.#failLocating(),
+      LOCATE_OPTIONS,
+    );
+  }
+
+  #rememberPosition({ latitude, longitude }) {
+    // Unchecked while the browser was locating.
+    if (!this.aroundMeTarget.checked) return;
+
+    this.#position = [latitude, longitude]
+      .map((coordinate) => coordinate.toFixed(POSITION_DECIMALS))
+      .join(",");
+    this.#hideStatus();
+    this.#submitForm();
+  }
+
+  #failLocating() {
+    if (!this.aroundMeTarget.checked) return;
+
+    this.aroundMeTarget.checked = false;
+    this.#forgetPosition();
+    this.#showStatus("error");
+    // The other delivery zones were reset when checking it.
+    this.#submitForm();
+  }
+
+  #forgetPosition() {
+    this.#position = null;
+    this.#hideStatus();
+    this.geocoderDetailsTarget.textContent = "";
+  }
+
+  #showStatus(status) {
+    const alert = this.positionStatusTarget;
+
+    alert.classList.remove(...Object.values(STATUS_CLASSES).flat());
+    alert.classList.add(...STATUS_CLASSES[status]);
+    alert.textContent = this.positionStringsValue[status];
+    alert.hidden = false;
+  }
+
+  #hideStatus() {
+    this.positionStatusTarget.hidden = true;
+    this.positionStatusTarget.textContent = "";
   }
 }

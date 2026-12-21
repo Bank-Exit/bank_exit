@@ -3,6 +3,11 @@ class DirectoriesController < PublicController
 
   rate_limit_submissions
 
+  # Each new position queries Nominatim, which allows about one request per
+  # second. Also counts the filters and the pages changed around the position.
+  rate_limit to: 30, within: 1.minute, only: :index, name: 'around_me', by: -> { hashed_ip },
+             if: -> { request.headers['X-My-Position'].present? }
+
   before_action :set_directory, only: :show
   before_action :set_faqs, only: %i[index new show]
 
@@ -21,10 +26,11 @@ class DirectoriesController < PublicController
     session[:directories_referer_url] = url_without_blank_params(request.url)
     remember_page_display(:directories_display, params[:display])
 
-    directories_filter = Directories::Filter.new(**filter_params, ip: request.remote_ip)
+    directories_filter = Directories::Filter.new(**filter_params, **my_position)
     directories = directories_filter.call
 
-    @my_geocoder = directories_filter.geocoder_ip if around_me?
+    @around_my_position = directories_filter.around_me?
+    @my_location = directories_filter.my_location if @around_my_position
 
     # Translations and logo are already loaded by `Directories::Filter`.
     # `preload` rather than `includes`: the filter uses `eager_load`, which
@@ -151,6 +157,16 @@ class DirectoriesController < PublicController
 
   def around_me?
     filter_params[:around_me] == '1'
+  end
+
+  # Sent in a header by `directories_controller.js`: in the URL, the position
+  # would reach the logs of the proxies and of the application.
+  #
+  # @return [Hash{Symbol => String, nil}] latitude and longitude
+  def my_position
+    latitude, longitude = request.headers['X-My-Position'].to_s.split(',', 2)
+
+    { latitude:, longitude: }
   end
 
   def set_faqs

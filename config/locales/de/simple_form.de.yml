@@ -179,7 +179,7 @@ de:
 
     hints:
       defaults:
-        around_me: Ergebnisse basieren auf deiner IP-Adresse
+        around_me: Ergebnisse basieren auf dem Standort, den dein Browser angibt
 
       merchant_proposal:
         email: Öffentliche E-Mail, für alle sichtbar

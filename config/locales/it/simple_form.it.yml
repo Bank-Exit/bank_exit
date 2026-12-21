@@ -180,7 +180,7 @@ it:
 
     hints:
       defaults:
-        around_me: Risultati determinati dal tuo indirizzo IP
+        around_me: Risultati determinati dalla posizione fornita dal tuo browser
 
       merchant_proposal:
         email: Email pubblica visibile a tutti

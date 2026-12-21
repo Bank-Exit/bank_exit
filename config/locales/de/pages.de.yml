@@ -478,10 +478,13 @@ de:
     show:
       title: Verzeichnis
     filters:
-      tooltip_geocoder_ip_html:
-        - <p>Um deine Geoposition aus der IP-Adresse abzuleiten, nutzt Bank-Exit den externen Dienst <b>https://ip-api.com</b> und übermittelt deine IP-Adresse <b>im Klartext</b> (nicht verschlüsselt).</p>
-        - <p>Um die Anzahl externer Anfragen zu reduzieren, wird die Antwort <b>verschlüsselt zwischengespeichert</b> (für 10 Minuten).</p>
-        - <p>Für mehr Anonymität empfiehlt sich die Nutzung eines <b>VPNs</b>, was jedoch die Filtergenauigkeit beeinträchtigen kann.</p>
+      tooltip_my_position_html:
+        - <p>Dein Browser bittet dich um die Erlaubnis, deinen Standort, auf etwa hundert Meter gerundet, an Bank-Exit zu übermitteln.</p>
+        - <p>Um daraus deine Stadt, deine Region und dein Land abzuleiten, nutzt Bank-Exit den externen Dienst <b>Nominatim</b> und übermittelt ihm diesen Standort.</p>
+        - <p>Um die Anzahl externer Anfragen zu reduzieren, wird die Antwort <b>verschlüsselt zwischengespeichert</b> (für 10 Minuten). Dein Standort wird nicht in der Adresse der Seite gespeichert.</p>
+      locating: "Standort wird ermittelt…"
+      locate_error: "Dein Standort konnte nicht ermittelt werden."
+      unknown_location: "Für deinen Standort wurde kein Ort gefunden."
 
   charts:
     no_data: Keine Daten

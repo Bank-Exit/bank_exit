@@ -137,16 +137,46 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
   end
 
   {
-    '127.0.0.1' => ['.alert-info', 'Paris'],
-    '127.0.0.3' => ['.alert-warning', 'Unknown geolocation']
-  }.each do |ip, (selector, location)|
-    test "should display the location of #{ip} around which the directories are filtered" do
-      get '/en/directories', params: { around_me: '1' }, env: { 'REMOTE_ADDR' => ip }, as: :turbo_stream
+    '48.857,2.352' => ['.alert-success', 'Paris, Île-de-France, 🇫🇷 France, Europe'],
+    '0.0,-30.0' => ['.alert-error', 'No place found for your position.']
+  }.each do |position, (selector, location)|
+    test "should display the location of #{position} around which the directories are filtered" do
+      get '/en/directories', params: { around_me: '1' }, headers: { 'X-My-Position' => position }, as: :turbo_stream
 
       assert_select %(turbo-stream[action="update"][target="geocoder_details"] #{selector}) do |alerts|
         assert_includes alerts.text, location
       end
     end
+  end
+
+  # The test cache store is a null store, so the count is stubbed.
+  { 30 => :ok, 31 => :too_many_requests }.each do |count, status|
+    test "should answer #{status} to the request #{count} around a position within a minute" do
+      stub_method(Rails.cache, :increment, ->(*) { count }) do
+        get '/en/directories', params: { around_me: '1' }, headers: { 'X-My-Position' => '48.857,2.352' },
+                               as: :turbo_stream
+      end
+
+      assert_response status
+    end
+  end
+
+  test 'should not rate limit the directories without position' do
+    stub_method(Rails.cache, :increment, ->(*) { 31 }) { get '/en/directories' }
+
+    assert_response :ok
+  end
+
+  test 'should not display the location around me without position' do
+    get '/en/directories', params: { around_me: '1' }, as: :turbo_stream
+
+    assert_select 'turbo-stream[target="geocoder_details"]', count: 0
+  end
+
+  test 'should not read the position from the URL' do
+    get '/en/directories', params: { around_me: '1', latitude: '48.857', longitude: '2.352' }, as: :turbo_stream
+
+    assert_select 'turbo-stream[target="geocoder_details"]', count: 0
   end
 
   test 'should not let Turbo cache the directories changed by the filters and the pagination' do

@@ -479,10 +479,13 @@ fr:
     show:
       title: Annuaire
     filters:
-      tooltip_geocoder_ip_html:
-        - <p>Pour déduire votre géolocalisation à partir de votre adresse IP, Sortie de Banque fait appel au webservice externe <b>https://ip-api.com</b> en transmettant votre adresse IP <b>en clair</b> (non chiffrée).</p>
-        - <p>Afin de réduire le nombre d'appels externes, la réponse de géolocalisation est ensuite stockée en <b>cache chiffré</b> pendant 10 minutes.</p>
-        - <p>Préférez un <b>VPN</b> pour un meilleur anonymat, au détriment de la précision du filtrage.</p>
+      tooltip_my_position_html:
+        - <p>Votre navigateur vous demande l'autorisation de transmettre votre position, arrondie à une centaine de mètres, à Sortie de Banque.</p>
+        - <p>Pour en déduire votre ville, votre région et votre pays, Sortie de Banque fait appel au webservice externe <b>Nominatim</b> en lui transmettant cette position.</p>
+        - <p>Afin de réduire le nombre d'appels externes, la réponse est ensuite stockée en <b>cache chiffré</b> pendant 10 minutes. Votre position n'est pas conservée dans l'adresse de la page.</p>
+      locating: "Localisation en cours…"
+      locate_error: "Votre position n'a pas pu être obtenue."
+      unknown_location: "Aucun lieu trouvé pour votre position."
 
   charts:
     no_data: Aucune donnée
