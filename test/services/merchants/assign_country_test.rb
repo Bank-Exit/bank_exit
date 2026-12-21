@@ -51,6 +51,19 @@ module Merchants
       assert_nil merchant.reload.country
     end
 
+    test 'should wait after a lookup giving no country' do
+      create_merchant_without_country(:atlantic_ocean)
+      AssignCountry.lookup_delay = 1
+      service = AssignCountry.new
+      delays = []
+
+      stub_method(service, :sleep, ->(_original, delay) { delays << delay }) do
+        service.call
+      end
+
+      assert_equal [1], delays
+    end
+
     private
 
     # Skips the validations, which require a country.

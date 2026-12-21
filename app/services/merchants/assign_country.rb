@@ -41,12 +41,14 @@ module Merchants
       return unless merchant.latitude && merchant.longitude
 
       result = Geocoder.search([merchant.latitude, merchant.longitude]).first
+
+      # After each lookup, even without result: it counts in the rate limit.
+      sleep lookup_delay
+
       country_code = result&.country_code&.upcase
       return unless country_code
 
       country_code = precise_country_code(result, country_code)
-
-      sleep lookup_delay
 
       {
         id: merchant.id,
