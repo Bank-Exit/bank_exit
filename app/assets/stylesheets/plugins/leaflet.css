@@ -1,5 +1,5 @@
 .leaflet-container {
-    background: var(--bg-base-100);
+    background: var(--color-base-100);
 }
 
 .leaflet-control-attribution {

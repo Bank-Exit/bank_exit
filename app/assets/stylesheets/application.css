@@ -35,7 +35,3 @@ textarea {
     min-height: 120px;
     field-sizing: content;
 }
-
-abbr {
-    cursor: help;
-}

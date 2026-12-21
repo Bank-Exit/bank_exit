@@ -1,4 +1,9 @@
-@layer utils {
+/*
+ * In `utilities`, not `components`: daisyUI declares its components there, in
+ * sublayers that `.avatar > div` (`display: block`, `overflow: hidden`) would
+ * win over.
+ */
+@layer utilities {
     .kyc-badge {
         @apply relative flex items-center justify-center overflow-visible rounded-full;
         @apply select-none text-center font-bold leading-none;
