@@ -214,10 +214,7 @@ class FetchMerchants < ApplicationService
 
   # Store data into database within a batch insert
   def upsert_merchants_to_database(geojson)
-    rows = geojson['features']
-    data = rows.map do |feature|
-      Merchants::FeatureMapper.new(feature).to_h
-    end.compact_blank
+    data = geojson['features'].map { Merchants::FeatureMapper.new(it).to_h }
 
     Merchant.upsert_all(data, unique_by: :identifier)
   end
