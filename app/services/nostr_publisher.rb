@@ -24,7 +24,7 @@ class NostrPublisher < ApplicationService
 
   def call
     return unless merchants_count.positive?
-    return unless merchants.group_by(&:country).any?
+    return if merchants.empty?
 
     @nostr_event = merchant_sync.nostr_event || merchant_sync.create_nostr_event!(identifier: identifier)
 
@@ -49,7 +49,6 @@ class NostrPublisher < ApplicationService
       end
 
       @errors << e.message
-      next
     end
 
     raise NostrErrors::PublicationError, @errors.join(' | ') if @responses.blank?
