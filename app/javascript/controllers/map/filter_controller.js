@@ -39,30 +39,18 @@ export default class extends Controller {
   }
 
   #updateBrowserUrl() {
-    const form = this.element;
-    const formData = new FormData(form);
     const newParams = new URLSearchParams();
 
-    for (const [key, value] of formData.entries()) {
-      const inputs = Array.from(
-        form.querySelectorAll(`[name="${CSS.escape(key)}"]`),
-      );
-      const isArrayField = key.endsWith("[]");
+    // The form data only holds the checked boxes.
+    for (const [key, value] of new FormData(this.element)) {
+      if (value.trim() === "") continue;
 
-      const matchingInput = inputs.find((input) => input.value === value);
-      if (!matchingInput) continue;
-
-      const isCheckbox = matchingInput.type === "checkbox";
-      const isChecked = isCheckbox ? matchingInput.checked : true;
-      const isFilled = value !== null && value.toString().trim() !== "";
-      const isDefaultBlank = matchingInput.tagName === "SELECT" && value === "";
-
-      if (isChecked && isFilled && !isDefaultBlank) {
-        if (isArrayField) {
-          newParams.append(key, value);
-        } else {
-          newParams.set(key, value);
-        }
+      if (key.endsWith("[]")) {
+        newParams.append(key, value);
+      } else {
+        // Set once: the category select and its quick checkboxes give the
+        // same value.
+        newParams.set(key, value);
       }
     }
 
