@@ -21,8 +21,10 @@
     animation-timeline: scroll();
 }
 
-mark {
-    @apply bg-primary text-primary-content rounded-sm;
+@layer base {
+    mark {
+        @apply bg-primary text-primary-content rounded-sm;
+    }
 }
 
 [disabled] {

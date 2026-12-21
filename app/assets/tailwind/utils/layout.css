@@ -6,10 +6,10 @@
     @apply absolute top-1/2 left-1/2 -translate-1/2;
 }
 
-.scrollable-url {
-    overflow-x: auto !important;
-    white-space: nowrap !important;
-    width: 100% !important;
-    text-overflow: clip !important;
+@utility scrollable-url {
+    overflow-x: auto;
+    white-space: nowrap;
+    width: 100%;
+    text-overflow: clip;
     max-width: 100%;
 }

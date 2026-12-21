@@ -27,19 +27,22 @@
 @import "./utils/layout.css";
 @import "./utils/visibility.css";
 
-/* Components */
-@import "./components/megamenu.css";
+/*
+ * Components. DaisyUI declares its components in `utilities`: the ones
+ * styling a daisyUI element (tooltip, collapse, ...) must be there too.
+ */
+@import "./components/megamenu.css" layer(components);
 @import "./components/markdown.css";
 @import "./components/mermaid.css";
 @import "./components/map.css";
 @import "./components/kyc-badges.css";
 @import "./components/coins.css";
 @import "./components/daisyui-overrides.css";
-@import "./components/article.css";
-@import "./components/charts.css";
-@import "./components/flashes.css";
+@import "./components/article.css" layer(components);
+@import "./components/charts.css" layer(utilities);
+@import "./components/flashes.css" layer(utilities);
 @import "./components/search-filters.css";
-@import "./components/json.css";
+@import "./components/json.css" layer(utilities);
 @import "./components/shortcuts.css";
 
 @theme {

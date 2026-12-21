@@ -1,4 +1,4 @@
-.bg-striped {
+@utility bg-striped {
     --stripe-color: color-mix(
         in srgb,
         var(--color-base-content) 10%,

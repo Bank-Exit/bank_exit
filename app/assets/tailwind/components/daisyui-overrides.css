@@ -84,7 +84,9 @@
 }
 
 /* Patch broken DaisyUi component */
-.collapse-menu-title {
-    @apply font-semibold text-base-content/70;
-    @apply group-has-hover:menu-active group-has-hover:text-neutral-content;
+@layer utilities {
+    .collapse-menu-title {
+        @apply font-semibold text-base-content/70;
+        @apply group-has-hover:menu-active group-has-hover:text-neutral-content;
+    }
 }
