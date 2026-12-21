@@ -17,6 +17,13 @@
   <% end %>
 <% end %>
 
+<%# In a block: Turbo does not escape a string, and OpenStreetMap names the start. %>
+<% if @use_my_position && @start_address.present? %>
+  <%= turbo_stream.update :itinerary_position_status do %>
+    <%= t('merchants.itineraries.new.located_at', address: @start_address) %>
+  <% end %>
+<% end %>
+
 <%= turbo_stream.update :map_details do %>
   <%= render 'merchants/itineraries/details',
              route: @route,

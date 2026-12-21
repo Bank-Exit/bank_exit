@@ -1,6 +1,9 @@
 import AutocompleteController from "controllers/autocomplete_controller";
-
-const LOCATE_OPTIONS = { timeout: 10000, maximumAge: 60000 };
+import {
+  LOCATE_OPTIONS,
+  hidePositionStatus,
+  showPositionStatus,
+} from "controllers/helpers/position_status";
 
 export default class extends AutocompleteController {
   static targets = [
@@ -82,7 +85,7 @@ export default class extends AutocompleteController {
   #locate() {
     this.inputTarget.disabled = true;
     this.#toggleSubmits(false);
-    this.positionStatusTarget.textContent = this.positionStringsValue.locating;
+    this.#showStatus("locating");
 
     navigator.geolocation.getCurrentPosition(
       ({ coords }) => this.#rememberPosition(coords),
@@ -97,7 +100,7 @@ export default class extends AutocompleteController {
 
     this.latitudeTarget.value = latitude;
     this.longitudeTarget.value = longitude;
-    this.positionStatusTarget.textContent = "";
+    this.#showStatus("located");
     this.#toggleSubmits(true);
   }
 
@@ -107,15 +110,24 @@ export default class extends AutocompleteController {
     this.positionTarget.checked = false;
     sessionStorage.setItem("myPosition", "false");
     this.#forgetPosition();
-    this.positionStatusTarget.textContent = this.positionStringsValue.error;
+    this.#showStatus("error");
   }
 
   #forgetPosition() {
     this.latitudeTarget.value = "";
     this.longitudeTarget.value = "";
-    this.positionStatusTarget.textContent = "";
+    hidePositionStatus(this.positionStatusTarget);
     this.inputTarget.disabled = false;
     this.#toggleSubmits(true);
+  }
+
+  // Once the itinerary is computed, the server shows the start address.
+  #showStatus(status) {
+    showPositionStatus(
+      this.positionStatusTarget,
+      status,
+      this.positionStringsValue[status],
+    );
   }
 
   #toggleSubmits(enabled) {

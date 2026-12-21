@@ -26,6 +26,37 @@ module Merchants
       end
     end
 
+    test 'should show the start identified from the position of the browser' do
+      stub_osrm_success
+
+      post_itinerary(use_my_position: '1', latitude: '48.8566', longitude: '2.3522')
+
+      assert_select 'turbo-stream[action="update"][target="itinerary_position_status"] template',
+                    text: 'Start identified: Bourg-La-Reine'
+    end
+
+    test 'should escape the start identified by OSRM' do
+      routing = {
+        code: 'Ok',
+        routes: [{ distance: 1200, duration: 600, legs: [], geometry: '' }],
+        waypoints: [{ name: '<img src=x onerror=alert(1)>' }]
+      }
+      stub_request(:get, %r{router\.project-osrm\.org/route/v1/driving}).to_return_json(body: routing)
+
+      post_itinerary(use_my_position: '1', latitude: '48.8566', longitude: '2.3522')
+
+      assert_includes response.body, 'Start identified: &lt;img src=x onerror=alert(1)&gt;'
+      assert_not_includes response.body, '<img src=x'
+    end
+
+    test 'should not show the start identified from an address' do
+      stub_osrm_success
+
+      post_itinerary(my_address: 'Paris')
+
+      assert_select 'turbo-stream[target="itinerary_position_status"]', count: 0
+    end
+
     test 'should not compute the itinerary without the position of the browser' do
       post_itinerary(use_my_position: '1', my_address: 'Paris')
 

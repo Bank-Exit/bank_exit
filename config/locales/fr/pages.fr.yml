@@ -372,6 +372,12 @@ fr:
         open_in: "Ouvrir dans %{app}"
         locating: "Localisation en cours…"
         locate_error: "Votre position n'a pas pu être obtenue : saisissez votre adresse."
+        located: "Position obtenue : elle sera envoyée au lancement de la recherche."
+        located_at: "Départ identifié : %{address}"
+        tooltip_my_position_html:
+          - <p>Votre navigateur vous demande l'autorisation de transmettre votre position à Sortie de Banque, seulement au lancement de la recherche.</p>
+          - <p>Pour calculer le trajet, Sortie de Banque transmet cette position au webservice externe <b>OSRM</b>. Avec une application externe, c'est cette application qui la reçoit.</p>
+          - <p>Votre position n'est pas conservée, ni dans l'adresse de la page, ni dans les journaux du serveur.</p>
 
       details:
         no_results: L'adresse n'a pu été trouvée.

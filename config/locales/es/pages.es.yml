@@ -371,6 +371,12 @@ es:
         open_in: "Abrir en %{app}"
         locating: "Localizando…"
         locate_error: "No se ha podido obtener su ubicación: introduzca su dirección."
+        located: "Posición obtenida: se enviará al iniciar la búsqueda."
+        located_at: "Salida identificada: %{address}"
+        tooltip_my_position_html:
+          - <p>Su navegador le pide permiso para transmitir su posición a Bank-Exit, solo al iniciar la búsqueda.</p>
+          - <p>Para calcular el trayecto, Bank-Exit transmite esta posición al servicio web externo <b>OSRM</b>. Con una aplicación externa, es esta aplicación la que la recibe.</p>
+          - <p>Su posición no se conserva, ni en la dirección de la página ni en los registros del servidor.</p>
 
       details:
         no_results: No se pudo encontrar la dirección.

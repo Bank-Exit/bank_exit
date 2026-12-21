@@ -30,6 +30,7 @@ module Merchants
       return if @no_results
 
       @my_lat, @my_lon = start
+      @use_my_position = use_my_position?
       compute_routing
     end
 

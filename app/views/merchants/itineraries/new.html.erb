@@ -22,6 +22,7 @@
                               address_search_url_value: addresses_search_path,
                               address_position_strings_value: {
                                 locating: t('.locating'),
+                                located: t('.located'),
                                 error: t('.locate_error')
                               },
                               action: 'turbo:submit-start->address#disableInputs turbo:submit-end->address#enableInputs'
@@ -47,30 +48,40 @@
 
             <datalist id="addresses" data-address-target="datalist"></datalist>
 
-            <%= f.input :use_my_position,
-                        as: :boolean,
-                        wrapper_html: {
-                          hidden: true,
-                          data: { address_target: :positionWrapper }
-                        },
-                        input_html: {
-                          data: {
-                            address_target: :position,
-                            action: 'change->address#togglePosition'
-                          }
-                        } %>
+            <div
+              class="space-y-1"
+              hidden
+              data-address-target="positionWrapper"
+            >
+              <div class="flex items-center justify-between gap-2">
+                <%= f.input :use_my_position,
+                            as: :boolean,
+                            wrapper_html: { class: 'min-w-0' },
+                            hint_html: { class: 'whitespace-normal' },
+                            input_html: {
+                              data: {
+                                address_target: :position,
+                                action: 'change->address#togglePosition'
+                              }
+                            } %>
+
+                <p>
+                  <%= render 'application/tooltip',
+                             text: t('.tooltip_my_position_html').join('<br />'),
+                             position: :left %>
+                </p>
+              </div>
+
+              <%= render 'application/position_status',
+                         controller: :address,
+                         id: :itinerary_position_status %>
+            </div>
 
             <%= f.hidden_field :latitude,
                                data: { address_target: :latitude } %>
 
             <%= f.hidden_field :longitude,
                                data: { address_target: :longitude } %>
-
-            <p
-              class="text-sm"
-              role="status"
-              data-address-target="positionStatus"
-            ></p>
           </div>
         </fieldset>
 

@@ -371,6 +371,12 @@ en:
         open_in: "Open in %{app}"
         locating: "Locating…"
         locate_error: "Your location could not be found: enter your address."
+        located: "Position found: it will be sent when you start the search."
+        located_at: "Start identified: %{address}"
+        tooltip_my_position_html:
+          - <p>Your browser asks for your permission to send your position to Bank-Exit, only when you start the search.</p>
+          - <p>To compute the route, Bank-Exit sends this position to the external webservice <b>OSRM</b>. With an external app, that app receives it.</p>
+          - <p>Your position is not kept, neither in the address of the page nor in the server logs.</p>
 
       details:
         no_results: Address couldn't be found.

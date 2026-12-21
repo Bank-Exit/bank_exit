@@ -371,6 +371,12 @@ de:
         open_in: "In %{app} öffnen"
         locating: "Standort wird ermittelt…"
         locate_error: "Dein Standort konnte nicht ermittelt werden: gib deine Adresse ein."
+        located: "Standort ermittelt: Er wird beim Start der Suche übermittelt."
+        located_at: "Erkannter Start: %{address}"
+        tooltip_my_position_html:
+          - <p>Dein Browser bittet dich um die Erlaubnis, deinen Standort an Bank-Exit zu übermitteln, erst beim Start der Suche.</p>
+          - <p>Um die Route zu berechnen, übermittelt Bank-Exit diesen Standort an den externen Dienst <b>OSRM</b>. Mit einer externen App erhält diese App ihn.</p>
+          - <p>Dein Standort wird nicht gespeichert, weder in der Adresse der Seite noch in den Serverprotokollen.</p>
 
       details:
         no_results: Adresse konnte nicht gefunden werden.
