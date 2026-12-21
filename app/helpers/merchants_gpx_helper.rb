@@ -53,15 +53,12 @@ module MerchantsGPXHelper
     coins_summary = merchant_coins_summary(merchant)
     lines << coins_summary if coins_summary.present?
 
-    # Category
     lines << "🏛️ Service: #{category}" if merchant.category.present?
 
     lines.concat(merchant_address_lines(merchant))
 
-    # Opening hours
     lines << "🕒 #{merchant.opening_hours}" if merchant.opening_hours.present?
 
-    # Contact info
     merchant.all_contacts.each do |contact_way, contact_value|
       icon = CONTACT_ICONS.fetch(contact_way, '🌐')
 

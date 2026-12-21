@@ -40,9 +40,8 @@ module Merchants
         street: street,
         postcode: postcode,
         city: city,
-        # As country is almost never returned by OSM, reverse
-        # geocoding is used to assign the corresponding country
-        # associated to a given lat/lon.
+        # No country: OSM almost never gives it, it is assigned from the
+        # coordinates by `Merchants::AssignCountry`.
         full_address: full_address.presence,
 
         website: website,

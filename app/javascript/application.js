@@ -24,7 +24,6 @@ Turbo.config.forms.confirm = (message, _element) => {
 window.addEventListener("click", (e) => {
   document.querySelectorAll(".dropdown").forEach((dropdown) => {
     if (!dropdown.contains(e.target)) {
-      // Click was outside the dropdown, close it
       dropdown.open = false;
     }
   });

@@ -87,7 +87,6 @@ class SocialUrlPrefixer
     end
 
     def clean_handle(value)
-      # Remove leading "@" and any GET parameters or fragments
       value.strip.delete_prefix('@').split(/[?#]/).first
     end
 

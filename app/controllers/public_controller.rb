@@ -26,7 +26,6 @@ class PublicController < ApplicationController
     @layout_tutorials ||= Tutorial.all(decorate: true)
   end
 
-  # Remove empty GET params from URL
   def url_without_blank_params(url)
     uri = URI.parse(url)
     query = Rack::Utils.parse_nested_query(uri.query).compact_blank

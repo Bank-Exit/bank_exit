@@ -49,9 +49,7 @@ module ApplicationHelper
     locale.to_sym == :fr ? 'fr' : 'en'
   end
 
-  # Find the corresponding flag associated to a
-  # language code. Tweak the country if the language
-  # is not linked to a flag directly.
+  # English has no flag of its own: the British one is used.
   def emoji_by_locale(locale)
     locale = locale.to_s.upcase
     country = { 'EN' => 'GB' }.fetch(locale, locale)

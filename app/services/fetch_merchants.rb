@@ -72,7 +72,6 @@ class FetchMerchants < ApplicationService
 
   private
 
-  # Broadcast with message scoped by locale
   def broadcast_success
     return unless @merchant_sync.added_merchants_count.positive?
 
@@ -212,7 +211,6 @@ class FetchMerchants < ApplicationService
     end
   end
 
-  # Store data into database within a batch insert
   def upsert_merchants_to_database(geojson)
     data = geojson['features'].map { Merchants::FeatureMapper.new(it).to_h }
 
