@@ -90,19 +90,7 @@ label.pretty-checkbox {
     opacity: 0.5;
 }
 
-.fieldset-legend {
-    justify-content: flex-start;
-}
-
-.label {
-    white-space: normal;
-}
-
 .with-error {
     color: var(--color-error);
     font-size: 0.75rem;
-}
-
-select optgroup {
-    font-weight: bold;
 }

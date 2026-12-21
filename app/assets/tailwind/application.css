@@ -23,6 +23,7 @@
 
 /* Utilities */
 @import "./utils/backgrounds.css";
+@import "./utils/banners.css" layer(utilities);
 @import "./utils/effects.css";
 @import "./utils/layout.css";
 @import "./utils/visibility.css";
@@ -44,6 +45,10 @@
 @import "./components/search-filters.css";
 @import "./components/json.css" layer(utilities);
 @import "./components/shortcuts.css";
+@import "./components/breadcrumbs.css" layer(utilities);
+@import "./components/forms.css" layer(components);
+@import "./components/pagy.css" layer(components);
+@import "./components/ribbon.css" layer(components);
 
 @theme {
     /* Tailwind default stack, with the country flags first (see `base/fonts.css`). */
@@ -58,6 +63,15 @@
     --color-monero: #ff6600;
     --color-june: #f8ed5a;
     --color-telegram: #27a7e7;
+
+    /* Generates `animate-rotating`, slower than `animate-spin`. */
+    --animate-rotating: rotating 2s linear infinite;
+
+    @keyframes rotating {
+        to {
+            transform: rotate(360deg);
+        }
+    }
 }
 
 /*

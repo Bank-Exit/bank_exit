@@ -32,9 +32,19 @@
 }
 
 @utility fieldset-legend {
-    @apply cursor-pointer;
+    @apply cursor-pointer justify-start;
     padding-block: 0;
     margin-bottom: 0;
+}
+
+/*
+ * Long labels wrap instead of overflowing their field. Not an `@utility`,
+ * which Tailwind does not generate for `label`.
+ */
+@layer utilities {
+    .label {
+        white-space: normal;
+    }
 }
 
 @utility hero-overlay {

@@ -9,7 +9,7 @@ module MapsHelper
   MERCHANTS_FEED_TEXT_FILTERS = %w[search category country continent].freeze
   MERCHANTS_FEED_FLAG_FILTERS = %w[onchain_only delivery no_kyc].freeze
 
-  # Before the application styles, which override them in `plugins/leaflet.css`.
+  # Before the application styles, which override them in `components/map.css`.
   def map_stylesheet_tags
     stylesheet_link_tag(*LEAFLET_STYLESHEETS)
   end

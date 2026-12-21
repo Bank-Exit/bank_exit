@@ -25,6 +25,37 @@
     mark {
         @apply bg-primary text-primary-content rounded-sm;
     }
+
+    html {
+        @media (prefers-reduced-motion: no-preference) {
+            scroll-behavior: smooth;
+        }
+
+        @media (pointer: fine) {
+            overscroll-behavior: none;
+        }
+    }
+
+    ::selection {
+        background-color: var(--color-primary);
+        color: var(--color-primary-content);
+    }
+
+    select optgroup {
+        font-weight: bold;
+    }
+}
+
+/* Unlayered, to override the unlayered default style of Turbo. */
+.turbo-progress-bar {
+    height: 5px;
+    background-color: var(--color-primary);
+}
+
+/* Unlayered, to override the minimal height of the daisyUI `textarea`. */
+textarea {
+    min-height: 120px;
+    field-sizing: content;
 }
 
 [disabled] {
