@@ -107,8 +107,6 @@ export default class extends AutocompleteController {
       default:
         target.value = "";
     }
-
-    return;
   }
 
   isSelectedSuggestion() {
