@@ -38,7 +38,7 @@ module Merchants
         soft_deleted_merchants_count: payload_soft_deleted_merchants.size,
         payload_soft_deleted_merchants: payload_soft_deleted_merchants
       )
-    rescue StandardError => _e
+    rescue StandardError
       @merchant_sync.mark_as_fail!
     end
 
