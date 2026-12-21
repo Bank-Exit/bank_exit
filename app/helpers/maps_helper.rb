@@ -68,6 +68,24 @@ module MapsHelper
     session[:include_atms]
   end
 
+  # @return [Array<String>] known coins the map is filtered by
+  def selected_map_coins
+    Setting::MERCHANTS_FILTER_COINS.map(&:to_s) & Array(params[:coins])
+  end
+
+  # Other active filters of the map, to keep when the coins change.
+  def hidden_coins_filter_params
+    filters = params.slice(
+      :search, :country, :continent, :category,
+      :delivery, :order_by_survey, :onchain_only, :no_kyc, :open_now,
+      :recently_added
+    ).to_unsafe_h.compact_blank
+
+    # Remembered in session, but reset by a search without this param.
+    filters[:include_atms] = '1' if include_atms?
+    filters
+  end
+
   def map_merchants_filters_count
     count = main_map_merchants_filters_count
     count += 1 if include_atms?
