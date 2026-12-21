@@ -1,4 +1,9 @@
 import AutocompleteController from "controllers/autocomplete_controller";
+import {
+  LOCATE_OPTIONS,
+  hidePositionStatus,
+  showPositionStatus,
+} from "controllers/helpers/position_status";
 
 const LOCATION_FIELDS = [
   "city",
@@ -10,17 +15,8 @@ const LOCATION_FIELDS = [
   "aroundMe",
 ];
 
-const LOCATE_OPTIONS = { timeout: 10000, maximumAge: 60000 };
-
 // About 100 m: enough to find the city, without sending the exact position.
 const POSITION_DECIMALS = 3;
-
-// Status of the geolocation => classes of its alert. Once located, the server
-// shows the location.
-const STATUS_CLASSES = {
-  locating: ["alert-info", "animate-pulse"],
-  error: ["alert-error"],
-};
 
 export default class extends AutocompleteController {
   static targets = [
@@ -176,17 +172,16 @@ export default class extends AutocompleteController {
     this.geocoderDetailsTarget.textContent = "";
   }
 
+  // Once located, the server shows the location.
   #showStatus(status) {
-    const alert = this.positionStatusTarget;
-
-    alert.classList.remove(...Object.values(STATUS_CLASSES).flat());
-    alert.classList.add(...STATUS_CLASSES[status]);
-    alert.textContent = this.positionStringsValue[status];
-    alert.hidden = false;
+    showPositionStatus(
+      this.positionStatusTarget,
+      status,
+      this.positionStringsValue[status],
+    );
   }
 
   #hideStatus() {
-    this.positionStatusTarget.hidden = true;
-    this.positionStatusTarget.textContent = "";
+    hidePositionStatus(this.positionStatusTarget);
   }
 }

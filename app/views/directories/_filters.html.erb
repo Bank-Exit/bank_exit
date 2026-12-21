@@ -47,14 +47,7 @@
       </p>
     </div>
 
-    <%# Always rendered: a hidden live region would not announce its alert. %>
-    <div role="status">
-      <div
-        class="alert alert-soft px-3 py-2 text-xs"
-        hidden
-        data-directories-target="positionStatus"
-      ></div>
-    </div>
+    <%= render 'application/position_status', controller: :directories %>
 
     <div id="geocoder_details" data-directories-target="geocoderDetails">
       <% if around_my_position %>

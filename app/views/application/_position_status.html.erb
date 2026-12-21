@@ -1,0 +1,13 @@
+<%# locals: (controller:, id: nil) %>
+
+<%#
+  Alert of the geolocation of the browser, shown by
+  `controllers/helpers/position_status.js`. Always rendered: a hidden live
+  region would not announce its alert.
+%>
+<div role="status">
+  <%= tag.div id: id,
+              class: 'alert alert-soft px-3 py-2 text-xs',
+              hidden: true,
+              data: { "#{controller}_target": 'positionStatus' } %>
+</div>
