@@ -91,7 +91,7 @@ fr:
         address_body_help: |
           Adresse du commerçant: laisser vide ou rester approximatif pour protéger son anonymat.
 
-          Note: ce champs n'a pas de lien avec la zone de livraison et est uniquement affiché sur la fiche annuaire.
+          Note: ce champs n'a pas de lien avec la zone de livraison ou d'action et est uniquement affiché sur la fiche annuaire.
 
         new_coin_wallet: Nouveau portefeuille crypto
         coin_wallet_body_help: |
@@ -99,7 +99,7 @@ fr:
 
           Si l'adresse publique est renseignée, un QRCode sera proposée aux utilisateurs afin qu'ils puissent scanner et envoyer directement de l'argent dessus. Autrement, seule l'icône de la cryptomonnaie sera affichée.
 
-        new_delivery_zone: Nouvelle zone de livraison
+        new_delivery_zone: Nouvelle zone de livraison ou d'action
         delivery_zone_body_help: |
           L'API Nominatim sera appelée pour les entrées de type "ville" ou "département" pour récupérer les informations de géolocalisation applicables, le but étant de pouvoir filtrer en "poupées russes". Par exemple, une zone de livraison avec le pays "France" doit être compatible avec une recherche utilisateur sur la région "Corse", le département "Cher" ou la ville de "Strasbourg". Les codes ISO sont utilisés pour cela.
 

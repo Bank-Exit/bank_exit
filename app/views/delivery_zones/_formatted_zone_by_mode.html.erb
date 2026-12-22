@@ -1,24 +1,31 @@
 <%# locals: (delivery_zone:) %>
 
-<% if delivery_zone.world? %>
-  <div class="flex items-center gap-1">
-    <%= lucide_icon 'earth' %>
-    <%= DeliveryZone.human_enum_name(:modes, :world) %>
-  </div>
-<% elsif delivery_zone.country? %>
-  <%= formatted_country(delivery_zone.country_code) %>
-<% elsif delivery_zone.continent? %>
-  <span><%= t(delivery_zone.continent_code, scope: 'continents') %></span>
-<% else %>
-  <span>
-    <span>
-      <%= delivery_zone.city_name if delivery_zone.city? %>
-      <%= t(delivery_zone.department_code, scope: 'departments') if delivery_zone.department? %>
-      <%= t(delivery_zone.region_code, scope: 'regions') if delivery_zone.region? %>
+<span class="flex items-center gap-2">
+  <% if delivery_zone.world? || delivery_zone.continent? %>
+    <%= lucide_icon "earth",
+          class: "size-5 shrink-0",
+          "aria-hidden": true %>
+
+    <% if delivery_zone.world? %>
+      <%= DeliveryZone.human_enum_name(:modes, :world) %>
+    <% else %>
+      <%= t(delivery_zone.continent_code, scope: "continents") %>
+    <% end %>
+  <% elsif delivery_zone.country? %>
+    <%= formatted_country(delivery_zone.country_code) %>
+  <% else %>
+    <span aria-hidden="true">
+      <%= formatted_country(delivery_zone.country_code, show_label: false) %>
     </span>
 
-    <span class="text-base-content/70 text-sm ml-1">
-      (<%= formatted_country(delivery_zone.country_code) %>)
+    <span>
+      <%= delivery_zone.city_name if delivery_zone.city? %>
+      <%= t(delivery_zone.department_code, scope: "departments") if delivery_zone.department? %>
+      <%= t(delivery_zone.region_code, scope: "regions") if delivery_zone.region? %>
     </span>
-  </span>
-<% end %>
+
+    <span class="border-l border-current/40 pl-2 font-normal opacity-70">
+      <%= formatted_country(delivery_zone.country_code, show_flag: false) %>
+    </span>
+  <% end %>
+</span>

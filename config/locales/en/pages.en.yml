@@ -470,12 +470,12 @@ en:
 
     form:
       new_coin_wallet: New crypto wallet
-      new_delivery_zone: New delivery zone
+      new_delivery_zone: New delivery or action zone
       new_contact_way: New contact
       new_weblink: New source
 
       coin_wallet_description: Specify the cryptocurrencies accepted by the merchant and the associated public receiving address if necessary (optional)
-      delivery_zone_description: Specify the delivery zone(s) of this merchant (optional)
+      delivery_zone_description: Specify the delivery or action zone(s) of this merchant (optional)
       contact_way_description: Specify the contact method(s) of the merchant (optional)
       weblink_description: Specify the source link(s) associated with this merchant (optional)
 

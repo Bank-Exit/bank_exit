@@ -91,7 +91,7 @@ it:
         address_body_help: |
           Indirizzo del commerciante: lasciare vuoto o approssimativo per proteggerne l’anonimato.
 
-          Nota: questo campo non è collegato alla zona di consegna ed è mostrato solo nella scheda della directory.
+          Nota: questo campo non è collegato alla zona di consegna o azione ed è mostrato solo nella scheda della directory.
 
         new_coin_wallet: Nuovo portafoglio crypto
         coin_wallet_body_help: |
@@ -99,7 +99,7 @@ it:
 
           Se viene fornito un indirizzo pubblico, agli utenti verrà mostrato un codice QR da scansionare per inviare direttamente denaro. Altrimenti verrà visualizzata solo l’icona della criptovaluta.
 
-        new_delivery_zone: Nuova zona di consegna
+        new_delivery_zone: Nuova zona di consegna o azione
         delivery_zone_body_help: |
           L’API di Nominatim verrà utilizzata per le voci di tipo "città" o "dipartimento" per recuperare i dati di geolocalizzazione, con l’obiettivo di permettere un filtro "a matrioska". Ad esempio, una zona di consegna impostata su "Francia" dovrebbe essere compatibile con una ricerca utente per la regione "Corsica", il dipartimento "Cher" o la città di "Strasburgo". Vengono utilizzati i codici ISO a questo scopo.
 

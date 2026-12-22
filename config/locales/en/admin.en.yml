@@ -91,7 +91,7 @@ en:
         address_body_help: |
           Merchant's address: leave empty or vague to protect their anonymity.
 
-          Note: this field is not linked to the delivery zone and is only displayed on the directory listing.
+          Note: this field is not linked to the delivery or action zone and is only displayed on the directory listing.
 
         new_coin_wallet: New crypto wallet
         coin_wallet_body_help: |
@@ -99,7 +99,7 @@ en:
 
           If a public address is provided, a QR code will be shown to users so they can scan and send money directly. Otherwise, only the cryptocurrency icon will be displayed.
 
-        new_delivery_zone: New delivery zone
+        new_delivery_zone: New delivery or action zone
         delivery_zone_body_help: |
           The Nominatim API will be called for entries of type "city" or "department" to retrieve applicable geolocation data, with the goal of enabling nested ("Russian doll") filtering. For example, a delivery zone set to the country "France" should match a user search for the region "Corsica", the department "Cher", or the city of "Strasbourg". ISO codes are used for this.
 

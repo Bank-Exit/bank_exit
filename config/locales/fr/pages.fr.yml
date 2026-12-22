@@ -471,12 +471,12 @@ fr:
 
     form:
       new_coin_wallet: Nouveau portefeuille crypto
-      new_delivery_zone: Nouvelle zone de livraison
+      new_delivery_zone: Nouvelle zone de livraison ou d'action
       new_contact_way: Nouveau contact
       new_weblink: Nouvelle source
 
       coin_wallet_description: Spécifier les cryptomonnaies acceptées par le commerçant ainsi que l'adresse de réception publique associée si nécessaire (facultatif)
-      delivery_zone_description: Spécifier la ou les zones de livraison de ce commerçant (facultatif)
+      delivery_zone_description: Spécifier la ou les zones de livraison ou d'action de ce commerçant (facultatif)
       contact_way_description: Spécifier le ou les différents moyens de contact du commerçant (facultatif)
       weblink_description: Spécifier le ou les liens sources associés à ce commerçant (facultatif)
 

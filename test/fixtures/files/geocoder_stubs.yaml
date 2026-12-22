@@ -22,6 +22,9 @@ Paris: &paris
     address:
       ISO3166-2-lvl4: FR-IDF
       ISO3166-2-lvl6: FR-75
+    geojson:
+      type: Polygon
+      coordinates: [[[2.22, 48.81], [2.47, 48.81], [2.34, 48.91], [2.22, 48.81]]]
 "Paris, FR": *paris
 
 # Small town, returned as `town`
@@ -85,6 +88,9 @@ Tokyo:
 
 # Unknown place
 Atlantis: []
+
+# Region, searched by its name for its outline
+Île-de-France: []
 
 # Coordinates (nominatim), written as JSON arrays
 

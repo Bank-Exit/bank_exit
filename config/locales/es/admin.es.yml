@@ -91,7 +91,7 @@ es:
         address_body_help: |
           Dirección del comerciante: déjala vacía o mantenla imprecisa para proteger su anonimato.
 
-          Nota: este campo no está vinculado a la zona de entrega y solo se muestra en la ficha del directorio.
+          Nota: este campo no está vinculado a la zona de entrega o acción y solo se muestra en la ficha del directorio.
 
         new_coin_wallet: Nueva cartera cripto
         coin_wallet_body_help: |
@@ -99,7 +99,7 @@ es:
 
           Si se proporciona una dirección pública, se mostrará un código QR a los usuarios para que puedan escanearlo y enviar dinero directamente. De lo contrario, solo se mostrará el ícono de la criptomoneda.
 
-        new_delivery_zone: Nueva zona de entrega
+        new_delivery_zone: Nueva zona de entrega o acción
         delivery_zone_body_help: |
           La API de Nominatim se utilizará para entradas del tipo "ciudad" o "departamento" con el fin de recuperar los datos de geolocalización necesarios. El objetivo es permitir un filtrado jerárquico (como muñecas rusas). Por ejemplo, una zona de entrega con el país "Francia" debería coincidir con una búsqueda de usuario para la región "Córcega", el departamento "Cher" o la ciudad de "Estrasburgo". Se utilizan códigos ISO para esto.
 

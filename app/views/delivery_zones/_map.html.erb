@@ -1,0 +1,16 @@
+<%# locals: (zones:) %>
+
+<%# Isolated: the layers of Leaflet would cover the header of the site. %>
+<div
+  class="isolate h-96 overflow-hidden rounded-box print:hidden"
+  role="region"
+  aria-label="<%= DeliveryZone.model_name.human.upcase_first %>"
+  data-controller="map--delivery-zones"
+  data-map--delivery-zones-zones-value="<%= zones.to_json %>"
+  data-map--delivery-zones-attribution-html-value="<%= html_escape_once(map_attribution_html) %>"
+>
+  <div class="flex h-full items-center justify-center">
+    <%= render "application/loader_noscript",
+          message_noscript: "JavaScript is required to display the map" %>
+  </div>
+</div>

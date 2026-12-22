@@ -90,7 +90,7 @@ fr:
       directory:
         one: annuaire
         other: annuaire
-      delivery_zone: zone de livraison
+      delivery_zone: zone de livraison ou d'action
       contact_way: moyen de contact
       coin_wallet: portefeuille crypto
       weblink: source

@@ -1,4 +1,16 @@
 module DeliveryZonesHelper
+  # South-west and north-east corners of the view of each continent. The ones
+  # of its countries would be too large: Europe holds the whole of Russia.
+  CONTINENT_BOUNDS = {
+    'EU' => [[36, -12], [65.5, 42]],
+    'AF' => [[-35, -18], [38, 52]],
+    'NA' => [[7, -140], [72, -52]],
+    'SA' => [[-56, -82], [13, -34]],
+    'AS' => [[-11, 26], [55, 150]],
+    'OC' => [[-48, 110], [0, 180]],
+    'AN' => [[-85, -180], [-60, 180]]
+  }.freeze
+
   def french_departments_select_helper
     t('departments').map do |row|
       department_number = row[0].to_s.delete('FR-')
@@ -39,7 +51,37 @@ module DeliveryZonesHelper
     parts.compact_blank.join(', ').presence
   end
 
+  # Zones given to `map/delivery_zones_controller.js`.
+  #
+  # @param delivery_zones [Enumerable<DeliveryZone>]
+  # @return [Array<Hash>] without the zones whose outline was not found. Empty
+  #   when one of them is the world, which needs no map
+  def delivery_zones_for_map(delivery_zones)
+    return [] if delivery_zones.any?(&:world?)
+
+    delivery_zones.filter_map { delivery_zone_for_map(it) }
+  end
+
   private
+
+  def delivery_zone_for_map(delivery_zone)
+    if delivery_zone.country?
+      { countries: numeric_country_codes([delivery_zone.country_code]) }
+    elsif delivery_zone.continent?
+      continent_code = delivery_zone.continent_code
+      country_codes = COUNTRY_TO_CONTINENT.select { |_country, continent| continent == continent_code }.keys
+
+      { countries: numeric_country_codes(country_codes), bounds: CONTINENT_BOUNDS[continent_code] }
+    elsif delivery_zone.outline
+      { outline: delivery_zone.outline }
+    end
+  end
+
+  # ISO 3166-1 numeric codes, which identify the countries of the outlines.
+  # Kosovo has none.
+  def numeric_country_codes(country_codes)
+    country_codes.filter_map { ISO3166::Country[it]&.number }
+  end
 
   # Nominatim names the regions in English: the French ones are translated
   # from their ISO 3166-2 code, when the locales list it.

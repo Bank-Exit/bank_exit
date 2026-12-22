@@ -470,12 +470,12 @@ it:
 
     form:
       new_coin_wallet: Nuovo portafoglio crypto
-      new_delivery_zone: Nuova zona di consegna
+      new_delivery_zone: Nuova zona di consegna o azione
       new_contact_way: Nuovo mezzo di contatto
       new_weblink: Nuova fonte
 
       coin_wallet_description: Specifica le criptovalute accettate dal commerciante e, se necessario, l’indirizzo pubblico associato (opzionale)
-      delivery_zone_description: Specifica la/le zona/e di consegna di questo commerciante (opzionale)
+      delivery_zone_description: Specifica la/le zona/e di consegna o azione di questo commerciante (opzionale)
       contact_way_description: Specifica il/i metodo/i di contatto del commerciante (opzionale)
       weblink_description: Specifica il/i link di fonte associato/i a questo commerciante (opzionale)
 

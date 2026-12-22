@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_15_201518) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_22_185500) do
   create_table "active_analytics_browsers_per_days", force: :cascade do |t|
     t.string "site", null: false
     t.string "name", null: false
@@ -153,6 +153,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_201518) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "continent_code"
+    t.json "outline"
     t.index ["city_name"], name: "index_delivery_zones_on_city_name"
     t.index ["continent_code"], name: "index_delivery_zones_on_continent_code"
     t.index ["country_code"], name: "index_delivery_zones_on_country_code"

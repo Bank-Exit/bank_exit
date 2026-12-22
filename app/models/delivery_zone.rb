@@ -41,6 +41,8 @@ class DeliveryZone < ApplicationRecord
   before_validation :assign_continent, if: :continent?
 
   after_validation :geocode, if: :geocode?
+  # After the geocoding, which gives the country to search in.
+  after_validation :assign_outline, if: :outline_outdated?
 
   scope :enabled, -> { where(enabled: true) }
 
@@ -61,6 +63,14 @@ class DeliveryZone < ApplicationRecord
 
   def assign_continent
     self.continent_code = value
+  end
+
+  def assign_outline
+    self.outline = DeliveryZones::FetchOutline.call(self)
+  end
+
+  def outline_outdated?
+    errors.none? && (mode_changed? || value_changed?)
   end
 
   def geocode?
@@ -90,6 +100,7 @@ end
 #  created_at       :datetime         not null
 #  updated_at       :datetime         not null
 #  continent_code   :string
+#  outline          :json
 #
 # Indexes
 #

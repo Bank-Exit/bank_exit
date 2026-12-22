@@ -16,6 +16,7 @@ pin 'leaflet.markercluster', to: 'https://cdn.jsdelivr.net/npm/leaflet.markerclu
 pin 'leaflet/gesture_handling'
 pin 'leaflet/locate_control'
 pin 'leaflet/polyline_encoded', preload: :application
+pin 'topojson-client', to: 'https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/+esm', preload: :application
 
 pin 'sortablejs', to: 'https://ga.jspm.io/npm:sortablejs@1.15.7/modular/sortable.core.esm.js', preload: :application
 pin 'pele', to: 'https://cdn.jsdelivr.net/npm/pele@1.13.0/dist/pele.js', preload: :application

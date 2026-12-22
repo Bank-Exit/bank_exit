@@ -42,6 +42,33 @@ class DeliveryZonesHelperTest < ActionView::TestCase
     assert_nil formatted_location(Location.new(city: nil, state: nil, country_code: nil, data: {}))
   end
 
+  test 'should show a country on the map by its numeric code' do
+    delivery_zone = DeliveryZone.new(mode: :country, country_code: 'FR')
+
+    assert_equal [{ countries: ['250'] }], delivery_zones_for_map([delivery_zone])
+  end
+
+  test 'should show the countries of a continent on the map' do
+    zone = delivery_zones_for_map([DeliveryZone.new(mode: :continent, continent_code: 'EU')]).sole
+
+    assert_includes zone[:countries], '250'
+    assert_not_includes zone[:countries], '392' # Japan
+    assert_equal DeliveryZonesHelper::CONTINENT_BOUNDS['EU'], zone[:bounds]
+  end
+
+  test 'should show a city on the map by its stored outline' do
+    outline = { 'type' => 'Point', 'coordinates' => [2.35, 48.85] }
+    delivery_zones = [DeliveryZone.new(mode: :city, outline: outline), DeliveryZone.new(mode: :city)]
+
+    assert_equal [{ outline: outline }], delivery_zones_for_map(delivery_zones)
+  end
+
+  test 'should need no map when one of the zones is the world' do
+    delivery_zones = [DeliveryZone.new(mode: :country, country_code: 'FR'), DeliveryZone.new(mode: :world)]
+
+    assert_empty delivery_zones_for_map(delivery_zones)
+  end
+
   private
 
   def formatted_location(location)

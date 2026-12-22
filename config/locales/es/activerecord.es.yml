@@ -90,7 +90,7 @@ es:
       directory:
         one: directorio
         other: directorios
-      delivery_zone: zona de entrega
+      delivery_zone: zona de entrega o acción
       contact_way: medio de contacto
       coin_wallet: monedero cripto
       weblink: fuente

@@ -1,0 +1,12 @@
+<%# locals: (delivery_zone:) %>
+
+<li
+  class="
+    rounded-full border border-primary/20 bg-primary/10 px-4 py-1.5
+    font-semibold
+  "
+  title="<%= DeliveryZone.human_enum_name(:mode, delivery_zone.mode) %>"
+>
+  <%= render "delivery_zones/formatted_zone_by_mode",
+        delivery_zone: delivery_zone %>
+</li>

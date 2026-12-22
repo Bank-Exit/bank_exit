@@ -470,12 +470,12 @@ es:
 
     form:
       new_coin_wallet: Nueva cartera de criptomonedas
-      new_delivery_zone: Nueva zona de entrega
+      new_delivery_zone: Nueva zona de entrega o acción
       new_contact_way: Nuevo contacto
       new_weblink: Nueva fuente
 
       coin_wallet_description: Especifique las criptomonedas aceptadas por el comerciante y la dirección pública de recepción asociada si es necesario (opcional)
-      delivery_zone_description: Especifique la(s) zona(s) de entrega de este comerciante (opcional)
+      delivery_zone_description: Especifique la(s) zona(s) de entrega o acción de este comerciante (opcional)
       contact_way_description: Especifique los medios de contacto del comerciante (opcional)
       weblink_description: Especifique el(los) enlace(s) fuente asociados con este comerciante (opcional)
 

@@ -150,6 +150,13 @@
     fill-opacity: 0.06;
 }
 
+.map-delivery-zone {
+    stroke: var(--color-primary);
+    stroke-width: 2px;
+    fill: var(--color-primary);
+    fill-opacity: 0.25;
+}
+
 /* Position of the visitor and its accuracy, in the color of the circle
    around. */
 .leaflet-control-locate-location circle,

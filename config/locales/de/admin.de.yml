@@ -91,7 +91,7 @@ de:
         address_body_help: |
           Adresse des Händlers: leer lassen oder ungenau angeben, um seine Anonymität zu schützen.
 
-          Hinweis: Dieses Feld steht in keinem Zusammenhang mit der Lieferzone und wird nur im Verzeichniseintrag angezeigt.
+          Hinweis: Dieses Feld steht in keinem Zusammenhang mit dem Liefer- oder Einsatzgebiet und wird nur im Verzeichniseintrag angezeigt.
 
         new_coin_wallet: Neues Krypto-Wallet
         coin_wallet_body_help: |
@@ -99,7 +99,7 @@ de:
 
           Wenn eine öffentliche Adresse angegeben ist, wird den Nutzern ein QR-Code angezeigt, damit sie diesen scannen und direkt Geld senden können. Andernfalls wird nur das Symbol der Kryptowährung angezeigt.
 
-        new_delivery_zone: Neue Lieferzone
+        new_delivery_zone: Neues Liefer- oder Einsatzgebiet
         delivery_zone_body_help: |
           Die Nominatim-API wird für Einträge vom Typ „Stadt“ oder „Bezirk“ aufgerufen, um passende Geodaten abzurufen. Ziel ist es, eine verschachtelte („russische Puppen“-) Filterung zu ermöglichen. Zum Beispiel sollte eine Lieferzone mit dem Land „Frankreich“ mit einer Benutzersuche nach der Region „Korsika“, dem Departement „Cher“ oder der Stadt „Straßburg“ kompatibel sein. Dafür werden ISO-Codes verwendet.
 

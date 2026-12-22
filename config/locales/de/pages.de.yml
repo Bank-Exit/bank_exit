@@ -470,12 +470,12 @@ de:
 
     form:
       new_coin_wallet: Neue Wallet-Adresse
-      new_delivery_zone: Neues Liefergebiet
+      new_delivery_zone: Neues Liefer- oder Einsatzgebiet
       new_contact_way: Neuer Kontaktweg
       new_weblink: Neue Quelle
 
       coin_wallet_description: Gib die akzeptierten Kryptowährungen und ggf. die zugehörige öffentliche Empfangsadresse an (optional)
-      delivery_zone_description: Gib das/die Liefergebiet(e) dieses Händlers an (optional)
+      delivery_zone_description: Gib das/die Liefer- oder Einsatzgebiet(e) dieses Händlers an (optional)
       contact_way_description: Gib den/die Kontaktweg(e) des Händlers an (optional)
       weblink_description: Gib die zugehörige(n) Quelle(n) zum Händler an (optional)
 
