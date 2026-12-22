@@ -52,6 +52,10 @@ export default class extends AutocompleteController {
   }
 
   deliveryZoneChanged(event) {
+    // The current zone still applies, as in the URL, until another is chosen.
+    if (this.#isUnselectedCity(event.target)) return;
+    if (this.#isClearedCity(event.target)) return;
+
     const selectedField = event.target.dataset.directoriesTarget;
 
     LOCATION_FIELDS.filter((field) => field !== selectedField).forEach(
@@ -73,9 +77,7 @@ export default class extends AutocompleteController {
       return;
     }
 
-    if (event.target === this.cityTarget && this.cityTarget.value !== "") {
-      if (!this.isSelectedSuggestion()) return;
-    }
+    if (this.#isUnselectedCity(event.target)) return;
 
     this.#submitForm();
   }
@@ -115,7 +117,35 @@ export default class extends AutocompleteController {
     );
   }
 
+  #isUnselectedCity(field) {
+    return (
+      field === this.cityTarget &&
+      field.value !== "" &&
+      !this.isSelectedSuggestion()
+    );
+  }
+
+  // Typed without selecting a suggestion, then erased.
+  #isClearedCity(field) {
+    return (
+      field === this.cityTarget &&
+      field.value === "" &&
+      this.#hasOtherZoneThanCity()
+    );
+  }
+
+  #hasOtherZoneThanCity() {
+    return LOCATION_FIELDS.filter((field) => field !== "city").some((field) => {
+      const target = this[`${field}Target`];
+
+      return target.type === "checkbox" ? target.checked : target.value !== "";
+    });
+  }
+
   #submitForm() {
+    // A city typed without selecting a suggestion, next to the current zone.
+    if (this.#hasOtherZoneThanCity()) this.resetField("city");
+
     const params = new URLSearchParams(
       [...new FormData(this.formTarget)].filter(([, value]) => value),
     );
