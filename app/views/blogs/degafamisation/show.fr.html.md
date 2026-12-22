@@ -20,46 +20,46 @@ Un logiciel **libre** garantit quatre libertés à ses utilisateurs : l'utiliser
 
 **Gratuit** ne parle que du prix. Chrome, Gmail ou WhatsApp sont gratuits mais fermés : impossible de vérifier ce qu'ils font de vos données, qui sont justement leur moyen de paiement. À l'inverse, un logiciel libre peut être payant ou proposer une offre payante, comme Bitwarden ou Proton.
 
-**Non commercial** qualifie une licence qui rend le code lisible et modifiable, mais en interdit tout usage commercial. Le logiciel n'est alors ni libre ni open source, puisque l'une des libertés manque : c'est le cas d'Umbrel, présenté plus bas.
+**Non commercial** qualifie une licence qui rend le code lisible et modifiable, mais en interdit l'usage commercial sans l'accord de l'éditeur. Le logiciel n'est alors ni libre ni open source, puisque l'une des libertés manque : c'est le cas d'[Anytype](https://anytype.io), une application chiffrée de notes et de bases de données personnelles.
 
-| Type | <div class="text-center">Utiliser pour tout usage</div> | <div class="text-center">Étudier le code</div> | <div class="text-center">Modifier</div> | <div class="text-center">Redistribuer</div> | Prix | Exemples |
-| --- | --- | --- | --- | --- | --- | --- |
-| Libre | <div class="flex flex-col items-center gap-1 text-center"><%= status_icon(:success) %><span class="sr-only">Oui</span></div> | <div class="flex flex-col items-center gap-1 text-center"><%= status_icon(:success) %><span class="sr-only">Oui</span></div> | <div class="flex flex-col items-center gap-1 text-center"><%= status_icon(:success) %><span class="sr-only">Oui</span></div> | <div class="flex flex-col items-center gap-1 text-center"><%= status_icon(:success) %><span class="sr-only">Oui</span></div> | Gratuit ou payant | Firefox, LibreOffice, Signal |
-| Open source | <div class="flex flex-col items-center gap-1 text-center"><%= status_icon(:success) %><span class="sr-only">Oui</span></div> | <div class="flex flex-col items-center gap-1 text-center"><%= status_icon(:success) %><span class="sr-only">Oui</span></div> | <div class="flex flex-col items-center gap-1 text-center"><%= status_icon(:success) %><span class="sr-only">Oui</span></div> | <div class="flex flex-col items-center gap-1 text-center"><%= status_icon(:success) %><span class="sr-only">Oui</span></div> | Gratuit ou payant | Brave, Bitwarden, Proton Mail |
-| Non commercial | <div class="flex flex-col items-center gap-1 text-center"><%= status_icon(:error) %><span class="sr-only">Non,</span> pas d'usage commercial</div> | <div class="flex flex-col items-center gap-1 text-center"><%= status_icon(:success) %><span class="sr-only">Oui</span></div> | <div class="flex flex-col items-center gap-1 text-center"><%= status_icon(:success) %><span class="sr-only">Oui,</span> sans en tirer profit</div> | <div class="flex flex-col items-center gap-1 text-center"><%= status_icon(:success) %><span class="sr-only">Oui,</span> sans en tirer profit</div> | Gratuit ou payant | Umbrel |
-| Propriétaire gratuit | <div class="flex flex-col items-center gap-1 text-center"><%= status_icon(:error) %><span class="sr-only">Non,</span> aux conditions de l'éditeur</div> | <div class="flex flex-col items-center gap-1 text-center"><%= status_icon(:error) %><span class="sr-only">Non</span></div> | <div class="flex flex-col items-center gap-1 text-center"><%= status_icon(:error) %><span class="sr-only">Non</span></div> | <div class="flex flex-col items-center gap-1 text-center"><%= status_icon(:error) %><span class="sr-only">Non</span></div> | Gratuit | Chrome, WhatsApp, Gmail |
+| Type                 | <div class="text-center">Utiliser pour tout usage</div>                                                                                                 | <div class="text-center">Étudier le code</div>                                                                               | <div class="text-center">Modifier</div>                                                                                                            | <div class="text-center">Redistribuer</div>                                                                                                        | Prix              | Exemples                      |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- | ----------------------------- |
+| Libre                | <div class="flex flex-col items-center gap-1 text-center"><%= status_icon(:success) %><span class="sr-only">Oui</span></div>                            | <div class="flex flex-col items-center gap-1 text-center"><%= status_icon(:success) %><span class="sr-only">Oui</span></div> | <div class="flex flex-col items-center gap-1 text-center"><%= status_icon(:success) %><span class="sr-only">Oui</span></div>                       | <div class="flex flex-col items-center gap-1 text-center"><%= status_icon(:success) %><span class="sr-only">Oui</span></div>                       | Gratuit ou payant | Firefox, LibreOffice, Signal  |
+| Open source          | <div class="flex flex-col items-center gap-1 text-center"><%= status_icon(:success) %><span class="sr-only">Oui</span></div>                            | <div class="flex flex-col items-center gap-1 text-center"><%= status_icon(:success) %><span class="sr-only">Oui</span></div> | <div class="flex flex-col items-center gap-1 text-center"><%= status_icon(:success) %><span class="sr-only">Oui</span></div>                       | <div class="flex flex-col items-center gap-1 text-center"><%= status_icon(:success) %><span class="sr-only">Oui</span></div>                       | Gratuit ou payant | Brave, Bitwarden, Proton Mail |
+| Non commercial       | <div class="flex flex-col items-center gap-1 text-center"><%= status_icon(:error) %><span class="sr-only">Non,</span> pas d'usage commercial</div>      | <div class="flex flex-col items-center gap-1 text-center"><%= status_icon(:success) %><span class="sr-only">Oui</span></div> | <div class="flex flex-col items-center gap-1 text-center"><%= status_icon(:success) %><span class="sr-only">Oui,</span> sans en tirer profit</div> | <div class="flex flex-col items-center gap-1 text-center"><%= status_icon(:success) %><span class="sr-only">Oui,</span> sans en tirer profit</div> | Gratuit ou payant | Anytype                       |
+| Propriétaire gratuit | <div class="flex flex-col items-center gap-1 text-center"><%= status_icon(:error) %><span class="sr-only">Non,</span> aux conditions de l'éditeur</div> | <div class="flex flex-col items-center gap-1 text-center"><%= status_icon(:error) %><span class="sr-only">Non</span></div>   | <div class="flex flex-col items-center gap-1 text-center"><%= status_icon(:error) %><span class="sr-only">Non</span></div>                         | <div class="flex flex-col items-center gap-1 text-center"><%= status_icon(:error) %><span class="sr-only">Non</span></div>                         | Gratuit           | Chrome, WhatsApp, Gmail       |
 
 ## Les alternatives, de la plus simple à la plus avancée
 
 Inutile de tout changer en un week-end : une transition trop brutale décourage vite. Les alternatives ci-dessous sont classées de la plus simple à la plus avancée, et dans chaque usage, la plus accessible est citée en premier. Les premières étapes se font en quelques minutes, sans rien perdre ; les dernières demandent un peu de temps et de technique.
 
-| Difficulté                                      | Service des GAFAM                 | Alternatives                                  |
-| ----------------------------------------------- | --------------------------------- | --------------------------------------------- |
-| <span class="badge badge-success">Facile</span> | Google Search                     | DuckDuckGo, Startpage, SearXNG                |
-| <span class="badge badge-success">Facile</span> | Chrome, Edge, Safari              | Brave, Firefox, LibreWolf, Tor Browser        |
-| <span class="badge badge-success">Facile</span> | Google Traduction                 | Traduction de Firefox, LibreTranslate         |
-| <span class="badge badge-success">Facile</span> | WhatsApp, Messenger               | Signal, Session, Matrix                       |
-| <span class="badge badge-success">Facile</span> | Facebook, X, Instagram            | Mastodon, Nostr                               |
-| <span class="badge badge-success">Facile</span> | Google Maps, YouTube              | CoMaps, OsmAnd, NewPipe, FreeTube             |
-| <span class="badge badge-warning">Moyen</span>  | Gmail, Outlook                    | Proton Mail, Tuta                             |
-| <span class="badge badge-warning">Moyen</span>  | Une seule adresse e-mail partout  | Alias de Proton ou Tuta, SimpleLogin, addy.io |
-| <span class="badge badge-warning">Moyen</span>  | Gestionnaire de Google ou d'Apple | Bitwarden, KeePassXC                          |
-| <span class="badge badge-warning">Moyen</span>  | Google Drive, OneDrive, iCloud    | Proton Drive, Nextcloud                       |
-| <span class="badge badge-warning">Moyen</span>  | Google Docs, Microsoft 365        | CryptPad, OnlyOffice, LibreOffice             |
-| <span class="badge badge-warning">Moyen</span>  | ChatGPT, Gemini, Copilot          | LM Studio, Ollama, avec Mistral ou Qwen       |
-| <span class="badge badge-error">Avancé</span>   | Android de Google, iOS            | /e/OS, GrapheneOS, LineageOS                  |
-| <span class="badge badge-error">Avancé</span>   | Windows, macOS                    | Linux Mint, Ubuntu, Fedora, Omarchy           |
-| <span class="badge badge-error">Avancé</span>   | Cloud des GAFAM                   | Umbrel                                        |
+| Difficulté                                                 | Service des GAFAM                 | Alternatives                                  |
+| ---------------------------------------------------------- | --------------------------------- | --------------------------------------------- |
+| <span class="badge badge-soft badge-success">Facile</span> | Google Search                     | DuckDuckGo, Startpage, SearXNG                |
+| <span class="badge badge-soft badge-success">Facile</span> | Chrome, Edge, Safari              | Brave, Firefox, LibreWolf, Tor Browser        |
+| <span class="badge badge-soft badge-success">Facile</span> | Google Traduction                 | Traduction de Firefox, LibreTranslate         |
+| <span class="badge badge-soft badge-success">Facile</span> | WhatsApp, Messenger               | Signal, Session, Matrix                       |
+| <span class="badge badge-soft badge-success">Facile</span> | Facebook, X, Instagram            | Mastodon, Nostr                               |
+| <span class="badge badge-soft badge-success">Facile</span> | Google Maps, YouTube              | CoMaps, OsmAnd, NewPipe, FreeTube             |
+| <span class="badge badge-soft badge-warning">Moyen</span>  | Gmail, Outlook                    | Proton Mail, Tuta                             |
+| <span class="badge badge-soft badge-warning">Moyen</span>  | Une seule adresse e-mail partout  | Alias de Proton ou Tuta, SimpleLogin, addy.io |
+| <span class="badge badge-soft badge-warning">Moyen</span>  | Gestionnaire de Google ou d'Apple | Bitwarden, KeePassXC                          |
+| <span class="badge badge-soft badge-warning">Moyen</span>  | Google Drive, OneDrive, iCloud    | Proton Drive, Nextcloud                       |
+| <span class="badge badge-soft badge-warning">Moyen</span>  | Google Docs, Microsoft 365        | CryptPad, OnlyOffice, LibreOffice             |
+| <span class="badge badge-soft badge-warning">Moyen</span>  | ChatGPT, Gemini, Copilot          | LM Studio, Ollama, avec Mistral ou Qwen       |
+| <span class="badge badge-soft badge-error">Avancé</span>   | Android de Google, iOS            | /e/OS, GrapheneOS, LineageOS                  |
+| <span class="badge badge-soft badge-error">Avancé</span>   | Windows, macOS                    | Linux Mint, Ubuntu, Fedora, Omarchy           |
+| <span class="badge badge-soft badge-error">Avancé</span>   | Cloud des GAFAM                   | Nextcloud, Immich, Vaultwarden                |
 
 ### Le moteur de recherche
 
-<span class="badge badge-success">Facile</span>
+<span class="badge badge-soft badge-success">Facile</span>
 
 C'est le changement le plus simple : un réglage dans votre navigateur. Google enregistre chacune de vos recherches et s'en sert pour vous profiler. [DuckDuckGo](https://duckduckgo.com) ne conserve pas votre historique et s'utilise exactement comme Google. [Startpage](https://www.startpage.com) affiche des résultats de Google sans lui transmettre votre identité, et Brave Search s'appuie sur son propre index. Les plus curieux peuvent essayer SearXNG, un métamoteur libre que l'on peut même héberger soi-même.
 
 ### Le navigateur web
 
-<span class="badge badge-success">Facile</span>
+<span class="badge badge-soft badge-success">Facile</span>
 
 Le navigateur voit tout ce que vous faites en ligne : les sites visités, les formulaires remplis, les mots de passe saisis. Chrome est pourtant conçu par la plus grande régie publicitaire du monde, et Edge par Microsoft ; tous deux sont liés au compte de leur éditeur.
 
@@ -69,7 +69,7 @@ Firefox et LibreWolf traduisent aussi les pages directement sur votre ordinateur
 
 ### Les conversations et les réseaux sociaux
 
-<span class="badge badge-success">Facile</span>
+<span class="badge badge-soft badge-success">Facile</span>
 
 WhatsApp chiffre le contenu des messages, mais Meta collecte les métadonnées : qui parle à qui, quand et combien de fois. Signal est l'alternative la plus facile à adopter : il s'utilise comme WhatsApp, avec votre numéro de téléphone. [Session](<%= tutorial_path("session-messaging") %>) va plus loin en ne demandant même pas de numéro, et Matrix convient aux grands groupes, voire à un collectif qui veut son propre serveur. Tous trois sont [[E2EE|chiffrés de bout en bout]].
 
@@ -79,7 +79,7 @@ Pour publier et suivre l'actualité, Mastodon ressemble à X et s'utilise avec u
 
 ### Les cartes et la vidéo
 
-<span class="badge badge-success">Facile</span>
+<span class="badge badge-soft badge-success">Facile</span>
 
 Il suffit d'installer une application. Les cartes libres d'[[OSM|OpenStreetMap]] sont souvent plus détaillées que celles de Google, surtout pour les chemins et les commerces de proximité. [CoMaps](<%= tutorial_path("import-merchants-in-comaps") %>), très simple, et OsmAnd, plus complet, les utilisent hors connexion, sans vous localiser pour le compte d'un tiers.
 
@@ -87,7 +87,7 @@ Pour regarder YouTube sans compte ni pistage, NewPipe sur Android et FreeTube su
 
 ### La messagerie électronique
 
-<span class="badge badge-warning">Moyen</span>
+<span class="badge badge-soft badge-warning">Moyen</span>
 
 Changer d'adresse e-mail demande un peu plus d'organisation, car c'est elle qui permet de récupérer les mots de passe de presque tous vos comptes. [Proton Mail](https://proton.me/mail), basé en Suisse, et [Tuta](https://tuta.com), basé en Allemagne, chiffrent vos messages et ne lisent pas leur contenu. Tous deux proposent aussi un agenda et des contacts chiffrés, qui remplacent Google Agenda.
 
@@ -97,13 +97,13 @@ Profitez-en pour ne plus donner la même adresse à tout le monde. Utilisée par
 
 ### Les mots de passe
 
-<span class="badge badge-warning">Moyen</span>
+<span class="badge badge-soft badge-warning">Moyen</span>
 
 Confier ses mots de passe au navigateur de Google ou au trousseau d'Apple renforce encore la dépendance à leur compte. [Bitwarden](https://bitwarden.com), libre, synchronise vos mots de passe entre tous vos appareils et importe ceux de Chrome en quelques clics. [KeePassXC](https://keepassxc.org) stocke tout dans un fichier chiffré que vous gardez vous-même ; c'est vous qui le synchronisez et le sauvegardez.
 
 ### Le stockage et les documents
 
-<span class="badge badge-warning">Moyen</span>
+<span class="badge badge-soft badge-warning">Moyen</span>
 
 Déplacer ses fichiers prend du temps, surtout s'ils sont nombreux. Proton Drive est l'option la plus simple, chiffrée de bout en bout, dans le même compte que Proton Mail. [Nextcloud](https://nextcloud.com) remplace Google Drive, mais aussi l'agenda, les contacts et la galerie photo : ouvrez un compte chez un hébergeur de confiance ou installez-le sur votre propre serveur si vous êtes à l'aise avec la technique.
 
@@ -111,7 +111,7 @@ Pour les documents, [CryptPad](https://cryptpad.org) permet de rédiger à plusi
 
 ### L'intelligence artificielle
 
-<span class="badge badge-warning">Moyen</span>
+<span class="badge badge-soft badge-warning">Moyen</span>
 
 Chaque question posée à ChatGPT, Gemini ou Copilot part sur les serveurs de leur éditeur, avec ce qu'elle révèle de votre santé, de votre travail ou de vos projets. La seule façon de garder ces échanges pour soi est de faire tourner le modèle sur sa propre machine : rien ne sort de chez vous, et l'assistant fonctionne même hors connexion.
 
@@ -121,25 +121,25 @@ Pour y accéder depuis tous vos appareils, [Ollama](https://ollama.com) fait tou
 
 ### Le téléphone
 
-<span class="badge badge-error">Avancé</span>
+<span class="badge badge-soft badge-error">Avancé</span>
 
 Le smartphone est l'appareil qui en sait le plus sur nous. Un Android classique envoie en permanence des données à Google, et un iPhone vous rend entièrement dépendant des choix d'Apple, qui décide seul des applications autorisées. Changer le système d'un téléphone est une étape plus technique : elle efface son contenu, et mieux vaut la faire sur un appareil sauvegardé, voire de rechange.
 
-Le plus simple est d'acheter un téléphone vendu avec [/e/OS](https://e.foundation), un Android d'origine française débarrassé des services Google. [GrapheneOS](https://grapheneos.org), plus sécurisé, s'installe depuis un simple navigateur, mais principalement sur les téléphones Pixel, ce qui ne manque pas d'ironie : une fois installé, Google n'y a plus accès. [LineageOS](https://lineageos.org) fonctionne sur de nombreux modèles, mais son installation demande davantage de manipulations.
+Le plus simple est d'acheter un téléphone vendu avec [/e/OS](https://e.foundation), un Android d'origine française débarrassé des services Google. [GrapheneOS](https://grapheneos.org), plus sécurisé, s'installe depuis un simple navigateur, mais principalement sur les téléphones Pixel, ce qui ne manque pas d'ironie : une fois installé, Google n'y a plus accès. L'article <%= article_link_to(Blog, "grapheneos-private-phone") %> détaille ses protections, le choix du téléphone et son installation. [LineageOS](https://lineageos.org) fonctionne sur de nombreux modèles, mais son installation demande davantage de manipulations.
 
 Les applications s'installent ensuite depuis Aurora Store, qui donne accès au catalogue du Play Store sans compte Google, ou depuis [F-Droid](https://f-droid.org), qui ne propose que des logiciels libres.
 
 ### L'ordinateur
 
-<span class="badge badge-error">Avancé</span>
+<span class="badge badge-soft badge-error">Avancé</span>
 
 Windows et macOS peuvent laisser place à Linux. [Linux Mint](https://linuxmint.com), dont l'interface rappelle celle de Windows, est la distribution la plus accueillante pour débuter ; Ubuntu et Fedora sont d'autres choix répandus. On peut d'abord essayer Linux Mint depuis une clé USB, sans rien installer. Pour les plus à l'aise avec le clavier, [Omarchy](https://omarchy.org) propose un bureau moderne et entièrement configuré, piloté par des raccourcis plutôt qu'à la souris. Linux redonne aussi une seconde vie aux ordinateurs que Windows juge trop anciens.
 
 ### Le serveur à la maison
 
-<span class="badge badge-error">Avancé</span>
+<span class="badge badge-soft badge-error">Avancé</span>
 
-Dernière étape, héberger soi-même ses services : vos fichiers, vos photos ou votre assistant d'IA restent alors physiquement chez vous. [Umbrel](https://umbrel.com) rend la démarche accessible : installé sur un mini-PC ou un Raspberry Pi, ou vendu prêt à l'emploi, il propose une boutique d'applications qui s'installent en un clic, comme Nextcloud, Immich pour les photos, Vaultwarden pour les mots de passe, Ollama et Open WebUI pour l'IA, ou un [[Node|nœud]] Bitcoin. Son code est public, mais sa licence interdit l'usage commercial, ce qui n'en fait pas un logiciel libre.
+Dernière étape, héberger soi-même ses services : vos fichiers, vos photos ou votre assistant d'IA restent alors physiquement chez vous. Sur un petit ordinateur dédié, comme un mini-PC, vous pouvez installer des applications comme Nextcloud pour les fichiers, Immich pour les photos, Vaultwarden pour les mots de passe, Ollama et Open WebUI pour l'IA, ou un [[Node|nœud]] Bitcoin.
 
 Un serveur à la maison reste allumé en permanence et dépend de votre connexion : prévoyez une sauvegarde de vos données sur un autre support.
 

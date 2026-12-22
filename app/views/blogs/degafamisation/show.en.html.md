@@ -20,46 +20,46 @@ These words come up constantly when looking for an alternative, and they are oft
 
 **Free of charge** only speaks of the price. Chrome, Gmail or WhatsApp cost nothing but are closed: there is no way to check what they do with your data, which is precisely how you pay for them. Conversely, free software can be paid for or offer a paid plan, like Bitwarden or Proton.
 
-**Non-commercial** describes a license that makes the code readable and modifiable, but forbids any commercial use. The software is then neither free software nor open source, since one of the freedoms is missing: this is the case of Umbrel, presented below.
+**Non-commercial** describes a license that makes the code readable and modifiable, but forbids commercial use without the publisher's consent. The software is then neither free software nor open source, since one of the freedoms is missing: this is the case of [Anytype](https://anytype.io), an encrypted app for personal notes and databases.
 
 | Type | <div class="text-center">Use for any purpose</div> | <div class="text-center">Study the code</div> | <div class="text-center">Modify</div> | <div class="text-center">Redistribute</div> | Price | Examples |
 | --- | --- | --- | --- | --- | --- | --- |
 | Free software | <div class="flex flex-col items-center gap-1 text-center"><%= status_icon(:success) %><span class="sr-only">Yes</span></div> | <div class="flex flex-col items-center gap-1 text-center"><%= status_icon(:success) %><span class="sr-only">Yes</span></div> | <div class="flex flex-col items-center gap-1 text-center"><%= status_icon(:success) %><span class="sr-only">Yes</span></div> | <div class="flex flex-col items-center gap-1 text-center"><%= status_icon(:success) %><span class="sr-only">Yes</span></div> | Free or paid | Firefox, LibreOffice, Signal |
 | Open source | <div class="flex flex-col items-center gap-1 text-center"><%= status_icon(:success) %><span class="sr-only">Yes</span></div> | <div class="flex flex-col items-center gap-1 text-center"><%= status_icon(:success) %><span class="sr-only">Yes</span></div> | <div class="flex flex-col items-center gap-1 text-center"><%= status_icon(:success) %><span class="sr-only">Yes</span></div> | <div class="flex flex-col items-center gap-1 text-center"><%= status_icon(:success) %><span class="sr-only">Yes</span></div> | Free or paid | Brave, Bitwarden, Proton Mail |
-| Non-commercial | <div class="flex flex-col items-center gap-1 text-center"><%= status_icon(:error) %><span class="sr-only">No,</span> no commercial use</div> | <div class="flex flex-col items-center gap-1 text-center"><%= status_icon(:success) %><span class="sr-only">Yes</span></div> | <div class="flex flex-col items-center gap-1 text-center"><%= status_icon(:success) %><span class="sr-only">Yes,</span> without profit</div> | <div class="flex flex-col items-center gap-1 text-center"><%= status_icon(:success) %><span class="sr-only">Yes,</span> without profit</div> | Free or paid | Umbrel |
+| Non-commercial | <div class="flex flex-col items-center gap-1 text-center"><%= status_icon(:error) %><span class="sr-only">No,</span> no commercial use</div> | <div class="flex flex-col items-center gap-1 text-center"><%= status_icon(:success) %><span class="sr-only">Yes</span></div> | <div class="flex flex-col items-center gap-1 text-center"><%= status_icon(:success) %><span class="sr-only">Yes,</span> without profit</div> | <div class="flex flex-col items-center gap-1 text-center"><%= status_icon(:success) %><span class="sr-only">Yes,</span> without profit</div> | Free or paid | Anytype |
 | Proprietary free of charge | <div class="flex flex-col items-center gap-1 text-center"><%= status_icon(:error) %><span class="sr-only">No,</span> on the publisher's terms</div> | <div class="flex flex-col items-center gap-1 text-center"><%= status_icon(:error) %><span class="sr-only">No</span></div> | <div class="flex flex-col items-center gap-1 text-center"><%= status_icon(:error) %><span class="sr-only">No</span></div> | <div class="flex flex-col items-center gap-1 text-center"><%= status_icon(:error) %><span class="sr-only">No</span></div> | Free | Chrome, WhatsApp, Gmail |
 
 ## The alternatives, from the simplest to the most advanced
 
 There is no need to change everything in a weekend: too abrupt a transition is quickly discouraging. The alternatives below are ranked from the simplest to the most advanced, and for each use, the most accessible one comes first. The first steps take a few minutes, without losing anything; the last ones take some time and technical skill.
 
-| Difficulty                                      | GAFAM service                  | Alternatives                                 |
-| ----------------------------------------------- | ------------------------------ | -------------------------------------------- |
-| <span class="badge badge-success">Easy</span>   | Google Search                  | DuckDuckGo, Startpage, SearXNG               |
-| <span class="badge badge-success">Easy</span>   | Chrome, Edge, Safari           | Brave, Firefox, LibreWolf, Tor Browser       |
-| <span class="badge badge-success">Easy</span>   | Google Translate               | Firefox translation, LibreTranslate          |
-| <span class="badge badge-success">Easy</span>   | WhatsApp, Messenger            | Signal, Session, Matrix                      |
-| <span class="badge badge-success">Easy</span>   | Facebook, X, Instagram         | Mastodon, Nostr                              |
-| <span class="badge badge-success">Easy</span>   | Google Maps, YouTube           | CoMaps, OsmAnd, NewPipe, FreeTube            |
-| <span class="badge badge-warning">Medium</span> | Gmail, Outlook                 | Proton Mail, Tuta                            |
-| <span class="badge badge-warning">Medium</span> | One email address everywhere   | Proton or Tuta aliases, SimpleLogin, addy.io |
-| <span class="badge badge-warning">Medium</span> | Google's or Apple's manager    | Bitwarden, KeePassXC                         |
-| <span class="badge badge-warning">Medium</span> | Google Drive, OneDrive, iCloud | Proton Drive, Nextcloud                      |
-| <span class="badge badge-warning">Medium</span> | Google Docs, Microsoft 365     | CryptPad, OnlyOffice, LibreOffice            |
-| <span class="badge badge-warning">Medium</span> | ChatGPT, Gemini, Copilot       | LM Studio, Ollama, with Mistral or Qwen      |
-| <span class="badge badge-error">Advanced</span> | Google's Android, iOS          | /e/OS, GrapheneOS, LineageOS                 |
-| <span class="badge badge-error">Advanced</span> | Windows, macOS                 | Linux Mint, Ubuntu, Fedora, Omarchy          |
-| <span class="badge badge-error">Advanced</span> | GAFAM cloud                    | Umbrel                                       |
+| Difficulty                                                 | GAFAM service                  | Alternatives                                 |
+| ---------------------------------------------------------- | ------------------------------ | -------------------------------------------- |
+| <span class="badge badge-soft badge-success">Easy</span>   | Google Search                  | DuckDuckGo, Startpage, SearXNG               |
+| <span class="badge badge-soft badge-success">Easy</span>   | Chrome, Edge, Safari           | Brave, Firefox, LibreWolf, Tor Browser       |
+| <span class="badge badge-soft badge-success">Easy</span>   | Google Translate               | Firefox translation, LibreTranslate          |
+| <span class="badge badge-soft badge-success">Easy</span>   | WhatsApp, Messenger            | Signal, Session, Matrix                      |
+| <span class="badge badge-soft badge-success">Easy</span>   | Facebook, X, Instagram         | Mastodon, Nostr                              |
+| <span class="badge badge-soft badge-success">Easy</span>   | Google Maps, YouTube           | CoMaps, OsmAnd, NewPipe, FreeTube            |
+| <span class="badge badge-soft badge-warning">Medium</span> | Gmail, Outlook                 | Proton Mail, Tuta                            |
+| <span class="badge badge-soft badge-warning">Medium</span> | One email address everywhere   | Proton or Tuta aliases, SimpleLogin, addy.io |
+| <span class="badge badge-soft badge-warning">Medium</span> | Google's or Apple's manager    | Bitwarden, KeePassXC                         |
+| <span class="badge badge-soft badge-warning">Medium</span> | Google Drive, OneDrive, iCloud | Proton Drive, Nextcloud                      |
+| <span class="badge badge-soft badge-warning">Medium</span> | Google Docs, Microsoft 365     | CryptPad, OnlyOffice, LibreOffice            |
+| <span class="badge badge-soft badge-warning">Medium</span> | ChatGPT, Gemini, Copilot       | LM Studio, Ollama, with Mistral or Qwen      |
+| <span class="badge badge-soft badge-error">Advanced</span> | Google's Android, iOS          | /e/OS, GrapheneOS, LineageOS                 |
+| <span class="badge badge-soft badge-error">Advanced</span> | Windows, macOS                 | Linux Mint, Ubuntu, Fedora, Omarchy          |
+| <span class="badge badge-soft badge-error">Advanced</span> | GAFAM cloud                    | Nextcloud, Immich, Vaultwarden               |
 
 ### The search engine
 
-<span class="badge badge-success">Easy</span>
+<span class="badge badge-soft badge-success">Easy</span>
 
 This is the simplest change: a setting in your browser. Google records each of your searches and uses them to profile you. [DuckDuckGo](https://duckduckgo.com) does not keep your history and works just like Google. [Startpage](https://www.startpage.com) shows Google results without passing on your identity, and Brave Search relies on its own index. The more curious can try SearXNG, a free metasearch engine that you can even host yourself.
 
 ### The web browser
 
-<span class="badge badge-success">Easy</span>
+<span class="badge badge-soft badge-success">Easy</span>
 
 The browser sees everything you do online: the websites visited, the forms filled in, the passwords typed. Yet Chrome is built by the world's largest advertising company, and Edge by Microsoft; both are tied to their publisher's account.
 
@@ -69,7 +69,7 @@ Firefox and LibreWolf also translate pages directly on your computer, without se
 
 ### Conversations and social networks
 
-<span class="badge badge-success">Easy</span>
+<span class="badge badge-soft badge-success">Easy</span>
 
 WhatsApp encrypts the content of messages, but Meta collects the metadata: who talks to whom, when and how often. Signal is the easiest alternative to adopt: it works like WhatsApp, with your phone number. [Session](<%= tutorial_path("session-messaging") %>) goes further by not even asking for a number, and Matrix suits large groups, or a collective that wants its own server. All three are [[E2EE|end-to-end encrypted]].
 
@@ -79,7 +79,7 @@ To publish and follow the news, Mastodon looks like X and works with a simple ac
 
 ### Maps and video
 
-<span class="badge badge-success">Easy</span>
+<span class="badge badge-soft badge-success">Easy</span>
 
 All it takes is installing an app. The free maps of [[OSM|OpenStreetMap]] are often more detailed than Google's, especially for paths and local shops. [CoMaps](<%= tutorial_path("import-merchants-in-comaps") %>), very simple, and OsmAnd, more complete, use them offline, without locating you on behalf of a third party.
 
@@ -87,7 +87,7 @@ To watch YouTube without an account or tracking, NewPipe on Android and FreeTube
 
 ### Email
 
-<span class="badge badge-warning">Medium</span>
+<span class="badge badge-soft badge-warning">Medium</span>
 
 Changing your email address takes a little more organization, as it is what lets you recover the passwords of almost all your accounts. [Proton Mail](https://proton.me/mail), based in Switzerland, and [Tuta](https://tuta.com), based in Germany, encrypt your messages and do not read their content. Both also offer an encrypted calendar and contacts, which replace Google Calendar.
 
@@ -97,13 +97,13 @@ Take the opportunity to stop giving the same address to everyone. Used everywher
 
 ### Passwords
 
-<span class="badge badge-warning">Medium</span>
+<span class="badge badge-soft badge-warning">Medium</span>
 
 Entrusting your passwords to Google's browser or Apple's keychain deepens your dependence on their account. [Bitwarden](https://bitwarden.com), free software, syncs your passwords across all your devices and imports Chrome's in a few clicks. [KeePassXC](https://keepassxc.org) stores everything in an encrypted file that you keep yourself; you are the one who syncs and backs it up.
 
 ### Storage and documents
 
-<span class="badge badge-warning">Medium</span>
+<span class="badge badge-soft badge-warning">Medium</span>
 
 Moving your files takes time, especially if there are many. Proton Drive is the simplest option, end-to-end encrypted, in the same account as Proton Mail. [Nextcloud](https://nextcloud.com) replaces Google Drive, but also the calendar, contacts and photo gallery: open an account with a trusted host or install it on your own server if you are comfortable with the technical side.
 
@@ -111,7 +111,7 @@ For documents, [CryptPad](https://cryptpad.org) lets several people write encryp
 
 ### Artificial intelligence
 
-<span class="badge badge-warning">Medium</span>
+<span class="badge badge-soft badge-warning">Medium</span>
 
 Every question asked to ChatGPT, Gemini or Copilot goes to their publisher's servers, along with what it reveals about your health, your work or your plans. The only way to keep these exchanges to yourself is to run the model on your own machine: nothing leaves your home, and the assistant even works offline.
 
@@ -121,25 +121,25 @@ To reach it from all your devices, [Ollama](https://ollama.com) runs the model o
 
 ### The phone
 
-<span class="badge badge-error">Advanced</span>
+<span class="badge badge-soft badge-error">Advanced</span>
 
 The smartphone is the device that knows the most about us. A standard Android phone constantly sends data to Google, and an iPhone makes you entirely dependent on Apple's choices, as it alone decides which apps are allowed. Changing a phone's system is a more technical step: it erases its content, and is best done on a backed-up, or even spare, device.
 
-The simplest is to buy a phone sold with [/e/OS](https://e.foundation), an Android of French origin stripped of Google services. [GrapheneOS](https://grapheneos.org), more secure, installs from a simple web browser, but mainly on Pixel phones, which is somewhat ironic: once installed, Google no longer has access to it. [LineageOS](https://lineageos.org) runs on many models, but its installation takes more steps.
+The simplest is to buy a phone sold with [/e/OS](https://e.foundation), an Android of French origin stripped of Google services. [GrapheneOS](https://grapheneos.org), more secure, installs from a simple web browser, but mainly on Pixel phones, which is somewhat ironic: once installed, Google no longer has access to it. The article <%= article_link_to(Blog, "grapheneos-private-phone") %> details its protections, the choice of phone and its installation. [LineageOS](https://lineageos.org) runs on many models, but its installation takes more steps.
 
 Apps are then installed from Aurora Store, which gives access to the Play Store catalog without a Google account, or from [F-Droid](https://f-droid.org), which only offers free software.
 
 ### The computer
 
-<span class="badge badge-error">Advanced</span>
+<span class="badge badge-soft badge-error">Advanced</span>
 
 Windows and macOS can give way to Linux. [Linux Mint](https://linuxmint.com), whose interface is reminiscent of Windows, is the most welcoming distribution for beginners; Ubuntu and Fedora are other common choices. You can first try Linux Mint from a USB stick, without installing anything. For those at ease with the keyboard, [Omarchy](https://omarchy.org) offers a modern, fully configured desktop, driven by shortcuts rather than the mouse. Linux also gives a second life to computers that Windows deems too old.
 
 ### The home server
 
-<span class="badge badge-error">Advanced</span>
+<span class="badge badge-soft badge-error">Advanced</span>
 
-As a last step, you can host your own services: your files, your photos or your AI assistant then physically stay at home. [Umbrel](https://umbrel.com) makes this accessible: installed on a mini PC or a Raspberry Pi, or sold ready to use, it offers an app store whose apps install in one click, such as Nextcloud, Immich for photos, Vaultwarden for passwords, Ollama and Open WebUI for AI, or a Bitcoin [[Node|node]]. Its code is public, but its license forbids commercial use, which does not make it free software.
+As a last step, you can host your own services: your files, your photos or your AI assistant then physically stay at home. On a small dedicated computer, such as a mini PC, you can install apps such as Nextcloud for files, Immich for photos, Vaultwarden for passwords, Ollama and Open WebUI for AI, or a Bitcoin [[Node|node]].
 
 A home server stays on all the time and depends on your connection: plan a backup of your data on another medium.
 
