@@ -35,7 +35,15 @@ class OpeningHoursPresenter
     return [translate_comment(rule.comment)] if rule.comment
     return [I18n.t('opening_hours.closed')] if rule.closed?
 
-    rule.hours.map { it.join(' – ') }
+    rule.hours.map { format_range(it) }
+  end
+
+  # @param range [Array<String>] opening and closing hours, or only the
+  #   opening one when the closing one is unknown
+  def format_range(range)
+    return I18n.t('opening_hours.from', hour: range.first) if range.one?
+
+    range.join(' – ')
   end
 
   # @param comment [String] e.g. `by appointment` or `"by appointment"`,

@@ -12,9 +12,10 @@ module OpeningHours
   # The time must be local to the place: only its week day, hour and minute are
   # used. Public holidays are ignored.
   #
-  # A place is never considered open from a rule without hours, such as
-  # `Sa "by appointment"`, or from an unsupported rule. When the days of this
-  # rule are known (e.g. `Sa 10:00+`), the other days are still checked.
+  # A place is never considered open from hours without a known end, such as
+  # `Sa 10:00+`, from a rule without hours, such as `Sa "by appointment"`, or
+  # from an unsupported rule. When the days of this unsupported rule are known
+  # (e.g. `Sa 10:00+ "on weekends"`), the other days are still checked.
   # Otherwise (e.g. `Dec off`), it could apply to any day, so the place is never
   # considered open.
   class Checker
@@ -23,7 +24,7 @@ module OpeningHours
     ALWAYS_OPEN = '24/7'.freeze
 
     # Days followed by unsupported hours and/or a comment only,
-    # e.g. `Sa 10:00+ "on weekends"` or `Sa, Su 10:00+`.
+    # e.g. `Sa 10:00+ "on weekends"` or `Sa, Su 10:00-18:00+`.
     DAY_RANGE = /(?:#{DAYS.join('|')})(?:-(?:#{DAYS.join('|')}))?/
     UNSUPPORTED_RULE = /\A(?<days>#{DAY_RANGE}(?:, #{DAY_RANGE})*) [\d:+\-, ]*(?:"[^"]*")?\z/
     private_constant :DAYS, :MINUTES_PER_DAY, :ALWAYS_OPEN, :DAY_RANGE, :UNSUPPORTED_RULE
@@ -99,6 +100,8 @@ module OpeningHours
     def open_at?(rule, minutes)
       rule.hours.any? do |range|
         opening, closing = range.map { to_minutes(it) }
+        next if closing.nil?
+
         closing += MINUTES_PER_DAY if closing <= opening
 
         minutes >= opening && minutes < closing

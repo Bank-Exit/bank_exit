@@ -37,7 +37,11 @@ module OpeningHours
       # Comments and unsupported rules on other days
       ['Mo-Fr 09:00-12:00, Sa "by appointment"', '2026-12-07 10:00', 0],
       ['Mo-Fr 09:00-19:00; Sa "by appointment"', '2026-12-07 11:00', 0],
-      ['Mo-Fr 09:00-19:00; Sa,Su 10:00+', '2026-12-07 11:00', 0]
+      ['Mo-Fr 09:00-19:00; Sa 10:00+ "on weekends"', '2026-12-07 11:00', 0],
+      # Hours without a known end
+      ['Mo-Fr 09:00-19:00; Sa,Su 10:00+', '2026-12-07 11:00', 0],
+      ['Mo 10:00-12:00,14:00+', '2026-12-07 11:00', 0],
+      ['Tu-Fr 11:00+; Sa 09:00+; Su 09:00-20:00; Mo 07:00-16:00; Tu-Su 07:00+', '2026-12-07 11:00', 3]
     ].each do |opening_hours, time, index|
       test "should find the open rule #{index} of #{opening_hours.inspect} on #{time}" do
         assert_equal index, Checker.open_rule_index(opening_hours, Time.zone.parse(time))
@@ -67,9 +71,12 @@ module OpeningHours
       ['Mo-Fr 09:00-12:00, Sa "by appointment"', '2026-12-12 10:00'],
       ['Mo-Fr 09:00-19:00; Sa "by appointment"', '2026-12-12 11:00'],
       ['Mo-Fr 09:00-19:00; Fr "by appointment"', '2026-12-11 11:00'],
+      # Hours without a known end
+      ['Mo-Fr 10:00+', '2026-12-07 11:00'],
+      ['Mo 10:00-12:00,14:00+', '2026-12-07 15:00'],
+      ['Su 09:00-20:00; Tu-Su 07:00+', '2026-12-13 11:00'],
       # Unsupported or missing values
       ['"by appointment"', '2026-12-07 11:00'],
-      ['Mo-Fr 10:00+', '2026-12-07 11:00'],
       ['Mo-Fr 10:00-18:00; Dec off', '2026-12-07 11:00'],
       ['', '2026-12-07 11:00'],
       [nil, '2026-12-07 11:00']
@@ -105,6 +112,7 @@ module OpeningHours
       ['Mo-Sa 10:00-18:00; Su off', '2026-12-07 09:00'],
       ['Mo-Fr 10:00-18:00', '2026-12-13 11:00'],
       ['Mo-Fr 09:00-12:00, Sa "by appointment"', '2026-12-12 10:00'],
+      ['Mo-Fr 10:00+', '2026-12-07 11:00'],
       # Closed rule with additional hours on the same day
       ['Mo-Fr 09:00-18:00, We off, We 14:00-16:00', '2026-12-09 10:00'],
       # Unsupported or missing values

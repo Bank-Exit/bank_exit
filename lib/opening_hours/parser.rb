@@ -16,7 +16,9 @@ module OpeningHours
   class Parser
     # - raw:        text of the rule, to display the unsupported ones
     # - days:       single days (`["Mo"]`) and ranges of days (`["Mo", "Fr"]`)
-    # - hours:      ranges of hours (`["10:00", "12:00"]`), empty when closed
+    # - hours:      ranges of hours (`["10:00", "12:00"]`) and opening hours
+    #               without a known end (`["10:00"]` for `10:00+`), empty when
+    #               closed
     # - comment:    text between quotes instead of the hours, e.g.
     #               "by appointment" in `Sa "by appointment"`, `nil` otherwise
     # - additional: whether the rule follows a `,` instead of a `;`: it adds
@@ -33,15 +35,16 @@ module OpeningHours
 
     DAY = /(?:Mo|Tu|We|Th|Fr|Sa|Su)/
     DAYS = /#{DAY}(?:-#{DAY})?/
-    HOURS = /\d{1,2}:\d{2}-\d{1,2}:\d{2}/
+    HOUR = /\d{1,2}:\d{2}/
+    HOURS = /#{HOUR}(?:-#{HOUR}|\+)/
     RULE = /
       \A(?<days>#{DAYS}(?:,#{DAYS})*)\s
       (?:off|closed|(?<hours>#{HOURS}(?:,#{HOURS})*)|"(?<comment>[^"]+)")\z
     /x
     # A `,` between the end of a rule and the days of the next one, e.g. in
     # "Mo-Fr 09:00-12:00, Sa 14:00-16:00".
-    ADDITIONAL_RULE_SEPARATOR = /(?<=\d|off|closed|"),(?=#{DAY})/
-    private_constant :DAY, :DAYS, :HOURS, :RULE, :ADDITIONAL_RULE_SEPARATOR
+    ADDITIONAL_RULE_SEPARATOR = /(?<=\d|\+|off|closed|"),(?=#{DAY})/
+    private_constant :DAY, :DAYS, :HOUR, :HOURS, :RULE, :ADDITIONAL_RULE_SEPARATOR
 
     # @param opening_hours [String, nil] e.g. "Mo-Fr 07:00-21:30; Sa-Su 09:00-22:00"
     # @return [Array<Rule>]
@@ -75,9 +78,9 @@ module OpeningHours
       )
     end
 
-    # @param ranges [String, nil] e.g. "Mo-We,Fr" or "10:00-12:00,14:00-18:00"
+    # @param ranges [String, nil] e.g. "Mo-We,Fr" or "10:00-12:00,14:00+"
     def split_ranges(ranges)
-      ranges.to_s.split(',').map { it.split('-') }
+      ranges.to_s.split(',').map { it.delete_suffix('+').split('-') }
     end
 
     def cleaned_opening_hours

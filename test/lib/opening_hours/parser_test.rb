@@ -25,7 +25,22 @@ module OpeningHours
       assert_equal [[%w[Mo Fr]]], Parser.call('PH,Mo-Fr 10:00-14:00; PH off').map(&:days)
     end
 
-    ['24/7', '"by appointment"', 'Mo-Fr', 'Mo-Fr 10:00+', 'Foo 10:00-12:00'].each do |opening_hours|
+    test 'should parse the hours without a known end' do
+      rules = Parser.call('Tu-Fr 11:00+; Sa 10:00-12:00, 14:00+')
+
+      assert_equal [[%w[Tu Fr]], [%w[Sa]]], rules.map(&:days)
+      assert_equal [[%w[11:00]], [%w[10:00 12:00], %w[14:00]]], rules.map(&:hours)
+      assert_equal [false, false], rules.map(&:closed?)
+    end
+
+    test 'should split an additional rule after hours without a known end' do
+      rules = Parser.call('Mo-Fr 10:00+, Sa 14:00-16:00')
+
+      assert_equal [[%w[Mo Fr]], [%w[Sa]]], rules.map(&:days)
+      assert_equal [false, true], rules.map(&:additional)
+    end
+
+    ['24/7', '"by appointment"', 'Mo-Fr', 'Mo-Fr 10:00-12:00+', 'Foo 10:00-12:00'].each do |opening_hours|
       test "should keep the unsupported #{opening_hours.inspect} as is" do
         rule = Parser.call(opening_hours).first
 

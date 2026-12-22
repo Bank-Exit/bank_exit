@@ -25,6 +25,10 @@ class OpeningHoursPresenterTest < ActiveSupport::TestCase
     'Mo,Th 10:00-18:00; Su off' => {
       en: [['Monday, thursday', ['10:00 – 18:00']], ['Sunday', ['Closed']]],
       fr: [['Lundi, jeudi', ['10:00 – 18:00']], ['Dimanche', ['Fermé']]]
+    },
+    'Tu-Fr 11:00+; Sa 10:00-12:00, 14:00+' => {
+      en: [['Tuesday – friday', ['From 11:00']], ['Saturday', ['10:00 – 12:00', 'From 14:00']]],
+      fr: [['Mardi – vendredi', ['À partir de 11:00']], ['Samedi', ['10:00 – 12:00', 'À partir de 14:00']]]
     }
   }.each do |opening_hours, schedules|
     schedules.each do |locale, expected_schedule|
@@ -34,15 +38,15 @@ class OpeningHoursPresenterTest < ActiveSupport::TestCase
     end
   end
 
-  ['24/7', 'Mo-Fr', 'Mo-Fr 10:00+', 'Foo 10:00-12:00'].each do |opening_hours|
+  ['24/7', 'Mo-Fr', 'Mo-Fr 10:00-12:00+', 'Foo 10:00-12:00'].each do |opening_hours|
     test "should display the unsupported rule #{opening_hours} as is" do
       assert_equal [[opening_hours, []]], schedule(opening_hours)
     end
   end
 
   test 'should display only the unsupported rule as is' do
-    assert_equal [['Monday', ['10:00 – 12:00']], ['Tu 10:00+', []]],
-                 schedule('Mo 10:00-12:00; Tu 10:00+', locale: :en)
+    assert_equal [['Monday', ['10:00 – 12:00']], ['Tu 10:00-12:00+', []]],
+                 schedule('Mo 10:00-12:00; Tu 10:00-12:00+', locale: :en)
   end
 
   test 'should translate the days of a rule by appointment' do
