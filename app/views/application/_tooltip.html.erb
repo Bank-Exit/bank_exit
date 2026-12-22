@@ -18,13 +18,13 @@
     success: "tooltip-success",
     warning: "tooltip-warning",
     error: "tooltip-error"
-  }[mode&.to_sym]
+  }.fetch(mode&.to_sym, "tooltip-primary")
 
   icon = lucide_icon(lucide_ikon.presence || "info", class: 'text-base-content/70 size-5 cursor-pointer')
   content_id = "tooltip_#{SecureRandom.hex(4)}"
 %>
 
-<div class="<%= class_names("tooltip tooltip-primary", position_class, mode_class) %>">
+<div class="<%= class_names("tooltip", position_class, mode_class) %>">
   <div class="tooltip-content p-2" id="<%= content_id %>" role="tooltip">
     <%== text %>
   </div>

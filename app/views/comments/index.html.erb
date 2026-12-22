@@ -6,6 +6,11 @@
           <%= @commentable.comments_count %>
           <%= Comment.model_name.human(count: @commentable.comments_count) %>
         </h2>
+
+        <%= render 'application/tooltip',
+                   text: t('.comments_no_moderation'),
+                   position: :bottom,
+                   mode: :warning %>
       </div>
 
       <% if allowed_to?(:create?, Comment) %>
@@ -18,35 +23,32 @@
       <% end %>
     </div>
 
-    <div class="alert alert-warning text-xs">
-      <%= lucide_icon 'triangle-alert', class: 'w-5' %>
+    <%# Not in the tooltip, where its link could not be reached. %>
+    <% if @commentable.is_a?(Merchant) %>
+      <div class="alert alert-warning text-xs">
+        <%= lucide_icon 'triangle-alert', class: 'w-5' %>
 
-      <div>
-        <% if @commentable.is_a?(Merchant) %>
-          <p>
-            <% testimony_form_link = link_to(
-                new_merchant_report_path(@commentable),
-                title: t('merchants.show.report_a_fault.title'),
-                data: { turbo_stream: true },
-                class: 'font-bold underline decoration-dotted'
-            ) do %>
-              <%= t('.other_form') %>
-            <% end %>
+        <p>
+          <% testimony_form_link = link_to(
+              new_merchant_report_path(@commentable),
+              title: t('merchants.show.report_a_fault.title'),
+              data: { turbo_stream: true },
+              class: 'font-bold underline decoration-dotted'
+          ) do %>
+            <%= t('.other_form') %>
+          <% end %>
 
-            <%= t('.comment_as_testimony_only_html', link: testimony_form_link) %>
-          </p>
-        <% end %>
-
-        <p class="mt-1"><%= t('.comments_no_moderation') %></p>
+          <%= t('.comment_as_testimony_only_html', link: testimony_form_link) %>
+        </p>
       </div>
-    </div>
+    <% end %>
 
     <%= render "comments/comments", comments: @comments, pagy: @pagy %>
 
     <% if @comments.empty? %>
-      <div class="alert alert-success alert-sm" id="empty_comments">
-        <p><%= t('.no_comment_yet') %></p>
-      </div>
+      <p class="opacity-70" id="empty_comments">
+        <%= t('.no_comment_yet') %>
+      </p>
     <% end %>
   </div>
 <% end %>
