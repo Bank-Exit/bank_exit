@@ -303,7 +303,7 @@ module SEOHelper
       headline: article.title,
       name: article.title,
       url: polymorphic_url(article),
-      image: image_url(article.share_image),
+      image: schema_dot_org_article_image(article),
       inLanguage: schema_dot_org_article_language(article),
       author: schema_dot_org_article_author(article),
       publisher: schema_dot_org_publisher
@@ -315,6 +315,14 @@ module SEOHelper
     json[:video] = schema_dot_org_video(article) if article.video?
 
     json
+  end
+
+  # Google requires an image for the article rich results: the one of the site
+  # stands in for an article whose images are not drawn yet.
+  def schema_dot_org_article_image(article)
+    return default_image_url unless article.share_image?
+
+    image_url(article.share_image)
   end
 
   # An article not translated in the current locale displays the text of the

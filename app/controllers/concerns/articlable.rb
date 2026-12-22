@@ -22,7 +22,7 @@ module Articlable
                   description: article.overview,
                   og: { type: 'article' }
 
-    add_article_image(article) if article.logo?
+    add_article_image(article) if article.share_image?
     add_article_urls(article)
 
     @previous_article, @next_article = article.object.class.neighbors(article)

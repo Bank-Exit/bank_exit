@@ -41,6 +41,14 @@ class SEOHelperTest < ActionView::TestCase
     end
   end
 
+  test 'should describe an article without image with the one of the site' do
+    blog = Blog.all(decorate: true).first
+
+    json = stub_method(blog, :share_image?, proc { false }) { schema_dot_org_blog(blog) }
+
+    assert_equal default_image_url, json[:image]
+  end
+
   test 'should give the collective as author of an article without author' do
     blog = Blog.all(decorate: true).find { it.author.blank? }
 

@@ -41,6 +41,10 @@ class Article < StaticContent
     logo
   end
 
+  def share_image?
+    Rails.root.join("app/assets/images/#{share_image}").exist?
+  end
+
   # Wide image shown behind the title of the page, instead of the banner.
   def illustration?
     false

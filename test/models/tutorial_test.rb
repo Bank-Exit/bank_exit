@@ -17,5 +17,6 @@ class TutorialTest < ActiveSupport::TestCase
     assert_not_predicate tutorial, :illustration?
     assert_equal 'tutorials/without-illustration/logo.png', tutorial.logo
     assert_equal 'tutorials/without-illustration/logo.png', tutorial.share_image
+    assert_not_predicate tutorial, :share_image?
   end
 end
