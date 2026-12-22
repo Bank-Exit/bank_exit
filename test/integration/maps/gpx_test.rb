@@ -26,6 +26,11 @@ module Maps
       assert_includes response.body, '<name>Merchants - Monero - Restaurant - 🇫🇷 France - 2025-08-31 🚀</name>'
     end
 
+    test 'should credit OpenStreetMap and its license' do
+      assert_includes response.body, '<copyright author="OpenStreetMap contributors">'
+      assert_includes response.body, '<license>https://opendatacommons.org/licenses/odbl/</license>'
+    end
+
     test 'should give a waypoint for each filtered merchant' do
       assert_includes response.body, '<gpx'
       assert_equal 2, response.body.scan('<wpt').size

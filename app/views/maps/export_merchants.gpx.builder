@@ -20,9 +20,9 @@ xml.gpx(
       end
     end
 
-    xml.copyright(author: t('seo.default.title')) do
-      xml.year "2022 - #{Date.current.year}"
-      xml.license 'https://www.gnu.org/licenses/agpl-3.0.html'
+    xml.copyright(author: 'OpenStreetMap contributors') do
+      xml.year Date.current.year
+      xml.license 'https://opendatacommons.org/licenses/odbl/'
     end
 
     xml.link(href: maps_url) do
