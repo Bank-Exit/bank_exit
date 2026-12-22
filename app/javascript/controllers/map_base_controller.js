@@ -93,7 +93,6 @@ export default class MapBaseController extends Controller {
 
   initMap() {
     this.map = new Map(this.element, this.mapOptions);
-    this.map.addControl(new FullscreenControl({ position: "topright" }));
 
     this.map.setView([this.latitudeValue, this.longitudeValue], this.zoomValue);
 
@@ -117,10 +116,16 @@ export default class MapBaseController extends Controller {
     // Markers clicks do not bubble to the map.
     this.map.on("click", () => this.popup.close());
 
-    new ZoomControl({ position: "topright" }).addTo(this.map);
-    new TileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      attribution: false,
-    }).addTo(this.map);
+    this.addControls();
+    // Leaflet credits OpenStreetMap by itself for its tiles.
+    new TileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(
+      this.map,
+    );
+  }
+
+  addControls() {
+    this.map.addControl(new FullscreenControl({ position: "topright" }));
+    this.map.addControl(new ZoomControl({ position: "topright" }));
   }
 
   // Disabled, unless chosen by the visitor in the options of the map.
