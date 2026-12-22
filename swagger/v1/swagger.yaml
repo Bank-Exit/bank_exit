@@ -9,6 +9,7 @@ info:
     - This API requires Bearer token authentication.
     - All endpoints are prefixed by a locale (e.g., `/en`, `/fr`, etc.).
     - You can try out the endpoints directly from this interface.
+    - The merchant data comes from © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), under the [ODbL](https://opendatacommons.org/licenses/odbl/). Credit them when you reuse it.
 
     **Important:** to authenticate, paste your token in the "Authentication" section. It is sent in the `Authorization: Bearer YOUR_TOKEN_HERE` header.
 security:
