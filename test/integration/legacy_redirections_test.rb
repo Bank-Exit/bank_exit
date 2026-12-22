@@ -62,7 +62,9 @@ class LegacyRedirectionsTest < ActionDispatch::IntegrationTest
     # Old pages of any locale
     '/fr/projects/accounting' => '/fr/tutorials/accounting',
     '/fr/blogs/flyer' => '/fr/projects/flyer',
-    '/fr/projects/local_groups' => '/fr/local_groups'
+    '/fr/projects/local_groups' => '/fr/local_groups',
+    '/fr/projects/sticker' => '/fr/projects/cryptobox',
+    '/en/projects/sticker' => '/en/projects/cryptobox'
   }.freeze
 
   REDIRECTIONS.each do |path, destination|

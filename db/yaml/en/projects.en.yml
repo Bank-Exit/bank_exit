@@ -19,8 +19,8 @@
   overview: Generate printable cheques for payments in Bitcoin or Monero.
   content_origin: ai_assisted
 
-- identifier: sticker
-  title: Stickers
+- identifier: cryptobox
+  title: CryptoBox
   overview: Generate banners displaying a Bitcoin or Monero payment or donation address.
   content_origin: ai_assisted
 

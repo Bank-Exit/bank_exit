@@ -33,6 +33,6 @@ class ProjectsController < PublicController
   end
 
   def identifier
-    params[:id].presence || 'sticker'
+    params[:id].presence || 'cryptobox'
   end
 end

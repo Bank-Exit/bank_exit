@@ -19,8 +19,8 @@
   overview: Druckbare Schecks für Zahlungen mit Bitcoin oder Monero erstellen.
   content_origin: ai_assisted
 
-- identifier: sticker
-  title: Sticker
+- identifier: cryptobox
+  title: CryptoBox
   overview: Banner mit einer Bitcoin- oder Monero-Zahlungs- oder Spendenadresse erstellen.
   content_origin: ai_assisted
 

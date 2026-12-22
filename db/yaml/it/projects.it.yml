@@ -19,8 +19,8 @@
   overview: Genera assegni stampabili per effettuare pagamenti in Bitcoin o Monero.
   content_origin: ai_assisted
 
-- identifier: sticker
-  title: Adesivi
+- identifier: cryptobox
+  title: CryptoBox
   overview: Genera banner per mostrare un indirizzo di pagamento o di donazione in Bitcoin e Monero.
   content_origin: ai_assisted
 
