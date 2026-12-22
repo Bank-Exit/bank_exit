@@ -147,6 +147,19 @@
     .prose :where(p:has(> img)) {
         @apply text-center;
     }
+
+    /* Comparison table whose first compared column, ours, stands out. */
+    .comparison-table :is(th, td):nth-child(2) {
+        @apply border-x-2 border-success bg-success/10;
+    }
+
+    .comparison-table th:nth-child(2) {
+        @apply border-t-2;
+    }
+
+    .comparison-table tr:last-child > td:nth-child(2) {
+        @apply border-b-2;
+    }
 }
 
 /*
