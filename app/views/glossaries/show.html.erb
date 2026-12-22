@@ -73,6 +73,11 @@
                   <p><%= sentence %></p>
                 <% end %>
               </dd>
+
+              <% if @articles_by_acronym.key?(glossary.acronym) %>
+                <%= render "glossaries/articles",
+                           articles: @articles_by_acronym[glossary.acronym] %>
+              <% end %>
             </div>
           <% end %>
         </dl>

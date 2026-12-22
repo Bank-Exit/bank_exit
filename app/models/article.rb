@@ -50,6 +50,16 @@ class Article < StaticContent
     false
   end
 
+  # Read from the source of the template, faster than rendering it.
+  #
+  # @return [Array<String>] acronyms of the glossary terms marked in the
+  #   article (see `Markdown::PostProcessor#glossary_terms`)
+  def glossary_acronyms
+    marks = template_source.scan(Markdown::PostProcessor::GLOSSARY_TERM)
+
+    marks.map { |acronym, _label| acronym.strip }.uniq
+  end
+
   def video?
     video_figure.present?
   end

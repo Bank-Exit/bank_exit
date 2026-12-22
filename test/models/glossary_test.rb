@@ -37,6 +37,29 @@ class GlossaryTest < ActiveSupport::TestCase
     end
   end
 
+  test 'should list the projects, blogs and tutorials marking each term' do
+    articles_by_acronym = I18n.with_locale(:fr) { Glossary.articles_by_acronym }
+
+    assert_includes articles_by_acronym['JSON'].map(&:identifier), 'coinadoptionscore'
+    assert_equal %w[Blog Project Tutorial], articles_by_acronym.values.flatten.map { it.object.class.name }.uniq.sort
+  end
+
+  test 'should list an article once by term' do
+    articles_by_acronym = I18n.with_locale(:fr) { Glossary.articles_by_acronym }
+
+    articles_by_acronym.each do |acronym, articles|
+      paths = articles.map { [it.object.class, it.identifier] }
+
+      assert_equal paths.uniq, paths, acronym
+    end
+  end
+
+  test 'should list the articles shown in the default locale' do
+    articles_by_acronym = I18n.with_locale(:de) { Glossary.articles_by_acronym }
+
+    assert_includes articles_by_acronym['JSON'].map(&:identifier), 'coinadoptionscore'
+  end
+
   # A template without locale, such as a partial, is shown in every locale.
   Rails.root.glob('app/views/{blogs,projects,tutorials}/**/*.md').each do |path|
     template = path.relative_path_from(Rails.root)

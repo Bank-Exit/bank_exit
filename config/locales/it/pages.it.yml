@@ -547,6 +547,8 @@ it:
       dated: datato %{date}
 
   glossaries:
+    articles:
+      mentioned_in: Citato in
     show:
       title: Glossario di cripto e privacy
       short_title: Glossario

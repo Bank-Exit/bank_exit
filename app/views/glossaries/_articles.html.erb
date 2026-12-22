@@ -1,0 +1,27 @@
+<%# locals: (articles:) %>
+
+<dd
+  class="
+    flex flex-wrap items-baseline gap-x-4 gap-y-1.5 border-t
+    border-base-content/10 pt-3 text-xs text-base-content/70
+  "
+>
+  <span><%= t(".mentioned_in") %></span>
+
+  <% articles.each do |article| %>
+    <span class="inline-flex items-baseline gap-1.5">
+      <span
+        class="<%= class_names(
+          'badge badge-soft badge-xs',
+          article_type_badge_class(article)
+        ) %>"
+      >
+        <%= article.model_name.human.capitalize %>
+      </span>
+
+      <%= link_to article.title,
+                  polymorphic_path(article),
+                  class: "link link-hover" %>
+    </span>
+  <% end %>
+</dd>

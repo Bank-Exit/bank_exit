@@ -11,5 +11,6 @@ class GlossariesController < PublicController
   def show
     glossaries = Glossary.load_from_yaml_file
     @glossaries = glossaries.group_by(&:letter)
+    @articles_by_acronym = Glossary.articles_by_acronym
   end
 end

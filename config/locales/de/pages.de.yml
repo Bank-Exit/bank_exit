@@ -547,6 +547,8 @@ de:
       dated: Stand %{date}
 
   glossaries:
+    articles:
+      mentioned_in: Erwähnt in
     show:
       title: Glossar zu Krypto und Privatsphäre
       short_title: Glossar

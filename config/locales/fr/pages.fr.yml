@@ -549,6 +549,8 @@ fr:
       dated: au %{date}
 
   glossaries:
+    articles:
+      mentioned_in: Cité dans
     show:
       title: Glossaire crypto et vie privée
       short_title: Glossaire

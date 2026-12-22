@@ -32,6 +32,18 @@ class Glossary
     load_from_yaml_file.find { it.acronym == acronym }
   end
 
+  # @return [Hash{String => Array<ArticleDecorator>}] articles marking each
+  #   term, by acronym
+  def self.articles_by_acronym
+    articles = [Project, Blog, Tutorial].flat_map { it.all(decorate: true) }
+
+    articles.each_with_object({}) do |article, articles_by_acronym|
+      article.glossary_acronyms.each do |acronym|
+        (articles_by_acronym[acronym] ||= []) << article
+      end
+    end
+  end
+
   # @return [Array<String>] full titles of the term, original then translated
   def alternate_names
     [original_full_title, translated_full_title].compact_blank

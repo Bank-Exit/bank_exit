@@ -43,9 +43,21 @@ class StaticContent
 
   private
 
-  # A template without locale in its name is shared by all of them.
   def template_in?(locale)
-    Rails.root.glob("app/views/#{template}.{#{locale}.html,html}.*").any?
+    template_paths(locale).any?
+  end
+
+  # A template without locale in its name is shared by all of them.
+  def template_paths(locale)
+    Rails.root.glob("app/views/#{template}.{#{locale}.html,html}.*")
+  end
+
+  # Template of the current locale as written, or the one of the default
+  # locale shown in its place.
+  def template_source
+    paths = template_paths(I18n.locale).presence || template_paths(I18n.default_locale)
+
+    paths.first.read
   end
 
   def template

@@ -547,6 +547,8 @@ en:
       dated: dated %{date}
 
   glossaries:
+    articles:
+      mentioned_in: Mentioned in
     show:
       title: Crypto and privacy glossary
       short_title: Glossary
