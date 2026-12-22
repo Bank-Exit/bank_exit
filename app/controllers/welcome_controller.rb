@@ -21,7 +21,7 @@ class WelcomeController < PublicController
     @profiles = Questions::BuildProfiles.call
     @levels = Questions::BuildLevels.call
 
-    @projects = layout_projects
+    @projects = layout_projects.first(8)
     @bitcoin_tutorial = layout_tutorials.find(&:bitcoin_nokyc?)
     @monero_tutorial = layout_tutorials.find(&:monero_nokyc?)
 
