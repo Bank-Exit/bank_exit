@@ -27,6 +27,12 @@
         - "Une copie de ce registre est conservée par des milliers de nœuds, sans autorité centrale."
         - "Sur la blockchain de Bitcoin, toutes les transactions sont visibles par tous ; celle de Monero en masque les montants et les participants."
 
+    - acronym: Bootloader
+      translated_full_title: Chargeur d’amorçage
+      description:
+        - "Petit programme qui lance le système d’exploitation à l’allumage d’un téléphone ou d’un ordinateur."
+        - "Verrouillé, il vérifie à chaque démarrage que le système n’a pas été modifié. On le déverrouille pour installer un autre système comme GrapheneOS, puis on le reverrouille pour retrouver cette protection."
+
     - acronym: BTC
       original_full_title: Bitcoin
       description:
@@ -41,6 +47,12 @@
       description:
         - "Forme numérique d’une monnaie nationale, émise et contrôlée directement par une banque centrale, comme le projet d’euro numérique de la BCE."
         - "Contrairement aux espèces, chaque paiement peut être enregistré, ce qui soulève des craintes de surveillance et de restrictions sur l’usage de l’argent."
+
+    - acronym: Cloud
+      translated_full_title: Informatique en nuage
+      description:
+        - "Services en ligne qui stockent vos fichiers ou font tourner des applications sur les serveurs d’une entreprise, comme Google Drive ou iCloud."
+        - "Vos données ne sont pas « dans les nuages » mais sur l’ordinateur de quelqu’un d’autre, qui fixe les règles et peut y accéder."
 
 - D:
     - acronym: DEX
@@ -201,6 +213,12 @@
         - "Chacun possède une clé publique, que l’on partage pour recevoir des messages chiffrés, et une clé privée, gardée secrète pour les déchiffrer et signer."
         - "Très utile pour envoyer des courriels confidentiels ou prouver qu’un fichier vient bien de son auteur."
 
+    - acronym: Plug-and-play
+      translated_full_title: Brancher et utiliser
+      description:
+        - "Se dit d’un appareil ou d’un logiciel qui fonctionne dès qu’on le branche ou l’installe, sans réglage technique."
+        - "C’est le cas, par exemple, d’un serveur domestique vendu prêt à l’emploi : il suffit de le relier au secteur et à la box Internet."
+
     - acronym: PoS
       original_full_title: Proof of Stake
       translated_full_title: Preuve d’enjeu
@@ -215,6 +233,12 @@
         - "Méthode de validation utilisée par Bitcoin et Monero, où les mineurs doivent résoudre un calcul difficile pour ajouter un bloc à la blockchain."
         - "Elle consomme beaucoup d’énergie, mais rend très coûteuse toute tentative de falsifier l’historique des transactions."
 
+    - acronym: Pruning
+      translated_full_title: Élagage
+      description:
+        - "Mode d’un nœud qui supprime les anciens blocs une fois vérifiés et ne garde que les plus récents."
+        - "Le nœud élagué vérifie les transactions aussi bien qu’un nœud complet, mais occupe beaucoup moins d’espace disque. Il ne peut en revanche pas fournir l’historique complet à d’autres applications."
+
 - R:
     - acronym: Relay
       translated_full_title: Relais
@@ -224,6 +248,12 @@
         - "Un relais ne connaît jamais la clé privée : il peut refuser un message, mais pas le falsifier, car chaque message est signé."
 
 - S:
+    - acronym: Sandbox
+      translated_full_title: Bac à sable
+      description:
+        - "Environnement isolé dans lequel une application s’exécute sans pouvoir accéder au reste du système ni aux données des autres applications."
+        - "Sur GrapheneOS, même les services de Google tournent dans un bac à sable, comme une application ordinaire, sans aucun privilège."
+
     - acronym: Sats
       original_full_title: Satoshis
       description:
@@ -236,6 +266,13 @@
       description:
         - "Liste de 12 à 25 mots générée par un portefeuille, qui permet de le restaurer et de récupérer ses fonds en cas de perte ou de panne."
         - "Quiconque la connaît contrôle les fonds. Elle doit être notée sur papier ou sur métal, jamais prise en photo ni partagée."
+
+    - acronym: Self-hosting
+      translated_full_title: Auto-hébergement
+      description:
+        - "Faire tourner soi-même, sur un ordinateur que l’on possède, des services habituellement fournis par des entreprises : stockage de fichiers, photos, mots de passe, nœud de cryptomonnaie."
+        - "Les données restent chez soi, mais on devient responsable des mises à jour et des sauvegardes. Des systèmes comme Start9 rendent la démarche accessible."
+
     - acronym: SMTP
       original_full_title: Simple Mail Transfer Protocol
       description:
