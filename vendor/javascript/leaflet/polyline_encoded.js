@@ -1,3 +1,10 @@
+/*!
+ * Adapted for Leaflet 2 from Leaflet.encoded, under the MIT License.
+ * Copyright (c) 2016 Jan Pieter Waagmeester
+ * https://github.com/jieter/Leaflet.encoded
+ * Full license in `THIRD_PARTY_LICENSES.md`.
+ */
+
 import { Polyline, Polygon } from "leaflet";
 
 // --------------------------------------------------

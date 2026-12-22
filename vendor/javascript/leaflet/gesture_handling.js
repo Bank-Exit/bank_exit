@@ -1,3 +1,10 @@
+/*!
+ * Adapted for Leaflet 2 from Leaflet.GestureHandling, under the MIT License.
+ * Copyright (c) 2018 elmarquis
+ * https://github.com/elmarquis/Leaflet.GestureHandling
+ * Full license in `THIRD_PARTY_LICENSES.md`.
+ */
+
 import { Map } from "leaflet";
 
 // --------------------------------------------------
