@@ -1,4 +1,11 @@
 ---
+- title: "GrapheneOS: a private and secure Android phone without Google"
+  identifier: grapheneos-private-phone
+  banner: banner-open-source
+  created_at: "2026-12-21"
+  overview: "Permissions, profiles, banking apps and choosing a Pixel: what GrapheneOS changes on your phone, how to install it, and its limits."
+  content_origin: ai_generated
+
 - title: "De-GAFAMize your digital life: regain your sovereignty"
   identifier: degafamisation
   banner: banner-open-source
