@@ -1,69 +1,55 @@
-> [!IMPORTANT]
-> **CoinAdoptionScore** is an analytics project that aims to measure the real-world use of cryptocurrencies. Instead of focusing only on price or market capitalization, it looks in particular at the number of merchants that accept them as a means of payment.
+The usual rankings sort cryptocurrencies by their value on the markets. They tell you how much money is invested in them, but nothing about how they are used: how many businesses actually accept them? That is the question answered by [CoinAdoptionScore](https://coinadoptionscore.com), the indicator created by Bank-Exit. It compares the number of businesses that accept a currency with the value the market gives it. This article explains how the score is calculated, how to read it and where its limits are.
 
-Today, thousands of cryptocurrencies exist and are often compared mainly by their market value. But one essential question remains difficult to measure: **which ones are actually used in everyday life?**
-
-The [CoinAdoptionScore](https://coinadoptionscore.com) project provides an indicator that helps observe the commercial adoption of different digital currencies and compare their real-world usage with their financial valuation.
+<p class="text-center"><%= link_to "See the ranking", "https://coinadoptionscore.com", class: "btn btn-primary btn-lg" %></p>
 
 {{toc}}
 
-<% if @record.cover? %>
-[![CoinAdoptionScore illustration](<%= image_path(@record.cover) %>)](https://coinadoptionscore.com)
-<% end %>
+## Price does not tell the whole story
 
-## Why measure real adoption?
+A cryptocurrency's market capitalization is its price multiplied by the number of units in circulation. It shows what buyers are willing to pay, not what they do with their coins. A currency can be worth billions and be accepted nowhere.
 
-The price of a cryptocurrency does not necessarily reflect its actual use.
+Businesses tell us something else. A restaurant owner who puts Monero in the window has set up a wallet and agrees to be paid that way. This can be counted, and that is what CoinAdoptionScore does.
 
-A currency may have a high market value while being rarely used to purchase goods and services. Conversely, a less well-known currency may have a stronger presence in everyday transactions.
+## How the score is calculated
 
-**CoinAdoptionScore** aims to provide another perspective:
+The formula fits on one line: the number of businesses, divided by the market capitalization in billions of dollars. Take a currency accepted by 500 businesses and worth 10 billion dollars. Its score is 50, meaning 50 businesses for every billion.
 
-- How many businesses accept this currency?
-- How is it actually used?
-- Does its adoption match its current market valuation?
+The higher the score, the more the currency is used relative to its price. A small currency that is popular with merchants can therefore rank ahead of a giant.
 
-## How does the score work?
+Businesses are counted using [[OSM|OpenStreetMap]], the free map on which [our own map](<%= maps_path %>) is also built. [[ATM|Cash machines]] are left out, because they are used to buy or sell cryptocurrency, not to pay for a purchase. Market capitalizations come from CoinMarketCap.
 
-The **CoinAdoptionScore** principle is based on a comparison between:
+<%= image_tag @record.cover, alt: "Example calculation: 500 businesses divided by 10 billion dollars give a score of 50" %>
 
-- the number of merchants accepting a cryptocurrency;
-- its market capitalization.
+## What the table shows
 
-The goal is to create a relative adoption indicator: a currency with many accepting merchants compared to its market value receives a higher score.
+We follow around fifteen cryptocurrencies. Next to the score, the table gives the number of businesses, how it has changed over three months and the market capitalization. A chart traces its progress over time.
 
-The data used comes in particular from open sources such as [OpenStreetMap](https://www.openstreetmap.org/) for merchant listings.
+Other columns rate the privacy and sovereignty of each currency. Those that protect privacy by default are distinguished from those where you have to turn an option on.
 
-## What does this tool provide?
+All the data can be downloaded in [[CSV]] and [[JSON]] formats, so you can redo the calculations yourself or draw your own charts.
 
-CoinAdoptionScore allows users to:
+## Why only these currencies
 
-- compare different cryptocurrencies based on their commercial usage;
-- track the evolution of their adoption;
-- distinguish real-world usage from pure speculation;
-- highlight projects that are used as actual means of exchange.
+There are thousands of cryptocurrencies, and we have made a selection. We keep projects with open source code and a fair launch, whose network relies at least partly on [[PoW|proof of work]]. This is a deliberate choice, and it explains why some familiar names are missing.
 
-The goal is to provide additional information alongside traditional financial indicators.
+## Reading the score with care
 
-## A different perspective on cryptocurrencies
+The result depends on two numbers that both move. If a currency's price halves, its score doubles without a single extra business accepting it. So always look at the number of businesses and how it is changing, not just at the ranking.
 
-Cryptocurrencies are often evaluated only through:
+Data can also be missing. In December 2026, for example, the market capitalization of several currencies, including Bitcoin, was unavailable, and their score was shown as zero, even though Bitcoin had more than 30,000 businesses. A zero does not always mean that nobody uses the currency.
 
-- their price;
-- their market capitalization;
-- their trading volume.
+Lastly, the score depends on the businesses listed in OpenStreetMap. Those that nobody has reported do not count, and the score says nothing about how many payments are actually made.
 
-But a currency is also a tool for exchange.
+> [!WARNING]
+> A good score does not mean that a currency will gain value. It measures use, and is not advice to buy.
 
-For the **Bank-Exit collective**, adoption by users and merchants is an essential factor: a currency reaches its full purpose when it can be used concretely in everyday life.
+## Improving the measurement
 
-## A project connected to the real economy
+If a business near you accepts Bitcoin or Monero and is not on the map, you can report it with the form <%= link_to "Suggest a merchant", new_merchant_proposal_path %>. Once added to OpenStreetMap, it can be counted too.
 
-CoinAdoptionScore is part of a broader effort to encourage the practical use of digital currencies.
+Our app <%= article_link_to(Project, "open-crypto-portfolio") %> follows this adoption too: its "News" tab shows how the number of businesses is growing, based on OpenStreetMap data.
 
-Alongside the Collective's [merchant map](<%= maps_path %>), this tool helps provide a better understanding of how cryptocurrency payment ecosystems are developing.
+## Useful links
 
-It highlights the people and businesses building an alternative economy based on direct exchanges between users and professionals.
-
-> [!TIP]
-> Are you a merchant accepting Bitcoin, Monero, or another digital currency? Adding your business helps improve adoption data and allows more users to discover merchants that accept these payment methods.
+- [CoinAdoptionScore](https://coinadoptionscore.com)
+- [OpenStreetMap](https://www.openstreetmap.org)

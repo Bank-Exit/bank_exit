@@ -16,7 +16,7 @@
 
 - identifier: cheque
   title: Assegni
-  overview: Genera assegni stampabili per effettuare pagamenti in Bitcoin o Monero.
+  overview: Genera assegni stampabili per regalare o trasferire Monero.
   content_origin: ai_assisted
 
 - identifier: cryptobox
@@ -31,5 +31,5 @@
 
 - identifier: voxpopuli
   title: VoxPopuli
-  overview: Scopri una piattaforma di democrazia diretta aperta a tutti.
+  overview: Organizza una votazione online o un sondaggio in diretta, anonimo e senza account per i partecipanti.
   content_origin: ai_assisted

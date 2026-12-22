@@ -1,4 +1,4 @@
-When you start saving in Monero or Bitcoin, you soon end up opening a spreadsheet or an app to know how much you own, what you paid for it and what it is worth today. CoinGecko and CoinMarketCap, for example, tie the list of your holdings to an account, linked to your email address. [Open Crypto Portfolio](https://libremonero.com/portfolio), developed by the Bank-Exit collective, does the same job without an account, and without your data leaving your device. This article explains what it can do, how it protects your privacy and how to use it well.
+When you start saving in Monero or Bitcoin, you soon end up opening a spreadsheet or an app to know how much you own, what you paid for it and what it is worth today. CoinGecko and CoinMarketCap, for example, tie the list of your holdings to an account, linked to your email address. [Open Crypto Portfolio](https://libremonero.com/portfolio), Bank-Exit's tracking app, does the same job without an account, and without your data leaving your device. This article explains what it can do, how it protects your privacy and how to use it well.
 
 <p class="text-center"><%= link_to "Launch Open Crypto Portfolio", "https://libremonero.com/portfolio/web/", class: "btn btn-primary btn-lg" %></p>
 
@@ -9,6 +9,8 @@ When you start saving in Monero or Bitcoin, you soon end up opening a spreadshee
 Tracking your savings seems harmless. Yet it is one of the most sensitive documents you can keep: it says exactly what you own. Linked to a name, an email address or a phone number, this list becomes valuable to a scammer, and a data leak cannot be undone.
 
 Open Crypto Portfolio solves the problem at the source: the list is never sent. Your transactions, amounts and notes are stored in your browser or on your phone, and all the calculations happen there. The app only uses the internet to request public information, such as market prices or news, without revealing anything about what you own.
+
+<%= image_tag @record.cover, alt: "A tablet shows the value of savings in Monero, Bitcoin, gold and silver, next to a phone locked with a code" %>
 
 ## How it differs from CoinGecko or CoinMarketCap
 
@@ -29,7 +31,7 @@ CoinGecko and CoinMarketCap also offer free tracking. The difference lies in wha
 
 The last two rows show the other side of the scale: these services find your tracking on all your devices, and can follow a wallet without you having to enter everything. In return, your list is tied to an account, and CoinMarketCap states that it processes the public address and the transactions of the wallet you entrust to it.
 
-The collective made the opposite choice. Open Crypto Portfolio asks for a little more effort, but there is no account to hack, and no customer file that could leak.
+We made the opposite choice. Open Crypto Portfolio asks for a little more effort, but there is no account to hack, and no customer file that could leak.
 
 ## A notebook, not a wallet
 
@@ -50,17 +52,17 @@ The app also looks at how cryptocurrencies are used in real life. Its “News”
 
 ## Where the prices come from
 
-By default, the app contacts a single service: the [[API]] of <%= article_link_to(Project, "libremonero") %>, which requires neither an account nor a key and states that it keeps no record of [[IP]] addresses.
+By default, the app contacts a single service: the [[API]] of our <%= article_link_to(Project, "libremonero") %> service, which requires neither an account nor a key and keeps no record of [[IP]] addresses.
 
 Other sources exist, such as CoinGecko, for the coins LibreMonero does not offer or when it stops responding. They are never used without your consent, because these services see your IP address and the coins you ask for.
 
-On first launch, the app asks how you want to connect, and sends nothing before you answer. Automatic mode, recommended by the app, goes through [[Tor]] when possible, and connects normally otherwise. Direct mode does not try Tor. “Tor only” mode is the strictest: if Tor is not available, no price is displayed, rather than revealing your address.
+On first launch, the app asks how you want to connect, and sends nothing before you answer. Automatic mode, the one we recommend, goes through [[Tor]] when possible, and connects normally otherwise. Direct mode does not try Tor. “Tor only” mode is the strictest: if Tor is not available, no price is displayed, rather than revealing your address.
 
 ## Installing the app
 
 On a computer, there is nothing to install: open the [web app](https://libremonero.com/portfolio/web/) in your usual browser or in Tor Browser. Some browsers also offer to install it or add it to the home screen. It then launches like ordinary software, and opens even without a connection.
 
-On Android, a dedicated app adds background notifications. The [official page](https://libremonero.com/portfolio) recommends Obtainium, which takes care of updates, but you can also download the [[APK]] file directly. The app does without Google services, so it works on the phones described in the article <%= article_link_to(Blog, "grapheneos-private-phone") %>.
+On Android, a dedicated app adds background notifications. We recommend installing it from the [official page](https://libremonero.com/portfolio) with Obtainium, which takes care of updates, but you can also download the [[APK]] file directly. The app does without Google services, so it works on the phones described in the article <%= article_link_to(Blog, "grapheneos-private-phone") %>.
 
 Finally, the most self-reliant can [[Self-hosting|host the web version themselves]]: it fits in a simple folder of files, with no database.
 

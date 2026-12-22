@@ -1,80 +1,31 @@
-> [!IMPORTANT]
-> The **Bitcoin, Monero and June cheque** is a project of the **Bank-Exit collective** designed to make digital currencies more accessible to the general public through a simple and familiar format: a paper cheque. It allows people to gift or transfer digital value while preserving the experience of a traditional physical exchange.
+Giving a little Monero to someone who has no wallet soon turns into a computer lesson. Our [cheque generator](https://monero-map.org/cheque) gets around the problem: you print a paper cheque, slip it into an envelope, and the person cashes it whenever they are ready, by scanning a QR code. This article explains how to prepare one, how to cash it and which precautions to take.
 
-> [!WARNING]
-> This project does not create a new currency or banknotes in any way. It is an educational and recreational initiative that explores an alternative way of using the Monero cryptocurrency as a medium of exchange. Monero is a cryptocurrency whose use is legal in France.
->
-> This concept is not an original invention. It is directly inspired by the excellent work of the June Ğ1 community and their paper G-checks featuring QR codes. This project is simply an adaptation of that concept for the Monero ecosystem.
+<p class="text-center"><%= link_to "Create a cheque", "https://monero-map.org/cheque", class: "btn btn-primary btn-lg" %></p>
 
 {{toc}}
 
-How can you introduce cryptocurrencies to someone who does not use them yet? How can you send a small amount of Bitcoin, Monero or June in the same simple way you would give cash or a gift voucher?
+## A wallet printed on paper
 
-The [digital cheque](https://monero-map.org/cheque) project provides a practical answer to these questions by using a format everyone understands: a paper document containing a digital value that can be claimed by its recipient.
+The word "cheque" describes the object well, but not how it works. A bank cheque is a promise: the bank will take the money from your account later. Here, the money is already there. Each cheque is a brand new Monero [[Wallet|wallet]], to which you send the amount before giving it away.
 
-<% if @record.cover? %>
-[![Cheque illustration](<%= image_path(@record.cover) %>)](https://monero-map.org/cheque)
-<% end %>
+The QR code printed on the right contains this wallet's [[Seed|recovery phrase]]. The words are also written underneath, in case the code becomes unreadable. On the left are the amount, the creation date and a "used on" line to fill in. The text on the cheque is in French.
 
-## Why create a cryptocurrency cheque?
+<figure>
+  <%= image_tag @record.cover, alt: "Three paper cheques on a table: Monero, Bitcoin and June" %>
 
-Digital currencies often rely on technical concepts that can seem complicated for beginners: wallets, addresses, private keys, recovery phrases…
+  <figcaption class="text-xs text-center italic mt-2">
+    Illustration with dummy codes. Only the Monero cheque can be created for
+    now.
+  </figcaption>
+</figure>
 
-The cheque helps simplify this first experience.
+## Preparing a cheque
 
-The idea is to build a bridge between two worlds:
+On the generator page, choose a design: France, Switzerland, Armenia, the United States and Mexico each have their own, and France has several regional versions. Then enter the amount in Monero or in euros. The conversion uses the current rate.
 
-- the familiar world of physical exchanges;
-- the world of decentralized digital currencies.
+Click on "Générer les chèques", then send the amount from your own wallet, for example Cake Wallet. To practise without spending anything, you can create empty test cheques. All that is left is to print the page on an ordinary A4 sheet and cut it out.
 
-A cheque can be handed over in person, offered during an event, used as a gift, or serve as an introduction to Bitcoin, Monero or June.
-
-## How does the cheque work?
-
-The principle is simple:
-
-1. Someone creates a cheque containing an amount of digital currency.
-2. The cheque is printed or given to the recipient.
-3. The recipient scans the provided information.
-4. The funds are recovered using a compatible wallet.
-
-The document contains the information needed to access the value associated with the cheque, while keeping a format that remains understandable to everyone.
-
-## A tool to discover free and alternative currencies
-
-The cheque is an educational tool that allows people to gradually discover:
-
-- **Bitcoin**, a decentralized digital currency used worldwide;
-- **Monero**, a digital currency focused on transaction privacy;
-- **June (Ğ1)**, a free currency based on a monetary creation system managed by its members.
-
-These projects share a common goal: exploring alternatives to traditional monetary systems and experimenting with new forms of exchange.
-
-## Practical uses
-
-The cheque can be used in many situations:
-
-- giving someone their first cryptocurrency;
-- organizing a workshop or introduction event;
-- rewarding a contribution to a project;
-- facilitating first exchanges between users;
-- introducing free and decentralized currencies without requiring advanced technical knowledge.
-
-## A simple approach to encourage adoption
-
-One of the main challenges of digital currencies is accessibility.
-
-The cheque addresses this challenge by offering an intuitive experience:
-
-> Receiving digital value can begin with a gesture as simple as receiving a document.
-
-This approach helps create a connection between experienced users and people discovering these new tools.
-
-## An open project by the Bank-Exit collective
-
-The Bitcoin, Monero and June cheque is part of the **Bank-Exit collective**'s approach: encouraging the practical use of alternative currencies in everyday life.
-
-Alongside merchant maps, tutorials and other tools developed by the collective, this project helps make digital payments more visible, simpler and more accessible.
+This video, in French, shows the whole process:
 
 <%= video_embed(
 url: "https://www.youtube.com/embed/mK3AaPkwxSk",
@@ -82,10 +33,28 @@ title: "CRYPTO CHEQUE MONERO - Accelerating adoption, tangible and without a pho
 created_at: "2024-10-26"
 ) %>
 
-> [!TIP]
-> Would you like to introduce Bitcoin, Monero or June to someone around you? The cheque is a simple way to share a first practical experience with a digital currency.
+## Cashing it
 
-## Learn more
+The person who receives the cheque installs a Monero wallet on their phone, then restores the cheque's wallet using the QR code or the printed words. The amount appears once the wallet has synced.
 
-- https://monero-map.org/cheque
-- https://github.com/Bank-Exit/Monero_Cheque
+Advise them to move the funds straight away to a wallet they created themselves. As long as the money stays in the cheque's wallet, anyone who has seen the words can spend it. The tutorial <%= article_link_to(Tutorial, "cakewallet-monero") %> will help them create their own.
+
+> [!WARNING]
+> Look after a cheque as you would a banknote: whoever holds it, or has taken a photo of it, can cash it. Never publish it online or send it through a messaging app.
+
+## When to use it
+
+The cheque suits small amounts and first times: a birthday, an introductory workshop, a thank-you to a volunteer. There is something to hold, and the technical part can wait until tomorrow.
+
+For an everyday payment between two people who already have wallets, it adds nothing. A direct transfer is quicker and safer.
+
+## Where the idea comes from
+
+We did not invent the principle. We borrowed it from the G-chèques, the paper cheques with QR codes made by the [[G1|June]] community, and adapted it to Monero.
+
+Nor does it create money or banknotes. The cheque simply carries moneros that already exist.
+
+## Useful links
+
+- [The cheque generator](https://monero-map.org/cheque)
+- [The video demonstration](https://www.youtube.com/watch?v=mK3AaPkwxSk)

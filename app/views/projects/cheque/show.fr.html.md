@@ -1,80 +1,31 @@
-> [!IMPORTANT]
-> Le **chèque Bitcoin, Monero et June** est un projet du **Collectif Sortie de Banque** visant à rendre les monnaies numériques plus accessibles au grand public grâce à un support simple et familier : le chèque papier. Il permet d'offrir ou de transmettre une valeur numérique tout en conservant l'expérience d'un échange physique traditionnel.
+Offrir un peu de Monero à quelqu'un qui n'a pas de portefeuille tourne vite au cours d'informatique. Notre [générateur de chèques](https://monero-map.org/cheque) contourne le problème : vous imprimez un chèque en papier, vous le glissez dans une enveloppe, et la personne l'encaisse le jour où elle est prête, en scannant un code QR. Cet article explique comment en préparer un, comment l'encaisser et quelles précautions prendre.
 
-> [!WARNING]
-> Ce projet ne constitue en aucun cas une création de monnaie ou de billets de banque. Il s'agit d'une initiative à vocation éducative et ludique visant à proposer une autre manière d'utiliser la cryptomonnaie Monero comme moyen d'échange. Monero est une cryptomonnaie dont l'utilisation est légale en France.
->
-> Cette approche n'est pas une invention originale : elle s'inspire directement des excellents travaux réalisés par la communauté de la June Ğ1 autour des G-chèques papier intégrant des codes QR. Ce projet en propose simplement une adaptation à l'écosystème Monero.
+<p class="text-center"><%= link_to "Créer un chèque", "https://monero-map.org/cheque", class: "btn btn-primary btn-lg" %></p>
 
 {{toc}}
 
-Comment offrir des cryptomonnaies à quelqu'un qui ne les utilise pas encore ? Comment transmettre une petite somme de Bitcoin, de Monero ou de June de manière simple, comme on offrirait un billet ou un chèque cadeau ?
+## Un portefeuille imprimé sur du papier
 
-Le projet de [chèque numérique](https://monero-map.org/cheque) apporte une réponse concrète à ces questions en utilisant un format que tout le monde connaît : un document papier contenant une valeur numérique récupérable par son bénéficiaire.
+Le mot « chèque » décrit bien l'objet, mais pas son fonctionnement. Un chèque bancaire est une promesse : la banque ira chercher l'argent sur votre compte. Ici, l'argent est déjà là. Chaque chèque correspond à un [[Wallet|portefeuille]] Monero tout neuf, sur lequel vous envoyez la somme avant de l'offrir.
 
-<% if @record.cover? %>
-[![Illustration du chèque](<%= image_path(@record.cover) %>)](https://monero-map.org/cheque)
-<% end %>
+Le code QR imprimé à droite contient la [[Seed|phrase de récupération]] de ce portefeuille. Les mots sont aussi écrits en dessous, au cas où le code deviendrait illisible. À gauche figurent le montant, la date de création et une ligne « Utilisé le » à remplir.
 
-## Pourquoi créer un chèque en cryptomonnaie ?
+<figure>
+  <%= image_tag @record.cover, alt: "Trois chèques en papier posés sur une table : Monero, Bitcoin et June" %>
 
-Les monnaies numériques reposent souvent sur des outils techniques qui peuvent sembler complexes aux débutants : portefeuille, adresse, clé privée, phrase de récupération…
+  <figcaption class="text-xs text-center italic mt-2">
+    Illustration avec des codes factices. Seul le chèque Monero peut être créé
+    pour le moment.
+  </figcaption>
+</figure>
 
-Le chèque permet de simplifier cette première approche.
+## Préparer un chèque
 
-L'idée est de créer un pont entre deux univers :
+Sur la page du générateur, choisissez un modèle : la France, la Suisse, l'Arménie, les États-Unis et le Mexique ont chacun le leur, et la France propose plusieurs versions régionales. Indiquez ensuite le montant en Monero ou en euros. La conversion se fait au cours du moment.
 
-- le monde familier des échanges papier ;
-- le monde des monnaies numériques décentralisées.
+Cliquez sur « Générer les chèques », puis envoyez la somme depuis votre propre portefeuille, par exemple Cake Wallet. Pour vous entraîner sans rien dépenser, vous pouvez créer des chèques de test vides. Il ne reste qu'à imprimer la page sur une feuille A4 ordinaire et à découper.
 
-Un chèque peut ainsi être remis en main propre, offert lors d'un événement, utilisé comme cadeau ou servir de moyen d'initiation à Bitcoin, Monero ou June.
-
-## Comment fonctionne le chèque ?
-
-Le principe est simple :
-
-1. Une personne crée un chèque contenant une quantité de monnaie numérique.
-2. Le chèque est imprimé ou transmis au bénéficiaire.
-3. Le bénéficiaire scanne les informations fournies.
-4. Il récupère les fonds avec son portefeuille compatible.
-
-Le document contient les éléments nécessaires pour retrouver la valeur associée au chèque, tout en conservant un format compréhensible par tous.
-
-## Un support pour découvrir les monnaies libres
-
-Le chèque constitue un outil pédagogique permettant de découvrir progressivement :
-
-- **Bitcoin**, une monnaie numérique décentralisée utilisée dans le monde entier ;
-- **Monero**, une monnaie numérique mettant l'accent sur la confidentialité des transactions ;
-- **June (Ğ1)**, une monnaie libre basée sur un système de création monétaire par ses membres.
-
-Ces projets partagent une volonté commune : proposer des alternatives aux systèmes monétaires traditionnels et expérimenter de nouvelles formes d'échange.
-
-## Des usages concrets
-
-Le chèque peut être utilisé dans de nombreuses situations :
-
-- offrir une première somme en cryptomonnaie à un proche ;
-- organiser une animation ou une initiation ;
-- récompenser une contribution à un projet ;
-- faciliter les premiers échanges entre utilisateurs ;
-- faire découvrir une monnaie libre sans nécessiter de connaissances techniques avancées.
-
-## Une approche simple pour favoriser l'adoption
-
-L'un des principaux défis des monnaies numériques est leur accessibilité.
-
-Le chèque répond à ce défi en proposant une expérience intuitive :
-
-> Recevoir une valeur numérique peut commencer par un geste aussi simple que recevoir un document.
-
-Cette approche permet de créer un lien entre les utilisateurs expérimentés et les personnes qui découvrent ces nouveaux outils.
-
-## Un projet ouvert du Collectif Sortie de Banque
-
-Le chèque Bitcoin, Monero et June s'inscrit dans la démarche du **Collectif Sortie de Banque** : favoriser l'utilisation concrète des monnaies alternatives dans la vie quotidienne.
-
-En complément des cartes de commerçants, des tutoriels et des outils proposés par le Collectif, ce projet participe à rendre les paiements numériques plus visibles, plus simples et plus accessibles.
+Cette vidéo montre toute l'opération :
 
 <%= video_embed(
 url: "https://www.youtube.com/embed/mK3AaPkwxSk",
@@ -82,10 +33,28 @@ title: "CRYPTO CHEQUE MONERO - Accélérer l'adoption, du palpable, sans télép
 created_at: "2024-10-26"
 ) %>
 
-> [!TIP]
-> Vous souhaitez faire découvrir Bitcoin, Monero ou June autour de vous ? Le chèque est un moyen simple de partager une première expérience concrète avec une monnaie numérique.
+## L'encaisser
 
-## Aller plus loin
+La personne qui reçoit le chèque installe un portefeuille Monero sur son téléphone, puis restaure celui du chèque à l'aide du code QR ou des mots imprimés. La somme apparaît après la synchronisation.
 
-- https://monero-map.org/cheque
-- https://github.com/Bank-Exit/Monero_Cheque
+Conseillez-lui de transférer aussitôt les fonds vers un portefeuille qu'elle a créé elle-même. Tant que l'argent reste sur celui du chèque, quiconque a vu les mots peut le dépenser. Le tutoriel <%= article_link_to(Tutorial, "cakewallet-monero") %> l'aidera à créer le sien.
+
+> [!WARNING]
+> Un chèque se garde comme un billet : celui qui le tient, ou qui l'a pris en photo, peut encaisser la somme. Ne le publiez jamais en ligne et ne l'envoyez pas par messagerie.
+
+## Quand l'utiliser
+
+Le chèque convient bien aux petites sommes et aux premières fois : un anniversaire, un atelier d'initiation, un remerciement à un bénévole. On tient quelque chose dans la main, et la partie technique peut attendre le lendemain.
+
+Pour un paiement courant entre deux personnes déjà équipées, il n'apporte rien. Un envoi direct est plus rapide et plus sûr.
+
+## D'où vient l'idée
+
+Nous n'avons pas inventé le principe. Nous l'avons repris des G-chèques, les chèques en papier à code QR de la communauté de la [[G1|June]], et adapté à Monero.
+
+Il ne s'agit pas non plus d'une création de monnaie ou de billets. Le chèque ne fait que transporter des moneros qui existent déjà.
+
+## Liens utiles
+
+- [Le générateur de chèques](https://monero-map.org/cheque)
+- [La démonstration en vidéo](https://www.youtube.com/watch?v=mK3AaPkwxSk)

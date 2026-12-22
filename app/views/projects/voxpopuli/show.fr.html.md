@@ -1,69 +1,65 @@
-> [!IMPORTANT]
-> **VoxPopuli** est un outil de consultation et de décision participative développé autour de l'écosystème **LibreMarket**. Il permet aux membres de la communauté de donner leur avis, de participer aux choix collectifs et de contribuer à l'évolution des projets portés par le collectif.
+Une association doit choisir son prochain projet, une copropriété hésite entre deux devis, une équipe veut fixer la date de sa prochaine réunion. On finit souvent par voter à main levée, sous le regard des autres, ou avec un sondage en ligne dont on ignore ce qu'il enregistre. Avec [Vox Populi](https://vote.libre-market.com), l'outil de vote de Sortie de Banque, vous organisez un vote anonyme auquel chacun participe depuis son téléphone, sans créer de compte. Cet article présente son fonctionnement, ses garanties et les cas où il vaut mieux garder l'urne en carton.
 
-Dans un projet communautaire, les utilisateurs ne sont pas seulement des consommateurs : ils peuvent aussi participer aux orientations et aux décisions qui façonnent l'avenir de l'écosystème.
-
-C'est l'objectif de [VoxPopuli](https://vote.libre-market.com) : proposer un espace simple permettant à chacun de prendre part aux choix collectifs.
+<p class="text-center"><%= link_to "Ouvrir Vox Populi", "https://vote.libre-market.com", class: "btn btn-primary btn-lg" %></p>
 
 {{toc}}
 
-<% if @record.cover? %>
-[![Mapa imagen](<%= image_path(@record.cover) %>)](https://vote.libre-market.com)
-<% end %>
+## En salle ou à distance
 
-## Pourquoi un outil de vote ?
+En réunion, l'organisateur projette la question sur un écran. Les participants scannent un code QR, votent sur leur téléphone, et les résultats s'affichent en direct. Aucune application n'est à installer.
 
-Les projets décentralisés reposent sur l'implication de leurs utilisateurs.
+À distance, un lien suffit. Chacun vote quand il le peut, jusqu'à la clôture. Cette formule convient aux sujets du quotidien, quand il serait excessif de réunir tout le monde.
 
-Plutôt que de concentrer toutes les décisions entre quelques personnes, le vote participatif permet :
+Nous l'avons pensé pour les associations, les copropriétés, les communes, les coopératives, les syndicats et les écoles, mais rien n'empêche de s'en servir pour choisir un restaurant.
 
-- de recueillir l'avis de la communauté ;
-- de faire émerger de nouvelles idées ;
-- de prioriser les développements futurs ;
-- de favoriser la transparence dans les choix effectués.
+<%= image_tag @record.cover, alt: "Une tablette affiche les résultats d'un vote en direct, entourée de deux téléphones de participants" %>
 
-VoxPopuli s'inscrit dans une démarche visant à rapprocher les utilisateurs des décisions qui concernent les outils qu'ils utilisent.
+## Organiser un vote
 
-## Comment fonctionne VoxPopuli ?
+Seul l'organisateur a besoin d'un compte. Un pseudonyme, une adresse e-mail et un mot de passe suffisent. Il rédige sa question, choisit la façon de voter, puis partage le lien ou le code QR. Pour contrôler qui participe, il peut distribuer des codes d'invitation qui ne servent qu'une fois.
 
-Le principe est volontairement simple :
+À la clôture, Vox Populi produit un procès-verbal accompagné de son [[Hash|empreinte]]. Si quelqu'un modifie le document par la suite, l'empreinte ne correspond plus.
 
-1. Consultez les propositions soumises à la communauté.
-2. Prenez connaissance des différents choix possibles.
-3. Exprimez votre préférence.
-4. Participez aux discussions autour des résultats.
+## Choisir la bonne façon de voter
 
-L'objectif n'est pas seulement de compter des voix, mais de créer un espace d'échange permettant de construire les prochaines évolutions collectivement.
+La manière de compter change parfois le résultat. Vox Populi propose donc quatre méthodes :
 
-## Quels types de décisions peuvent être soumises ?
+- **Le vote à la majorité** est le plus connu : une personne, un choix.
+- **Le vote par approbation** permet de cocher toutes les options qui conviennent. Il est pratique pour fixer une date.
+- **Le jugement majoritaire** consiste à attribuer une mention à chaque proposition.
+- **Le vote par note** consiste à donner des points à chaque proposition.
 
-Un système de vote communautaire peut permettre de consulter les utilisateurs sur différents sujets :
+Les deux dernières aident à repérer la proposition qui convient au plus grand nombre lorsque les avis sont partagés.
 
-- nouvelles fonctionnalités ;
-- orientations du projet ;
-- améliorations de l'expérience utilisateur ;
-- priorités de développement ;
-- évolutions de l'écosystème.
+Dans tous les cas, le vote blanc est compté à part.
 
-Chaque consultation permet de mieux comprendre les besoins et les attentes des personnes qui utilisent ou soutiennent le projet.
+## Comment l'anonymat est protégé
 
-## Une autre manière de construire des outils numériques
+Un vote en ligne doit résoudre une contradiction : vérifier que vous avez le droit de voter, sans savoir ce que vous avez voté. Vox Populi utilise pour cela la signature aveugle. L'idée est celle d'une enveloppe doublée de papier carbone : on la tamponne sans l'ouvrir, et le tampon s'imprime sur le bulletin. Le serveur valide ainsi votre bulletin sans pouvoir le relier à vous. La technique suit une norme publique, la [RFC 9474](https://www.rfc-editor.org/rfc/rfc9474).
 
-Les plateformes traditionnelles sont souvent conçues avec une logique descendante : une entreprise décide, puis les utilisateurs adoptent.
+Nous n'enregistrons pas non plus les adresses [[IP]], et le site n'utilise aucun pisteur.
 
-Les projets libres et communautaires proposent une approche différente :
+## Un code ouvert
 
-- les utilisateurs peuvent devenir acteurs ;
-- les décisions peuvent être discutées collectivement ;
-- les outils évoluent avec leur communauté.
+Le [code source](https://gitlab.com/bank_exit/vox-populi) est public, sous la licence libre AGPL-3.0. Une organisation qui ne veut dépendre de personne peut [[Self-hosting|installer Vox Populi sur son propre serveur]].
 
-Cette philosophie rejoint l'objectif du **Collectif Sortie de Banque** : développer des alternatives numériques favorisant davantage d'autonomie, de transparence et de participation.
+Le service est gratuit et financé par des dons en cryptomonnaies. Le nombre de places offertes est toutefois limité.
 
-## Participer à l'évolution de l'écosystème
+## Ce qu'il faut savoir avant de s'en servir
 
-En donnant votre avis, vous contribuez directement à l'amélioration des outils développés autour de LibreMarket et des projets associés.
+Vox Populi est encore en version de test. Dans un vote ouvert à tous par un simple lien, rien ne garantit pour l'instant qu'une personne ne vote qu'une fois. Si ce point compte pour vous, utilisez les codes d'invitation. Un registre public des bulletins, qui permettrait à chacun de refaire le décompte, est prévu mais n'est pas encore disponible.
 
-Chaque participation permet de mieux représenter les besoins réels de la communauté et d'orienter les développements futurs.
+> [!WARNING]
+> Pour une décision cruciale, nous recommandons nous-mêmes une urne physique et un dépouillement à la main.
 
-> [!TIP]
-> Un projet communautaire évolue grâce à celles et ceux qui y participent. Si vous utilisez les outils du collectif, votre voix contribue à construire leur avenir.
+## Aller plus loin
+
+Le mieux est de commencer par un vote sans enjeu : le lieu du prochain repas, par exemple. Vous verrez vite si l'outil convient à votre groupe, et vos remarques nous seront utiles tant que le projet est en test.
+
+## Liens utiles
+
+- [Vox Populi](https://vote.libre-market.com)
+- [Les principes du projet](https://vote.libre-market.com/principes)
+- [Pour qui ?](https://vote.libre-market.com/pour-qui)
+- [Soutenir le projet](https://vote.libre-market.com/soutenir)
+- [Code source](https://gitlab.com/bank_exit/vox-populi)

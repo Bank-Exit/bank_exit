@@ -1,74 +1,47 @@
-> [!IMPORTANT]
-> **CryptoBox** is a tool developed in the spirit of the **Bank-Exit collective** to allow anyone to easily receive donations in decentralized digital currencies. It generates a customized payment banner that can be displayed on a website, shared online, or printed.
+To receive a donation or a payment in cryptocurrency, all you need is an address. You still have to show it: almost a hundred characters pasted at the bottom of a page do not inspire trust, and nobody will type them by hand. [CryptoBox](https://monero-map.org/crypto_box), our free tool, turns that address into a clean banner with a QR code, to stick on a shop window or place on a website. This article shows how to create yours and use it.
 
-How can you receive financial support directly in cryptocurrency?
-
-For many projects, associations, creators, or independent workers, accepting donations can require complex technical solutions. [CryptoBox](https://monero-map.org/crypto_box) offers a simple approach: create a digital donation box compatible with several free and decentralized currencies in just a few clicks.
-
-The goal is to enable direct exchanges between contributors and recipients, without relying on a centralized payment platform.
+<p class="text-center"><%= link_to "Create my banner", "https://monero-map.org/crypto_box", class: "btn btn-primary btn-lg" %></p>
 
 {{toc}}
 
-<% if @record.cover? %>
-[![CryptoBox illustration](<%= image_path(@record.cover) %>)](https://monero-map.org/crypto_box)
-<% end %>
+## Sticker or donation banner
 
-## What is CryptoBox?
+CryptoBox makes two kinds of visuals. The first is a sticker for merchants, to put on the door or next to the till, so that customers know they can pay this way. The second is a donation banner, for an association, a creator or a free software project.
 
-CryptoBox is a cryptocurrency donation banner generator.
+In both cases, you choose between Monero, Bitcoin and [[G1|June]]. Each banner covers a single currency. If you accept several, create one for each.
 
-It allows you to create a visual containing the information needed to receive payments in:
+[![Three CryptoBox stickers for Monero, Bitcoin and June](<%= image_path(@record.cover) %>)](https://monero-map.org/crypto_box)
 
-- **Monero (XMR)**;
-- **Bitcoin (BTC)**;
-- **June Ğ1**.
+## Creating yours
 
-The generated banner can then be used on a website, in an online publication, on a poster, or any other communication medium.
+Select the currency, then paste your receiving address. You will find it in your [[Wallet|wallet]], on the screen used to receive a payment. If you do not have one yet, start with the tutorial <%= article_link_to(Tutorial, "cakewallet-monero") %>.
 
-## What can CryptoBox be used for?
-
-CryptoBox is designed for anyone who wants to receive direct contributions.
-
-Some examples of use:
-
-- supporting a content creator;
-- receiving donations for an open-source project;
-- funding an association or community initiative;
-- allowing users to contribute easily;
-- displaying a payment address during an event.
-
-## How do you create your donation banner?
-
-Creating a CryptoBox is simple:
-
-1. Choose the currency or currencies you want to accept.
-2. Enter your receiving addresses.
-3. Customize the available options.
-4. Generate your banner.
-5. Share it on your website or print it.
-
-Contributors can then scan or copy the displayed information to make a payment directly from their wallet.
-
-## A simple tool to encourage direct exchanges
-
-Traditional donation systems often rely on intermediaries that collect personal information, charge fees, or impose their own rules.
-
-With CryptoBox, payments are made directly between the contributor and the recipient through the Bitcoin, Monero, or June networks.
-
-This approach reflects the philosophy of the **Bank-Exit collective**:
-
-- encouraging direct exchanges;
-- promoting the practical use of digital currencies;
-- preserving greater autonomy in transactions.
-
-## An open project
-
-CryptoBox is part of an approach focused on creating accessible software and tools for everyone. The project is published as open-source code, allowing the community to improve, adapt, and reuse it.
+You can then add a name or nickname, along with a website address or a contact email. The banner appears with its QR code, and you can print it or save it as an image.
 
 > [!TIP]
-> Do you have a project, website, or activity that you would like to support through cryptocurrency donations? CryptoBox allows you to quickly create a simple and visible donation space directly connected to your wallet.
+> Before printing, scan the code with another phone and send yourself a tiny amount. A mistake in the address is easy to fix on screen, much less so on fifty stickers.
 
-## Learn more
+## Displaying it on a website
 
-- https://monero-map.org/crypto_box
-- https://github.com/Bank-Exit/Crypto_Box_sticker
+For a website, CryptoBox provides HTML code to copy and paste, along with the image. A simpler version contains only the image and the address. Once in place, the banner no longer depends on CryptoBox: if the tool disappeared, yours would keep working.
+
+The money goes straight to your wallet. CryptoBox collects nothing and takes no fee, since all it does is lay out your address.
+
+## An address everyone can see
+
+Anyone can read an address displayed in public, and the three currencies do not behave in the same way. With Bitcoin and June, transactions can be traced: whoever knows the address can look up the amounts received. With Monero, that information stays unreadable. If you would rather not reveal your total donations, choose Monero.
+
+## Using the tool offline
+
+The [source code](https://github.com/Bank-Exit/Crypto_Box_sticker) is public, under the free AGPL-3.0 licence. You can download the archive, unzip it and open the `index.html` file in your browser: CryptoBox then runs from your own computer.
+
+## What it does not do
+
+CryptoBox displays an address, nothing more. It does not calculate an amount, does not tell you when a payment arrives and cannot say which customer paid. For an online shop, that tracking is the job of <%= article_link_to(Project, "libremonero") %>. For a physical shop, the tutorial <%= article_link_to(Tutorial, "cryptopayment-for-business") %> presents the tools for taking payments.
+
+For now, the interface is only available in French. We plan to translate it into English.
+
+## Useful links
+
+- [CryptoBox](https://monero-map.org/crypto_box)
+- [Source code](https://github.com/Bank-Exit/Crypto_Box_sticker)

@@ -1,4 +1,4 @@
-Quand on commence à épargner en Monero ou en Bitcoin, on finit vite par ouvrir un tableur ou une application pour savoir combien on possède, à quel prix on a acheté et ce que cela vaut aujourd'hui. CoinGecko et CoinMarketCap, par exemple, rattachent la liste de vos avoirs à un compte, lié à votre adresse e-mail. [Open Crypto Portfolio](https://libremonero.com/portfolio), développé par le collectif Sortie de Banque, fait le même travail sans compte, et sans que vos données quittent votre appareil. Cet article présente ce qu'il permet de faire, comment il protège votre vie privée et comment bien l'utiliser.
+Quand on commence à épargner en Monero ou en Bitcoin, on finit vite par ouvrir un tableur ou une application pour savoir combien on possède, à quel prix on a acheté et ce que cela vaut aujourd'hui. CoinGecko et CoinMarketCap, par exemple, rattachent la liste de vos avoirs à un compte, lié à votre adresse e-mail. [Open Crypto Portfolio](https://libremonero.com/portfolio), l'application de suivi de Sortie de Banque, fait le même travail sans compte, et sans que vos données quittent votre appareil. Cet article présente ce qu'il permet de faire, comment il protège votre vie privée et comment bien l'utiliser.
 
 <p class="text-center"><%= link_to "Ouvrir Open Crypto Portfolio", "https://libremonero.com/portfolio/web/", class: "btn btn-primary btn-lg" %></p>
 
@@ -9,6 +9,8 @@ Quand on commence à épargner en Monero ou en Bitcoin, on finit vite par ouvrir
 Un suivi d'épargne paraît anodin. C'est pourtant l'un des documents les plus sensibles que l'on puisse tenir : il dit exactement ce que vous possédez. Reliée à un nom, à un e-mail ou à un numéro de téléphone, cette liste devient précieuse pour un escroc, et une fuite de données ne se rattrape pas.
 
 Open Crypto Portfolio règle la question à la source : la liste n'est jamais envoyée. Vos transactions, vos montants et vos notes sont enregistrés dans votre navigateur ou votre téléphone, et c'est là que se font tous les calculs. L'application n'utilise Internet que pour demander des informations publiques, comme les cours du marché ou les actualités, sans rien dire de ce que vous possédez.
+
+<%= image_tag @record.cover, alt: "Une tablette affiche la valeur d'une épargne en Monero, Bitcoin, or et argent, à côté d'un téléphone verrouillé par un code" %>
 
 ## Ce qui le distingue de CoinGecko ou CoinMarketCap
 
@@ -29,7 +31,7 @@ CoinGecko et CoinMarketCap proposent eux aussi un suivi gratuit. La différence 
 
 Les deux dernières lignes montrent l'autre côté de la balance : ces services retrouvent votre suivi sur tous vos appareils, et peuvent suivre un portefeuille sans que vous ayez à tout saisir. En contrepartie, votre liste est rattachée à un compte, et CoinMarketCap indique traiter l'adresse publique et les transactions du portefeuille que vous lui confiez.
 
-Le collectif a fait le choix inverse. Open Crypto Portfolio vous demande un peu plus d'efforts, mais il n'y a ni compte à pirater, ni fichier de clients qui puisse fuiter.
+Nous avons fait le choix inverse. Open Crypto Portfolio vous demande un peu plus d'efforts, mais il n'y a ni compte à pirater, ni fichier de clients qui puisse fuiter.
 
 ## Un carnet, pas un portefeuille
 
@@ -50,17 +52,17 @@ L'application s'intéresse aussi à l'usage réel des cryptomonnaies. Son onglet
 
 ## D'où viennent les cours
 
-Par défaut, l'application ne contacte qu'un seul service : l'[[API]] de <%= article_link_to(Project, "libremonero") %>, qui ne demande ni compte ni clé et indique ne garder aucune trace des adresses [[IP]].
+Par défaut, l'application ne contacte qu'un seul service : l'[[API]] de notre service <%= article_link_to(Project, "libremonero") %>, qui ne demande ni compte ni clé et ne garde aucune trace des adresses [[IP]].
 
 D'autres sources existent, comme CoinGecko, pour les monnaies que LibreMonero ne propose pas ou lorsqu'il ne répond plus. Elles ne sont jamais utilisées sans votre accord, car ces services voient votre adresse IP et les monnaies que vous demandez.
 
-Au premier lancement, l'application vous demande comment vous connecter, et n'envoie rien avant votre réponse. Le mode automatique, recommandé par l'application, passe par [[Tor]] quand c'est possible, et se connecte normalement sinon. Le mode direct n'essaie pas Tor. Le mode « Tor uniquement » est le plus strict : si Tor n'est pas disponible, aucun cours ne s'affiche, plutôt que de révéler votre adresse.
+Au premier lancement, l'application vous demande comment vous connecter, et n'envoie rien avant votre réponse. Le mode automatique, celui que nous recommandons, passe par [[Tor]] quand c'est possible, et se connecte normalement sinon. Le mode direct n'essaie pas Tor. Le mode « Tor uniquement » est le plus strict : si Tor n'est pas disponible, aucun cours ne s'affiche, plutôt que de révéler votre adresse.
 
 ## Installer l'application
 
 Sur ordinateur, il n'y a rien à installer : ouvrez [l'application web](https://libremonero.com/portfolio/web/) dans votre navigateur habituel ou dans Tor Browser. Certains navigateurs proposent aussi de l'installer ou de l'ajouter à l'écran d'accueil. Elle se lance alors comme un logiciel ordinaire, et s'ouvre même sans connexion.
 
-Sur Android, une application dédiée ajoute les notifications en arrière-plan. La [page officielle](https://libremonero.com/portfolio) recommande de passer par Obtainium, qui se charge des mises à jour, mais vous pouvez aussi télécharger directement le fichier [[APK]]. Elle se passe des services de Google, et fonctionne donc sur les téléphones décrits dans l'article <%= article_link_to(Blog, "grapheneos-private-phone") %>.
+Sur Android, une application dédiée ajoute les notifications en arrière-plan. Nous recommandons de l'installer depuis la [page officielle](https://libremonero.com/portfolio) en passant par Obtainium, qui se charge des mises à jour, mais vous pouvez aussi télécharger directement le fichier [[APK]]. Elle se passe des services de Google, et fonctionne donc sur les téléphones décrits dans l'article <%= article_link_to(Blog, "grapheneos-private-phone") %>.
 
 Les plus autonomes peuvent enfin [[Self-hosting|héberger la version web eux-mêmes]] : elle tient dans un simple dossier de fichiers, sans base de données.
 

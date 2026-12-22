@@ -16,7 +16,7 @@
 
 - identifier: cheque
   title: Schecks
-  overview: Druckbare Schecks für Zahlungen mit Bitcoin oder Monero erstellen.
+  overview: Druckbare Schecks erstellen, um Monero zu verschenken oder weiterzugeben.
   content_origin: ai_assisted
 
 - identifier: cryptobox
@@ -31,5 +31,5 @@
 
 - identifier: voxpopuli
   title: VoxPopuli
-  overview: Eine Plattform für direkte Demokratie entdecken, die allen offensteht.
+  overview: Eine Online-Abstimmung oder Live-Umfrage organisieren, anonym und ohne Konto für die Teilnehmenden.
   content_origin: ai_assisted

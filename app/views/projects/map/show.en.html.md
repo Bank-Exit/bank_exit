@@ -1,66 +1,52 @@
-> [!IMPORTANT]
-> The **Bank-Exit Collective** merchant map helps you find businesses around the world that accept **Bitcoin**, **Monero**, and other free and decentralized currencies. The project is built on open data from OpenStreetMap and continuously grows thanks to community contributions.
+Having bitcoins or moneros on your phone is one thing. Knowing where to spend them is another. The Bank-Exit map lists businesses around the world that accept [[BTC|Bitcoin]], [[XMR|Monero]] or [[G1|June]]: restaurants, places to stay, craftspeople, health professionals and many more. This article explains how to find an address, where the information comes from and how to add a business.
 
 <p class="text-center"><%= link_to t("application.header.access_map"), maps_path, class: "btn btn-primary btn-lg" %></p>
-
-Looking for a restaurant, craftsman, therapist, accommodation, or local business that accepts cryptocurrency payments?
-
-The Collective's [merchant map](<%= maps_path %>) was created to connect cryptocurrency users with businesses that accept digital currencies. Its goal is simple: to make everyday Bitcoin and Monero payments easier and more accessible.
 
 {{toc}}
 
-[![The map](/pwa/screenshot-wide-en.jpg)](<%= maps_path %>)
+[![The merchant map](/pwa/screenshot-wide-en.jpg)](<%= maps_path %>)
 
-## What can you do with the map?
+## Finding a business
 
-The map lists thousands of businesses worldwide and includes several tools to help you quickly find what you're looking for.
+If you know what you are looking for, type a name, an address or a keyword in the search box. Otherwise, start with the filters: pick a country, a type of business and the currency you want to pay with. The map covers Bitcoin, Monero and June, as well as gold and silver.
 
-You can:
+Other options narrow the list down. You can keep only the businesses that are open right now, those that deliver, those added recently or those that do not ask for [[KYC|identity verification]]. Another option leaves out the businesses that only take Bitcoin over the [[LN|Lightning]] network.
 
-- search for businesses by location;
-- filter results by cryptocurrency (Bitcoin, Lightning, Monero, June, etc.);
-- browse by business category (restaurants, hotels, artisans, and more);
-- identify businesses that offer delivery;
-- see which businesses do not require KYC when this information is available.
-
-## How do you use the map?
-
-Getting started is easy:
-
-1. Open the interactive map.
-2. Search by name, address, or keywords.
-3. Apply the filters that match your needs.
-4. Click on a business to view its details and accepted payment methods.
-
-Whether you're planning a trip or simply exploring your local area, the map makes it easy to discover businesses that already accept cryptocurrency payments.
-
-## Do you know a business that accepts Bitcoin or Monero?
-
-The map is community-driven.
-
-If you know a business that already accepts these payment methods—or you've recently helped a merchant start accepting them—you can submit it directly using the <%= link_to "Suggest a merchant", new_merchant_proposal_path %> button.
-
-Once verified, the information is added to OpenStreetMap and automatically synchronized with the Collective's map.
-
-## Are you a merchant?
-
-Listing your business helps new customers discover you.
-
-Getting started is usually as simple as:
-
-- accepting Bitcoin or Monero payments with a compatible wallet;
-- letting your customers know these payment methods are available;
-- requesting to have your business added to the map.
-
-The Collective also provides tutorials, flyers, and accounting resources to help merchants adopt cryptocurrency payments.
-
-## An open, community-driven project
-
-The map is not a private directory. Its data comes from [OpenStreetMap](https://www.openstreetmap.org), a free and collaborative mapping project.
-
-Anyone can contribute by improving existing data, adding new businesses, or requesting the removal of outdated listings when necessary. Updates are automatically synchronized with the Collective's map several times a day.
+Clicking on a business opens its page, with the currencies it accepts and whatever else is known about it, such as its address or opening hours. If you would rather not use a map, the same results can be shown as a grid or a table.
 
 > [!TIP]
-> The more the community contributes, the easier it becomes to find businesses accepting Bitcoin and Monero. If you discover a new business, consider submitting it through the [dedicated form](<%= new_merchant_proposal_path %>) to help future users.
+> Call ahead before a long trip. A change of owner or of habits is not always reported straight away.
 
-<p class="text-center"><%= link_to t("application.header.access_map"), maps_path, class: "btn btn-primary btn-lg" %></p>
+## Taking the map with you
+
+When you travel, the network tends to drop at the worst moment. You can export the businesses on display to a [[GPX]] file, then open it in a map app that works offline. The tutorial <%= article_link_to(Tutorial, "import-merchants-in-comaps") %> covers each step.
+
+The map can also be displayed on another website, such as that of a local association, and limited to one country or one currency. See the tutorial <%= article_link_to(Tutorial, "documentation-embed-map") %>.
+
+## Where the information comes from
+
+The map is built on [[OSM|OpenStreetMap]], a free map of the world that anyone can add to, a little like Wikipedia. We therefore keep no private list of merchants: we read OpenStreetMap's public data four times a day to update the map.
+
+This has a pleasant side effect. A business added for our map benefits every app that uses OpenStreetMap, and a correction made elsewhere eventually reaches us.
+
+## Adding a business
+
+Has your baker just taken a first payment in Monero? The form <%= link_to "Suggest a merchant", new_merchant_proposal_path %> lets you report it, even if you know nothing about OpenStreetMap. Every suggestion is reviewed before it is added. Once the business is in OpenStreetMap, it shows up on the map at the next update.
+
+OpenStreetMap only accepts real places. A business that exists purely online cannot be listed there: it belongs in our directory rather than on the map.
+
+## If you run a business
+
+Being on the map means being found by customers who are looking for exactly this way to pay. You first need to be able to take payments: the tutorial <%= article_link_to(Tutorial, "cryptopayment-for-business") %> goes through the steps one by one, from the wallet to the accounts. Then suggest your business using the same form as everyone else.
+
+Remember to tell the customers who already walk through your door. With <%= link_to "CryptoBox", project_path("cryptobox") %>, you can print a sticker for your window or till.
+
+## What to keep in mind
+
+The map is only as good as its contributions. Some regions are well covered, others are nearly empty, and an entry can be out of date. If you spot a mistake, report it from the business's page: you will save the next person a wasted trip.
+
+## Useful links
+
+- [The merchant map](<%= maps_path %>)
+- [Suggest a merchant](<%= new_merchant_proposal_path %>)
+- [OpenStreetMap](https://www.openstreetmap.org)

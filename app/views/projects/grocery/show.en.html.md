@@ -1,72 +1,53 @@
-> [!IMPORTANT]
-> **Freedom Grocers** is a project of the **Bank-Exit collective** that connects producers, artisans, and merchants with consumers who want to shop differently. The platform prioritizes payments in **Monero (XMR)** and, progressively, **Bitcoin**, while placing strong emphasis on privacy protection.
+Honey, coffee, cured sausage or a handmade balm, paid for in Monero and delivered to your home: this is what [Freedom Grocers](https://libre-market.com/m/epicerie) offers, Bank-Exit's online marketplace, known in French as L'Épicerie Libre. Producers, craftspeople and private sellers each run their own shop there and ship their own orders. This article explains how to buy, what we remember about you and how to sell.
 
-Would you like to buy local products, support independent producers, or use your cryptocurrencies for everyday purchases?
-
-[Freedom Grocers](https://libre-market.com/m/epicerie) is an online marketplace that allows you to order directly from sellers located throughout France. You can find food products, handmade creations, digital goods, and many other items offered by individuals and professionals.
+<p class="text-center"><%= link_to "Open Freedom Grocers", "https://libre-market.com/m/epicerie", class: "btn btn-primary btn-lg" %></p>
 
 {{toc}}
 
-<% if @record.cover? %>
-[![Freedom Grocers illustration](<%= image_path(@record.cover) %>)](https://libre-market.com/m/epicerie)
-<% end %>
+## What you will find
 
-## What can you buy?
+Food takes up a good share of the shelves: honey, cured meats, coffee, wine or mushrooms. There are also balms and other handmade products, objects and digital goods. In December 2026, we had 45 shops. What is on offer depends entirely on the sellers, and changes with them.
 
-The platform brings together a selection of products offered by independent sellers.
+<%= image_tag @record.cover, alt: "A parcel of local products and a phone confirming the payment in Monero" %>
 
-You can find, for example:
+## Placing an order
 
-- grocery products and local specialties;
-- seasonal fruits, vegetables, and farm products;
-- handmade creations;
-- digital products;
-- items made or distributed by local producers.
+Start by choosing a shop and fill your basket. An order covers one shop at a time: to buy from two sellers, you need to place two orders. You do not have to create an account, but without one you will not have a history of your purchases.
 
-The marketplace continues to grow as new sellers join the platform.
+At checkout, the site displays a Monero address created for your order. You send the amount from your [[Wallet|wallet]], and the payment is usually confirmed within two to five minutes. The seller then prepares the parcel, and you are notified by email. You can also pay in Bitcoin.
 
-## How does Freedom Grocers work?
+If you have never paid in Monero, the tutorial <%= article_link_to(Tutorial, "cakewallet-monero") %> takes you all the way to your first transfer.
 
-Shopping is simple:
+## Delivery
 
-1. Browse shops or search for a product.
-2. Add the items you want to your cart.
-3. Choose your delivery option when several choices are available.
-4. Pay for your order in Monero and, depending on the shop, Bitcoin.
+Each seller decides how to ship. Depending on the shop, the parcel goes to a pickup point, with Mondial Relay or InPost, or to your home, for example with La Poste. Some shops ship to other European countries: check before you fill your basket.
 
-Sellers then ship orders directly to their customers.
+## What we remember about you
 
-## A marketplace designed with privacy in mind
+A delivery requires a name and an address. We do not keep them forever: they are deleted thirty days after the order. We use no third-party trackers, we do not sell data and the site is hosted in the European Union.
 
-One of the goals of Freedom Grocers is to limit the collection of personal data.
+Paying in Monero adds to this discretion, since neither the amount nor the sender can be read on the [[Blockchain|blockchain]].
 
-The platform focuses on:
+## If something goes wrong
 
-- keeping only the information necessary to process and track orders;
-- cryptocurrency payments that prioritize privacy;
-- no advertising tracking or resale of personal data.
+Write to the seller first, using the site's messaging. If you cannot find a solution together, our team takes over at support@libre-market.com.
 
-## Are you a seller?
+> [!WARNING]
+> A cryptocurrency payment cannot be cancelled like a card payment. When buying from a shop for the first time, start with a small order.
 
-Freedom Grocers also allows producers, artisans, merchants, and creators to open their own shop for free.
+## Opening your own shop
 
-You can:
+Creating a shop is free, with no subscription. We take 5% of each completed sale: as long as you sell nothing, you pay nothing. Online payments are made in cryptocurrency only. If a customer collects their order in person, you can agree on another way to pay, such as cash.
 
-- create your product catalog;
-- accept cryptocurrency payments;
-- sell without a monthly subscription;
-- join an open ecosystem supporting local supply chains and direct exchanges.
+If you also sell face to face or at a market, list your business on [the map](<%= maps_path %>) as well: the two work well together.
 
-## An open project supporting direct exchanges
+## What you accept in return
 
-Freedom Grocers is part of the **Bank-Exit collective**'s approach: developing open alternatives that respect privacy and encourage direct exchanges between citizens and professionals.
+Freedom Grocers does not have a supermarket's catalogue. You buy from small sellers, each with their own delivery times and shipping costs, and you pay several times if you order from several shops. In return, you buy directly from the person who makes or resells the product, and your cryptocurrency does something other than wait for the price to rise.
 
-Whether you are a buyer or a seller, the platform allows you to participate in an ecosystem based on open tools, decentralized payments, and a more direct relationship between producers and consumers.
+## Useful links
 
-> [!TIP]
-> Are you a producer, artisan, or merchant? Opening your shop on Freedom Grocers is a simple way to reach a community interested in Bitcoin and Monero payments while maintaining greater control over your activity.
-
-## Learn more
-
-- https://libre-market.com/m/epicerie
-- https://github.com/Bank-Exit/Freedom_Grocers
+- [Freedom Grocers](https://libre-market.com/m/epicerie)
+- [User guide](https://libre-market.com/m/epicerie/tutorial)
+- [About Freedom Grocers](https://libre-market.com/m/epicerie/a-propos)
+- [Open a shop](https://libre-market.com/merchant/signup)

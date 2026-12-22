@@ -1,9 +1,6 @@
-> [!IMPORTANT]
-> Ce flyer est un guide d'initiation proposé par le collectif **Sortie de Banque**. Il rassemble les principales ressources pour commencer à utiliser **Bitcoin** et **Monero** comme moyens de paiement au quotidien. Il ne constitue ni un conseil financier ni une recommandation d'investissement.
+Expliquer Bitcoin et Monero à son boulanger entre deux clients n'est pas facile. Nous avons créé notre flyer pour ces moments-là : c'est un dépliant de six volets, à imprimer et à laisser sur le comptoir, qui répond aux premières questions et montre comment accepter un paiement. Cet article présente son contenu, puis les autres supports à distribuer autour de vous.
 
-Vous souhaitez découvrir les paiements en cryptomonnaies sans passer des heures à chercher des informations ?
-
-Le flyer **Sortie de Banque** a été conçu comme une fiche pratique. En quelques pages, il rassemble les outils, les bonnes pratiques et les liens utiles pour débuter, que vous soyez **particulier**, **commerçant**, **artisan**, **profession libérale** ou simplement curieux.
+<p class="text-center"><%= link_to "Ouvrir le flyer (PDF)", "/pdfs/Flyers_SDB_2026_V5_1.pdf", target: :_blank, class: "btn btn-primary btn-lg" %></p>
 
 {{toc}}
 
@@ -11,7 +8,7 @@ Le flyer **Sortie de Banque** a été conçu comme une fiche pratique. En quelqu
   <iframe
     src="/pdfs/Flyers_SDB_2026_V5_1.pdf"
     class="w-full rounded-lg lg:h-200"
-    title="PDF content"
+    title="Flyer Bitcoin et Monero du collectif Sortie de Banque"
   ></iframe>
 
   <figcaption class="text-xs text-center italic mt-2">
@@ -22,46 +19,27 @@ Le flyer **Sortie de Banque** a été conçu comme une fiche pratique. En quelqu
   </figcaption>
 </figure>
 
-## Que contient ce guide ?
+## Les questions que tout le monde pose
 
-Le flyer répond aux premières questions que l'on se pose lorsqu'on souhaite utiliser Bitcoin ou Monero.
+La première moitié du dépliant suit le fil d'une conversation. Pourquoi ces deux monnaies plutôt que d'autres ? Le cours est-il stable ? Qui les utilise déjà ? Combien coûte un paiement ? Peut-on se faire voler ? Chaque question reçoit une réponse courte.
 
-Vous y trouverez notamment :
+Le flyer ne cache pas les points délicats. Il dit que le cours varie, et que les paiements en Bitcoin sont traçables alors que ceux en Monero ne le sont pas. Il insiste aussi sur la [[Seed|phrase de récupération]], à écrire sur du papier ou à graver dans du métal, et jamais à garder dans un téléphone ou un ordinateur.
 
-- comment installer un portefeuille (wallet) ;
-- comment sauvegarder correctement votre phrase de récupération ;
-- où obtenir vos premières cryptomonnaies ;
-- comment payer ou être payé en Bitcoin et en Monero ;
-- des outils destinés aux commerçants ;
-- des ressources complémentaires pour aller plus loin.
+## Accepter un premier paiement
 
-L'objectif est simple : vous permettre de démarrer rapidement avec des outils éprouvés.
+La seconde moitié passe à la pratique, en quatre étapes : télécharger Cake Wallet, créer un [[Wallet|portefeuille]], noter ses mots, puis savoir comment un client peut se procurer ses premiers moneros. Pour suivre ces étapes écran par écran, lisez le tutoriel <%= article_link_to(Tutorial, "cakewallet-monero") %>.
 
-## Vous êtes un particulier ?
+Le dépliant indique ensuite où dépenser ce que l'on a reçu, notamment grâce à [la carte](<%= maps_path %>) et à <%= link_to "l'Épicerie Libre", project_path("grocery") %>. Il cite enfin des outils plus avancés, pour un commerce avec des employés ou une boutique en ligne.
 
-Le flyer vous accompagne dans vos premières étapes :
+## Et après ?
 
-1. installer un portefeuille sur votre téléphone ;
-2. sécuriser votre portefeuille grâce à votre phrase de récupération ;
-3. obtenir vos premiers bitcoins ou moneros ;
-4. réaliser vos premiers paiements.
+Le dernier volet s'adresse au commerçant qui vient de se lancer. Il lui conseille d'afficher un logo sur sa vitrine, de transmettre chaque mois la liste des transactions à son comptable, de s'inscrire sur la carte et de nous prévenir, pour que nous puissions l'aider.
 
-Même sans connaissances techniques, vous pouvez commencer progressivement.
+La comptabilité est souvent ce qui inquiète le plus. Le tutoriel <%= article_link_to(Tutorial, "accounting") %> s'accompagne d'un tableur gratuit.
 
-## Vous êtes commerçant ?
+## Des cartes pour engager la conversation
 
-Le guide présente une méthode simple pour accepter les paiements en cryptomonnaies dans votre activité.
-
-Vous découvrirez notamment comment :
-
-- afficher que vous acceptez Bitcoin et Monero ;
-- recevoir un paiement en quelques secondes ;
-- conserver un suivi comptable de vos transactions ;
-- rejoindre le réseau des commerçants référencés par le collectif.
-
-L'objectif n'est pas de remplacer immédiatement les moyens de paiement existants, mais d'offrir une nouvelle possibilité à vos clients.
-
-Pour en parler autour de vous, le collectif propose aussi des **cartes d'accroche** destinées aux commerçants et aux artisans : trois cartes par page, à imprimer et à découper pour les laisser en boutique.
+Un dépliant complet est parfois de trop pour un premier contact. Nous avons donc préparé des cartes d'accroche pour les commerçants et les artisans. Chaque page en contient trois, à imprimer et à découper.
 
 <figure class="print:hidden">
   <iframe
@@ -78,17 +56,9 @@ Pour en parler autour de vous, le collectif propose aussi des **cartes d'accroch
   </figcaption>
 </figure>
 
-## Pourquoi Bitcoin et Monero ?
+## Un guide consacré à Monero
 
-Le collectif **Sortie de Banque** encourage l'utilisation de monnaies numériques décentralisées pour faciliter les échanges directs entre particuliers et professionnels.
-
-Selon les usages, Bitcoin et Monero peuvent compléter les solutions de paiement traditionnelles et offrir davantage d'autonomie dans la manière d'envoyer ou de recevoir de l'argent.
-
-## Pour aller plus loin
-
-Le flyer constitue une excellente introduction, mais il ne remplace pas une documentation plus complète.
-
-Si vous souhaitez approfondir l'utilisation de **Monero** dans un contexte professionnel, nous vous recommandons également ce guide illustré.
+Pour un commerçant qui veut en savoir plus sur Monero, Schmidt1024 a réalisé un livret illustré, traduit en français. Il complète bien le flyer.
 
 <figure>
   <%= image_tag "projects/flyer/flyer_schmidt1024_poster_fr.jpg", alt: "Guide Monero pour les commerçants" %>
@@ -101,5 +71,12 @@ Si vous souhaitez approfondir l'utilisation de **Monero** dans un contexte profe
   </figcaption>
 </figure>
 
-> [!NOTE]
-> Utiliser des cryptomonnaies implique de comprendre leur fonctionnement et de sécuriser correctement son portefeuille. Prenez le temps de vous informer et de vérifier les obligations fiscales et réglementaires applicables dans votre pays.
+## Ce que le flyer ne fait pas
+
+Six volets ne remplacent pas une formation, et le dépliant n'est pas un conseil en investissement : il le précise lui-même. Il date de mai 2026, et les frais ou les services qu'il cite peuvent avoir changé depuis. Pour prendre le temps de tout comprendre, le tutoriel <%= article_link_to(Tutorial, "crash-course") %> reprend le sujet depuis le début.
+
+## Liens utiles
+
+- [Le flyer au format PDF](/pdfs/Flyers_SDB_2026_V5_1.pdf)
+- [Les cartes d'accroche au format PDF](/pdfs/Flyers_SDB_2025_V4_9_accroche_pros.pdf)
+- [Le livret de Schmidt1024](https://gitea.pro/schmidt1024/monero-for-merchants-booklet)

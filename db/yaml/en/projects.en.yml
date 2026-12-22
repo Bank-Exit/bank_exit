@@ -16,7 +16,7 @@
 
 - identifier: cheque
   title: Cheques
-  overview: Generate printable cheques for payments in Bitcoin or Monero.
+  overview: Generate printable cheques to give or pass on Monero.
   content_origin: ai_assisted
 
 - identifier: cryptobox
@@ -31,12 +31,12 @@
 
 - identifier: voxpopuli
   title: VoxPopuli
-  overview: Discover a platform for direct democracy open to everyone.
+  overview: Organize an online vote or a live poll, anonymous and with no account needed to take part.
   content_origin: ai_assisted
 
 - identifier: libremonero
   title: LibreMonero
-  overview: The first and only professional Monero payment detection service, using view-only wallets and subaddress isolation.
+  overview: Detect an online shop's Monero payments and match them with the right order, without handing over your funds.
   content_origin: ai_assisted
 
 - identifier: open-crypto-portfolio

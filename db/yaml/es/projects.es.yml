@@ -16,7 +16,7 @@
 
 - identifier: cheque
   title: Los cheques
-  overview: Generar cheques imprimibles para realizar pagos en Bitcoin o Monero.
+  overview: Generar cheques imprimibles para regalar o entregar Monero.
   content_origin: ai_assisted
 
 - identifier: cryptobox
@@ -31,5 +31,5 @@
 
 - identifier: voxpopuli
   title: VoxPopuli
-  overview: Descubrir una plataforma de democracia directa abierta a todos.
+  overview: Organizar una votación en línea o un sondeo en directo, anónimo y sin cuenta para los participantes.
   content_origin: ai_assisted

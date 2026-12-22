@@ -1,221 +1,74 @@
-> [!IMPORTANT]
-> **[LibreMonero](https://libremonero.com/)** is a service specializing in Monero (XMR) payment detection, designed to help merchants, developers, and content creators easily accept this cryptocurrency.
+Receiving a payment in Monero is simple. Knowing which of today's twenty customers has just paid is much less so, because Monero does not show who sends the money. [LibreMonero](https://libremonero.com), Bank-Exit's payment detection service, takes care of this for online shops: it spots each payment, matches it with the right order and tells your site, without ever touching the funds. This article explains how it works, what you entrust to us and how much it costs.
 
-<% if @record.cover? %>
-[![LibreMonero illustration](<%= image_path(@record.cover) %>)](https://libremonero.com)
-<% end %>
-
-By leveraging view-only wallets and subaddress technology, LibreMonero makes it possible to identify incoming payments individually, without having to share private keys or entrust funds to a third party.
-
-Its goal is simple: to make accepting Monero payments accessible to everyone, without complex infrastructure, servers to manage, or advanced technical knowledge.
-
-LibreMonero presents itself as a professional, non-custodial, privacy-focused solution designed to facilitate the adoption of Monero in e-commerce.
+<p class="text-center"><%= link_to "Discover LibreMonero", "https://libremonero.com", class: "btn btn-primary btn-lg" %></p>
 
 {{toc}}
 
-## Why LibreMonero?
+## One address per order
 
-Accepting cryptocurrency payments can quickly become complicated for merchants.
+A Monero wallet can create as many receiving addresses as you like. They are called subaddresses: they are all different, but the money ends up in the same place.
 
-When a store uses a single Monero address to receive multiple payments, it can be difficult to determine which customer made a payment, especially when several transactions arrive within a short period of time.
+LibreMonero assigns one to each order. If Alice and Bruno buy the same item at the same time, each sees a different address at checkout. When a payment reaches Alice's address, there is no doubt: her order is the one that has been paid.
 
-LibreMonero addresses this issue by assigning a unique subaddress to each payment.
+<%= image_tag @record.cover, alt: "A tablet lists three orders, each with its own address and payment status" %>
 
-This approach makes it possible to:
+## It sees the payments, but cannot spend them
 
-- Associate each payment with a specific order.
-- Distinguish transactions from different customers.
-- Automatically check payment statuses.
-- Easily integrate Monero payments into an online store.
-- Receive automatic notifications when a payment is detected.
+A Monero [[Wallet|wallet]] has two keys. The view key shows the amounts coming in. The spend key sends them out. LibreMonero only asks for the first, and stores it encrypted.
 
-All this without giving LibreMonero the ability to spend the received funds.
+Your customers therefore pay directly into your wallet. LibreMonero never holds the money and can neither block it nor move it.
 
-## Technology Based on View-Only Wallets
+> [!WARNING]
+> LibreMonero does not need your spend key or your [[Seed|recovery phrase]]. Do not give them to anyone, even someone claiming to be our technical support.
 
-One of LibreMonero's main advantages lies in its use of view-only wallets.
+## The path of a payment
 
-This type of wallet uses a view key that allows incoming transactions to be monitored without having access to the private key required to spend funds.
+Your customer confirms their basket and gets the address and the amount to send. They have one hour to pay. As soon as the transaction is spotted, within seconds, the order is marked as "detected".
 
-In practical terms, this means LibreMonero can detect payments received at generated subaddresses, but cannot transfer the XMR held in the wallet.
+The network then confirms the payment. LibreMonero treats it as final after ten confirmations, or around twenty minutes. For a coffee, detection may be enough. For a computer, wait for confirmation before shipping.
 
-The private spend key and recovery seed remain exclusively under the user's control.
+If the customer has not sent enough, the order is marked as underpaid and is watched for twenty-four hours, giving them time to send the difference.
 
-This architecture provides an important separation between payment monitoring and fund management.
+## Installing it on your site
 
-```mermaid
-flowchart TB
-    SHOP["🛒 Online Store<br/>Powered by LibreMonero"]
+Allow around ten minutes for the setup, with no server to manage. You create an account, for which a nickname is enough, then enter your wallet's address and view key. A dashboard then shows the payments received.
 
-    SHOP --> LM["LibreMonero<br/>Payment Address Generation"]
+The simplest option is to add a payment button to your page. Developers also have an [[API]] and webhooks, which are messages sent automatically to your site when a payment changes status. Everything is described in the [documentation](https://libremonero.com/docs), and a [demo](https://libremonero.com/demo) lets you see the result before signing up.
 
-    LM --> A1["Payment Address A<br/>Customer 1"]
-    LM --> A2["Payment Address B<br/>Customer 2"]
-    LM --> A3["Payment Address C<br/>Customer 3"]
+BTCPay Server, the other well-known free solution, requires you to install and maintain your own server. It makes you more independent, but takes more work.
 
-    A1 --> P1["👤 Customer 1<br/>Order #1001<br/>Pays in XMR"]
-    A2 --> P2["👤 Customer 2<br/>Order #1002<br/>Pays in XMR"]
-    A3 --> P3["👤 Customer 3<br/>Order #1003<br/>Pays in XMR"]
+## Pricing
 
-    P1 --> WALLET
-    P2 --> WALLET
-    P3 --> WALLET
+LibreMonero takes no commission on your sales. You pay according to the number of payments to detect. These are our plans in December 2026:
 
-    WALLET["Merchant's Monero Wallet<br/>3 distinct subaddresses"]
+|                   | Free            | Pro                         |
+| ----------------- | --------------- | --------------------------- |
+| Price             | $0              | $10 per month or $80 a year |
+| Payments detected | 100 per month   | 100,000 per month           |
+| Detection time    | 5 to 10 seconds | 3 seconds                   |
 
-    WALLET --> MON["LibreMonero monitors<br/>incoming payments"]
+The free plan allows an extra 50% if you go over. Beyond that, your customers can still pay and the money does reach your wallet, but automatic detection stops until the first of the following month. A custom plan is available for larger volumes.
 
-    MON --> R1["✓ Payment detected<br/>Order #1001"]
-    MON --> R2["✓ Payment detected<br/>Order #1002"]
-    MON --> R3["✓ Payment detected<br/>Order #1003"]
+## What we know about you
 
-    R1 --> NOTIF["Automatic notifications<br/>and order status updates"]
-    R2 --> NOTIF
-    R3 --> NOTIF
+We do not ask for [[KYC|identity verification]] and do not keep [[IP]] addresses. The service can also be reached through [[Tor]].
 
-    classDef shop fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
-    classDef service fill:#ede9fe,stroke:#7c3aed,color:#4c1d95
-    classDef address fill:#fef3c7,stroke:#d97706,color:#78350f
-    classDef client fill:#f3f4f6,stroke:#6b7280,color:#111827
-    classDef wallet fill:#dcfce7,stroke:#16a34a,color:#14532d
-    classDef result fill:#d1fae5,stroke:#059669,color:#064e3b
+You should still be aware of what the view key allows. Whoever holds it knows the amounts you receive and when. To limit what you hand over to us, create a wallet reserved for your shop, separate from your savings.
 
-    class SHOP shop
-    class LM,MON service
-    class A1,A2,A3 address
-    class P1,P2,P3 client
-    class WALLET wallet
-    class R1,R2,R3,NOTIF result
-```
+## Who uses it
 
-## Subaddress Isolation
+Our marketplace, <%= link_to "Freedom Grocers", project_path("grocery") %>, takes its payments with LibreMonero. Monero Feeder uses it too. Our app <%= article_link_to(Project, "open-crypto-portfolio") %> relies on its free price service to show what your savings are worth.
 
-Subaddress management is at the core of how LibreMonero works.
+## What is not ready yet
 
-In Monero, subaddresses make it possible to generate multiple receiving addresses associated with a single wallet.
+We are working on a terminal for physical shops and on extensions for website builders. We will also publish an open source community edition. Until then, you have to trust us on how the view keys are stored.
 
-LibreMonero leverages this feature to assign a distinct address to each transaction or order.
+If you take payments over the counter, the tutorial <%= article_link_to(Tutorial, "cryptopayment-for-business") %> presents solutions you can use today.
 
-For example, an online store can generate:
+## Useful links
 
-- A first subaddress for order #1001.
-- A second subaddress for order #1002.
-- A third subaddress for order #1003.
-
-When a payment arrives, the service can identify the corresponding subaddress and automatically associate the transaction with the correct order.
-
-This isolation eliminates the ambiguity associated with using a single shared receiving address for multiple customers.
-
-## Privacy and Financial Sovereignty
-
-Privacy is a key priority in LibreMonero's design. The service highlights several safeguards and features:
-
-- **No private key storage:** Keys that allow funds to be spent remain under the wallet owner's control.
-- **Non-custodial wallet:** LibreMonero never takes possession of users' funds.
-- **No KYC requirements:** According to the official website, no identity verification is required.
-- **No mandatory registration:** The service claims users can get started without providing personal information.
-- **No IP address logging:** LibreMonero states that it does not store IP addresses or browser fingerprints.
-- **Control over funds:** Users retain full control of their wallets and recovery seeds.
-
-This philosophy aligns with Monero's fundamental principles: privacy, financial autonomy, and censorship resistance.
-
-## Performance Designed for Business Payments
-
-LibreMonero advertises particularly fast payment detection times:
-
-| Feature                      | Advertised Performance   |
-| ---------------------------- | ------------------------ |
-| Detection with the free plan | 5–10 seconds             |
-| Detection with the Pro plan  | Approximately 3 seconds  |
-| Supported network            | Monero Mainnet           |
-| Notifications                | Webhooks                 |
-| Subaddress generation        | Automatic via API        |
-| Setup time                   | Approximately 10 minutes |
-
-These performance levels make LibreMonero suitable for integration into online stores and various automated payment systems.
-
-The advertised times refer to payment detection and do not constitute a guarantee of final transaction confirmation on the blockchain.
-
-## Easy Setup for Everyone
-
-Unlike some payment solutions that require a dedicated server, advanced technical configuration, and regular maintenance, LibreMonero aims to make the setup process as simple as possible.
-
-The project advertises a setup time of around ten minutes, without requiring users to work with a terminal or manage a remote server.
-
-This simplicity allows small businesses and non-technical users to start accepting Monero payments.
-
-LibreMonero also offers an approach tailored to developers who want to integrate its features directly into their own applications.
-
-## An API to Automate Payments
-
-The full technical documentation is available on the official website: https://libremonero.com/docs
-
-## What Can LibreMonero Be Used For?
-
-LibreMonero is designed for a wide range of users.
-
-### E-commerce
-
-Online stores can integrate Monero payments into their checkout process.
-
-Each customer receives a dedicated subaddress, making it easier to match incoming payments with their corresponding orders.
-
-### Content Creators
-
-Content creators can use LibreMonero to monetize their content, accept direct payments, or set up contribution systems.
-
-The project specifically mentions Monero Feeder, which uses LibreMonero and a Mini POS system to monetize RSS feeds.
-
-### Physical Stores
-
-LibreMonero also plans to support physical retail businesses through a Mini POS system.
-
-According to the official website, this feature is currently in development.
-
-### Developers
-
-Developers can leverage the API to build custom integrations, applications, and automated payment systems.
-
-### CMS Extensions
-
-The project also plans to develop extensions for content management systems and e-commerce platforms.
-
-## A Free Plan to Get Started
-
-LibreMonero offers a free plan aimed primarily at small businesses and individuals who want to try the service.
-
-According to the information published on the official website, this plan includes:
-
-- 20 payment detections per day.
-- 300 payment detections per month.
-- An advertised detection time of 5–10 seconds.
-- Access to payment detection features.
-
-A Pro plan is also available, with an advertised detection time of approximately 3 seconds.
-
-For the latest terms and any pricing changes, users are advised to consult the official website directly.
-
-## An Open-Source and Decentralized Philosophy
-
-LibreMonero is built around the principles of digital sovereignty and financial freedom.
-
-The project emphasizes a non-custodial approach, without relying on an intermediary capable of controlling funds or directly blocking transactions.
-
-The website also announces a forthcoming open-source Community Edition under the AGPL license, along with the possibility of self-hosting.
-
-This approach could give users greater transparency and more control over their payment infrastructure.
-
-## Conclusion
-
-LibreMonero offers an interesting approach to simplifying Monero payment acceptance.
-
-By combining view-only wallets, subaddress isolation, and a dedicated API, the service aims to solve one of the main challenges merchants face: automatically identifying incoming payments without compromising the security of their funds.
-
-Its simplified setup, free plan, and privacy-focused approach make it a solution worth considering for online stores, content creators, and developers looking to integrate Monero into their activities.
-
-**LibreMonero aims to make professional Monero payments as easy to set up as a traditional payment system, while preserving the fundamental benefits of financial sovereignty.**
-
-## Useful Links
-
-- Official website: https://libremonero.com/
-- API documentation: https://libremonero.com/docs
+- [LibreMonero](https://libremonero.com)
+- [Demo](https://libremonero.com/demo)
+- [Documentation](https://libremonero.com/docs)
+- [Pricing](https://libremonero.com/pricing)
+- [Help](https://libremonero.com/help)

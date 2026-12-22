@@ -1,9 +1,6 @@
-> [!IMPORTANT]
-> This flyer is an introductory guide created by the **Bank-Exit** collective. It brings together the essential resources needed to start using **Bitcoin** and **Monero** as everyday payment methods. It is intended for educational purposes only and should not be considered financial or investment advice.
+Explaining Bitcoin and Monero to your baker between two customers is not easy. We created our flyer for moments like these: a six-panel leaflet to print and leave on the counter, which answers the first questions and shows how to accept a payment. This article presents what is in it, then another guide you can hand out.
 
-Would you like to start using cryptocurrencies without spending hours searching for reliable information?
-
-The **Bank-Exit** flyer was designed as a practical quick-start guide. In just a few pages, it introduces the main tools, best practices, and resources for getting started—whether you are an **individual**, **merchant**, **freelancer**, **business owner**, or simply curious about decentralized payments.
+<p class="text-center"><%= link_to "Open the flyer (PDF)", "/pdfs/Flyers_SDB_2025_V4_8_ENG.pdf", target: :_blank, class: "btn btn-primary btn-lg" %></p>
 
 {{toc}}
 
@@ -11,7 +8,7 @@ The **Bank-Exit** flyer was designed as a practical quick-start guide. In just a
   <iframe
     src="/pdfs/Flyers_SDB_2025_V4_8_ENG.pdf"
     class="w-full rounded-lg lg:h-200"
-    title="PDF content"
+    title="Bitcoin and Monero flyer by the Bank-Exit collective"
   ></iframe>
 
   <figcaption class="text-xs text-center italic mt-2">
@@ -22,54 +19,27 @@ The **Bank-Exit** flyer was designed as a practical quick-start guide. In just a
   </figcaption>
 </figure>
 
-## What's inside the guide?
+## The questions everyone asks
 
-The flyer answers the most common questions people have when discovering Bitcoin and Monero.
+The first half of the leaflet reads like a conversation. Why these two currencies rather than others? Is the price stable? Who already uses them? How much does a payment cost? Can they be stolen? Each question gets a short answer.
 
-You'll learn:
+The flyer does not hide the awkward points. It says that the price is volatile, and that Bitcoin payments can be traced while Monero payments cannot. It also stresses the [[Seed|recovery phrase]], to be written on paper or engraved in metal, and never kept on a phone or computer.
 
-- how to install a cryptocurrency wallet;
-- how to securely back up your recovery phrase;
-- where to acquire your first cryptocurrencies;
-- how to send and receive Bitcoin and Monero payments;
-- which tools are available for merchants;
-- where to find additional resources to continue learning.
+## Accepting a first payment
 
-The goal is simple: help you get started quickly using well-established tools and best practices.
+The second half is practical, in four steps: download Cake Wallet, create a [[Wallet|wallet]], write down its words, then learn how a customer can get their first moneros. To follow these steps screen by screen, read the tutorial <%= article_link_to(Tutorial, "cakewallet-monero") %>.
 
-## Are you an individual?
+The leaflet then suggests places to spend what you have received, starting with [the map](<%= maps_path %>) and <%= link_to "Freedom Grocers", project_path("grocery") %>. It also mentions more advanced tools, for a business with employees or an online shop.
 
-The flyer walks you through the first essential steps:
+## What comes next
 
-1. Install a wallet on your smartphone.
-2. Secure it by safely storing your recovery phrase.
-3. Obtain your first bitcoins or moneros.
-4. Make your first cryptocurrency payment.
+The last panel is for merchants who have just taken the plunge. It suggests putting a logo in the window, giving the accountant a list of transactions once a month, getting listed on the map and letting us know, so that we can help.
 
-No technical background is required—just curiosity and a willingness to learn.
+Accounting is often what worries people most. The tutorial <%= article_link_to(Tutorial, "accounting") %> comes with a free spreadsheet. It was written with French businesses in mind, as was the accounting advice in the flyer, so check the rules of your own country.
 
-## Are you a merchant?
+## A guide dedicated to Monero
 
-The guide also explains how businesses can begin accepting cryptocurrency payments.
-
-It covers topics such as:
-
-- letting customers know you accept Bitcoin and Monero;
-- receiving payments quickly and easily;
-- keeping track of transactions for accounting purposes;
-- joining the collective's network of participating merchants.
-
-The objective is not to replace existing payment methods overnight, but to offer customers an additional payment option.
-
-## Why Bitcoin and Monero?
-
-The **Bank-Exit** collective promotes the use of decentralized digital currencies to encourage direct, peer-to-peer exchanges between individuals and businesses.
-
-Depending on your needs, Bitcoin and Monero can complement traditional payment systems while providing greater financial autonomy and privacy.
-
-## Learn more
-
-This flyer is designed as an introduction. If you would like to explore the merchant use case in greater depth, we also recommend the following illustrated guide dedicated to Monero.
+For merchants who want to know more about Monero, Schmidt1024 has made an illustrated booklet. It goes well with the flyer.
 
 <figure>
   <%= image_tag "projects/flyer/flyer_schmidt1024_poster_en.jpg", alt: "Monero for Merchants guide" %>
@@ -82,5 +52,11 @@ This flyer is designed as an introduction. If you would like to explore the merc
   </figcaption>
 </figure>
 
-> [!NOTE]
-> Using cryptocurrencies responsibly requires understanding how they work and securing your wallet properly. Before using Bitcoin or Monero, take the time to learn about wallet security, backup procedures, and the legal and tax regulations that apply in your jurisdiction.
+## What the flyer does not do
+
+Six panels are no substitute for proper training, and the leaflet is not investment advice, as it says itself. The English version dates from March 2025, so the fees and services it mentions may have changed. To take the time to understand everything, the tutorial <%= article_link_to(Tutorial, "crash-course") %> starts from the beginning.
+
+## Useful links
+
+- [The flyer in PDF format](/pdfs/Flyers_SDB_2025_V4_8_ENG.pdf)
+- [Schmidt1024's booklet](https://gitea.pro/schmidt1024/monero-for-merchants-booklet)

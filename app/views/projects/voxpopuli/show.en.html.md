@@ -1,69 +1,65 @@
-> [!IMPORTANT]
-> **VoxPopuli** is a participatory consultation and decision-making tool developed around the **LibreMarket** ecosystem. It allows community members to share their opinions, participate in collective choices, and contribute to the evolution of projects supported by the community.
+An association has to choose its next project, the owners of a building are torn between two quotes, a team wants to set the date of its next meeting. People often end up voting by show of hands, in front of everyone, or with an online poll without knowing what it records. With [Vox Populi](https://vote.libre-market.com), Bank-Exit's voting tool, you can organize an anonymous vote in which everyone takes part from their phone, without creating an account. This article covers how it works, what it guarantees and when a cardboard ballot box is still the better choice.
 
-In a community-driven project, users are not only consumers: they can also participate in the directions and decisions that shape the future of the ecosystem.
-
-This is the purpose of [VoxPopuli](https://vote.libre-market.com): to provide a simple space where everyone can take part in collective decision-making.
+<p class="text-center"><%= link_to "Open Vox Populi", "https://vote.libre-market.com", class: "btn btn-primary btn-lg" %></p>
 
 {{toc}}
 
-<% if @record.cover? %>
-[![VoxPopuli illustration](<%= image_path(@record.cover) %>)](https://vote.libre-market.com)
-<% end %>
+## In the room or from a distance
 
-## Why a voting tool?
+In a meeting, the organizer projects the question on a screen. Participants scan a QR code, vote on their phone, and the results appear live. There is no app to install.
 
-Decentralized projects rely on the involvement of their users.
+From a distance, a link is enough. Everyone votes when they can, until the vote closes. This works well for everyday matters, when bringing everyone together would be too much.
 
-Rather than concentrating all decisions in the hands of a few people, participatory voting makes it possible to:
+We designed it for associations, co-owned buildings, local councils, cooperatives, unions and schools, but nothing stops you from using it to pick a restaurant.
 
-- collect feedback from the community;
-- bring new ideas forward;
-- prioritize future developments;
-- encourage transparency in decision-making.
+<%= image_tag @record.cover, alt: "A tablet shows the live results of a vote, next to the phones of two participants" %>
 
-VoxPopuli aims to bring users closer to the decisions that affect the tools they use.
+## Organizing a vote
 
-## How does VoxPopuli work?
+Only the organizer needs an account. A nickname, an email address and a password are enough. They write the question, choose the voting method, then share the link or the QR code. To control who takes part, they can hand out invitation codes that only work once.
 
-The principle is intentionally simple:
+When the vote closes, Vox Populi produces a report together with its [[Hash|fingerprint]]. If someone changes the document later, the fingerprint no longer matches.
 
-1. Browse the proposals submitted to the community.
-2. Review the different options available.
-3. Express your preference.
-4. Take part in discussions around the results.
+## Choosing the right way to vote
 
-The goal is not only to count votes, but to create a space for discussion that helps build future developments collectively.
+How votes are counted sometimes changes the result. Vox Populi therefore offers four methods:
 
-## What types of decisions can be submitted?
+- **Majority voting** is the best known: one person, one choice.
+- **Approval voting** lets you tick every option that suits you. It is handy for settling on a date.
+- **Majority judgment** means giving each proposal a grade.
+- **Score voting** means giving points to each proposal.
 
-A community voting system can allow users to give their opinion on different topics:
+The last two help to find the proposal that suits the most people when opinions are divided.
 
-- new features;
-- project directions;
-- user experience improvements;
-- development priorities;
-- ecosystem evolution.
+In every case, blank votes are counted separately.
 
-Each consultation helps better understand the needs and expectations of the people who use or support the project.
+## How anonymity is protected
 
-## A different way to build digital tools
+An online vote has to resolve a contradiction: checking that you are entitled to vote, without knowing how you voted. Vox Populi uses blind signatures to do this. Imagine an envelope lined with carbon paper: it is stamped without being opened, and the stamp prints through onto the ballot. The server validates your ballot in the same way, without being able to link it to you. The technique follows a public standard, [RFC 9474](https://www.rfc-editor.org/rfc/rfc9474).
 
-Traditional platforms are often designed with a top-down approach: a company makes decisions, then users adopt them.
+Nor do we record [[IP]] addresses, and the site uses no trackers.
 
-Open and community-driven projects offer a different approach:
+## Open code
 
-- users can become active participants;
-- decisions can be discussed collectively;
-- tools evolve together with their community.
+The [source code](https://gitlab.com/bank_exit/vox-populi) is public, under the free AGPL-3.0 licence. An organization that does not want to depend on anyone can [[Self-hosting|install Vox Populi on its own server]].
 
-This philosophy aligns with the goal of the **Bank-Exit collective**: developing digital alternatives that promote greater autonomy, transparency, and participation.
+The service is free and funded by donations in cryptocurrency. The number of places available is limited, however.
 
-## Taking part in the evolution of the ecosystem
+## What to know before using it
 
-By sharing your opinion, you directly contribute to improving the tools developed around LibreMarket and related projects.
+Vox Populi is still a test version. In a vote open to anyone with the link, nothing yet guarantees that a person votes only once. If this matters to you, use the invitation codes. A public register of ballots, which would let anyone recount the votes, is planned but not available yet.
 
-Each contribution helps better represent the real needs of the community and guide future developments.
+> [!WARNING]
+> For a crucial decision, we ourselves recommend a physical ballot box and a count by hand.
 
-> [!TIP]
-> A community project evolves thanks to the people who participate in it. If you use the collective's tools, your voice helps shape their future.
+## Going further
+
+The best way to start is with a vote where nothing is at stake, such as where to have the next meal. You will soon see whether the tool suits your group, and your feedback will help us while the project is being tested.
+
+## Useful links
+
+- [Vox Populi](https://vote.libre-market.com)
+- [The project's principles](https://vote.libre-market.com/principes)
+- [Who is it for?](https://vote.libre-market.com/pour-qui)
+- [Support the project](https://vote.libre-market.com/soutenir)
+- [Source code](https://gitlab.com/bank_exit/vox-populi)

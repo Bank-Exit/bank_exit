@@ -1,69 +1,55 @@
-> [!IMPORTANT]
-> **CoinAdoptionScore** est un projet d'analyse qui cherche à mesurer l'utilisation concrète des cryptomonnaies dans le monde réel. Au lieu de se baser uniquement sur leur prix ou leur capitalisation, il s'intéresse notamment au nombre de commerçants qui les acceptent comme moyen de paiement.
+Les classements habituels rangent les cryptomonnaies selon leur valeur sur les marchés. Ils disent combien d'argent y est investi, mais rien de leur usage : combien de commerces les acceptent vraiment ? C'est à cette question que répond [CoinAdoptionScore](https://coinadoptionscore.com), l'indicateur créé par Sortie de Banque. Il compare le nombre de commerces qui acceptent une monnaie à la valeur que lui donne le marché. Cet article explique comment le score est calculé, comment le lire et où sont ses limites.
 
-Aujourd'hui, de nombreuses cryptomonnaies existent et sont souvent comparées principalement selon leur valeur de marché. Mais une question essentielle reste souvent difficile à mesurer: lesquelles sont réellement utilisées dans la vie quotidienne ?
-
-Le projet [CoinAdoptionScore](https://coinadoptionscore.com) propose un indicateur permettant d'observer l'adoption commerciale des différentes monnaies numériques et de comparer leur usage réel avec leur valorisation financière.
+<p class="text-center"><%= link_to "Consulter le classement", "https://coinadoptionscore.com", class: "btn btn-primary btn-lg" %></p>
 
 {{toc}}
 
-<% if @record.cover? %>
-[![Illustration CoinAdoptionScore](<%= image_path(@record.cover) %>)](https://coinadoptionscore.com)
-<% end %>
+## Le prix ne dit pas tout
 
-## Pourquoi mesurer l'adoption réelle ?
+La capitalisation d'une cryptomonnaie s'obtient en multipliant son cours par le nombre d'unités en circulation. Elle indique ce que les acheteurs sont prêts à payer, pas ce qu'ils font de leurs pièces. Une monnaie peut valoir des milliards et n'être acceptée nulle part.
 
-Le prix d'une cryptomonnaie ne reflète pas nécessairement son utilisation.
+Les commerces donnent une autre information. Un restaurateur qui affiche Monero sur sa vitrine a installé un portefeuille et accepte d'être payé ainsi. Cela se compte, et c'est ce que fait CoinAdoptionScore.
 
-Une monnaie peut avoir une forte valeur de marché tout en étant peu utilisée pour acheter des biens et services. À l'inverse, une monnaie moins connue peut être davantage présente dans les échanges quotidiens.
+## Comment le score est calculé
 
-**CoinAdoptionScore** cherche donc à apporter un autre regard :
+La formule tient en une ligne : le nombre de commerces, divisé par la capitalisation en milliards de dollars. Prenons une monnaie acceptée par 500 commerces et qui vaut 10 milliards de dollars. Son score est de 50, soit 50 commerces pour chaque milliard.
 
-- combien de commerces acceptent cette monnaie ?
-- quelle est son utilisation concrète ?
-- son adoption correspond-elle à sa valorisation actuelle ?
+Plus le score est élevé, plus la monnaie est utilisée au regard de son prix. Une petite monnaie bien implantée chez les commerçants peut ainsi devancer une géante.
 
-## Comment fonctionne le score ?
+Les commerces sont comptés à partir d'[[OSM|OpenStreetMap]], la carte libre sur laquelle repose aussi [notre carte](<%= maps_path %>). Les [[ATM|distributeurs automatiques]] sont exclus, car ils servent à acheter ou à vendre des cryptomonnaies, pas à payer un achat. Les capitalisations viennent de CoinMarketCap.
 
-Le principe du **CoinAdoptionScore** repose sur une comparaison entre :
+<%= image_tag @record.cover, alt: "Exemple de calcul : 500 commerces divisés par 10 milliards de dollars donnent un score de 50" %>
 
-- le nombre de commerçants acceptant une cryptomonnaie ;
-- sa capitalisation boursière.
+## Ce que montre le tableau
 
-L'objectif est d'obtenir un indicateur d'adoption relative : une monnaie avec beaucoup de commerces acceptants par rapport à sa valeur de marché obtient un score plus élevé.
+Nous suivons une quinzaine de cryptomonnaies. À côté du score, le tableau indique le nombre de commerces, son évolution sur trois mois et la capitalisation. Un graphique retrace la progression dans le temps.
 
-Les données utilisées proviennent notamment de sources ouvertes comme [OpenStreetMap](https://www.openstreetmap.org/) pour le référencement des commerces.
+D'autres colonnes évaluent la confidentialité et la souveraineté de chaque monnaie. Celles qui protègent la vie privée par défaut sont distinguées de celles où il faut activer une option.
 
-## Que permet cet outil ?
+Toutes les données se téléchargent aux formats [[CSV]] et [[JSON]]. Vous pouvez donc refaire les calculs vous-même, ou en tirer vos propres graphiques.
 
-CoinAdoptionScore permet de :
+## Pourquoi seulement ces monnaies
 
-- comparer différentes cryptomonnaies selon leur usage commercial ;
-- visualiser l'évolution de leur adoption ;
-- distinguer l'utilisation réelle de la simple spéculation ;
-- mettre en avant les projets utilisés comme moyens d'échange.
+Il existe des milliers de cryptomonnaies, et nous avons fait un tri. Nous retenons des projets dont le code est ouvert et le lancement équitable, et dont le réseau repose au moins en partie sur la [[PoW|preuve de travail]]. C'est un choix assumé, qui explique l'absence de certains noms connus.
 
-L'objectif est de fournir une information complémentaire aux indicateurs financiers classiques.
+## Lire le score avec prudence
 
-## Un autre regard sur les cryptomonnaies
+Le résultat dépend de deux nombres qui bougent. Si le cours d'une monnaie chute de moitié, son score double sans qu'un seul commerce de plus l'accepte. Regardez donc toujours le nombre de commerces et son évolution, et pas seulement le classement.
 
-Les cryptomonnaies sont souvent évaluées uniquement à travers :
+Il arrive aussi qu'une donnée manque. En décembre 2026, par exemple, la capitalisation de plusieurs monnaies, dont Bitcoin, n'était pas disponible, et leur score s'affichait à zéro alors que Bitcoin comptait plus de 30 000 commerces. Un zéro ne signifie donc pas toujours que personne n'utilise la monnaie.
 
-- leur prix ;
-- leur capitalisation ;
-- leur volume d'échange.
+Enfin, le score dépend des commerces inscrits sur OpenStreetMap. Ceux que personne n'a signalés ne comptent pas, et le score ne dit rien du nombre de paiements réellement effectués.
 
-Mais une monnaie est aussi un outil d'échange.
+> [!WARNING]
+> Un bon score ne veut pas dire qu'une monnaie va prendre de la valeur. C'est une mesure d'usage, pas un conseil d'achat.
 
-Pour le **Collectif Sortie de Banque**, l'adoption par les utilisateurs et les commerçants est un élément essentiel : une monnaie prend tout son sens lorsqu'elle peut être utilisée concrètement dans la vie quotidienne.
+## Faire progresser la mesure
 
-## Un projet lié à l'économie réelle
+Si un commerce près de chez vous accepte Bitcoin ou Monero et n'apparaît pas sur la carte, vous pouvez le signaler avec le formulaire <%= link_to "Proposer un commerçant", new_merchant_proposal_path %>. Une fois ajouté à OpenStreetMap, il pourra être compté à son tour.
 
-CoinAdoptionScore s'inscrit dans une démarche plus large visant à encourager l'utilisation pratique des monnaies numériques.
+Notre application <%= article_link_to(Project, "open-crypto-portfolio") %> suit aussi cette adoption : son onglet « News » montre la progression du nombre de commerces, d'après les données d'OpenStreetMap.
 
-En complément de la [carte des commerçants](<%= maps_path %>) du Collectif, cet outil permet de mieux comprendre l'évolution de l'écosystème des paiements en cryptomonnaies.
+## Liens utiles
 
-Il met en lumière les acteurs qui construisent aujourd'hui une économie parallèle basée sur des échanges directs entre utilisateurs et professionnels.
-
-> [!TIP]
-> Vous êtes commerçant et vous acceptez Bitcoin, Monero ou une autre monnaie numérique ? Référencer votre activité contribue à améliorer les données d'adoption et permet à davantage d'utilisateurs de découvrir les commerces qui acceptent ces moyens de paiement.
+- [CoinAdoptionScore](https://coinadoptionscore.com)
+- [OpenStreetMap](https://www.openstreetmap.org)

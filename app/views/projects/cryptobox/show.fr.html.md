@@ -1,74 +1,47 @@
-> [!IMPORTANT]
-> **CryptoBox** est un outil développé dans l'esprit du **Collectif Sortie de Banque** pour permettre à chacun de recevoir facilement des dons en monnaies numériques décentralisées. Il génère une bannière de paiement personnalisée à afficher sur un site internet, à partager en ligne ou à imprimer.
+Pour recevoir un don ou un paiement en cryptomonnaie, il suffit d'une adresse. Encore faut-il la montrer : près de cent caractères recopiés au bas d'une page n'inspirent pas confiance, et personne ne les tapera à la main. [CryptoBox](https://monero-map.org/crypto_box), notre outil libre, transforme cette adresse en une bannière propre, avec un code QR, à coller sur une vitrine ou à placer sur un site. Cet article montre comment créer la vôtre et l'utiliser.
 
-Comment recevoir un soutien financier directement en cryptomonnaies ?
-
-Pour de nombreux projets, associations, créateurs ou indépendants, accepter des dons peut nécessiter des solutions techniques complexes. [CryptoBox](https://monero-map.org/crypto_box) propose une approche simple : créer en quelques clics une boîte de don numérique compatible avec plusieurs monnaies libres.
-
-L'objectif est de permettre des échanges directs entre contributeurs et bénéficiaires, sans dépendre d'une plateforme de paiement centralisée.
+<p class="text-center"><%= link_to "Créer ma bannière", "https://monero-map.org/crypto_box", class: "btn btn-primary btn-lg" %></p>
 
 {{toc}}
 
-<% if @record.cover? %>
-[![Illustration CryptoBox](<%= image_path(@record.cover) %>)](https://monero-map.org/crypto_box)
-<% end %>
+## Autocollant ou bannière de don
 
-## Qu'est-ce que CryptoBox ?
+CryptoBox produit deux types de visuels. Le premier est un autocollant pour les commerçants, à poser sur la porte ou près de la caisse, pour que les clients sachent qu'ils peuvent payer ainsi. Le second est une bannière de don, pour une association, un créateur ou un projet libre.
 
-CryptoBox est un générateur de bannière de don en cryptomonnaies.
+Dans les deux cas, vous choisissez entre Monero, Bitcoin et la [[G1|June]]. Une bannière correspond à une seule monnaie. Si vous en acceptez plusieurs, créez-en une pour chacune.
 
-Il permet de créer un visuel contenant les informations nécessaires pour recevoir des paiements en :
+[![Trois autocollants CryptoBox pour Monero, Bitcoin et June](<%= image_path(@record.cover) %>)](https://monero-map.org/crypto_box)
 
-- **Monero (XMR)** ;
-- **Bitcoin (BTC)** ;
-- **June Ğ1**.
+## Créer la vôtre
 
-La bannière obtenue peut ensuite être utilisée sur un site web, dans une publication, sur une affiche ou tout autre support de communication.
+Sélectionnez la monnaie, puis collez votre adresse de réception. Vous la trouverez dans votre [[Wallet|portefeuille]], sur l'écran qui sert à recevoir un paiement. Si vous n'en avez pas encore, commencez par le tutoriel <%= article_link_to(Tutorial, "cakewallet-monero") %>.
 
-## À quoi peut servir CryptoBox ?
-
-CryptoBox s'adresse à toutes les personnes ou organisations souhaitant recevoir des contributions directement.
-
-Quelques exemples d'utilisation :
-
-- soutenir un créateur de contenu ;
-- recevoir des dons pour un projet libre ;
-- financer une association ou un collectif ;
-- permettre à des utilisateurs de contribuer facilement ;
-- afficher une adresse de paiement lors d'un événement.
-
-## Comment créer sa bannière de don ?
-
-La création d'une CryptoBox est simple :
-
-1. Choisissez la ou les monnaies que vous souhaitez accepter.
-2. Indiquez vos adresses de réception.
-3. Personnalisez les options disponibles.
-4. Générez votre bannière.
-5. Partagez-la sur votre site ou imprimez-la.
-
-Vos contributeurs peuvent ensuite scanner ou copier les informations affichées pour effectuer un paiement depuis leur portefeuille.
-
-## Un outil simple pour favoriser les échanges directs
-
-Les systèmes de dons traditionnels passent souvent par des intermédiaires qui collectent des informations, appliquent des frais ou imposent leurs propres règles.
-
-Avec CryptoBox, le paiement s'effectue directement entre l'utilisateur et le destinataire grâce aux réseaux Bitcoin, Monero ou June.
-
-Cette approche correspond à la philosophie du **Collectif Sortie de Banque** :
-
-- favoriser les échanges directs ;
-- encourager l'utilisation concrète des monnaies numériques ;
-- préserver davantage d'autonomie dans les transactions.
-
-## Un projet ouvert
-
-CryptoBox s'inscrit dans une démarche de logiciels et d'outils accessibles à tous. Le projet est publié sous forme de code libre afin de permettre son amélioration et sa réutilisation par la communauté.
+Vous pouvez ensuite indiquer un nom ou un pseudonyme, ainsi que l'adresse d'un site ou un e-mail de contact. La bannière apparaît avec son code QR, et vous pouvez l'imprimer ou l'enregistrer sous forme d'image.
 
 > [!TIP]
-> Vous avez un projet, un site internet ou une activité que vous souhaitez soutenir grâce aux cryptomonnaies ? CryptoBox permet de mettre en place rapidement un espace de don simple, visible et directement connecté à votre portefeuille.
+> Avant d'imprimer, scannez le code avec un autre téléphone et envoyez-vous une toute petite somme. Une erreur dans l'adresse se corrige facilement à l'écran, beaucoup moins sur cinquante autocollants.
 
-## Aller plus loin
+## L'afficher sur un site
 
-- https://monero-map.org/crypto_box
-- https://github.com/Bank-Exit/Crypto_Box_sticker
+Pour un site web, CryptoBox fournit un code HTML à copier et à coller, accompagné de l'image. Une version plus simple ne contient que l'image et l'adresse. Une fois en place, la bannière ne dépend plus de CryptoBox : si l'outil disparaissait, la vôtre continuerait de fonctionner.
+
+L'argent arrive directement dans votre portefeuille. CryptoBox n'encaisse rien et ne prélève rien, puisqu'il se contente de mettre en forme votre adresse.
+
+## Une adresse visible par tous
+
+Une adresse affichée en public peut être lue par n'importe qui, et les trois monnaies ne réagissent pas de la même façon. Avec Bitcoin et la June, les transactions sont traçables : quiconque connaît l'adresse peut consulter les sommes reçues. Avec Monero, ces informations restent illisibles. Si vous préférez ne pas exposer le total de vos dons, choisissez Monero.
+
+## Utiliser l'outil sans connexion
+
+Le [code source](https://github.com/Bank-Exit/Crypto_Box_sticker) est public, sous la licence libre AGPL-3.0. Vous pouvez en télécharger l'archive, la décompresser et ouvrir le fichier `index.html` dans votre navigateur : CryptoBox se lance alors depuis votre propre ordinateur.
+
+## Ce qu'il ne fait pas
+
+CryptoBox affiche une adresse, rien de plus. Il ne calcule pas de montant, ne prévient pas quand un paiement arrive et ne dit pas quel client a payé. Pour une boutique en ligne, ce suivi est le travail de <%= article_link_to(Project, "libremonero") %>. Pour un commerce, le tutoriel <%= article_link_to(Tutorial, "cryptopayment-for-business") %> présente les outils d'encaissement.
+
+L'interface n'existe pour le moment qu'en français. Nous prévoyons de la traduire en anglais.
+
+## Liens utiles
+
+- [CryptoBox](https://monero-map.org/crypto_box)
+- [Code source](https://github.com/Bank-Exit/Crypto_Box_sticker)

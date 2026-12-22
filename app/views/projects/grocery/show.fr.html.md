@@ -1,72 +1,53 @@
-> [!IMPORTANT]
-> **L'Épicerie Libre** est un projet du **Collectif Sortie de Banque** qui met en relation des producteurs, artisans et commerçants avec des consommateurs souhaitant acheter autrement. La plateforme privilégie les paiements en **Monero (XMR)** et, progressivement, en **Bitcoin**, tout en accordant une place importante au respect de la vie privée.
+Du miel, du café, du saucisson ou un baume artisanal, réglés en Monero et livrés chez vous : c'est ce que propose [L'Épicerie Libre](https://libre-market.com/m/epicerie), la place de marché en ligne de Sortie de Banque. Des producteurs, des artisans et des particuliers y tiennent leur propre boutique et expédient eux-mêmes leurs commandes. Cet article explique comment y acheter, ce que nous retenons de vous et comment y vendre.
 
-Vous souhaitez acheter des produits locaux, soutenir des producteurs indépendants ou utiliser vos cryptomonnaies pour vos achats du quotidien ?
-
-[L'Épicerie Libre](https://libre-market.com/m/epicerie) est une place de marché en ligne qui permet de commander directement auprès de vendeurs répartis partout en France. Vous y trouverez des produits alimentaires, des créations artisanales, des biens numériques et bien d'autres articles proposés par des particuliers et des professionnels.
+<p class="text-center"><%= link_to "Ouvrir L'Épicerie Libre", "https://libre-market.com/m/epicerie", class: "btn btn-primary btn-lg" %></p>
 
 {{toc}}
 
-<% if @record.cover? %>
-[![Illustration de L'Épicerie Libre](<%= image_path(@record.cover) %>)](https://libre-market.com/m/epicerie)
-<% end %>
+## Ce que l'on y trouve
 
-## Que peut-on acheter ?
+L'alimentation occupe une bonne place : miel, charcuterie, café, vin ou champignons. On y croise aussi des baumes et d'autres produits artisanaux, des objets et des produits numériques. En décembre 2026, nous comptions 45 boutiques. L'offre dépend entièrement des vendeurs, et change donc avec eux.
 
-La plateforme rassemble une sélection de produits proposés par des vendeurs indépendants.
+<%= image_tag @record.cover, alt: "Un colis de produits artisanaux et un téléphone confirmant le paiement en Monero" %>
 
-Vous pourrez notamment y trouver :
+## Passer une commande
 
-- des produits d'épicerie et des spécialités locales ;
-- des fruits, légumes et produits fermiers selon les saisons ;
-- des créations artisanales ;
-- des produits numériques ;
-- des articles fabriqués ou distribués par des producteurs locaux.
+Commencez par choisir une boutique et remplissez votre panier. Une commande ne concerne qu'une boutique à la fois : pour acheter chez deux vendeurs, il faut passer deux commandes. Vous n'êtes pas obligé de créer un compte, mais sans lui, vous n'aurez pas d'historique de vos achats.
 
-L'offre évolue régulièrement au rythme des nouveaux vendeurs qui rejoignent la plateforme.
+Au moment de payer, le site affiche une adresse Monero créée pour votre commande. Vous envoyez la somme depuis votre [[Wallet|portefeuille]], et le paiement est confirmé en deux à cinq minutes la plupart du temps. Le vendeur prépare alors le colis, et vous êtes prévenu par e-mail. Le paiement en Bitcoin est également possible.
 
-## Comment fonctionne L'Épicerie Libre ?
+Si vous n'avez encore jamais payé en Monero, le tutoriel <%= article_link_to(Tutorial, "cakewallet-monero") %> vous accompagne jusqu'au premier envoi.
 
-Faire ses achats est simple :
+## La livraison
 
-1. Parcourez les boutiques ou recherchez un produit.
-2. Ajoutez les articles souhaités à votre panier.
-3. Choisissez votre mode de livraison lorsque plusieurs options sont proposées.
-4. Réglez votre commande en Monero et, selon les boutiques, en Bitcoin.
+Chaque vendeur fixe ses modes de livraison. Selon la boutique, le colis arrive en point relais, avec Mondial Relay ou InPost, ou à domicile, par exemple avec La Poste. Certaines boutiques expédient ailleurs en Europe : vérifiez-le avant de remplir votre panier.
 
-Les vendeurs expédient ensuite directement les commandes à leurs clients.
+## Ce que nous retenons de vous
 
-## Une plateforme pensée pour la confidentialité
+Une livraison demande un nom et une adresse. Nous ne les gardons pas indéfiniment : ils sont effacés trente jours après la commande. Nous n'utilisons pas de pisteurs tiers, nous ne revendons pas les données et le site est hébergé dans l'Union européenne.
 
-L'un des objectifs de L'Épicerie Libre est de limiter la collecte de données personnelles.
+Le paiement en Monero complète cette discrétion, car ni le montant ni l'expéditeur ne sont lisibles sur la [[Blockchain|blockchain]].
 
-La plateforme indique notamment :
+## En cas de problème
 
-- une conservation limitée des informations nécessaires au suivi des commandes ;
-- des paiements en cryptomonnaies privilégiant la confidentialité ;
-- l'absence de suivi publicitaire et de revente des données personnelles.
+Écrivez d'abord au vendeur, grâce à la messagerie du site. Si vous ne trouvez pas de solution avec lui, notre équipe prend le relais à l'adresse support@libre-market.com.
 
-## Vous êtes vendeur ?
+> [!WARNING]
+> Un paiement en cryptomonnaie ne s'annule pas comme un paiement par carte. Pour un premier achat dans une boutique, commencez par une petite commande.
 
-L'Épicerie Libre permet également aux producteurs, artisans, commerçants et créateurs d'ouvrir gratuitement leur propre boutique.
+## Ouvrir sa boutique
 
-Vous pouvez :
+La création d'une boutique est gratuite et sans abonnement. Nous prélevons 5 % sur chaque vente terminée : tant que vous ne vendez rien, vous ne payez rien. Les paiements en ligne se font uniquement en cryptomonnaies. Si un client vient chercher sa commande sur place, vous pouvez convenir d'un autre moyen de paiement, comme les espèces.
 
-- créer votre catalogue de produits ;
-- accepter les paiements en cryptomonnaies ;
-- vendre sans abonnement mensuel ;
-- rejoindre un écosystème ouvert favorisant les circuits courts et les échanges directs.
+Pour vendre de la main à la main ou sur un marché, inscrivez aussi votre activité sur [la carte](<%= maps_path %>) : les deux se complètent bien.
 
-## Un projet ouvert au service des échanges
+## Ce qu'il faut accepter en échange
 
-L'Épicerie Libre s'inscrit dans la démarche du **Collectif Sortie de Banque** : développer des alternatives ouvertes, respectueuses de la vie privée et favorisant les échanges directs entre citoyens et professionnels.
+L'Épicerie Libre n'a pas le catalogue d'une grande enseigne. Vous achetez à de petits vendeurs, chacun avec ses délais et ses frais de port, et il faut payer plusieurs fois si vous commandez dans plusieurs boutiques. En contrepartie, vous achetez directement à celui qui produit ou revend, et vos cryptomonnaies servent à autre chose qu'à attendre une hausse du cours.
 
-Que vous soyez acheteur ou vendeur, la plateforme vous permet de participer à un écosystème fondé sur des outils libres, des paiements décentralisés et une relation plus directe entre producteurs et consommateurs.
+## Liens utiles
 
-> [!TIP]
-> Vous êtes producteur, artisan ou commerçant ? Ouvrir votre boutique sur L'Épicerie Libre est une manière simple de toucher une communauté de consommateurs intéressés par les paiements en Bitcoin et Monero, tout en conservant davantage de contrôle sur votre activité. Llibre-market.com
-
-## Aller plus loin
-
-- https://libre-market.com/m/epicerie
-- https://github.com/Bank-Exit/Freedom_Grocers
+- [L'Épicerie Libre](https://libre-market.com/m/epicerie)
+- [Guide d'utilisation](https://libre-market.com/m/epicerie/tutorial)
+- [À propos de L'Épicerie Libre](https://libre-market.com/m/epicerie/a-propos)
+- [Ouvrir une boutique](https://libre-market.com/merchant/signup)
