@@ -139,6 +139,13 @@
         - "A system used to identify and locate the devices connected to the internet."
         - "Each connection uses an IP address, like a postal address, which reveals the internet provider and the approximate location. A VPN or Tor can hide it."
 
+- J:
+    - acronym: JSON
+      original_full_title: JavaScript Object Notation
+      description:
+        - "A text format that stores data as names and values, readable by both humans and software."
+        - "It is often used to exchange data between websites and applications, for example in the responses of an API."
+
 - K:
     - acronym: KYC
       original_full_title: Know Your Customer

@@ -152,6 +152,13 @@
         - "Système utilisé pour identifier et localiser les appareils connectés à Internet."
         - "Chaque connexion utilise une adresse IP, un peu comme une adresse postale, qui révèle le fournisseur d’accès et la localisation approximative. Un VPN ou Tor permettent de la masquer."
 
+- J:
+    - acronym: JSON
+      original_full_title: JavaScript Object Notation
+      description:
+        - "Format de texte qui range des données sous forme de noms et de valeurs, lisible par un humain comme par un logiciel."
+        - "Il sert souvent aux échanges entre sites et applications, par exemple dans les réponses d’une API."
+
 - K:
     - acronym: KYC
       original_full_title: Know Your Customer
