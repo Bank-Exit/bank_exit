@@ -38,3 +38,8 @@
   title: LibreMonero
   overview: The first and only professional Monero payment detection service, using view-only wallets and subaddress isolation.
   content_origin: ai_assisted
+
+- identifier: open-crypto-portfolio
+  title: Open Crypto Portfolio
+  overview: Track the value of your savings in Monero, Bitcoin, gold and silver, without an account or tracking, with data that stays on your device.
+  content_origin: ai_assisted

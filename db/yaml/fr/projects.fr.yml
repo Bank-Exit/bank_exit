@@ -38,3 +38,8 @@
   title: LibreMonero
   overview: Le premier et unique service professionnel de détection des paiements en Monero, utilisant des portefeuilles en lecture seule et l’isolation des sous-adresses.
   content_origin: ai_assisted
+
+- identifier: open-crypto-portfolio
+  title: Open Crypto Portfolio
+  overview: Suivre la valeur de son épargne en Monero, en Bitcoin, en or et en argent, sans compte ni pistage, avec des données qui restent sur son appareil.
+  content_origin: ai_assisted
