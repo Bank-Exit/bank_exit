@@ -5,6 +5,18 @@
         - "Laws requiring banks and platforms to verify the identity of their customers (KYC), monitor their transactions and report those deemed suspicious."
         - "In the European Union, from July 2027, the AMLR regulation will forbid regulated platforms to offer anonymous accounts and privacy cryptocurrencies like Monero."
 
+    - acronym: API
+      original_full_title: Application Programming Interface
+      description:
+        - "An interface that lets one piece of software request data or a service from another."
+        - "An app can use one to display the price of a cryptocurrency, for example, and an online shop to know whether a payment has arrived."
+
+    - acronym: APK
+      original_full_title: Android Package
+      description:
+        - "The installation file of an Android app, which can be downloaded directly, without going through Google Play."
+        - "It should be taken from the official website of the app and, if possible, its fingerprint (hash) compared with the one published by its developers."
+
     - acronym: ATM
       original_full_title: Automated Teller Machine
       description:
@@ -41,6 +53,12 @@
       description:
         - "Online services that store your files or run applications on the servers of a company, like Google Drive or iCloud."
         - "Your data is not \"in the clouds\" but on someone else's computer, which sets the rules and can access it."
+
+    - acronym: CSV
+      original_full_title: Comma-Separated Values
+      description:
+        - "A text file containing a table, readable by spreadsheet software, such as LibreOffice Calc or Excel."
+        - "It is often used to move data from one application to another, for example a transaction history."
 
 - D:
     - acronym: DEX
@@ -198,6 +216,13 @@
       description:
         - "Describes a device or software that works as soon as it is plugged in or installed, without any technical setup."
         - "This is the case, for example, of a home server sold ready to use: you only connect it to power and to your Internet router."
+
+    - acronym: Portfolio
+      original_full_title: Portfolio tracker
+      description:
+        - "A tool that tracks the value of what you own, based on the purchases and sales you record in it."
+        - "Not to be confused with a wallet: it holds neither keys nor funds."
+        - "The list of your holdings is sensitive information: a tool that keeps it on your device is better than one that stores it on the servers of a company."
 
     - acronym: PoS
       original_full_title: Proof of Stake

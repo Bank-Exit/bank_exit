@@ -6,6 +6,19 @@
         - "Ensemble des lois qui obligent banques et plateformes à vérifier l’identité de leurs clients (KYC), à surveiller leurs transactions et à signaler les opérations jugées suspectes."
         - "Dans l’Union européenne, le règlement AMLR interdira à partir de juillet 2027 aux plateformes régulées de proposer des comptes anonymes et des cryptomonnaies confidentielles comme Monero."
 
+    - acronym: API
+      original_full_title: Application Programming Interface
+      translated_full_title: Interface de programmation
+      description:
+        - "Interface qui permet à un logiciel de demander des données ou un service à un autre."
+        - "Une application peut par exemple s’en servir pour afficher le cours d’une cryptomonnaie, et une boutique en ligne pour savoir si un paiement est arrivé."
+
+    - acronym: APK
+      original_full_title: Android Package
+      description:
+        - "Fichier d’installation d’une application Android, que l’on peut télécharger directement, sans passer par Google Play."
+        - "Il faut le récupérer sur le site officiel de l’application, et comparer si possible son empreinte (hash) à celle publiée par ses développeurs."
+
     - acronym: ATM
       original_full_title: Automated Teller Machine
       translated_full_title: Distributeur automatique de billets (DAB)
@@ -53,6 +66,13 @@
       description:
         - "Services en ligne qui stockent vos fichiers ou font tourner des applications sur les serveurs d’une entreprise, comme Google Drive ou iCloud."
         - "Vos données ne sont pas « dans les nuages » mais sur l’ordinateur de quelqu’un d’autre, qui fixe les règles et peut y accéder."
+
+    - acronym: CSV
+      original_full_title: Comma-Separated Values
+      translated_full_title: Valeurs séparées par des virgules
+      description:
+        - "Fichier texte qui contient un tableau, lisible par les tableurs, comme LibreOffice Calc ou Excel."
+        - "Il sert souvent à passer ses données d’un logiciel à un autre, par exemple un historique de transactions."
 
 - D:
     - acronym: DEX
@@ -218,6 +238,13 @@
       description:
         - "Se dit d’un appareil ou d’un logiciel qui fonctionne dès qu’on le branche ou l’installe, sans réglage technique."
         - "C’est le cas, par exemple, d’un serveur domestique vendu prêt à l’emploi : il suffit de le relier au secteur et à la box Internet."
+
+    - acronym: Portfolio
+      translated_full_title: Suivi de portefeuille
+      description:
+        - "Outil qui suit la valeur de ce que l’on possède, à partir des achats et des ventes que l’on y note."
+        - "À ne pas confondre avec un portefeuille (wallet) : il ne détient ni clés ni fonds."
+        - "La liste de ses avoirs est une information sensible : mieux vaut un outil qui la garde sur son appareil plutôt que sur les serveurs d’une entreprise."
 
     - acronym: PoS
       original_full_title: Proof of Stake
