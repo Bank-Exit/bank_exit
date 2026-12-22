@@ -34,7 +34,7 @@ class StatisticsController < PublicController
 
     merchants = Merchant.available.where(created_at: @date.all_day).order(created_at: :desc, id: :desc)
 
-    @merchants = MerchantDecorator.wrap(merchants)
+    @merchants = merchants.decorated
 
     respond_to do |format|
       format.html

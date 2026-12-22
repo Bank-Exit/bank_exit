@@ -25,10 +25,15 @@ class FindableTest < ActiveSupport::TestCase
     assert_equal %w[monero bitcoin], coins.map(&:identifier)
   end
 
-  test 'should decorate all the records found' do
-    tutorials = I18n.with_locale(:en) { Tutorial.find_all(%w[accounting], decorate: true) }
+  test 'should decorate every record' do
+    tutorials = I18n.with_locale(:en) { Tutorial.decorated }
 
-    assert_equal [TutorialDecorator], tutorials.map(&:class)
+    assert_equal [TutorialDecorator], tutorials.map(&:class).uniq
+    assert_equal Tutorial.all.map(&:identifier), tutorials.map(&:identifier)
+  end
+
+  test 'should decorate a single record' do
+    assert_instance_of TutorialDecorator, Tutorial.find('accounting').decorate
   end
 
   private

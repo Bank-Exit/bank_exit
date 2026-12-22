@@ -29,7 +29,7 @@ class WelcomeController < PublicController
                                .with_attached_logo.with_attached_banner
                                .order(Arel.sql('RANDOM()'))
                                .limit(MERCHANTS_SAMPLE_SIZE)
-    @merchants_sample = MerchantDecorator.wrap(merchants_sample)
+    @merchants_sample = merchants_sample.decorated
   end
 
   # TODO: Remove code once a new Rails version is released

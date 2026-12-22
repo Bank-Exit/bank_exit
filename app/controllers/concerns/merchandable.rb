@@ -54,7 +54,7 @@ module Merchandable
                   .unscope(:order)
                   .select(:identifier, :icon, :latitude, :longitude, :coins)
 
-      MerchantDecorator.wrap(merchants).map(&:to_osm_map)
+      merchants.decorated.map(&:to_osm_map)
     end
   end
 

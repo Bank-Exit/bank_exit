@@ -57,11 +57,7 @@ module Merchants
     end
 
     def monero_june_merchants
-      MerchantDecorator.wrap(
-        all_merchants.merge(
-          Merchant.monero.or(Merchant.june)
-        )
-      )
+      all_merchants.merge(Merchant.monero.or(Merchant.june)).decorated
     end
 
     def merchants_list

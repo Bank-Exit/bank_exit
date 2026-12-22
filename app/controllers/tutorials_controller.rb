@@ -12,7 +12,7 @@ class TutorialsController < PublicController
   # @route GET /en/tutorials {locale: "en"} (tutorials_en)
   # @route GET /tutorials
   def index
-    tutorials = Tutorial.all(decorate: true)
+    tutorials = Tutorial.decorated
 
     respond_to do |format|
       format.html do
@@ -40,7 +40,7 @@ class TutorialsController < PublicController
   private
 
   def set_tutorial
-    @tutorial = Tutorial.find(params.expect(:id), decorate: true)
+    @tutorial = Tutorial.find(params.expect(:id)).decorate
   end
 
   def set_coins

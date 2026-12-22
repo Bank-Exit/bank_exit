@@ -20,7 +20,7 @@ class SearchesController < PublicController
     end
 
     @pagy, merchants = pagy(filtered_merchants, limit: Merchant::PER_PAGE)
-    @merchants = MerchantDecorator.wrap(merchants)
+    @merchants = merchants.decorated
   end
 
   # @route GET /fr/search/filters {locale: "fr"} (filters_search_fr)
@@ -71,19 +71,14 @@ class SearchesController < PublicController
   end
 
   def load_articles
-    tutorials = Tutorial.by_query(@query)
-    @query_tutorials = TutorialDecorator.wrap(tutorials)
-
-    blogs = Blog.by_query(@query)
-    @query_blogs = BlogDecorator.wrap(blogs)
-
-    projects = Project.by_query(@query)
-    @query_projects = ProjectDecorator.wrap(projects)
+    @query_tutorials = Tutorial.by_query(@query).map(&:decorate)
+    @query_blogs = Blog.by_query(@query).map(&:decorate)
+    @query_projects = Project.by_query(@query).map(&:decorate)
   end
 
   def load_directories
     directories = Directories::Filter.call(query: @query).preload(:enabled_coin_wallets)
-    @directories = DirectoryDecorator.wrap(directories)
+    @directories = directories.decorated
   end
 
   def filtered_merchants

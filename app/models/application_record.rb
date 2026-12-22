@@ -1,4 +1,6 @@
 class ApplicationRecord < ActiveRecord::Base
+  include Decoratable
+
   primary_abstract_class
 
   def self.human_enum_name(enum_name, enum_value, locale: I18n.locale)
@@ -36,10 +38,5 @@ class ApplicationRecord < ActiveRecord::Base
         )
       end
     end
-  end
-
-  def decorate
-    decorator = "#{model_name}Decorator".constantize
-    decorator.new(self)
   end
 end

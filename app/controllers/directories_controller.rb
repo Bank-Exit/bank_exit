@@ -42,7 +42,7 @@ class DirectoriesController < PublicController
     end
 
     @pagy, directories = pagy(:offset, directories.distinct)
-    @directories = DirectoryDecorator.wrap(directories)
+    @directories = directories.decorated
     @directories_spotlight = Directory.enabled.spotlights.includes(:logo_attachment, :string_translations).shuffle
 
     respond_to do |format|

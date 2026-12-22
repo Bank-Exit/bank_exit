@@ -9,7 +9,7 @@ class SEOHelperTest < ActionView::TestCase
     Tutorial => %i[tutorials_url tutorial_url]
   }.each do |model, (index_url, article_url)|
     test "should describe the breadcrumb of a #{model.name.downcase}" do
-      article = model.all(decorate: true).first
+      article = model.decorated.first
       index_name = I18n.t("application.header.#{model.name.downcase.pluralize}")
 
       json = schema_dot_org_breadcrumb_article(article)
@@ -30,7 +30,7 @@ class SEOHelperTest < ActionView::TestCase
     Tutorial => ['TechArticle', :tutorial_url]
   }.each do |model, (type, article_url)|
     test "should describe a #{model.name.downcase} with the properties of an article" do
-      article = model.all(decorate: true).first
+      article = model.decorated.first
 
       json = public_send("schema_dot_org_#{model.name.downcase}", article)
 
@@ -42,7 +42,7 @@ class SEOHelperTest < ActionView::TestCase
   end
 
   test 'should describe an article without image with the one of the site' do
-    blog = Blog.all(decorate: true).first
+    blog = Blog.decorated.first
 
     json = stub_method(blog, :share_image?, proc { false }) { schema_dot_org_blog(blog) }
 
@@ -50,7 +50,7 @@ class SEOHelperTest < ActionView::TestCase
   end
 
   test 'should give the collective as author of an article without author' do
-    blog = Blog.all(decorate: true).find { it.author.blank? }
+    blog = Blog.decorated.find { it.author.blank? }
 
     author = schema_dot_org_blog(blog)[:author]
 
@@ -58,7 +58,7 @@ class SEOHelperTest < ActionView::TestCase
   end
 
   test 'should give the author of an article as a person' do
-    tutorial = Tutorial.all(decorate: true).find { it.author.present? }
+    tutorial = Tutorial.decorated.find { it.author.present? }
 
     author = schema_dot_org_tutorial(tutorial)[:author]
 
@@ -66,8 +66,8 @@ class SEOHelperTest < ActionView::TestCase
   end
 
   test 'should date an article only when it has a date' do
-    blog = Blog.all(decorate: true).first
-    project = Project.all(decorate: true).first
+    blog = Blog.decorated.first
+    project = Project.decorated.first
 
     assert_equal blog.created_at, schema_dot_org_blog(blog)[:datePublished]
     assert_not schema_dot_org_project(project).key?(:datePublished)
@@ -155,7 +155,7 @@ class SEOHelperTest < ActionView::TestCase
   end
 
   test 'should describe the video of a blog' do
-    blog = Blog.all(decorate: true).find(&:video?)
+    blog = Blog.decorated.find(&:video?)
 
     assert_equal({ '@type': 'VideoObject', name: blog.video_title, embedUrl: blog.video_url },
                  schema_dot_org_blog(blog)[:video])
@@ -163,7 +163,7 @@ class SEOHelperTest < ActionView::TestCase
 
   test 'should give the language of a translated article' do
     I18n.with_locale(:fr) do
-      tutorial = Tutorial.find_all(%w[accounting], decorate: true).sole
+      tutorial = Tutorial.find('accounting').decorate
 
       assert_equal :fr, schema_dot_org_tutorial(tutorial)[:inLanguage]
     end
@@ -171,14 +171,14 @@ class SEOHelperTest < ActionView::TestCase
 
   test 'should give the default language to an article not translated in the current locale' do
     I18n.with_locale(:de) do
-      tutorial = Tutorial.find_all(%w[accounting], decorate: true).sole
+      tutorial = Tutorial.find('accounting').decorate
 
       assert_equal I18n.default_locale, schema_dot_org_tutorial(tutorial)[:inLanguage]
     end
   end
 
   test 'should give the collective as publisher of an article' do
-    blog = Blog.all(decorate: true).first
+    blog = Blog.decorated.first
 
     publisher = schema_dot_org_blog(blog)[:publisher]
 
@@ -187,7 +187,7 @@ class SEOHelperTest < ActionView::TestCase
   end
 
   test 'should leave the source code of the Mermaid diagrams out of the body of an article' do
-    blog = Blog.find_all(%w[nostr-protocol], decorate: true).sole
+    blog = Blog.find('nostr-protocol').decorate
 
     body = schema_dot_org_blog(blog)[:articleBody]
 

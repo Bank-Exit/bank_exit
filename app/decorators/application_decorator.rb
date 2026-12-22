@@ -1,10 +1,4 @@
 class ApplicationDecorator < SimpleDelegator
-  def self.wrap(collection)
-    collection.map do |model|
-      new(model)
-    end
-  end
-
   def object
     __getobj__
   end

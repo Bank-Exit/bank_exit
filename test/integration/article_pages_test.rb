@@ -42,6 +42,18 @@ class ArticlePagesTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test 'should bind the punctuation in the title of the previous article' do
+    blogs = I18n.with_locale(:fr) { Blog.all }
+    previous_blog, blog = blogs.each_cons(2).find { |previous, _| previous.title.include?(' :') }
+
+    get "/fr/blogs/#{blog.identifier}"
+
+    titles = css_select("a[href='/fr/blogs/#{previous_blog.identifier}']").map(&:text)
+
+    assert_not_empty titles
+    assert_empty titles.grep(/ :/)
+  end
+
   private
 
   def articles(model)

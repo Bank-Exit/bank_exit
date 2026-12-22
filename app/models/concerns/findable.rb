@@ -6,31 +6,23 @@ module Findable
   end
 
   class_methods do
-    def all(decorate: false)
+    def all
       rows_for(I18n.locale).map do |cached_row|
         # Duplicate cached rows so that records never share mutable state.
-        row = cached_row.deep_dup
-
-        if decorate
-          decorator = "#{name}Decorator".constantize
-          decorator.new(new(row))
-        else
-          new(row)
-        end
+        new(cached_row.deep_dup)
       end
     end
 
-    def find(identifier, decorate: false)
-      record = all(decorate: decorate).find { it.identifier == identifier }
+    def find(identifier)
+      record = all.find { it.identifier == identifier }
 
       raise ActiveRecord::RecordNotFound unless record
 
       record
     end
 
-    def find_all(identifiers, decorate: false)
-      all(decorate: decorate)
-        .select { it.identifier.in?(identifiers) }
+    def find_all(identifiers)
+      all.select { it.identifier.in?(identifiers) }
     end
 
     def by_query(query)
@@ -49,8 +41,8 @@ module Findable
       end
     end
 
-    def neighbors(record, decorate: false)
-      records = all(decorate: decorate)
+    def neighbors(record)
+      records = all
       index = records.index { it.identifier == record.identifier }
 
       return [nil, nil] unless index

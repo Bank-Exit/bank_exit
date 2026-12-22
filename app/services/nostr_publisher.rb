@@ -145,7 +145,7 @@ class NostrPublisher < ApplicationService
   end
 
   def merchants
-    @merchants ||= MerchantDecorator.wrap(merchant_sync.added_merchants.where.not(country: nil))
+    @merchants ||= merchant_sync.added_merchants.where.not(country: nil).decorated
   end
 
   def merchants_count

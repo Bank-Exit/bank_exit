@@ -11,7 +11,7 @@ class BlogsController < PublicController
   # @route GET /en/blogs {locale: "en"} (blogs_en)
   # @route GET /blogs
   def index
-    @blogs = Blog.all(decorate: true)
+    @blogs = Blog.decorated
 
     respond_to do |format|
       format.html do
@@ -35,6 +35,6 @@ class BlogsController < PublicController
   private
 
   def set_blog
-    @blog = Blog.find(params.expect(:id), decorate: true)
+    @blog = Blog.find(params.expect(:id)).decorate
   end
 end

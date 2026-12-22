@@ -25,7 +25,7 @@ module Articlable
     add_article_image(article) if article.share_image?
     add_article_urls(article)
 
-    @previous_article, @next_article = article.object.class.neighbors(article)
+    @previous_article, @next_article = article.object.class.neighbors(article).map { it&.decorate }
   end
 
   # Large card for a wide illustration, small one for a square logo.

@@ -3,7 +3,7 @@ require 'test_helper'
 class ArticlesHelperTest < ActionView::TestCase
   { Project => 'badge-primary', Blog => 'badge-info', Tutorial => 'badge-success' }.each do |article_class, badge|
     test "should give its color to the badge of a #{article_class.name.downcase}" do
-      assert_equal badge, article_type_badge_class(article_class.all(decorate: true).first)
+      assert_equal badge, article_type_badge_class(article_class.decorated.first)
     end
   end
 

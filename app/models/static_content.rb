@@ -1,6 +1,7 @@
 class StaticContent
   include ActiveModel::Model
   include ActiveModel::Attributes
+  include Decoratable
   include Findable
 
   attr_accessor :model

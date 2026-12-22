@@ -15,7 +15,7 @@ class PublicController < ApplicationController
   # not from the request format: Turbo follows the redirection of a form
   # submission as a Turbo Stream request, which renders a full page.
   def layout_projects
-    @layout_projects ||= Project.all(decorate: true)
+    @layout_projects ||= Project.decorated
   end
 
   def layout_contacts
@@ -23,7 +23,7 @@ class PublicController < ApplicationController
   end
 
   def layout_tutorials
-    @layout_tutorials ||= Tutorial.all(decorate: true)
+    @layout_tutorials ||= Tutorial.decorated
   end
 
   def url_without_blank_params(url)

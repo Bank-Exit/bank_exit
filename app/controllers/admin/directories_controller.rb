@@ -17,7 +17,7 @@ module Admin
 
       directories = Directory.includes(:address, :coin_wallets, :contact_ways, :logo_attachment).by_position
       directories = directories.mobility_search(query) if query.present?
-      @directories = DirectoryDecorator.wrap(directories)
+      @directories = directories.decorated
     end
 
     # @route GET /fr/admin/directories/new {locale: "fr"} (new_admin_directory_fr)
@@ -124,7 +124,7 @@ module Admin
 
       if @directory.update(directory_params.slice(:position))
         directories = Directory.by_position.includes(:logo_attachment, :address, :coin_wallets, :contact_ways)
-        @directories = DirectoryDecorator.wrap(directories)
+        @directories = directories.decorated
       else
         head :unprocessable_content
       end

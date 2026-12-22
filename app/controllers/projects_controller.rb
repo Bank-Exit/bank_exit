@@ -10,7 +10,7 @@ class ProjectsController < PublicController
   # @route GET /en/projects {locale: "en"} (projects_en)
   # @route GET /projects
   def index
-    @projects = Project.all(decorate: true)
+    @projects = Project.decorated
 
     # Collage of the project banners, also shown in the header.
     set_meta_tags helpers.share_image_tags(helpers.image_url('projects/collage.jpg'))
@@ -29,7 +29,7 @@ class ProjectsController < PublicController
   private
 
   def set_project
-    @project = Project.find(identifier, decorate: true)
+    @project = Project.find(identifier).decorate
   end
 
   def identifier

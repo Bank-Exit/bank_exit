@@ -35,7 +35,7 @@ class Glossary
   # @return [Hash{String => Array<ArticleDecorator>}] articles marking each
   #   term, by acronym
   def self.articles_by_acronym
-    articles = [Project, Blog, Tutorial].flat_map { it.all(decorate: true) }
+    articles = [Project, Blog, Tutorial].flat_map(&:decorated)
 
     articles.each_with_object({}) do |article, articles_by_acronym|
       article.glossary_acronyms.each do |acronym|

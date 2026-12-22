@@ -98,7 +98,7 @@ module MerchantsHelper
     guides = FIRST_PAYMENT_GUIDES.select { it[:coins].intersect?(coins) }
 
     guides_with_article = guides.map do |guide|
-      article = guide[:model].find(guide[:identifier], decorate: true)
+      article = guide[:model].find(guide[:identifier]).decorate
       guide.merge(article: article)
     end
 

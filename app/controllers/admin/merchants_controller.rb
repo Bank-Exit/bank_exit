@@ -39,7 +39,7 @@ module Admin
       @merchant_sync = MerchantSync.sync.last
 
       @pagy, merchants = pagy(:offset, merchants.with_attached_logo)
-      @merchants = MerchantDecorator.wrap(merchants)
+      @merchants = merchants.decorated
     end
 
     # @route GET /fr/admin/merchants/:id {locale: "fr"} (admin_merchant_fr)

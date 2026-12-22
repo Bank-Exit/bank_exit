@@ -60,9 +60,9 @@ class MapsController < PublicController
 
     @pagy, page_ids = pagy(:offset, merchant_ids, limit: Merchant::PER_PAGE)
 
-    @merchants = MerchantDecorator.wrap(
-      Merchant.in_order_of(:id, page_ids).with_attached_banner.with_attached_logo
-    )
+    @merchants = Merchant.in_order_of(:id, page_ids)
+                         .with_attached_banner.with_attached_logo
+                         .decorated
 
     @map_statistics = map_statistics
     @merchant_sync = MerchantSync.success.last
@@ -111,7 +111,7 @@ class MapsController < PublicController
       format.atom do
         latest_merchants = filtered_merchants.reorder(created_at: :desc).limit(FEED_SIZE)
 
-        @merchants = MerchantDecorator.wrap(latest_merchants)
+        @merchants = latest_merchants.decorated
       end
     end
   end
