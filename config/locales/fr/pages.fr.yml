@@ -167,7 +167,7 @@ fr:
           fit_bounds_warning: Remplace les valeurs latitude, longitude et zoom si présentes
           clusters: Regroupe les marqueurs proches en clusters pour réduire le nombre d'éléments affichés.
           clusters_warning: Peut ralentir le navigateur s'il y a beaucoup de marqueurs à afficher
-          attribution: Affiche les mentions du Collectif en bas à droite de la carte
+          attribution: Affiche les mentions du Collectif en bas à droite de la carte. Le crédit d'OpenStreetMap, obligatoire, reste toujours affiché.
 
     cryptopayment_for_business:
       show:

@@ -166,7 +166,7 @@ de:
           fit_bounds_warning: Ignoriert latitude, longitude und zoom, falls vorhanden
           clusters: Gruppiert nahegelegene Marker, um die Anzeige zu optimieren
           clusters_warning: Kann den Browser verlangsamen, wenn viele Marker vorhanden sind
-          attribution: Zeigt das Kollektiv-Branding unten rechts auf der Karte an
+          attribution: Zeigt das Kollektiv-Branding unten rechts auf der Karte an. Die Nennung von OpenStreetMap ist vorgeschrieben und wird immer angezeigt.
 
     cryptopayment_for_business:
       show:

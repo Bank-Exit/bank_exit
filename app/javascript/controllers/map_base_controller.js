@@ -61,7 +61,6 @@ export default class MapBaseController extends Controller {
     this.disconnected = false;
 
     this.mapOptions = {
-      attributionControl: this.showAttributionValue,
       zoomControl: false,
       gestureHandling: this.gestureHandlingEnabled(),
       minZoom: 2,
@@ -96,21 +95,10 @@ export default class MapBaseController extends Controller {
 
     this.map.setView([this.latitudeValue, this.longitudeValue], this.zoomValue);
 
-    if (
-      this.showAttributionValue &&
-      this.hasAttributionHtmlValue &&
-      this.attributionHtmlValue !== ""
-    ) {
-      this.map.attributionControl.setPrefix(false);
+    this.map.attributionControl.setPrefix(false);
+
+    if (this.showAttributionValue && this.attributionHtmlValue !== "") {
       this.map.attributionControl.addAttribution(this.attributionHtmlValue);
-    } else {
-      // Need to use try/catch because embeddable
-      // map with disabled attributions will break
-      // on this.
-      try {
-        this.map.attributionControl.setPrefix(false);
-        this.map.attributionControl.removeAttribution();
-      } catch {}
     }
 
     // Markers clicks do not bubble to the map.

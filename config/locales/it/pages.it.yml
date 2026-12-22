@@ -166,7 +166,7 @@ it:
           fit_bounds_warning: Ignora i valori di latitudine, longitudine e zoom, se presenti
           clusters: Raggruppa i marker vicini in cluster per ridurre il numero di elementi visualizzati
           clusters_warning: Potrebbe rallentare il browser se ci sono molti marker da mostrare
-          attribution: Mostra le menzioni del Collettivo in basso a destra sulla mappa
+          attribution: Mostra le menzioni del Collettivo in basso a destra sulla mappa. Il credito a OpenStreetMap è obbligatorio e viene sempre mostrato.
 
     cryptopayment_for_business:
       show:
