@@ -6,15 +6,39 @@
         --pele-fg: var(--color-base-content);
         --pele-fg-on-light: var(--color-neutral);
         --pele-fg-on-dark: var(--color-neutral-content);
-        --pele-muted: color-mix(in oklab, var(--color-base-content) 60%, transparent);
+        --pele-muted: color-mix(
+            in oklab,
+            var(--color-base-content) 60%,
+            transparent
+        );
         --pele-line: var(--color-base-content);
         --pele-surface: var(--color-base-200);
         --pele-surface-alt: var(--color-base-300);
-        --pele-border: color-mix(in oklab, var(--color-base-content) 40%, transparent);
+        --pele-border: color-mix(
+            in oklab,
+            var(--color-base-content) 40%,
+            transparent
+        );
         --pele-accent: var(--color-primary);
         --pele-critical: var(--color-error);
         --pele-error: var(--color-error);
         --pele-radius: var(--radius-field);
+    }
+
+    /*
+     * A diagram with a `title` shares a background with it, which an SVG text
+     * cannot have alone. Its nodes stand out from it in the page color.
+     */
+    .mermaid-container:has(.pele-title) {
+        @apply my-6 rounded-box bg-base-200 p-4;
+
+        --pele-surface: var(--color-base-100);
+    }
+
+    /* Consecutive diagrams without title, told apart by a line. */
+    .mermaid-container:not(:has(.pele-title))
+        + .mermaid-container:not(:has(.pele-title)) {
+        @apply border-t border-base-content/10 pt-8;
     }
 
     .mermaid {
