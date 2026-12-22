@@ -9,89 +9,81 @@
     error: t("directories.filters.locate_error")
   }.to_json %>"
 >
-  <header class="hero bg-fixed bg-banner-directories">
-    <div class="hero-overlay"></div>
+  <header class="bg-glow">
+    <div
+      class="
+        grid items-center gap-8 px-4 py-10 lg:grid-cols-2 lg:gap-12 lg:px-8
+        lg:py-14
+      "
+    >
+      <div class="space-y-5">
+        <h1
+          class="
+            text-3xl leading-tight font-black tracking-tight text-balance
+            md:text-5xl
+          "
+        >
+          <%= t("application.header.directories") %>
+        </h1>
 
-    <div class="hero-content">
-      <div class="max-w-3xl space-y-6">
-        <section class="space-y-3">
-          <h1 class="text-3xl font-bold">
-            <%= t("application.header.directories") %>
-          </h1>
+        <div class="max-w-2xl space-y-1 opacity-80 md:text-lg">
+          <p><%= t(".headline_directory_explanation") %></p>
+
+          <p>
+            <% link = link_to t(".physical_merchants"),
+                              maps_path,
+                              class: "link font-semibold" %>
+            <%= t(".headline_directory_physical_merchants_html", link: link) %>
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <%= raw_link_to new_directory_path,
+                          hotkey: "a",
+                          class: "btn btn-success" do %>
+            <%= lucide_icon "notebook", class: "size-5", "aria-hidden": true %>
+            <%= t(".new_entry_title") %>
+          <% end %>
 
           <% if authenticated? && allowed_to?(:index?, Directory, namespace: Admin) %>
             <%= edit_link_to admin_directories_path, hotkey: true %>
           <% end %>
-
-          <div>
-            <p class="italic">
-              <%= t(".headline_directory_explanation") %>
-            </p>
-
-            <p class="italic">
-              <% link = raw_link_to maps_path,
-                                    class: "btn btn-secondary btn-xs",
-                                    hotkey: "m",
-                                    size: "xs" do %>
-                <%= lucide_icon "map", class: "w-4" %>
-                <%= t(".physical_merchants") %>
-              <% end %>
-
-              <%= t(".headline_directory_physical_merchants_html", link: link) %>
-            </p>
-          </div>
-        </section>
-
-        <% if @directories_spotlight.any? %>
-          <div class="divider w-1/2 mx-auto"></div>
-          <section class="space-y-3">
-            <p class="font-bold">
-              <%= t("spotlight") %>
-
-              <%= lucide_icon(
-                    "star",
-                    class: "inline-flex ml-2 stroke-yellow-500 fill-yellow-500"
-                  ) %>
-            </p>
-
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-              <% @directories_spotlight.each do |spotlight| %>
-                <%= link_to directory_path(spotlight), class: "btn btn-primary" do %>
-                  <% if spotlight.logo.attached? %>
-                    <%= image_tag url_for(spotlight.logo),
-                                  class: "bg-white size-8 rounded-full object-cover",
-                                  alt: "Logo #{spotlight.name}" %>
-                  <% end %>
-
-                  <span class="truncate"><%= spotlight.name %></span>
-                <% end %>
-              <% end %>
-            </div>
-          </section>
-        <% end %>
+        </div>
       </div>
+
+      <% if @directories_spotlight.any? %>
+        <section>
+          <h2 class="mb-3 flex items-center gap-2 font-bold">
+            <%= lucide_icon "star",
+                  class: "size-5 fill-yellow-500 stroke-yellow-500",
+                  "aria-hidden": true %>
+            <%= t("spotlight") %>
+          </h2>
+
+          <ul class="grid grid-cols-2 gap-2 sm:grid-cols-3">
+            <%= render partial: "directories/spotlight",
+                  collection: @directories_spotlight,
+                  as: :directory %>
+          </ul>
+        </section>
+      <% end %>
     </div>
   </header>
 
-  <div class="flex flex-col lg:flex-row gap-2 lg:gap-3 justify-center">
-    <div class="space-y-3 p-3 lg:basis-1/4">
-      <%= raw_link_to new_directory_path,
-                      hotkey: "a",
-                      class: "btn btn-success w-full" do %>
-        <%= lucide_icon "notebook", class: "w-5" %>
-        <%= t(".new_entry_title") %>
-      <% end %>
-
+  <div
+    class="
+      grid items-start gap-6 px-4 py-6 lg:grid-cols-[20rem_minmax(0,1fr)]
+      xl:grid-cols-[24rem_minmax(0,1fr)] xl:gap-8
+      lg:px-8
+    "
+  >
+    <aside class="min-w-0">
       <%= render "directories/filters",
-                 pagy: @pagy,
                  my_location: @my_location,
                  around_my_position: @around_my_position %>
-    </div>
+    </aside>
 
-    <div
-      id="directories"
-      class="space-y-3 p-3 lg:basis-3/4 scroll-mt-8 @container"
-    >
+    <div id="directories" class="min-w-0 space-y-3 scroll-mt-20 @container">
       <%= render "directories/directories",
                  directories: @directories,
                  pagy: @pagy %>

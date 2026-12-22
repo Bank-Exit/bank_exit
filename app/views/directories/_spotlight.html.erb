@@ -1,0 +1,17 @@
+<%# locals: (directory:) %>
+
+<li>
+  <%= link_to directory_path(directory),
+        class: "
+          flex items-center gap-3 rounded-box border border-base-content/10
+          bg-base-100 p-2 font-semibold transition-colors hover:border-primary
+          focus-visible:border-primary
+        " do %>
+    <%= render "application/logo_or_initials",
+          model: directory,
+          mode: :small,
+          thumbnail: true %>
+
+    <span class="truncate"><%= directory.name %></span>
+  <% end %>
+</li>

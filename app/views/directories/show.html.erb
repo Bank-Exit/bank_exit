@@ -1,19 +1,21 @@
-<% coin_wallets = @directory.coin_wallets.enabled %>
+<% coin_wallets = @directory.coin_wallets.enabled.load %>
 <% contact_ways = @directory.contact_ways.enabled.load %>
-<% delivery_zones = @directory.delivery_zones.enabled %>
+<% delivery_zones = @directory.delivery_zones.enabled.load %>
 <% weblinks = @directory.weblinks.enabled.load %>
 
-<article>
-  <div
-    class="hero bg-fixed bg-no-repeat bg-top relative <%= @directory.banner.attached? ? 'bg-cover lg:bg-contain' : 'bg-banner-default' %>"
-    <% if @directory.banner.attached? %>
-      style="background-image: url(<%= rails_blob_path(@directory.banner.variant(:thumb)) %>)"
-    <% end %>
-  >
-    <div class="absolute top-3 right-3">
+<article class="max-w-6xl mx-auto px-4 pt-4 pb-16">
+  <%= render "application/breadcrumb", size: "text-sm" %>
+
+  <header class="mt-4">
+    <div class="relative">
+      <%= render "directories/cover",
+            directory: @directory,
+            height: "h-44 md:h-72 rounded-box shadow-xl",
+            loading: :eager %>
+
       <% content_for(:dropdown_menu) do %>
         <li>
-          <%= render 'application/actions/print_me', label_value: t('print'), in_menu: true %>
+          <%= render "application/actions/print_me", label_value: t("print"), in_menu: true %>
         </li>
 
         <% if authenticated? %>
@@ -31,7 +33,7 @@
         <% end %>
       <% end %>
 
-      <div class="flex gap-2">
+      <div class="absolute top-3 right-3 flex gap-2">
         <%= render "application/actions/share_link",
                    name: @directory.name,
                    url: directory_url(@directory),
@@ -48,190 +50,196 @@
       </div>
     </div>
 
-    <div class="hero-overlay"></div>
+    <%# The logo straddles the bottom edge of the cover. %>
+    <div
+      class="
+        flex flex-col items-center gap-4 text-center md:flex-row md:items-start
+        md:gap-6 md:px-8 md:text-left
+      "
+    >
+      <div
+        class="
+          relative -mt-16 flex shrink-0 rounded-full shadow-lg ring-6
+          ring-base-100 [&_img]:object-contain
+        "
+      >
+        <%= render "application/logo_or_initials",
+              model: @directory,
+              mode: :extra_large %>
+      </div>
 
-    <div class="hero-content">
-      <header class="max-w-xl">
-        <div class="text-center space-y-6">
-          <%= render "application/logo_or_initials", model: @directory, mode: :extra_large %>
+      <div class="min-w-0 space-y-3 md:pt-4">
+        <h1
+          class="
+            text-3xl md:text-4xl font-black tracking-tight text-balance
+            wrap-anywhere
+          "
+        >
+          <%= @directory.name %>
+        </h1>
 
-          <h1 class="text-3xl font-bold">
-            <%= @directory.name %>
-          </h1>
+        <div class="flex flex-wrap items-center gap-3 max-md:justify-center">
+          <div><%= directory_category_badge(@directory) %></div>
 
-          <%= directory_category_badge(@directory) %>
+          <%= render "application/comments_and_rating_icons", model: @directory %>
         </div>
-      </header>
+      </div>
     </div>
-  </div>
+  </header>
 
-  <div class="article-body max-w-5xl space-y-8">
-    <%= render "application/breadcrumb" %>
+  <%# The comments fill the height left by the first column beside the sidebar. %>
+  <div
+    class="
+      mt-8 grid items-start gap-6 lg:grid-cols-3 lg:grid-rows-[auto_1fr]
+      lg:gap-8
+    "
+  >
+    <div class="min-w-0 space-y-8 lg:col-span-2">
+      <% if @directory.description? %>
+        <section>
+          <h2 class="mb-3 font-bold text-primary uppercase">
+            <%= t("description") %>
+          </h2>
 
-    <% if @directory.description? %>
-      <div>
-        <h2 class="text-primary uppercase mb-2">
-          <%= t("description") %>
-        </h2>
+          <div class="space-y-3 text-lg leading-relaxed wrap-anywhere">
+            <%= simple_format(highlight(@directory.description, params[:q])) %>
+          </div>
+        </section>
+      <% end %>
 
-        <div class="space-y-3">
-          <%= simple_format(highlight(@directory.description, params[:q])) %>
-        </div>
-      </div>
-    <% end %>
+      <% if delivery_zones.any? %>
+        <section>
+          <h2 class="mb-3 font-bold text-primary uppercase">
+            <%= DeliveryZone.model_name.human.upcase_first %>
+          </h2>
 
-    <% if @directory.address %>
-      <div>
-        <h2 class="text-primary uppercase mb-2">
-          <%= t("address") %>
-        </h2>
+          <ul class="mb-4 flex flex-wrap gap-2">
+            <%= render partial: "delivery_zones/pill",
+                  collection: delivery_zones,
+                  as: :delivery_zone %>
+          </ul>
 
-        <%= @directory.address.label %>
-      </div>
-    <% end %>
+          <% zones = delivery_zones_for_map(delivery_zones) %>
+          <%= render "delivery_zones/map", zones: zones if zones.any? %>
+        </section>
+      <% end %>
+    </div>
 
-    <% if coin_wallets.any? %>
-      <div>
-        <h2 class="text-primary uppercase mb-2">
-          <%= Directory.human_attribute_name(:coins) %>
-        </h2>
-
-        <div class="flex flex-col lg:flex-row items-center gap-3">
-          <% coin_wallets.each do |coin_wallet| %>
-            <div class="card bg-base-200">
-              <div class="card-body space-y-4 justify-between">
+    <aside class="min-w-0 space-y-4 lg:col-start-3 lg:row-start-1 lg:row-span-2">
+      <% if coin_wallets.any? %>
+        <%= render "directories/section",
+              title: Directory.human_attribute_name(:coins),
+              icon: "wallet" do %>
+          <ul class="space-y-3">
+            <% coin_wallets.each do |coin_wallet| %>
+              <li class="flex items-center gap-3">
                 <%= image_tag icon_by_coin(coin_wallet.coin),
-                      class: "size-20 mx-auto hover:scale-110 motion-safe:transition-transform",
-                      title: coin_wallet.coin.capitalize,
-                      alt: coin_wallet.coin.capitalize %>
+                      class: "size-10 shrink-0",
+                      alt: "" %>
 
-                <div class="card-title justify-center text-base">
-                  <%= coin_wallet.coin.capitalize %>
+                <div class="min-w-0 grow">
+                  <p class="font-semibold"><%= coin_wallet.coin.capitalize %></p>
+
+                  <% if coin_wallet.qrcodable? %>
+                    <%= link_to reduced_address(coin_wallet.public_address),
+                          coin_link_address_with_protocol(
+                            coin_wallet.coin,
+                            coin_wallet.public_address
+                          ),
+                          class: "block truncate font-mono text-xs opacity-80",
+                          title: coin_wallet.public_address %>
+                  <% end %>
                 </div>
 
                 <% if coin_wallet.qrcodable? %>
-                  <%= link_to coin_link_address_with_protocol(coin_wallet.coin, coin_wallet.public_address) do %>
-                    <div
-                      class="badge badge-primary"
-                      title="<%= coin_wallet.public_address %>"
-                    >
-                      <%= reduced_address(coin_wallet.public_address) %>
-                    </div>
-                  <% end %>
-                  <div class="flex items-center justify-center gap-5">
+                  <div class="flex shrink-0 items-center">
                     <%= render "application/copy_to_clipboard",
                                clipboard_value: coin_wallet.public_address,
                                clipboard_success_text_value: nil,
                                attr_title: nil %>
 
                     <%= link_to coin_wallet,
-                                data: { turbo_stream: true },
-                                title: "QRcode" do %>
-                      <%= lucide_icon "qr-code" %>
+                          data: { turbo_stream: true },
+                          class: "btn btn-square btn-sm btn-ghost",
+                          title: "QRcode",
+                          aria: { label: "QRcode" } do %>
+                      <%= lucide_icon "qr-code", class: "size-5" %>
                     <% end %>
                   </div>
                 <% end %>
-              </div>
-            </div>
-          <% end %>
-        </div>
-      </div>
-    <% end %>
-
-    <% if delivery_zones.any? %>
-      <div>
-        <h2 class="text-primary uppercase mb-2">
-          <%= DeliveryZone.model_name.human.capitalize %>
-          <%= lucide_icon "truck", class: "inline-flex w-5" %>
-        </h2>
-
-        <div class="alert alert-vertical overflow-y-auto space-y-3">
-          <% delivery_zones.group_by(&:mode).each do |mode, rows| %>
-            <div>
-              <h3 class="text-primary font-semibold mb-1">
-                <%= DeliveryZone.human_enum_name(:mode, mode) %>
-              </h3>
-
-              <% if rows.count > 1 %>
-                <ul class="list-disc list-inside">
-                  <% rows.each do |row| %>
-                    <li>
-                      <%= render "delivery_zones/formatted_zone_by_mode",
-                            delivery_zone: row %>
-                    </li>
-                  <% end %>
-                </ul>
-              <% elsif rows.any? %>
-                <%= render "delivery_zones/formatted_zone_by_mode",
-                      delivery_zone: rows.first %>
-              <% end %>
-            </div>
-          <% end %>
-        </div>
-      </div>
-    <% end %>
-
-    <% if contact_ways.any? %>
-      <div>
-        <h2 class="text-primary uppercase mb-2">
-          <%= t("contact") %>
-        </h2>
-
-        <div class="alert alert-vertical overflow-y-auto">
-          <% contact_ways.each do |contact_way| %>
-            <div class="flex items-center gap-2">
-              <%= social_contact_icon(contact_way.role) %>
-
-              <% if contact_way.email? %>
-                <%= mail_to contact_way.value, contact_way.value %>
-              <% elsif contact_way.phone? %>
-                <%= phone_to contact_way.value, contact_way.value %>
-              <% elsif contact_way.session? || contact_way.signal? || !contact_way.safe_link? %>
-                <%= contact_way.value %>
-              <% else %>
-                <%= link_to display_url(contact_way.value).truncate(50),
-                            contact_way.value,
-                            target: :_blank,
-                            rel: "noopener" %>
-              <% end %>
-            </div>
-          <% end %>
-        </div>
-      </div>
-    <% end %>
-
-    <% if weblinks.any? %>
-      <div>
-        <h2 class="text-primary uppercase mb-2">
-          <%= Weblink.model_name.human %>
-        </h2>
-
-        <div class="alert overflow-y-auto">
-          <% if weblinks.size > 1 %>
-            <ul class="list-disc list-inside">
-              <% weblinks.each do |weblink| %>
-                <li>
-                  <%= link_to weblink.url,
-                              target: :_blank,
-                              rel: "noopener" do %>
-                    <%= weblink.title.presence || display_url(weblink.url) %>
-                  <% end %>
-                </li>
-              <% end %>
-            </ul>
-          <% else %>
-            <%= link_to weblinks.first.url,
-                  target: :_blank,
-                  rel: "noopener" do %>
-              <%= weblinks.first.title.presence || display_url(weblinks.first.url) %>
+              </li>
             <% end %>
-          <% end %>
-        </div>
+          </ul>
+        <% end %>
+      <% end %>
+
+      <% if contact_ways.any? %>
+        <%= render "directories/section", title: t("contact"), icon: "contact" do %>
+          <ul class="space-y-3">
+            <% contact_ways.each do |contact_way| %>
+              <li class="flex items-center gap-3">
+                <span class="flex w-6 shrink-0 justify-center">
+                  <%= social_contact_icon(contact_way.role) %>
+                </span>
+
+                <div class="min-w-0 wrap-anywhere">
+                  <% if contact_way.email? %>
+                    <%= mail_to contact_way.value, contact_way.value %>
+                  <% elsif contact_way.phone? %>
+                    <%= phone_to contact_way.value, contact_way.value %>
+                  <% elsif contact_way.session? || contact_way.signal? || !contact_way.safe_link? %>
+                    <%= contact_way.value %>
+                  <% else %>
+                    <%= link_to display_url(contact_way.value).truncate(50),
+                                contact_way.value,
+                                target: :_blank,
+                                rel: "noopener" %>
+                  <% end %>
+                </div>
+              </li>
+            <% end %>
+          </ul>
+        <% end %>
+      <% end %>
+
+      <% if @directory.address %>
+        <%= render "directories/section", title: t("address"), icon: "map-pin" do %>
+          <p class="wrap-anywhere"><%= @directory.address.label %></p>
+        <% end %>
+      <% end %>
+
+      <% if weblinks.any? %>
+        <%= render "directories/section",
+              title: Weblink.model_name.human,
+              icon: "link" do %>
+          <ul class="space-y-2">
+            <% weblinks.each do |weblink| %>
+              <li class="wrap-anywhere">
+                <%= link_to weblink.title.presence || display_url(weblink.url),
+                      weblink.url,
+                      target: :_blank,
+                      rel: "noopener" %>
+              </li>
+            <% end %>
+          </ul>
+        <% end %>
+      <% end %>
+
+      <div class="space-y-1 text-sm italic text-base-content/70">
+        <p title="<%= l(@directory.created_at) %>">
+          <%= t("added_on", date: time_ago_in_words(@directory.created_at)) %>
+        </p>
+
+        <% if @directory.updated_at.to_date != @directory.created_at.to_date %>
+          <p title="<%= l(@directory.updated_at) %>">
+            <%= t("updated_on", date: time_ago_in_words(@directory.updated_at)) %>
+          </p>
+        <% end %>
       </div>
-    <% end %>
+    </aside>
 
     <% if allowed_to?(:index?, Comment) %>
-      <div>
+      <div class="min-w-0 lg:col-span-2">
         <%= turbo_frame_tag :comments_wrapper,
               src: directory_comments_path(@directory),
               loading: :lazy do %>
@@ -240,18 +248,6 @@
         <% end %>
       </div>
     <% end %>
-
-    <div class="text-right text-sm italic text-base-content/70 space-y-1">
-      <p title="<%= l(@directory.created_at) %>">
-        <%= t("added_on", date: time_ago_in_words(@directory.created_at)) %>
-      </p>
-
-      <% if @directory.updated_at.to_date != @directory.created_at.to_date %>
-        <p title="<%= l(@directory.updated_at) %>">
-          <%= t("updated_on", date: time_ago_in_words(@directory.updated_at)) %>
-        </p>
-      <% end %>
-    </div>
   </div>
 
   <script type="application/ld+json">

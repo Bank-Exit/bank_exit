@@ -63,6 +63,20 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test 'should show the delivery zones of a directory on a map' do
+    get "/en/directories/#{@directory.id}"
+
+    assert_select '[data-controller="map--delivery-zones"]', count: 1
+  end
+
+  test 'should not show the map of a directory delivering worldwide' do
+    FactoryBot.create(:delivery_zone, :world, deliverable: @directory)
+
+    get "/en/directories/#{@directory.id}"
+
+    assert_select '[data-controller="map--delivery-zones"]', count: 0
+  end
+
   test 'should display the address, the contact ways and the links of a directory' do
     FactoryBot.create(:address, addressable: @directory, label: 'Madrid')
     FactoryBot.create(:contact_way, :email, contactable: @directory, value: 'shop@example.com')
@@ -132,7 +146,7 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
     get '/en/directories', params: { query: @directory.name }, as: :turbo_stream
 
     assert_select 'turbo-stream[action="update"][target="directories"]'
-    assert_select 'turbo-stream[action="update"][target="directories_count"]'
+    assert_select 'turbo-stream[action="update"][target="directories"] #directories_count'
     assert_select 'turbo-stream[target="geocoder_details"]', count: 0
   end
 
@@ -201,7 +215,7 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
 
     get '/en/directories'
 
-    assert_select %(a.btn-primary[href="/en/directories/#{spotlight.to_param}"] img[alt="Logo Bright shop"])
+    assert_select %(header a[href="/en/directories/#{spotlight.to_param}"] img[alt="Logo for Bright shop"])
   end
 
   test 'should link to the back-office directories when allowed' do
@@ -240,6 +254,36 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
     get '/en/directories', params: { display: 'table', query: 'Remote shop' }
 
     assert_select %([role="img"][aria-label="#{I18n.t('disabled')}"])
+  end
+
+  test 'should not show the disabled contact ways in the table' do
+    directory = FactoryBot.create(:directory, name_en: 'Reachable shop')
+    FactoryBot.create(:contact_way, :facebook, contactable: directory)
+    FactoryBot.create(:contact_way, :odysee, contactable: directory, value: 'hidden-channel', enabled: false)
+
+    get '/en/directories', params: { display: 'table', query: 'Reachable shop' }
+
+    assert_select 'td svg title', text: I18n.t('activerecord.attributes.contact_way.roles.facebook')
+    assert_select 'td svg title', text: I18n.t('activerecord.attributes.contact_way.roles.odysee'), count: 0
+    assert_not_includes response.body, 'hidden-channel'
+  end
+
+  test 'should show every delivery zone of the same mode in the table' do
+    directory = FactoryBot.create(:directory, name_en: 'Traveling shop')
+    %w[FR DE AT].each do |country_code|
+      FactoryBot.create(:delivery_zone, mode: :country, value: country_code, country_code: country_code,
+                                        deliverable: directory)
+    end
+
+    get '/en/directories', params: { display: 'table', query: 'Traveling shop' }
+
+    assert_select 'tbody tr td:nth-of-type(2)' do |cells|
+      assert_includes cells.text, 'France'
+    end
+    assert_select 'tbody [role="tooltip"]' do |tooltips|
+      assert_includes tooltips.text, 'Germany'
+      assert_includes tooltips.text, 'Austria'
+    end
   end
 
   test 'should display the directories as a grid by default' do

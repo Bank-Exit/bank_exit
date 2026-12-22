@@ -45,3 +45,38 @@
         mask-image: linear-gradient(black, transparent 75%);
     }
 }
+
+/*
+ * Same spirit as `bg-glow` for the cover of a professional without banner, in
+ * its own color given by `--identity-color`. Mixed with the theme background,
+ * any color stays soft in both themes.
+ */
+@utility bg-identity {
+    @apply relative isolate;
+    background-color: color-mix(
+        in oklab,
+        var(--identity-color) 30%,
+        var(--color-base-300)
+    );
+    background-image:
+        radial-gradient(
+            70% 120% at 0% 0%,
+            color-mix(in oklab, var(--identity-color) 60%, transparent),
+            transparent
+        ),
+        radial-gradient(
+            60% 120% at 100% 100%,
+            color-mix(in oklab, var(--color-secondary) 30%, transparent),
+            transparent
+        );
+
+    &::before {
+        @apply absolute inset-0 -z-1;
+        content: "";
+        background: radial-gradient(
+                color-mix(in oklab, var(--color-base-content) 18%, transparent) 1px,
+                transparent 1px
+            )
+            0 0 / 1rem 1rem;
+    }
+}

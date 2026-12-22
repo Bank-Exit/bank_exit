@@ -35,15 +35,14 @@ class DirectoriesController < PublicController
     # Translations and logo are already loaded by `Directories::Filter`.
     # `preload` rather than `includes`: the filter uses `eager_load`, which
     # would turn every `includes` into an extra `JOIN`.
-    directories = directories.preload(:enabled_coin_wallets, :enabled_delivery_zones)
-    directories = directories.preload(:contact_ways) if session[:directories_display] == 'table'
-    if session[:directories_display] == 'grid'
-      directories = directories.preload(:enabled_contact_ways, banner_attachment: :blob)
-    end
+    directories = directories.preload(:enabled_coin_wallets, :enabled_delivery_zones, :enabled_contact_ways)
+    directories = directories.preload(banner_attachment: :blob) if session[:directories_display] == 'grid'
 
     @pagy, directories = pagy(:offset, directories.distinct)
     @directories = directories.decorated
-    @directories_spotlight = Directory.enabled.spotlights.includes(:logo_attachment, :string_translations).shuffle
+    @directories_spotlight = Directory.enabled.spotlights
+                                      .includes(:string_translations, logo_attachment: :blob)
+                                      .decorated.shuffle
 
     respond_to do |format|
       format.html

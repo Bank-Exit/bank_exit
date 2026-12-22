@@ -1,0 +1,25 @@
+<%# locals: (directory:, height:, loading: :lazy) %>
+<%#
+  Same area whatever the images of the directory: its banner, else its blurred
+  logo, else the color of its initials alone.
+%>
+
+<figure
+  class="<%= class_names('bg-identity w-full overflow-hidden', height) %>"
+  style="--identity-color: <%= directory.name.to_rgb %>"
+>
+  <% if directory.banner.attached? %>
+    <%= image_tag url_for(directory.banner.variant(:thumb)),
+          alt: "Directory's banner",
+          loading: loading,
+          class: "
+            size-full object-cover motion-safe:transition-transform
+            motion-safe:duration-500 group-hover:scale-105
+          " %>
+  <% elsif directory.logo.attached? %>
+    <%= image_tag url_for(directory.logo.variant(:thumb)),
+          alt: "",
+          loading: loading,
+          class: "size-full scale-150 object-cover opacity-60 blur-2xl" %>
+  <% end %>
+</figure>

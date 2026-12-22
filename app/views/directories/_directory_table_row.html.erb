@@ -1,62 +1,96 @@
 <%# locals: (directory:) %>
 
-<% coin_wallets = directory.enabled_coin_wallets %>
-<% delivery_zones = directory.enabled_delivery_zones %>
+<% first_zone, *other_zones = directory.enabled_delivery_zones.to_a %>
 
-<tr>
-  <th>
+<tr class="group relative transition-colors hover:bg-primary/8">
+  <th scope="row" class="min-w-64">
     <div class="flex items-center gap-3">
-      <%= render 'application/logo_or_initials', model: directory %>
+      <div class="flex shrink-0 [&_img]:object-contain">
+        <%= render "application/logo_or_initials",
+              model: directory,
+              thumbnail: true %>
+      </div>
 
-      <%= link_to directory_path(directory) do %>
-        <%= directory.name %>
-      <% end %>
+      <div class="space-y-1">
+        <%# The link covers the whole row. %>
+        <%= link_to directory_path(directory, q: params[:query].presence),
+              class: "
+                block text-base leading-snug wrap-anywhere after:absolute
+                after:inset-0 focus-visible:outline-none
+                focus-visible:after:outline-2
+                focus-visible:after:-outline-offset-2
+                focus-visible:after:outline-primary
+              " do %>
+          <%= highlight(directory.name, params[:query]) %>
+        <% end %>
+
+        <% if directory.category.present? %>
+          <p class="text-xs font-normal opacity-70">
+            <%= directory.friendly_category %>
+          </p>
+        <% end %>
+      </div>
     </div>
   </th>
 
   <td>
-    <div class="flex items-center gap-3">
-      <% coin_wallets.each do |coin_wallet| %>
-        <%= image_tag icon_by_coin(coin_wallet.coin),
-                      alt: coin_wallet.coin.capitalize,
-                      title: coin_wallet.coin.capitalize,
-                      class: 'size-8' %>
-      <% end %>
-    </div>
+    <%= group_coins_list(directory.enabled_coin_wallets.map(&:coin),
+          size: "w-8") %>
   </td>
 
   <td>
-    <% if delivery_zones.any? %>
-      <div class="tooltip">
-        <div class="tooltip-content">
-          <% delivery_zones.group_by(&:mode).each do |group| %>
-            <% rows = group.last %>
-            <% row = rows.first %>
+    <% if first_zone %>
+      <div class="flex items-center gap-2 whitespace-nowrap">
+        <%= render "delivery_zones/formatted_zone_by_mode",
+              delivery_zone: first_zone %>
 
-            <p>
-              <%= render 'delivery_zones/formatted_zone_by_mode',
-                         delivery_zone: row %>
-            </p>
-          <% end %>
-        </div>
+        <% if other_zones.any? %>
+          <% zones_id = dom_id(directory, :other_delivery_zones) %>
 
-        <%= render 'application/enabled_or_disabled', enabled: true %>
+          <%# Above the link of the row. %>
+          <div class="tooltip tooltip-left z-1">
+            <div id="<%= zones_id %>" class="tooltip-content p-2" role="tooltip">
+              <% other_zones.each do |delivery_zone| %>
+                <div>
+                  <%= render "delivery_zones/formatted_zone_by_mode",
+                        delivery_zone: delivery_zone %>
+                </div>
+              <% end %>
+            </div>
+
+            <button
+              type="button"
+              class="badge badge-sm bg-base-300"
+              aria-describedby="<%= zones_id %>"
+            >
+              +<%= other_zones.size %>
+            </button>
+          </div>
+        <% end %>
       </div>
     <% else %>
-      <%= render 'application/enabled_or_disabled', enabled: false %>
+      <span role="img" aria-label="<%= t("disabled") %>" class="opacity-40">
+        —
+      </span>
     <% end %>
   </td>
 
   <td>
-    <strong><%= directory.comments_count %></strong>
-    <%= lucide_icon 'message-square', class: 'w-3.5 inline-flex ml-1' %>
+    <%= render "directories/contact_icons",
+          contact_ways: directory.enabled_contact_ways.to_a,
+          limit: 3 %>
   </td>
 
   <td>
-    <%= render 'directories/contact_ways_list', directory: directory %>
+    <%= render "application/comments_and_rating_icons", model: directory %>
   </td>
 
-  <td>
-    <%= show_link_to directory_path(directory, q: params[:query].presence) %>
+  <td class="w-0">
+    <%= lucide_icon "chevron-right",
+          class: "
+            size-5 opacity-40 transition-colors group-hover:text-primary
+            group-hover:opacity-100
+          ",
+          "aria-hidden": true %>
   </td>
 </tr>

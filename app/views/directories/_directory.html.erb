@@ -1,86 +1,70 @@
 <%# locals: (directory:) %>
 
 <% coin_wallets = directory.enabled_coin_wallets %>
-<% delivery_zones = directory.enabled_delivery_zones %>
-<% contact_ways = directory.enabled_contact_ways %>
+<% contact_ways = directory.enabled_contact_ways.to_a %>
 
 <%= link_to directory_path(directory, q: params[:query].presence),
-            class: class_names(
-              'card bg-base-200 shadow-sm hover:-translate-y-1 motion-safe:transition-transform hover:text-inherit!',
-              'border-l-2 border-success': delivery_zones.any?
-            ) do %>
-  <% if directory.banner.attached? %>
-    <figure class="card-figure">
-      <%= image_tag url_for(directory.banner.variant(:thumb)),
-                    alt: "Directory's banner" %>
-    </figure>
+      class: "group card card-highlight-soft h-full" do %>
+  <%= render "directories/cover", directory: directory, height: "h-28" %>
+
+  <% if directory.enabled_delivery_zones.any? %>
+    <span class="absolute top-3 right-3 badge badge-sm badge-success">
+      <%= lucide_icon "truck", class: "size-3.5", "aria-hidden": true %>
+      <%= DeliveryZone.model_name.human.upcase_first %>
+    </span>
   <% end %>
 
-  <div class="absolute inset-0 bg-base-100/80 rounded-box"></div>
-
-  <div class="card-body space-y-4 justify-between z-10">
-    <div class="flex items-center justify-between">
-      <div class="flex items-center gap-2">
-        <%= render 'application/logo_or_initials', model: directory, mode: :small %>
-
-        <h2 class="card-title">
-          <span><%= highlight(directory.name, params[:query]) %></span>
-        </h2>
+  <div class="card-body gap-3 p-5">
+    <%# Fixed height: the rating, when any, does not push the name down. %>
+    <div class="flex h-3 items-start justify-between gap-3">
+      <%# The logo straddles the bottom edge of the cover. %>
+      <div
+        class="
+          relative -mt-13 flex shrink-0 rounded-full ring-4 ring-(--card-bg)
+          transition-shadow [&_img]:object-contain
+        "
+      >
+        <%= render "application/logo_or_initials",
+              model: directory,
+              mode: :large,
+              thumbnail: true %>
       </div>
 
-      <%= render 'application/comments_and_rating_icons', model: directory %>
+      <%= render "application/comments_and_rating_icons", model: directory %>
     </div>
+
+    <h2
+      class="
+        card-title block max-w-full leading-snug wrap-anywhere
+        transition-colors group-hover:text-primary
+        group-focus-visible:text-primary
+      "
+    >
+      <%= highlight(directory.name, params[:query]) %>
+    </h2>
+
+    <div><%= directory_category_badge(directory) %></div>
 
     <% if directory.description.present? %>
-      <div>
+      <p class="line-clamp-3 grow-0 opacity-80">
         <%= highlight(directory.description.truncate(150), params[:query]) %>
-      </div>
+      </p>
     <% end %>
 
-    <%= directory_category_badge(directory) %>
+    <% if coin_wallets.any? || contact_ways.any? %>
+      <div
+        class="
+          mt-auto flex flex-wrap items-center justify-between gap-3 border-t
+          border-current/10 pt-3
+        "
+      >
+        <%= group_coins_list(coin_wallets.map(&:coin), size: "w-8") %>
 
-    <div class="flex items-center justify-center gap-3">
-      <% coin_wallets.each do |coin_wallet| %>
-        <%= image_tag icon_by_coin(coin_wallet.coin),
-                      title: coin_wallet.coin.capitalize,
-                      alt: "Logo #{coin_wallet.coin.capitalize}",
-                      class: 'size-10' %>
-      <% end %>
-    </div>
-
-    <div class="flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <% main_group = [] %>
-        <% extra_group = [] %>
-
-        <% contact_ways.each.with_index(1) do |contact_way, index| %>
-          <% if index > 5 %>
-            <% extra_group << contact_way %>
-          <% else %>
-            <% main_group << contact_way %>
-          <% end %>
-        <% end %>
-
-        <% main_group.each do |contact_way| %>
-          <%= social_contact_icon contact_way.role %>
-        <% end %>
-
-        <% if extra_group.present? %>
-          <% text = extra_group.map { social_contact_icon(it.role) }.join(' ') %>
-          <%= render 'application/tooltip',
-                     position: :bottom,
-                     text: text,
-                     mode: 'info',
-                     lucide_ikon: 'ellipsis',
-                     focusable: false %>
-        <% end %>
+        <%= render "directories/contact_icons",
+              contact_ways: contact_ways,
+              limit: 5,
+              inside_link: true %>
       </div>
-
-      <div class="card-actions justify-end">
-        <div class="btn btn-sm btn-primary">
-          <%= t('see') %>
-        </div>
-      </div>
-    </div>
+    <% end %>
   </div>
 <% end %>

@@ -1,70 +1,60 @@
 <%# locals: (directories:, pagy:) %>
 
-<div class="flex items-center justify-end gap-2">
+<div class="flex items-center justify-between gap-3">
+  <div id="directories_count">
+    <%= render "maps/merchants_count", pagy: pagy %>
+  </div>
+
   <% req_params = request.query_parameters.compact_blank %>
 
-  <%= raw_link_to url_for(params: req_params.merge(display: :grid)),
-                  data: { turbo_stream: true },
-                  class: class_names(
-                    'btn btn-sm gap-2',
-                    'btn-info': directories_as_grid?
-                  ),
-                  title: t('display_grid'),
-                  hotkey: 'shift+g',
-                  size: 'xs' do %>
-    <%= lucide_icon 'grid-3x3' %>
+  <div class="join">
+    <%= raw_link_to url_for(params: req_params.merge(display: :grid)),
+          data: { turbo_stream: true },
+          class: class_names(
+            "btn btn-sm join-item px-2",
+            "btn-neutral": directories_as_grid?
+          ),
+          title: t("display_grid"),
+          hotkey: "shift+g",
+          size: "xs" do %>
+      <%= lucide_icon "grid-3x3", class: "size-4", "aria-hidden": true %>
 
-    <span class="lg:hidden"><%= t('display_grid') %></span>
-  <% end %>
+      <span class="sr-only"><%= t("display_grid") %></span>
+    <% end %>
 
-  <%= raw_link_to url_for(params: req_params.merge(display: :table)),
-                  data: { turbo_stream: true },
-                  class: class_names(
-                    'btn btn-sm gap-2',
-                    'btn-info': !directories_as_grid?
-                  ),
-                  title: t('display_table'),
-                  hotkey: 'shift+t',
-                  size: 'xs' do %>
-    <%= lucide_icon 'rows-3' %>
+    <%= raw_link_to url_for(params: req_params.merge(display: :table)),
+          data: { turbo_stream: true },
+          class: class_names(
+            "btn btn-sm join-item px-2",
+            "btn-neutral": !directories_as_grid?
+          ),
+          title: t("display_table"),
+          hotkey: "shift+t",
+          size: "xs" do %>
+      <%= lucide_icon "rows-3", class: "size-4", "aria-hidden": true %>
 
-    <span class="lg:hidden"><%= t('display_table') %></span>
-  <% end %>
+      <span class="sr-only"><%= t("display_table") %></span>
+    <% end %>
+  </div>
 </div>
 
 <% if directories.any? %>
   <% if directories_as_grid? %>
-    <div class="grid gap-2 lg:gap-3 @md:grid-cols-2 @3xl:grid-cols-3 @6xl:grid-cols-4">
+    <div class="grid gap-4 @lg:grid-cols-2 @4xl:grid-cols-3 @7xl:grid-cols-4">
       <%= render directories %>
     </div>
   <% else %>
-    <div class="overflow-x-auto">
-      <table class="table table-zebra lg:table-fixed">
-        <thead>
+    <div class="overflow-x-auto rounded-box border border-base-content/10">
+      <table class="table">
+        <thead class="bg-base-200 whitespace-nowrap">
           <tr>
-            <td class="w-75">
-              <%= Directory.human_attribute_name(:name) %>
-            </td>
-
-            <td>
-              <%= CoinWallet.model_name.human.capitalize %>
-            </td>
-
-            <td>
-              <%= DeliveryZone.model_name.human.capitalize %>
-            </td>
-
-            <td>
-              <%= Comment.model_name.human.capitalize %>
-            </td>
-
-            <td>
-              <%= ContactWay.model_name.human.capitalize %>
-            </td>
-
-            <td>
-              <%= t('link') %>
-            </td>
+            <th scope="col"><%= Directory.human_attribute_name(:name) %></th>
+            <th scope="col"><%= Directory.human_attribute_name(:coins) %></th>
+            <th scope="col"><%= DeliveryZone.model_name.human.upcase_first %></th>
+            <th scope="col"><%= ContactWay.model_name.human.capitalize %></th>
+            <th scope="col"><%= Comment.model_name.human.capitalize %></th>
+            <%# Column of the chevrons. %>
+            <td></td>
           </tr>
         </thead>
 

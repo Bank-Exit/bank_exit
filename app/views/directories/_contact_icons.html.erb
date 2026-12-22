@@ -1,0 +1,21 @@
+<%# locals: (contact_ways:, limit:, inside_link: false) %>
+
+<div class="flex items-center gap-2">
+  <% contact_ways.first(limit).each do |contact_way| %>
+    <%= social_contact_icon contact_way.role %>
+  <% end %>
+
+  <% if contact_ways.size > limit %>
+    <% icons = contact_ways.drop(limit).map { social_contact_icon(it.role) } %>
+
+    <%# Above the link of the row in the table. %>
+    <div class="relative z-1 flex">
+      <%= render "application/tooltip",
+            position: :left,
+            text: icons.join(" "),
+            mode: "info",
+            lucide_ikon: "ellipsis",
+            focusable: !inside_link %>
+    </div>
+  <% end %>
+</div>
