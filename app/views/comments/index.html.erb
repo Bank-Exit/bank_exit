@@ -22,7 +22,7 @@
       <%= lucide_icon 'triangle-alert', class: 'w-5' %>
 
       <div>
-        <% if @commentable.is_a?(MerchantDecorator) %>
+        <% if @commentable.is_a?(Merchant) %>
           <p>
             <% testimony_form_link = link_to(
                 new_merchant_report_path(@commentable),

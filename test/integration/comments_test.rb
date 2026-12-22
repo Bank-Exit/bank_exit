@@ -3,6 +3,17 @@ require 'test_helper'
 class CommentsTest < ActionDispatch::IntegrationTest
   VALID_COMMENT = { content: 'Foobar', rating: 4, affidavit: '1' }.freeze
 
+  { merchant: 1, directory: 0 }.each do |factory, count|
+    test "should link the comments of a #{factory} to #{count} report form" do
+      commentable = FactoryBot.create(factory)
+
+      get "/en/#{factory.to_s.pluralize}/#{commentable.to_param}/comments"
+
+      assert_select '#empty_comments'
+      assert_select 'a[href$="/report/new"]', count: count
+    end
+  end
+
   {
     merchant: ->(merchant) { "/merchants/#{merchant.identifier}" },
     directory: ->(directory) { "/directories/#{directory.id}" }
