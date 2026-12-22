@@ -1,5 +1,7 @@
 # CC BY-NC-SA 4.0
 
+> Cette licence s'applique aux contenus du Collectif Sortie de Banque publiés sur ce site : textes, articles, tutoriels et visuels. Le [code source](https://github.com/Bank-Exit/bank_exit) est sous licence [AGPLv3](https://www.gnu.org/licenses/agpl-3.0.html). Les éléments provenant de tiers, dont les données d'OpenStreetMap, conservent leur propre licence, indiquée dans les crédits en bas de page.
+
 ## Attribution - Utilisation non commerciale – Partage dans les mêmes conditions 4.0 International
 
 Lorsque Vous exercez les Droits accordés par la licence (définis ci-dessous), Vous acceptez d'être lié par les termes et conditions de la présente Licence publique Creative Commons Attribution - Utilisation non commerciale - Partage dans les mêmes conditions 4.0 International (la « Licence publique »). Dans la mesure où la présente Licence publique peut être interprétée comme un contrat, Vous bénéficiez des Droits accordés par la licence en contrepartie de Votre acceptation des présents termes et conditions, et le Donneur de licence Vous accorde ces droits en contrepartie des avantages que lui procure le fait de mettre à disposition l'Œuvre sous licence en vertu des présents termes et conditions.
@@ -170,5 +172,9 @@ d. Aucun terme ni aucune condition de la présente Licence publique ne constitue
 Le fond de carte, y compris sur les images de présentation de l'application, provient d'[OpenStreetMap](https://www.openstreetmap.org/). Les commerçants affichés sur la carte en sont également issus, à travers l'[API Overpass](https://wiki.openstreetmap.org/wiki/Overpass_API). Ces données sont © [les contributeurs d'OpenStreetMap](https://www.openstreetmap.org/copyright) et mises à disposition sous licence [ODbL](https://opendatacommons.org/licenses/odbl/).
 
 Les contours des pays affichés sur les cartes des zones de livraison proviennent de [Natural Earth](https://www.naturalearthdata.com/), dans le domaine public, à travers [world-atlas](https://github.com/topojson/world-atlas), sous licence [ISC](https://github.com/topojson/world-atlas/blob/master/LICENSE.md). Les contours des villes, des départements et des régions proviennent d'OpenStreetMap, à travers [Nominatim](https://nominatim.org/).
+
+Les icônes des commerçants sur la carte proviennent de [BTC Map](https://btcmap.org/), dont le [code source](https://github.com/teambtcmap/btcmap.org) est mis à disposition sous licence [AGPLv3](https://www.gnu.org/licenses/agpl-3.0.html).
+
+La plupart des photos des bannières proviennent d'[Unsplash](https://unsplash.com/) et sont soumises à la [licence Unsplash](https://unsplash.com/license). Les illustrations des projets, des articles de blog, des tutoriels et des pages des pays ont été générées à l'aide d'une intelligence artificielle.
 
 Les drapeaux des pays et des langues sont affichés avec la police [Twemoji Country Flags](https://github.com/talkjs/country-flag-emoji-polyfill), dont les dessins proviennent de [Twemoji](https://github.com/jdecked/twemoji). Ces dessins sont mis à disposition sous licence [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/).

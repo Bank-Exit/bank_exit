@@ -59,7 +59,7 @@ es:
       navigation: Navegación
       projects: Los proyectos
       license: Licencia de utilización
-      copyright_html: Copyright &copy; Bank-Exit 2022 - %{year} &bullet; Todos derechos reservados
+      copyright_html: Copyright &copy; Bank-Exit 2022 - %{year} &bullet; Contenidos bajo licencia CC BY-NC-SA 4.0
       developed_by_html: Desarrollado con %{heart} por el Colectivo Bank-Exit
 
     modal_help:

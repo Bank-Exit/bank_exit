@@ -175,10 +175,11 @@ Refer to the [Wiki article](https://github.com/Bank-Exit/bank_exit/wiki/Tutorial
 
 ## 🖼️ Assets and Media
 
-- Background images are coming from [Unsplash](https://unsplash.com).
+- Most background images are coming from [Unsplash](https://unsplash.com) ([Unsplash License](https://unsplash.com/license)).
+- Illustrations of the projects, blog posts, tutorials and country pages are generated with AI.
 - SVG icons are taken from [Lucide icons](https://lucide.dev).
-- Map markers are extracted from [spritesheet.svg](public/map/spritesheet.svg).
-- Contact brands icons are coming from official websites or Wikipedia.
+- Map markers are extracted from [spritesheet.svg](public/map/spritesheet.svg), which comes from [BTC Map](https://github.com/teambtcmap/btcmap.org) (AGPLv3).
+- Contact brands icons are coming from official websites, Wikipedia, [Font Awesome Free](https://fontawesome.com/license/free) (CC BY 4.0) or [Simple Icons](https://simpleicons.org) (CC0).
 
 ## 🧪 Running Tests
 
@@ -205,7 +206,11 @@ We welcome contributions!
 
 ## 📄 License
 
-This project is licensed under the **GNU Affero General Public License v3.0 (AGPLv3)**.
+The source code of this project is licensed under the **GNU Affero General Public License v3.0 (AGPLv3)**.
 See the [LICENSE](LICENSE) file for the full license text and details.
 
 The AGPLv3 license ensures that the source code and any modifications remain open and that users interacting with the software over a network can receive the source code.
+
+The contents of the Collective (texts, articles, tutorials and visuals) are licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+
+Third-party elements keep their own license: see [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) for the code and [Assets and Media](#️-assets-and-media) for the images. The merchant data is © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), under the [ODbL](https://opendatacommons.org/licenses/odbl/).

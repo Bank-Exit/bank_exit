@@ -59,7 +59,7 @@ fr:
       navigation: Navigation
       projects: Les projets
       license: License d'utilisation
-      copyright_html: Copyright &copy; Sortie de Banque 2022 - %{year} &bullet; Tous droits réservés
+      copyright_html: Copyright &copy; Sortie de Banque 2022 - %{year} &bullet; Contenus sous licence CC BY-NC-SA 4.0
       developed_by_html: Développé avec %{heart} par le Collectif Sortie de Banque
 
     modal_help:
