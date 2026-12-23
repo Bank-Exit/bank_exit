@@ -1,8 +1,11 @@
-<%# locals: (center: false) %>
-
 <%# On small screens, the title of the `abbr` is shown below the field. %>
 <form class="max-lg:mb-10">
-  <label class="<%= class_names("label", "relative text-sm", "flex justify-center": center) %>">
+  <label
+    class="
+      label relative text-sm max-lg:flex max-lg:justify-center
+      max-lg:text-center
+    "
+  >
     <input
       id="atm_input"
       class="toggle toggle-sm toggle-primary"

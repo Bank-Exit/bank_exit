@@ -1,33 +1,39 @@
 <%# locals: (merchants_statistics:, coins_statistics:, directories_statistics:) %>
 
 <% cache [I18n.locale, 'statistics', "with-atms=#{include_atms?}", Merchant.cache_version] do %>
-  <p class="text-sm"><%= t('.dated', date: l(Date.current)) %></p>
-
   <div class="space-y-3 fade-up">
     <p>
       <strong
-        class="block text-6xl font-extrabold tracking-tight sm:text-8xl"
+        class="
+          block text-6xl leading-none font-extrabold tracking-tight md:text-7xl
+        "
       >
         <%= number_with_delimiter(merchants_statistics[:enabled]) %>
       </strong>
 
-      <span class="text-lg"><%= t('.all_merchants_enabled_title') %></span>
+      <span class="mt-2 block text-lg">
+        <span class="font-semibold">
+          <%= t('.all_merchants_enabled_title') %>
+        </span>
+        <span class="opacity-70"><%= t('.dated', date: l(Date.current)) %></span>
+      </span>
     </p>
 
-    <p class="badge badge-soft badge-success h-auto py-1">
+    <p class="badge badge-soft badge-success h-auto gap-1.5 py-1 font-semibold">
+      <%= lucide_icon 'trending-up', class: 'size-4', 'aria-hidden': true %>
       <%= t('.new_merchants',
             today: number_with_delimiter(merchants_statistics[:today]),
             yesterday: number_with_delimiter(merchants_statistics[:yesterday])) %>
     </p>
   </div>
 
-  <ul class="flex flex-wrap justify-center gap-3">
+  <ul class="grid grid-cols-2 gap-2 sm:grid-cols-4">
     <%= render 'statistics/number',
                title: t('.bitcoin_world_title'),
                value: coins_statistics[:bitcoin_world],
                url: maps_path(coins: ['bitcoin']),
                index: 1 do %>
-      <%= image_tag icon_by_coin('bitcoin'), class: 'size-8', alt: '' %>
+      <%= image_tag icon_by_coin('bitcoin'), class: 'size-7', alt: '' %>
     <% end %>
 
     <%= render 'statistics/number',
@@ -35,7 +41,7 @@
                value: coins_statistics[:monero_world],
                url: maps_path(coins: ['monero']),
                index: 2 do %>
-      <%= image_tag icon_by_coin('monero'), class: 'size-8', alt: '' %>
+      <%= image_tag icon_by_coin('monero'), class: 'size-7', alt: '' %>
     <% end %>
 
     <%= render 'statistics/number',
@@ -44,7 +50,7 @@
                url: maps_path(coins: ['june']),
                index: 3 do %>
       <%= image_tag icon_by_coin('june'),
-                    class: 'size-8 object-cover',
+                    class: 'size-7 object-cover',
                     alt: '' %>
     <% end %>
 
@@ -53,9 +59,9 @@
                value: directories_statistics[:enabled],
                url: directories_path,
                index: 4 do %>
-      <%= lucide_icon 'notebook', class: 'size-8' %>
+      <%= lucide_icon 'notebook', class: 'size-7' %>
     <% end %>
   </ul>
 
-  <%= render 'statistics/include_atms_input', center: true %>
+  <%= render 'statistics/include_atms_input' %>
 <% end %>
