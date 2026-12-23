@@ -40,6 +40,7 @@
 @import "./components/coins.css";
 @import "./components/daisyui-overrides.css";
 @import "./components/article.css" layer(components);
+@import "./components/page-header.css" layer(components);
 @import "./components/charts.css" layer(utilities);
 @import "./components/flashes.css" layer(utilities);
 @import "./components/search-filters.css";

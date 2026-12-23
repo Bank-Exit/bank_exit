@@ -1,0 +1,13 @@
+/*
+ * Content of a `bg-glow` header: the title and its text beside an
+ * illustration, with the same gutters as `.article-body` below it.
+ */
+.page-header {
+    @apply mx-auto grid max-w-6xl items-center gap-8 px-5 py-10;
+    @apply lg:grid-cols-2 lg:gap-12 lg:py-14 xl:px-0;
+}
+
+.page-title {
+    @apply text-3xl leading-tight font-black tracking-tight text-balance;
+    @apply md:text-5xl;
+}

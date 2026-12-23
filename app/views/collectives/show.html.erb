@@ -1,11 +1,6 @@
 <article>
   <header class="bg-glow">
-    <div
-      class="
-        mx-auto grid max-w-6xl items-center gap-8 px-5 py-10 lg:grid-cols-2
-        lg:gap-12 lg:py-14 xl:px-0
-      "
-    >
+    <div class="page-header">
       <div class="space-y-5">
         <div class="flex items-center gap-4">
           <%= image_tag logo_by_locale,
@@ -15,14 +10,7 @@
                 class: "size-20 md:size-24" %>
 
           <div>
-            <h1
-              class="
-                text-3xl leading-tight font-black tracking-tight text-balance
-                md:text-5xl
-              "
-            >
-              <%= t(".title") %>
-            </h1>
+            <h1 class="page-title"><%= t(".title") %></h1>
 
             <p class="opacity-80 md:text-lg"><%= t(".subtitle") %></p>
           </div>

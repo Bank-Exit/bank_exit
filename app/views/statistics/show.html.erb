@@ -5,34 +5,23 @@
                title: t('.new_merchants_two_weeks_title') %>
 
     <%# The bottom padding keeps some room for the sparkline. %>
-    <div class="hero-content w-full pt-8 pb-36 text-left">
-      <div
-        class="
-          grid w-full max-w-6xl items-center gap-6
-          lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-12
-          xl:grid-cols-[minmax(0,1fr)_30rem]
-        "
-      >
-        <div class="space-y-5">
-          <h1
-            class="
-              text-3xl leading-tight font-black tracking-tight md:text-5xl
-            "
-          >
-            <%= t('.title') %>
-          </h1>
+    <div
+      class="
+        page-header w-full pb-36 lg:grid-cols-[minmax(0,1fr)_24rem]
+        xl:grid-cols-[minmax(0,1fr)_30rem]
+      "
+    >
+      <div class="space-y-5">
+        <h1 class="page-title"><%= t('.title') %></h1>
 
-          <%= render 'statistics/statistics_numbers',
-                     merchants_statistics: @merchants_statistics,
-                     coins_statistics: @coins_statistics,
-                     directories_statistics: @directories_statistics %>
-        </div>
-
-        <div class="mx-auto w-full max-w-sm lg:max-w-none">
-          <%= render 'application/page_illustration',
-                     image: 'pages/statistics/illustration.webp' %>
-        </div>
+        <%= render 'statistics/statistics_numbers',
+                   merchants_statistics: @merchants_statistics,
+                   coins_statistics: @coins_statistics,
+                   directories_statistics: @directories_statistics %>
       </div>
+
+      <%= render 'application/page_illustration',
+                 image: 'pages/statistics/illustration.webp' %>
     </div>
   </header>
 
