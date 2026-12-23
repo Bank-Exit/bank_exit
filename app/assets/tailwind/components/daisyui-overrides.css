@@ -51,10 +51,6 @@
     @apply bg-base-100/70;
 }
 
-@utility hero-content {
-    @apply py-12 text-center print:py-0;
-}
-
 @utility collapse {
     @apply border border-base-content/10;
 }

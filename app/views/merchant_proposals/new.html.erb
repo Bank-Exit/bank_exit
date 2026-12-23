@@ -1,17 +1,10 @@
 <article>
-  <header class="hero bg-fixed bg-banner-default">
-    <div class="hero-overlay"></div>
+  <%= render "application/page_header",
+        image: "pages/merchant_proposal/illustration.webp",
+        title: t(".title"),
+        headline: t(".introduction_html") %>
 
-    <div class="hero-content">
-      <div class="max-w-xl space-y-5">
-        <h1 class="text-3xl font-bold"><%= t('.title') %></h1>
-
-        <p class="highlight-link"><%= t('.introduction_html') %></p>
-      </div>
-    </div>
-  </header>
-
-  <div class="article-body max-w-5xl">
+  <div class="article-body max-w-6xl">
     <%= render 'application/breadcrumb' %>
 
     <div class="alert alert-info alert-soft">

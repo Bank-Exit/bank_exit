@@ -5,5 +5,8 @@ class RisksController < PublicController
   # @route GET /it/risks {locale: "it"} (risks_it)
   # @route GET /en/risks {locale: "en"} (risks_en)
   # @route GET /risks
-  def index; end
+  def index
+    add_breadcrumb t('application.header.home'), root_path
+    add_breadcrumb t('.title')
+  end
 end

@@ -1,17 +1,11 @@
 <article>
-  <header class="hero bg-fixed bg-banner-liberty">
-    <div class="hero-overlay"></div>
+  <%= render "application/page_header",
+        image: "pages/risks/illustration.webp",
+        title: t(".title") %>
 
-    <div class="hero-content">
-      <div class="max-w-3xl">
-        <div class="text-center space-y-5">
-          <h1 class="text-3xl font-bold"><%= t(".title") %></h1>
-        </div>
+  <div class="article-body max-w-3xl">
+    <%= render "application/breadcrumb" %>
 
-        <div class="space-y-8 mx-auto py-10">
-          <%= render "risks/risks" %>
-        </div>
-      </div>
-    </div>
-  </header>
+    <div class="space-y-4 text-lg leading-relaxed"><%= t(".body_html") %></div>
+  </div>
 </article>
