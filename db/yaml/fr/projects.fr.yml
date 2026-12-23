@@ -11,7 +11,7 @@
 
 - identifier: grocery
   title: L'Epicerie Libre
-  overview: Acheter des produits en utilisant Monero comme moyen de paiement.
+  overview: Acheter des produits en utilisant Monero ou Bitcoin comme moyen de paiement.
   content_origin: ai_assisted
 
 - identifier: cheque

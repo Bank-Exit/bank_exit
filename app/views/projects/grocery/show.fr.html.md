@@ -1,4 +1,4 @@
-Du miel, du café, du saucisson ou un baume artisanal, réglés en Monero et livrés chez vous : c'est ce que propose [L'Épicerie Libre](https://libre-market.com/m/epicerie), la place de marché en ligne de Sortie de Banque. Des producteurs, des artisans et des particuliers y tiennent leur propre boutique et expédient eux-mêmes leurs commandes. Cet article explique comment y acheter, ce que nous retenons de vous et comment y vendre.
+Du miel, du café, du saucisson ou un baume artisanal, réglés en Monero ou en Bitcoin et livrés chez vous : c'est ce que propose [L'Épicerie Libre](https://libre-market.com/m/epicerie), la place de marché en ligne de Sortie de Banque. Des producteurs, des artisans et des particuliers y tiennent leur propre boutique et expédient eux-mêmes leurs commandes. Cet article explique comment y acheter, ce que nous retenons de vous et comment y vendre.
 
 <p class="text-center"><%= link_to "Ouvrir L'Épicerie Libre", "https://libre-market.com/m/epicerie", class: "btn btn-primary btn-lg" %></p>
 
@@ -14,7 +14,7 @@ L'alimentation occupe une bonne place : miel, charcuterie, café, vin ou champig
 
 Commencez par choisir une boutique et remplissez votre panier. Une commande ne concerne qu'une boutique à la fois : pour acheter chez deux vendeurs, il faut passer deux commandes. Vous n'êtes pas obligé de créer un compte, mais sans lui, vous n'aurez pas d'historique de vos achats.
 
-Au moment de payer, le site affiche une adresse Monero créée pour votre commande. Vous envoyez la somme depuis votre [[Wallet|portefeuille]], et le paiement est confirmé en deux à cinq minutes la plupart du temps. Le vendeur prépare alors le colis, et vous êtes prévenu par e-mail. Le paiement en Bitcoin est également possible.
+Toutes les boutiques acceptent Monero et Bitcoin. Si vous payez en Monero, le site affiche une adresse créée pour votre commande. Vous envoyez la somme depuis votre [[Wallet|portefeuille]], et le paiement est confirmé en deux à cinq minutes la plupart du temps. Le vendeur prépare alors le colis, et vous êtes prévenu par e-mail.
 
 Si vous n'avez encore jamais payé en Monero, le tutoriel <%= article_link_to(Tutorial, "cakewallet-monero") %> vous accompagne jusqu'au premier envoi.
 

@@ -11,7 +11,7 @@
 
 - identifier: grocery
   title: La Tienda Libre
-  overview: Comprar productos utilizando Monero como medio de pago.
+  overview: Comprar productos utilizando Monero o Bitcoin como medio de pago.
   content_origin: ai_assisted
 
 - identifier: cheque

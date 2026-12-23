@@ -11,7 +11,7 @@
 
 - identifier: grocery
   title: Freedom Grocers
-  overview: Purchase products using Monero as a payment method.
+  overview: Purchase products using Monero or Bitcoin as a payment method.
   content_origin: ai_assisted
 
 - identifier: cheque

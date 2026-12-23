@@ -11,7 +11,7 @@
 
 - identifier: grocery
   title: Alimentari Libero
-  overview: Acquista prodotti utilizzando Monero come metodo di pagamento.
+  overview: Acquista prodotti utilizzando Monero o Bitcoin come metodo di pagamento.
   content_origin: ai_assisted
 
 - identifier: cheque

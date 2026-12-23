@@ -1,4 +1,4 @@
-Honey, coffee, cured sausage or a handmade balm, paid for in Monero and delivered to your home: this is what [Freedom Grocers](https://libre-market.com/m/epicerie) offers, Bank-Exit's online marketplace, known in French as L'Épicerie Libre. Producers, craftspeople and private sellers each run their own shop there and ship their own orders. This article explains how to buy, what we remember about you and how to sell.
+Honey, coffee, cured sausage or a handmade balm, paid for in Monero or Bitcoin and delivered to your home: this is what [Freedom Grocers](https://libre-market.com/m/epicerie) offers, Bank-Exit's online marketplace, known in French as L'Épicerie Libre. Producers, craftspeople and private sellers each run their own shop there and ship their own orders. This article explains how to buy, what we remember about you and how to sell.
 
 <p class="text-center"><%= link_to "Open Freedom Grocers", "https://libre-market.com/m/epicerie", class: "btn btn-primary btn-lg" %></p>
 
@@ -14,7 +14,7 @@ Food takes up a good share of the shelves: honey, cured meats, coffee, wine or m
 
 Start by choosing a shop and fill your basket. An order covers one shop at a time: to buy from two sellers, you need to place two orders. You do not have to create an account, but without one you will not have a history of your purchases.
 
-At checkout, the site displays a Monero address created for your order. You send the amount from your [[Wallet|wallet]], and the payment is usually confirmed within two to five minutes. The seller then prepares the parcel, and you are notified by email. You can also pay in Bitcoin.
+Every shop accepts both Monero and Bitcoin. If you pay in Monero, the site displays an address created for your order. You send the amount from your [[Wallet|wallet]], and the payment is usually confirmed within two to five minutes. The seller then prepares the parcel, and you are notified by email.
 
 If you have never paid in Monero, the tutorial <%= article_link_to(Tutorial, "cakewallet-monero") %> takes you all the way to your first transfer.
 

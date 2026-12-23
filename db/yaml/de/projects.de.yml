@@ -11,7 +11,7 @@
 
 - identifier: grocery
   title: Freiheits-Lebensmittel
-  overview: Produkte mit Monero als Zahlungsmittel kaufen.
+  overview: Produkte mit Monero oder Bitcoin als Zahlungsmittel kaufen.
   content_origin: ai_assisted
 
 - identifier: cheque
