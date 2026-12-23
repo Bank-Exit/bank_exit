@@ -450,12 +450,16 @@ en:
     show:
       title: The Collective
       subtitle: Who we are ?
-      description_html: |
-        <p>We are a group of resilient citizens that formed around May 2022. We are freedom-loving and also experts on the subject of free and resilient cryptocurrencies (only 0.1% of 'cryptos').</p>
+      description: |-
+        We are a group of resilient citizens that formed around May 2022. We are freedom-loving and also experts on the subject of free and resilient cryptocurrencies (only 0.1% of 'cryptos').
 
-        <p>We are divided into %{local_groups_link} and informal groups in France, where everyone can meet and help each other on resilience issues, particularly <strong>Monero</strong> (XMR), <strong>Bitcoin</strong> (XBT/BTC), and <strong>June</strong> (G1). To date, half of the members of the collective are over 50.</p>
+      groups_title: Helping each other locally
+      groups_html: |-
+        We are divided into %{local_groups_link} and informal groups in France, where everyone can meet and help each other on resilience issues, particularly <strong>Monero</strong> (XMR), <strong>Bitcoin</strong> (XBT/BTC), and <strong>June</strong> (G1). To date, half of the members of the collective are over 50.
 
-        <p>Our goal is to offer an alternative to the digital euro and protect our money, as well as that of as many French people as possible. The priority is therefore to <strong>protect</strong> our assets from various risks (bankruns, financial crises like in 2008, seizures by authorities, CBDCs, etc.), while <strong>maintaining</strong> our purchasing power.</p>
+      goal_title: Our goal
+      goal_html: |-
+        Our goal is to offer an alternative to the digital euro and protect our money, as well as that of as many French people as possible. The priority is therefore to <strong>protect</strong> our assets from various risks (bankruns, financial crises like in 2008, seizures by authorities, CBDCs, etc.), while <strong>maintaining</strong> our purchasing power.
 
       local_groups_label: "%{count} small local groups"
       workshop_caption: Practical Monero and Bitcoin workshop led by Pierre

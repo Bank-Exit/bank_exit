@@ -1,43 +1,115 @@
-<article id="article">
-  <header class="hero bg-fixed bg-banner-farmer">
-    <div class="hero-overlay"></div>
-
-    <div class="hero-content">
-      <div class="max-w-xl space-y-5">
-        <figure>
+<article>
+  <header class="bg-glow">
+    <div
+      class="
+        mx-auto grid max-w-6xl items-center gap-8 px-5 py-10 lg:grid-cols-2
+        lg:gap-12 lg:py-14 xl:px-0
+      "
+    >
+      <div class="space-y-5">
+        <div class="flex items-center gap-4">
           <%= image_tag logo_by_locale,
-                        class: 'w-40 mx-auto hover:scale-110 transition-transform',
-                        alt: "Logo Bank-Exit" %>
-        </figure>
+                alt: "",
+                width: 96,
+                height: 96,
+                class: "size-20 md:size-24" %>
 
-        <h1 class="text-3xl font-bold"><%= t('.title') %></h1>
+          <div>
+            <h1
+              class="
+                text-3xl leading-tight font-black tracking-tight text-balance
+                md:text-5xl
+              "
+            >
+              <%= t(".title") %>
+            </h1>
 
-        <h2 class="text-xl"><%= t('.subtitle') %></h2>
+            <p class="opacity-80 md:text-lg"><%= t(".subtitle") %></p>
+          </div>
+        </div>
+
+        <p class="leading-relaxed text-pretty md:text-lg">
+          <%= t(".description") %>
+        </p>
+
+        <div class="flex flex-wrap gap-2">
+          <%= link_to local_groups_path, class: "btn btn-primary" do %>
+            <%= lucide_icon "map-pinned",
+                  class: "size-5",
+                  "aria-hidden": true %>
+            <%= t("local_groups.index.title") %>
+          <% end %>
+
+          <%= link_to media_path, class: "btn btn-soft btn-primary" do %>
+            <%= lucide_icon "mic", class: "size-5", "aria-hidden": true %>
+            <%= t("media.index.title") %>
+          <% end %>
+        </div>
       </div>
+
+      <%= image_tag "collective/workshop_with_pierre_2.jpeg",
+            alt: t(".workshop_caption"),
+            width: 1426,
+            height: 1080,
+            class: "aspect-4/3 w-full rounded-box object-cover shadow-xl" %>
     </div>
   </header>
 
-  <div class="article-body max-w-3xl">
-    <%= t('.description_html',
-      local_groups_link: link_to(
-        t('.local_groups_label', count: @local_groups_count), local_groups_path
-      )
-    ) %>
+  <div class="article-body max-w-6xl">
+    <%= render "application/breadcrumb" %>
 
-    <figure>
-      <%= image_tag 'collective/workshop_with_pierre_1.jpeg',
-                    class: 'rounded-lg',
-                    alt: "Workshop Bank-Exit" %>
-    </figure>
+    <div class="space-y-12 pb-10">
+      <section class="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
+        <figure class="max-lg:order-1">
+          <%= image_tag "collective/workshop_with_pierre_1.jpeg",
+                alt: "",
+                width: 2048,
+                height: 1152,
+                loading: :lazy,
+                class: "w-full rounded-box" %>
 
-    <figure>
-      <%= image_tag 'collective/workshop_with_pierre_2.jpeg',
-                    class: 'rounded-lg',
-                    alt: "Workshop Bank-Exit" %>
+          <figcaption
+            class="mt-2 text-center text-sm text-base-content/70 italic"
+          >
+            <%= t(".workshop_caption") %>
+          </figcaption>
+        </figure>
 
-      <figcaption class="text-center mt-2 text-sm italic">
-        <%= t('.workshop_caption') %>
-      </figcaption>
-    </figure>
+        <div class="space-y-3">
+          <h2 class="text-2xl font-bold text-primary">
+            <%= t(".groups_title") %>
+          </h2>
+
+          <p class="highlight-link leading-relaxed">
+            <%= t(".groups_html",
+                  local_groups_link: link_to(
+                    t(".local_groups_label", count: @local_groups_count),
+                    local_groups_path,
+                    class: "font-semibold underline"
+                  )) %>
+          </p>
+        </div>
+      </section>
+
+      <section
+        class="flex gap-5 rounded-box bg-base-200 p-6 max-md:flex-col lg:p-8"
+      >
+        <span
+          class="self-start rounded-full bg-primary/10 p-3 text-primary"
+        >
+          <%= lucide_icon "shield-check",
+                class: "size-8",
+                "aria-hidden": true %>
+        </span>
+
+        <div class="space-y-3">
+          <h2 class="text-2xl font-bold text-primary">
+            <%= t(".goal_title") %>
+          </h2>
+
+          <p class="leading-relaxed"><%= t(".goal_html") %></p>
+        </div>
+      </section>
+    </div>
   </div>
 </article>

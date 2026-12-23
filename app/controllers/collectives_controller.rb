@@ -6,6 +6,9 @@ class CollectivesController < PublicController
   # @route GET /en/collective {locale: "en"} (collective_en)
   # @route GET /collective
   def show
+    add_breadcrumb t('application.header.home'), root_path
+    add_breadcrumb t('.title')
+
     local_groups = LocalGroup.all
     @local_groups_count = local_groups.first.france_count
   end
