@@ -2,28 +2,90 @@
 
 <% guides = first_payment_guides(merchant) %>
 
+<%# Not an `application/section`: these are our guides, not the merchant data. %>
 <% if guides.any? %>
-  <section id="first_payment">
-    <h2 class="mb-2 uppercase font-bold text-primary">
-      <%= t("merchants.show.first_payment.title") %>
-    </h2>
+  <section
+    class="
+      overflow-hidden rounded-box border border-base-content/10 bg-base-100
+      shadow-sm
+    "
+    id="first_payment"
+  >
+    <div
+      class="
+        relative overflow-hidden bg-linear-to-br from-primary/15 to-primary/5
+        p-5
+      "
+    >
+      <%= lucide_icon "graduation-cap",
+            class: "
+              absolute -right-4 -bottom-6 size-28 -rotate-12 text-primary/10
+            ",
+            "aria-hidden": true %>
 
-    <div class="alert alert-vertical items-start text-base gap-2">
-      <p><%= t("merchants.show.first_payment.intro") %></p>
+      <div class="relative space-y-3">
+        <h2 class="flex items-center gap-3 font-bold text-primary uppercase">
+          <span
+            class="
+              flex size-9 shrink-0 items-center justify-center rounded-full
+              bg-primary text-primary-content
+            "
+          >
+            <%= lucide_icon "graduation-cap",
+                  class: "size-5",
+                  "aria-hidden": true %>
+          </span>
 
-      <ul class="list-disc ps-5 space-y-1">
-        <% guides.each do |guide| %>
-          <li>
-            <span class="badge badge-sm badge-soft badge-primary me-1">
-              <%= guide[:model].model_name.human.upcase_first %>
-            </span>
+          <%= t("merchants.show.first_payment.title") %>
+        </h2>
 
-            <%= link_to guide[:article].title,
-                  polymorphic_path(guide[:article]),
-                  class: "link" %>
-          </li>
-        <% end %>
-      </ul>
+        <p class="text-sm text-base-content/80">
+          <%= t("merchants.show.first_payment.intro") %>
+        </p>
+      </div>
+    </div>
+
+    <div class="space-y-4 p-5">
+      <% guides.group_by { it[:model] }.each do |model, model_guides| %>
+        <div>
+          <h3
+            class="
+              <%= class_names(
+              "badge badge-sm badge-soft",
+              article_type_badge_class(model_guides.first[:article])
+              ) %>
+            "
+          >
+            <%= model.model_name.human(count: model_guides.size).upcase_first %>
+          </h3>
+
+          <%# The negative margins offset the padding of the links. %>
+          <ul class="-mx-3 mt-1 -mb-2">
+            <% model_guides.each do |guide| %>
+              <li>
+                <%= link_to polymorphic_path(guide[:article]),
+                      class: "
+                        group flex items-center gap-2 rounded-field px-3 py-2
+                        text-sm transition-colors hover:bg-base-200
+                        focus-visible:bg-base-200
+                      " do %>
+                  <span class="min-w-0 grow truncate">
+                    <%= guide[:article].title %>
+                  </span>
+
+                  <%= lucide_icon "chevron-right",
+                        class: "
+                          size-4 shrink-0 opacity-50 group-hover:opacity-100
+                          motion-safe:transition-transform
+                          group-hover:translate-x-0.5
+                        ",
+                        "aria-hidden": true %>
+                <% end %>
+              </li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
     </div>
   </section>
 <% end %>
