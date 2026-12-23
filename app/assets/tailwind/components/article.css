@@ -1,5 +1,5 @@
 .article-body {
-    @apply mx-auto space-y-5 py-5 px-5 xl:px-0;
+    @apply mx-auto space-y-5 px-5 pt-5 pb-16 xl:px-0;
 }
 
 /*

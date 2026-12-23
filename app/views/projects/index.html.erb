@@ -1,4 +1,4 @@
-<article class="pb-16">
+<article>
   <%= render "application/collage_header",
              image: "projects/collage.jpg",
              icon: "sparkles",
@@ -7,8 +7,8 @@
              headline: t(".headline"),
              width: "max-w-6xl" %>
 
-  <div class="max-w-6xl mx-auto px-4 pt-4 space-y-8">
-    <%= render "application/breadcrumb", size: "text-sm" %>
+  <div class="article-body max-w-6xl space-y-8">
+    <%= render "application/breadcrumb" %>
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       <%= render @projects %>

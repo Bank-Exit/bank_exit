@@ -3,8 +3,8 @@
 <% delivery_zones = @directory.delivery_zones.enabled.load %>
 <% weblinks = @directory.weblinks.enabled.load %>
 
-<article class="max-w-6xl mx-auto px-4 pt-4 pb-16">
-  <%= render "application/breadcrumb", size: "text-sm" %>
+<article class="article-body max-w-6xl">
+  <%= render "application/breadcrumb" %>
 
   <header class="mt-4">
     <div class="relative">
@@ -260,8 +260,8 @@
   </div>
 
   <div class="mt-16"><%= render "faqs/block", faqs: @faqs %></div>
-
-  <script type="application/ld+json">
-    <%= json_escape(schema_dot_org_directory(@directory).to_json).html_safe %>
-  </script>
 </article>
+
+<script type="application/ld+json">
+  <%= json_escape(schema_dot_org_directory(@directory).to_json).html_safe %>
+</script>

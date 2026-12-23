@@ -5,8 +5,8 @@
 <% end %>
 
 <article class="pb-16">
-  <header class="max-w-6xl mx-auto px-4 pt-4 space-y-4">
-    <%= render "application/breadcrumb", size: "text-sm" %>
+  <header class="max-w-6xl mx-auto px-5 xl:px-0 pt-5 space-y-4">
+    <%= render "application/breadcrumb" %>
 
     <% illustration = article.illustration? %>
 
@@ -135,7 +135,12 @@
     </div>
   </header>
 
-  <div class="max-w-6xl mx-auto px-4 pt-8 space-y-10 reading-progress-source">
+  <div
+    class="
+      max-w-6xl mx-auto px-5 xl:px-0 pt-8 space-y-10
+      reading-progress-source
+    "
+  >
     <% outdated_content = content_for(:outdated_content) %>
 
     <% if outdated_content.present? || article.missing_content_for_locale? %>
@@ -164,7 +169,11 @@
   </div>
 
   <% if previous_article || next_article %>
-    <div class="max-w-6xl mx-auto px-4 pt-12 grid md:grid-cols-2 gap-4">
+    <div
+      class="
+        max-w-6xl mx-auto px-5 xl:px-0 pt-12 grid md:grid-cols-2 gap-4
+      "
+    >
       <% if previous_article %>
         <%= link_to polymorphic_path(previous_article),
               class: "group card card-side card-highlight " \

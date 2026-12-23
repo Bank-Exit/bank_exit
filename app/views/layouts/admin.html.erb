@@ -29,7 +29,7 @@
         <main class="@container flex-1 p-4 space-y-4">
           <% if defined?(breadcrumbs) && breadcrumbs.count > 1 %>
             <div class="flex justify-between gap-5">
-              <%= render 'application/breadcrumb', size: "text-sm" %>
+              <%= render 'application/breadcrumb' %>
 
               <% if content_for?(:page_actions) %>
                 <%= content_for :dropdown_menu, flush: true do %>
