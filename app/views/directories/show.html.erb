@@ -226,23 +226,17 @@
         <% end %>
       <% end %>
 
-      <div class="text-right text-xs italic text-base-content/70 space-y-1">
-        <p
-          class="flex items-center justify-end gap-1"
-          title="<%= l(@directory.created_at) %>"
-        >
+      <div class="space-y-1">
+        <%= render "application/date_line", date: @directory.created_at do %>
           <%= lucide_icon "clock", class: "size-3" %>
           <%= t("added_on", date: time_ago_in_words(@directory.created_at)) %>
-        </p>
+        <% end %>
 
         <% if @directory.updated_at.to_date != @directory.created_at.to_date %>
-          <p
-            class="flex items-center justify-end gap-1"
-            title="<%= l(@directory.updated_at) %>"
-          >
+          <%= render "application/date_line", date: @directory.updated_at do %>
             <%= lucide_icon "refresh-cw", class: "size-3" %>
             <%= t("updated_on", date: time_ago_in_words(@directory.updated_at)) %>
-          </p>
+          <% end %>
         <% end %>
       </div>
     </aside>

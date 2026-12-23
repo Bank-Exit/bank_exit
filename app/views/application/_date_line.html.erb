@@ -1,0 +1,10 @@
+<%# locals: (date: nil) %>
+
+<%# Block: an icon and the relative date, the exact one being shown on hover. %>
+<%= tag.p class: "
+            flex items-center justify-end gap-1 text-right text-xs italic
+            text-base-content/70
+          ",
+          title: (l(date) if date) do %>
+  <%= yield %>
+<% end %>

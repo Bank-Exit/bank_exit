@@ -1,25 +1,27 @@
 <%# locals: (merchant:) %>
 
-<div class="text-right text-xs italic text-base-content/70 space-y-1">
-  <p
-    class="flex items-center justify-end gap-1"
-    title="<%= l(merchant.created_at) %>"
-  >
+<%# Full keys: in the block of a partial, the relative ones are those of the
+    partial. %>
+<% scope = "merchants.last_survey_on" %>
+<% outdated_level = merchant.outdated_level %>
+
+<div class="space-y-1">
+  <%= render "application/date_line", date: merchant.created_at do %>
     <%= lucide_icon "clock", class: "size-3" %>
-    <%= t(".referenced_on", date: time_ago_in_words(merchant.created_at)) %>
-  </p>
+    <%= t("referenced_on",
+          scope: scope,
+          date: time_ago_in_words(merchant.created_at)) %>
+  <% end %>
 
-  <p class="flex items-center justify-end gap-1">
-    <% outdated_level = merchant.outdated_level %>
-
+  <%= render "application/date_line", date: merchant.last_survey_on do %>
     <%= outdated_level_icon(outdated_level, size: "size-3.5") %>
 
     <% if outdated_level == :unknown %>
-      <%= t(".last_survey_unknown") %>
+      <%= t("last_survey_unknown", scope: scope) %>
     <% else %>
-      <span title="<%= l(merchant.last_survey_on) %>">
-        <%= t(".last_survey_on", date: time_ago_in_words(merchant.last_survey_on)) %>
-      </span>
+      <%= t("last_survey_on",
+            scope: scope,
+            date: time_ago_in_words(merchant.last_survey_on)) %>
     <% end %>
-  </p>
+  <% end %>
 </div>
