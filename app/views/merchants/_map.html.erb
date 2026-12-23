@@ -1,9 +1,16 @@
-<%# locals: (merchant:, map_width: "w-full md:w-1/2 xl:w-2/3", map_height: "h-125" ) %>
+<%# locals: (merchant:, in_page: false) %>
 
+<%# In a page, the map leaves the scroll to it and does not repeat its content. %>
 <div
   id="map"
-  class="<%= map_width %> <%= map_height %> <%= map_css_height %> z-0 print:w-full print:h-125"
+  class="
+    <%= class_names(
+    'z-0 w-full print:w-full print:h-125',
+    in_page ? 'h-120 rounded-box' : ['h-125 md:w-1/2 xl:w-2/3', map_css_height]
+    ) %>
+  "
   data-controller="map--item"
+  data-map--item-in-page-value="<%= in_page %>"
   data-map--item-merchant-value="<%= merchant.to_osm_map.to_json %>"
   data-map--item-attribution-html-value="<%= html_escape_once(map_attribution_html) %>"
 ></div>

@@ -1,33 +1,27 @@
 <%# locals: (merchant:) %>
 
-<% if merchant.opening_hours.present? || merchant.delivery? %>
-  <div>
-    <h2 class="mb-2 uppercase font-bold text-primary">
-      <%= t('other') %>
-    </h2>
+<% if merchant.opening_hours.present? %>
+  <%= render "application/section",
+        title: Merchant.human_attribute_name(:opening_hours),
+        icon: "clock" do %>
+    <%= render "merchants/opening_hours", merchant: merchant %>
+  <% end %>
+<% end %>
 
-    <div class="alert alert-vertical text-base gap-1">
-      <% if merchant.opening_hours.present? %>
-        <div class="flex items-start gap-2">
-          <%= render 'merchants/opening_hours_icon', merchant: merchant %>
-          <%= render 'merchants/opening_hours', merchant: merchant %>
-        </div>
+<% if merchant.delivery? %>
+  <p class="flex items-start gap-3 rounded-box bg-base-200 p-5">
+    <%= lucide_icon "truck",
+          class: "size-5 shrink-0 text-primary",
+          "aria-hidden": true %>
+
+    <span class="min-w-0 wrap-anywhere">
+      <%= t("merchants.show.home_delivery") %>
+
+      <% if merchant.delivery_zone %>
+        (
+        <%= merchant.delivery_zone %>
+        )
       <% end %>
-
-      <% if merchant.delivery? %>
-        <p title="<%= t('merchants.show.home_delivery') %>">
-          <%= lucide_icon 'truck',
-                          class: 'inline-flex w-4 me-1' %>
-
-          <%= t('merchants.show.home_delivery') %>
-
-          <% if merchant.delivery_zone %>
-            (
-            <%= merchant.delivery_zone %>
-            )
-          <% end %>
-        </p>
-      <% end %>
-    </div>
-  </div>
+    </span>
+  </p>
 <% end %>

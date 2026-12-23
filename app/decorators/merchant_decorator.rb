@@ -63,10 +63,6 @@ class MerchantDecorator < ProfessionalDecorator
       .display(show_flag:, show_label:)
   end
 
-  def contact?
-    phone? || email? || website? || social_networks?
-  end
-
   def social_networks?
     social_links.any?
   end

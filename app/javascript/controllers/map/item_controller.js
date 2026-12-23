@@ -4,6 +4,7 @@ export default class MapItemController extends MapBaseController {
   static values = {
     merchant: { type: Object },
     marker: { type: String },
+    inPage: { type: Boolean, default: false },
   };
 
   connect() {
@@ -13,7 +14,15 @@ export default class MapItemController extends MapBaseController {
     this.marker = this.buildMerchantMarker(this.merchantValue);
     this.marker.addTo(this.map);
 
-    this.marker.fire("click");
+    if (!this.inPageValue) this.marker.fire("click");
     this.map.fitBounds([this.marker.getLatLng()], { maxZoom: 15 });
+  }
+
+  completePopup(content) {
+    this.removePopupDetails(content);
+  }
+
+  gestureHandlingEnabled() {
+    return this.inPageValue || super.gestureHandlingEnabled();
   }
 }
