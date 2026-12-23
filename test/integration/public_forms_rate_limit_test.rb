@@ -3,7 +3,7 @@ require 'test_helper'
 # See `SpamTrap.rate_limit_submissions`.
 class PublicFormsRateLimitTest < ActionDispatch::IntegrationTest
   {
-    '/en/directories' => { directory: { category: :food } },
+    '/en/directory' => { directory: { category: :food } },
     '/en/merchant_proposals' => { merchant_proposal: { name: 'Foo' } }
   }.each do |path, params|
     test "should accept the submissions of #{path} until the limit" do

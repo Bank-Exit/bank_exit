@@ -92,7 +92,7 @@ Rails.application.routes.draw do
       end
     end
 
-    resources :directories, only: %i[index new create show], concerns: :commentable
+    resources :directories, path: 'directory', only: %i[index new create show], concerns: :commentable
     resources :coin_wallets, only: :show
     resources :delivery_zones, only: [] do
       collection do

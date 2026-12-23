@@ -30,8 +30,8 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
     '/map?country=IT',
     '/map/6/123.45/-678.90',
     '/map/embed',
-    '/directories',
-    '/directories/new',
+    '/directory',
+    '/directory/new',
     '/contacts/Session',
     '/merchant_proposals/new',
     '/session/new'
@@ -151,7 +151,7 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
       FactoryBot.create(:delivery_zone, :department_75, deliverable: directory)
       FactoryBot.create(:weblink, weblinkable: directory)
 
-      get "/#{locale}/directories/#{directory.id}"
+      get "/#{locale}/directory/#{directory.id}"
 
       assert_response :ok
     end
@@ -172,7 +172,7 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
 
     {
       merchant: ->(merchant) { "/merchants/#{merchant.identifier}" },
-      directory: ->(directory) { "/directories/#{directory.id}" }
+      directory: ->(directory) { "/directory/#{directory.id}" }
     }.each do |factory, commentable_path|
       test "should display the comments of a #{factory} in #{locale}" do
         commentable = FactoryBot.create(factory)

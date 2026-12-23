@@ -13,12 +13,12 @@ module Comments
     # @route GET /it/merchants/:merchant_id/comments/:comment_id/report/new {locale: "it"} (new_merchant_comment_report_it)
     # @route GET /en/merchants/:merchant_id/comments/:comment_id/report/new {locale: "en"} (new_merchant_comment_report_en)
     # @route GET /merchants/:merchant_id/comments/:comment_id/report/new
-    # @route GET /fr/directories/:directory_id/comments/:comment_id/report/new {locale: "fr"} (new_directory_comment_report_fr)
-    # @route GET /es/directories/:directory_id/comments/:comment_id/report/new {locale: "es"} (new_directory_comment_report_es)
-    # @route GET /de/directories/:directory_id/comments/:comment_id/report/new {locale: "de"} (new_directory_comment_report_de)
-    # @route GET /it/directories/:directory_id/comments/:comment_id/report/new {locale: "it"} (new_directory_comment_report_it)
-    # @route GET /en/directories/:directory_id/comments/:comment_id/report/new {locale: "en"} (new_directory_comment_report_en)
-    # @route GET /directories/:directory_id/comments/:comment_id/report/new
+    # @route GET /fr/directory/:directory_id/comments/:comment_id/report/new {locale: "fr"} (new_directory_comment_report_fr)
+    # @route GET /es/directory/:directory_id/comments/:comment_id/report/new {locale: "es"} (new_directory_comment_report_es)
+    # @route GET /de/directory/:directory_id/comments/:comment_id/report/new {locale: "de"} (new_directory_comment_report_de)
+    # @route GET /it/directory/:directory_id/comments/:comment_id/report/new {locale: "it"} (new_directory_comment_report_it)
+    # @route GET /en/directory/:directory_id/comments/:comment_id/report/new {locale: "en"} (new_directory_comment_report_en)
+    # @route GET /directory/:directory_id/comments/:comment_id/report/new
     def new
       authorize! @comment, to: :report?
 
@@ -31,12 +31,12 @@ module Comments
     # @route POST /it/merchants/:merchant_id/comments/:comment_id/report {locale: "it"} (merchant_comment_report_it)
     # @route POST /en/merchants/:merchant_id/comments/:comment_id/report {locale: "en"} (merchant_comment_report_en)
     # @route POST /merchants/:merchant_id/comments/:comment_id/report
-    # @route POST /fr/directories/:directory_id/comments/:comment_id/report {locale: "fr"} (directory_comment_report_fr)
-    # @route POST /es/directories/:directory_id/comments/:comment_id/report {locale: "es"} (directory_comment_report_es)
-    # @route POST /de/directories/:directory_id/comments/:comment_id/report {locale: "de"} (directory_comment_report_de)
-    # @route POST /it/directories/:directory_id/comments/:comment_id/report {locale: "it"} (directory_comment_report_it)
-    # @route POST /en/directories/:directory_id/comments/:comment_id/report {locale: "en"} (directory_comment_report_en)
-    # @route POST /directories/:directory_id/comments/:comment_id/report
+    # @route POST /fr/directory/:directory_id/comments/:comment_id/report {locale: "fr"} (directory_comment_report_fr)
+    # @route POST /es/directory/:directory_id/comments/:comment_id/report {locale: "es"} (directory_comment_report_es)
+    # @route POST /de/directory/:directory_id/comments/:comment_id/report {locale: "de"} (directory_comment_report_de)
+    # @route POST /it/directory/:directory_id/comments/:comment_id/report {locale: "it"} (directory_comment_report_it)
+    # @route POST /en/directory/:directory_id/comments/:comment_id/report {locale: "en"} (directory_comment_report_en)
+    # @route POST /directory/:directory_id/comments/:comment_id/report
     def create
       authorize! @comment, to: :report?
 

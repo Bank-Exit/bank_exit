@@ -33,7 +33,7 @@ get '/comptabilite', to: redirect('/fr/tutorials/accounting')
 get '/tutoriels/accounting', to: redirect('/fr/tutorials/accounting')
 get '/le-collectif', to: redirect('/fr/collective')
 get '/glossaire', to: redirect('/fr/glossaries')
-get '/annuaire', to: redirect('/fr/directories')
+get '/annuaire', to: redirect('/fr/directory')
 get '/risques', to: redirect('/fr/risks')
 get '/foire-aux-questions', to: redirect('/fr/faq')
 get '/tutoriels', to: redirect('/fr/tutorials')
@@ -53,7 +53,7 @@ get '/es/contabilidad', to: redirect('/es/tutorials/accounting')
 get '/es/tutoriales/accounting', to: redirect('/es/tutorials/accounting')
 get '/es/el-colectivo', to: redirect('/es/collective')
 get '/es/glosario', to: redirect('/es/glossaries')
-get '/es/anuario', to: redirect('/es/directories')
+get '/es/anuario', to: redirect('/es/directory')
 get '/es/riesgos', to: redirect('/es/risks')
 get '/es/preguntas-mas-frecuentes', to: redirect('/es/faq')
 
@@ -62,3 +62,14 @@ get '/:locale/projects/accounting', to: redirect('/%{locale}/tutorials/accountin
 get '/:locale/blogs/flyer', to: redirect('/%{locale}/projects/flyer')
 get '/:locale/projects/local_groups', to: redirect('/%{locale}/local_groups')
 get '/:locale/projects/sticker', to: redirect('/%{locale}/projects/cryptobox')
+
+# Plural URLs of the directory. The `path:` option keeps the query string, and
+# `as: nil` leaves the `directories_path` helper to the current route.
+get '/directories', to: redirect(path: '/directory'), as: nil
+get '/directories/*rest', to: redirect(path: '/directory/%{rest}'), format: false
+
+# The locale is constrained to not catch `/admin/directories`
+constraints locale: /[a-zA-Z]{2}/ do
+  get '/:locale/directories', to: redirect(path: '/%{locale}/directory')
+  get '/:locale/directories/*rest', to: redirect(path: '/%{locale}/directory/%{rest}'), format: false
+end

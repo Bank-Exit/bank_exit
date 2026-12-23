@@ -11,7 +11,7 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
     FactoryBot.create(:delivery_zone, :department_75, deliverable: @directory)
   end
 
-  ['/directories', '/directories/new'].each do |path|
+  ['/directory', '/directory/new'].each do |path|
     test "should redirect #{path} to its English version" do
       get path
 
@@ -20,13 +20,13 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
   end
 
   test 'should redirect a directory without locale to its English page' do
-    get "/directories/#{@directory.id}"
+    get "/directory/#{@directory.id}"
 
-    assert_redirected_to "/en/directories/#{@directory.id}"
+    assert_redirected_to "/en/directory/#{@directory.id}"
   end
 
   test 'should describe the filters button by its tooltip' do
-    get '/en/directories'
+    get '/en/directory'
 
     button = css_select('.tooltip button[aria-describedby]').first
 
@@ -40,7 +40,7 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
     FactoryBot.build(:contact_way, :substack, contactable: @directory,
                                               value: 'javascript:alert(1)').save!(validate: false)
 
-    get "/en/directories/#{@directory.id}"
+    get "/en/directory/#{@directory.id}"
 
     assert_select 'a[href="https://njump.to/osm"]'
     assert_select 'a[href^="javascript"]', count: 0
@@ -53,7 +53,7 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
     FactoryBot.create(:delivery_zone, mode: :continent, value: 'AS', deliverable: @directory)
     FactoryBot.create(:delivery_zone, :world, deliverable: @directory)
 
-    get "/en/directories/#{@directory.id}"
+    get "/en/directory/#{@directory.id}"
 
     text = response.parsed_body.text.squish
 
@@ -64,7 +64,7 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
   end
 
   test 'should show the delivery zones of a directory on a map' do
-    get "/en/directories/#{@directory.id}"
+    get "/en/directory/#{@directory.id}"
 
     assert_select '[data-controller="map--delivery-zones"]', count: 1
   end
@@ -72,7 +72,7 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
   test 'should not show the map of a directory delivering worldwide' do
     FactoryBot.create(:delivery_zone, :world, deliverable: @directory)
 
-    get "/en/directories/#{@directory.id}"
+    get "/en/directory/#{@directory.id}"
 
     assert_select '[data-controller="map--delivery-zones"]', count: 0
   end
@@ -85,7 +85,7 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
     FactoryBot.create(:weblink, weblinkable: @directory, url: 'https://example.com/a', title: 'Our shop')
     FactoryBot.create(:weblink, weblinkable: @directory, url: 'https://example.com/b')
 
-    get "/en/directories/#{@directory.id}"
+    get "/en/directory/#{@directory.id}"
 
     assert_includes response.parsed_body.text, 'Madrid'
     assert_select 'a[href="mailto:shop@example.com"]'
@@ -95,9 +95,9 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
   end
 
   test 'should share the link of a directory, or by email without share sheet' do
-    url = "http://www.example.com/en/directories/#{@directory.to_param}"
+    url = "http://www.example.com/en/directory/#{@directory.to_param}"
 
-    get "/en/directories/#{@directory.id}"
+    get "/en/directory/#{@directory.id}"
 
     link = css_select('a[data-controller~="share"]').sole
 
@@ -110,7 +110,7 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
   test 'should display when a directory was updated' do
     @directory.update!(created_at: 1.year.ago, updated_at: 1.day.ago)
 
-    get "/en/directories/#{@directory.id}"
+    get "/en/directory/#{@directory.id}"
 
     assert_includes response.parsed_body.text.squish, I18n.t('updated_on', date: '1 day')
   end
@@ -122,7 +122,7 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
     test "should offer the actions allowed #{role ? "to a #{role}" : 'without login'} on a directory" do
       sign_in_with_role(role) if role
 
-      get "/en/directories/#{@directory.id}"
+      get "/en/directory/#{@directory.id}"
 
       {
         'edit' => "/en/admin/directories/#{@directory.to_param}/edit",
@@ -135,7 +135,7 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
 
   %w[grid table].each do |display|
     test "should display the directories as a #{display} and remember it" do
-      get '/en/directories', params: { display: display }
+      get '/en/directory', params: { display: display }
 
       assert_response :ok
       assert_equal display, session[:directories_display]
@@ -143,7 +143,7 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
   end
 
   test 'should update the filtered directories and their count as a Turbo Stream' do
-    get '/en/directories', params: { query: @directory.name }, as: :turbo_stream
+    get '/en/directory', params: { query: @directory.name }, as: :turbo_stream
 
     assert_select 'turbo-stream[action="update"][target="directories"]'
     assert_select 'turbo-stream[action="update"][target="directories"] #directories_count'
@@ -155,7 +155,7 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
     '0.0,-30.0' => ['.alert-error', 'No place found for your position.']
   }.each do |position, (selector, location)|
     test "should display the location of #{position} around which the directories are filtered" do
-      get '/en/directories', params: { around_me: '1' }, headers: { 'X-My-Position' => position }, as: :turbo_stream
+      get '/en/directory', params: { around_me: '1' }, headers: { 'X-My-Position' => position }, as: :turbo_stream
 
       assert_select %(turbo-stream[action="update"][target="geocoder_details"] #{selector}) do |alerts|
         assert_includes alerts.text, location
@@ -167,8 +167,8 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
   { 30 => :ok, 31 => :too_many_requests }.each do |count, status|
     test "should answer #{status} to the request #{count} around a position within a minute" do
       stub_method(Rails.cache, :increment, ->(*) { count }) do
-        get '/en/directories', params: { around_me: '1' }, headers: { 'X-My-Position' => '48.857,2.352' },
-                               as: :turbo_stream
+        get '/en/directory', params: { around_me: '1' }, headers: { 'X-My-Position' => '48.857,2.352' },
+                             as: :turbo_stream
       end
 
       assert_response status
@@ -176,19 +176,19 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
   end
 
   test 'should not rate limit the directories without position' do
-    stub_method(Rails.cache, :increment, ->(*) { 31 }) { get '/en/directories' }
+    stub_method(Rails.cache, :increment, ->(*) { 31 }) { get '/en/directory' }
 
     assert_response :ok
   end
 
   test 'should not display the location around me without position' do
-    get '/en/directories', params: { around_me: '1' }, as: :turbo_stream
+    get '/en/directory', params: { around_me: '1' }, as: :turbo_stream
 
     assert_select 'turbo-stream[target="geocoder_details"]', count: 0
   end
 
   test 'should not read the position from the URL' do
-    get '/en/directories', params: { around_me: '1', latitude: '48.857', longitude: '2.352' }, as: :turbo_stream
+    get '/en/directory', params: { around_me: '1', latitude: '48.857', longitude: '2.352' }, as: :turbo_stream
 
     assert_select 'turbo-stream[target="geocoder_details"]', count: 0
   end
@@ -203,7 +203,7 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
   test 'should not let Turbo cache the directories changed by the filters and the pagination' do
     FactoryBot.create_list(:directory, Pagy::OPTIONS[:limit])
 
-    get '/en/directories'
+    get '/en/directory'
 
     assert_select 'nav.pagy'
     assert_select 'meta[name="turbo-cache-control"]', count: 1
@@ -213,15 +213,15 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
   test 'should put the spotlight directories forward with their logo' do
     spotlight = FactoryBot.create(:directory, :with_logo, spotlight: true, name_en: 'Bright shop')
 
-    get '/en/directories'
+    get '/en/directory'
 
-    assert_select %(header a[href="/en/directories/#{spotlight.to_param}"] img[alt="Logo for Bright shop"])
+    assert_select %(header a[href="/en/directory/#{spotlight.to_param}"] img[alt="Logo for Bright shop"])
   end
 
   test 'should link to the back-office directories when allowed' do
     sign_in_with_role(:publisher)
 
-    get '/en/directories'
+    get '/en/directory'
 
     assert_select 'a[href="/en/admin/directories"]'
   end
@@ -237,7 +237,7 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
         FactoryBot.create(:contact_way, role, contactable: directory)
       end
 
-      get '/en/directories', params: { display: display, query: 'Reachable shop' }
+      get '/en/directory', params: { display: display, query: 'Reachable shop' }
 
       # Odysee, the last contact way, is always beyond the shown ones.
       assert_select '.tooltip-content svg title', text: I18n.t('activerecord.attributes.contact_way.roles.odysee')
@@ -247,11 +247,11 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
   test 'should show the grid card banner and the table row without delivery zone' do
     FactoryBot.create(:directory, :with_banner, name_en: 'Remote shop')
 
-    get '/en/directories', params: { display: 'grid', query: 'Remote shop' }
+    get '/en/directory', params: { display: 'grid', query: 'Remote shop' }
 
     assert_select %(img[alt="Directory's banner"])
 
-    get '/en/directories', params: { display: 'table', query: 'Remote shop' }
+    get '/en/directory', params: { display: 'table', query: 'Remote shop' }
 
     assert_select %([role="img"][aria-label="#{I18n.t('disabled')}"])
   end
@@ -261,7 +261,7 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
     FactoryBot.create(:contact_way, :facebook, contactable: directory)
     FactoryBot.create(:contact_way, :odysee, contactable: directory, value: 'hidden-channel', enabled: false)
 
-    get '/en/directories', params: { display: 'table', query: 'Reachable shop' }
+    get '/en/directory', params: { display: 'table', query: 'Reachable shop' }
 
     assert_select 'td svg title', text: I18n.t('activerecord.attributes.contact_way.roles.facebook')
     assert_select 'td svg title', text: I18n.t('activerecord.attributes.contact_way.roles.odysee'), count: 0
@@ -275,7 +275,7 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
                                         deliverable: directory)
     end
 
-    get '/en/directories', params: { display: 'table', query: 'Traveling shop' }
+    get '/en/directory', params: { display: 'table', query: 'Traveling shop' }
 
     assert_select 'tbody tr td:nth-of-type(2)' do |cells|
       assert_includes cells.text, 'France'
@@ -287,15 +287,15 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
   end
 
   test 'should display the directories as a grid by default' do
-    get '/en/directories', params: { display: 'unknown' }
+    get '/en/directory', params: { display: 'unknown' }
 
     assert_response :ok
     assert_equal 'grid', session[:directories_display]
   end
 
   test 'should keep the remembered display mode when the given one is unknown' do
-    get '/en/directories', params: { display: 'table' }
-    get '/en/directories', params: { display: 'unknown' }
+    get '/en/directory', params: { display: 'table' }
+    get '/en/directory', params: { display: 'unknown' }
 
     assert_equal 'table', session[:directories_display]
   end
@@ -355,6 +355,6 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
   private
 
   def post_directory(directory)
-    post '/en/directories', params: { directory: directory }
+    post '/en/directory', params: { directory: directory }
   end
 end

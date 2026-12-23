@@ -36,7 +36,7 @@ class LegacyRedirectionsTest < ActionDispatch::IntegrationTest
     '/tutoriels/accounting' => '/fr/tutorials/accounting',
     '/le-collectif' => '/fr/collective',
     '/glossaire' => '/fr/glossaries',
-    '/annuaire' => '/fr/directories',
+    '/annuaire' => '/fr/directory',
     '/risques' => '/fr/risks',
     '/foire-aux-questions' => '/fr/faq',
     '/tutoriels' => '/fr/tutorials',
@@ -55,7 +55,7 @@ class LegacyRedirectionsTest < ActionDispatch::IntegrationTest
     '/es/tutoriales/accounting' => '/es/tutorials/accounting',
     '/es/el-colectivo' => '/es/collective',
     '/es/glosario' => '/es/glossaries',
-    '/es/anuario' => '/es/directories',
+    '/es/anuario' => '/es/directory',
     '/es/riesgos' => '/es/risks',
     '/es/preguntas-mas-frecuentes' => '/es/faq',
 
@@ -64,7 +64,16 @@ class LegacyRedirectionsTest < ActionDispatch::IntegrationTest
     '/fr/blogs/flyer' => '/fr/projects/flyer',
     '/fr/projects/local_groups' => '/fr/local_groups',
     '/fr/projects/sticker' => '/fr/projects/cryptobox',
-    '/en/projects/sticker' => '/en/projects/cryptobox'
+    '/en/projects/sticker' => '/en/projects/cryptobox',
+
+    # Plural URLs of the directory
+    '/directories' => '/directory',
+    '/directories/1234-foobar' => '/directory/1234-foobar',
+    '/fr/directories' => '/fr/directory',
+    '/fr/directories?category=food&page=2' => '/fr/directory?category=food&page=2',
+    '/fr/directories/new' => '/fr/directory/new',
+    '/fr/directories/1234-foobar' => '/fr/directory/1234-foobar',
+    '/fr/directories/1234-foobar/comments/new' => '/fr/directory/1234-foobar/comments/new'
   }.freeze
 
   REDIRECTIONS.each do |path, destination|

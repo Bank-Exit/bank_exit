@@ -3,7 +3,7 @@ require 'test_helper'
 class SEOMetaTagsTest < ActionDispatch::IntegrationTest
   {
     '' => 'welcome.index.title',
-    '/directories' => 'directories.index.title',
+    '/directory' => 'directories.index.title',
     '/glossaries' => 'glossaries.show.title',
     '/search' => 'searches.show.title'
   }.each do |path, key|
@@ -25,7 +25,7 @@ class SEOMetaTagsTest < ActionDispatch::IntegrationTest
 
   {
     '' => 'welcome.index',
-    '/directories' => 'directories.index',
+    '/directory' => 'directories.index',
     '/glossaries' => 'glossaries.show'
   }.each do |path, scope|
     test "should have its own description on /:locale#{path}" do
@@ -160,7 +160,7 @@ class SEOMetaTagsTest < ActionDispatch::IntegrationTest
   end
 
   test 'should index the other pages' do
-    ['/en', '/en/map', '/en/directories'].each do |path|
+    ['/en', '/en/map', '/en/directory'].each do |path|
       get path
 
       assert_response :ok
@@ -172,7 +172,7 @@ class SEOMetaTagsTest < ActionDispatch::IntegrationTest
     {
       '/fr' => :root_en_url,
       '/fr/map/8/10/10' => :maps_en_url,
-      '/fr/directories' => :directories_en_url
+      '/fr/directory' => :directories_en_url
     }.each do |french_path, english_route|
       get french_path
 
@@ -213,14 +213,14 @@ class SEOMetaTagsTest < ActionDispatch::IntegrationTest
   test 'should keep the page, without the filters, in the canonical URL of the directories' do
     FactoryBot.create_list(:directory, Pagy::OPTIONS[:limit] + 1)
 
-    get '/en/directories', params: { page: 2, category: 'food' }
+    get '/en/directory', params: { page: 2, category: 'food' }
 
     assert_equal directories_en_url(page: 2), css_select('link[rel="canonical"]').sole['href']
     assert_equal directories_fr_url(page: 2), css_select('link[rel="alternate"][hreflang="fr"]').sole['href']
   end
 
   test 'should leave the page out of the canonical URL of the first page' do
-    get '/en/directories', params: { page: 1 }
+    get '/en/directory', params: { page: 1 }
 
     assert_equal directories_en_url, css_select('link[rel="canonical"]').sole['href']
   end

@@ -378,7 +378,7 @@ components:
             directory_url:
               type: string
               format: uri
-              example: http://example.com/en/directories/123-the-lighthouse-journal
+              example: http://example.com/en/directory/123-the-lighthouse-journal
             last_survey_on:
               type: string
               format: date-time

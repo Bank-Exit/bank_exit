@@ -51,7 +51,7 @@ module Comments
 
     {
       merchant: ->(merchant) { "/merchants/#{merchant.identifier}" },
-      directory: ->(directory) { "/directories/#{directory.id}" }
+      directory: ->(directory) { "/directory/#{directory.id}" }
     }.each do |factory, commentable_path|
       test "should display the report form of a comment of a #{factory}" do
         comment = FactoryBot.create(:comment, commentable: FactoryBot.create(factory))

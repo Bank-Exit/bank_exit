@@ -7,7 +7,7 @@ class CommentsTest < ActionDispatch::IntegrationTest
     test "should link the comments of a #{factory} to #{count} report form" do
       commentable = FactoryBot.create(factory)
 
-      get "/en/#{factory.to_s.pluralize}/#{commentable.to_param}/comments"
+      get public_send("#{factory}_comments_en_path", commentable)
 
       assert_select '#empty_comments'
       assert_select 'a[href$="/report/new"]', count: count
@@ -16,7 +16,7 @@ class CommentsTest < ActionDispatch::IntegrationTest
 
   {
     merchant: ->(merchant) { "/merchants/#{merchant.identifier}" },
-    directory: ->(directory) { "/directories/#{directory.id}" }
+    directory: ->(directory) { "/directory/#{directory.id}" }
   }.each do |factory, commentable_path|
     test "should redirect the comments of a #{factory} without locale" do
       get "#{commentable_path.call(FactoryBot.create(factory))}/comments"
@@ -44,7 +44,7 @@ class CommentsTest < ActionDispatch::IntegrationTest
 
       get "/en#{commentable_path.call(commentable)}/comments/new"
 
-      assert_redirected_to "/en/#{factory.to_s.pluralize}/#{commentable.to_param}"
+      assert_redirected_to public_send("#{factory}_en_path", commentable)
     end
 
     test "should comment a #{factory}" do

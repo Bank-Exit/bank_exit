@@ -18,12 +18,12 @@ class DirectoriesController < PublicController
   add_breadcrumb proc { I18n.t('application.header.home') }, :root_path
   add_breadcrumb proc { Directory.model_name.human.capitalize }, :directories_referer_path
 
-  # @route GET /fr/directories {locale: "fr"} (directories_fr)
-  # @route GET /es/directories {locale: "es"} (directories_es)
-  # @route GET /de/directories {locale: "de"} (directories_de)
-  # @route GET /it/directories {locale: "it"} (directories_it)
-  # @route GET /en/directories {locale: "en"} (directories_en)
-  # @route GET /directories
+  # @route GET /fr/directory {locale: "fr"} (directories_fr)
+  # @route GET /es/directory {locale: "es"} (directories_es)
+  # @route GET /de/directory {locale: "de"} (directories_de)
+  # @route GET /it/directory {locale: "it"} (directories_it)
+  # @route GET /en/directory {locale: "en"} (directories_en)
+  # @route GET /directory
   def index
     session[:directories_referer_url] = url_without_blank_params(request.url)
     remember_page_display(:directories_display, params[:display])
@@ -52,12 +52,12 @@ class DirectoriesController < PublicController
     end
   end
 
-  # @route GET /fr/directories/:id {locale: "fr"} (directory_fr)
-  # @route GET /es/directories/:id {locale: "es"} (directory_es)
-  # @route GET /de/directories/:id {locale: "de"} (directory_de)
-  # @route GET /it/directories/:id {locale: "it"} (directory_it)
-  # @route GET /en/directories/:id {locale: "en"} (directory_en)
-  # @route GET /directories/:id
+  # @route GET /fr/directory/:id {locale: "fr"} (directory_fr)
+  # @route GET /es/directory/:id {locale: "es"} (directory_es)
+  # @route GET /de/directory/:id {locale: "de"} (directory_de)
+  # @route GET /it/directory/:id {locale: "it"} (directory_it)
+  # @route GET /en/directory/:id {locale: "en"} (directory_en)
+  # @route GET /directory/:id
   def show
     add_breadcrumb @directory.name
 
@@ -69,12 +69,12 @@ class DirectoriesController < PublicController
     set_meta_tags helpers.share_image_tags(rails_blob_url(@directory.banner))
   end
 
-  # @route GET /fr/directories/new {locale: "fr"} (new_directory_fr)
-  # @route GET /es/directories/new {locale: "es"} (new_directory_es)
-  # @route GET /de/directories/new {locale: "de"} (new_directory_de)
-  # @route GET /it/directories/new {locale: "it"} (new_directory_it)
-  # @route GET /en/directories/new {locale: "en"} (new_directory_en)
-  # @route GET /directories/new
+  # @route GET /fr/directory/new {locale: "fr"} (new_directory_fr)
+  # @route GET /es/directory/new {locale: "es"} (new_directory_es)
+  # @route GET /de/directory/new {locale: "de"} (new_directory_de)
+  # @route GET /it/directory/new {locale: "it"} (new_directory_it)
+  # @route GET /en/directory/new {locale: "en"} (new_directory_en)
+  # @route GET /directory/new
   def new
     add_breadcrumb t('.title')
 
@@ -82,12 +82,12 @@ class DirectoriesController < PublicController
     @directory.build_address
   end
 
-  # @route POST /fr/directories {locale: "fr"} (directories_fr)
-  # @route POST /es/directories {locale: "es"} (directories_es)
-  # @route POST /de/directories {locale: "de"} (directories_de)
-  # @route POST /it/directories {locale: "it"} (directories_it)
-  # @route POST /en/directories {locale: "en"} (directories_en)
-  # @route POST /directories
+  # @route POST /fr/directory {locale: "fr"} (directories_fr)
+  # @route POST /es/directory {locale: "es"} (directories_es)
+  # @route POST /de/directory {locale: "de"} (directories_de)
+  # @route POST /it/directory {locale: "it"} (directories_it)
+  # @route POST /en/directory {locale: "en"} (directories_en)
+  # @route POST /directory
   def create
     @directory = Directory.new(directory_params) do |directory|
       directory.requested_by_user = true

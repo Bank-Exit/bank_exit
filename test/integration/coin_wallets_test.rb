@@ -20,6 +20,6 @@ class CoinWalletsTest < ActionDispatch::IntegrationTest
 
     get "/en/coin_wallets/#{coin_wallet.id}"
 
-    assert_redirected_to "/en/directories/#{coin_wallet.walletable.to_param}"
+    assert_redirected_to "/en/directory/#{coin_wallet.walletable.to_param}"
   end
 end

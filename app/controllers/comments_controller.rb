@@ -11,12 +11,12 @@ class CommentsController < PublicController
   # @route GET /it/merchants/:merchant_id/comments {locale: "it"} (merchant_comments_it)
   # @route GET /en/merchants/:merchant_id/comments {locale: "en"} (merchant_comments_en)
   # @route GET /merchants/:merchant_id/comments
-  # @route GET /fr/directories/:directory_id/comments {locale: "fr"} (directory_comments_fr)
-  # @route GET /es/directories/:directory_id/comments {locale: "es"} (directory_comments_es)
-  # @route GET /de/directories/:directory_id/comments {locale: "de"} (directory_comments_de)
-  # @route GET /it/directories/:directory_id/comments {locale: "it"} (directory_comments_it)
-  # @route GET /en/directories/:directory_id/comments {locale: "en"} (directory_comments_en)
-  # @route GET /directories/:directory_id/comments
+  # @route GET /fr/directory/:directory_id/comments {locale: "fr"} (directory_comments_fr)
+  # @route GET /es/directory/:directory_id/comments {locale: "es"} (directory_comments_es)
+  # @route GET /de/directory/:directory_id/comments {locale: "de"} (directory_comments_de)
+  # @route GET /it/directory/:directory_id/comments {locale: "it"} (directory_comments_it)
+  # @route GET /en/directory/:directory_id/comments {locale: "en"} (directory_comments_en)
+  # @route GET /directory/:directory_id/comments
   def index
     authorize! Comment
 
@@ -29,12 +29,12 @@ class CommentsController < PublicController
   # @route GET /it/merchants/:merchant_id/comments/new {locale: "it"} (new_merchant_comment_it)
   # @route GET /en/merchants/:merchant_id/comments/new {locale: "en"} (new_merchant_comment_en)
   # @route GET /merchants/:merchant_id/comments/new
-  # @route GET /fr/directories/:directory_id/comments/new {locale: "fr"} (new_directory_comment_fr)
-  # @route GET /es/directories/:directory_id/comments/new {locale: "es"} (new_directory_comment_es)
-  # @route GET /de/directories/:directory_id/comments/new {locale: "de"} (new_directory_comment_de)
-  # @route GET /it/directories/:directory_id/comments/new {locale: "it"} (new_directory_comment_it)
-  # @route GET /en/directories/:directory_id/comments/new {locale: "en"} (new_directory_comment_en)
-  # @route GET /directories/:directory_id/comments/new
+  # @route GET /fr/directory/:directory_id/comments/new {locale: "fr"} (new_directory_comment_fr)
+  # @route GET /es/directory/:directory_id/comments/new {locale: "es"} (new_directory_comment_es)
+  # @route GET /de/directory/:directory_id/comments/new {locale: "de"} (new_directory_comment_de)
+  # @route GET /it/directory/:directory_id/comments/new {locale: "it"} (new_directory_comment_it)
+  # @route GET /en/directory/:directory_id/comments/new {locale: "en"} (new_directory_comment_en)
+  # @route GET /directory/:directory_id/comments/new
   def new
     authorize! Comment
 
@@ -47,12 +47,12 @@ class CommentsController < PublicController
   # @route POST /it/merchants/:merchant_id/comments {locale: "it"} (merchant_comments_it)
   # @route POST /en/merchants/:merchant_id/comments {locale: "en"} (merchant_comments_en)
   # @route POST /merchants/:merchant_id/comments
-  # @route POST /fr/directories/:directory_id/comments {locale: "fr"} (directory_comments_fr)
-  # @route POST /es/directories/:directory_id/comments {locale: "es"} (directory_comments_es)
-  # @route POST /de/directories/:directory_id/comments {locale: "de"} (directory_comments_de)
-  # @route POST /it/directories/:directory_id/comments {locale: "it"} (directory_comments_it)
-  # @route POST /en/directories/:directory_id/comments {locale: "en"} (directory_comments_en)
-  # @route POST /directories/:directory_id/comments
+  # @route POST /fr/directory/:directory_id/comments {locale: "fr"} (directory_comments_fr)
+  # @route POST /es/directory/:directory_id/comments {locale: "es"} (directory_comments_es)
+  # @route POST /de/directory/:directory_id/comments {locale: "de"} (directory_comments_de)
+  # @route POST /it/directory/:directory_id/comments {locale: "it"} (directory_comments_it)
+  # @route POST /en/directory/:directory_id/comments {locale: "en"} (directory_comments_en)
+  # @route POST /directory/:directory_id/comments
   def create
     authorize! Comment
 
