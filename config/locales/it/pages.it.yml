@@ -185,14 +185,20 @@ it:
   faqs:
     show:
       title: Domande Frequenti (FAQ)
-      headline: Hai domande sui servizi del Collettivo? Cerca nell’elenco seguente e non esitare a contattarci se non trovi la risposta.
-      button_cta: Vedi tutte le domande
+      headline_html: "La mappa, la directory, i pagamenti in Monero e Bitcoin: ecco le risposte alle domande più comuni. Ti manca una risposta? %{contact_link}."
+      contact_link: Contattaci
+      categories_nav: Temi delle domande
+      categories:
+        general: Domande generali
+        map: La mappa e la directory
+        merchant: I commercianti
+        kyc: La verifica dell'identità (KYC)
+    block:
+      title: Domande frequenti sul sito
+      headline: Per usare meglio la mappa e la directory, e pagare con Monero o Bitcoin.
+      see_all: Vedi tutte le domande
     faq:
-      map: mappa
-      merchant: commerciante
-      general: generale
-      kyc: kyc
-      directory: directory
+      permalink: Link a questa domanda
 
   media:
     index:

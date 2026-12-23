@@ -251,11 +251,9 @@
     <% end %>
   </div>
 
+  <div class="mt-16"><%= render "faqs/block", faqs: @faqs %></div>
+
   <script type="application/ld+json">
     <%= json_escape(schema_dot_org_directory(@directory).to_json).html_safe %>
   </script>
 </article>
-
-<% if @faqs.any? %>
-  <%= render template: "faqs/show" %>
-<% end %>

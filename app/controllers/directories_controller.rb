@@ -1,6 +1,8 @@
 class DirectoriesController < PublicController
   include PageDisplayable
 
+  FAQ_IDENTIFIERS = %w[map_vs_directory online_shops geolocation first_steps].freeze
+
   rate_limit_submissions
 
   # Each new position queries Nominatim, which allows about one request per
@@ -169,6 +171,6 @@ class DirectoriesController < PublicController
   end
 
   def set_faqs
-    @faqs = FAQ.by_category('directory')
+    @faqs = FAQ.find_all(FAQ_IDENTIFIERS)
   end
 end

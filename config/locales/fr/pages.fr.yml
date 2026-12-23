@@ -186,14 +186,20 @@ fr:
   faqs:
     show:
       title: Foire Aux Questions (FAQ)
-      headline: Une question sur le fonctionnement des services proposés par le Collectif ? Rechercher dans la liste suivante et n'hésitez pas à nous contacter si vous ne trouvez pas votre réponse.
-      button_cta: Voir toutes les questions
+      headline_html: "La carte, l'annuaire, les paiements en Monero et Bitcoin : voici les réponses aux questions les plus courantes. Il vous manque une réponse ? %{contact_link}."
+      contact_link: Contactez-nous
+      categories_nav: Thèmes des questions
+      categories:
+        general: Questions générales
+        map: La carte et l'annuaire
+        merchant: Les commerçants
+        kyc: La vérification d'identité (KYC)
+    block:
+      title: Questions fréquentes sur le site
+      headline: Pour mieux utiliser la carte et l'annuaire, et payer en Monero ou en Bitcoin.
+      see_all: Voir toutes les questions
     faq:
-      map: carte
-      merchant: commerçant
-      general: général
-      kyc: kyc
-      directory: annuaire
+      permalink: Lien vers cette question
 
   media:
     index:

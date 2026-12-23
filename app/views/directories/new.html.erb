@@ -22,9 +22,7 @@
     </div>
 
     <%= render 'directories/form', directory: @directory %>
+
+    <div class="pt-12"><%= render "faqs/block", faqs: @faqs %></div>
   </div>
 </article>
-
-<% if @faqs.any? %>
-  <%= render template: 'faqs/show' %>
-<% end %>

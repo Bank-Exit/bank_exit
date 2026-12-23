@@ -1,37 +1,44 @@
 <%# locals: (faq:) %>
 
-<details class="collapse collapse-arrow bg-base-100 text-left group">
-  <summary
-    class="
-      collapse-title flex flex-col gap-2 border-b border-transparent
-      group-open:border-base-content/10
-    "
-  >
-    <span class="flex flex-wrap gap-1">
-      <% faq.categories.each do |category| %>
-        <span class="badge badge-sm badge-success"><%= t(".#{category}") %></span>
-      <% end %>
-    </span>
-
-    <span class="font-semibold"><%= faq.question %></span>
+<details
+  id="<%= faq.identifier %>"
+  class="
+    collapse collapse-arrow scroll-mt-20 border border-base-300 bg-base-200
+    target:ring-2 target:ring-primary
+  "
+>
+  <summary class="collapse-title pr-12">
+    <h3 class="font-semibold"><%= faq.question %></h3>
   </summary>
 
   <div
     class="
       collapse-content space-y-3 leading-relaxed text-base-content/80
-      group-open:pt-4
     "
   >
     <% faq.content.each do |paragraph| %>
-      <% if paragraph['answer'].is_a?(String) %>
-        <p><%== parsed_faq_answer(paragraph['answer']) %></p>
-      <% elsif paragraph['answer'].is_a?(Array) %>
+      <% if paragraph["answer"].is_a?(Array) %>
         <ul class="list-disc list-outside space-y-1 pl-5">
-          <% paragraph['answer'].each do |item| %>
+          <% paragraph["answer"].each do |item| %>
             <li><%== parsed_faq_answer(item) %></li>
           <% end %>
         </ul>
+      <% elsif paragraph["mode"] == "info" %>
+        <div class="flex gap-2 rounded-field bg-info/10 px-3 py-2 text-sm">
+          <%= lucide_icon "info",
+                class: "mt-0.5 size-4 shrink-0",
+                "aria-hidden": true %>
+          <p><%== parsed_faq_answer(paragraph["answer"]) %></p>
+        </div>
+      <% else %>
+        <p><%== parsed_faq_answer(paragraph["answer"]) %></p>
       <% end %>
     <% end %>
+
+    <p class="text-right text-sm">
+      <%= link_to t(".permalink"),
+                  faq_path(anchor: faq.identifier),
+                  data: { turbo: false } %>
+    </p>
   </div>
 </details>

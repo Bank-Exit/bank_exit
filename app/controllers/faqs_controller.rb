@@ -6,6 +6,9 @@ class FAQsController < PublicController
   # @route GET /en/faq {locale: "en"} (faq_en)
   # @route GET /faq
   def show
-    @faqs = FAQ.all
+    add_breadcrumb t('application.header.home'), root_path
+    add_breadcrumb t('application.header.faq')
+
+    @faqs_by_category = FAQ.all.group_by(&:category)
   end
 end

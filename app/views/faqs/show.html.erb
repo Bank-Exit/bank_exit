@@ -1,26 +1,73 @@
-<div class="hero bg-fixed bg-banner-open-source">
-  <div class="hero-overlay"></div>
+<article>
+  <header class="hero bg-glow">
+    <div class="hero-content py-10 text-center lg:py-14">
+      <div class="max-w-2xl space-y-5">
+        <h1
+          class="
+            text-3xl leading-tight font-black tracking-tight text-balance
+            md:text-5xl
+          "
+        >
+          <%= t(".title") %>
+        </h1>
 
-  <div class="hero-content">
-    <div class="max-w-5xl space-y-8">
-      <header class="text-center space-y-5">
-        <h2 class="text-3xl font-bold"><%= t('.title') %></h2>
-        <p class="text-lg"><%= t('.headline') %></p>
-      </header>
-
-      <div class="mb-3 space-y-2" id="faq">
-        <%= render @faqs %>
-      </div>
-
-      <% if @minimal_faq %>
-        <p class="text-center lg:text-right">
-          <%= link_to t('.button_cta'), faq_path, class: 'btn btn-primary' %>
+        <p class="highlight-link opacity-80 md:text-lg">
+          <%= t(".headline_html",
+                contact_link: link_to(
+                  t(".contact_link"),
+                  "#contact",
+                  class: "whitespace-nowrap"
+                )) %>
         </p>
+      </div>
+    </div>
+  </header>
+
+  <div class="article-body max-w-3xl">
+    <%= render "application/breadcrumb" %>
+
+    <nav
+      aria-label="<%= t(".categories_nav") %>"
+      class="flex flex-wrap justify-center gap-2"
+    >
+      <% @faqs_by_category.each_key do |category| %>
+        <%= link_to t(".categories.#{category}"),
+                    url_for(anchor: "category-#{category}"),
+                    class: "btn btn-sm btn-soft btn-primary",
+                    data: { turbo: false } %>
+      <% end %>
+    </nav>
+
+    <div
+      id="faq"
+      class="space-y-10 pb-10"
+      data-controller="faq"
+      data-action="hashchange@window->faq#openTarget"
+    >
+      <% @faqs_by_category.each do |category, faqs| %>
+        <section id="category-<%= category %>" class="scroll-mt-20">
+          <h2 class="mb-3 text-2xl font-bold text-primary">
+            <%= t(".categories.#{category}") %>
+          </h2>
+
+          <div class="space-y-3"><%= render faqs %></div>
+        </section>
       <% end %>
     </div>
   </div>
+</article>
 
-  <script type="application/ld+json">
-    <%= json_escape(schema_dot_org_faq(@faqs).to_json).html_safe %>
-  </script>
-</div>
+<script type="application/ld+json">
+  <%= json_escape(
+        schema_dot_org_breadcrumb(
+          [t("application.header.home"), root_url],
+          [t("application.header.faq"), faq_url]
+        ).to_json
+      ).html_safe %>
+</script>
+
+<script type="application/ld+json">
+  <%= json_escape(
+        schema_dot_org_faq(@faqs_by_category.values.flatten).to_json
+      ).html_safe %>
+</script>

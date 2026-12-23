@@ -185,14 +185,20 @@ en:
   faqs:
     show:
       title: Frequently Asked Questions (FAQ)
-      headline: Do you have a question about the Collectif's services? Search the following list and don't hesitate to contact us if you don't find your answer.
-      button_cta: See all questions
+      headline_html: "The map, the directory, payments in Monero and Bitcoin: here are the answers to the most common questions. Is an answer missing? %{contact_link}."
+      contact_link: Contact us
+      categories_nav: Question topics
+      categories:
+        general: General questions
+        map: The map and the directory
+        merchant: Merchants
+        kyc: Identity checks (KYC)
+    block:
+      title: Frequently asked questions about the site
+      headline: To get more out of the map and the directory, and pay with Monero or Bitcoin.
+      see_all: See all questions
     faq:
-      map: map
-      merchant: merchant
-      general: general
-      kyc: kyc
-      directory: directory
+      permalink: Link to this question
 
   media:
     index:

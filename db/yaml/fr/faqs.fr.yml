@@ -1,110 +1,170 @@
 ---
 - question: Je souhaite proposer un nouveau commerçant, comment faire ?
   content:
-    - answer: Pour proposer un nouveau commerçant, cliquez sur le bouton vert <span class="badge badge-success">Proposer</span> au dessus des résultats de la carte ou bien cliquez directement sur l'URL {{merchant_proposals#new}} et remplissez les données du formulaire.
-    - answer: Le Collectif sera alors informé de votre demande et ajoutera le commerçant sur OpenStreetMap.
-  categories:
-    - map
-    - merchant
+    - answer: Remplissez le {{merchant_proposals#new|formulaire de proposition}}, aussi accessible par le bouton vert <span class="badge badge-success">Proposer</span> en haut de {{maps#index|la carte}}, réduit à un « + » sur téléphone. Vous n'avez besoin ni d'un compte, ni de connaître OpenStreetMap.
+    - answer: Le Collectif vérifie les informations, puis ajoute le commerçant sur OpenStreetMap. Il apparaît sur la carte à la mise à jour suivante.
+    - answer: Ce formulaire est réservé aux commerces qui ont un lieu physique. Pour une boutique en ligne, utilisez plutôt le {{directories#new|formulaire de l'annuaire}}.
+  category: merchant
   identifier: suggest_merchant
 
 - question: Comment convaincre un commerçant ?
   content:
+    - answer: "Montrez-lui que c'est simple, puis accompagnez-le jusqu'à son premier paiement :"
     - answer:
-        - Imprimer (ou faire imprimer) quelques flyers (article sur {{projects#show->flyer}}).
-        - L'aider à faire un portefeuille Monero avec Cake Wallet (tutoriel sur {{tutorials#show->cakewallet-monero}}).
-        - Une fois par an, reporter ses quelques ventes Monero sur le fichier Excel tout prêt (tutoriel sur {{tutorials#show->accounting}}).
-        - Une fois effectué, le rajouter sur la carte avec le bouton vert <span class="badge badge-success">Proposer</span> sur {{maps#index}} ou directement sur le formulaire {{merchant_proposals#new}} !
-  categories:
-    - map
-    - merchant
+        - Laissez-lui {{projects#show->flyer|notre prospectus}}, qui répond aux premières questions sur Bitcoin et Monero.
+        - Aidez-le à créer son portefeuille avec le tutoriel « {{tutorials#show->cakewallet-monero}} », puis envoyez-lui une petite somme pour essayer.
+        - Rassurez-le sur la comptabilité avec {{tutorials#show->accounting|notre tableur gratuit}}, relu par un expert-comptable et conçu pour les entreprises françaises. La version actuelle est complète pour Monero, mais encore partielle pour Bitcoin.
+        - Proposez-lui un autocollant {{projects#show->cryptobox|CryptoBox}} pour sa vitrine, puis {{merchant_proposals#new|ajoutez-le à la carte}}.
+  category: merchant
   identifier: convince_merchant
+
+- question: Je suis commerçant, comment accepter Monero et Bitcoin ?
+  content:
+    - answer: Un téléphone et un portefeuille suffisent pour encaisser un premier paiement. Le guide « {{tutorials#show->cryptopayment-for-business}} » vous mène ensuite jusqu'au terminal de paiement et à la comptabilité.
+    - answer: Pour une boutique en ligne, {{projects#show->libremonero|LibreMonero}} détecte les paiements Monero et les rattache à la bonne commande, sans jamais toucher à vos fonds.
+  category: merchant
+  identifier: accept_payments
 
 - question: Je souhaite être retiré de la carte, comment faire ?
   content:
-    - answer: Si vous êtes actuellement référencé sur la carte du Collectif et ne souhaitez plus y apparaître, il vous faut effectuer une demande de suppression directement auprès de <a href="https://www.openstreetmap.org" target="_blank">OpenStreetMap</a>. En effet, le site Bank-Exit ne possède pas les données et ne fait que récupérer les informations publiques et open-source depuis leur site.
+    - answer: Affichez la fiche de votre commerce depuis {{maps#index|la carte}}, ouvrez le menu à trois points en haut de la fiche, puis cliquez sur <i>Signaler une anomalie</i> et expliquez votre demande. Le Collectif l'étudiera. Votre message sera visible publiquement sur GitHub, n'y mettez donc aucune information personnelle.
+    - answer: Avec un compte OpenStreetMap, vous pouvez aussi modifier vous-même la fiche sur <a href="https://www.openstreetmap.org" target="_blank">OpenStreetMap</a>, d'où viennent toutes les données de la carte. Il suffit d'en retirer les cryptomonnaies acceptées, sans supprimer le commerce lui-même, car d'autres applications utilisent cette fiche.
     - mode: info
-      answer: A noter qu'après suppression sur OpenStreetMap, le commerçant peut encore apparaître quelques heures sur la carte du Collectif, en attendant la prochaine synchronisation des données.
-  categories:
-    - map
-    - merchant
+      answer: Une fois OpenStreetMap modifié, le commerce disparaît de la carte à la mise à jour suivante, dans les 6 heures environ.
+  category: merchant
   identifier: remove_from_map
 
-- question: J'ai ajouté un commerçant sur OpenStreetMap mais il n'apparait toujours pas sur la carte du Collectif, pourquoi ?
+- question: J'ai ajouté un commerçant sur OpenStreetMap, pourquoi n'apparaît-il pas sur la carte ?
   content:
-    - answer: La carte du Collectif est actualisée automatiquement 4 fois par jour. Si vous avez ajouté un commerçant récemment sur OpenStreetMap, il faudra donc attendre le prochain rafraîchissement qui pourra prendre jusqu'à 6h.
-  categories:
-    - map
-    - merchant
+    - answer: La carte est mise à jour automatiquement quatre fois par jour. Un ajout récent peut donc mettre jusqu'à 6 heures environ à apparaître.
+    - answer: "Si le commerçant reste absent au-delà, vérifiez que sa fiche OpenStreetMap contient au moins l'un de ces attributs :"
+    - answer:
+        - "<code>currency:XMR=yes</code> pour Monero"
+        - "<code>currency:XBT=yes</code> pour Bitcoin"
+        - "<code>payment:lightning=yes</code> pour Bitcoin Lightning"
+        - "<code>currency:XG1=yes</code> pour la June"
+  category: merchant
   identifier: merchant_not_visible
 
 - question: Je souhaite intégrer la carte sur mon site, comment faire ?
   content:
-    - answer: Vous pouvez intégrer la carte sur votre site soit à partir de l'<mark>URL</mark> soit à travers un <mark>iframe</mark>.
-    - answer: Rendez-vous sur la page {{tutorials#show->documentation-embed-map}} pour accéder à la documentation et générer votre version personnalisée de la carte.
-  categories:
-    - map
+    - answer: Le tutoriel « {{tutorials#show->documentation-embed-map}} » génère pour vous le code à copier. Vous pouvez limiter la carte à un pays ou à une cryptomonnaie, puis l'afficher sur votre site avec une <mark>iframe</mark> ou un simple lien.
+  category: map
   identifier: embed_map
 
-- question: Je souhaite exporter les commerçants pour y accéder hors-ligne dans mon application, comment faire ?
+- question: Comment exporter les commerçants pour les consulter hors-ligne dans mon application ?
   content:
-    - answer: Vous pouvez exporter votre recherche courante sur les commerçants en cliquant sur les 3 points en haut du formulaire puis <i>Télécharger les commerçants</i>.
-    - answer: Rendez-vous sur la page {{tutorials#show->import-merchants-in-comaps}} pour un tutoriel complet sur l'import des commerçants dans l'application CoMaps.
-  categories:
-    - map
-    - merchant
+    - answer: Sur {{maps#index|la carte}}, choisissez vos critères avec le bouton <i>Filtres</i> (une icône de curseurs sur téléphone), ouvrez le menu à trois points en haut de la page, puis cliquez sur <i>Télécharger les commerçants</i>. Vous obtenez un fichier GPX, à ouvrir dans une application de cartes compatible.
+    - answer: Le tutoriel « {{tutorials#show->import-merchants-in-comaps}} » détaille les étapes avec CoMaps, une application libre qui fonctionne sans connexion.
+    - mode: info
+      answer: Le fichier ne se met pas à jour tout seul. Pensez à en télécharger un nouveau avant de partir en voyage.
+  category: map
   identifier: export_gpx
 
 - question: Qu'est-ce qu'un KYC ?
   content:
-    - answer: Le <b>KYC</b> (<i>Know Your Customer</i>) est un processus utilisé par les institutions financières, les banques, les entreprises de paiement et d'autres services financiers pour vérifier l'identité de leurs clients. Ce processus inclut généralement la collecte de documents tels que des pièces d'identité, des justificatifs de domicile et des informations personnelles afin d'assurer que les transactions sont légales et que les clients ne sont pas impliqués dans des activités frauduleuses ou criminelles.
-  categories:
-    - general
-    - kyc
+    - answer: Le <b>KYC</b> (<i>Know Your Customer</i>, « connaître son client ») est la vérification d'identité que les banques et les plateformes financières imposent à leurs clients. Elles demandent en général une pièce d'identité, un justificatif de domicile ou un selfie, au nom de la lutte contre la fraude et le blanchiment.
+    - answer: Sur {{maps#index|la carte}}, ouvrez les <i>Filtres</i> (une icône de curseurs sur téléphone) et cochez <i>Ne demande pas de KYC</i> pour ne garder que les commerçants connus pour accepter un paiement sans vérifier votre identité. D'autres termes sont expliqués dans {{glossaries#show|le glossaire}}.
+  category: kyc
   identifier: kyc_definition
 
 - question: Quels sont les risques d'un KYC ?
   content:
     - answer:
-        - "<b>Protection de la vie privée</b> : Le KYC implique la collecte d'informations personnelles sensibles. Partager ces informations peut vous exposer à des risques de vol d'identité ou à des abus de la part d'organisations malveillantes."
-        - "<b>Risque de sécurité</b> : Certaines entreprises qui demandent un KYC ne garantissent pas toujours la sécurité des données. Il existe un risque que ces données soient piratées ou utilisées à des fins non autorisées."
-        - "<b>Discrimination et surveillance</b> : Le KYC peut entraîner des discriminations ou des biais dans l'accès aux services financiers, et certains utilisateurs peuvent être indésirables ou injustement surveillés en raison de leur profil."
-        - "<b>Difficulté d’accès aux services</b> : Certains utilisateurs peuvent avoir des difficultés à fournir les documents requis, ce qui les empêche d’accéder à des services financiers ou de participer à des activités légales."
-    - mode: info
-      answer: Vous pouvez retrouver une liste de sites et services qui ne demandent pas de KYC sur <a href="https://kycnot.me" target="_blank">kycnot.me</a>.
-
-  categories:
-    - general
-    - kyc
+        - "<b>Fuite de données</b> : vos documents sont conservés par l'entreprise, ou par son prestataire. En cas de piratage, ils peuvent servir à usurper votre identité."
+        - "<b>Surveillance</b> : votre nom reste associé à vos achats. Comme les transactions Bitcoin sont publiques, il devient possible de suivre ce que vous en faites ensuite."
+        - "<b>Exclusion</b> : une personne qui ne peut pas fournir les documents demandés, ou dont le profil est refusé, n'a pas accès au service."
+    - answer: Pour éviter cette vérification, suivez les tutoriels « {{tutorials#show->monero-nokyc}} » et « {{tutorials#show->bitcoin-nokyc}} ». Le site <a href="https://kycnot.me" target="_blank">kycnot.me</a> recense aussi des services sans KYC.
+  category: kyc
   identifier: kyc_risks
 
 - question: Quelle est la différence entre la carte et l'annuaire ?
   content:
     - answer:
-        - La carte référence les commerçants qui ont une géolocalisation précise (latitude et longitude).
-        - L'annuaire référence les commerçants qui n'ont pas d'adresse précise, soit par volonté de rester anonyme, soit parce que le service est disponible en livraison pour toute une zone ou un pays. Par exemple, un media alternatif ou un commerce en ligne.
-  categories:
-    - map
-    - directory
+        - "{{maps#index|La carte}} recense les commerces qui ont un lieu physique où vous rendre. Ses données viennent d'OpenStreetMap."
+        - "{{directories#index|L'annuaire}} recense les boutiques en ligne et les professionnels sans local, comme un média, un artisan qui se déplace ou un vendeur qui livre toute une région. Chacun peut proposer une entrée, qui n'est publiée qu'après validation par le Collectif."
+  category: map
   identifier: map_vs_directory
+
+- question: Les commerçants de la carte sont-ils vérifiés ?
+  content:
+    - answer: Pas tous. Le Collectif relit les propositions envoyées par le formulaire, mais la carte affiche aussi des commerces ajoutés par d'autres contributeurs d'OpenStreetMap, et une fiche peut avoir vieilli.
+    - answer: Contactez le commerçant avant de vous déplacer. Si vous trouvez une erreur, signalez-la depuis le menu à trois points de sa fiche.
+  category: map
+  identifier: merchants_reliability
+
+- question: Où acheter en ligne avec Monero ou Bitcoin ?
+  content:
+    - answer: Sur {{projects#show->grocery|L'Epicerie Libre}}, notre place de marché. Toutes les boutiques y acceptent Monero et Bitcoin, et vous pouvez acheter sans créer de compte. D'autres boutiques figurent dans {{directories#index|l'annuaire}}.
+    - answer: Vous pouvez aussi y vendre vos produits. Ouvrir une boutique est gratuit, avec une commission de 5 % sur chaque vente terminée.
+  category: map
+  identifier: online_shops
 
 - question: Comment fonctionne la géolocalisation sur la carte, l'itinéraire et l'annuaire ?
   content:
-    - answer: Votre position est toujours donnée par votre navigateur, qui vous demande d'abord l'autorisation. Si vous la refusez, vous pouvez saisir une adresse ou choisir une zone de livraison. Votre adresse IP n'est jamais utilisée pour vous localiser.
+    - answer: Votre position est donnée par votre navigateur, qui vous demande d'abord l'autorisation. Si vous la refusez, vous pouvez saisir une adresse ou choisir une zone de livraison. Votre adresse IP n'est jamais utilisée pour vous localiser.
     - answer:
-        - "<b>Carte</b> : votre position reste dans votre navigateur. Elle sert à centrer la carte et à lister les commerçants proches, sans être envoyée à Sortie de Banque."
-        - "<b>Itinéraire</b> : votre position est envoyée à Sortie de Banque au lancement de la recherche. Pour calculer le trajet, elle est transmise au webservice externe OSRM. Avec une application externe (OsmAnd, Mappy, Google Maps), c'est cette application qui la reçoit, dans l'adresse de sa page : elle reste alors dans l'historique de votre navigateur."
-        - "<b>Annuaire</b> : votre position, arrondie à une centaine de mètres, est envoyée à Sortie de Banque. Le webservice externe Nominatim en déduit votre ville, votre département, votre région et votre pays. Sa réponse est stockée en cache chiffré pendant 10 minutes."
-    - answer: Votre position n'est pas conservée par Sortie de Banque. Elle n'apparaît ni dans l'adresse des pages du site, ni dans l'historique de votre navigateur pour ces pages, ni dans les journaux du serveur.
-  categories:
-    - map
-    - directory
-    - merchant
+        - "<b>Carte</b> : votre position reste dans votre navigateur. Elle sert à centrer la carte et à lister les commerçants proches, sans être envoyée à Sortie de Banque. Le fond de carte est chargé depuis OpenStreetMap, qui voit donc quelle zone vous affichez."
+        - "<b>Itinéraire</b> : votre position est envoyée à Sortie de Banque au lancement de la recherche, puis transmise au service externe OSRM, qui calcule le trajet. Si vous choisissez une application externe (OsmAnd, Mappy, Google Maps), c'est elle qui reçoit votre position, dans l'adresse de sa page. Cette adresse reste alors dans l'historique de votre navigateur."
+        - "<b>Annuaire</b> : votre position, arrondie à une centaine de mètres, est envoyée à Sortie de Banque. Le service externe Nominatim en déduit votre ville, votre département, votre région et votre pays. Sa réponse est gardée 10 minutes dans un cache chiffré."
+        - "<b>Adresse saisie</b> : si vous tapez une adresse de départ, elle est transmise à Nominatim, qui la situe sur la carte."
+    - answer: Sortie de Banque ne conserve pas votre position. Elle n'apparaît ni dans l'adresse des pages du site, ni dans l'historique de votre navigateur pour ces pages, ni dans les journaux du serveur.
+  category: map
   identifier: geolocation
+
+- question: Je n'ai jamais payé en Monero, par où commencer ?
+  content:
+    - answer: Installez un portefeuille sur votre téléphone et notez sa phrase de récupération sur papier. Le tutoriel « {{tutorials#show->cakewallet-monero}} » vous guide en un quart d'heure environ.
+    - answer: Procurez-vous ensuite quelques moneros, puis cherchez un commerce sur {{maps#index|la carte}} pour votre premier paiement.
+  category: general
+  identifier: first_steps
+
+- question: Quelle est la différence entre Monero et Bitcoin ?
+  content:
+    - answer: "Les transactions Bitcoin sont publiques : qui connaît votre adresse peut voir les sommes reçues et suivre leur parcours. Avec Monero, ni l'expéditeur, ni le destinataire, ni le montant ne sont visibles."
+    - answer: Nous présentons Bitcoin plutôt comme une réserve de valeur et Monero comme un moyen de paiement. Le tutoriel « {{tutorials#show->crash-course}} » détaille les deux.
+  category: general
+  identifier: monero_vs_bitcoin
+
+- question: Comment obtenir mes premiers moneros ?
+  content:
+    - answer: "Voici trois possibilités :"
+    - answer:
+        - Achetez-les par virement avec le tutoriel « {{tutorials#show->monero-nokyc}} ». Aucune pièce d'identité n'est demandée, seulement votre nom et votre adresse e-mail.
+        - Acceptez-les en paiement de vos produits ou de vos services.
+        - Recevez-en d'un proche, par exemple avec un {{projects#show->cheque|chèque Monero}}.
+    - mode: info
+      answer: Le cours du Monero varie. Commencez par une petite somme.
+  category: general
+  identifier: get_monero
+
+- question: Que se passe-t-il si je perds mon téléphone ?
+  content:
+    - answer: "Vos fonds ne sont pas perdus si vous avez noté votre phrase de récupération : elle restaure votre portefeuille sur un autre téléphone. Sans elle, personne ne peut vous aider, ni le Collectif ni l'éditeur de l'application."
+    - mode: info
+      answer: Ne prenez jamais cette phrase en photo et ne la donnez à personne.
+  category: general
+  identifier: lost_phone
+
+- question: Puis-je annuler un paiement en cryptomonnaie ?
+  content:
+    - answer: "Non. Une fois confirmé, il ne s'annule pas comme un paiement par carte : seul le destinataire peut vous rembourser."
+    - answer: Vérifiez l'adresse et le montant avant d'envoyer. Chez un vendeur que vous ne connaissez pas, faites d'abord un petit achat.
+  category: general
+  identifier: cancel_payment
+
+- question: Qui est derrière Sortie de Banque, et comment participer ?
+  content:
+    - answer: Sortie de Banque est un {{collectives#show|collectif}} de bénévoles, apartisan, formé en 2022.
+    - answer: Vous pouvez rejoindre un {{local_groups#index|groupe local}}, {{merchant_proposals#new|proposer des commerçants}} pour la carte ou distribuer {{projects#show->flyer|notre prospectus}} autour de vous.
+  category: general
+  identifier: about_collective
 
 - question: Comment envoyer un message et un pourboire en utilisant Monero ?
   content:
-    - answer: Avec <a href="https://xmrchat.com/fr" target="_blank">XMRChat</a>, les spectateurs peuvent envoyer un message et un pourboire en Monero de façon anonyme, sans créer de compte ni fournir d’infos personnelles. Les streamers reçoivent 100% des pourboires, sans frais ni intermédiaires. Le tout est privé, résistant à la censure, et open source.
-  categories:
-    - general
+    - answer: Avec <a href="https://xmrchat.com" target="_blank">XMRChat</a>, un outil open source, vous envoyez un pourboire en Monero à un créateur, accompagné d'un message. Vous n'avez pas besoin de compte, et la somme arrive directement dans son portefeuille, sans commission.
+    - mode: info
+      answer: Le paiement est confidentiel, mais votre message peut s'afficher publiquement sur la page du créateur. N'y écrivez rien de personnel.
+    - answer: Pour récolter des dons autour d'un projet, suivez plutôt le tutoriel « {{tutorials#show->funding-monero}} ».
+  category: general
   identifier: xmrchat

@@ -172,9 +172,9 @@
     </div>
   </div>
 
+  <div class="mt-16"><%= render "faqs/block", faqs: @faqs %></div>
+
   <script type="application/ld+json">
     <%= json_escape(schema_dot_org_merchant(@merchant).to_json).html_safe %>
   </script>
 </article>
-
-<%= render template: "faqs/show" if @faqs.any? %>

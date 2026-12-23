@@ -49,10 +49,12 @@
   </aside>
 </div>
 
-<%= render "maps/about", countries: @map_statistics[:monero_countries] %>
+<div class="px-4 py-10">
+  <div class="mx-auto max-w-6xl space-y-10">
+    <%= render "maps/about", countries: @map_statistics[:monero_countries] %>
 
-<% if @faqs.any? %>
-  <%= render template: 'faqs/show' %>
-<% end %>
+    <%= render "faqs/block", faqs: @faqs %>
+  </div>
+</div>
 
 <%= render 'welcome/coins', coins: @all_coins %>

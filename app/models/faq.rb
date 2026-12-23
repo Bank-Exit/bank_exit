@@ -7,12 +7,8 @@ class FAQ
 
   attribute :question, :string
   attribute :identifier, :string
+  # Section of the FAQ page, e.g. "map" (see `faqs.show.categories`).
+  attribute :category, :string
 
-  attr_accessor :content, :categories, :answer
-
-  # @param category [String] e.g. "merchant", "directory", "kyc", "map"
-  # @return [Array<FAQ>]
-  def self.by_category(category)
-    all.select { Array(it.categories).include?(category) }
-  end
+  attr_accessor :content, :answer
 end

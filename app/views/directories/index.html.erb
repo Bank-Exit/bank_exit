@@ -89,8 +89,6 @@
                  pagy: @pagy %>
     </div>
   </div>
-</article>
 
-<% if @faqs.any? %>
-  <%= render template: "faqs/show" %>
-<% end %>
+  <div class="px-4 pt-10 pb-6 lg:px-8"><%= render "faqs/block", faqs: @faqs %></div>
+</article>

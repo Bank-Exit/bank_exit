@@ -185,14 +185,20 @@ de:
   faqs:
     show:
       title: Häufig gestellte Fragen (FAQ)
-      headline: Hast du eine Frage zu den Dienstleistungen des Kollektivs? Durchsuche die folgende Liste und zögere nicht, uns zu kontaktieren, wenn du keine Antwort findest.
-      button_cta: Alle Fragen ansehen
+      headline_html: "Die Karte, das Verzeichnis, Zahlungen mit Monero und Bitcoin: Hier findest du die Antworten auf die häufigsten Fragen. Fehlt dir eine Antwort? %{contact_link}."
+      contact_link: Kontaktiere uns
+      categories_nav: Themen der Fragen
+      categories:
+        general: Allgemeine Fragen
+        map: Die Karte und das Verzeichnis
+        merchant: Händler
+        kyc: Identitätsprüfung (KYC)
+    block:
+      title: Häufige Fragen zur Website
+      headline: Damit du die Karte und das Verzeichnis besser nutzen und mit Monero oder Bitcoin bezahlen kannst.
+      see_all: Alle Fragen ansehen
     faq:
-      map: Karte
-      merchant: Händler
-      general: Allgemein
-      kyc: KYC
-      directory: Verzeichnis
+      permalink: Link zu dieser Frage
 
   media:
     index:

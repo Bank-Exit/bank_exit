@@ -1,6 +1,8 @@
 class MerchantProposalsController < PublicController
   include GithubIssueReportable
 
+  FAQ_IDENTIFIERS = %w[merchant_not_visible map_vs_directory kyc_definition kyc_risks].freeze
+
   rate_limit_submissions
 
   before_action :set_faqs, only: :new
@@ -83,6 +85,6 @@ class MerchantProposalsController < PublicController
   end
 
   def set_faqs
-    @faqs = FAQ.by_category('kyc')
+    @faqs = FAQ.find_all(FAQ_IDENTIFIERS)
   end
 end

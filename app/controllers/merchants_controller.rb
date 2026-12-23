@@ -1,4 +1,6 @@
 class MerchantsController < PublicController
+  FAQ_IDENTIFIERS = %w[remove_from_map merchants_reliability geolocation kyc_definition].freeze
+
   before_action :set_merchant, only: :show
 
   add_breadcrumb proc { I18n.t('application.header.home') }, :root_path
@@ -19,7 +21,7 @@ class MerchantsController < PublicController
   # @route GET /en/merchants/:id {locale: "en"} (merchant_en)
   # @route GET /merchants/:id
   def show
-    @faqs = FAQ.by_category('merchant')
+    @faqs = FAQ.find_all(FAQ_IDENTIFIERS)
 
     add_breadcrumb @merchant.name
 

@@ -2,7 +2,10 @@ class MapsController < PublicController
   include Merchandable
   include PageDisplayable
 
-  FAQ_CATEGORY = 'map'.freeze
+  FAQ_IDENTIFIERS = %w[
+    suggest_merchant merchant_not_visible export_gpx map_vs_directory
+    merchants_reliability geolocation
+  ].freeze
 
   # Columns read by the GPX export, which skips the heavy JSON columns.
   GPX_COLUMNS = [
@@ -71,7 +74,7 @@ class MapsController < PublicController
       format.html do
         @all_coins = Coin.all
 
-        @faqs = FAQ.by_category(FAQ_CATEGORY)
+        @faqs = FAQ.find_all(FAQ_IDENTIFIERS)
 
         @directory_friends = DirectoryFriend.all
 
