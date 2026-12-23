@@ -73,6 +73,18 @@ module ApplicationHelper
          .delete_suffix('/')
   end
 
+  # External link on a single line: a long label is cut before the icon of the
+  # external links, and shown in full on hover.
+  def truncated_external_link_to(label, url)
+    link_to url,
+            title: label,
+            target: :_blank,
+            rel: 'noopener',
+            class: 'flex w-fit max-w-full items-center after:shrink-0' do
+      tag.span(label, class: 'truncate')
+    end
+  end
+
   def locales_select_helper
     I18n.available_locales.map do |locale|
       [

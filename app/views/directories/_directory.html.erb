@@ -5,7 +5,7 @@
 
 <%= link_to directory_path(directory, q: params[:query].presence),
       class: "group card card-highlight-soft h-full" do %>
-  <%= render "directories/cover", directory: directory, height: "h-28" %>
+  <%= render "application/cover", model: directory, height: "h-28" %>
 
   <% if directory.enabled_delivery_zones.any? %>
     <span class="absolute top-3 right-3 badge badge-sm badge-success">

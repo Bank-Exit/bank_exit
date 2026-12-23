@@ -8,8 +8,8 @@
 
   <header class="mt-4">
     <div class="relative">
-      <%= render "directories/cover",
-            directory: @directory,
+      <%= render "application/cover",
+            model: @directory,
             height: "h-44 md:h-72 rounded-box shadow-xl",
             loading: :eager %>
 
@@ -127,7 +127,7 @@
 
     <aside class="min-w-0 space-y-4 lg:col-start-3 lg:row-start-1 lg:row-span-2">
       <% if coin_wallets.any? %>
-        <%= render "directories/section",
+        <%= render "application/section",
               title: Directory.human_attribute_name(:coins),
               icon: "wallet" do %>
           <ul class="space-y-3">
@@ -174,7 +174,7 @@
       <% end %>
 
       <% if contact_ways.any? %>
-        <%= render "directories/section", title: t("contact"), icon: "contact" do %>
+        <%= render "application/section", title: t("contact"), icon: "contact" do %>
           <ul class="space-y-3">
             <% contact_ways.each do |contact_way| %>
               <li class="flex items-center gap-3">
@@ -182,18 +182,19 @@
                   <%= social_contact_icon(contact_way.role) %>
                 </span>
 
-                <div class="min-w-0 wrap-anywhere">
+                <div class="min-w-0 grow wrap-anywhere">
                   <% if contact_way.email? %>
-                    <%= mail_to contact_way.value, contact_way.value %>
+                    <%= mail_to contact_way.value,
+                          contact_way.value,
+                          class: "block truncate",
+                          title: contact_way.value %>
                   <% elsif contact_way.phone? %>
                     <%= phone_to contact_way.value, contact_way.value %>
                   <% elsif contact_way.session? || contact_way.signal? || !contact_way.safe_link? %>
                     <%= contact_way.value %>
                   <% else %>
-                    <%= link_to display_url(contact_way.value).truncate(50),
-                                contact_way.value,
-                                target: :_blank,
-                                rel: "noopener" %>
+                    <%= truncated_external_link_to display_url(contact_way.value),
+                          contact_way.value %>
                   <% end %>
                 </div>
               </li>
@@ -203,22 +204,22 @@
       <% end %>
 
       <% if @directory.address %>
-        <%= render "directories/section", title: t("address"), icon: "map-pin" do %>
+        <%= render "application/section", title: t("address"), icon: "map-pin" do %>
           <p class="wrap-anywhere"><%= @directory.address.label %></p>
         <% end %>
       <% end %>
 
       <% if weblinks.any? %>
-        <%= render "directories/section",
+        <%= render "application/section",
               title: Weblink.model_name.human,
               icon: "link" do %>
           <ul class="space-y-2">
             <% weblinks.each do |weblink| %>
-              <li class="wrap-anywhere">
-                <%= link_to weblink.title.presence || display_url(weblink.url),
-                      weblink.url,
-                      target: :_blank,
-                      rel: "noopener" %>
+              <li>
+                <%= truncated_external_link_to(
+                      weblink.title.presence || display_url(weblink.url),
+                      weblink.url
+                    ) %>
               </li>
             <% end %>
           </ul>

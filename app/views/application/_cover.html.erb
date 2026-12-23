@@ -1,23 +1,23 @@
-<%# locals: (directory:, height:, loading: :lazy) %>
+<%# locals: (model:, height:, loading: :lazy) %>
 <%#
-  Same area whatever the images of the directory: its banner, else its blurred
+  Same area whatever the images of the model: its banner, else its blurred
   logo, else the color of its initials alone.
 %>
 
 <figure
   class="<%= class_names('bg-identity w-full overflow-hidden', height) %>"
-  style="--identity-color: <%= directory.name.to_rgb %>"
+  style="--identity-color: <%= model.name.to_rgb %>"
 >
-  <% if directory.banner.attached? %>
-    <%= image_tag url_for(directory.banner.variant(:thumb)),
-          alt: "Directory's banner",
+  <% if model.banner.attached? %>
+    <%= image_tag url_for(model.banner.variant(:thumb)),
+          alt: "#{model.model_name.name}'s banner",
           loading: loading,
           class: "
             size-full object-cover motion-safe:transition-transform
             motion-safe:duration-500 group-hover:scale-105
           " %>
-  <% elsif directory.logo.attached? %>
-    <%= image_tag url_for(directory.logo.variant(:thumb)),
+  <% elsif model.logo.attached? %>
+    <%= image_tag url_for(model.logo.variant(:thumb)),
           alt: "",
           loading: loading,
           class: "size-full scale-150 object-cover opacity-60 blur-2xl" %>
