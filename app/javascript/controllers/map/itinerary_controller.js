@@ -66,7 +66,11 @@ export default class MapItineraryController extends MapBaseController {
       routing.addTo(this.map);
     }
 
-    this.map.fitBounds(routing.getBounds());
+    this.map.fitBounds(routing.getBounds(), { padding: [50, 50] });
+  }
+
+  completePopup(content) {
+    this.removePopupDetails(content);
   }
 
   highlightRoad({ detail: { stepIndex } }) {

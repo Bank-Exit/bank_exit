@@ -1,14 +1,21 @@
 <div class="flex max-md:flex-col">
-  <div class="<%= map_css_height %> w-full md:w-1/2 xl:w-1/3 overflow-y-auto space-y-4 p-3">
-    <div class="flex items-center justify-between print:hidden">
-      <p class="flex items-center uppercase font-bold gap-2">
+  <div
+    class="
+      <%= class_names(
+      'w-full md:w-1/2 xl:w-1/3 overflow-y-auto space-y-4 p-4',
+      map_css_height
+      ) %>
+    "
+  >
+    <div class="flex items-center justify-between gap-3 print:hidden">
+      <h1 class="text-2xl font-black tracking-tight text-balance">
         <%= t('.title') %>
-        <%= lucide_icon 'car', class: 'inline-flex' %>
-      </p>
+      </h1>
 
       <%= back_link_to merchant_path(@merchant),
+                       class: 'btn btn-square btn-ghost',
                        title: t('.back_to_merchant') do %>
-        <%= lucide_icon 'x' %>
+        <%= lucide_icon 'x', 'aria-hidden': true %>
       <% end %>
     </div>
 
@@ -16,7 +23,7 @@
       <%= simple_form_for :itinerary,
                           url: merchant_itinerary_path(@merchant, debug: params[:debug] == 'true'),
                           html: {
-                            class: 'flex flex-col gap-3 justify-between',
+                            class: 'space-y-4',
                             data: {
                               controller: :address,
                               address_search_url_value: addresses_search_path,
@@ -28,92 +35,97 @@
                               action: 'turbo:submit-start->address#disableInputs turbo:submit-end->address#enableInputs'
                             }
                           } do |f| %>
-        <fieldset class="fieldset bg-base-200 border border-base-content/20 rounded-box p-4">
-          <legend class="fieldset-legend text-primary text-base">
-            <%= t('.start_address') %>
-          </legend>
+        <%# The line links the start to the merchant, as on a map. %>
+        <ol class="pt-2 pb-5">
+          <li class="flex gap-4">
+            <div class="flex flex-col items-center" aria-hidden="true">
+              <%= lucide_icon 'home', class: 'size-6 text-primary' %>
+              <div class="my-2 w-0.5 grow rounded-full bg-base-content/20"></div>
+            </div>
 
-          <div class="space-y-3">
-            <%= f.input :my_address,
-                        required: false,
-                        label_html: { class: 'mb-2' },
-                        input_html: {
-                          class: 'mb-1',
-                          list: 'addresses',
-                          data: {
-                            address_target: :input,
-                            action: 'input->address#search change->address#select'
-                          }
-                        } %>
+            <div class="min-w-0 grow pb-6">
+              <h2 class="font-bold"><%= t('.start_address') %></h2>
 
-            <datalist id="addresses" data-address-target="datalist"></datalist>
+              <%= f.input :my_address,
+                          required: false,
+                          label_html: { class: 'sr-only' },
+                          input_html: {
+                            list: 'addresses',
+                            data: {
+                              address_target: :input,
+                              action: 'input->address#search change->address#select'
+                            }
+                          } %>
 
-            <div
-              class="space-y-1"
-              hidden
-              data-address-target="positionWrapper"
-            >
-              <div class="flex items-center justify-between gap-2">
-                <%= f.input :use_my_position,
-                            as: :boolean,
-                            wrapper_html: { class: 'min-w-0' },
-                            hint_html: { class: 'whitespace-normal' },
-                            input_html: {
-                              data: {
-                                address_target: :position,
-                                action: 'change->address#togglePosition'
-                              }
-                            } %>
+              <datalist id="addresses" data-address-target="datalist"></datalist>
 
-                <p>
-                  <%= render 'application/tooltip',
-                             text: t('.tooltip_my_position_html').join('<br />'),
-                             position: :left %>
-                </p>
+              <div
+                class="mt-2 space-y-1 rounded-box bg-base-200 px-3 py-2"
+                hidden
+                data-address-target="positionWrapper"
+              >
+                <div class="flex items-start justify-between gap-2">
+                  <%= f.input :use_my_position,
+                              as: :boolean,
+                              wrapper_html: { class: 'min-w-0' },
+                              hint_html: { class: 'whitespace-normal' },
+                              input_html: {
+                                data: {
+                                  address_target: :position,
+                                  action: 'change->address#togglePosition'
+                                }
+                              } %>
+
+                  <div class="pt-2">
+                    <%= render 'application/tooltip',
+                               text: t('.tooltip_my_position_html').join('<br />'),
+                               position: :left %>
+                  </div>
+                </div>
+
+                <%= render 'application/position_status',
+                           controller: :address,
+                           id: :itinerary_position_status %>
               </div>
 
-              <%= render 'application/position_status',
-                         controller: :address,
-                         id: :itinerary_position_status %>
+              <%= f.hidden_field :latitude,
+                                 data: { address_target: :latitude } %>
+
+              <%= f.hidden_field :longitude,
+                                 data: { address_target: :longitude } %>
             </div>
+          </li>
 
-            <%= f.hidden_field :latitude,
-                               data: { address_target: :latitude } %>
+          <li class="flex gap-4">
+            <%= lucide_icon 'map-pin',
+                            class: 'size-6 shrink-0 text-primary',
+                            'aria-hidden': true %>
 
-            <%= f.hidden_field :longitude,
-                               data: { address_target: :longitude } %>
-          </div>
-        </fieldset>
+            <div class="min-w-0 grow space-y-3">
+              <h2 class="font-bold"><%= t('.end_address') %></h2>
 
-        <%= lucide_icon 'move-left',
-                        class: 'mx-auto size-12 -rotate-90 bg-primary text-primary-content rounded-full p-1' %>
+              <div class="flex items-center gap-3">
+                <%= render 'application/logo_or_initials', model: @merchant %>
 
-        <fieldset class="fieldset bg-base-200 border border-base-content/20 rounded-box p-4">
-          <legend class="fieldset-legend text-primary text-base">
-            <%= t('.end_address') %>
-          </legend>
+                <div class="min-w-0 wrap-anywhere">
+                  <p class="font-semibold"><%= @merchant.name %></p>
 
-          <div class="flex items-center gap-2">
-            <%= render 'application/logo_or_initials', model: @merchant %>
-
-            <div>
-              <p class="font-bold">
-                <%= @merchant.name %>
-              </p>
-
-              <% if @merchant.full_address.present? %>
-                <p><%= @merchant.full_address %></p>
-                <p class="mt-1">
-                  <%= merchant_category_badge(@merchant) %>
-                </p>
-              <% end %>
+                  <% if @merchant.address? %>
+                    <p class="text-sm text-base-content/70">
+                      <%= formatted_address(
+                            @merchant.address_lines(multiline: false)
+                          ) %>
+                    </p>
+                  <% end %>
+                </div>
+              </div>
             </div>
-          </div>
-        </fieldset>
+          </li>
+        </ol>
 
-        <div class="tabs tabs-box">
+        <div class="tabs tabs-border">
           <input
-            class="tab"
+            class="tab grow font-semibold checked:text-primary"
             name="itinerary_tab"
             type="radio"
             aria-label="<%= t('.on_the_site') %>"
@@ -123,8 +135,8 @@
 
           <div
             class="
-              tab-content bg-base-100 border-base-300 rounded-box p-4
-              space-y-3
+              tab-content space-y-3 rounded-none border-0 border-t
+              border-base-content/20 pt-3
             "
           >
             <%= f.input :detailed_steps,
@@ -138,17 +150,17 @@
 
             <%= f.button :submit,
                          t('search'),
-                         class: 'btn-success w-full',
+                         class: 'lg:w-full',
                          data: {
                            address_target: :submit,
                            turbo_submits_with: '...'
                          } %>
 
-            <div id="map_details" class="space-y-3"></div>
+            <div id="map_details" class="space-y-4 empty:hidden"></div>
           </div>
 
           <input
-            class="tab"
+            class="tab grow font-semibold checked:text-primary"
             name="itinerary_tab"
             type="radio"
             aria-label="<%= t('.navigation_apps') %>"
@@ -156,27 +168,27 @@
 
           <div
             class="
-              tab-content bg-base-100 border-base-300 rounded-box p-4
-              space-y-3
+              tab-content space-y-3 rounded-none border-0 border-t
+              border-base-content/20 pt-3
             "
           >
-            <p><%= t('.navigation_apps_hint') %></p>
+            <p class="text-sm text-base-content/70">
+              <%= t('.navigation_apps_hint') %>
+            </p>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-              <%= link_to @merchant.geo_uri, class: 'btn btn-primary' do %>
-                <%= lucide_icon 'navigation' %>
-                <%= t('.open_in_my_gps') %>
-              <% end %>
+            <%= link_to @merchant.geo_uri, class: 'btn btn-primary w-full' do %>
+              <%= lucide_icon 'navigation', class: 'size-5', 'aria-hidden': true %>
+              <%= t('.open_in_my_gps') %>
+            <% end %>
 
-              <% NavigationApp::NAMES.each do |app, app_name| %>
-                <%= button_tag t('.open_in', app: app_name),
-                               name: 'itinerary[app]',
-                               value: app,
-                               class: 'btn btn-primary',
-                               formtarget: :_blank,
-                               data: { turbo: false, address_target: :submit } %>
-              <% end %>
-            </div>
+            <% NavigationApp::NAMES.each do |app, app_name| %>
+              <%= button_tag t('.open_in', app: app_name),
+                             name: 'itinerary[app]',
+                             value: app,
+                             class: 'btn w-full',
+                             formtarget: :_blank,
+                             data: { turbo: false, address_target: :submit } %>
+            <% end %>
           </div>
         </div>
       <% end %>

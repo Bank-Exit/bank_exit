@@ -1,62 +1,74 @@
 <%# locals: (no_results:, detailed_steps:, route:, routing:, start_address:) %>
 
 <% if no_results %>
-  <div class="alert alert-warning">
-    <p>
-      <%= t('.no_results') %>
-    </p>
+  <div class="alert alert-warning alert-soft">
+    <%= lucide_icon 'triangle-alert', class: 'size-5', 'aria-hidden': true %>
+    <p><%= t('.no_results') %></p>
   </div>
-<% elsif detailed_steps && route.present? && route['legs'] %>
-  <div class="alert alert-success alert-vertical gap-1">
-    <% unless start_address.blank? %>
-      <p>
-        <strong><%= t('.start') %></strong>: <%= start_address %>
-      </p>
+<% elsif route.present? %>
+  <dl class="grid grid-cols-2 gap-3 rounded-box bg-base-200 p-4">
+    <div>
+      <dt class="text-xs text-base-content/70"><%= t('.duration') %></dt>
+      <dd class="text-lg font-bold">
+        <%= distance_of_time_in_words(route['duration']) %>
+      </dd>
+    </div>
+
+    <div>
+      <dt class="text-xs text-base-content/70"><%= t('.distance') %></dt>
+      <dd class="text-lg font-bold">
+        <%= number_to_human(route['distance'], units: :distance) %>
+      </dd>
+    </div>
+
+    <% if start_address.present? %>
+      <div class="col-span-2">
+        <dt class="text-xs text-base-content/70"><%= t('.start') %></dt>
+        <dd class="wrap-anywhere"><%= start_address %></dd>
+      </div>
     <% end %>
+  </dl>
 
-    <p>
-      <strong><%= t('.distance') %></strong>:
-      <%= number_to_human(route['distance'], units: :distance) %>
-    </p>
+  <% if detailed_steps && route['legs'].present? %>
+    <h2 class="font-bold"><%= t('.routing_details') %></h2>
 
-    <p>
-      <strong><%= t('.duration') %></strong>:
-      <%= distance_of_time_in_words(route['duration']) %>
-    </p>
-  </div>
-  <div class="font-semibold text-primary">
-    <%= t('.routing_details') %>
-  </div>
-  <table class="table table-zebra">
-    <tbody>
-      <% route['legs'].each do |leg| %>
-        <% leg['steps'].each_with_index do |step, index| %>
-          <tr
-            class="cursor-pointer hover:bg-base-300"
-            data-controller="routings"
-            data-routings-step-index-value="step_<%= index %>"
-            data-action="
-              click->routings#zoomRoad
-              mouseenter->routings#mouseEnter
-              mouseleave->routings#mouseLeave
-            "
-          >
-            <td>
-              <%= OSRMTextInstructions.compile(step) %>
-            </td>
+    <%# The negative margin aligns the steps with the title, not their hover. %>
+    <div class="-mx-3">
+      <table class="table table-sm">
+        <tbody>
+          <% route['legs'].each do |leg| %>
+            <% leg['steps'].each_with_index do |step, index| %>
+              <tr
+                class="cursor-pointer transition-colors hover:bg-base-200"
+                data-controller="routings"
+                data-routings-step-index-value="step_<%= index %>"
+                data-action="
+                  click->routings#zoomRoad
+                  mouseenter->routings#mouseEnter
+                  mouseleave->routings#mouseLeave
+                "
+              >
+                <td class="rounded-s-field">
+                  <%= OSRMTextInstructions.compile(step) %>
+                </td>
 
-            <td>
-              <% if step['distance'].positive? %>
-                <p class="italic text-xs">
-                  <%= number_to_human(step['distance'], units: :distance) %>
-                </p>
-              <% end %>
-            </td>
-          </tr>
-        <% end %>
-      <% end %>
-    </tbody>
-  </table>
+                <td
+                  class="
+                    rounded-e-field text-right text-xs whitespace-nowrap
+                    tabular-nums text-base-content/70
+                  "
+                >
+                  <% if step['distance'].positive? %>
+                    <%= number_to_human(step['distance'], units: :distance) %>
+                  <% end %>
+                </td>
+              </tr>
+            <% end %>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% end %>
 <% end %>
 
 <% if params[:debug] == 'true' %>

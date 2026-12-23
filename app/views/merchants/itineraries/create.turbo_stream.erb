@@ -2,7 +2,7 @@
   <%= turbo_stream.replace :map do %>
     <div
       id="map"
-      class="lg:w-2/3 h-125 lg:h-200 print:w-full print:h-125"
+      class="z-0 w-full h-125 md:w-1/2 xl:w-2/3 <%= map_css_height %> print:w-full print:h-125"
       data-controller="map--itinerary"
       data-map--itinerary-geometry-value="<%= @route['geometry'] %>"
       data-map--itinerary-legs-value="<%= @route['legs'].to_json %>"

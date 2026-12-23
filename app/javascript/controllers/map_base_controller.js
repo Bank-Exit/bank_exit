@@ -252,6 +252,14 @@ export default class MapBaseController extends Controller {
   // before it is displayed. Nothing to add by default.
   completePopup(_content, _latlng) {}
 
+  // On a page already about the merchant, its popup only keeps what fits in the
+  // map without scrolling.
+  removePopupDetails(content) {
+    content
+      .querySelectorAll("[data-popup-details]")
+      .forEach((element) => element.remove());
+  }
+
   // Fits the popup in the map, whose size may have changed since the last
   // popup. Leaflet makes the content scroll above `maxHeight`.
   #popupSize() {

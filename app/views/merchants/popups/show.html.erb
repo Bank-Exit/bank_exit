@@ -100,7 +100,11 @@
     <% end %>
 
     <% if @merchant.address? || @merchant.opening_hours.present? || @merchant.delivery.present? %>
-      <ul class="space-y-2 border-t border-base-content/20 pt-3">
+      <ul
+        class="
+          space-y-2 border-t border-base-content/20 pt-3 not-has-[li]:hidden
+        "
+      >
         <% if @merchant.address? %>
           <li class="flex items-start gap-2">
             <%= lucide_icon "home", class: "size-4 mt-0.5 shrink-0" %>
@@ -118,7 +122,7 @@
         <% end %>
 
         <% if @merchant.opening_hours.present? %>
-          <li class="flex items-start gap-2">
+          <li class="flex items-start gap-2" data-popup-details>
             <%= render "merchants/opening_hours_icon", merchant: @merchant %>
 
             <div class="min-w-0 grow">
@@ -128,7 +132,7 @@
         <% end %>
 
         <% if @merchant.delivery.present? %>
-          <li class="flex items-start gap-2">
+          <li class="flex items-start gap-2" data-popup-details>
             <%= lucide_icon "truck", class: "size-4 mt-0.5 shrink-0" %>
 
             <div class="min-w-0 wrap-anywhere">
@@ -150,6 +154,7 @@
       sticky bottom-0 flex flex-wrap gap-2 border-t border-base-content/20
       bg-base-100 p-3 print:hidden
     "
+    data-popup-details
   >
     <%= link_to merchant_path(@merchant),
           class: "btn btn-primary flex-1",
@@ -168,7 +173,7 @@
     <% end %>
   </div>
 
-  <div class="px-3 pb-3">
+  <div class="px-3 pb-3" data-popup-details>
     <%= render "merchants/last_survey_on", merchant: @merchant %>
   </div>
 </div>
