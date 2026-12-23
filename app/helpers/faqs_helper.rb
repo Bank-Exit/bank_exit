@@ -1,6 +1,7 @@
 module FAQsHelper
-  # A route written in a FAQ answer, e.g. `{{maps#index}}` or
-  # `{{tutorials#show->accounting}}` (controller, action and optional id).
+  # A route written in a FAQ answer, e.g. `{{maps#index}}`,
+  # `{{tutorials#show->accounting}}` or `{{maps#index|the map}}`
+  # (controller, action, optional id and optional label).
   FAQ_ROUTE_PATTERN = /\{\{([^}]+)\}\}(?!\})/
 
   # Articles whose title is used as the label of their link.
@@ -18,12 +19,13 @@ module FAQsHelper
 
   private
 
-  # @param route [String] e.g. "tutorials#show->accounting"
+  # @param route [String] e.g. "tutorials#show->accounting" or "maps#index|the map"
   def faq_route_link(route, only_path:)
-    controller, action, id = route.split(/#|->/)
+    target, label = route.split('|', 2)
+    controller, action, id = target.split(/#|->/)
     url = url_for(controller: controller, action: action, id: id, only_path: only_path)
 
-    link_to(faq_link_label(controller, id) || url, url)
+    link_to(label || faq_link_label(controller, id) || url, url)
   end
 
   # @return [String, nil] the article title, if the route targets one

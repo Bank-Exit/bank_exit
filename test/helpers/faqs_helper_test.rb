@@ -17,6 +17,13 @@ class FAQsHelperTest < ActionView::TestCase
     assert_includes parsed_faq_answer('{{tutorials#show->accounting}}'), ">#{title}</a>"
   end
 
+  test 'should prefer the given label' do
+    url = url_for(controller: 'tutorials', action: 'show', id: 'accounting')
+
+    assert_equal %(See <a href="#{url}">our spreadsheet</a>.),
+                 parsed_faq_answer('See {{tutorials#show->accounting|our spreadsheet}}.')
+  end
+
   test 'should replace each route' do
     assert_equal 2, parsed_faq_answer('{{maps#index}} and {{maps#index}}').scan('<a ').size
   end
