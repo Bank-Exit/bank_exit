@@ -1,0 +1,30 @@
+<%# locals: (name:, code:, link:) %>
+
+<li>
+  <% if link.present? %>
+    <%= link_to link,
+          target: :_blank,
+          rel: "noopener",
+          class: "
+            btn btn-sm rounded-full border-base-content/20 bg-base-100
+            font-medium no-blank-icon hover:border-primary hover:text-primary
+          " do %>
+      <%= name %>
+
+      <% if code.present? %>
+        <span class="text-xs font-normal opacity-70"><%= code %></span>
+      <% end %>
+    <% end %>
+  <% else %>
+    <span
+      class="btn btn-sm btn-disabled rounded-full font-medium"
+      title="<%= t("local_groups.index.no_link_yet") %>"
+    >
+      <%= name %>
+
+      <% if code.present? %>
+        <span class="text-xs font-normal"><%= code %></span>
+      <% end %>
+    </span>
+  <% end %>
+</li>

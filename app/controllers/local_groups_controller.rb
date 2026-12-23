@@ -6,6 +6,9 @@ class LocalGroupsController < PublicController
   # @route GET /en/local_groups {locale: "en"} (local_groups_en)
   # @route GET /local_groups
   def index
+    add_breadcrumb t('application.header.home'), root_path
+    add_breadcrumb t('.title')
+
     @local_groups = LocalGroup.all
   end
 end

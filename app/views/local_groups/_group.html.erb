@@ -1,0 +1,12 @@
+<%# locals: (name:, link:) %>
+
+<li>
+  <% if link.present? %>
+    <%= link_to name, link, target: :_blank, rel: "noopener" %>
+  <% else %>
+    <span class="text-base-content/70">
+      <%= name %>
+      <span class="text-xs italic"><%= t("local_groups.index.no_link_yet") %></span>
+    </span>
+  <% end %>
+</li>

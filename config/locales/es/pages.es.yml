@@ -236,7 +236,11 @@ es:
   local_groups:
     index:
       title: Los grupos locales
-      headline: "Aquí tienes la lista de grupos locales: únete al más cercano o pide crear el tuyo propio (en Sesión)."
+      headline: "Aquí tienes la lista de grupos locales en Telegram: únete al más cercano o pide crear el tuyo propio (en Sesión)."
+      map_title: El mapa de los grupos
+      map_hint: Haz clic en un marcador del mapa para ver el enlace actualizado del grupo.
+      map_fullscreen: Ver en pantalla completa
+      join: Unirse al grupo
       no_link_yet: Enlace disponible próximamente...
 
   projects:

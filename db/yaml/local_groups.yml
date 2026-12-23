@@ -7,93 +7,136 @@
       alpha2: FR
       link: https://t.me/SortieDeBanque
 
+      # Sorted by code (Corsica between 19 and 21), then the groups without code.
       regions:
-        - name: Paris (75)
-          link: https://t.me/Bitcoin_Paris_stop_CBDC
-        - name: Val d'Oise (95)
-          link: https://t.me/Bitcoin_95_anti_CBDC
-        - name: Evreux (27)
-          link: https://t.me/BitcoinEvreuxSTOPCBDC
-        - name: Rouen (76)
-          link: https://t.me/+eNG5nXOGydYwZTQ0
-        - name: Maurepas (78)
-          link: https://t.me/SortieDeBanque_Maurepas_78
-        - name: Lille (59)
-          link: https://t.me/Bitcoin_Lille_stop_CBDC
-        - name: Metz (57)
-          link: https://t.me/BitcoinMetz_antiCBDC
-        - name: Strasbourg (67)
-          link: https://t.me/Strasbourg_Vivre_sans_banque
-        - name: Orléans (45)
-          link: https://t.me/Bitcoin_Orleans_stopCBDC
-        - name: Poitiers (86)
-          link: https://t.me/+FhZFTD6PVnxjOGM0
-        - name: Blois (41)
-          link: https://t.me/+dmfrxrOAC2IwMDE0
-        - name: Le Mans (72)
-          link: https://t.me/LeMans_antiCDBC
-        - name: Rennes (35)
-          link: https://t.me/SortieDeBanqueRennes
-        - name: Dinard (35)
-          link: https://t.me/+1XLUPVtJ4p02ODlk
-        - name: Brest (29)
-          link: https://t.me/Bitcoin_BREST_anti_CBDC
-        - name: Vannes (56)
-          link: https://t.me/Vannes_antiCBDC
-        - name: Lorient (56)
-          link: https://t.me/+aHWkuZSOz3UxNjc0
-        - name: Nantes (44)
-          link: https://t.me/s2bbcn
-        - name: La Rochelle (17)
-          link: https://t.me/+VsjIaUvzke03YWM8
-        - name: Bordeaux (33)
-          link: https://t.me/Bitcoin_Bordeaux_anti_CBDC
-        - name: Lyon (69)
-          link: https://t.me/BitcoinLyon_anti_CBDC
-        - name: Ain / Alpes (01)
+        - name: Ain / Alpes
+          code: "01"
           link: https://t.me/+Dwo3A5JY5_MwNGNk
-        - name: Aix-en-Provence (13)
-          link: https://t.me/kryptaix_noCBDC
-        - name: Marseille (13)
-          link: https://t.me/MarseilleMoneros
-        - name: Frejus (83)
-          link: https://t.me/bitcoin_frejus_anti_cbdc
-        - name: Nice (06)
+        - name: Nice
+          code: "06"
           link: https://t.me/nice_sortiedebanque
-        - name: Corse (2A/2B)
-          link: https://t.me/Corse_anti_CBDC
-        - name: Agen (47)
-          link: https://t.me/Agen_SortieDeBanque
-        - name: Toulouse (31)
-          link: https://t.me/+3INN7fZj07cxNDk0
-        - name: Montpellier (34)
-          link: https://t.me/i0mfe0gfoTI5MzE0
-        - name: Beziers / Agde (34)
-          link: https://t.me/beziersmonero
-        - name: Perpignan / Narbonne (11 / 66)
+        - name: Perpignan / Narbonne
+          code: "11 / 66"
           link: https://t.me/+8E07wtyG424yYjRk
+        - name: Aix-en-Provence
+          code: "13"
+          link: https://t.me/kryptaix_noCBDC
+        - name: Marseille
+          code: "13"
+          link: https://t.me/MarseilleMoneros
+        - name: La Rochelle
+          code: "17"
+          link: https://t.me/+VsjIaUvzke03YWM8
+        - name: Bourges
+          code: "18"
+          link: https://t.me/+sPpFoHG71vRkZmFk
+        - name: Corse
+          code: "2A/2B"
+          link: https://t.me/Corse_anti_CBDC
+        - name: Périgueux
+          code: "24"
+          link: https://t.me/+qSUFm_ax8sE5NjJk
+        - name: Evreux
+          code: "27"
+          link: https://t.me/BitcoinEvreuxSTOPCBDC
+        - name: Brest
+          code: "29"
+          link: https://t.me/Bitcoin_BREST_anti_CBDC
+        - name: Toulouse
+          code: "31"
+          link: https://t.me/+3INN7fZj07cxNDk0
+        - name: Bordeaux
+          code: "33"
+          link: https://t.me/Bitcoin_Bordeaux_anti_CBDC
+        - name: Montpellier
+          code: "34"
+          link: https://t.me/i0mfe0gfoTI5MzE0
+        - name: Beziers / Agde
+          code: "34"
+          link: https://t.me/beziersmonero
+        - name: Rennes
+          code: "35"
+          link: https://t.me/SortieDeBanqueRennes
+        - name: Dinard
+          code: "35"
+          link: https://t.me/+1XLUPVtJ4p02ODlk
+        - name: Blois
+          code: "41"
+          link: https://t.me/+dmfrxrOAC2IwMDE0
+        - name: Nantes
+          code: "44"
+          link: https://t.me/s2bbcn
+        - name: Orléans
+          code: "45"
+          link: https://t.me/Bitcoin_Orleans_stopCBDC
+        - name: Agen
+          code: "47"
+          link: https://t.me/Agen_SortieDeBanque
+        - name: Vannes
+          code: "56"
+          link: https://t.me/Vannes_antiCBDC
+        - name: Lorient
+          code: "56"
+          link: https://t.me/+aHWkuZSOz3UxNjc0
+        - name: Metz
+          code: "57"
+          link: https://t.me/BitcoinMetz_antiCBDC
+        - name: Lille
+          code: "59"
+          link: https://t.me/Bitcoin_Lille_stop_CBDC
+        - name: Clermont-Ferrand
+          code: "63"
+          link: https://t.me/+2AvsYL_7jUE5Y2Y0
+        - name: Pau
+          code: "64"
+          link: https://t.me/+Ef6qUxFPaMI1NTU0
+        - name: Euskadi - Pays Basque
+          code: "64"
+          link: https://t.me/+VuptQl_jqHcyNGFk
+        - name: Strasbourg
+          code: "67"
+          link: https://t.me/Strasbourg_Vivre_sans_banque
+        - name: Lyon
+          code: "69"
+          link: https://t.me/BitcoinLyon_anti_CBDC
+        - name: Le Mans
+          code: "72"
+          link: https://t.me/LeMans_antiCDBC
+        - name: Paris
+          code: "75"
+          link: https://t.me/Bitcoin_Paris_stop_CBDC
+        - name: Rouen
+          code: "76"
+          link: https://t.me/+eNG5nXOGydYwZTQ0
+        - name: Maurepas
+          code: "78"
+          link: https://t.me/SortieDeBanque_Maurepas_78
+        - name: Montauban
+          code: "82"
+          link: https://t.me/+VNkQQDT6JHtkM2Vk
+        - name: Frejus
+          code: "83"
+          link: https://t.me/bitcoin_frejus_anti_cbdc
+        - name: Poitiers
+          code: "86"
+          link: https://t.me/+FhZFTD6PVnxjOGM0
+        - name: Val d'Oise
+          code: "95"
+          link: https://t.me/Bitcoin_95_anti_CBDC
+        - name: Guadeloupe
+          code: "971"
+          link: https://t.me/BTC_Guadeloupe_stop_CBDC
+        - name: Martinique
+          code: "972"
+          link: https://t.me/+ipEjl0qbfXlhNjA0
+        - name: La Réunion
+          code: "974"
+          link: https://t.me/SortieDeBanque974
+        - name: Tahiti
+          code: "987"
+          link: https://t.me/bitcoin_tahiti
         - name: Pyrénées
           link: https://t.me/Bitcoin_Pyrenees_antiCBDC
-        - name: Pau (64)
-          link: https://t.me/+Ef6qUxFPaMI1NTU0
-        - name: Périgueux (24)
-          link: https://t.me/+qSUFm_ax8sE5NjJk
-        - name: Montauban (82)
-          link: https://t.me/+VNkQQDT6JHtkM2Vk
-        - name: Clermont-Ferrand (63)
-          link: https://t.me/+2AvsYL_7jUE5Y2Y0
-        - name: Bourges (18)
-          link: https://t.me/+sPpFoHG71vRkZmFk
-        - name: Euskadi - Pays Basque (64)
-          link: https://t.me/+VuptQl_jqHcyNGFk
-        - name: Guadeloupe (971)
-          link: https://t.me/BTC_Guadeloupe_stop_CBDC
-        - name: Martinique (972)
-          link: https://t.me/+ipEjl0qbfXlhNjA0
-        - name: La Réunion (974)
-          link: https://t.me/SortieDeBanque974
-        - name: Tahiti (987)
-          link: https://t.me/bitcoin_tahiti
         - name: Commerçant
           link: https://t.me/Bitcoin_commerces
 

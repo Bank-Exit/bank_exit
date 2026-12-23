@@ -1,155 +1,118 @@
 <article>
-  <header class="hero bg-fixed bg-banner-local-groups">
-    <div class="hero-overlay"></div>
+  <%= render "application/page_header",
+        icon: "map-pinned",
+        title: t(".title"),
+        headline: t(".headline") %>
 
-    <div class="hero-content">
-      <div class="max-w-xl space-y-5">
-        <h1 class="text-3xl font-bold"><%= t(".title") %></h1>
-        <p><%= t(".headline") %></p>
+  <div class="article-body max-w-6xl">
+    <%= render "application/breadcrumb" %>
 
-        <figure>
-          <%= inline_svg_tag(
-                "contacts/telegram.svg",
-                class: "w-20 mx-auto rounded-full bg-white text-telegram hover:scale-110 motion-safe:transition-transform",
-                title: "Telegram",
-                alt: "Logo Telegram"
-              ) %>
-        </figure>
-      </div>
-    </div>
-  </header>
+    <div class="space-y-12 pb-10">
+      <section class="space-y-3">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 class="text-2xl font-bold text-primary">
+              <%= t(".map_title") %>
+            </h2>
 
-  <div class="article-body max-w-5xl">
-    <div>
-      <div class="alert alert-info mb-3">
-        <%= lucide_icon "info" %>
+            <p class="text-sm text-base-content/70"><%= t(".map_hint") %></p>
+          </div>
 
-        <p>
-          Cliquez sur un marker de la carte pour afficher le lien du groupe
-          Telegram à jour.
-        </p>
-      </div>
-
-      <iframe
-        class="rounded-lg mb-1 h-96 lg:h-150"
-        width="100%"
-        frameborder="0"
-        allowfullscreen
-        allow="geolocation"
-        src="//umap.openstreetmap.fr/fr/map/groupes-locaux-sortie-de-banque_1158100?scaleControl=false&miniMap=false&scrollWheelZoom=false&zoomControl=true&editMode=disabled&moreControl=true&searchControl=null&tilelayersControl=null&embedControl=null&datalayersControl=true&onLoadPanel=none&captionBar=false&captionMenus=true"
-        title="OpenstreetMap Telegram groups"
-      ></iframe>
-
-      <p class="text-center text-sm">
-        <a
-          href="//umap.openstreetmap.fr/fr/map/groupes-locaux-sortie-de-banque_1158100?scaleControl=false&miniMap=false&scrollWheelZoom=true&zoomControl=true&editMode=disabled&moreControl=true&searchControl=null&tilelayersControl=null&embedControl=null&datalayersControl=true&onLoadPanel=none&captionBar=false&captionMenus=true"
-          target="_blank"
-          rel="noopener"
-        >
-          Voir en plein écran
-        </a>
-      </p>
-    </div>
-
-    <div class="space-y-8">
-      <% @local_groups.each do |zone| %>
-        <div class="space-y-3">
-          <header
-            class="
-              alert alert-vertical items-center md:alert-horizontal
-              alert-success
-            "
+          <a
+            href="//umap.openstreetmap.fr/fr/map/groupes-locaux-sortie-de-banque_1158100?scaleControl=false&miniMap=false&scrollWheelZoom=true&zoomControl=true&editMode=disabled&moreControl=true&searchControl=null&tilelayersControl=null&embedControl=null&datalayersControl=true&onLoadPanel=none&captionBar=false&captionMenus=true"
+            target="_blank"
+            rel="noopener"
+            class="btn btn-sm btn-soft btn-primary"
           >
-            <h2 class="text-xl font-bold"><%= zone.name %></h2>
+            <%= t(".map_fullscreen") %>
+          </a>
+        </div>
 
-            <% if zone.link.present? && zone.link != "#" %>
-              <%= link_to zone.link, zone.link, class: "justify-self-end", target: :_blank, rel: "noopener" %>
-            <% end %>
-          </header>
+        <%# uMap keeps the same zoom on every screen: the small ones get their
+            own view, showing the whole of France. Hidden, a lazy iframe is not
+            loaded. %>
+        <% { "md:hidden" => "#5/46.6/2.4", "max-md:hidden" => nil }.each do |visibility, view| %>
+          <iframe
+            class="
+              h-96 w-full rounded-box border border-base-300 lg:h-150
+              <%= visibility %>
+            "
+            allowfullscreen
+            allow="geolocation"
+            loading="lazy"
+            src="//umap.openstreetmap.fr/fr/map/groupes-locaux-sortie-de-banque_1158100?scaleControl=false&miniMap=false&scrollWheelZoom=false&zoomControl=true&editMode=disabled&moreControl=true&searchControl=null&tilelayersControl=null&embedControl=null&datalayersControl=true&onLoadPanel=none&captionBar=false&captionMenus=true<%= view %>"
+            title="<%= t(".map_title") %>"
+          ></iframe>
+        <% end %>
+      </section>
 
-          <% zone.countries.each do |country| %>
-            <% has_link = country["link"].present? && country["link"] != "#" %>
-            <% groups_count = country["regions"]&.count || 0 %>
-            <% c = ISO3166::Country[country["alpha2"].to_sym] %>
+      <ul class="menu w-full rounded-box bg-base-200 text-base">
+        <% @local_groups.each do |zone| %>
+          <li>
+            <details open>
+              <summary>
+                <%= lucide_icon "globe", class: "size-5", "aria-hidden": true %>
 
-            <% if groups_count.zero? %>
-              <header class="alert alert-vertical items-center md:alert-horizontal alert-soft <%= "justify-between" if has_link %>">
-                <h3 class="text-lg font-bold">
-                  <%= c.emoji_flag %>
+                <div class="flex flex-wrap items-center gap-x-4">
+                  <h2 class="font-bold"><%= zone.name %></h2>
 
-                  <span class="mx-1">
-                    <%= c.translations[I18n.locale.to_s] %>
-                  </span>
-                </h3>
-
-                <% if has_link %>
-                  <%= link_to country["link"], country["link"], class: "justify-self-end", target: :_blank, rel: "noopener" %>
-                <% end %>
-              </header>
-            <% else %>
-              <details
-                <% if country["alpha2"].downcase == I18n.locale.to_s %>
-                  open
-                <% end %>
-                class="open:space-y-3"
-              >
-                <summary class="alert alert-vertical items-center md:alert-horizontal alert-soft cursor-pointer <%= "justify-between" if has_link %>">
-                  <h3 class="text-lg font-bold">
-                    <%= c.emoji_flag %>
-                    <span class="mx-1"><%= c.translations[I18n.locale.to_s] %></span>
-                    (<%= groups_count %>)
-                  </h3>
-
-                  <% if has_link %>
-                    <%= link_to country["link"], country["link"], class: "justify-self-end", target: :_blank, rel: "noopener" %>
-                  <% end %>
-                </summary>
-
-                <div class="columns-1 md:columns-2 lg:columns-3 gap-3">
-                  <% country["regions"]&.each do |region| %>
-                    <% if region["link"].present? && region["link"] != "#" %>
-                      <%= link_to(
-                            region["link"],
-                            target: :_blank,
-                            rel: "noopener",
-                            class: "card break-inside-avoid mb-3 bg-base-200 border border-base-content/20 hover:border-primary transition-colors"
-                          ) do %>
-                        <div class="card-body">
-                          <h4 class="card-title"><%= region["name"] %></h4>
-
-                          <p>
-                            <%= inline_svg_tag(
-                                  "contacts/telegram.svg",
-                                  class: "w-4 inline-flex mr-1",
-                                  title: "Telegram",
-                                  alt: "Logo Telegram"
-                                ) %>
-
-                            <%= region["link"] %>
-
-                            <%= lucide_icon(
-                                  "square-arrow-out-up-right",
-                                  class: "inline-flex ml-1 w-4"
-                                ) %>
-                          </p>
-                        </div>
-                      <% end %>
-                    <% else %>
-                      <div class="card bg-base-200 opacity-50 cursor-not-allowed">
-                        <div class="card-body">
-                          <h4 class="card-title"><%= region["name"] %></h4>
-
-                          <p><%= t(".no_link_yet") %></p>
-                        </div>
-                      </div>
-                    <% end %>
+                  <% if zone.link.present? %>
+                    <%= render "local_groups/join_link",
+                          name: zone.name,
+                          link: zone.link %>
                   <% end %>
                 </div>
-              </details>
-            <% end %>
-          <% end %>
-        </div>
-      <% end %>
+              </summary>
+
+              <ul>
+                <% zone.countries.each do |country| %>
+                  <% country_name = formatted_country(country["alpha2"]) %>
+
+                  <% if country["regions"].present? %>
+                    <li>
+                      <details
+                        <% if country["alpha2"].downcase == I18n.locale.to_s %>
+                          open
+                        <% end %>
+                      >
+                        <summary>
+                          <div class="flex flex-wrap items-center gap-x-4">
+                            <h3 class="flex items-center gap-2 font-bold">
+                              <%= country_name %>
+                              <span class="badge badge-sm badge-primary tabular-nums">
+                                <%= country["regions"].count %>
+                              </span>
+                            </h3>
+
+                            <% if country["link"].present? %>
+                              <%= render "local_groups/join_link",
+                                    name: country_name,
+                                    link: country["link"] %>
+                            <% end %>
+                          </div>
+                        </summary>
+
+                        <ul class="flex flex-wrap gap-2 py-2">
+                          <% country["regions"].each do |region| %>
+                            <%= render "local_groups/city",
+                                  name: region["name"],
+                                  code: region["code"],
+                                  link: region["link"] %>
+                          <% end %>
+                        </ul>
+                      </details>
+                    </li>
+                  <% else %>
+                    <%= render "local_groups/group",
+                          name: country_name,
+                          link: country["link"] %>
+                  <% end %>
+                <% end %>
+              </ul>
+            </details>
+          </li>
+        <% end %>
+      </ul>
     </div>
   </div>
 </article>

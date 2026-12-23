@@ -222,7 +222,11 @@ de:
   local_groups:
     index:
       title: Lokale Gruppen
-      headline: "Hier ist eine Liste von lokalen Gruppen: Tritt der nächstgelegenen bei oder fordere an, deine eigene zu erstellen (auf Session)!"
+      headline: "Hier ist eine Liste von lokalen Gruppen auf Telegram: Tritt der nächstgelegenen bei oder fordere an, deine eigene zu erstellen (auf Session)!"
+      map_title: Die Karte der Gruppen
+      map_hint: Klicke auf eine Markierung der Karte, um den aktuellen Link der Gruppe anzuzeigen.
+      map_fullscreen: Im Vollbild ansehen
+      join: Der Gruppe beitreten
       no_link_yet: Link kommt bald...
 
   risks:

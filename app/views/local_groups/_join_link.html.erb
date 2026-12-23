@@ -1,0 +1,9 @@
+<%# locals: (name:, link:) %>
+
+<%= link_to link,
+      target: :_blank,
+      rel: "noopener",
+      class: "text-sm font-normal text-primary hover:underline" do %>
+  <%= t("local_groups.index.join") %>
+  <span class="sr-only"><%= name %></span>
+<% end %>

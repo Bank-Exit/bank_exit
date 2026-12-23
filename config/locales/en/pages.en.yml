@@ -222,7 +222,11 @@ en:
   local_groups:
     index:
       title: Local groups
-      headline: "Here's a list of local groups: join the one nearest you or ask to create your own (on Session)!"
+      headline: "Here's a list of local groups on Telegram: join the one nearest you or ask to create your own (on Session)!"
+      map_title: The map of the groups
+      map_hint: Click on a marker of the map to display the up-to-date link of the group.
+      map_fullscreen: View in full screen
+      join: Join the group
       no_link_yet: Link coming soon...
 
   risks:
