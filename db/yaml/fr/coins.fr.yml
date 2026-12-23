@@ -48,8 +48,8 @@
     - https://planb.academy/fr/courses/theorie-du-lightning-network-34bd43ef-6683-4a5c-b239-7cb1e40a4aeb
 
 - identifier: bitcoin-lightning-network-contactless
-  name: Bitcoin Lightning Network (sans contact)
-  short_name: Bitcoin LN (sans contact)
+  name: Bitcoin Lightning Network
+  short_name: Bitcoin LN
   ticker: LN
   description:
     - Le Lightning Network sans contact permet de régler un paiement Bitcoin simplement en approchant un smartphone ou une carte compatible d’un terminal NFC. L’expérience utilisateur devient comparable à celle d’un paiement bancaire sans contact, tout en conservant les avantages de Lightning.

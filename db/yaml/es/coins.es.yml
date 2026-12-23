@@ -47,8 +47,8 @@
   links: []
 
 - identifier: bitcoin-lightning-network-contactless
-  name: Bitcoin Lightning Network (sin contacto)
-  short_name: Bitcoin LN (sin contacto)
+  name: Bitcoin Lightning Network
+  short_name: Bitcoin LN
   ticker: LN
   description:
     - Lightning Network sin contacto permite pagar con Bitcoin simplemente acercando un teléfono inteligente o una tarjeta compatible a un terminal NFC. La experiencia de usuario es comparable a la de un pago bancario sin contacto, manteniendo las ventajas de Lightning.

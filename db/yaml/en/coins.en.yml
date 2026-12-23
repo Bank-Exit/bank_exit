@@ -47,8 +47,8 @@
   links: []
 
 - identifier: bitcoin-lightning-network-contactless
-  name: Bitcoin Lightning Network (contactless)
-  short_name: Bitcoin LN (contactless)
+  name: Bitcoin Lightning Network
+  short_name: Bitcoin LN
   ticker: LN
   description:
     - Contactless Lightning Network payments allow users to pay with Bitcoin simply by tapping a compatible smartphone or card on an NFC terminal. The user experience is comparable to contactless card payments while preserving the benefits of Lightning.
