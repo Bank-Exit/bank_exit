@@ -14,7 +14,12 @@
       </div>
     </div>
 
-    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+    <%# The seven coins fit on one row on a wide screen. %>
+    <div
+      class="
+        grid grid-cols-2 items-start gap-6 md:grid-cols-4 xl:grid-cols-7
+      "
+    >
       <%= render coins %>
     </div>
   </div>

@@ -1,0 +1,27 @@
+<%# locals: (coins:) %>
+
+<%# Same content as `welcome/coins`, in the narrower column of the map page. %>
+<section
+  aria-labelledby="coins-title"
+  class="space-y-6 border-t-2 border-base-content/15 pt-10"
+>
+  <div>
+    <h2 id="coins-title" class="text-xl font-bold">
+      <%= t('welcome.coins.title') %>
+    </h2>
+
+    <p class="text-sm text-base-content/70">
+      <%= t('welcome.coins.headline') %>
+    </p>
+  </div>
+
+  <%# The seven coins fit on one row on a wide screen. %>
+  <div
+    class="
+      grid grid-cols-2 items-start gap-x-4 gap-y-6 md:grid-cols-4
+      xl:grid-cols-7
+    "
+  >
+    <%= render coins %>
+  </div>
+</section>
