@@ -19,6 +19,16 @@ class FindableTest < ActiveSupport::TestCase
     assert_equal 0, count_calls(ApplicationController.renderer, :render) { search('spreadsheet') }
   end
 
+  test 'should render the articles again once their views have changed' do
+    search('warm up the cache')
+
+    renders_count = count_calls(ApplicationController.renderer, :render) do
+      stub_method(Tutorial, :views_updated_at, ->(_original) { Time.current }) { search('spreadsheet') }
+    end
+
+    assert_equal Tutorial.all.size, renders_count
+  end
+
   test 'should find all the records of the identifiers, in the order of their file' do
     coins = I18n.with_locale(:en) { Coin.find_all(%w[bitcoin unknown monero]) }
 

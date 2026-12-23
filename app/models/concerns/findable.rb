@@ -56,15 +56,26 @@ module Findable
     private
 
     # Plain text of the rendered articles, by identifier, searched by
-    # {by_query}. Cached per class and per locale like {rows_for}, as
-    # rendering every article on each search is slow.
+    # {by_query}. Cached per class and per locale, as rendering every article
+    # on each search is slow.
     #
     # @return [Hash{String => String}]
     def searchable_texts_for(locale)
-      return build_searchable_texts if Rails.application.config.enable_reloading
+      cache_key = [locale, views_updated_at]
 
       @searchable_texts_by_locale ||= Concurrent::Map.new
-      @searchable_texts_by_locale.compute_if_absent(locale) { build_searchable_texts.freeze }
+      @searchable_texts_by_locale.compute_if_absent(cache_key) { build_searchable_texts.freeze }
+    end
+
+    # Only read when code reloading is enabled, to pick up the edited articles.
+    # A change in the YAML files or in the code reloads the class, which
+    # empties its cache.
+    #
+    # @return [Time, nil] last change in the views of the articles
+    def views_updated_at
+      return unless Rails.application.config.enable_reloading
+
+      Rails.root.glob("app/views/#{model_name.plural}/**/*").map(&:mtime).max
     end
 
     def build_searchable_texts
