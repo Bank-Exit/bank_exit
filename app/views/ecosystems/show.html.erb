@@ -1,26 +1,16 @@
-<article id="article">
-  <header class="hero bg-fixed bg-banner-ecosystem">
-    <div class="hero-overlay"></div>
+<% manageable = authenticated? && allowed_to?(:index?, EcosystemItem, namespace: Admin) %>
 
-    <div class="hero-content">
-      <div class="max-w-xl space-y-3">
-        <h1 class="text-3xl font-bold"><%= t('.title') %></h1>
+<article>
+  <%= render "application/page_header",
+        image: "pages/ecosystem/illustration.webp",
+        title: t(".title"),
+        headline: t(".description"),
+        edit_url: (admin_ecosystem_items_path if manageable) %>
 
-        <% if authenticated? && allowed_to?(:index?, EcosystemItem, namespace: Admin) %>
-          <%= edit_link_to admin_ecosystem_items_path, hotkey: true %>
-        <% end %>
+  <div class="article-body max-w-6xl">
+    <%= render "application/breadcrumb" %>
 
-        <p><%= t('.description') %></p>
-
-        <%= image_tag icon_by_coin('monero'),
-                      alt: "Monero logo",
-                      class: 'w-20 mx-auto hover:scale-110 motion-safe:transition-transform' %>
-      </div>
-    </div>
-  </header>
-
-  <div class="article-body max-w-3xl">
-    <div class="mb-3 space-y-2" id="ecosystem">
+    <div class="grid grid-cols-1 gap-5 pb-10 lg:grid-cols-2">
       <%= render @ecosystem_items %>
     </div>
   </div>

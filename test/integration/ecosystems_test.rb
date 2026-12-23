@@ -7,8 +7,10 @@ class EcosystemsTest < ActionDispatch::IntegrationTest
 
     get '/en/ecosystem'
 
-    assert_select 'img[alt="Logo Wallet"]', count: 2
-    assert_select 'a[href="https://example.com/wallet"]'
+    assert_select 'a.card[href="https://example.com/wallet"]' do
+      assert_select 'h2', text: 'Wallet'
+      assert_select 'img[src*="1x1.png"]'
+    end
   end
 
   test 'should link to the back-office ecosystem items when allowed' do

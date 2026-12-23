@@ -31,11 +31,6 @@
     background-image: url("/banners/banner-directories.jpg");
 }
 
-.bg-banner-ecosystem {
-    background-position: top;
-    background-image: url("/banners/banner-ecosystem.jpg");
-}
-
 /* Not fixed: the hills, the people and the sun stay in the header. */
 .bg-banner-countries {
     background-position: bottom;

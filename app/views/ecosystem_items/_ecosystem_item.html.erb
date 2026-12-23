@@ -1,35 +1,57 @@
 <%# locals: (ecosystem_item:) %>
 
-<details class="collapse collapse-arrow bg-base-300">
-  <summary class="collapse-title font-semibold flex items-center gap-2">
-    <% if ecosystem_item.picture.attached? %>
-      <%= image_tag url_for(ecosystem_item.picture.variant(:thumb)),
-                    class: 'w-6',
-                    alt: "Logo #{ecosystem_item.name}" %>
-    <% end %>
+<% url = ecosystem_item.url.presence %>
+<% editable = authenticated? && allowed_to?(:update?, ecosystem_item, namespace: Admin) %>
 
-    <%= ecosystem_item.name %>
-  </summary>
+<div class="relative">
+  <%= content_tag url ? :a : :div,
+        href: url,
+        target: (:_blank if url),
+        rel: ("noopener" if url),
+        class: class_names(
+          "card h-full",
+          url ? "group card-highlight-soft" : "bg-base-200"
+        ) do %>
+    <div class="<%= class_names("card-body gap-4", "pb-18": editable) %>">
+      <div class="flex items-center gap-4">
+        <% if ecosystem_item.picture.attached? %>
+          <%= image_tag url_for(ecosystem_item.picture.variant(:small)),
+                alt: "",
+                loading: :lazy,
+                class: "size-16 shrink-0 rounded-box object-contain" %>
+        <% end %>
 
-  <div class="collapse-content space-y-5">
-    <%= simple_format ecosystem_item.description %>
+        <div class="min-w-0">
+          <h2
+            class="
+              card-title block leading-snug wrap-anywhere transition-colors
+              group-hover:text-primary group-focus-visible:text-primary
+            "
+          >
+            <%= ecosystem_item.name %>
+          </h2>
 
-    <% if ecosystem_item.picture.attached? %>
-      <p>
-        <%= image_tag url_for(ecosystem_item.picture.variant(:small)), class: 'max-w-32 mx-auto', alt: "Logo #{ecosystem_item.name}" %>
-      </p>
-    <% end %>
+          <% if url %>
+            <p class="flex items-center gap-1 text-sm text-base-content/70">
+              <span class="truncate"><%= display_url(url) %></span>
+              <%= lucide_icon "square-arrow-out-up-right",
+                    class: "size-3.5 shrink-0",
+                    "aria-hidden": true %>
+            </p>
+          <% end %>
+        </div>
+      </div>
 
-    <footer class="flex items-center justify-end gap-2">
-      <% if authenticated? && allowed_to?(:update?, ecosystem_item, namespace: Admin) %>
-        <%= edit_link_to edit_admin_ecosystem_item_path(ecosystem_item) %>
-      <% end %>
+      <div class="space-y-3 leading-relaxed text-pretty opacity-80">
+        <%= simple_format ecosystem_item.description %>
+      </div>
+    </div>
+  <% end %>
 
-      <% if ecosystem_item.url.present? %>
-        <p class="text-right">
-          <%= show_link_to ecosystem_item.url, target: :_blank %>
-        </p>
-      <% end %>
-    </footer>
-  </div>
-</details>
+  <% if editable %>
+    <%# Outside the card: a link cannot contain another one. %>
+    <div class="absolute right-6 bottom-6">
+      <%= edit_link_to edit_admin_ecosystem_item_path(ecosystem_item) %>
+    </div>
+  <% end %>
+</div>

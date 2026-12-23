@@ -6,6 +6,9 @@ class EcosystemsController < PublicController
   # @route GET /en/ecosystem {locale: "en"} (ecosystem_en)
   # @route GET /ecosystem
   def show
+    add_breadcrumb t('application.header.home'), root_path
+    add_breadcrumb t('.title')
+
     @ecosystem_items = EcosystemItem.enabled.includes(:picture_attachment, :string_translations, :text_translations)
   end
 end
