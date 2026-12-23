@@ -1,25 +1,41 @@
 <%= turbo_frame_tag :comments_wrapper do %>
   <div class="space-y-5">
-    <div class="flex items-center justify-between">
-      <div class="flex items-center gap-2">
-        <h2 class="uppercase font-bold text-primary" id="comments_count">
-          <%= @commentable.comments_count %>
-          <%= Comment.model_name.human(count: @commentable.comments_count) %>
-        </h2>
+    <div class="space-y-1">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <h2 class="uppercase font-bold text-primary" id="comments_count">
+            <%= @commentable.comments_count %>
+            <%= Comment.model_name.human(count: @commentable.comments_count) %>
+          </h2>
 
-        <%= render 'application/tooltip',
-                   text: t('.comments_no_moderation'),
-                   position: :bottom,
-                   mode: :warning %>
+          <%= render 'application/tooltip',
+                     text: t('.comments_no_moderation'),
+                     position: :bottom,
+                     mode: :warning %>
+        </div>
+
+        <% if allowed_to?(:create?, Comment) %>
+          <%= add_link_to new_polymorphic_path([@commentable, Comment.new]),
+                          data: { turbo_stream: true },
+                          hotkey: 'c' do %>
+            <%= lucide_icon 'message-square', class: 'w-4 inline-flex' %>
+            <%= t('add') %>
+          <% end %>
+        <% end %>
       </div>
 
-      <% if allowed_to?(:create?, Comment) %>
-        <%= add_link_to new_polymorphic_path([@commentable, Comment.new]),
-                        data: { turbo_stream: true },
-                        hotkey: 'c' do %>
-          <%= lucide_icon 'message-square', class: 'w-4 inline-flex' %>
-          <%= t('add') %>
-        <% end %>
+      <%# Not in the tooltip, where its link could not be reached. %>
+      <% if @commentable.is_a?(Merchant) %>
+        <% report_link = link_to(
+            t('.report_an_anomaly'),
+            new_merchant_report_path(@commentable),
+            data: { turbo_stream: true },
+            class: 'link link-primary'
+        ) %>
+
+        <p class="text-xs text-base-content/70">
+          <%= t('.comment_as_testimony_only_html', link: report_link) %>
+        </p>
       <% end %>
     </div>
 
@@ -38,29 +54,6 @@
                         'aria-hidden': true %>
 
         <p class="max-w-md text-balance"><%= t('.no_comment_yet') %></p>
-      </div>
-    <% end %>
-
-    <%# Not in the tooltip, where its link could not be reached. %>
-    <% if @commentable.is_a?(Merchant) %>
-      <div
-        class="
-          flex items-start gap-2 border-t border-base-content/20 pt-3 text-xs
-          text-base-content/70
-        "
-      >
-        <%= lucide_icon 'bug', class: 'size-4 shrink-0', 'aria-hidden': true %>
-
-        <p>
-          <% report_link = link_to(
-              t('.report_an_anomaly'),
-              new_merchant_report_path(@commentable),
-              data: { turbo_stream: true },
-              class: 'link link-primary'
-          ) %>
-
-          <%= t('.comment_as_testimony_only_html', link: report_link) %>
-        </p>
       </div>
     <% end %>
   </div>

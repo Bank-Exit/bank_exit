@@ -161,7 +161,8 @@
       <% if allowed_to?(:index?, Comment) %>
         <%= turbo_frame_tag :comments_wrapper,
               src: merchant_comments_path(@merchant),
-              loading: :lazy do %>
+              loading: :lazy,
+              class: "block" do %>
           <%= render "application/loader_noscript",
                 message_noscript: "JavaScript is required to display comments" %>
         <% end %>
