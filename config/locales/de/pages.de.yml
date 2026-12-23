@@ -406,8 +406,8 @@ de:
   comments:
     index:
       no_comment_yet: Es gibt noch keine Kommentare. Seien Sie der Erste, der seine persönliche Erfahrung mit diesem Händler teilt.
-      comment_as_testimony_only_html: Verwenden Sie dieses Formular <strong>nur, um eine Erfahrung mit dem Händler zu teilen</strong>. Um eine Unstimmigkeit oder einen Fehler in den Daten zu melden, verwenden Sie bitte dieses %{link}.
-      other_form: anderes Formular
+      comment_as_testimony_only_html: Teilen Sie hier <strong>Ihre Erfahrung mit diesem Händler</strong>. Stimmt etwas auf dieser Seite nicht? %{link}
+      report_an_anomaly: Eine Anomalie melden
       comments_no_moderation: Das Kollektiv überprüft die Nutzerkommentare nicht.
 
     create:

@@ -1,5 +1,5 @@
 <%= turbo_frame_tag :comments_wrapper do %>
-  <div class="space-y-3">
+  <div class="space-y-5">
     <div class="flex items-center justify-between">
       <div class="flex items-center gap-2">
         <h2 class="uppercase font-bold text-primary" id="comments_count">
@@ -23,32 +23,45 @@
       <% end %>
     </div>
 
-    <%# Not in the tooltip, where its link could not be reached. %>
-    <% if @commentable.is_a?(Merchant) %>
-      <div class="alert alert-warning text-xs">
-        <%= lucide_icon 'triangle-alert', class: 'w-5' %>
-
-        <p>
-          <% testimony_form_link = link_to(
-              new_merchant_report_path(@commentable),
-              title: t('merchants.show.report_a_fault.title'),
-              data: { turbo_stream: true },
-              class: 'font-bold underline decoration-dotted'
-          ) do %>
-            <%= t('.other_form') %>
-          <% end %>
-
-          <%= t('.comment_as_testimony_only_html', link: testimony_form_link) %>
-        </p>
-      </div>
-    <% end %>
-
     <%= render "comments/comments", comments: @comments, pagy: @pagy %>
 
     <% if @comments.empty? %>
-      <p class="opacity-70" id="empty_comments">
-        <%= t('.no_comment_yet') %>
-      </p>
+      <div
+        class="
+          flex flex-col items-center gap-3 rounded-box bg-base-200 px-6 py-8
+          text-center
+        "
+        id="empty_comments"
+      >
+        <%= lucide_icon 'message-square',
+                        class: 'size-8 text-primary',
+                        'aria-hidden': true %>
+
+        <p class="max-w-md text-balance"><%= t('.no_comment_yet') %></p>
+      </div>
+    <% end %>
+
+    <%# Not in the tooltip, where its link could not be reached. %>
+    <% if @commentable.is_a?(Merchant) %>
+      <div
+        class="
+          flex items-start gap-2 border-t border-base-content/20 pt-3 text-xs
+          text-base-content/70
+        "
+      >
+        <%= lucide_icon 'bug', class: 'size-4 shrink-0', 'aria-hidden': true %>
+
+        <p>
+          <% report_link = link_to(
+              t('.report_an_anomaly'),
+              new_merchant_report_path(@commentable),
+              data: { turbo_stream: true },
+              class: 'link link-primary'
+          ) %>
+
+          <%= t('.comment_as_testimony_only_html', link: report_link) %>
+        </p>
+      </div>
     <% end %>
   </div>
 <% end %>

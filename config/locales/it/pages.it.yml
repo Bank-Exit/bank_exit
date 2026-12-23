@@ -406,8 +406,8 @@ it:
   comments:
     index:
       no_comment_yet: Non ci sono ancora commenti, sii il primo a condividere la tua esperienza personale con questo commerciante.
-      comment_as_testimony_only_html: Utilizza questo modulo <strong>solo per condividere un'esperienza con il commerciante</strong>. Per segnalare un'anomalia o un errore nei dati, ti preghiamo di utilizzare questo %{link}.
-      other_form: altro modulo
+      comment_as_testimony_only_html: Condividi qui <strong>la tua esperienza con questo commerciante</strong>. La sua scheda contiene un errore? %{link}
+      report_an_anomaly: Segnala un'anomalia
       comments_no_moderation: Il Collettivo non valida le opinioni lasciate dagli utenti.
 
     create:

@@ -406,8 +406,8 @@ es:
   comments:
     index:
       no_comment_yet: Aún no hay comentarios, sé el primero en compartir tu experiencia personal con este comerciante.
-      comment_as_testimony_only_html: Utilice este formulario <strong>solo para compartir una experiencia con el comerciante</strong>. Para informar de una anomalía o error en los datos, por favor utilice este %{link}.
-      other_form: otro formulario
+      comment_as_testimony_only_html: Comparta aquí <strong>su experiencia con este comerciante</strong>. ¿Su ficha contiene un error? %{link}
+      report_an_anomaly: Informar de una anomalía
       comments_no_moderation: El Colectivo no valida las opiniones dejadas por los usuarios.
 
     create:

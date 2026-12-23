@@ -407,8 +407,8 @@ fr:
   comments:
     index:
       no_comment_yet: Il n'y a pas encore de commentaires, soyez le premier à témoigner de votre expérience personnelle avec ce commerçant.
-      comment_as_testimony_only_html: N'utilisez ce formulaire que <strong>pour témoigner d'une expérience avec le commerçant</strong>. Pour signaler une anomalie ou erreur dans les données, veuillez utiliser cet %{link}.
-      other_form: autre formulaire
+      comment_as_testimony_only_html: Partagez ici <strong>votre expérience avec ce commerçant</strong>. Sa fiche contient une erreur&nbsp;? %{link}
+      report_an_anomaly: Signaler une anomalie
       comments_no_moderation: Le Collectif ne valide pas les avis laissés par les utilisateurs.
 
     create:

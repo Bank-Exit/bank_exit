@@ -406,8 +406,8 @@ en:
   comments:
     index:
       no_comment_yet: There are no comments yet, be the first to share your personal experience with this merchant.
-      comment_as_testimony_only_html: Use this form <strong>only to share an experience with the merchant</strong>. To report an anomaly or error in the data, please use this %{link}.
-      other_form: other form
+      comment_as_testimony_only_html: Share <strong>your experience with this merchant</strong> here. Is something wrong on this page? %{link}
+      report_an_anomaly: Report an anomaly
       comments_no_moderation: The Collective does not validate the opinions left by users.
 
     create:
