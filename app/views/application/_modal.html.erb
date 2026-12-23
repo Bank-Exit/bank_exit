@@ -14,7 +14,9 @@ modal_body_classes = class_names(
   "body",
   "space-y-2",
   "overflow-y-auto",
-  "max-h-[80lvh]"
+  "max-h-[80lvh]",
+  # Room for the focus outlines, cut by the scrolled area.
+  "-mx-1.5 p-1.5"
 )
 
 # Modals injected by Turbo Stream have no id, so their title gets a random one.
