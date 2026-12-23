@@ -4,6 +4,8 @@ class ApplicationMailer < ActionMailer::Base
 
   layout 'mailer'
 
+  self.delivery_job = MailDeliveryJob
+
   private
 
   # Stores a text copy of the mail, as a backup while the SMTP configuration

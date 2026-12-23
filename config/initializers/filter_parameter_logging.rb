@@ -5,7 +5,7 @@
 # See the ActiveSupport::ParameterFilter documentation for supported notations and behaviors.
 Rails.application.config.filter_parameters += %i[
   passw email secret token _key crypt salt certificate otp ssn cvv cvc my_address remote_ip
-  latitude longitude
+  latitude longitude proposition_from
 ]
 
 # The itineraries of the navigation apps (see `NavigationApp`) hold the start
