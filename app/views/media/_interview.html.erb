@@ -1,0 +1,47 @@
+<%# locals: (interview:, featured: false) %>
+
+<article
+  class="
+    <%= class_names(
+      "group card card-highlight-soft overflow-hidden",
+      "lg:grid lg:grid-cols-3": featured
+    ) %>
+  "
+>
+  <iframe
+    src="<%= interview.url %>"
+    title="<%= interview.title %>"
+    class="<%= class_names("aspect-video w-full", "lg:col-span-2": featured) %>"
+    loading="lazy"
+    allowfullscreen
+  ></iframe>
+
+  <div class="card-body gap-3 <%= "lg:justify-center" if featured %>">
+    <% if featured %>
+      <p class="badge badge-soft badge-primary grow-0">
+        <%= t("media.index.latest_interview") %>
+      </p>
+    <% end %>
+
+    <h3
+      class="
+        <%= class_names(
+          "card-title leading-snug text-pretty transition-colors",
+          "group-hover:text-primary",
+          featured ? "text-xl" : "text-base"
+        ) %>
+      "
+    >
+      <%= interview.title %>
+    </h3>
+
+    <p
+      class="
+        inline-flex grow-0 items-center gap-1 text-sm text-base-content/70
+      "
+    >
+      <%= lucide_icon "calendar", class: "size-4", "aria-hidden": true %>
+      <%= l(interview.created_at) %>
+    </p>
+  </div>
+</article>

@@ -213,8 +213,11 @@ en:
   media:
     index:
       title: Interviews and medias
+      headline: "The interviews given by the Collective and the press articles that talk about it."
       interviews_title: Interviews
+      latest_interview: Latest interview
       newspapers_title: They talk about the Collective
+      read_article: Read the article
 
   local_groups:
     index:

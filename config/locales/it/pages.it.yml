@@ -213,8 +213,11 @@ it:
   media:
     index:
       title: Interviste e media
+      headline: "Le interviste rilasciate dal Collettivo e gli articoli di stampa che ne parlano."
       interviews_title: Interviste
+      latest_interview: Ultima intervista
       newspapers_title: Parlano del Collettivo
+      read_article: Leggi l'articolo
 
   local_groups:
     index:

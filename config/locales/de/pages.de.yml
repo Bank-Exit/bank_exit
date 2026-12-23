@@ -213,8 +213,11 @@ de:
   media:
     index:
       title: Interviews und Medien
+      headline: "Die Interviews des Kollektivs und die Presseartikel, die über es berichten."
       interviews_title: Interviews
+      latest_interview: Neuestes Interview
       newspapers_title: Sie sprechen über das Kollektiv
+      read_article: Artikel lesen
 
   local_groups:
     index:

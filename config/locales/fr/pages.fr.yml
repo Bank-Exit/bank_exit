@@ -214,8 +214,11 @@ fr:
   media:
     index:
       title: Interviews et médias
+      headline: "Les entretiens accordés par le Collectif et les articles de presse qui parlent de lui."
       interviews_title: Les interviews
+      latest_interview: Dernière interview
       newspapers_title: Ils parlent du Collectif
+      read_article: Lire l'article
 
   risks:
     index:

@@ -1,77 +1,81 @@
+<% latest_interview, *older_interviews = @interviews %>
+
 <article>
-  <section>
-    <header class="hero bg-fixed bg-banner-interviews">
-      <div class="hero-overlay"></div>
+  <%= render "application/page_header",
+        icon: "mic",
+        title: t(".title"),
+        headline: t(".headline") %>
 
-      <div class="hero-content">
-        <div class="max-w-xl space-y-5">
-          <h1 class="text-3xl font-bold">
-            <%= t(".interviews_title") %>
-          </h1>
+  <div class="article-body max-w-6xl">
+    <%= render "application/breadcrumb" %>
+
+    <div class="space-y-12 pb-10">
+      <section class="space-y-5">
+        <h2 class="text-2xl font-bold text-primary">
+          <%= t(".interviews_title") %>
+        </h2>
+
+        <%= render "media/interview",
+              interview: latest_interview,
+              featured: true %>
+
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <%= render partial: "media/interview", collection: older_interviews %>
         </div>
-      </div>
-    </header>
+      </section>
 
-    <div class="article-body max-w-5xl">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
-        <% @interviews.each do |interview| %>
-          <figure class="card bg-base-300">
-            <iframe
-              src="<%= interview.url %>"
-              class="rounded-t-lg"
-              width="100%"
-              height="315"
-              title="Iframe interview video"
-            ></iframe>
+      <section class="space-y-5">
+        <h2 class="text-2xl font-bold text-primary">
+          <%= t(".newspapers_title") %>
+        </h2>
 
-            <div class="card-body">
-              <figcaption>
-                <p class="card-title">
-                  <%= interview.title %>
+        <div class="grid gap-5">
+          <% @newspapers.each do |newspaper| %>
+            <%= link_to newspaper.url,
+                  target: :_blank,
+                  rel: "noopener",
+                  class: "group card card-highlight-soft" do %>
+              <div class="card-body gap-3">
+                <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+                  <span class="text-base font-bold text-primary">
+                    <%= newspaper.brand %>
+                  </span>
+
+                  <span
+                    class="inline-flex items-center gap-1 text-base-content/70"
+                  >
+                    <%= lucide_icon "calendar",
+                          class: "size-4",
+                          "aria-hidden": true %>
+                    <%= l(newspaper.created_at) %>
+                  </span>
                 </p>
 
-                <p>
-                  <%= l(interview.created_at) %>
+                <h3
+                  class="
+                    card-title text-lg leading-snug text-pretty
+                    transition-colors group-hover:text-primary
+                    group-focus-visible:text-primary
+                  "
+                >
+                  <%= newspaper.title %>
+                </h3>
+
+                <p
+                  class="
+                    inline-flex items-center gap-1 font-semibold text-primary
+                  "
+                >
+                  <%= t(".read_article") %>
+                  <%= lucide_icon "square-arrow-out-up-right",
+                        class: "size-4",
+                        "aria-hidden": true %>
                 </p>
-              </figcaption>
-            </div>
-          </figure>
-        <% end %>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <header class="hero bg-fixed bg-banner-media">
-      <div class="hero-overlay"></div>
-
-      <div class="hero-content text-center">
-        <div class="max-xl space-y-5">
-          <h2 class="text-3xl font-bold">
-            <%= t(".newspapers_title") %>
-          </h2>
-        </div>
-      </div>
-    </header>
-
-    <div class="article-body max-w-5xl">
-      <ul>
-        <% @newspapers.each do |newspaper| %>
-          <li class="alert alert-vertical">
-            <div class="flex items-center gap-1">
-              <h4 class="font-bold">
-                <%= newspaper.brand %>
-              </h4>
-
-              <span class="text-sm"><%= l(newspaper.created_at) %></span>
-            </div>
-
-            <%= link_to newspaper.url, target: :_blank, rel: "noopener" do %>
-              <%= newspaper.title %>
+              </div>
             <% end %>
-          </li>
-        <% end %>
-      </ul>
+          <% end %>
+        </div>
+      </section>
     </div>
-  </section>
+  </div>
 </article>

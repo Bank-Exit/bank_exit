@@ -213,8 +213,11 @@ es:
   media:
     index:
       title: Entrevistas y prensa
+      headline: "Las entrevistas concedidas por el Colectivo y los artículos de prensa que hablan de él."
       interviews_title: Las entrevistas
+      latest_interview: Última entrevista
       newspapers_title: Hablan del Colectivo
+      read_article: Leer el artículo
 
   risks:
     index:
