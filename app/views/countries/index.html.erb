@@ -1,37 +1,46 @@
 <article>
-  <header class="hero bg-banner-countries">
-    <div class="hero-overlay"></div>
+  <%= render "application/page_header",
+        image: "pages/countries/illustration.webp",
+        title: t(".title"),
+        headline: t(".headline") %>
 
-    <div class="hero-content text-center">
-      <div class="max-w-xl space-y-5">
-        <h1 class="text-3xl font-bold"><%= t(".title") %></h1>
-        <p><%= t(".headline") %></p>
-      </div>
-    </div>
-  </header>
-
-  <div class="article-body max-w-5xl">
+  <div class="article-body max-w-6xl">
     <%= render "application/breadcrumb" %>
 
-    <% @countries_by_continent.each do |continent, countries| %>
-      <section class="mb-8">
-        <h2 class="mb-3 uppercase font-bold text-primary">
-          <%= continent ? t(continent, scope: :continents) : t(".other_countries") %>
-        </h2>
+    <div class="space-y-12 pb-10">
+      <% @countries_by_continent.each do |continent, countries| %>
+        <section class="space-y-5">
+          <h2 class="text-2xl font-bold text-primary">
+            <%= continent ? t(continent, scope: :continents) : t(".other_countries") %>
+          </h2>
 
-        <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-          <% countries.each do |country, count| %>
-            <li>
-              <%= link_to country_path(country.downcase),
-                    class: "btn btn-ghost w-full justify-between" do %>
-                <span><%= formatted_country(country) %></span>
-                <span class="badge badge-soft"><%= count %></span>
-              <% end %>
-            </li>
-          <% end %>
-        </ul>
-      </section>
-    <% end %>
+          <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <% countries.each do |country, count| %>
+              <li>
+                <%= link_to country_path(country.downcase),
+                      class: "
+                        group card card-highlight-soft h-full flex-row
+                        items-center justify-between gap-3 px-4 py-2.5
+                      " do %>
+                  <span
+                    class="
+                      font-semibold transition-colors group-hover:text-primary
+                      group-focus-visible:text-primary
+                    "
+                  >
+                    <%= formatted_country(country) %>
+                  </span>
+
+                  <span class="badge badge-soft badge-primary tabular-nums">
+                    <%= number_with_delimiter(count) %>
+                  </span>
+                <% end %>
+              </li>
+            <% end %>
+          </ul>
+        </section>
+      <% end %>
+    </div>
   </div>
 </article>
 

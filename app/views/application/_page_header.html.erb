@@ -24,6 +24,9 @@
       <% if edit_url %>
         <%= edit_link_to edit_url, hotkey: true %>
       <% end %>
+
+      <%# Optional block, below the headline. %>
+      <%= yield %>
     </div>
 
     <%= render "application/page_illustration", image: image %>

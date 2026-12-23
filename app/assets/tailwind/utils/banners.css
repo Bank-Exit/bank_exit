@@ -30,9 +30,3 @@
 .bg-banner-directories {
     background-image: url("/banners/banner-directories.jpg");
 }
-
-/* Not fixed: the hills, the people and the sun stay in the header. */
-.bg-banner-countries {
-    background-position: bottom;
-    background-image: url("/banners/banner-countries.svg");
-}

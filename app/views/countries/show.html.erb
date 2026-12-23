@@ -1,34 +1,27 @@
 <article>
-  <header class="hero bg-banner-countries">
-    <div class="hero-overlay"></div>
+  <%= render "application/page_header",
+        image: "pages/countries/illustration.webp",
+        title: t(".heading", country: @country.label_with_flag),
+        headline: t(".headline", count: @pagy.count) do %>
+    <ul class="flex flex-wrap gap-2">
+      <% @coins_count.each do |coin, count| %>
+        <li class="badge badge-lg gap-2">
+          <%= image_tag icon_by_coin(coin), alt: "", class: "size-5" %>
+          <%= Coin.find(coin).name %>
+          <span class="font-bold tabular-nums">
+            <%= number_with_delimiter(count) %>
+          </span>
+        </li>
+      <% end %>
+    </ul>
 
-    <div class="hero-content text-center">
-      <div class="max-w-xl space-y-5">
-        <h1 class="text-3xl font-bold">
-          <%= t(".heading", country: @country.label_with_flag) %>
-        </h1>
+    <%= link_to maps_path(country: @country_code), class: "btn btn-primary" do %>
+      <%= lucide_icon "map", class: "size-5", "aria-hidden": true %>
+      <%= t("countries.show.show_on_map") %>
+    <% end %>
+  <% end %>
 
-        <p><%= t(".headline", count: @pagy.count) %></p>
-
-        <ul class="flex flex-wrap justify-center gap-2">
-          <% @coins_count.each do |coin, count| %>
-            <li class="badge">
-              <%= Coin.find(coin).name %>
-              <span class="font-bold"><%= count %></span>
-            </li>
-          <% end %>
-        </ul>
-
-        <%= link_to maps_path(country: @country_code),
-              class: "btn btn-primary" do %>
-          <%= lucide_icon "map", class: "size-4", "aria-hidden": true %>
-          <%= t(".show_on_map") %>
-        <% end %>
-      </div>
-    </div>
-  </header>
-
-  <div class="article-body max-w-5xl">
+  <div class="article-body max-w-6xl">
     <%= render "application/breadcrumb" %>
 
     <%= render "maps/merchants_table", merchants: @merchants, query: nil %>
@@ -36,8 +29,8 @@
     <%= render "application/pagination", pagy: @pagy %>
 
     <% if @neighbor_countries.any? %>
-      <section class="mt-10">
-        <h2 class="mb-3 uppercase font-bold text-primary">
+      <section class="space-y-5 py-10">
+        <h2 class="text-2xl font-bold text-primary">
           <%= t(".neighbor_countries") %>
         </h2>
 
