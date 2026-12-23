@@ -1,21 +1,18 @@
 ---
 - title: "GrapheneOS: a private and secure Android phone without Google"
   identifier: grapheneos-private-phone
-  banner: banner-open-source
   created_at: "2026-12-21"
   overview: "Permissions, profiles, banking apps and choosing a Pixel: what GrapheneOS changes on your phone, how to install it, and its limits."
   content_origin: ai_generated
 
 - title: "De-GAFAMize your digital life: regain your sovereignty"
   identifier: degafamisation
-  banner: banner-open-source
   created_at: "2026-12-18"
   overview: Replace Gmail, Google Drive or Android with Tuta, Nextcloud or GrapheneOS, the alternatives to the GAFAM to take back control of your data.
   content_origin: ai_generated
 
 - title: Bank-Exit Assembly 2026
   identifier: bank-exit-assembly-2026
-  banner: banner-brittany
   created_at: "2026-08-24"
   overview: A look back at the second Bank-Exit Assembly, held on October 10 and 11, 2026 in Brittany to think together about leaving the banks.
   content_origin: ai_assisted
@@ -29,7 +26,6 @@
 - title: "Nostr, an open protocol to publish without a platform"
   identifier: nostr-protocol
   created_at: "2026-07-17"
-  banner: banner-social-network
   overview: How Nostr works, the decentralized protocol that lets you publish without a central platform, what it brings and its current limits.
   content_origin: ai_generated
 
@@ -41,13 +37,11 @@
 - title: "Qubic versus Monero: should we worry about AI mining?"
   identifier: qubic-vs-monero-08-2025
   created_at: "2025-08-21"
-  banner: banner-hacker
   overview: "A summary of the August 20, 2025 discussion on Qubic, its hybrid mining mixing Monero and AI, and the real risks it poses to the network."
   content_origin: ai_assisted
 
 - title: Bank-Exit Assembly 2025
   identifier: bank-exit-assembly-2025
-  banner: banner-assembly
   created_at: "2025-08-01"
   overview: The first Bank-Exit Assembly in 2025, featuring volunteer-led workshops hosted by experts.
 
@@ -58,7 +52,6 @@
 
 - title: The digital euro and its dangers
   identifier: cbdc-digital-euro
-  banner: banner-cbdc
   created_at: "2025-04-15"
   overview: What the ECB's digital euro project plans, where its timeline stands and the risks it poses to privacy and freedoms.
   content_origin: ai_assisted

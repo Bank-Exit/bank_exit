@@ -6,7 +6,6 @@ class Article < StaticContent
   attribute :title, :string
   attribute :short_title, :string
   attribute :author, :string
-  attribute :banner, :string
   attribute :overview, :string
   attribute :created_at, :date
   attribute :highlight, :boolean, default: false

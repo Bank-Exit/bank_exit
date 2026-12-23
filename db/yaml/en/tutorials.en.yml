@@ -4,7 +4,6 @@
   level: 0
   time: 10
   created_at: "2025-08-24"
-  banner: banner-offline
   overview: Export the merchants from the map and import them into CoMaps to find them offline, when traveling or without a network.
   content_origin: ai_assisted
 
@@ -14,7 +13,6 @@
   time: 15
   created_at: "2024-05-12"
   highlight: true
-  banner: banner-library
   coins: ["monero"]
   overview: Install Cake Wallet, create your Monero wallet and learn how to receive, send, buy and spend your XMR without any intermediary.
   content_origin: ai_assisted
@@ -24,7 +22,6 @@
   level: 0
   time: 90
   created_at: "2024-01-30"
-  banner: banner-library
   overview: "Watch the collective's hour-and-a-half training again: economic context, Bitcoin and Monero, wallet setup, payments and security."
   coins: ["bitcoin", "monero"]
   content_origin: ai_assisted
@@ -34,7 +31,6 @@
   level: 0
   time: 10
   created_at: "2024-08-17"
-  banner: banner-social-network
   overview: Create your Nostr account on Snort, back up your private key and publish your first note on this decentralized social network.
   content_origin: ai_assisted
 
@@ -43,7 +39,6 @@
   level: 2
   time: 10
   created_at: "2026-07-31"
-  banner: banner-library
   overview: Compare P2P platforms and centralized services to buy Bitcoin without identity verification and protect your privacy.
   coins: ["bitcoin"]
   content_origin: ai_assisted
@@ -54,7 +49,6 @@
   time: 10
   created_at: "2026-07-11"
   highlight: true
-  banner: banner-library
   overview: Buy your first Monero by bank transfer on BIM Exchange, without an ID document, and receive them straight in your wallet.
   coins: ["monero"]
   content_origin: ai_assisted
@@ -65,7 +59,6 @@
   time: 10
   created_at: "2024-08-28"
   highlight: true
-  banner: banner-messaging
   overview: Install the Session encrypted messaging app, create an account without a phone number and send your first message.
   content_origin: ai_assisted
 
@@ -74,7 +67,6 @@
   level: 0
   time: 10
   created_at: "2024-08-07"
-  banner: banner-library
   overview: Create a Monero fundraiser with Kuno to receive donations that nobody can block, without ever entrusting your funds to an intermediary.
   coins: ["monero"]
   content_origin: ai_assisted
@@ -86,7 +78,6 @@
   time: 10
   author: Kerlann
   created_at: "2025-02-24"
-  banner: banner-blockchain
   coins: ["monero"]
   overview: Install and configure your own full Monero node with EasyMonerod, to sync your wallet without relying on a third party.
 
@@ -94,14 +85,12 @@
   identifier: documentation-embed-map
   level: 0
   created_at: "2026-02-15"
-  banner: banner-map
   overview: Generate the embed code of the merchant map, filtered by country or cryptocurrency, and add it to your website.
 
 - title: Keep the accounts of your cryptocurrency payments
   identifier: accounting
   level: 0
   created_at: "2025-12-06"
-  banner: banner-accountings
   overview: Calculate the revenue, gains and holdings of your Monero payments with a free spreadsheet reviewed by a chartered accountant.
   content_origin: ai_assisted
 
@@ -110,6 +99,5 @@
   identifier: cryptopayment-for-business
   level: 0
   created_at: "2025-12-06"
-  banner: banner-accountings
   coins: ["bitcoin", "monero"]
   overview: From the wallet to the Bitrequest payment terminal, set up Monero and Bitcoin payments in your business, accounting included.
