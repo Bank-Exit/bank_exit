@@ -65,7 +65,7 @@ class MarkdownPostProcessorTest < ActiveSupport::TestCase
     frame = term.at_css('.dropdown-content turbo-frame')
 
     assert_equal 'KYC', term.at_css('[role="button"][tabindex="0"]').text
-    assert_equal '/fr/glossaries/terms/KYC', frame['src']
+    assert_equal '/fr/glossary/terms/KYC', frame['src']
     assert_equal 'lazy', frame['loading']
   end
 

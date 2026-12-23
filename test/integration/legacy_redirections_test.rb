@@ -16,8 +16,7 @@ class LegacyRedirectionsTest < ActionDispatch::IntegrationTest
     '/en/merchants/new' => '/en/merchant_proposals/new',
     '/frequently-asked-questions' => '/en/faq',
     '/en/frequently-asked-questions' => '/en/faq',
-    '/glossary' => '/en/glossaries',
-    '/en/glossary' => '/en/glossaries',
+    '/glossary' => '/en/glossary',
     '/stats' => '/en/stats',
     '/map/embed' => '/en/map/embed',
     '/map/embed?coins[]=june' => '/en/map/embed?coins[]=june',
@@ -35,7 +34,7 @@ class LegacyRedirectionsTest < ActionDispatch::IntegrationTest
     '/comptabilite' => '/fr/tutorials/accounting',
     '/tutoriels/accounting' => '/fr/tutorials/accounting',
     '/le-collectif' => '/fr/collective',
-    '/glossaire' => '/fr/glossaries',
+    '/glossaire' => '/fr/glossary',
     '/annuaire' => '/fr/directory',
     '/risques' => '/fr/risks',
     '/foire-aux-questions' => '/fr/faq',
@@ -54,7 +53,7 @@ class LegacyRedirectionsTest < ActionDispatch::IntegrationTest
     '/es/contabilidad' => '/es/tutorials/accounting',
     '/es/tutoriales/accounting' => '/es/tutorials/accounting',
     '/es/el-colectivo' => '/es/collective',
-    '/es/glosario' => '/es/glossaries',
+    '/es/glosario' => '/es/glossary',
     '/es/anuario' => '/es/directory',
     '/es/riesgos' => '/es/risks',
     '/es/preguntas-mas-frecuentes' => '/es/faq',
@@ -66,14 +65,17 @@ class LegacyRedirectionsTest < ActionDispatch::IntegrationTest
     '/fr/projects/sticker' => '/fr/projects/cryptobox',
     '/en/projects/sticker' => '/en/projects/cryptobox',
 
-    # Plural URLs of the directory
+    # Plural URLs of the pages renamed to the singular
     '/directories' => '/directory',
     '/directories/1234-foobar' => '/directory/1234-foobar',
     '/fr/directories' => '/fr/directory',
     '/fr/directories?category=food&page=2' => '/fr/directory?category=food&page=2',
     '/fr/directories/new' => '/fr/directory/new',
     '/fr/directories/1234-foobar' => '/fr/directory/1234-foobar',
-    '/fr/directories/1234-foobar/comments/new' => '/fr/directory/1234-foobar/comments/new'
+    '/fr/directories/1234-foobar/comments/new' => '/fr/directory/1234-foobar/comments/new',
+    '/glossaries' => '/glossary',
+    '/fr/glossaries' => '/fr/glossary',
+    '/fr/glossaries/terms/KYC' => '/fr/glossary/terms/KYC'
   }.freeze
 
   REDIRECTIONS.each do |path, destination|

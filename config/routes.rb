@@ -117,7 +117,7 @@ Rails.application.routes.draw do
       get :daily_merchants
     end
 
-    resource :glossaries, only: :show do
+    resource :glossaries, path: 'glossary', only: :show do
       resources :terms, only: :show, module: :glossaries
     end
     resources :announcements, only: :index

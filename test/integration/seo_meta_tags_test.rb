@@ -4,7 +4,7 @@ class SEOMetaTagsTest < ActionDispatch::IntegrationTest
   {
     '' => 'welcome.index.title',
     '/directory' => 'directories.index.title',
-    '/glossaries' => 'glossaries.show.title',
+    '/glossary' => 'glossaries.show.title',
     '/search' => 'searches.show.title'
   }.each do |path, key|
     test "should have its own title on /:locale#{path}" do
@@ -26,7 +26,7 @@ class SEOMetaTagsTest < ActionDispatch::IntegrationTest
   {
     '' => 'welcome.index',
     '/directory' => 'directories.index',
-    '/glossaries' => 'glossaries.show'
+    '/glossary' => 'glossaries.show'
   }.each do |path, scope|
     test "should have its own description on /:locale#{path}" do
       I18n.available_locales.each do |locale|

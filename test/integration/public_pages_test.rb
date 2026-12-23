@@ -12,7 +12,7 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
     '/collective',
     '/ecosystem',
     '/faq',
-    '/glossaries',
+    '/glossary',
     '/local_groups',
     '/media',
     '/risks',

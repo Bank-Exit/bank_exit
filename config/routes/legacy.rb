@@ -14,8 +14,6 @@ get '/en/accounting', to: redirect('/en/tutorials/accounting')
 get '/en/merchants/new', to: redirect('/en/merchant_proposals/new')
 get '/frequently-asked-questions', to: redirect('/en/faq')
 get '/en/frequently-asked-questions', to: redirect('/en/faq')
-get '/glossary', to: redirect('/en/glossaries')
-get '/en/glossary', to: redirect('/en/glossaries')
 get '/stats', to: redirect('/en/stats')
 get '/map/embed', to: redirect(QueryRedirector.new('/en/map/embed'))
 
@@ -32,7 +30,7 @@ get '/compta', to: redirect('/fr/tutorials/accounting')
 get '/comptabilite', to: redirect('/fr/tutorials/accounting')
 get '/tutoriels/accounting', to: redirect('/fr/tutorials/accounting')
 get '/le-collectif', to: redirect('/fr/collective')
-get '/glossaire', to: redirect('/fr/glossaries')
+get '/glossaire', to: redirect('/fr/glossary')
 get '/annuaire', to: redirect('/fr/directory')
 get '/risques', to: redirect('/fr/risks')
 get '/foire-aux-questions', to: redirect('/fr/faq')
@@ -52,7 +50,7 @@ get '/es/contabilidad', to: redirect('/es/tutorials/accounting')
 get '/es/contabilidad', to: redirect('/es/tutorials/accounting')
 get '/es/tutoriales/accounting', to: redirect('/es/tutorials/accounting')
 get '/es/el-colectivo', to: redirect('/es/collective')
-get '/es/glosario', to: redirect('/es/glossaries')
+get '/es/glosario', to: redirect('/es/glossary')
 get '/es/anuario', to: redirect('/es/directory')
 get '/es/riesgos', to: redirect('/es/risks')
 get '/es/preguntas-mas-frecuentes', to: redirect('/es/faq')
@@ -63,13 +61,15 @@ get '/:locale/blogs/flyer', to: redirect('/%{locale}/projects/flyer')
 get '/:locale/projects/local_groups', to: redirect('/%{locale}/local_groups')
 get '/:locale/projects/sticker', to: redirect('/%{locale}/projects/cryptobox')
 
-# Plural URLs of the directory. The `path:` option keeps the query string, and
-# `as: nil` leaves the `directories_path` helper to the current route.
-get '/directories', to: redirect(path: '/directory'), as: nil
-get '/directories/*rest', to: redirect(path: '/directory/%{rest}'), format: false
+# Plural URLs of the pages renamed to the singular. The `path:` option keeps the
+# query string, and `as: nil` leaves the `*_path` helper to the current route.
+{ directories: 'directory', glossaries: 'glossary' }.each do |plural, singular|
+  get "/#{plural}", to: redirect(path: "/#{singular}"), as: nil
+  get "/#{plural}/*rest", to: redirect(path: "/#{singular}/%{rest}"), format: false
 
-# The locale is constrained to not catch `/admin/directories`
-constraints locale: /[a-zA-Z]{2}/ do
-  get '/:locale/directories', to: redirect(path: '/%{locale}/directory')
-  get '/:locale/directories/*rest', to: redirect(path: '/%{locale}/directory/%{rest}'), format: false
+  # The locale is constrained to not catch `/admin/directories`
+  constraints locale: /[a-zA-Z]{2}/ do
+    get "/:locale/#{plural}", to: redirect(path: "/%{locale}/#{singular}")
+    get "/:locale/#{plural}/*rest", to: redirect(path: "/%{locale}/#{singular}/%{rest}"), format: false
+  end
 end
