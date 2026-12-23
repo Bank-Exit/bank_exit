@@ -1,39 +1,45 @@
 <%# locals: (directory:) %>
 
 <%= simple_form_for directory,
-                    html: { class: 'space-y-5' } do |f| %>
+                    html: { class: 'space-y-10' } do |f| %>
   <%= render 'application/form_errors', record: directory %>
 
-  <div class="flex flex-col lg:flex-row gap-3">
-    <%= f.input :name_en,
-                label: Directory.human_attribute_name(:name) %>
+  <section class="space-y-3">
+    <h2 class="font-bold text-primary uppercase">
+      <%= t('merchant_proposals.new.form.general_info') %>
+    </h2>
 
-    <%= f.input :category,
-                required: true,
-                prompt: :translate,
-                collection: directories_categories_select_helper %>
-  </div>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 lg:gap-6">
+      <%= f.input :name_en,
+                  label: Directory.human_attribute_name(:name) %>
 
-  <%= render 'application/description_with_counter',
-             f: f,
-             input_name: :description_en %>
+      <%= f.input :category,
+                  required: true,
+                  prompt: :translate,
+                  collection: directories_categories_select_helper %>
+    </div>
 
-  <div class="flex flex-col lg:flex-row gap-3">
-    <%= f.input :logo,
-                as: :file,
-                input_html: {
-                  accept: Directory::ACCEPTED_CONTENT_TYPES.join(',')
-                } %>
+    <%= render 'application/description_with_counter',
+               f: f,
+               input_name: :description_en %>
 
-    <%= f.input :banner,
-                as: :file,
-                input_html: {
-                  accept: Directory::ACCEPTED_CONTENT_TYPES.join(',')
-                } %>
-  </div>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 lg:gap-6">
+      <%= f.input :logo,
+                  as: :file,
+                  input_html: {
+                    accept: Directory::ACCEPTED_CONTENT_TYPES.join(',')
+                  } %>
+
+      <%= f.input :banner,
+                  as: :file,
+                  input_html: {
+                    accept: Directory::ACCEPTED_CONTENT_TYPES.join(',')
+                  } %>
+    </div>
+  </section>
 
   <section class="space-y-3">
-    <h2 class="text-lg font-bold text-primary mb-2 border-b-2">
+    <h2 class="font-bold text-primary uppercase">
       <%= Address.model_name.human.capitalize %>
     </h2>
 
@@ -61,7 +67,7 @@
   </section>
 
   <section class="space-y-3">
-    <h2 class="text-lg font-bold text-primary mb-2 border-b-2">
+    <h2 class="font-bold text-primary uppercase">
       <%= CoinWallet.model_name.human.capitalize %>
     </h2>
 
@@ -98,7 +104,7 @@
   </section>
 
   <section class="space-y-3">
-    <h2 class="text-lg font-bold text-primary mb-2 border-b-2">
+    <h2 class="font-bold text-primary uppercase">
       <%= DeliveryZone.model_name.human.upcase_first %>
     </h2>
 
@@ -135,7 +141,7 @@
   </section>
 
   <section class="space-y-3">
-    <h2 class="text-lg font-bold text-primary mb-2 border-b-2">
+    <h2 class="font-bold text-primary uppercase">
       <%= ContactWay.model_name.human.capitalize %>
     </h2>
 
@@ -172,7 +178,7 @@
   </section>
 
   <section class="space-y-3">
-    <h2 class="text-lg font-bold text-primary mb-2 border-b-2">
+    <h2 class="font-bold text-primary uppercase">
       <%= Weblink.model_name.human.capitalize %>
     </h2>
 
@@ -216,5 +222,7 @@
                 wrapper_html: { class: 'hidden' } %>
   </div>
 
-  <%= f.button :submit, t('helpers.submit.directory.suggest') %>
+  <div class="text-center lg:text-right">
+    <%= f.button :submit, t('helpers.submit.directory.suggest') %>
+  </div>
 <% end %>
