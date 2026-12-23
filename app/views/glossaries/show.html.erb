@@ -1,14 +1,8 @@
 <article>
-  <header class="hero bg-fixed bg-banner-library">
-    <div class="hero-overlay"></div>
-
-    <div class="hero-content text-center">
-      <div class="max-w-xl space-y-5">
-        <h1 class="text-3xl font-bold"><%= t(".title") %></h1>
-        <p><%= t(".headline") %></p>
-      </div>
-    </div>
-  </header>
+  <%= render "application/page_header",
+        image: "pages/glossary/illustration.webp",
+        title: t(".title"),
+        headline: t(".headline") %>
 
   <div class="article-body max-w-3xl">
     <%= render "application/breadcrumb" %>

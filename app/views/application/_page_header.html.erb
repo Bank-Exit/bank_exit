@@ -1,12 +1,13 @@
-<%# locals: (icon:, title:, headline:) %>
+<%# locals: (image:, title:, headline:, edit_url: nil) %>
 
-<header class="hero bg-glow">
-  <div class="hero-content py-10 text-center lg:py-14">
-    <div class="max-w-2xl space-y-5">
-      <span class="inline-flex rounded-full bg-primary/10 p-3 text-primary">
-        <%= lucide_icon icon, class: "size-8", "aria-hidden": true %>
-      </span>
-
+<header class="bg-glow">
+  <div
+    class="
+      mx-auto grid max-w-6xl items-center gap-8 px-5 py-10 lg:grid-cols-2
+      lg:gap-12 lg:py-14 xl:px-0
+    "
+  >
+    <div class="space-y-5">
       <h1
         class="
           text-3xl leading-tight font-black tracking-tight text-balance
@@ -16,7 +17,15 @@
         <%= title %>
       </h1>
 
-      <p class="text-balance opacity-80 md:text-lg"><%= headline %></p>
+      <p class="highlight-link text-pretty opacity-80 md:text-lg">
+        <%= headline %>
+      </p>
+
+      <% if edit_url %>
+        <%= edit_link_to edit_url, hotkey: true %>
+      <% end %>
     </div>
+
+    <%= render "application/page_illustration", image: image %>
   </div>
 </header>

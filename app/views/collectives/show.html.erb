@@ -47,11 +47,8 @@
         </div>
       </div>
 
-      <%= image_tag "collective/workshop_with_pierre_2.jpeg",
-            alt: t(".workshop_caption"),
-            width: 1426,
-            height: 1080,
-            class: "aspect-4/3 w-full rounded-box object-cover shadow-xl" %>
+      <%= render "application/page_illustration",
+            image: "pages/collective/illustration.webp" %>
     </div>
   </header>
 
@@ -109,6 +106,15 @@
 
           <p class="leading-relaxed"><%= t(".goal_html") %></p>
         </div>
+
+        <%= image_tag "collective/workshop_with_pierre_2.jpeg",
+              alt: t(".workshop_caption"),
+              width: 1426,
+              height: 1080,
+              loading: :lazy,
+              class: "
+                aspect-4/3 w-full self-center rounded-box object-cover md:w-2/5
+              " %>
       </section>
     </div>
   </div>

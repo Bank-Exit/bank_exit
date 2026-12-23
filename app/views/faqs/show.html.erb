@@ -1,27 +1,13 @@
 <article>
-  <header class="hero bg-glow">
-    <div class="hero-content py-10 text-center lg:py-14">
-      <div class="max-w-2xl space-y-5">
-        <h1
-          class="
-            text-3xl leading-tight font-black tracking-tight text-balance
-            md:text-5xl
-          "
-        >
-          <%= t(".title") %>
-        </h1>
-
-        <p class="highlight-link opacity-80 md:text-lg">
-          <%= t(".headline_html",
-                contact_link: link_to(
-                  t(".contact_link"),
-                  "#contact",
-                  class: "whitespace-nowrap"
-                )) %>
-        </p>
-      </div>
-    </div>
-  </header>
+  <%= render "application/page_header",
+        image: "pages/faq/illustration.webp",
+        title: t(".title"),
+        headline: t(".headline_html",
+                    contact_link: link_to(
+                      t(".contact_link"),
+                      "#contact",
+                      class: "whitespace-nowrap"
+                    )) %>
 
   <div class="article-body max-w-3xl">
     <%= render "application/breadcrumb" %>
