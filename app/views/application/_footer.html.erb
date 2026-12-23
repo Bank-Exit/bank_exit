@@ -116,7 +116,14 @@
       <h2 class="footer-title"><%= t('.projects') %></h2>
 
       <% projects.each do |project| %>
-        <%= link_to project_path(project) do %>
+        <%= link_to project_path(project), class: "flex items-center gap-2" do %>
+          <%= themed_image_tag project.logo,
+                alt: "",
+                width: 24,
+                height: 24,
+                loading: :lazy,
+                class: "size-6 shrink-0 rounded object-cover" %>
+
           <%= project.title %>
         <% end %>
       <% end %>
