@@ -182,6 +182,16 @@ de:
       accounting_download:
         download_document: Dokument herunterladen
 
+  coins:
+    details:
+      links_title: Mehr erfahren
+      see_on_map: Händler auf der Karte anzeigen
+
+    navigation:
+      title: Weitere Währungen
+      previous: "Vorherige Währung: %{name}"
+      next: "Nächste Währung: %{name}"
+
   faqs:
     show:
       title: Häufig gestellte Fragen (FAQ)

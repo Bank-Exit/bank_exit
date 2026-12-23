@@ -30,7 +30,7 @@
   <% if @coins.present? %>
     <div class="flex items-center gap-2">
       <% @coins.each do |coin| %>
-        <%= link_to coin_path(id: coin.identifier),
+        <%= link_to coin_path(id: coin.identifier, among: @coins.map(&:identifier)),
               class: "avatar hover:scale-110 motion-safe:transition-transform",
               title: coin.name,
               data: { turbo_stream: true } do %>

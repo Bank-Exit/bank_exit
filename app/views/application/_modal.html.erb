@@ -1,4 +1,4 @@
-<%# locals: (id: nil, data: {}, modal_size: "", modal_title: nil, modal_body: nil, modal_body_html: nil, auto_open: false) %>
+<%# locals: (id: nil, data: {}, modal_size: "", modal_title: nil, modal_body: nil, modal_body_html: nil, modal_footer: nil, auto_open: false) %>
 
 <% is_turbo_confirm = id == "turbo-confirm"
 
@@ -68,6 +68,10 @@ title_id = "#{id.presence || "modal_#{SecureRandom.hex(4)}"}_title" %>
         <%= modal_body_html %>
       <% end %>
     </div>
+
+    <% if modal_footer.present? %>
+      <footer><%= modal_footer %></footer>
+    <% end %>
 
     <% if is_turbo_confirm %>
       <div class="modal-action justify-center">

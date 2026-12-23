@@ -183,6 +183,16 @@ fr:
       accounting_download:
         download_document: Télécharger le document
 
+  coins:
+    details:
+      links_title: Pour aller plus loin
+      see_on_map: Voir les commerçants sur la carte
+
+    navigation:
+      title: Autres monnaies
+      previous: "Monnaie précédente : %{name}"
+      next: "Monnaie suivante : %{name}"
+
   faqs:
     show:
       title: Foire Aux Questions (FAQ)

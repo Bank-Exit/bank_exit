@@ -182,6 +182,16 @@ es:
       accounting_download:
         download_document: Descargar el documento
 
+  coins:
+    details:
+      links_title: Para saber más
+      see_on_map: Ver los comercios en el mapa
+
+    navigation:
+      title: Otras monedas
+      previous: "Moneda anterior: %{name}"
+      next: "Moneda siguiente: %{name}"
+
   faqs:
     show:
       title: Preguntas más frecuentes (FAQ)

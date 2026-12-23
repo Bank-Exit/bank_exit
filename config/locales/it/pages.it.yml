@@ -182,6 +182,16 @@ it:
       accounting_download:
         download_document: Scarica il documento
 
+  coins:
+    details:
+      links_title: Per saperne di più
+      see_on_map: Mostra i commercianti sulla mappa
+
+    navigation:
+      title: Altre monete
+      previous: "Moneta precedente: %{name}"
+      next: "Moneta successiva: %{name}"
+
   faqs:
     show:
       title: Domande Frequenti (FAQ)

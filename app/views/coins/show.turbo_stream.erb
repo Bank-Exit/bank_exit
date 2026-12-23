@@ -1,19 +1,30 @@
-<%= turbo_stream.update :modal do %>
-  <%= render_modal modal_title: name_with_ticker(@coin),
-                   modal_size: "max-w-3xl",
-                   auto_open: true do %>
-    <% @coin.description.each do |description| %>
-      <p><%= description %></p>
-    <% end %>
+<% navigation = {
+  previous_coin: @previous_coin,
+  next_coin: @next_coin,
+  among: @among
+} %>
 
-    <% if @coin.links? %>
-      <ul class="list-disc list-inside mt-3">
-        <% @coin.links.each do |link| %>
-          <li class="truncate">
-            <%= link_to link, link, target: :_blank %>
-          </li>
-        <% end %>
-      </ul>
+<%# From one coin to another, the modal stays open: only its content changes. %>
+<% if params[:browse] && @next_coin %>
+  <%= turbo_stream.replace "coin_modal_title",
+                           partial: "coins/modal_title",
+                           locals: { coin: @coin } %>
+
+  <%= turbo_stream.replace "coin_modal_details",
+                           partial: "coins/details",
+                           locals: { coin: @coin } %>
+
+  <%= turbo_stream.replace "coin_modal_navigation",
+                           partial: "coins/navigation",
+                           locals: navigation %>
+<% else %>
+  <%= turbo_stream.update :modal do %>
+    <%# In a column, the content scrolls between the title and the footer. %>
+    <%= render_modal modal_title: render("coins/modal_title", coin: @coin),
+                     modal_size: "max-w-2xl flex flex-col",
+                     modal_footer: (render("coins/navigation", **navigation) if @next_coin),
+                     auto_open: true do %>
+      <%= render "coins/details", coin: @coin %>
     <% end %>
   <% end %>
 <% end %>

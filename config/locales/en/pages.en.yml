@@ -182,6 +182,16 @@ en:
       accounting_download:
         download_document: Download document
 
+  coins:
+    details:
+      links_title: Learn more
+      see_on_map: Show the merchants on the map
+
+    navigation:
+      title: Other coins
+      previous: "Previous coin: %{name}"
+      next: "Next coin: %{name}"
+
   faqs:
     show:
       title: Frequently Asked Questions (FAQ)

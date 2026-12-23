@@ -7,19 +7,6 @@ module CoinsHelper
     'contact_less' => 'lightning_contactless'
   }.freeze
 
-  def name_with_ticker(coin)
-    value = image_tag(icon_by_coin(coin.identifier),
-                      title: coin.name,
-                      alt: "Logo for #{coin.name}",
-                      loading: :lazy,
-                      class: 'w-10 rounded-full inline-flex mr-2')
-    value += coin.name
-
-    return value unless coin.ticker?
-
-    value + tag.span(" (#{coin.ticker})", class: 'opacity-70')
-  end
-
   def icon_by_coin(coin)
     "coins/logo-#{COIN_LOGO_ALIASES.fetch(coin.to_s, coin)}.svg"
   end
@@ -32,10 +19,11 @@ module CoinsHelper
     MerchantSearchQuery::COIN_ALIASES.keys.index_with { image_path(icon_by_coin(it)) }
   end
 
-  # Map filtered by one of the `Merchant#coins`. Lightning has no filter of its
-  # own on the map: it is included in the Bitcoin one, unless `onchain_only`.
+  # Map filtered by one of the `Merchant#coins` or by a `Coin` identifier.
+  # Lightning has no filter of its own on the map: it is included in the Bitcoin
+  # one, unless `onchain_only`.
   def map_path_for_coin(coin)
-    case coin.to_s
+    case COIN_LOGO_ALIASES.fetch(coin.to_s, coin.to_s)
     when 'bitcoin' then maps_path(coins: ['bitcoin'], onchain_only: '1')
     when 'lightning', 'lightning_contactless' then maps_path(coins: ['bitcoin'])
     else maps_path(coins: [coin])

@@ -1,0 +1,22 @@
+<%# locals: (coin:) %>
+
+<%# Only `span` elements: the title of a modal is a heading. %>
+<span id="coin_modal_title" class="flex items-center gap-4 pr-10">
+  <%= image_tag icon_by_coin(coin.identifier),
+                alt: "",
+                class: "size-16 shrink-0 rounded-full bg-white" %>
+
+  <span class="space-y-1">
+    <span class="flex flex-wrap items-center gap-x-2 text-xl">
+      <%= coin.name %>
+
+      <% if coin.ticker? %>
+        <span class="badge badge-soft"><%= coin.ticker %></span>
+      <% end %>
+    </span>
+
+    <span class="block text-sm font-normal text-base-content/70">
+      <%= coin.usage %>
+    </span>
+  </span>
+</span>

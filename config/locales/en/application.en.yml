@@ -76,6 +76,8 @@ en:
       access_prev_page: Go to previous page
       access_next_page: Go to next page
       access_page_subtitle: (when pagination is available)
+      change_coin: Switch to another coin
+      change_coin_subtitle: (when the details of a coin are open)
 
       toggle_keyboard_nav: Enable/Disable the single key shortcuts
       go_to_home: Go to home

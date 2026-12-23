@@ -1,0 +1,43 @@
+<%# locals: (previous_coin:, next_coin:, among: nil) %>
+
+<%# Turbo keeps the focus on the links thanks to their id. The arrow keys are
+    used alone: with Ctrl, they change the article or the page behind. %>
+<nav
+  id="coin_modal_navigation"
+  aria-label="<%= t(".title") %>"
+  class="flex justify-between gap-2 border-t border-base-300 pt-3"
+>
+  <%= link_to coin_path(id: previous_coin.identifier, among: among, browse: 1),
+              id: "coin_modal_previous",
+              class: "btn btn-sm btn-ghost",
+              aria: {
+                label: t(".previous", name: previous_coin.display_name),
+                keyshortcuts: "ArrowLeft"
+              },
+              data: {
+                turbo_stream: true,
+                controller: "hotkey",
+                action: "keydown.left@document->hotkey#click"
+              } do %>
+    <%= lucide_icon "arrow-left", class: "size-4", "aria-hidden": true %>
+    <%= previous_coin.display_name %>
+    <%= hotkey_label("◀︎", size: "xs") %>
+  <% end %>
+
+  <%= link_to coin_path(id: next_coin.identifier, among: among, browse: 1),
+              id: "coin_modal_next",
+              class: "btn btn-sm btn-ghost",
+              aria: {
+                label: t(".next", name: next_coin.display_name),
+                keyshortcuts: "ArrowRight"
+              },
+              data: {
+                turbo_stream: true,
+                controller: "hotkey",
+                action: "keydown.right@document->hotkey#click"
+              } do %>
+    <%= hotkey_label("▶︎", size: "xs") %>
+    <%= next_coin.display_name %>
+    <%= lucide_icon "arrow-right", class: "size-4", "aria-hidden": true %>
+  <% end %>
+</nav>

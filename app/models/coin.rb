@@ -11,6 +11,10 @@ class Coin
 
   attr_accessor :links, :description
 
+  def display_name
+    short_name.presence || name
+  end
+
   def ticker?
     ticker.present?
   end

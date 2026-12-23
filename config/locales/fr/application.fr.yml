@@ -76,6 +76,8 @@ fr:
       access_prev_page: Accéder à la page précédente
       access_next_page: Accéder à la page suivante
       access_page_subtitle: (lorsqu'une pagination est présente)
+      change_coin: Changer de monnaie
+      change_coin_subtitle: (lorsque la présentation d'une monnaie est ouverte)
 
       toggle_keyboard_nav: Activer/Désactiver les raccourcis clavier à une touche
       go_to_home: Accéder à l'accueil

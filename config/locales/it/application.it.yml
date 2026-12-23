@@ -76,6 +76,8 @@ it:
       access_prev_page: Vai alla pagina precedente
       access_next_page: Vai alla pagina successiva
       access_page_subtitle: (quando è presente la paginazione)
+      change_coin: Cambiare moneta
+      change_coin_subtitle: (quando la presentazione di una moneta è aperta)
 
       toggle_keyboard_nav: Attiva/Disattiva le scorciatoie da tastiera a un tasto
       go_to_home: Vai alla home

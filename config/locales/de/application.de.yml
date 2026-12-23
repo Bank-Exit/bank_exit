@@ -76,6 +76,8 @@ de:
       access_prev_page: Zur vorherigen Seite
       access_next_page: Zur nächsten Seite
       access_page_subtitle: (wenn eine Seitennavigation vorhanden ist)
+      change_coin: Währung wechseln
+      change_coin_subtitle: (wenn die Beschreibung einer Währung geöffnet ist)
 
       toggle_keyboard_nav: Einzeltasten-Tastaturkürzel aktivieren/deaktivieren
       go_to_home: Zur Startseite

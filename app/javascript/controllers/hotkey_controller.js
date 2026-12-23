@@ -24,6 +24,8 @@ export default class extends Controller {
       event.defaultPrevented ||
       isTyping(event) ||
       isDisabledCharacterKey(event) ||
+      // A closed modal stays in the page.
+      this.element.closest("dialog:not([open])") ||
       (event.key === "Escape" &&
         (document.querySelector("[popover]:popover-open") ||
           document.querySelector("dialog[open]")))
