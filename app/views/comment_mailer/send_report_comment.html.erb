@@ -1,8 +1,16 @@
 <p>Bonjour,</p>
 
+<% on_merchant = @comment.commentable_type == "Merchant" %>
+
 <p>
-  Un commentaire a été signalé sur le commerçant
-  <strong><%= @merchant.name %></strong> (ID: #<%= @merchant.identifier %>).
+  <% if on_merchant %>
+    Un commentaire a été signalé sur le commerçant
+    <strong><%= @commentable.name %></strong>
+    (ID: #<%= @commentable.identifier %>).
+  <% else %>
+    Un commentaire a été signalé sur la fiche d'annuaire
+    <strong><%= @commentable.name %></strong> (ID: #<%= @commentable.id %>).
+  <% end %>
 </p>
 
 <p>
@@ -30,19 +38,28 @@
 </div>
 
 <ul>
-  <li>
-    <%= link_to "Fiche du commerçant sur le site",
-          merchant_url(@merchant),
-          target: :_blank,
-          rel: "noopener" %>
-  </li>
+  <% if on_merchant %>
+    <li>
+      <%= link_to "Fiche du commerçant sur le site",
+            merchant_url(@commentable),
+            target: :_blank,
+            rel: "noopener" %>
+    </li>
 
-  <li>
-    <%= link_to "Fiche du commerçant sur OpenStreetMap",
-          @merchant.osm_link,
-          target: :_blank,
-          rel: "noopener" %>
-  </li>
+    <li>
+      <%= link_to "Fiche du commerçant sur OpenStreetMap",
+            @commentable.osm_link,
+            target: :_blank,
+            rel: "noopener" %>
+    </li>
+  <% else %>
+    <li>
+      <%= link_to "Fiche d'annuaire sur le site",
+            directory_url(@commentable),
+            target: :_blank,
+            rel: "noopener" %>
+    </li>
+  <% end %>
 </ul>
 
 <p>

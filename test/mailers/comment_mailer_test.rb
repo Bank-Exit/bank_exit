@@ -17,6 +17,19 @@ class CommentMailerTest < ActionMailer::TestCase
     assert_includes @mail.body.encoded, I18n.t('activerecord.attributes.comment.flag_reasons.spam')
   end
 
+  test 'should link to the directory of the reported comment' do
+    directory = FactoryBot.create(:directory)
+    comment = FactoryBot.create(:comment, commentable: directory, flag_reason: :spam)
+
+    mail = CommentMailer.with(comment: comment, description: 'Lorem ipsum spam').send_report_comment
+
+    [mail.html_part, mail.text_part].each do |part|
+      assert_includes part.decoded, directory.name
+      assert_includes part.decoded, "/directory/#{directory.to_param}"
+      assert_not_includes part.decoded, 'OpenStreetMap'
+    end
+  end
+
   test 'should keep a text copy of the report of a comment' do
     freeze_time
 

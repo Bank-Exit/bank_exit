@@ -12,4 +12,4 @@ es:
 
   comment_mailer:
     send_report_comment:
-      subject: "[Bank-Exit] Reporte de un comentario en la ficha de un comerciante"
+      subject: "[Bank-Exit] Reporte de un comentario"

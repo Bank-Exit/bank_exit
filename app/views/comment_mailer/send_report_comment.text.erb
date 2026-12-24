@@ -1,6 +1,10 @@
 Bonjour,
 
-Un commentaire a été signalé sur le commerçant **<%= @merchant.name %>** (ID: #<%= @merchant.identifier %>).
+<% if @comment.commentable_type == "Merchant" %>
+Un commentaire a été signalé sur le commerçant **<%= @commentable.name %>** (ID: #<%= @commentable.identifier %>).
+<% else %>
+Un commentaire a été signalé sur la fiche d'annuaire **<%= @commentable.name %>** (ID: #<%= @commentable.id %>).
+<% end %>
 
 ========================
 
@@ -16,8 +20,12 @@ Raison : **<%= Comment.human_enum_name(:flag_reason, @comment.flag_reason) %>**
 
 ========================
 
-- Fiche commerçant sur Bank-Exit : <%= merchant_url(@merchant) %>
-- Commerçant sur OpenStreetMap : <%= @merchant.osm_link %>
+<% if @comment.commentable_type == "Merchant" %>
+- Fiche commerçant sur Bank-Exit : <%= merchant_url(@commentable) %>
+- Commerçant sur OpenStreetMap : <%= @commentable.osm_link %>
+<% else %>
+- Fiche d'annuaire sur Bank-Exit : <%= directory_url(@commentable) %>
+<% end %>
 
 Veuillez vérifier la pertinence de la demande et la traiter en conséquence.
 

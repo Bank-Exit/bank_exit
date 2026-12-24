@@ -3,9 +3,10 @@ class CommentMailer < ApplicationMailer
     @comment = params[:comment]
     @description = params[:description]
 
-    @merchant = @comment.commentable.decorate
+    # A merchant or a directory.
+    @commentable = @comment.commentable.decorate
 
-    store_text_copy(comment: @comment, merchant: @merchant, description: @description)
+    store_text_copy(comment: @comment, commentable: @commentable, description: @description)
 
     mail
   end

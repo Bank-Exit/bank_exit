@@ -12,4 +12,4 @@ fr:
 
   comment_mailer:
     send_report_comment:
-      subject: "[Sortie de Banque] Signalement d'un commentaire sur une fiche commerçant"
+      subject: "[Sortie de Banque] Signalement d'un commentaire"

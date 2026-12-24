@@ -12,4 +12,4 @@ de:
 
   comment_mailer:
     send_report_comment:
-      subject: "[Bank-Exit] Meldung eines Kommentars im Händlerprofil"
+      subject: "[Bank-Exit] Meldung eines Kommentars"
