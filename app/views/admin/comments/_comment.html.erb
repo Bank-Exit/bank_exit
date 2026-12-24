@@ -13,7 +13,7 @@
 
       <div>
         <div class="font-semibold">
-          <%= link_to polymorphic_path([:admin, commentable]) do %>
+          <%= link_to admin_commentable_path(comment.commentable) do %>
             <%= commentable.name %>
           <% end %>
         </div>

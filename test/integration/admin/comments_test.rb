@@ -23,6 +23,16 @@ module Admin
       assert_select 'nav.tabs a[href$="/admin/comments"]', count: 1
     end
 
+    test 'should link the comment of a directory to its form' do
+      directory = FactoryBot.create(:directory)
+      FactoryBot.create(:comment, commentable: directory)
+      sign_in_with_role(:super_admin)
+
+      get '/en/admin/comments'
+
+      assert_select "tbody a[href='/en/admin/directories/#{directory.to_param}/edit']", count: 1
+    end
+
     test 'should filter the comments by rating in both tabs' do
       FactoryBot.create(:comment, rating: 2)
       FactoryBot.create(:comment, :flagged, rating: 2)
