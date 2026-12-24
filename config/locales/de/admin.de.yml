@@ -220,8 +220,14 @@ de:
       destroy:
         notice: MerchantSync wurde erfolgreich gelöscht
       show:
+        download_json: OSM-Daten herunterladen (JSON)
+        json_unavailable: "OSM-Daten nicht verfügbar: Nur die neueste Datei wird aufbewahrt."
+        no_update: Keine Änderungen vorhanden
         rerun_failed_steps: Fehlgeschlagene Schritte erneut ausführen
         rerun_failed_steps_confirm: "Möchten Sie die fehlgeschlagenen Schritte, die wiederholt werden können, erneut ausführen?"
+      too_much_data:
+        message: Zu viele Daten, um sie hier anzuzeigen.
+        read_as_json: JSON öffnen
       failed_steps_reruns:
         create:
           notice:
@@ -230,7 +236,7 @@ de:
       merchant_syncs:
         empty_results: Es gibt keinen Verlauf anzuzeigen
       actions:
-        see_on_nostr: Veröffentlichung auf Nostr ansehen
+        see_on_nostr: Auf Nostr ansehen
         publish_on_nostr: Auf Nostr veröffentlichen
         create_confirm: Möchten Sie die neuen Händler auf Nostr veröffentlichen?
 

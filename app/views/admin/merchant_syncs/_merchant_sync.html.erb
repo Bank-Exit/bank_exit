@@ -2,26 +2,28 @@
 
 <tr id="<%= dom_id(merchant_sync) %>">
   <td>
-    <span class="font-bold">#<%= merchant_sync.id %></span>
+    <span class="font-semibold">#<%= merchant_sync.id %></span>
   </td>
 
   <td>
-    <div class="<%= class_names('badge badge-outline', 'badge-success': merchant_sync.task?, 'badge-info': !merchant_sync.task?) %>">
-      <%= MerchantSync.human_enum_name(:instigator, merchant_sync.instigator) %>
-    </div>
+    <%= render 'admin/shared/icon_label',
+               icon: merchant_sync.task? ? 'clock' : 'user',
+               text: MerchantSync.human_enum_name(:instigator, merchant_sync.instigator),
+               color_class: merchant_sync.task? ? 'text-success-strong' : 'text-info-strong' %>
   </td>
 
   <td>
-    <div class="<%= class_names('badge badge-outline', 'badge-success': merchant_sync.sync?, 'badge-warning': !merchant_sync.sync?) %>">
-      <%= MerchantSync.human_enum_name(:mode, merchant_sync.mode) %>
-    </div>
+    <%= render 'admin/shared/icon_label',
+               icon: merchant_sync.sync? ? 'refresh-cw' : 'brush-cleaning',
+               text: MerchantSync.human_enum_name(:mode, merchant_sync.mode),
+               color_class: merchant_sync.sync? ? 'text-primary' : 'text-warning-strong' %>
   </td>
 
-  <td>
+  <td class="whitespace-nowrap">
     <%= l(merchant_sync.started_at) %>
   </td>
 
-  <td>
+  <td class="whitespace-nowrap">
     <% if merchant_sync.ended_at %>
       <%= l(merchant_sync.ended_at) %>
     <% else %>
@@ -35,9 +37,14 @@
     <% elsif merchant_sync.pending? %>
       <div class="skeleton h-5 w-full"></div>
     <% else %>
-      <div class="<%= class_names('badge badge-success', 'opacity-25': !merchant_sync.added_merchants_count.positive?) %>">
+      <span
+        class="<%= class_names(
+          'tabular-nums',
+          'font-semibold text-success-strong': merchant_sync.added_merchants_count.positive?
+        ) %>"
+      >
         <%= merchant_sync.added_merchants_count %>
-      </div>
+      </span>
     <% end %>
   </td>
 
@@ -47,9 +54,14 @@
     <% elsif merchant_sync.pending? %>
       <div class="skeleton h-5 w-full"></div>
     <% else %>
-      <div class="<%= class_names('badge badge-warning', 'opacity-25': !merchant_sync.updated_merchants_count.positive?) %>">
+      <span
+        class="<%= class_names(
+          'tabular-nums',
+          'font-semibold text-warning-strong': merchant_sync.updated_merchants_count.positive?
+        ) %>"
+      >
         <%= merchant_sync.updated_merchants_count %>
-      </div>
+      </span>
     <% end %>
   </td>
 
@@ -57,33 +69,22 @@
     <% if merchant_sync.pending? %>
       <div class="skeleton h-5 w-full"></div>
     <% else %>
-      <div class="<%= class_names('badge badge-error', 'opacity-25': !merchant_sync.soft_deleted_merchants_count.positive?) %>">
+      <span
+        class="<%= class_names(
+          'tabular-nums',
+          'font-semibold text-error-strong': merchant_sync.soft_deleted_merchants_count.positive?
+        ) %>"
+      >
         <%= merchant_sync.soft_deleted_merchants_count %>
-      </div>
+      </span>
     <% end %>
   </td>
 
   <td>
-    <% label_value = MerchantSync.human_enum_name(:status, merchant_sync.status) %>
-
     <div class="flex items-center gap-2">
-      <% if merchant_sync.success? %>
-        <div class="badge badge-success">
-          <%= label_value %>
-        </div>
-      <% elsif merchant_sync.error? %>
-        <div class="badge badge-error">
-          <%= label_value %>
-        </div>
-      <% elsif merchant_sync.success_with_error? %>
-        <div class="badge badge-warning">
-          <%= label_value %>
-        </div>
-      <% else %>
-        <div class="badge badge-soft animate-pulse">
-          <%= label_value %>
-        </div>
-      <% end %>
+      <%= render 'admin/shared/dot',
+                 text: MerchantSync.human_enum_name(:status, merchant_sync.status),
+                 status: merchant_sync_status_class(merchant_sync) %>
 
       <% if merchant_sync.notes.present? %>
         <%= render 'application/tooltip',
@@ -107,7 +108,7 @@
 <% if merchant_sync.pending? %>
   <tr id="<%= dom_target(merchant_sync, :steps_row) %>" class="bg-transparent">
     <td
-      class="mockup-code"
+      class="admin-steps mockup-code rounded-none"
       colspan="100%"
       id="<%= dom_target(merchant_sync, :steps) %>"
     >

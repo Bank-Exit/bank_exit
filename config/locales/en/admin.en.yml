@@ -220,8 +220,14 @@ en:
       destroy:
         notice: MerchantSync has been removed
       show:
+        download_json: Download the OSM data (JSON)
+        json_unavailable: "OSM data unavailable: only the most recent file is kept."
+        no_update: No update to show
         rerun_failed_steps: Run the failed steps again
         rerun_failed_steps_confirm: "Do you want to run the failed steps which can be run again?"
+      too_much_data:
+        message: There is too much data to display here.
+        read_as_json: Open the JSON
       failed_steps_reruns:
         create:
           notice:
@@ -230,7 +236,7 @@ en:
       merchant_syncs:
         empty_results: There is no history to display
       actions:
-        see_on_nostr: See post on Nostr
+        see_on_nostr: See on Nostr
         publish_on_nostr: Publish on Nostr
         create_confirm: Do you confirm to publish new merchants on Nostr ?
 

@@ -22,22 +22,17 @@
                     url: admin_merchant_syncs_path(turbo_stream: true),
                     method: :get,
                     html: {
-                      class: 'w-full lg:w-1/2 mx-auto mb-6',
+                      class: 'mx-auto sm:max-w-sm',
                       data: {
                         turbo_stream: true,
                         controller: 'admin--search',
-                        action: 'keyup->admin--search#submit'
+                        action: 'input->admin--search#submit'
                       }
                     } do |f| %>
   <%= f.input :query,
               label: false,
               placeholder: t('simple_form.placeholders.merchant_sync.query'),
-              input_html: {
-                value: params.dig(:query),
-                data: {
-                  admin__search_target: :query
-                }
-              },
+              input_html: { value: params[:query] },
               wrapper: false %>
 <% end %>
 

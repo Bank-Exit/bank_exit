@@ -156,7 +156,7 @@ en:
         title: Webpage title
 
       merchant_sync:
-        query: Search by keywords or ID in OpenStreetMap data
+        query: Search by keywords or OSM ID
 
     prompts:
       questions:

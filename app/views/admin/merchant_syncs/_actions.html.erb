@@ -2,44 +2,55 @@
 
 <% content_for :dropdown_menu, flush: true do %>
   <li>
-    <%= show_link_to admin_merchant_sync_path(merchant_sync),
-                     label: t('details'),
-                     data: {
-                       turbo_stream: true
-                     } %>
+    <%= row_action_link admin_merchant_sync_path(merchant_sync),
+                        t('details'),
+                        icon: 'eye',
+                        data: { turbo_stream: true } %>
   </li>
-
-  <% if merchant_sync.nostr_event? %>
-    <li>
-      <% event_id = merchant_sync.nostr_event.event_identifier %>
-
-      <%= show_link_to njump_url(event_id), target: :_blank do %>
-        <%= social_contact_icon(:nostr) %>
-        <%= t('.see_on_nostr') %>
-      <% end %>
-    </li>
-  <% elsif allowed_to?(:create?, merchant_sync, with: Admin::NostrEventPolicy) %>
-    <li>
-      <%= create_link_to admin_merchant_sync_nostr_events_path(merchant_sync),
-                         turbo_confirm: t('.create_confirm') do %>
-        <%= social_contact_icon(:nostr) %>
-        <%= t('.publish_on_nostr') %>
-      <% end %>
-    </li>
-  <% end %>
 
   <%# Careful: condition does not work with Turbo broadcast %>
   <% if allowed_to?(:update?, merchant_sync, namespace: Admin) %>
     <li>
-      <%= edit_link_to edit_admin_merchant_sync_path(merchant_sync) %>
+      <%= row_action_link edit_admin_merchant_sync_path(merchant_sync),
+                          t('edit'),
+                          icon: 'pencil' %>
+    </li>
+  <% end %>
+
+  <% if merchant_sync.nostr_event? %>
+    <li>
+      <%= row_action_link njump_url(merchant_sync.nostr_event.event_identifier),
+                          t('.see_on_nostr'),
+                          icon: 'radio',
+                          target: :_blank %>
+    </li>
+  <% elsif allowed_to?(:create?, merchant_sync, with: Admin::NostrEventPolicy) %>
+    <li>
+      <%= row_action_link admin_merchant_sync_nostr_events_path(merchant_sync),
+                          t('.publish_on_nostr'),
+                          icon: 'radio',
+                          level: :sensitive,
+                          data: {
+                            turbo_method: :post,
+                            turbo_confirm: t('.create_confirm')
+                          } %>
     </li>
   <% end %>
 
   <% if allowed_to?(:destroy?, merchant_sync, namespace: Admin) %>
+    <li></li>
+
     <li>
-      <%= destroy_link_to admin_merchant_sync_path(merchant_sync) %>
+      <%= row_action_link admin_merchant_sync_path(merchant_sync),
+                          t('destroy'),
+                          icon: 'trash',
+                          level: :destructive,
+                          data: {
+                            turbo_method: :delete,
+                            turbo_confirm: t('destroy_confirm')
+                          } %>
     </li>
   <% end %>
 <% end %>
 
-<%= render 'application/dropdown_actions', item: merchant_sync %>
+<%= render 'admin/shared/row_actions', item: merchant_sync %>

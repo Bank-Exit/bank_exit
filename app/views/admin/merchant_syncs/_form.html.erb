@@ -1,97 +1,79 @@
 <%# locals: (merchant_sync:) %>
 
 <%= simple_form_for [:admin, merchant_sync],
-                    html: {
-                      class: 'space-y-8'
-                    } do |f| %>
-  <%= render 'application/form_errors', record: merchant_sync %>
+                    html: { class: 'admin-form' } do |f| %>
+  <%= render 'application/form_errors',
+             record: merchant_sync,
+             html_class: 'mb-8' %>
 
-  <div class="alert alert-error">
-    <p class="flex items-center gap-2">
-      <%= lucide_icon 'triangle-alert' %> Only use this form if you know what
-      you are doing!
-    </p>
+  <div class="alert alert-error alert-outline mb-8">
+    <%= lucide_icon 'triangle-alert' %>
+    <p>Only use this form if you know what you are doing!</p>
   </div>
 
-  <div class="flex flex-col lg:flex-row items-center justify-between gap-3">
-    <%= f.input :id, disabled: true %>
-    <%= f.input :started_at, html5: true, disabled: true %>
-    <%= f.input :ended_at, html5: true, disabled: true %>
-  </div>
+  <section class="admin-section">
+    <%= render 'admin/shared/section_header',
+               title: t('admin.shared.form_sections.information') %>
 
-  <div class="flex flex-col lg:flex-row items-center justify-between gap-3">
-    <%= f.input :added_merchants_count %>
-    <%= f.input :updated_merchants_count %>
-    <%= f.input :soft_deleted_merchants_count %>
-  </div>
+    <div class="space-y-5">
+      <div class="grid gap-5 sm:grid-cols-3">
+        <%= f.input :id, disabled: true %>
+        <%= f.input :started_at, html5: true, disabled: true %>
+        <%= f.input :ended_at, html5: true, disabled: true %>
+        <%= f.input :added_merchants_count %>
+        <%= f.input :updated_merchants_count %>
+        <%= f.input :soft_deleted_merchants_count %>
+      </div>
 
-  <%= f.input :notes %>
+      <%= f.input :notes %>
+    </div>
+  </section>
 
-  <div class="divider divider-primary">
-    Merchants payloads
-  </div>
+  <section class="admin-section">
+    <%= render 'admin/shared/section_header', title: 'Merchants payloads' %>
 
-  <%= f.input :payload_added_merchants,
-              as: :text,
-              input_html: {
-                rows: 18,
-                value: JSON.pretty_generate(merchant_sync.payload_added_merchants),
-                class: 'font-mono max-h-96'
-              } %>
-
-  <%= f.input :payload_updated_merchants,
-              as: :text,
-              input_html: {
-                rows: 18,
-                value: JSON.pretty_generate(merchant_sync.payload_updated_merchants),
-                class: 'font-mono max-h-96'
-              } %>
-
-  <%= f.input :payload_soft_deleted_merchants,
-              as: :text,
-              input_html: {
-                rows: 18,
-                value: JSON.pretty_generate(merchant_sync.payload_soft_deleted_merchants),
-                class: 'font-mono max-h-96'
-              } %>
-
-  <%= f.input :payload_countries,
-              as: :text,
-              input_html: {
-                rows: 18,
-                value: JSON.pretty_generate(merchant_sync.payload_countries),
-                class: 'font-mono max-h-96'
-              } %>
+    <div class="space-y-5">
+      <% %i[
+           payload_added_merchants
+           payload_updated_merchants
+           payload_soft_deleted_merchants
+           payload_countries
+         ].each do |payload| %>
+        <%= f.input payload,
+                    as: :text,
+                    input_html: {
+                      rows: 18,
+                      value: JSON.pretty_generate(merchant_sync.public_send(payload)),
+                      class: 'font-mono max-h-96'
+                    } %>
+      <% end %>
+    </div>
+  </section>
 
   <% if f.object.nostr_event %>
-    <div class="divider divider-secondary">
-      Nostr <%= social_contact_icon(:nostr, klass: 'w-16 -ml-3') %>
-    </div>
-    <%= f.simple_fields_for :nostr_event do |ff| %>
-      <div class="flex flex-col lg:flex-row gap-3">
-        <div class="space-y-2">
+    <section class="admin-section">
+      <%= render 'admin/shared/section_header', title: 'Nostr' %>
+
+      <div class="space-y-5">
+        <%= f.simple_fields_for :nostr_event do |ff| %>
           <%= ff.input :identifier, disabled: true %>
           <%= ff.input :event_identifier %>
 
-          <%= ff.input :payload_response,
-                       as: :text,
-                       input_html: {
-                         rows: 18,
-                         value: JSON.pretty_generate(ff.object.payload_response),
-                         class: 'font-mono max-h-96'
-                       } %>
-        </div>
-
-        <%= ff.input :payload_event,
-                     as: :text,
-                     input_html: {
-                       rows: 18,
-                       value: JSON.pretty_generate(ff.object.payload_event),
-                       class: 'font-mono max-h-96'
-                     } %>
+          <% %i[payload_response payload_event].each do |payload| %>
+            <%= ff.input payload,
+                         as: :text,
+                         input_html: {
+                           rows: 18,
+                           value: JSON.pretty_generate(ff.object.public_send(payload)),
+                           class: 'font-mono max-h-96'
+                         } %>
+          <% end %>
+        <% end %>
       </div>
-    <% end %>
+    </section>
   <% end %>
 
-  <%= f.button :submit %>
+  <%= render 'admin/shared/form_footer',
+             f: f,
+             cancel_url: admin_merchant_syncs_path %>
 <% end %>

@@ -156,7 +156,7 @@ es:
         title: Título de la página
 
       merchant_sync:
-        query: Buscar por palabras clave o ID en los datos de OpenStreetMap
+        query: Buscar por palabras clave o ID de OSM
 
     prompts:
       questions:

@@ -156,7 +156,7 @@ fr:
         title: Le titre de ma page
 
       merchant_sync:
-        query: Rechercher par mots-clés ou ID dans les données OpenStreetMap
+        query: Rechercher par mots-clés ou ID OSM
 
     prompts:
       questions:

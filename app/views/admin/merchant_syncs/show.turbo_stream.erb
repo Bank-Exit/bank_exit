@@ -1,20 +1,45 @@
 <%= turbo_stream.update :modal do %>
-  <% content_for(:modal_title) do %>
-    <div class="flex items-center gap-3">
-      <% if @merchant_sync.raw_json.attached? %>
-        <%= link_to rails_blob_path(@merchant_sync.raw_json, disposition: "attachment"),
-              class: "btn btn-square btn-soft btn-success" do %>
-          <%= lucide_icon "file-braces-corner", class: "w-5" %>
-        <% end %>
+  <% footer = capture do %>
+    <% if @merchant_sync.raw_json.attached? %>
+      <%= link_to rails_blob_path(@merchant_sync.raw_json, disposition: "attachment"),
+                  class: "btn btn-sm btn-soft btn-info text-info-strong" do %>
+        <%= lucide_icon "file-braces-corner", class: "size-4" %>
+        <%= t(".download_json") %>
       <% end %>
+    <% elsif @merchant_sync.sync? %>
+      <p class="mr-auto text-sm text-base-content/70">
+        <%= t(".json_unavailable") %>
+      </p>
+    <% end %>
 
-      <%= @merchant_sync.sync? ? "Sync" : "Cleanup" %>
-      <%= l(@merchant_sync.started_at) %>
-    </div>
+    <% if allowed_to?(:rerun_failed_steps?, @merchant_sync, namespace: Admin) %>
+      <%= create_link_to admin_merchant_sync_failed_steps_rerun_path(@merchant_sync),
+                         turbo_confirm: t(".rerun_failed_steps_confirm") do %>
+        <%= lucide_icon "rotate-ccw", class: "inline-flex w-4" %>
+        <%= t(".rerun_failed_steps") %>
+      <% end %>
+    <% end %>
   <% end %>
 
-  <%= render_modal auto_open: true,
-                   modal_size: @merchant_sync.error? ? "max-w-5xl" : "max-w-3xl" do %>
+  <% subtitle = capture do %>
+    <span class="flex flex-wrap items-center gap-x-4 gap-y-1">
+      <%= render "admin/shared/dot",
+                 text: MerchantSync.human_enum_name(:status, @merchant_sync.status),
+                 status: merchant_sync_status_class(@merchant_sync) %>
+
+      <span>
+        <%= [@merchant_sync.started_at, @merchant_sync.ended_at].compact.map { l(it) }.join(" → ") %>
+      </span>
+    </span>
+  <% end %>
+
+  <%= render_modal modal_title: "#{MerchantSync.human_enum_name(:mode, @merchant_sync.mode)} ##{@merchant_sync.id}",
+                   modal_subtitle: subtitle,
+                   modal_icon: @merchant_sync.sync? ? "refresh-cw" : "brush-cleaning",
+                   modal_icon_class: "text-primary",
+                   modal_size: @merchant_sync.error? ? "max-w-5xl" : "max-w-3xl",
+                   modal_footer: footer,
+                   auto_open: true do %>
     <% if @merchant_sync.success? || @merchant_sync.success_with_error? %>
       <% if @merchant_sync.with_details? %>
         <% if @merchant_sync.added_merchants_count > 0 %>
@@ -28,7 +53,6 @@
               <pre class="collapse-content json-colorized"><%= merchant_sync_payload_html(payload.colorize) %></pre>
             <% else %>
               <%= render "admin/merchant_syncs/too_much_data",
-                         kind: "new",
                          url: admin_merchant_sync_path(@merchant_sync, new: true, format: :json) %>
             <% end %>
           <% end %>
@@ -55,7 +79,6 @@
               <% end %>
             <% else %>
               <%= render "admin/merchant_syncs/too_much_data",
-                         kind: "updated",
                          url: admin_merchant_sync_path(@merchant_sync, updated: true, format: :json) %>
             <% end %>
           <% end %>
@@ -73,7 +96,6 @@
               <pre class="collapse-content json-colorized"><%= merchant_sync_payload_html(payload.colorize) %></pre>
             <% else %>
               <%= render "admin/merchant_syncs/too_much_data",
-                         kind: "deleted",
                          url: admin_merchant_sync_path(@merchant_sync, deleted: true, format: :json) %>
             <% end %>
           <% end %>
@@ -96,14 +118,14 @@
           <% end %>
         <% end %>
       <% else %>
-        <p class="italic text-center my-2">
-          No update to show
+        <p class="text-base-content/70">
+          <%= t("admin.merchant_syncs.show.no_update") %>
         </p>
       <% end %>
     <% end %>
 
     <% if @merchant_sync.merchant_sync_steps.any? %>
-      <div class="mockup-code">
+      <div class="admin-steps mockup-code">
         <%= render @merchant_sync.merchant_sync_steps %>
       </div>
     <% end %>
@@ -117,16 +139,6 @@
           <pre class="collapse-content json-colorized"><%= json_highlight(step.payload_error) %></pre>
         <% end %>
       <% end %>
-    <% end %>
-
-    <% if allowed_to?(:rerun_failed_steps?, @merchant_sync, namespace: Admin) %>
-      <div class="flex justify-end mt-3">
-        <%= create_link_to admin_merchant_sync_failed_steps_rerun_path(@merchant_sync),
-                           turbo_confirm: t(".rerun_failed_steps_confirm") do %>
-          <%= lucide_icon "rotate-ccw", class: "inline-flex w-4" %>
-          <%= t(".rerun_failed_steps") %>
-        <% end %>
-      </div>
     <% end %>
   <% end %>
 <% end %>

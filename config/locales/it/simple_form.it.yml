@@ -157,7 +157,7 @@ it:
         title: Titolo della pagina web
 
       merchant_sync:
-        query: Cerca per parole chiave o ID nei dati di OpenStreetMap
+        query: Cerca per parole chiave o ID OSM
 
     prompts:
       questions:

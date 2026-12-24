@@ -1,11 +1,13 @@
-<%# locals: (title:, status: nil, count: nil, klass: "bg-base-200 border border-base-300") %>
+<%# locals: (title:, status: "status-primary", count: nil, klass: "border border-base-content/15") %>
 
 <details class="collapse collapse-arrow <%= klass %>">
-  <summary class="collapse-title font-semibold">
-    <span class="<%= class_names("status", status) %>"></span>
+  <summary class="collapse-title flex items-center gap-2 font-medium">
+    <span class="status admin-dot <%= status %>"></span>
     <%= title %>
     <% if count %>
-      (<%= count %>)
+      <span class="badge badge-primary badge-sm font-semibold tabular-nums">
+        <%= number_with_delimiter(count) %>
+      </span>
     <% end %>
   </summary>
 

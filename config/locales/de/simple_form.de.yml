@@ -156,7 +156,7 @@ de:
         title: Titel der Webseite
 
       merchant_sync:
-        query: Suche nach Stichwörtern oder ID in den OpenStreetMap-Daten
+        query: Suche nach Stichwörtern oder OSM-ID
 
     prompts:
       questions:
