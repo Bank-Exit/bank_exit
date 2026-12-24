@@ -14,7 +14,7 @@ class StatisticsController < PublicController
   # @route GET /stats (stats)
   def show
     @created_on = Date.parse(params[:created_on])
-  rescue TypeError, Date::Error
+  rescue TypeError, ArgumentError
     @created_on = Date.current
   end
 
@@ -28,7 +28,7 @@ class StatisticsController < PublicController
     begin
       @date = Date.parse(params[:date])
       @date = Date.current if @date.future?
-    rescue TypeError, Date::Error
+    rescue TypeError, ArgumentError
       @date = Date.current
     end
 

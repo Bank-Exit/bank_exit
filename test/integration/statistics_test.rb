@@ -200,6 +200,14 @@ class StatisticsTest < ActionDispatch::IntegrationTest
     assert_equal I18n.with_locale(:en) { merchant.to_osm_map.as_json }, response.parsed_body.first
   end
 
+  %w[/en/stats?created_on /en/stats/daily_merchants?date].each do |path|
+    test "should ignore a date which is too long in #{path}" do
+      get "#{path}=#{'1' * 200}"
+
+      assert_response :ok
+    end
+  end
+
   test 'should remember whether to include the ATMs' do
     post '/statistics/toggle_atms', params: { include_atms: 'true' }
 

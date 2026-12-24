@@ -58,6 +58,7 @@ module Merchants
       'no survey date in the future' => [{ 'survey:date' => '2099-01-01' }, { last_survey_on: nil }],
       'the valid survey date' => [{ 'check_date' => 'fake', 'survey:date' => '2024-07-23' },
                                   { last_survey_on: '2024-07-23' }],
+      'no survey date when it is too long' => [{ 'survey:date' => '1' * 200 }, { last_survey_on: nil }],
       'a KYC' => [{ 'payment:kyc' => 'yes' }, { ask_kyc: true }],
       'no KYC' => [{ 'payment:kyc' => 'no' }, { ask_kyc: false }],
       'an unknown KYC' => [{}, { ask_kyc: nil }]

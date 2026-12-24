@@ -256,7 +256,7 @@ module Merchants
       dates = properties.values_at(*SURVEY_DATE_KEYS).compact_blank.filter_map do |value|
         date = Date.parse(value)
         date unless date.future?
-      rescue Date::Error
+      rescue ArgumentError # Also raised for a value which is too long
         nil
       end
 
