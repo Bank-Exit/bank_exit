@@ -1,8 +1,20 @@
 <%# locals: (record:, html_class: nil) %>
 
 <% if record.errors.any? %>
-  <div class="<%= class_names('alert alert-error', html_class) %>" role="alert">
-    <ul class="list-disc list-inside">
+  <div
+    class="<%= class_names(
+      "alert alert-error alert-soft items-start scroll-mt-24",
+      html_class
+    ) %>"
+    role="alert"
+    data-controller="form-errors"
+    data-action="turbo:morph@window->form-errors#show"
+  >
+    <%= lucide_icon "triangle-alert",
+          class: "mt-0.5 size-4 shrink-0",
+          "aria-hidden": true %>
+
+    <ul class="space-y-1">
       <% record.errors.each do |error| %>
         <li><%= error.full_message %></li>
       <% end %>
