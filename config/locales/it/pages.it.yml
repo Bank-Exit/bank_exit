@@ -330,6 +330,7 @@ it:
 
   proposals:
     rate_limited: "Hai inviato questo modulo troppe volte di seguito. Attendi %{minutes} minuti prima di riprovare: i dati inseriti sono conservati."
+    too_many_delivery_zones: "Puoi indicare al massimo %{count} zone di consegna."
     kind_switch:
       label: "Tipo di attività"
       merchant:

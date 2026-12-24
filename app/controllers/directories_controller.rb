@@ -3,6 +3,9 @@ class DirectoriesController < PublicController
 
   FAQ_IDENTIFIERS = %w[map_vs_directory online_shops geolocation first_steps].freeze
 
+  # Delivery zones of a proposal. Each one queries Nominatim.
+  MAX_DELIVERY_ZONES = 20
+
   rate_limit_submissions with: :render_rate_limited_form
 
   # Each new position queries Nominatim, which allows about one request per
@@ -93,6 +96,11 @@ class DirectoriesController < PublicController
 
     if spam?(@directory.nickname)
       redirect_to directories_path, notice: t('.notice')
+    elsif too_many_delivery_zones?
+      message = t('proposals.too_many_delivery_zones', count: MAX_DELIVERY_ZONES)
+      @directory.errors.add(:base, message)
+
+      render_form(status: :unprocessable_content)
     elsif @directory.save
       DirectoryMailer
         .with(
@@ -115,6 +123,11 @@ class DirectoriesController < PublicController
       directory.requested_by_user = true
       directory.enabled = false
     end
+  end
+
+  # Checked before the validation, which geocodes each zone.
+  def too_many_delivery_zones?
+    @directory.delivery_zones.size > MAX_DELIVERY_ZONES
   end
 
   def render_rate_limited_form

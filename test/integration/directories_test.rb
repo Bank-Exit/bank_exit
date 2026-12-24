@@ -341,6 +341,20 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test 'should not geocode nor save a directory with too many delivery zones' do
+    zones = Array.new(DirectoriesController::MAX_DELIVERY_ZONES + 1) { |index| [index.to_s, { mode: 'city', value: 'Paris' }] }
+
+    assert_no_difference(-> { Directory.count }) do
+      stub_method(Geocoder, :search, ->(*) { flunk 'The zones must not be geocoded' }) do
+        post_directory(name_en: 'Nouveau', description_en: 'Desc', category: :food,
+                       delivery_zones_attributes: zones.to_h)
+      end
+    end
+
+    assert_response :unprocessable_content
+    assert_select 'main [role="alert"]', text: /#{DirectoriesController::MAX_DELIVERY_ZONES}/o
+  end
+
   test 'should describe the expected address of each coin of a directory proposal' do
     get '/fr/directory/new'
 
