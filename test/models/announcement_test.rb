@@ -33,13 +33,13 @@ class AnnouncementTest < ActiveSupport::TestCase
     assert_equal [published], Announcement.published
   end
 
-  test 'should be over when its unpublishing date is past' do
-    assert_predicate FactoryBot.build(:announcement, unpublished_at: 1.day.ago), :overpass?
+  test 'should be expired when its unpublishing date is past' do
+    assert_predicate FactoryBot.build(:announcement, unpublished_at: 1.day.ago), :expired?
   end
 
   { 'in the future' => 1.day.from_now, 'missing' => nil }.each do |description, unpublished_at|
-    test "should not be over when its unpublishing date is #{description}" do
-      assert_not_predicate FactoryBot.build(:announcement, unpublished_at: unpublished_at), :overpass?
+    test "should not be expired when its unpublishing date is #{description}" do
+      assert_not_predicate FactoryBot.build(:announcement, unpublished_at: unpublished_at), :expired?
     end
   end
 

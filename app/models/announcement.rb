@@ -43,7 +43,7 @@ class Announcement < ApplicationRecord
     )
   }
 
-  def overpass?
+  def expired?
     return false unless unpublished_at
 
     unpublished_at < Time.current
@@ -52,7 +52,7 @@ class Announcement < ApplicationRecord
   # @return [Symbol] what the visitors see, unlike `enabled` alone
   def status
     return :disabled unless enabled?
-    return :expired if overpass?
+    return :expired if expired?
     return :scheduled if published_at&.future?
 
     :online
