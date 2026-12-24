@@ -159,6 +159,18 @@ module Merchants
       assert_response :ok
     end
 
+    test 'should not count the viewed pages as itineraries' do
+      stub_osrm_success
+      counts = Hash.new(0)
+
+      stub_method(Rails.cache, :increment, ->(_original, key, *) { counts[key] += 1 }) do
+        11.times { get "/en/merchants/#{@merchant.identifier}/itinerary/new" }
+        post_itinerary(my_address: 'Paris')
+      end
+
+      assert_response :ok
+    end
+
     test 'should not compute the itinerary beyond the rate limit' do
       stub_osrm_success
 

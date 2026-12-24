@@ -54,6 +54,17 @@ class SessionsTest < ActionDispatch::IntegrationTest
     assert_equal I18n.t('sessions.create.rate_limited', locale: :fr), flash[:alert]
   end
 
+  test 'should not count the viewed pages as logins' do
+    counts = Hash.new(0)
+
+    stub_method(Rails.cache, :increment, ->(_original, key, *) { counts[key] += 1 }) do
+      11.times { get '/en/session/new' }
+      post '/en/session', params: { session: CREDENTIALS }
+    end
+
+    assert_equal I18n.t('sessions.create.alert', locale: :en), flash[:alert]
+  end
+
   test 'should not log in a disabled user' do
     FactoryBot.create(:user, **CREDENTIALS, enabled: false)
 

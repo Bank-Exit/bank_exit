@@ -2,7 +2,8 @@ class SessionsController < PublicController
   before_action :require_authentication, only: :destroy
   skip_after_action :record_page_view
 
-  rate_limit to: 10, within: 3.minutes, only: :create,
+  # Named, not to share the counter of the global limit, see {SpamTrap}.
+  rate_limit to: 10, within: 3.minutes, only: :create, name: 'logins',
              with: -> { redirect_to new_session_path, alert: t('sessions.create.rate_limited') },
              by: -> { hashed_ip }
 

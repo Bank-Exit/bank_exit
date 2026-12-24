@@ -1,7 +1,8 @@
 module Merchants
   class ItinerariesController < PublicController
     # Each itinerary queries Nominatim for the start address, then OSRM.
-    rate_limit to: 10, within: 1.minute, only: :create, by: -> { hashed_ip }
+    # Named, not to share the counter of the global limit, see {SpamTrap}.
+    rate_limit to: 10, within: 1.minute, only: :create, name: 'itineraries', by: -> { hashed_ip }
 
     before_action :set_merchant
 
