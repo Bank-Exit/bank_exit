@@ -32,38 +32,20 @@
           <%= render "admin/shared/navbar", bell_counter: @bell_counter %>
         </div>
 
-        <main
-          class="
-            @container mx-auto w-full max-w-screen-2xl flex-1 space-y-6 p-4
-            lg:p-8
-          "
-        >
+        <main class="flex-1">
           <%# The dashboard has its title in the navbar. %>
           <% if content_for?(:page_title) %>
-            <header class="flex flex-wrap items-center justify-between gap-4">
-              <div class="flex min-w-0 items-center gap-3">
-                <h1
-                  id="page_title"
-                  class="
-                    flex min-w-0 items-center gap-3 text-2xl font-bold
-                    tracking-tight
-                  "
-                >
-                  <%= yield :page_title %>
-                </h1>
-
-                <%= yield :page_title_extra %>
-              </div>
-
-              <% if content_for?(:page_actions) %>
-                <ul class="flex flex-wrap items-center gap-2 print:hidden">
-                  <%= yield :page_actions %>
-                </ul>
-              <% end %>
-            </header>
+            <%= render 'admin/shared/page_header' %>
           <% end %>
 
-          <%= yield %>
+          <div
+            class="
+              @container mx-auto w-full max-w-screen-2xl space-y-6 px-4 py-6
+              lg:px-8
+            "
+          >
+            <%= yield %>
+          </div>
         </main>
 
         <%= render 'admin/shared/footer' %>

@@ -2,6 +2,9 @@
   <%= t('.title') %>
 <% end %>
 
+<% content_for :page_illustration,
+               'pages/directory_proposal/illustration.webp' %>
+
 <% content_for :page_actions do %>
   <% if allowed_to?(:create?, Directory, namespace: Admin) %>
     <li>

@@ -6,6 +6,9 @@
   <%= show_deleted? ? t('.title_for_disabled') : t('.title') %>
 <% end %>
 
+<% content_for :page_illustration,
+               'pages/merchant_proposal/illustration.webp' %>
+
 <% if allowed_to?(:index?, with: Admin::MerchantSyncPolicy) %>
   <% content_for :page_actions do %>
     <li>
