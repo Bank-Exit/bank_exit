@@ -355,7 +355,7 @@ components:
           example: 123
         type:
           type: string
-          enum: [directories]
+          enum: [directory]
         attributes:
           type: object
           required: [
@@ -616,11 +616,11 @@ components:
               title: Not Found
               detail: The requested resource does not exist
 paths:
-  "/{locale}/api/v1/directories":
+  "/{locale}/api/v1/directory":
     get:
-      summary: List directories
+      summary: List directory entries
       tags:
-      - Directories
+      - Directory entries
       parameters:
       - "$ref": "#/components/parameters/locale"
       - name: query
@@ -674,7 +674,7 @@ paths:
       - "$ref": "#/components/parameters/per"
       responses:
         '200':
-          description: Page of directories matching the filters. `data` is empty when nothing matches.
+          description: Page of directory entries matching the filters. `data` is empty when nothing matches.
           content:
             application/json:
               schema:
@@ -693,11 +693,11 @@ paths:
           "$ref": "#/components/responses/unauthorized"
         '403':
           "$ref": "#/components/responses/forbidden"
-  "/{locale}/api/v1/directories/{id}":
+  "/{locale}/api/v1/directory/{id}":
     get:
-      summary: Show a directory
+      summary: Show a directory entry
       tags:
-      - Directories
+      - Directory entries
       parameters:
       - "$ref": "#/components/parameters/locale"
       - name: id
@@ -708,7 +708,7 @@ paths:
       - "$ref": "#/components/parameters/with_comments"
       responses:
         '200':
-          description: Details of the directory, with its accepted coins, contacts and delivery zones.
+          description: Details of the directory entry, with its accepted coins, contacts and delivery zones.
           content:
             application/json:
               schema:

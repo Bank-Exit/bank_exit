@@ -12,7 +12,7 @@ module Admin
       sign_in_with_role(:super_admin)
 
       assert_no_difference(-> { Directory.count }) do
-        post '/admin/directories', params: { directory: FactoryBot.attributes_for(:directory, name_en: '') }
+        post '/admin/directory', params: { directory: FactoryBot.attributes_for(:directory, name_en: '') }
       end
 
       assert_response :unprocessable_content
@@ -21,7 +21,7 @@ module Admin
     test 'should not update a directory with invalid attributes' do
       sign_in_with_role(:super_admin)
 
-      patch "/admin/directories/#{@directory.id}", params: { directory: { name_en: '' } }
+      patch "/admin/directory/#{@directory.id}", params: { directory: { name_en: '' } }
 
       assert_response :unprocessable_content
       assert_predicate @directory.reload.name_en, :present?
@@ -31,14 +31,14 @@ module Admin
       test "should list the directories to a #{role}" do
         sign_in_with_role(role)
 
-        get '/admin/directories'
+        get '/admin/directory'
 
         assert_response :ok
       end
     end
 
     test_access_restricted_to AdminAccessTestHelper::ROLES, 'list the directories' do
-      get '/admin/directories'
+      get '/admin/directory'
     end
 
     {
@@ -50,7 +50,7 @@ module Admin
         FactoryBot.create(:directory, name_en: 'Italian restaurant')
         sign_in_with_role(:super_admin)
 
-        get '/en/admin/directories', params: { query: query }
+        get '/en/admin/directory', params: { query: query }
 
         text = response.parsed_body.text.squish
 
@@ -73,7 +73,7 @@ module Admin
         @directory.update_columns(category: 'health')
         sign_in_with_role(:super_admin)
 
-        get '/en/admin/directories', params: filter
+        get '/en/admin/directory', params: filter
 
         assert_select 'tbody tr', count: 1
         assert_select 'tbody a', text: 'Filtered shop'
@@ -82,18 +82,18 @@ module Admin
 
     test 'should go back to the filtered directories after an update' do
       sign_in_with_role(:super_admin)
-      get '/en/admin/directories', params: { category: 'food' }
+      get '/en/admin/directory', params: { category: 'food' }
 
-      patch "/en/admin/directories/#{@directory.id}", params: { directory: { name_en: 'Name updated' } }
+      patch "/en/admin/directory/#{@directory.id}", params: { directory: { name_en: 'Name updated' } }
 
-      assert_redirected_to '/en/admin/directories?category=food'
+      assert_redirected_to '/en/admin/directory?category=food'
     end
 
     { true => 'Disable', false => 'Publish' }.each do |enabled, label|
       test "should #{label.downcase} a directory from the list" do
         @directory.update!(enabled: enabled)
         sign_in_with_role(:super_admin)
-        get '/en/admin/directories', params: { show_disabled: enabled ? nil : '1' }.compact
+        get '/en/admin/directory', params: { show_disabled: enabled ? nil : '1' }.compact
         link = css_select('a[data-turbo-method="patch"]').find { it.text.squish == label }
 
         patch link['href']
@@ -106,7 +106,7 @@ module Admin
       @directory.update!(enabled: false)
       sign_in_with_role(:super_admin)
 
-      get '/en/admin/directories', params: { show_disabled: '1' }
+      get '/en/admin/directory', params: { show_disabled: '1' }
 
       assert_select 'a[data-turbo-method="patch"][data-turbo-confirm^="Do you want to publish"]', count: 1
     end
@@ -115,7 +115,7 @@ module Admin
       FactoryBot.create(:directory, name_en: 'Pending shop', enabled: false)
       sign_in_with_role(:super_admin)
 
-      get '/en/admin/directories'
+      get '/en/admin/directory'
 
       assert_select 'tbody tr', count: 1
       assert_select 'tbody a', text: 'Pending shop', count: 0
@@ -128,26 +128,26 @@ module Admin
       FactoryBot.create_list(:directory, 2, name_en: 'Searched shop', enabled: false)
       sign_in_with_role(:super_admin)
 
-      get '/en/admin/directories', params: { query: 'Searched' }
+      get '/en/admin/directory', params: { query: 'Searched' }
 
       assert_select 'tbody tr', count: 1
       assert_select '.tab', text: /Enabled\s+1/
-      assert_select '.tab[href="/en/admin/directories?query=Searched&show_disabled=1"]', text: /Pending review\s+2/
+      assert_select '.tab[href="/en/admin/directory?query=Searched&show_disabled=1"]', text: /Pending review\s+2/
     end
 
     test 'should filter the directories within the current tab' do
       sign_in_with_role(:super_admin)
 
-      get '/en/admin/directories', params: { show_disabled: '1' }
+      get '/en/admin/directory', params: { show_disabled: '1' }
 
       assert_select 'form[role="search"] input[type="hidden"][name="show_disabled"][value="1"]'
-      assert_select '.admin-filters-reset[href="/en/admin/directories?show_disabled=1"]'
+      assert_select '.admin-filters-reset[href="/en/admin/directory?show_disabled=1"]'
     end
 
     test 'should update the filtered directories and their count as a Turbo Stream' do
       sign_in_with_role(:super_admin)
 
-      get '/admin/directories', params: { spotlight: '1' }, as: :turbo_stream
+      get '/admin/directory', params: { spotlight: '1' }, as: :turbo_stream
 
       assert_select 'turbo-stream[action="update"][target="directories"]'
       assert_select 'turbo-stream[action="update"][target="directories_count"]'
@@ -158,7 +158,7 @@ module Admin
       @directory.update!(category: 'food')
       sign_in_with_role(:super_admin)
 
-      get '/en/admin/directories'
+      get '/en/admin/directory'
 
       assert_select '.admin-stats a[href$="category=food"]', count: 1
     end
@@ -166,12 +166,12 @@ module Admin
     test 'should notify of the disabled directories' do
       sign_in_with_role(:super_admin)
 
-      get '/en/admin/directories'
+      get '/en/admin/directory'
 
       assert_select '#popover-bell a[href$="show_disabled=1"]', count: 0
 
       @directory.update!(enabled: false)
-      get '/en/admin/directories'
+      get '/en/admin/directory'
 
       assert_select '#popover-bell a[href$="show_disabled=1"]', count: 1
     end
@@ -181,7 +181,7 @@ module Admin
       @directory.update!(enabled: false, merchant: merchant)
       sign_in_with_role(:super_admin)
 
-      get "/en/admin/directories/#{@directory.id}/edit", params: { debug: 'true' }
+      get "/en/admin/directory/#{@directory.id}/edit", params: { debug: 'true' }
 
       assert_select '.alert-error', count: 1
       assert_select '.alert-warning a', text: 'Linked shop'
@@ -197,7 +197,7 @@ module Admin
       FactoryBot.create(:weblink, weblinkable: directory)
       sign_in_with_role(:super_admin)
 
-      get "/en/admin/directories/#{directory.id}/edit"
+      get "/en/admin/directory/#{directory.id}/edit"
 
       assert_select 'img[alt="Logo"]'
       assert_select 'img[alt="Banner"]'
@@ -213,7 +213,7 @@ module Admin
       @directory.update_columns(updated_at: 1.day.from_now)
       sign_in_with_role(:super_admin)
 
-      get '/en/admin/directories'
+      get '/en/admin/directory'
 
       assert_select %([title="#{I18n.t('spotlight')}"])
       assert_select 'img[alt="bitcoin"]'
@@ -230,7 +230,7 @@ module Admin
         FactoryBot.create(:address, addressable: @directory, label: label)
         sign_in_with_role(:super_admin)
 
-        get '/en/admin/directories'
+        get '/en/admin/directory'
 
         assert_select "tbody td #{selector}", text: text
       end
@@ -240,7 +240,7 @@ module Admin
       test "should display the new directory form to a #{role}" do
         sign_in_with_role(role)
 
-        get '/admin/directories/new'
+        get '/admin/directory/new'
 
         assert_response :ok
       end
@@ -249,7 +249,7 @@ module Admin
         sign_in_with_role(role)
 
         assert_difference(-> { Directory.count }, 1) do
-          post '/admin/directories', params: { directory: FactoryBot.attributes_for(:directory) }
+          post '/admin/directory', params: { directory: FactoryBot.attributes_for(:directory) }
         end
 
         assert_redirected_to admin_directories_path
@@ -259,7 +259,7 @@ module Admin
       test "should display the form of a directory to a #{role}" do
         sign_in_with_role(role)
 
-        get "/admin/directories/#{@directory.id}/edit"
+        get "/admin/directory/#{@directory.id}/edit"
 
         assert_response :ok
       end
@@ -267,7 +267,7 @@ module Admin
       test "should let a #{role} update a directory" do
         sign_in_with_role(role)
 
-        patch "/admin/directories/#{@directory.id}", params: { directory: { name_en: 'Name updated' } }
+        patch "/admin/directory/#{@directory.id}", params: { directory: { name_en: 'Name updated' } }
 
         assert_redirected_to admin_directories_path
         assert_equal I18n.t('admin.directories.update.notice'), flash[:notice]
@@ -276,7 +276,7 @@ module Admin
       test "should let a #{role} delete a directory" do
         sign_in_with_role(role)
 
-        assert_difference(-> { Directory.count }, -1) { delete "/admin/directories/#{@directory.id}" }
+        assert_difference(-> { Directory.count }, -1) { delete "/admin/directory/#{@directory.id}" }
 
         assert_redirected_to admin_directories_path
         assert_equal I18n.t('admin.directories.destroy.notice'), flash[:notice]
@@ -296,17 +296,17 @@ module Admin
     test 'should ignore a blank coin' do
       sign_in_with_role(:super_admin)
 
-      get '/en/admin/directories', params: { coins: [''] }
+      get '/en/admin/directory', params: { coins: [''] }
 
       assert_select 'tbody tr[data-position]', count: 1
       assert_select 'td.handle', count: 1
-      assert_select '.tab[href="/en/admin/directories"]', count: 1
+      assert_select '.tab[href="/en/admin/directory"]', count: 1
     end
 
     test 'should be able to move the directories of a filtered tab' do
       pending = FactoryBot.create_list(:directory, 2, name_en: 'Pending shop', enabled: false)
       sign_in_with_role(:super_admin)
-      get '/en/admin/directories', params: { show_disabled: '1', query: 'Pending' }
+      get '/en/admin/directory', params: { show_disabled: '1', query: 'Pending' }
 
       assert_select 'td.handle', count: 2
 
@@ -319,23 +319,23 @@ module Admin
     end
 
     test_access_restricted_to ALLOWED_ROLES, 'display the new directory form' do
-      get '/admin/directories/new'
+      get '/admin/directory/new'
     end
 
     test_access_restricted_to ALLOWED_ROLES, 'create a directory' do
-      post '/admin/directories', params: { directory: FactoryBot.attributes_for(:directory) }
+      post '/admin/directory', params: { directory: FactoryBot.attributes_for(:directory) }
     end
 
     test_access_restricted_to ALLOWED_ROLES, 'display the form of a directory' do
-      get "/admin/directories/#{@directory.id}/edit"
+      get "/admin/directory/#{@directory.id}/edit"
     end
 
     test_access_restricted_to ALLOWED_ROLES, 'update a directory' do
-      patch "/admin/directories/#{@directory.id}", params: { directory: { name_en: 'Name updated' } }
+      patch "/admin/directory/#{@directory.id}", params: { directory: { name_en: 'Name updated' } }
     end
 
     test_access_restricted_to ALLOWED_ROLES, 'delete a directory' do
-      delete "/admin/directories/#{@directory.id}"
+      delete "/admin/directory/#{@directory.id}"
     end
 
     test_access_restricted_to ALLOWED_ROLES, 'move a directory' do
@@ -345,8 +345,8 @@ module Admin
     private
 
     def update_position
-      patch "/admin/directories/#{@directory.id}/update_position", params: { directory: { position: 5 } },
-                                                                   as: :turbo_stream
+      patch "/admin/directory/#{@directory.id}/update_position", params: { directory: { position: 5 } },
+                                                                 as: :turbo_stream
     end
   end
 end

@@ -125,8 +125,8 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
       get "/en/directory/#{@directory.id}"
 
       {
-        'edit' => "/en/admin/directories/#{@directory.to_param}/edit",
-        'destroy' => "/en/admin/directories/#{@directory.to_param}"
+        'edit' => "/en/admin/directory/#{@directory.to_param}/edit",
+        'destroy' => "/en/admin/directory/#{@directory.to_param}"
       }.each do |action, href|
         assert_select %(a[href="#{href}"]), count: action.in?(actions) ? 1 : 0, message: action
       end
@@ -223,7 +223,7 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
 
     get '/en/directory'
 
-    assert_select 'a[href="/en/admin/directories"]'
+    assert_select 'a[href="/en/admin/directory"]'
   end
 
   {

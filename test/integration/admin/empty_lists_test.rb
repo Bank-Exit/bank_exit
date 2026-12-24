@@ -7,7 +7,7 @@ module Admin
       test "should tell that there are no #{list} to list" do
         sign_in_with_role(:super_admin)
 
-        get "/en/admin/#{list}"
+        get polymorphic_path([:admin, list.to_sym], locale: :en)
 
         assert_select 'tbody td[colspan="100%"]', text: I18n.t("admin.#{list}.#{list}.empty_results")
       end

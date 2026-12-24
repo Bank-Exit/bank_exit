@@ -18,7 +18,7 @@ class DirectoryMailerTest < ActionMailer::TestCase
   end
 
   test 'should link to the form of the new directory' do
-    assert_includes new_directory_mail(proposition_from: nil).body.encoded, 'admin/directories/1/edit'
+    assert_includes new_directory_mail(proposition_from: nil).body.encoded, 'admin/directory/1/edit'
   end
 
   private

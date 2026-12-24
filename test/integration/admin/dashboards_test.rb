@@ -107,7 +107,7 @@ module Admin
       assert_match(/Title en .*Added to the directory/, activities.third)
     end
 
-    { super_admin: '/en/admin/directories/%s/edit', moderator: '/en/directory/%s' }.each do |role, path|
+    { super_admin: '/en/admin/directory/%s/edit', moderator: '/en/directory/%s' }.each do |role, path|
       test "should link the comment of a directory to a page opened to a #{role}" do
         directory = FactoryBot.create(:directory)
         FactoryBot.create(:comment, commentable: directory)

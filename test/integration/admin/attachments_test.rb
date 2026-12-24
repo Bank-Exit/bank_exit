@@ -58,7 +58,7 @@ module Admin
     private
 
     def update(record, factory, params)
-      patch "/admin/#{factory.to_s.pluralize}/#{record.to_param}", params: { factory => params }
+      patch polymorphic_path([:admin, record]), params: { factory => params }
     end
 
     def image

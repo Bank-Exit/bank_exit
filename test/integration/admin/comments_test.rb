@@ -30,7 +30,7 @@ module Admin
 
       get '/en/admin/comments'
 
-      assert_select "tbody a[href='/en/admin/directories/#{directory.to_param}/edit']", count: 1
+      assert_select "tbody a[href='/en/admin/directory/#{directory.to_param}/edit']", count: 1
     end
 
     test 'should filter the comments by rating in both tabs' do

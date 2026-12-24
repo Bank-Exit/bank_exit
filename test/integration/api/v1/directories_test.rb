@@ -5,7 +5,7 @@ module API
     class DirectoriesTest < ActionDispatch::IntegrationTest
       include APITestHelper
 
-      INDEX_PATH = '/en/api/v1/directories'.freeze
+      INDEX_PATH = '/en/api/v1/directory'.freeze
 
       setup do
         @directory = FactoryBot.create(:directory)
@@ -21,7 +21,7 @@ module API
         api_get INDEX_PATH
 
         assert_api_conform status: 200
-        assert_equal %w[directories], json['data'].pluck('type')
+        assert_equal %w[directory], json['data'].pluck('type')
         assert_equal(
           { 'current_page' => 1, 'total_pages' => 1, 'per_page' => Pagy::OPTIONS[:limit], 'items_count' => 1 },
           json['meta']
@@ -57,7 +57,7 @@ module API
         api_get @show_path
 
         assert_api_conform status: 200
-        assert_equal @directory.id, json.dig('data', 'id')
+        assert_equal({ 'id' => @directory.id, 'type' => 'directory' }, json['data'].slice('id', 'type'))
         assert_equal @directory.id, json.dig('data', 'attributes', 'id')
         assert_not_includes json.dig('data', 'attributes'), 'comments'
         assert_includes json['links'], 'self'

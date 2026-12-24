@@ -8,12 +8,12 @@ module Admin
 
     add_breadcrumb :i18n_resource_name, :admin_directories_path
 
-    # @route GET /fr/admin/directories {locale: "fr"} (admin_directories_fr)
-    # @route GET /es/admin/directories {locale: "es"} (admin_directories_es)
-    # @route GET /de/admin/directories {locale: "de"} (admin_directories_de)
-    # @route GET /it/admin/directories {locale: "it"} (admin_directories_it)
-    # @route GET /en/admin/directories {locale: "en"} (admin_directories_en)
-    # @route GET /admin/directories
+    # @route GET /fr/admin/directory {locale: "fr"} (admin_directories_fr)
+    # @route GET /es/admin/directory {locale: "es"} (admin_directories_es)
+    # @route GET /de/admin/directory {locale: "de"} (admin_directories_de)
+    # @route GET /it/admin/directory {locale: "it"} (admin_directories_it)
+    # @route GET /en/admin/directory {locale: "en"} (admin_directories_en)
+    # @route GET /admin/directory
     def index
       authorize!
 
@@ -29,12 +29,12 @@ module Admin
       @directories = current_tab(directories)
     end
 
-    # @route GET /fr/admin/directories/new {locale: "fr"} (new_admin_directory_fr)
-    # @route GET /es/admin/directories/new {locale: "es"} (new_admin_directory_es)
-    # @route GET /de/admin/directories/new {locale: "de"} (new_admin_directory_de)
-    # @route GET /it/admin/directories/new {locale: "it"} (new_admin_directory_it)
-    # @route GET /en/admin/directories/new {locale: "en"} (new_admin_directory_en)
-    # @route GET /admin/directories/new
+    # @route GET /fr/admin/directory/new {locale: "fr"} (new_admin_directory_fr)
+    # @route GET /es/admin/directory/new {locale: "es"} (new_admin_directory_es)
+    # @route GET /de/admin/directory/new {locale: "de"} (new_admin_directory_de)
+    # @route GET /it/admin/directory/new {locale: "it"} (new_admin_directory_it)
+    # @route GET /en/admin/directory/new {locale: "en"} (new_admin_directory_en)
+    # @route GET /admin/directory/new
     def new
       authorize!
 
@@ -44,12 +44,12 @@ module Admin
       add_breadcrumb t('add'), :new_admin_directory_path
     end
 
-    # @route GET /fr/admin/directories/:id/edit {locale: "fr"} (edit_admin_directory_fr)
-    # @route GET /es/admin/directories/:id/edit {locale: "es"} (edit_admin_directory_es)
-    # @route GET /de/admin/directories/:id/edit {locale: "de"} (edit_admin_directory_de)
-    # @route GET /it/admin/directories/:id/edit {locale: "it"} (edit_admin_directory_it)
-    # @route GET /en/admin/directories/:id/edit {locale: "en"} (edit_admin_directory_en)
-    # @route GET /admin/directories/:id/edit
+    # @route GET /fr/admin/directory/:id/edit {locale: "fr"} (edit_admin_directory_fr)
+    # @route GET /es/admin/directory/:id/edit {locale: "es"} (edit_admin_directory_es)
+    # @route GET /de/admin/directory/:id/edit {locale: "de"} (edit_admin_directory_de)
+    # @route GET /it/admin/directory/:id/edit {locale: "it"} (edit_admin_directory_it)
+    # @route GET /en/admin/directory/:id/edit {locale: "en"} (edit_admin_directory_en)
+    # @route GET /admin/directory/:id/edit
     def edit
       authorize! @directory
 
@@ -58,12 +58,12 @@ module Admin
       add_breadcrumb @directory.name, :edit_admin_directory_path
     end
 
-    # @route POST /fr/admin/directories {locale: "fr"} (admin_directories_fr)
-    # @route POST /es/admin/directories {locale: "es"} (admin_directories_es)
-    # @route POST /de/admin/directories {locale: "de"} (admin_directories_de)
-    # @route POST /it/admin/directories {locale: "it"} (admin_directories_it)
-    # @route POST /en/admin/directories {locale: "en"} (admin_directories_en)
-    # @route POST /admin/directories
+    # @route POST /fr/admin/directory {locale: "fr"} (admin_directories_fr)
+    # @route POST /es/admin/directory {locale: "es"} (admin_directories_es)
+    # @route POST /de/admin/directory {locale: "de"} (admin_directories_de)
+    # @route POST /it/admin/directory {locale: "it"} (admin_directories_it)
+    # @route POST /en/admin/directory {locale: "en"} (admin_directories_en)
+    # @route POST /admin/directory
     def create
       authorize!
 
@@ -80,18 +80,18 @@ module Admin
       end
     end
 
-    # @route PATCH /fr/admin/directories/:id {locale: "fr"} (admin_directory_fr)
-    # @route PATCH /es/admin/directories/:id {locale: "es"} (admin_directory_es)
-    # @route PATCH /de/admin/directories/:id {locale: "de"} (admin_directory_de)
-    # @route PATCH /it/admin/directories/:id {locale: "it"} (admin_directory_it)
-    # @route PATCH /en/admin/directories/:id {locale: "en"} (admin_directory_en)
-    # @route PATCH /admin/directories/:id
-    # @route PUT /fr/admin/directories/:id {locale: "fr"} (admin_directory_fr)
-    # @route PUT /es/admin/directories/:id {locale: "es"} (admin_directory_es)
-    # @route PUT /de/admin/directories/:id {locale: "de"} (admin_directory_de)
-    # @route PUT /it/admin/directories/:id {locale: "it"} (admin_directory_it)
-    # @route PUT /en/admin/directories/:id {locale: "en"} (admin_directory_en)
-    # @route PUT /admin/directories/:id
+    # @route PATCH /fr/admin/directory/:id {locale: "fr"} (admin_directory_fr)
+    # @route PATCH /es/admin/directory/:id {locale: "es"} (admin_directory_es)
+    # @route PATCH /de/admin/directory/:id {locale: "de"} (admin_directory_de)
+    # @route PATCH /it/admin/directory/:id {locale: "it"} (admin_directory_it)
+    # @route PATCH /en/admin/directory/:id {locale: "en"} (admin_directory_en)
+    # @route PATCH /admin/directory/:id
+    # @route PUT /fr/admin/directory/:id {locale: "fr"} (admin_directory_fr)
+    # @route PUT /es/admin/directory/:id {locale: "es"} (admin_directory_es)
+    # @route PUT /de/admin/directory/:id {locale: "de"} (admin_directory_de)
+    # @route PUT /it/admin/directory/:id {locale: "it"} (admin_directory_it)
+    # @route PUT /en/admin/directory/:id {locale: "en"} (admin_directory_en)
+    # @route PUT /admin/directory/:id
     def update
       authorize! @directory
 
@@ -106,12 +106,12 @@ module Admin
       end
     end
 
-    # @route DELETE /fr/admin/directories/:id {locale: "fr"} (admin_directory_fr)
-    # @route DELETE /es/admin/directories/:id {locale: "es"} (admin_directory_es)
-    # @route DELETE /de/admin/directories/:id {locale: "de"} (admin_directory_de)
-    # @route DELETE /it/admin/directories/:id {locale: "it"} (admin_directory_it)
-    # @route DELETE /en/admin/directories/:id {locale: "en"} (admin_directory_en)
-    # @route DELETE /admin/directories/:id
+    # @route DELETE /fr/admin/directory/:id {locale: "fr"} (admin_directory_fr)
+    # @route DELETE /es/admin/directory/:id {locale: "es"} (admin_directory_es)
+    # @route DELETE /de/admin/directory/:id {locale: "de"} (admin_directory_de)
+    # @route DELETE /it/admin/directory/:id {locale: "it"} (admin_directory_it)
+    # @route DELETE /en/admin/directory/:id {locale: "en"} (admin_directory_en)
+    # @route DELETE /admin/directory/:id
     def destroy
       authorize! @directory
 
@@ -122,12 +122,12 @@ module Admin
       redirect_to directories_list_url
     end
 
-    # @route PATCH /fr/admin/directories/:id/update_position {locale: "fr"} (update_position_admin_directory_fr)
-    # @route PATCH /es/admin/directories/:id/update_position {locale: "es"} (update_position_admin_directory_es)
-    # @route PATCH /de/admin/directories/:id/update_position {locale: "de"} (update_position_admin_directory_de)
-    # @route PATCH /it/admin/directories/:id/update_position {locale: "it"} (update_position_admin_directory_it)
-    # @route PATCH /en/admin/directories/:id/update_position {locale: "en"} (update_position_admin_directory_en)
-    # @route PATCH /admin/directories/:id/update_position
+    # @route PATCH /fr/admin/directory/:id/update_position {locale: "fr"} (update_position_admin_directory_fr)
+    # @route PATCH /es/admin/directory/:id/update_position {locale: "es"} (update_position_admin_directory_es)
+    # @route PATCH /de/admin/directory/:id/update_position {locale: "de"} (update_position_admin_directory_de)
+    # @route PATCH /it/admin/directory/:id/update_position {locale: "it"} (update_position_admin_directory_it)
+    # @route PATCH /en/admin/directory/:id/update_position {locale: "en"} (update_position_admin_directory_en)
+    # @route PATCH /admin/directory/:id/update_position
     def update_position
       authorize! @directory
 

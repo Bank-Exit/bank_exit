@@ -67,7 +67,7 @@ get '/:locale/projects/sticker', to: redirect('/%{locale}/projects/cryptobox')
   get "/#{plural}", to: redirect(path: "/#{singular}"), as: nil
   get "/#{plural}/*rest", to: redirect(path: "/#{singular}/%{rest}"), format: false
 
-  # The locale is constrained to not catch `/admin/directories`
+  # Constrained to a locale, not to catch another first segment such as `admin`
   constraints locale: /[a-zA-Z]{2}/ do
     get "/:locale/#{plural}", to: redirect(path: "/%{locale}/#{singular}")
     get "/:locale/#{plural}/*rest", to: redirect(path: "/%{locale}/#{singular}/%{rest}"), format: false

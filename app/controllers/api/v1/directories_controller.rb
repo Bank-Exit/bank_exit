@@ -3,12 +3,12 @@ module API
     class DirectoriesController < BaseController
       before_action :set_directory, only: :show
 
-      # @route GET /fr/api/v1/directories {format: :json, locale: "fr"} (api_v1_directories_fr)
-      # @route GET /es/api/v1/directories {format: :json, locale: "es"} (api_v1_directories_es)
-      # @route GET /de/api/v1/directories {format: :json, locale: "de"} (api_v1_directories_de)
-      # @route GET /it/api/v1/directories {format: :json, locale: "it"} (api_v1_directories_it)
-      # @route GET /en/api/v1/directories {format: :json, locale: "en"} (api_v1_directories_en)
-      # @route GET /api/v1/directories {format: :json}
+      # @route GET /fr/api/v1/directory {format: :json, locale: "fr"} (api_v1_directories_fr)
+      # @route GET /es/api/v1/directory {format: :json, locale: "es"} (api_v1_directories_es)
+      # @route GET /de/api/v1/directory {format: :json, locale: "de"} (api_v1_directories_de)
+      # @route GET /it/api/v1/directory {format: :json, locale: "it"} (api_v1_directories_it)
+      # @route GET /en/api/v1/directory {format: :json, locale: "en"} (api_v1_directories_en)
+      # @route GET /api/v1/directory {format: :json}
       def index
         directories_filter = Directories::Filter.call(**directory_params)
         # `preload` rather than `includes`: the filter already uses `eager_load`,
@@ -23,19 +23,19 @@ module API
 
         args = with_comments? ? { view: :with_comments } : {}
 
-        render_collection(directories, pagy: pagy, **args)
+        render_collection(directories, pagy: pagy, type: :directory, **args)
       end
 
-      # @route GET /fr/api/v1/directories/:id {format: :json, locale: "fr"} (api_v1_directory_fr)
-      # @route GET /es/api/v1/directories/:id {format: :json, locale: "es"} (api_v1_directory_es)
-      # @route GET /de/api/v1/directories/:id {format: :json, locale: "de"} (api_v1_directory_de)
-      # @route GET /it/api/v1/directories/:id {format: :json, locale: "it"} (api_v1_directory_it)
-      # @route GET /en/api/v1/directories/:id {format: :json, locale: "en"} (api_v1_directory_en)
-      # @route GET /api/v1/directories/:id {format: :json}
+      # @route GET /fr/api/v1/directory/:id {format: :json, locale: "fr"} (api_v1_directory_fr)
+      # @route GET /es/api/v1/directory/:id {format: :json, locale: "es"} (api_v1_directory_es)
+      # @route GET /de/api/v1/directory/:id {format: :json, locale: "de"} (api_v1_directory_de)
+      # @route GET /it/api/v1/directory/:id {format: :json, locale: "it"} (api_v1_directory_it)
+      # @route GET /en/api/v1/directory/:id {format: :json, locale: "en"} (api_v1_directory_en)
+      # @route GET /api/v1/directory/:id {format: :json}
       def show
         args = with_comments? ? { view: :with_comments } : {}
 
-        render_resource(@directory, **args)
+        render_resource(@directory, type: :directory, **args)
       end
 
       private

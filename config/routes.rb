@@ -171,7 +171,7 @@ Rails.application.routes.draw do
       end
 
       resources :comments, only: %i[index update destroy]
-      resources :directories, except: :show do
+      resources :directories, path: 'directory', except: :show do
         member do
           patch :update_position
         end
@@ -185,7 +185,7 @@ Rails.application.routes.draw do
     namespace :api do
       namespace :v1, defaults: { format: :json } do
         resources :merchants, only: %i[index show]
-        resources :directories, only: %i[index show]
+        resources :directories, path: 'directory', only: %i[index show]
         resource :statistics, only: :show
       end
     end
