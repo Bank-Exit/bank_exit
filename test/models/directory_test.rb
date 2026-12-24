@@ -32,6 +32,14 @@ class DirectoryTest < ActiveSupport::TestCase
     assert_contains_exactly [with_name, with_description], Directory.mobility_search('john')
   end
 
+  test 'should not treat the LIKE wildcards of the search as wildcards' do
+    discount = FactoryBot.create(:directory, name_en: '100% local')
+    FactoryBot.create(:directory, name_en: '100 local shops')
+
+    assert_equal [discount], Directory.mobility_search('100%')
+    assert_empty Directory.mobility_search('_')
+  end
+
   test 'should find no directory when nothing matches the search' do
     FactoryBot.create(:directory, name_en: 'Jane Doe name')
 

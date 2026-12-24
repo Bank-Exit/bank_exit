@@ -85,7 +85,7 @@ class MobilitySearch
         COALESCE(
           #{current_alias(attribute)}.value,
           #{fallback_alias(attribute)}.value
-        ) LIKE :pattern
+        ) LIKE :pattern ESCAPE '\\'
       SQL
     end.join(' OR ')
 
