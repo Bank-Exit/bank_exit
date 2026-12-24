@@ -1,7 +1,8 @@
 class SecureCacheStore < Geocoder::CacheStore::Generic
+  # `Generic#write` ignores the expiration.
   def write(query, value)
     key = generate_cache_key(query)
-    super(key, value)
+    store.write(key, value, expires_in: config[:expiration])
   end
 
   def read(query)
@@ -34,9 +35,6 @@ Rails.application.config.to_prepare do
     },
     use_https: true,
     timeout: 30,
-    cache: SecureCacheStore.new(Rails.cache, {}),
-    cache_options: {
-      expiration: 10.minutes
-    }
+    cache: SecureCacheStore.new(Rails.cache, { expiration: 10.minutes })
   )
 end

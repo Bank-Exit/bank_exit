@@ -6,7 +6,15 @@ class SecureCacheStoreTest < ActiveSupport::TestCase
 
   setup do
     @store = ActiveSupport::Cache::MemoryStore.new
-    @cache = SecureCacheStore.new(@store, {})
+    @cache = SecureCacheStore.new(@store, { expiration: 10.minutes })
+  end
+
+  test 'should forget a query after its expiration' do
+    @cache.write(IP, 'Paris')
+
+    travel 11.minutes do
+      assert_nil @cache.read(IP)
+    end
   end
 
   test 'should read a written query' do
