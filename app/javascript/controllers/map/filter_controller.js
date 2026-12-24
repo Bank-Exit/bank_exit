@@ -1,26 +1,13 @@
 import { Controller } from "@hotwired/stimulus";
 
 export default class extends Controller {
-  static targets = ["input"];
-  static classes = ["highlight"];
-
   connect() {
     this.handleSubmitStart = this.#handleSubmitStart.bind(this);
 
     this.handleSubmitEnd = this.#handleSubmitEnd.bind(this);
 
-    this.handleChange = this.#handleChange.bind(this);
-
     this.element.addEventListener("turbo:submit-start", this.handleSubmitStart);
     this.element.addEventListener("turbo:submit-end", this.handleSubmitEnd);
-    // A single listener on the form, so that `disconnect` can remove it.
-    this.element.addEventListener("change", this.handleChange);
-
-    this.inputTargets.forEach((input) => {
-      if (input.type !== "checkbox") {
-        this.updateBackground(input);
-      }
-    });
   }
 
   disconnect() {
@@ -29,13 +16,6 @@ export default class extends Controller {
       this.handleSubmitStart,
     );
     this.element.removeEventListener("turbo:submit-end", this.handleSubmitEnd);
-    this.element.removeEventListener("change", this.handleChange);
-  }
-
-  #handleChange({ target }) {
-    if (this.inputTargets.includes(target) && target.type !== "checkbox") {
-      this.updateBackground(target);
-    }
   }
 
   #updateBrowserUrl() {
@@ -88,16 +68,11 @@ export default class extends Controller {
     if (quickCategory) {
       quickCategory.checked = true;
     }
-
-    const select = document.querySelector('select[name="category"]');
-    this.updateBackground(select);
   }
 
   // Synchronize checked quick category input
   // with select category option to reflect selection
   syncSelectCategories(e) {
-    const select = document.querySelector('select[name="category"]');
-
     if (e.target.checked) {
       document.querySelectorAll('input[name="category"]').forEach((element) => {
         element.checked = false;
@@ -112,16 +87,6 @@ export default class extends Controller {
       document.querySelector(
         'select[name="category"] option[value=""]',
       ).selected = true;
-    }
-
-    this.updateBackground(select);
-  }
-
-  updateBackground(select) {
-    if (select.value === "" || select.value == null) {
-      select.classList.remove(...this.highlightClasses);
-    } else {
-      select.classList.add(...this.highlightClasses);
     }
   }
 
@@ -141,7 +106,6 @@ export default class extends Controller {
         field.checked = false;
       } else if (field.tagName === "SELECT") {
         field.selectedIndex = 0;
-        this.updateBackground(field);
       } else if (
         field.type !== "button" &&
         field.type !== "submit" &&

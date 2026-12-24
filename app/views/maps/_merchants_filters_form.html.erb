@@ -6,21 +6,19 @@
   html: { class: '@container space-y-3' },
   data: {
     controller: 'map--filter',
-    map__filter_highlight_class: 'select-primary',
     search_target: 'form',
     turbo_stream: true
   } do |f| %>
+  <% highlight_when_chosen = "has-[option:checked:not([value=''])]:select-primary" %>
+
   <%= f.input :search,
       as: :search,
       label: t('search'),
       input_html: {
-        class: "font-bold",
+        class: "font-bold not-placeholder-shown:input-primary",
         autocomplete: 'off',
         value: params[:search],
-        placeholder: t('simple_form.placeholders.map.search'),
-        data: {
-          map__filter_target: 'input'
-        }
+        placeholder: t('simple_form.placeholders.map.search')
       } %>
 
   <div class="grid gap-x-3 @md:grid-cols-2">
@@ -32,20 +30,14 @@
         include_blank: :translate,
         input_html: {
           autocomplete: 'off',
-          data: {
-            map__filter_target: 'input'
-          }
+          class: highlight_when_chosen
         } %>
 
     <%= f.input :continent,
         collection: merchant_continents_select_helper,
         selected: params[:continent],
         include_blank: :translate,
-        input_html: {
-          data: {
-            map__filter_target: 'input'
-          }
-        } %>
+        input_html: { class: highlight_when_chosen } %>
   </div>
 
   <div class="space-y-2 w-full">
@@ -59,9 +51,8 @@
 
       <select
         id="category"
-        class="select w-full"
+        class="select w-full <%= highlight_when_chosen %>"
         name="category"
-        data-map--filter-target="input"
         data-action="change->map--filter#syncQuickCategories"
       >
         <option value="">
@@ -105,7 +96,6 @@
               value="<%= category %>"
               name="category"
               class="sr-only peer"
-              data-map--filter-target="input"
               data-action="change->map--filter#syncSelectCategories"
               <% if params[:category] == category.to_s %>
                 checked
@@ -145,7 +135,6 @@
             value="<%= coin %>"
             name="coins[]"
             class="sr-only peer"
-            data-map--filter-target="input"
             <% if params.dig(:coins)&.include?(coin.to_s) %>
               checked
             <% end %>
@@ -192,10 +181,7 @@
                 include_hidden: false,
                 wrapper: false,
                 input_html: {
-                  checked: params[:onchain_only] == '1',
-                  data: {
-                    map__filter_target: 'input'
-                  }
+                  checked: params[:onchain_only] == '1'
                 },
                 label: onchain_only_label_html %>
 
@@ -209,10 +195,7 @@
                 include_hidden: false,
                 wrapper: false,
                 input_html: {
-                  checked: params[:no_kyc] == '1',
-                  data: {
-                    map__filter_target: 'input'
-                  }
+                  checked: params[:no_kyc] == '1'
                 },
                 label: no_kyc_label_html %>
 
@@ -221,10 +204,7 @@
                 include_hidden: false,
                 wrapper: false,
                 input_html: {
-                  checked: params[:delivery] == '1',
-                  data: {
-                    map__filter_target: 'input'
-                  }
+                  checked: params[:delivery] == '1'
                 },
                 label: t('simple_form.labels.map.delivery') %>
 
@@ -242,10 +222,7 @@
                 include_hidden: false,
                 wrapper: false,
                 input_html: {
-                  checked: params[:open_now] == '1',
-                  data: {
-                    map__filter_target: 'input'
-                  }
+                  checked: params[:open_now] == '1'
                 },
                 label: open_now_label_html %>
 
@@ -261,10 +238,7 @@
                 include_hidden: false,
                 wrapper: false,
                 input_html: {
-                  checked: params[:recently_added] == '1',
-                  data: {
-                    map__filter_target: 'input'
-                  }
+                  checked: params[:recently_added] == '1'
                 },
                 label: recently_added_label_html %>
 
@@ -273,10 +247,7 @@
                 include_hidden: false,
                 wrapper: false,
                 input_html: {
-                  checked: params[:order_by_survey] == '1',
-                  data: {
-                    map__filter_target: 'input'
-                  }
+                  checked: params[:order_by_survey] == '1'
                 },
                 label: t('simple_form.labels.map.order_by_survey') %>
 
@@ -285,10 +256,7 @@
                 include_hidden: false,
                 wrapper: false,
                 input_html: {
-                  checked: include_atms?,
-                  data: {
-                    map__filter_target: 'input'
-                  }
+                  checked: include_atms?
                 },
                 label: t('simple_form.labels.map.with_atms_html') %>
   </fieldset>
