@@ -16,6 +16,9 @@ class MapsController < PublicController
     *Merchant::SOCIAL_NETWORKS.map { :"contact_#{it}" }
   ].freeze
 
+  # Filters sent as `1` by the checkboxes of the map.
+  FLAG_FILTERS = %i[onchain_only delivery no_kyc order_by_survey open_now recently_added].freeze
+
   # Latest added merchants listed in the Atom feed.
   FEED_SIZE = 50
 
@@ -160,6 +163,17 @@ class MapsController < PublicController
     )
   end
 
+  def search_filters
+    {
+      query: query,
+      category: category,
+      country: country,
+      continent: continent,
+      coins: coins,
+      **FLAG_FILTERS.index_with { map_params[it] == '1' }
+    }
+  end
+
   def query
     @query ||= map_params[:search]
   end
@@ -178,30 +192,6 @@ class MapsController < PublicController
 
   def continent
     @continent ||= map_params[:continent]
-  end
-
-  def onchain_only?
-    map_params[:onchain_only] == '1'
-  end
-
-  def delivery?
-    map_params[:delivery] == '1'
-  end
-
-  def no_kyc?
-    map_params[:no_kyc] == '1'
-  end
-
-  def order_by_survey?
-    map_params[:order_by_survey] == '1'
-  end
-
-  def open_now?
-    map_params[:open_now] == '1'
-  end
-
-  def recently_added?
-    map_params[:recently_added] == '1'
   end
 
   def set_zoom

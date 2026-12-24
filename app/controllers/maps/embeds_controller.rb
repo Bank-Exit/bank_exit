@@ -8,12 +8,9 @@ module Maps
 
     include Localizable
     include Analyticable
-    include Merchandable
 
     before_action :set_options
     after_action :remove_frame_header
-
-    attr_reader :country, :continent, :coins
 
     layout 'minimal'
 
@@ -40,11 +37,6 @@ module Maps
       @latitude = params[:latitude]
       @longitude = params[:longitude]
       @zoom = params[:zoom]
-
-      @continent = params[:continent]
-      @country = params[:country] unless @continent
-
-      @coins = params[:coins].presence || []
 
       @gesture_handling = params[:gestureHandling] != 'false'
       @fit_bounds = params[:fitBounds] == 'true'

@@ -54,28 +54,11 @@ module API
         params[:id]
       end
 
-      def query
-        @query ||= merchant_params[:query]
-      end
-
-      def category
-        @category ||= merchant_params[:category]
-      end
-
-      def coins
-        @coins ||= merchant_params[:coins] || []
-      end
-
-      def country
-        @country ||= merchant_params[:country]
-      end
-
-      def continent
-        @continent ||= merchant_params[:continent]
-      end
-
-      def no_kyc?
-        merchant_params[:no_kyc] == 'true'
+      def search_filters
+        {
+          **merchant_params.slice(:query, :category, :country, :continent, :coins).to_h.symbolize_keys,
+          no_kyc: merchant_params[:no_kyc] == 'true'
+        }
       end
 
       def with_atms?

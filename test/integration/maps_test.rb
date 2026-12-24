@@ -200,6 +200,25 @@ class MapsTest < ActionDispatch::IntegrationTest
     assert_equal ["/en/merchants/#{merchant.identifier}/popup"], response.parsed_body.pluck('popup_path')
   end
 
+  {
+    delivery: [{ delivery: true }, { delivery: false }],
+    no_kyc: [{ ask_kyc: false }, { ask_kyc: true }],
+    onchain_only: [{ monero: true }, { lightning: true }]
+  }.each do |filter, (matching, other)|
+    test "should only filter the markers by #{filter} when its box is checked" do
+      merchant = FactoryBot.create(:merchant, matching)
+      FactoryBot.create(:merchant, other)
+
+      get '/en/map/fetch_markers', params: { filter => '1' }
+
+      assert_equal ["/en/merchants/#{merchant.identifier}/popup"], response.parsed_body.pluck('popup_path')
+
+      get '/en/map/fetch_markers', params: { filter => '0' }
+
+      assert_equal 2, response.parsed_body.size
+    end
+  end
+
   test 'should show and keep the filter of the merchants open now' do
     get '/en/map', params: { open_now: '1' }
 

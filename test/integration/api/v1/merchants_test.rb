@@ -54,6 +54,16 @@ module API
         assert_api_conform status: 200
       end
 
+      test 'index should combine the filters' do
+        matching = FactoryBot.create(:merchant, :monero, ask_kyc: false)
+        FactoryBot.create(:merchant, :monero, ask_kyc: true)
+        FactoryBot.create(:merchant, :bitcoin, ask_kyc: false)
+
+        api_get INDEX_PATH, coins: %w[monero], country: 'FR', no_kyc: true
+
+        assert_equal [matching.identifier], json['data'].pluck('id')
+      end
+
       test 'index should only include the ATMs when with_atms is true' do
         atm = FactoryBot.create(:merchant, category: 'atm')
 

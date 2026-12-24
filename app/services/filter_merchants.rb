@@ -4,29 +4,14 @@ class FilterMerchants < ApplicationService
   COIN_SCOPES = %w[lightning monero june silver gold].freeze
   private_constant :COIN_SCOPES
 
-  attr_reader :initial_scope, :query, :category,
-              :country, :continent, :coins,
-              :delivery, :no_kyc, :with_atms,
-              :order_by_survey, :onchain_only, :open_now,
-              :recently_added
+  attr_reader :initial_scope
 
-  def initialize(initial_scope = Merchant.available,
-                 query: '', category: 'all', country: 'all', continent: 'all', coins: [],
-                 onchain_only: false, delivery: false, no_kyc: false, with_atms: false, order_by_survey: false,
-                 open_now: false, recently_added: false)
+  delegate(*MerchantSearchCriteria.members, to: :@criteria)
+
+  # @param criteria see {MerchantSearchCriteria}
+  def initialize(initial_scope = Merchant.available, **criteria)
     @initial_scope = initial_scope
-    @query = query
-    @category = category
-    @country = country
-    @continent = continent
-    @coins = coins
-    @onchain_only = onchain_only
-    @delivery = delivery
-    @no_kyc = no_kyc
-    @with_atms = with_atms
-    @order_by_survey = order_by_survey
-    @open_now = open_now
-    @recently_added = recently_added
+    @criteria = MerchantSearchCriteria.new(**criteria)
   end
 
   def call
