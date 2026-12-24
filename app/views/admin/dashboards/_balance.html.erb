@@ -1,0 +1,67 @@
+<%# locals: (data:) %>
+
+<% balance = Charts::Balance.new(data) %>
+
+<section id="balance">
+  <%= render 'admin/dashboards/block_title',
+             icon: 'chart-column',
+             text: t('.title') %>
+
+  <% if balance.empty? %>
+    <p class="mt-3 text-sm text-base-content/70"><%= t('charts.no_data') %></p>
+  <% else %>
+    <ol class="chart-balance" style="--axis: <%= balance.gain_share %>">
+      <% balance.columns.each_with_index do |column, index| %>
+        <%# Towards the middle of the chart, to stay inside the page. %>
+        <% first_half = index < balance.columns.size / 2
+        tooltip_side = first_half ? 'tooltip-right' : 'tooltip-left' %>
+
+        <li
+          class="tooltip <%= tooltip_side %>"
+          style="--gain: <%= column.gain_ratio %>; --loss: <%= column.loss_ratio %>"
+        >
+          <%# daisyUI shows a tooltip when an element inside it has the focus. %>
+          <span class="tooltip-content" tabindex="0">
+            <strong><%= l(column.label, format: '%B %Y') %></strong>
+
+            <span>
+              <%= lucide_icon 'circle-plus',
+                              class: 'size-4 text-success',
+                              'aria-hidden': true %>
+              <%= t('.added') %>
+              <span><%= number_with_delimiter(column.gain) %></span>
+            </span>
+
+            <span>
+              <%= lucide_icon 'circle-minus',
+                              class: 'size-4 text-error',
+                              'aria-hidden': true %>
+              <%= t('.disabled') %>
+              <span><%= number_with_delimiter(column.loss) %></span>
+            </span>
+          </span>
+
+          <span class="chart-balance-gain"></span>
+          <span class="chart-balance-loss"></span>
+          <span class="chart-balance-label" aria-hidden="true">
+            <%= l(column.label, format: '%b') %>
+          </span>
+        </li>
+      <% end %>
+    </ol>
+
+    <p
+      class="mt-3 flex gap-4 text-xs text-base-content/70"
+      aria-hidden="true"
+    >
+      <span class="flex items-center gap-1.5">
+        <span class="size-2.5 rounded-xs bg-primary"></span>
+        <%= t('.added') %>
+      </span>
+      <span class="flex items-center gap-1.5">
+        <span class="size-2.5 rounded-xs bg-base-content/40"></span>
+        <%= t('.disabled') %>
+      </span>
+    </p>
+  <% end %>
+</section>

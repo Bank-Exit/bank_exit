@@ -184,6 +184,133 @@
     }
 }
 
+/*
+ * One cell by day, colored by its level from 0 to 4. The first row has the names
+ * of the months, the first column the ones of the days.
+ */
+.chart-calendar {
+    @apply grid w-full min-w-max gap-0.75 text-xs text-base-content/70;
+    direction: ltr;
+    grid-template-columns: auto repeat(var(--weeks), minmax(0.7rem, 1fr));
+    print-color-adjust: exact;
+}
+
+.chart-calendar-month {
+    @apply row-start-1 w-0 whitespace-nowrap;
+}
+
+.chart-calendar-weekday {
+    @apply col-start-1 self-center pr-1 leading-none;
+}
+
+.chart-calendar-day {
+    @apply aspect-square rounded-xs bg-base-content/8;
+
+    &[data-level="1"] {
+        @apply bg-primary/30;
+    }
+
+    &[data-level="2"] {
+        @apply bg-primary/50;
+    }
+
+    &[data-level="3"] {
+        @apply bg-primary/75;
+    }
+
+    &[data-level="4"] {
+        @apply bg-primary;
+    }
+}
+
+/*
+ * Fixed and anchored to the hovered day, not to be cut by the scrolled parent.
+ * It moves by itself to stay inside the window.
+ */
+.chart-calendar-tooltip {
+    @apply pointer-events-none fixed z-50 m-1.5 hidden w-max flex-col gap-1 rounded-field bg-neutral px-3 py-2 text-neutral-content shadow-lg;
+    position-anchor: --calendar-day;
+    position-area: top;
+    position-try-fallbacks: flip-block;
+}
+
+/* Not the days of the legend, out of the calendar. */
+.chart-calendar .chart-calendar-day:hover {
+    @apply outline-2 outline-base-content/50;
+    anchor-name: --calendar-day;
+
+    .chart-calendar-tooltip {
+        @apply flex;
+    }
+}
+
+/* Small line below a key figure */
+.chart-trend {
+    @apply h-8 w-full overflow-visible;
+
+    polygon {
+        @apply fill-primary/15;
+    }
+
+    polyline {
+        @apply fill-none stroke-primary stroke-[1.5];
+        vector-effect: non-scaling-stroke;
+    }
+}
+
+/*
+ * Columns of gains above an axis, and of losses below it. `--axis`, `--gain` and
+ * `--loss` are shares of the height, from 0 to 1.
+ */
+.chart-balance {
+    @apply relative mt-4 mb-6 flex h-52 gap-1.5;
+
+    /* Axis */
+    &::before {
+        @apply absolute inset-x-0 z-1 h-px bg-base-content/40;
+        content: "";
+        top: calc(var(--axis) * 100%);
+    }
+
+    li {
+        @apply relative block h-full min-w-0 flex-1 hover:bg-base-content/5 has-focus-visible:bg-base-content/5;
+    }
+
+    /* Month, then a line by state with its icon, label and count. */
+    .tooltip-content {
+        @apply flex w-max flex-col gap-1 px-3 py-2 text-left;
+
+        > span {
+            @apply flex items-center gap-1.5;
+        }
+
+        > span > span {
+            @apply ml-auto pl-3 font-semibold tabular-nums;
+        }
+    }
+}
+
+.chart-balance-gain,
+.chart-balance-loss {
+    @apply absolute inset-x-0 mx-auto max-w-8;
+}
+
+.chart-balance-gain {
+    @apply rounded-t-sm bg-primary;
+    bottom: calc((1 - var(--axis)) * 100%);
+    height: calc(var(--gain) * 100%);
+}
+
+.chart-balance-loss {
+    @apply rounded-b-sm bg-base-content/40;
+    top: calc(var(--axis) * 100%);
+    height: calc(var(--loss) * 100%);
+}
+
+.chart-balance-label {
+    @apply absolute inset-x-0 top-full pt-1 text-center text-xs text-base-content/70;
+}
+
 /* Line with a filled area, its points being placed by `--x` and `--y` */
 .chart-area {
     @apply relative mx-8 mt-10 mb-6 h-64 border-b border-base-content/30 text-[0.625rem] tabular-nums sm:text-sm;

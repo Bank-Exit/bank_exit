@@ -1,0 +1,41 @@
+<%# locals: (total:, missing:) %>
+
+<section id="quality">
+  <%= render 'admin/dashboards/block_title',
+             icon: 'clipboard-check',
+             text: t('.title') %>
+
+  <% if total.zero? %>
+    <p class="mt-3 text-sm text-base-content/70"><%= t('charts.no_data') %></p>
+  <% else %>
+    <ul class="mt-4 space-y-4 text-sm">
+      <% missing.each do |detail, count| %>
+        <%# Rounded down, so that 100 % means that nothing is missing. %>
+        <% percentage = (total - count) * 100 / total %>
+        <% detail_label = t(".details.#{detail}") %>
+
+        <li>
+          <div class="flex items-baseline justify-between gap-3">
+            <span class="font-medium"><%= detail_label %></span>
+            <span class="tabular-nums"><%= percentage %> %</span>
+          </div>
+
+          <progress
+            class="progress progress-primary mt-1 block h-1.5"
+            value="<%= percentage %>"
+            max="100"
+            aria-label="<%= detail_label %>"
+          ></progress>
+
+          <% if count.positive? %>
+            <p class="mt-1 text-xs text-base-content/70">
+              <%= t('.missing',
+                    count: count,
+                    number: number_with_delimiter(count)) %>
+            </p>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
+</section>

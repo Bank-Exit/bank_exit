@@ -12,4 +12,18 @@ module CommentsHelper
       [label, rating]
     end
   end
+
+  # The directories have no page of their own in the admin: their form is
+  # opened instead, or their public page without the right to edit them.
+  #
+  # @param commentable [Merchant, Directory]
+  def admin_commentable_path(commentable)
+    return admin_merchant_path(commentable) if commentable.is_a?(Merchant)
+
+    if allowed_to?(:edit?, commentable, with: Admin::DirectoryPolicy)
+      edit_admin_directory_path(commentable)
+    else
+      directory_path(commentable)
+    end
+  end
 end

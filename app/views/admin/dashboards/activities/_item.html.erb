@@ -1,0 +1,29 @@
+<%# locals: (record:, icon:, icon_class:, title:, description: nil, url: nil, modal: false) %>
+
+<li class="list-row gap-3 px-0 py-2.5">
+  <%= lucide_icon icon,
+                  class: "mt-0.5 size-4.5 shrink-0 #{icon_class}",
+                  'aria-hidden': true %>
+
+  <div class="min-w-0">
+    <div class="flex items-baseline justify-between gap-3">
+      <% if url %>
+        <%= link_to title,
+                    url,
+                    class: 'truncate font-medium hover:underline',
+                    data: { turbo_stream: (true if modal) } %>
+      <% else %>
+        <span class="truncate font-medium"><%= title %></span>
+      <% end %>
+
+      <%= time_tag record.created_at,
+                   l(record.created_at.to_date, format: :short),
+                   class: 'shrink-0 text-xs text-base-content/70',
+                   title: l(record.created_at) %>
+    </div>
+
+    <% if description.present? %>
+      <p class="truncate text-xs text-base-content/70"><%= description %></p>
+    <% end %>
+  </div>
+</li>

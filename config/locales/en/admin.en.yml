@@ -77,8 +77,64 @@ en:
         destroy_confirm: Do you want to delete this comment?
 
     dashboards:
+      to_do:
+        title: To review
+        flagged_comments_html:
+          one: "<strong>%{number}</strong> reported comment, to keep or delete"
+          other: "<strong>%{number}</strong> reported comments, to keep or delete"
+        disabled_monero_merchants_html:
+          one: "<strong>%{number}</strong> disabled Monero merchant, to check manually"
+          other: "<strong>%{number}</strong> disabled Monero merchants, to check manually"
+        disabled_directories_html:
+          one: "<strong>%{number}</strong> disabled directory entry, to publish or delete"
+          other: "<strong>%{number}</strong> disabled directory entries, to publish or delete"
+      calendar:
+        title:
+          one: "%{number} merchant added in a year"
+          other: "%{number} merchants added in a year"
+        day:
+          zero: "No addition on %{date}"
+          one: "%{count} addition on %{date}"
+          other: "%{count} additions on %{date}"
+        unknown_country: Unknown country
+        other_countries:
+          one: "and %{count} other country"
+          other: "and %{count} other countries"
+        less: Less
+        more: More
+      trend:
+        added:
+          zero: "No addition in %{days} days"
+          one: "+%{number} in %{days} days"
+          other: "+%{number} in %{days} days"
+      activities:
+        title: "Recent activity"
+        empty: "No activity yet"
+        merchant_sync:
+          changes: "%{added} added, %{updated} updated, %{disabled} disabled"
+        comment:
+          title: "%{name}, rated %{rating}/%{maximum}"
+        directory:
+          added: "Added to the directory"
+      balance:
+        title: "Additions and deactivations"
+        added: "Added"
+        disabled: "Disabled"
+      quality:
+        title: "Completeness of the OpenStreetMap data"
+        details:
+          opening_hours: "Opening hours"
+          website: "Website"
+          contact: "Contact"
+          address: "Address"
+        missing:
+          one: "%{number} merchant without this information"
+          other: "%{number} merchants without this information"
       show:
         title: Admin dashboard
+        added_today: "Added today"
+        monero_by_country: "Monero merchants by country"
+        top_categories: "Top %{count} merchant categories"
 
     directories:
       index:

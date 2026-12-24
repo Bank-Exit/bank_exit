@@ -1,0 +1,11 @@
+<%# locals: (record:) %>
+
+<% editable = allowed_to?(:edit?, record, with: Admin::DirectoryPolicy) %>
+
+<%= render 'admin/dashboards/activities/item',
+           record: record,
+           icon: 'notebook',
+           icon_class: 'text-info-strong',
+           title: record.name,
+           description: t('.added'),
+           url: (edit_admin_directory_path(record) if editable) %>

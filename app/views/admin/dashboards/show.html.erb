@@ -1,121 +1,64 @@
-<% today_i18n = l(@dashboard_presenter.today.to_date)
-on_date_i18n = t('statistics.statistics_numbers.on_date', date: today_i18n)
-dated_i18n = t('statistics.statistics_numbers.dated', date: today_i18n) %>
+<% today_i18n = l(@dashboard_presenter.today.to_date) %>
 
-<% content_for :page_title do %>
+<% content_for :navbar_title do %>
   <%= t('.title') %>
 <% end %>
 
-<div class="flex flex-col @4xl:flex-row gap-4">
-  <div
-    class="
-      stats @4xl:stats-vertical shadow overflow-y-auto shrink-0 @4xl:basis-80
-      bg-base-200
-    "
-  >
-    <div class="stat">
-      <div class="stat-figure text-secondary">
-        <div class="avatar">
-          <%= lucide_icon 'store', class: 'size-16 text-base-content' %>
-        </div>
-      </div>
+<%= render 'admin/dashboards/to_do', bell_counter: @bell_counter %>
 
-      <div class="stat-value">
-        <%= number_with_delimiter(@merchants_statistics[:today]) %>
-      </div>
+<section class="admin-stats">
+  <%= render 'admin/shared/stat',
+             title: t('.added_today'),
+             value: number_with_delimiter(@merchants_statistics[:today]),
+             icon: 'store' do %>
+    <%= render 'admin/dashboards/trend',
+               daily: @trends[:merchants],
+               cumulative: false %>
+  <% end %>
 
-      <div class="stat-title">
-        <%= t('statistics.statistics_numbers.new_merchants_title') %>
-      </div>
+  <%= render 'admin/shared/stat',
+             title: t('statistics.statistics_numbers.monero_france_title'),
+             value: number_with_delimiter(@countries_statistics[:monero_in_france]),
+             image: icon_by_coin('monero') do %>
+    <%= render 'admin/dashboards/trend', daily: @trends[:monero_france] %>
+  <% end %>
 
-      <div class="stat-desc"><%= on_date_i18n %></div>
-    </div>
+  <%= render 'admin/shared/stat',
+             title: t('statistics.statistics_numbers.monero_world_title'),
+             value: number_with_delimiter(@coins_statistics[:monero_world]),
+             image: icon_by_coin('monero') do %>
+    <%= render 'admin/dashboards/trend', daily: @trends[:monero_world] %>
+  <% end %>
 
-    <div class="stat">
-      <div class="stat-figure">
-        <div class="avatar">
-          <div class="w-16 rounded-full">
-            <%= image_tag icon_by_coin('monero'), alt: "Monero" %>
-          </div>
-        </div>
-      </div>
+  <%= render 'admin/shared/stat',
+             title: t('statistics.statistics_numbers.june_world_title'),
+             value: number_with_delimiter(@coins_statistics[:june_world]),
+             image: icon_by_coin('june') do %>
+    <%= render 'admin/dashboards/trend', daily: @trends[:june_world] %>
+  <% end %>
 
-      <div class="stat-value">
-        <%= number_with_delimiter(@countries_statistics[:monero_in_france]) %>
-      </div>
+  <%= render 'admin/shared/stat',
+             title: Directory.model_name.human.capitalize,
+             value: number_with_delimiter(@directories_statistics[:enabled]),
+             icon: 'notebook',
+             icon_class: 'text-info-strong' do %>
+    <%= render 'admin/dashboards/trend', daily: @trends[:directories] %>
+  <% end %>
+</section>
 
-      <div class="stat-title">
-        <%= t('statistics.statistics_numbers.monero_france_title') %>
-      </div>
-
-      <div class="stat-desc"><%= dated_i18n %></div>
-    </div>
-
-    <div class="stat">
-      <div class="stat-figure">
-        <div class="avatar">
-          <div class="w-16 rounded-full">
-            <%= image_tag icon_by_coin('monero'), alt: "Monero" %>
-          </div>
-        </div>
-      </div>
-
-      <div class="stat-value">
-        <%= number_with_delimiter(@coins_statistics[:monero_world]) %>
-      </div>
-
-      <div class="stat-title">
-        <%= t('statistics.statistics_numbers.monero_world_title') %>
-      </div>
-
-      <div class="stat-desc"><%= dated_i18n %></div>
-    </div>
-
-    <div class="stat">
-      <div class="stat-figure">
-        <div class="avatar">
-          <div class="w-16 rounded-full">
-            <%= image_tag icon_by_coin('june'), alt: "June" %>
-          </div>
-        </div>
-      </div>
-
-      <div class="stat-value">
-        <%= number_with_delimiter(@coins_statistics[:june_world]) %>
-      </div>
-
-      <div class="stat-title">
-        <%= t('statistics.statistics_numbers.june_world_title') %>
-      </div>
-
-      <div class="stat-desc"><%= dated_i18n %></div>
-    </div>
-
-    <div class="stat">
-      <div class="stat-figure">
-        <div class="avatar">
-          <div class="w-16 rounded-full">
-            <%= lucide_icon "notebook", class: "size-16 text-base-content" %>
-          </div>
-        </div>
-      </div>
-
-      <div class="stat-value">
-        <%= number_with_delimiter(@directories_statistics[:enabled]) %>
-      </div>
-
-      <div class="stat-title">
-        <%= Directory.model_name.human.capitalize %>
-      </div>
-
-      <div class="stat-desc"><%= dated_i18n %></div>
-    </div>
-  </div>
-
-  <div class="min-w-0 flex-1">
+<div
+  class="
+    grid grid-cols-1 gap-x-8 gap-y-6
+    @4xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]
+  "
+>
+  <figure class="flex flex-col">
     <div
       id="map"
-      class="w-full mx-auto z-0 relative rounded-lg h-125"
+      class="
+        relative z-0 min-h-96 w-full flex-1 overflow-hidden rounded-field border
+        border-base-content/15 @4xl:min-h-120
+      "
       data-controller="map"
       data-map-fetch-markers-url-value="<%= daily_merchants_statistics_path(date: Date.today) %>"
       data-map-fit-bounds-value="true"
@@ -124,65 +67,45 @@ dated_i18n = t('statistics.statistics_numbers.dated', date: today_i18n) %>
       <%= render 'maps/loader' %>
     </div>
 
-    <figcaption class="text-center text-xs text-base-content italic mt-2">
-      <%= t('statistics.weekly_merchants_table.merchants_added_on_title', date: l(@dashboard_presenter.today.to_date)) %>
+    <figcaption class="pt-2 text-sm text-base-content/70">
+      <%= t('statistics.weekly_merchants_table.merchants_added_on_title', date: today_i18n) %>
     </figcaption>
-  </div>
+  </figure>
+
+  <%= render 'admin/dashboards/activities', activities: @activities %>
 </div>
 
-<div class="charts">
-  <%= render 'charts/heatmap',
-             data: @merchants_statistics[:merchants_west_europe_and_days],
-             title: t('statistics.show.new_merchants_west_europe_title'),
-             icon: :country,
-             url: ->(country) { maps_path(country: country) } %>
+<%= render 'admin/dashboards/calendar', data: @merchants_by_day %>
 
-  <%= render 'charts/heatmap',
-             data: @merchants_statistics[:merchants_north_america_and_days],
-             title: t('statistics.show.new_merchants_north_america_oceania_title'),
-             icon: :country,
-             url: ->(country) { maps_path(country: country) } %>
+<div
+  class="
+    grid grid-cols-1 gap-x-12 gap-y-8 border-t border-base-content/15 pt-6
+    @4xl:grid-cols-2
+  "
+>
+  <%= render 'admin/dashboards/balance',
+             data: @dashboard_presenter.merchants_by_month %>
 
-  <%= render 'charts/heatmap',
-             data: @merchants_statistics[:merchants_south_america_and_days],
-             title: t('statistics.show.new_merchants_south_america_title'),
-             icon: :country,
-             url: ->(country) { maps_path(country: country) } %>
+  <%= render 'admin/dashboards/quality',
+             total: @dashboard_presenter.available_merchants_count,
+             missing: @dashboard_presenter.merchants_missing_details %>
+</div>
 
-  <%= render 'charts/columns',
-             data: @merchants_statistics[:two_weeks_range],
-             title: 'Nouveaux commerçants référencés' %>
-
+<section
+  class="
+    admin-charts grid border-t border-base-content/15 pt-3 @4xl:grid-cols-2
+  "
+>
   <%= render 'charts/bars',
              data: @countries_statistics[:monero_by_country],
-             title: "Commerçants Monero par pays",
+             title: t('.monero_by_country'),
              icon: :country,
              url: ->(country) { maps_path(country: country, coins: ['monero']) },
              collapse_below: 3 %>
 
   <%= render 'charts/bars',
-             data: @countries_statistics[:june_by_country],
-             title: "Commerçants June par pays",
-             icon: :country,
-             url: ->(country) { maps_path(country: country, coins: ['june']) } %>
-
-  <%= render 'charts/bars',
-             data: @countries_statistics[:by_countries],
-             title: "Commerçants en Europe de l'Ouest",
-             icon: :country,
-             url: ->(country) { maps_path(country: country) } %>
-
-  <%= render 'charts/bars',
-             data: @categories_statistics[:by_main_categories],
-             title: 'Commerçants par catégories essentielles',
+             data: @categories_statistics[:top],
+             title: t('.top_categories', count: @categories_statistics[:top].size),
              icon: :category,
              url: ->(category) { maps_path(category: category) } %>
-
-  <div class="col-span-full">
-    <%= render 'charts/bars',
-               data: @coins_statistics[:by_coins],
-               title: 'Commerçants et monnaies acceptées',
-               icon: :coin,
-               url: ->(coin) { map_path_for_coin(coin) } %>
-  </div>
-</div>
+</section>

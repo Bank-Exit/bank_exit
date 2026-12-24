@@ -1,0 +1,12 @@
+<%# locals: (record:) %>
+
+<%= render 'admin/dashboards/activities/item',
+           record: record,
+           icon: 'message-circle',
+           icon_class: 'text-info-strong',
+           title: t('.title',
+                    name: record.commentable.name,
+                    rating: record.rating,
+                    maximum: Comment::RATINGS.max),
+           description: record.content,
+           url: admin_commentable_path(record.commentable) %>

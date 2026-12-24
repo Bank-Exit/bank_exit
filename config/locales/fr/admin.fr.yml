@@ -77,8 +77,64 @@ fr:
         destroy_confirm: Voulez-vous supprimer ce commentaire ?
 
     dashboards:
+      to_do:
+        title: À traiter
+        flagged_comments_html:
+          one: "<strong>%{number}</strong> commentaire signalé, à garder ou à supprimer"
+          other: "<strong>%{number}</strong> commentaires signalés, à garder ou à supprimer"
+        disabled_monero_merchants_html:
+          one: "<strong>%{number}</strong> commerçant Monero désactivé, à vérifier manuellement"
+          other: "<strong>%{number}</strong> commerçants Monero désactivés, à vérifier manuellement"
+        disabled_directories_html:
+          one: "<strong>%{number}</strong> entrée d'annuaire désactivée, à publier ou à supprimer"
+          other: "<strong>%{number}</strong> entrées d'annuaire désactivées, à publier ou à supprimer"
+      calendar:
+        title:
+          one: "%{number} commerçant ajouté en un an"
+          other: "%{number} commerçants ajoutés en un an"
+        day:
+          zero: "Aucun ajout le %{date}"
+          one: "%{count} ajout le %{date}"
+          other: "%{count} ajouts le %{date}"
+        unknown_country: Pays inconnu
+        other_countries:
+          one: "et %{count} autre pays"
+          other: "et %{count} autres pays"
+        less: Moins
+        more: Plus
+      trend:
+        added:
+          zero: "Aucun ajout en %{days} jours"
+          one: "+%{number} en %{days} jours"
+          other: "+%{number} en %{days} jours"
+      activities:
+        title: "Activité récente"
+        empty: "Aucune activité pour le moment"
+        merchant_sync:
+          changes: "Ajouts : %{added}, modifiés : %{updated}, désactivés : %{disabled}"
+        comment:
+          title: "%{name}, noté %{rating}/%{maximum}"
+        directory:
+          added: "Ajouté à l'annuaire"
+      balance:
+        title: "Ajouts et désactivations"
+        added: "Ajouts"
+        disabled: "Désactivations"
+      quality:
+        title: "Complétude des données OpenStreetMap"
+        details:
+          opening_hours: "Horaires"
+          website: "Site web"
+          contact: "Moyen de contact"
+          address: "Adresse"
+        missing:
+          one: "%{number} commerçant sans cette information"
+          other: "%{number} commerçants sans cette information"
       show:
         title: Tableau de bord
+        added_today: "Ajoutés aujourd'hui"
+        monero_by_country: "Commerçants Monero par pays"
+        top_categories: "Top %{count} des catégories de commerçants"
 
     directories:
       index:

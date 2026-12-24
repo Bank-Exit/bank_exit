@@ -1,0 +1,26 @@
+<%# locals: (daily:, cumulative: true) %>
+
+<%# `daily` are the additions of each day, summed up along the line by default. %>
+<% added = daily.values.sum
+sum = 0
+values = daily.values.map { |count| cumulative ? sum += count : count }
+area = Charts::Area.new(values.each_with_index.to_h { |value, index| [index, value] }) %>
+
+<div class="col-span-2 mt-2">
+  <svg
+    class="chart-trend"
+    viewBox="0 0 100 100"
+    preserveAspectRatio="none"
+    aria-hidden="true"
+  >
+    <polygon points="<%= area.polygon %>" />
+    <polyline points="<%= area.line %>" />
+  </svg>
+
+  <p class="mt-1 text-xs text-base-content/70">
+    <%= t('.added',
+          count: added,
+          number: number_with_delimiter(added),
+          days: daily.size) %>
+  </p>
+</div>

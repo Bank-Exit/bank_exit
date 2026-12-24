@@ -77,8 +77,64 @@ de:
         destroy_confirm: Möchten Sie diesen Kommentar löschen?
 
     dashboards:
+      to_do:
+        title: Zu prüfen
+        flagged_comments_html:
+          one: "<strong>%{number}</strong> gemeldeter Kommentar, zu behalten oder zu löschen"
+          other: "<strong>%{number}</strong> gemeldete Kommentare, zu behalten oder zu löschen"
+        disabled_monero_merchants_html:
+          one: "<strong>%{number}</strong> deaktivierter Monero-Händler, manuell zu prüfen"
+          other: "<strong>%{number}</strong> deaktivierte Monero-Händler, manuell zu prüfen"
+        disabled_directories_html:
+          one: "<strong>%{number}</strong> deaktivierter Verzeichniseintrag, zu veröffentlichen oder zu löschen"
+          other: "<strong>%{number}</strong> deaktivierte Verzeichniseinträge, zu veröffentlichen oder zu löschen"
+      calendar:
+        title:
+          one: "%{number} Händler in einem Jahr hinzugefügt"
+          other: "%{number} Händler in einem Jahr hinzugefügt"
+        day:
+          zero: "Kein neuer Eintrag am %{date}"
+          one: "%{count} neuer Eintrag am %{date}"
+          other: "%{count} neue Einträge am %{date}"
+        unknown_country: Unbekanntes Land
+        other_countries:
+          one: "und %{count} weiteres Land"
+          other: "und %{count} weitere Länder"
+        less: Weniger
+        more: Mehr
+      trend:
+        added:
+          zero: "Kein neuer Eintrag in %{days} Tagen"
+          one: "+%{number} in %{days} Tagen"
+          other: "+%{number} in %{days} Tagen"
+      activities:
+        title: "Letzte Aktivitäten"
+        empty: "Noch keine Aktivität"
+        merchant_sync:
+          changes: "%{added} hinzugefügt, %{updated} geändert, %{disabled} deaktiviert"
+        comment:
+          title: "%{name}, bewertet mit %{rating}/%{maximum}"
+        directory:
+          added: "Zum Verzeichnis hinzugefügt"
+      balance:
+        title: "Neue und deaktivierte Händler"
+        added: "Hinzugefügt"
+        disabled: "Deaktiviert"
+      quality:
+        title: "Vollständigkeit der OpenStreetMap-Daten"
+        details:
+          opening_hours: "Öffnungszeiten"
+          website: "Website"
+          contact: "Kontakt"
+          address: "Adresse"
+        missing:
+          one: "%{number} Händler ohne diese Angabe"
+          other: "%{number} Händler ohne diese Angabe"
       show:
         title: Admin-Dashboard
+        added_today: "Heute hinzugefügt"
+        monero_by_country: "Monero-Händler nach Land"
+        top_categories: "Top %{count} der Händlerkategorien"
 
     directories:
       index:

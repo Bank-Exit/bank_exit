@@ -1,0 +1,24 @@
+<%# locals: (activities:) %>
+
+<section id="activities">
+  <%= render 'admin/dashboards/block_title',
+             icon: 'activity',
+             text: t('.title') %>
+
+  <% if activities.any? %>
+    <ul class="list mt-2">
+      <% activities.each do |record| %>
+        <% case record %>
+        <% when MerchantSync %>
+          <%= render 'admin/dashboards/activities/merchant_sync', record: record %>
+        <% when Comment %>
+          <%= render 'admin/dashboards/activities/comment', record: record %>
+        <% when Directory %>
+          <%= render 'admin/dashboards/activities/directory', record: record %>
+        <% end %>
+      <% end %>
+    </ul>
+  <% else %>
+    <p class="mt-3 text-sm text-base-content/70"><%= t('.empty') %></p>
+  <% end %>
+</section>

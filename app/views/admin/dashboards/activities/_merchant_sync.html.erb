@@ -1,0 +1,25 @@
+<%# locals: (record:) %>
+
+<% icon_class = {
+  'success' => 'text-success-strong',
+  'error' => 'text-error-strong',
+  'success_with_error' => 'text-warning-strong'
+}.fetch(record.status, 'text-primary')
+
+description = if record.with_details?
+                t('.changes',
+                  added: number_with_delimiter(record.added_merchants_count),
+                  updated: number_with_delimiter(record.updated_merchants_count),
+                  disabled: number_with_delimiter(record.soft_deleted_merchants_count))
+              else
+                MerchantSync.human_enum_name(:status, record.status)
+              end %>
+
+<%= render 'admin/dashboards/activities/item',
+           record: record,
+           icon: 'refresh-cw',
+           icon_class: icon_class,
+           title: "#{MerchantSync.human_enum_name(:mode, record.mode)} ##{record.id}",
+           description: description,
+           url: admin_merchant_sync_path(record),
+           modal: true %>

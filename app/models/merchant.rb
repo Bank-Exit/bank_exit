@@ -23,6 +23,14 @@ class Merchant < ApplicationRecord
     tripadvisor nostr
   ].freeze
 
+  # Details expected on a merchant, with the columns which can hold them.
+  DETAILS = {
+    'opening_hours' => %i[opening_hours],
+    'website' => %i[website],
+    'contact' => [:phone, :email, *SOCIAL_NETWORKS.map { :"contact_#{it}" }],
+    'address' => %i[full_address]
+  }.freeze
+
   scope :by_query, lambda { |query|
     # A blank query matches every merchant (e.g. `/search` without params).
     pattern = "%#{sanitize_sql_like(query.to_s)}%"
@@ -49,6 +57,7 @@ class Merchant < ApplicationRecord
   scope :no_kyc, -> { where(ask_kyc: false) }
   scope :not_atms, -> { where.not(category: :atm).or(where(category: nil)) }
   scope :recently_added, -> { where(created_at: RECENTLY_ADDED_PERIOD.ago..) }
+  scope :missing_detail, ->(detail) { where(DETAILS.fetch(detail).index_with([nil, ''])) }
 
   # A blank time zone, e.g. cleared by an admin, is detected again.
   normalizes :time_zone, with: -> { it.presence }
