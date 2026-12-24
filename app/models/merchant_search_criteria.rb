@@ -38,15 +38,18 @@ MerchantSearchCriteria = Data.define(
   # With {#open_now}, it also changes every 5 minutes, so that the merchants
   # which open or close are listed at most 5 minutes late.
   #
+  # The values given by the visitor are escaped: `FR:coins=monero` as a country
+  # would otherwise share the key of the Monero merchants in France.
+  #
   # @return [String]
   def cache_key
     [
       'MERCHANTS_FILTER',
-      ("query=#{query}" if query),
-      ("category=#{category}" if category),
-      ("country=#{country}" if country),
-      ("continent=#{continent}" if continent),
-      ("coins=#{coins.join('-')}" if coins.any?),
+      ("query=#{escape(query)}" if query),
+      ("category=#{escape(category)}" if category),
+      ("country=#{escape(country)}" if country),
+      ("continent=#{escape(continent)}" if continent),
+      ("coins=#{coins.map { escape(it) }.uniq.sort.join(',')}" if coins.any?),
       "onchain_only=#{onchain_only}",
       "delivery=#{delivery}",
       "no-kyc=#{no_kyc}",
@@ -58,6 +61,10 @@ MerchantSearchCriteria = Data.define(
   end
 
   private
+
+  def escape(value)
+    CGI.escape(value.to_s)
+  end
 
   # The periods start on the hour, when most of the merchants open and close.
   #

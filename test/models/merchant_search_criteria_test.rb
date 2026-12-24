@@ -73,7 +73,21 @@ class MerchantSearchCriteriaTest < ActiveSupport::TestCase
     cache_key = MerchantSearchCriteria.new(query: 'bread', coins: %w[monero june]).cache_key
 
     assert_includes cache_key, 'query=bread'
-    assert_includes cache_key, 'coins=monero-june'
+    assert_includes cache_key, 'coins=june,monero'
+  end
+
+  test 'should have the same cache key whatever the order of the coins' do
+    assert_equal MerchantSearchCriteria.new(coins: %w[monero june]).cache_key,
+                 MerchantSearchCriteria.new(coins: %w[june monero]).cache_key
+  end
+
+  {
+    'a separator in a value' => [{ country: 'FR:coins=monero' }, { country: 'FR', coins: ['monero'] }],
+    'a separator in a coin' => [{ coins: ['june,monero'] }, { coins: %w[june monero] }]
+  }.each do |description, (forged, genuine)|
+    test "should not share a cache key through #{description}" do
+      assert_not_equal MerchantSearchCriteria.new(**genuine).cache_key, MerchantSearchCriteria.new(**forged).cache_key
+    end
   end
 
   test 'should give the keywords of FilterMerchants' do
