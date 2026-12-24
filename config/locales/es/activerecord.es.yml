@@ -53,6 +53,7 @@ es:
   errors:
     messages:
       invalid_url: no es una URL válida
+      too_many: "en número excesivo (máximo: %{count})"
       invalid_crypto_address: no tiene el formato correcto
 
   activemodel:
@@ -181,10 +182,15 @@ es:
         banner: Banner
         remove_banner: Eliminar banner
         coins: Monedas
+        coin_wallets: "Monederos cripto"
+        delivery_zones: "Zonas de entrega"
         contact_ways: Medio de contacto
         weblinks: Enlaces web
         proposition_from: Correo electrónico de seguimiento (opcional)
         position: Posición
+
+      directory/contact_ways:
+        value: Medio de contacto
 
       delivery_zone:
         enabled: ¿Activado?

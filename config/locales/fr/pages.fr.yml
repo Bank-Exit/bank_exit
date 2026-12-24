@@ -331,7 +331,9 @@ fr:
 
   proposals:
     rate_limited: "Vous avez envoyé ce formulaire trop de fois de suite. Patientez %{minutes} minutes avant de réessayer : votre saisie est conservée."
-    too_many_delivery_zones: "Vous pouvez indiquer %{count} zones de livraison au maximum."
+    limits:
+      delivery_zones: "Vous pouvez indiquer %{count} zones de livraison au maximum."
+      weblinks: "Vous pouvez indiquer %{count} sources au maximum."
     kind_switch:
       label: "Type de commerce"
       merchant:

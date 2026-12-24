@@ -341,18 +341,77 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
     end
   end
 
-  test 'should not geocode nor save a directory with too many delivery zones' do
-    zones = Array.new(DirectoriesController::MAX_DELIVERY_ZONES + 1) { |index| [index.to_s, { mode: 'city', value: 'Paris' }] }
+  {
+    delivery_zones: { mode: 'city', value: 'Paris' },
+    weblinks: { url: 'https://example.com' }
+  }.each do |association, attributes|
+    test "should not geocode nor save a directory with too many #{association}" do
+      maximum = Directory::MAX_NESTED_RECORDS.fetch(association)
+      records = (0..maximum).to_h { [it.to_s, attributes] }
 
-    assert_no_difference(-> { Directory.count }) do
-      stub_method(Geocoder, :search, ->(*) { flunk 'The zones must not be geocoded' }) do
-        post_directory(name_en: 'Nouveau', description_en: 'Desc', category: :food,
-                       delivery_zones_attributes: zones.to_h)
+      assert_no_difference(-> { Directory.count }) do
+        stub_method(Geocoder, :search, ->(*) { flunk 'The zones must not be geocoded' }) do
+          post_directory(name_en: 'Nouveau', description_en: 'Desc', category: :food,
+                         "#{association}_attributes": records)
+        end
       end
+
+      message = too_many_message(association)
+
+      assert_response :unprocessable_content
+      assert_select 'main [role="alert"]', text: /#{Regexp.escape(message)}/
+    end
+  end
+
+  test 'should show the errors of the fields along with the exceeded limits' do
+    zones = (0..Directory::MAX_NESTED_RECORDS[:delivery_zones]).to_h { [it.to_s, { mode: 'city', value: 'Paris' }] }
+    links = (0..Directory::MAX_NESTED_RECORDS[:weblinks]).to_h { [it.to_s, { url: 'https://example.com' }] }
+
+    stub_method(Geocoder, :search, ->(*) { flunk 'The zones must not be geocoded' }) do
+      post_directory(name_en: '', description_en: 'Desc', category: :food, proposition_from: 'fake',
+                     delivery_zones_attributes: zones, weblinks_attributes: links)
     end
 
+    errors = css_select('main [role="alert"] li').map { it.text.squish }
+
     assert_response :unprocessable_content
-    assert_select 'main [role="alert"]', text: /#{DirectoriesController::MAX_DELIVERY_ZONES}/o
+    assert_equal 4, errors.size, errors.inspect
+    %i[delivery_zones weblinks].each { assert_includes errors, too_many_message(it) }
+  end
+
+  {
+    delivery_zones: { mode: 'country', value: 'FR' },
+    weblinks: { url: 'https://example.com' }
+  }.each do |association, attributes|
+    test "should only outline the section of the #{association} beyond their limit" do
+      maximum = Directory::MAX_NESTED_RECORDS.fetch(association)
+
+      post_directory(name_en: 'Nouveau', description_en: 'Desc', category: :food,
+                     "#{association}_attributes": (0..maximum).to_h { [it.to_s, attributes] })
+
+      hint = I18n.t(association, scope: 'proposals.limits', count: maximum, locale: :en)
+
+      assert_select 'main form .border-error', count: 1
+      assert_select 'main form details.border-error .text-error-strong', text: /#{Regexp.escape(hint)}/
+    end
+  end
+
+  test 'should outline the section of a contact way left blank' do
+    post_directory(name_en: 'Nouveau', description_en: 'Desc', category: :food,
+                   contact_ways_attributes: { '0' => { role: 'telegram', value: '' } })
+
+    assert_select 'main [role="alert"] li', text: /Contact method can't be blank/
+    assert_select 'main form details.border-error [data-role="telegram"] input.input-error', count: 1
+  end
+
+  test 'should show the limits of a directory proposal' do
+    get '/fr/directory/new'
+
+    paragraphs = css_select('main form p').map { it.text.squish }
+
+    Directory::MAX_NESTED_RECORDS.each do |association, maximum|
+      assert_includes paragraphs, I18n.t(association, scope: 'proposals.limits', count: maximum, locale: :fr)
+    end
   end
 
   test 'should describe the expected address of each coin of a directory proposal' do
@@ -389,6 +448,15 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
   end
 
   private
+
+  # @return [String] the full error of an association with too many records
+  def too_many_message(association)
+    I18n.with_locale(:en) do
+      message = I18n.t('errors.messages.too_many', count: Directory::MAX_NESTED_RECORDS.fetch(association))
+
+      "#{Directory.human_attribute_name(association)} #{message}"
+    end
+  end
 
   def post_directory(directory)
     post '/en/directory', params: { directory: directory }

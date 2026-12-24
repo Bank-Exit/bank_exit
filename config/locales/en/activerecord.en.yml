@@ -53,6 +53,7 @@ en:
   errors:
     messages:
       invalid_url: is not a valid URL
+      too_many: "over the limit (maximum: %{count})"
       invalid_crypto_address: is not in the right format
 
   activemodel:
@@ -181,10 +182,15 @@ en:
         banner: Banner
         remove_banner: Remove banner
         coins: Coins
+        coin_wallets: "Crypto wallets"
+        delivery_zones: "Delivery zones"
         contact_ways: Contact method
         weblinks: Web links
         proposition_from: Follow-up email (optional)
         position: Position
+
+      directory/contact_ways:
+        value: Contact method
 
       delivery_zone:
         enabled: Enabled ?

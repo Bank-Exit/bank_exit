@@ -5,6 +5,13 @@ class Directory < ApplicationRecord
   include WithRating
   include MobilitySearchable
 
+  # Nested records of a proposal, by association. Each delivery zone queries
+  # Nominatim.
+  MAX_NESTED_RECORDS = {
+    delivery_zones: 20,
+    weblinks: 20
+  }.freeze
+
   attribute :requested_by_user, :boolean, default: false
   attribute :proposition_from, :string
 
@@ -14,7 +21,8 @@ class Directory < ApplicationRecord
   has_one :address, as: :addressable, dependent: :destroy
   has_many :coin_wallets, as: :walletable, dependent: :destroy
   has_many :contact_ways, as: :contactable, dependent: :destroy
-  has_many :delivery_zones, as: :deliverable, dependent: :destroy
+  # Validated below, only within the limit: each validation queries Nominatim.
+  has_many :delivery_zones, as: :deliverable, dependent: :destroy, validate: false
   has_many :weblinks, as: :weblinkable, dependent: :destroy
   has_many :comments, as: :commentable, dependent: :destroy
 
@@ -49,9 +57,13 @@ class Directory < ApplicationRecord
   validates :category, allow_blank: true, inclusion: { in: :allowed_categories }, unless: :requested_by_user?
   validates :proposition_from, allow_blank: true, format: { with: URI::MailTo::EMAIL_REGEXP }
 
+  MAX_NESTED_RECORDS.each do |association, maximum|
+    validates association, length: { maximum: maximum, too_long: :too_many }, if: :requested_by_user?
+  end
+
   validates_associated :coin_wallets
   validates_associated :contact_ways
-  validates_associated :delivery_zones
+  validates_associated :delivery_zones, if: -> { errors.exclude?(:delivery_zones) }
   validates_associated :weblinks
 
   scope :by_position, -> { order(position: :asc) }

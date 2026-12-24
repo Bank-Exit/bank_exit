@@ -1,7 +1,10 @@
-<%# locals: (id:, title:, icon:) %>
+<%# locals: (id:, title:, icon:, invalid: false) %>
 
 <div id="<%= id %>" class="scroll-mt-24">
-  <%= render "application/section", title: title, icon: icon do %>
+  <%= render "application/section",
+        title: title,
+        icon: icon,
+        invalid: invalid do %>
     <%= yield %>
   <% end %>
 </div>

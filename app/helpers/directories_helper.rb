@@ -17,6 +17,12 @@ module DirectoriesHelper
     category_badge(directory.friendly_category, color: 'badge-secondary', centered: true)
   end
 
+  # @param association [Symbol] a key of {Directory::MAX_NESTED_RECORDS}
+  # @return [String] shown in the proposal form
+  def nested_records_limit(association)
+    t(association, scope: 'proposals.limits', count: Directory::MAX_NESTED_RECORDS.fetch(association))
+  end
+
   def directories_referer_path
     session[:directories_referer_url].presence || directories_path
   end

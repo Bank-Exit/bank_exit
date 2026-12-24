@@ -54,7 +54,8 @@ end %>
     <%= render "proposals/step",
           id: "proposal-payments",
           title: t("proposals.sections.payments"),
-          icon: "coins" do %>
+          icon: "coins",
+          invalid: directory.errors.include?(:coin_wallets) do %>
       <p class="text-sm text-base-content/70">
         <%= t("directories.form.coin_wallet_description") %>
       </p>
@@ -89,7 +90,8 @@ end %>
     <%= render "proposals/optional_section",
           title: t("proposals.sections.contact"),
           icon: "contact",
-          open: contact_ways.any? do %>
+          open: contact_ways.any?,
+          invalid: directory.errors.include?(:contact_ways) do %>
       <div class="space-y-3" data-controller="contact-picker">
         <div class="space-y-3 noscript:hidden">
           <%= render "proposals/contact_chips",
@@ -116,10 +118,15 @@ end %>
     <%= render "proposals/optional_section",
           title: DeliveryZone.model_name.human.upcase_first,
           icon: "truck",
-          open: directory.delivery_zones.any? do %>
+          open: directory.delivery_zones.any?,
+          invalid: directory.errors.include?(:delivery_zones) do %>
       <p class="text-sm text-base-content/70">
         <%= t("directories.form.delivery_zone_description") %>
       </p>
+
+      <%= render "directories/limit_hint",
+            directory: directory,
+            association: :delivery_zones %>
 
       <%= render "directories/nested_fields",
             f: f,
@@ -158,10 +165,15 @@ end %>
     <%= render "proposals/optional_section",
           title: t("proposals.sections.sources"),
           icon: "link",
-          open: directory.weblinks.any? do %>
+          open: directory.weblinks.any?,
+          invalid: directory.errors.include?(:weblinks) do %>
       <p class="text-sm text-base-content/70">
         <%= t("directories.form.weblink_description") %>
       </p>
+
+      <%= render "directories/limit_hint",
+            directory: directory,
+            association: :weblinks %>
 
       <%= render "directories/nested_fields",
             f: f,

@@ -1,8 +1,11 @@
-<%# locals: (title:, icon:, open: false) %>
+<%# locals: (title:, icon:, open: false, invalid: false) %>
 <%# Same spacing as `application/section` once open. %>
 
 <details
-  class="group collapse-arrow collapse rounded-box border-0 bg-base-200"
+  class="<%= class_names(
+    "group collapse-arrow collapse rounded-box bg-base-200",
+    invalid ? "border-error" : "border-0"
+  ) %>"
   <% if open %>
     open
   <% end %>

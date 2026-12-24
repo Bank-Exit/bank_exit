@@ -1,6 +1,11 @@
-<%# locals: (title:, icon:) %>
+<%# locals: (title:, icon:, invalid: false) %>
 
-<section class="rounded-box bg-base-200 p-5 space-y-3">
+<section
+  class="<%= class_names(
+    "rounded-box bg-base-200 p-5 space-y-3",
+    "border border-error": invalid
+  ) %>"
+>
   <h2 class="flex items-center gap-2 font-bold text-primary uppercase">
     <%= lucide_icon icon, class: "size-5 shrink-0", "aria-hidden": true %>
     <%= title %>

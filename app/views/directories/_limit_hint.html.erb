@@ -1,0 +1,12 @@
+<%# locals: (directory:, association:) %>
+<% exceeded = directory.errors.of_kind?(association, :too_long) %>
+
+<p
+  class="<%= class_names(
+    "flex items-center gap-1.5 text-xs italic",
+    exceeded ? "text-error-strong" : "text-base-content/70"
+  ) %>"
+>
+  <%= lucide_icon "info", class: "size-3.5 shrink-0", "aria-hidden": true %>
+  <%= nested_records_limit(association) %>
+</p>

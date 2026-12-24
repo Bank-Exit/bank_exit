@@ -53,6 +53,7 @@ it:
   errors:
     messages:
       invalid_url: non è un URL valido
+      too_many: "in numero eccessivo (massimo: %{count})"
       invalid_crypto_address: non è nel formato corretto
 
   activemodel:
@@ -181,10 +182,15 @@ it:
         banner: Banner
         remove_banner: Rimuovi banner
         coins: Monete
+        coin_wallets: "Portafogli crypto"
+        delivery_zones: "Zone di consegna"
         contact_ways: Metodi di contatto
         weblinks: Link web
         proposition_from: Email di contatto (facoltativa)
         position: Posizione
+
+      directory/contact_ways:
+        value: Metodo di contatto
 
       delivery_zone:
         enabled: Attivo?

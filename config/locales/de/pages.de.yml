@@ -330,7 +330,9 @@ de:
 
   proposals:
     rate_limited: "Du hast dieses Formular zu oft hintereinander abgeschickt. Warte %{minutes} Minuten, bevor du es erneut versuchst: Deine Eingaben bleiben erhalten."
-    too_many_delivery_zones: "Du kannst höchstens %{count} Liefergebiete angeben."
+    limits:
+      delivery_zones: "Du kannst höchstens %{count} Liefergebiete angeben."
+      weblinks: "Du kannst höchstens %{count} Quellen angeben."
     kind_switch:
       label: "Art des Geschäfts"
       merchant:
