@@ -19,14 +19,6 @@ Turbo.config.forms.confirm = (message, _element) => {
   });
 };
 
-window.addEventListener("click", (e) => {
-  document.querySelectorAll(".dropdown").forEach((dropdown) => {
-    if (!dropdown.contains(e.target)) {
-      dropdown.open = false;
-    }
-  });
-});
-
 // After a Turbo navigation, <track> subtitles often disappear because
 // the <video> element persists in memory. Cloning it forces the browser
 // to re-parse the <track> elements and reload subtitles properly.
