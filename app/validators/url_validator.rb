@@ -1,14 +1,15 @@
+# An `@` is only refused before the host, as in an email: the profiles of several
+# social networks have one in their path (e.g. `youtube.com/@name`).
 class UrlValidator < ActiveModel::EachValidator
+  # Letters only, or an internationalized one in Punycode (e.g. `xn--p1ai`).
+  TLD_REGEXP = /\A(?:[a-z]{2,63}|xn--[a-z0-9-]{1,59})\z/i
+  private_constant :TLD_REGEXP
+
   def validate_each(record, attribute, value)
     return if value.blank?
 
-    if value.include?('@')
-      record.errors.add(attribute, options[:message] || :invalid_url)
-      return
-    end
-
     uri = parse_uri(value)
-    return unless uri.nil? || uri.host.blank? || !valid_tld?(uri.host)
+    return if uri && uri.userinfo.nil? && uri.host.present? && valid_tld?(uri.host)
 
     record.errors.add(attribute, options[:message] || :invalid_url)
   end
@@ -26,6 +27,6 @@ class UrlValidator < ActiveModel::EachValidator
     parts = host.to_s.split('.')
 
     tld = parts.last
-    tld.present? && tld.match?(/\A[a-z]{2,8}\z/i) && parts.size > 1
+    tld.present? && tld.match?(TLD_REGEXP) && parts.size > 1
   end
 end
