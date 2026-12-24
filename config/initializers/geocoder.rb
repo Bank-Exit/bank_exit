@@ -34,7 +34,8 @@ Rails.application.config.to_prepare do
       'User-Agent' => Setting::BANK_EXIT_DEFAULT_USER_AGENT
     },
     use_https: true,
-    timeout: 30,
+    # Called while the visitor is waiting, like {GithubAPI} and {OSRMRouterAPI}.
+    timeout: 10,
     cache: SecureCacheStore.new(Rails.cache, { expiration: 10.minutes })
   )
 end
