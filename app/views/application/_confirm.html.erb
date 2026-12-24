@@ -1,0 +1,26 @@
+<%# locals: () %>
+
+<%# Opened by `Turbo.config.forms.confirm`, which writes the question in `.body`. %>
+<dialog id="turbo-confirm" class="modal" aria-label="<%= t("confirm") %>">
+  <div class="modal-box max-w-md p-0">
+    <div class="flex items-start gap-4 px-6 py-6">
+      <%= lucide_icon "triangle-alert",
+                      class: "size-6 shrink-0 text-warning-strong",
+                      "aria-hidden": true %>
+
+      <div class="body min-w-0 flex-1"></div>
+    </div>
+
+    <form
+      method="dialog"
+      class="
+        flex justify-end gap-2 border-t border-base-content/15 px-6 py-4
+      "
+    >
+      <button class="btn btn-ghost" value="cancel"><%= t("cancel") %></button>
+      <button class="btn btn-primary" value="confirm">
+        <%= t("confirm") %>
+      </button>
+    </form>
+  </div>
+</dialog>

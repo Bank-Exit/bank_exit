@@ -15,10 +15,10 @@ dated_i18n = t('statistics.statistics_numbers.dated', date: today_i18n) %>
       <%= lucide_icon 'triangle-alert', class: 'w-6' %>
     </button>
 
-    <%= render 'application/modal',
-          id: :comments_disabled_help,
-          modal_title: t('.comments_disabled'),
-          modal_body: t('.comments_disabled_body_html') %>
+    <%= render_modal id: :comments_disabled_help,
+                     modal_title: t('.comments_disabled') do %>
+      <%= simple_format t('.comments_disabled_body_html') %>
+    <% end %>
   <% end %>
 <% end %>
 

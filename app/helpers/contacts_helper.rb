@@ -23,6 +23,6 @@ module ContactsHelper
   end
 
   def modal_title(contact)
-    "#{social_contact_icon(contact.identifier, klass: 'w-12')} #{contact.title}"
+    safe_join([social_contact_icon(contact.identifier, klass: 'w-12'), contact.title], ' ')
   end
 end

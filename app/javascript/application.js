@@ -6,9 +6,7 @@ import "controllers";
 Turbo.config.forms.confirm = (message, _element) => {
   const dialog = document.getElementById("turbo-confirm");
 
-  const body = dialog.querySelector(".body");
-  body.classList.add("text-center");
-  body.innerHTML = message;
+  dialog.querySelector(".body").innerHTML = message;
 
   dialog.showModal();
 

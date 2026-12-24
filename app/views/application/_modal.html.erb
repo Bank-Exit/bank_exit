@@ -1,101 +1,71 @@
-<%# locals: (id: nil, data: {}, modal_size: "", modal_title: nil, modal_body: nil, modal_body_html: nil, modal_footer: nil, auto_open: false) %>
-
-<% is_turbo_confirm = id == "turbo-confirm"
-
-data.merge!(controller: :modal) if auto_open
-
-modal_box_classes = class_names(
-  "modal-box",
-  "space-y-3",
-  modal_size
-)
-
-modal_body_classes = class_names(
-  "body",
-  "space-y-2",
-  "overflow-y-auto",
-  "max-h-[80lvh]",
-  # Room for the focus outlines, cut by the scrolled area.
-  "-mx-1.5 p-1.5"
-)
-
-# Modals injected by Turbo Stream have no id, so their title gets a random one.
-has_title = modal_title.present? || content_for?(:modal_title)
-title_id = "#{id.presence || "modal_#{SecureRandom.hex(4)}"}_title" %>
+<%# locals: (modal_body_html:, id: nil, modal_title: nil, modal_subtitle: nil, modal_icon: nil, modal_icon_class: "text-info-strong", modal_size: "max-w-xl", modal_footer: nil, auto_open: false) %>
 
 <%#
-  When the modal is loaded via Turbo Stream, the original button click
-  that would trigger this controller no longer exists.
-
-  Therefore, we manually open the modal in the `connect()` method.
-  This ensures the modal still appears as expected even when injected dynamically.
+  Rendered by `render_modal`. The title can also be given by
+  `content_for :modal_title`. `auto_open` is for the modals injected by Turbo
+  Stream, where the button opening them is of no use.
 %>
+<% title_id = "#{id || "modal_#{SecureRandom.hex(4)}"}_title" %>
 
 <%= tag.dialog(
   id: id,
   class: "modal",
-  aria: { labelledby: (title_id if has_title) },
-  data: data
+  aria: { labelledby: title_id },
+  data: { controller: (:modal if auto_open) }
 ) do %>
-  <div class="<%= modal_box_classes %>">
-    <% if has_title %>
-      <header class="sticky">
-        <% if modal_title.present? %>
-          <h3 class="text-lg font-bold" id="<%= title_id %>">
-            <%== modal_title %>
-          </h3>
-        <% elsif content_for?(:modal_title) %>
-          <h3 class="text-lg font-bold" id="<%= title_id %>">
-            <%= yield :modal_title %>
-          </h3>
-        <% end %>
-      </header>
-    <% end %>
-
-    <form method="dialog">
-      <button
-        class="btn btn-sm btn-square btn-ghost absolute right-2 top-2"
-        aria-label="<%= t('close') %>"
-      >
-        <%= lucide_icon "x" %>
-      </button>
-    </form>
-
-    <div class="<%= modal_body_classes %>">
-      <% if modal_body.present? %>
-        <%= simple_format(modal_body) %>
-      <% elsif modal_body_html.present? %>
-        <%= modal_body_html %>
+  <div
+    class="
+      modal-box flex max-h-[85dvh] flex-col overflow-hidden p-0
+      <%= modal_size %>
+    "
+  >
+    <header
+      class="flex items-start gap-3 border-b border-base-content/15 px-6 py-4"
+    >
+      <% if modal_icon %>
+        <%= lucide_icon modal_icon,
+                        class: "mt-0.5 size-6 shrink-0 #{modal_icon_class}",
+                        "aria-hidden": true %>
       <% end %>
+
+      <div class="min-w-0 flex-1">
+        <h3 class="text-lg font-semibold" id="<%= title_id %>">
+          <%= modal_title || content_for(:modal_title) %>
+        </h3>
+
+        <% if modal_subtitle %>
+          <div class="text-sm text-base-content/70"><%= modal_subtitle %></div>
+        <% end %>
+      </div>
+
+      <form method="dialog">
+        <button
+          class="btn btn-sm btn-square btn-ghost -mr-2"
+          aria-label="<%= t("close") %>"
+        >
+          <%= lucide_icon "x" %>
+        </button>
+      </form>
+    </header>
+
+    <div class="flex-1 space-y-4 overflow-y-auto px-6 py-5">
+      <%= modal_body_html %>
     </div>
 
     <% if modal_footer.present? %>
-      <footer><%= modal_footer %></footer>
-    <% end %>
-
-    <% if is_turbo_confirm %>
-      <div class="modal-action justify-center">
-        <form method="dialog">
-          <button class="btn btn-error mr-2" value="cancel">
-            <%= lucide_icon "x", class: "w-5" %>
-            <%= t("cancel") %>
-          </button>
-
-          <button class="btn btn-success" value="confirm">
-            <%= lucide_icon "check", class: "w-5" %>
-            <%= t("confirm") %>
-          </button>
-        </form>
-      </div>
+      <footer
+        class="
+          flex flex-wrap items-center justify-end gap-2 border-t
+          border-base-content/15 px-6 py-4
+        "
+      >
+        <%= modal_footer %>
+      </footer>
     <% end %>
   </div>
 
-  <% unless is_turbo_confirm %>
-    <%# Not displayed %>
-    <form class="modal-backdrop" method="dialog">
-      <button>
-        <%= t("close") %>
-      </button>
-    </form>
-  <% end %>
+  <%# Not displayed %>
+  <form class="modal-backdrop" method="dialog">
+    <button><%= t("close") %></button>
+  </form>
 <% end %>

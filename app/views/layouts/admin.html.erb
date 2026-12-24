@@ -47,7 +47,7 @@
       </div>
 
       <div id="modal"></div>
-      <%= render "application/modal", id: "turbo-confirm" %>
+      <%= render "application/confirm" %>
       <%= render 'admin/shared/sidebar' %>
 
       <%= render 'application/ribbon' if FeatureFlag.enabled?(:ribbon) %>

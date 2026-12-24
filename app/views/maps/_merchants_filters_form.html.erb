@@ -3,7 +3,7 @@
   id: 'merchants_filter',
   method: :get,
   defaults: { required: false },
-  html: { class: '@container space-y-3 p-2' },
+  html: { class: '@container space-y-3' },
   data: {
     controller: 'map--filter',
     map__filter_highlight_class: 'select-primary',
@@ -296,8 +296,8 @@
   <%# Sticky: the buttons stay visible while the modal body scrolls. %>
   <footer
     class="
-      sticky bottom-0 z-1 flex justify-end gap-2 -mx-2 -mb-2 p-2 bg-base-100
-      border-t border-base-content/10
+      sticky -bottom-5 z-1 flex justify-end gap-2 -mx-6 -mb-5 px-6 py-4
+      bg-base-100 border-t border-base-content/10
     "
   >
     <%= f.button :button,

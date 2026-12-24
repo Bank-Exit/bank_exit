@@ -2,10 +2,10 @@
 
 <%# address_help / coin_wallet_help / delivery_zone_help %>
 <% %w[address coin_wallet delivery_zone].each do |model_key| %>
-  <%= render 'application/modal',
-             id: "#{model_key}_help",
-             modal_title: model_key.classify.constantize.model_name.human.capitalize,
-             modal_body: t(".#{model_key}_body_help") %>
+  <%= render_modal id: "#{model_key}_help",
+                   modal_title: model_key.classify.constantize.model_name.human.capitalize do %>
+    <%= simple_format t(".#{model_key}_body_help") %>
+  <% end %>
 <% end %>
 
 <%= simple_form_for [:admin, directory],
