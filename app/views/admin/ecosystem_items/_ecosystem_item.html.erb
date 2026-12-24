@@ -1,10 +1,10 @@
 <%# locals: (ecosystem_item:) %>
 
-<tr class="<%= class_names('opacity-25': !ecosystem_item.enabled?) %>">
-  <td class="text-center">
+<tr class="<%= class_names('opacity-60': !ecosystem_item.enabled?) %>">
+  <td>
     <% if ecosystem_item.picture.attached? %>
       <%= image_tag url_for(ecosystem_item.picture.variant(:thumb)),
-            class: 'w-16 rounded-lg mx-auto',
+            class: 'w-12 rounded-field',
             alt: 'Picture' %>
     <% else %>
       -
@@ -22,27 +22,7 @@
   </td>
 
   <td>
-    <% if ecosystem_item.enabled? %>
-      <div
-        aria-label="Status"
-        class="
-          status status-lg status-success flex items-center justify-center
-          size-5 rounded-full
-        "
-      >
-        <%= lucide_icon 'check', class: 'text-success-content' %>
-      </div>
-    <% else %>
-      <div
-        aria-label="Status"
-        class="
-          status status-lg status-error flex items-center justify-center w-5
-          h-5 rounded-full
-        "
-      >
-        <%= lucide_icon 'x', class: 'text-error-content' %>
-      </div>
-    <% end %>
+    <%= render 'admin/shared/status', enabled: ecosystem_item.enabled? %>
   </td>
 
   <td>

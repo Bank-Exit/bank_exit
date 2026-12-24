@@ -5,7 +5,9 @@
 <% content_for :page_actions do %>
   <% if allowed_to?(:create?, EcosystemItem, namespace: Admin) %>
     <li>
-      <%= add_link_to new_admin_ecosystem_item_path, hotkey: 'a' %>
+      <%= add_link_to new_admin_ecosystem_item_path,
+                      class: 'btn btn-sm btn-primary',
+                      hotkey: 'a' %>
     </li>
   <% end %>
 <% end %>

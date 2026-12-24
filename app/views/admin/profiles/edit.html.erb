@@ -2,41 +2,36 @@
   <%= t('.title') %>
 <% end %>
 
-<div class="card max-w-lg mx-auto bg-base-200 lg:my-10 rounded-box">
-  <div class="card-body space-y-5">
-    <h2 class="card-title lg:text-3xl text-primary justify-center">
-      <%= t('.title') %>
-    </h2>
+<%= simple_form_for current_user,
+                    url: admin_profile_path,
+                    html: { class: 'admin-form' } do |f| %>
+  <section class="admin-section">
+    <%= render 'admin/shared/section_header', title: t('.account_legend') %>
+    <%= f.input :email_address, as: :string %>
+  </section>
 
-    <%= simple_form_for current_user,
-                        url: admin_profile_path,
-                        html: { class: 'space-y-5' } do |f| %>
-      <fieldset class="fieldset bg-base-100 border-base-300 rounded-box border p-4">
-        <legend class="fieldset-legend"><%= t('.account_legend') %></legend>
+  <section class="admin-section">
+    <%= render 'admin/shared/section_header',
+               title: t('.password_legend'),
+               hint: t('.new_password_hint') %>
 
-        <%= f.input :email_address, as: :string %>
-      </fieldset>
+    <div class="grid gap-5 sm:grid-cols-2">
+      <%= f.input :password, label: t('.new_password') %>
+      <%= f.input :password_confirmation,
+                  label: t('.new_password_confirmation') %>
+    </div>
+  </section>
 
-      <fieldset class="fieldset bg-base-100 border-base-300 rounded-box border p-4">
-        <legend class="fieldset-legend"><%= t('.password_legend') %></legend>
+  <section class="admin-section">
+    <%= render 'admin/shared/section_header',
+               title: t('.verification_legend'),
+               hint: t('.password_challenge_hint') %>
 
-        <%= f.input :password, label: t('.new_password'), hint: t('.new_password_hint') %>
-        <%= f.input :password_confirmation, label: t('.new_password_confirmation') %>
-      </fieldset>
+    <%= f.input :password_challenge,
+                as: :password,
+                required: true,
+                input_html: { value: nil, autocomplete: 'current-password' } %>
+  </section>
 
-      <fieldset class="fieldset bg-base-100 border-base-300 rounded-box border p-4">
-        <legend class="fieldset-legend"><%= t('.verification_legend') %></legend>
-
-        <%= f.input :password_challenge,
-                    as: :password,
-                    required: true,
-                    hint: t('.password_challenge_hint'),
-                    input_html: { value: nil, autocomplete: 'current-password' } %>
-      </fieldset>
-
-      <div class="card-actions justify-end">
-        <%= f.button :submit, t('.submit') %>
-      </div>
-    <% end %>
-  </div>
-</div>
+  <%= render 'admin/shared/form_footer', f: f, cancel_url: admin_root_path %>
+<% end %>

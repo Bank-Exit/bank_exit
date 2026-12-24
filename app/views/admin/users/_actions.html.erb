@@ -1,11 +1,13 @@
 <%# locals: (user:) %>
 
-<%= content_for :dropdown_menu, flush: true do %>
+<% content_for :dropdown_menu, flush: true do %>
   <% if allowed_to?(:update?, user) %>
     <li>
-      <%= edit_link_to edit_admin_user_path(user) %>
+      <%= row_action_link edit_admin_user_path(user),
+                          t('edit'),
+                          icon: 'pencil' %>
     </li>
   <% end %>
 <% end %>
 
-<%= render 'application/dropdown_actions', item: user %>
+<%= render 'admin/shared/row_actions', item: user %>

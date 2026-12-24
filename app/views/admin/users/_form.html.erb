@@ -1,21 +1,36 @@
 <%# locals: (user:) %>
 
-<div class="card max-w-lg mx-auto bg-base-200 lg:my-10 rounded-box">
-  <div class="card-body space-y-5">
-    <%= simple_form_for [:admin, user],
-                        html: { class: 'space-y-5' } do |f| %>
-      <%= render 'application/form_errors', record: user %>
+<%= simple_form_for [:admin, user],
+                    html: { class: 'admin-form' } do |f| %>
+  <%= render 'application/form_errors', record: user, html_class: 'mb-8' %>
 
+  <section class="admin-section">
+    <%= render 'admin/shared/section_header',
+               title: t('admin.shared.form_sections.information') %>
+
+    <div class="space-y-5">
       <%= f.input :email_address %>
-      <%= f.input :password %>
-      <%= f.input :password_confirmation %>
 
+      <div class="grid gap-5 sm:grid-cols-2">
+        <%= f.input :password %>
+        <%= f.input :password_confirmation %>
+      </div>
+    </div>
+  </section>
+
+  <section class="admin-section">
+    <%= render 'admin/shared/section_header',
+               title: t('admin.shared.form_sections.activation'),
+               hint: t('admin.shared.form_sections.activation_hint') %>
+
+    <div class="space-y-5">
       <%= f.input :role,
                   collection: user_roles_select_helper,
                   include_blank: false %>
 
-      <%= f.input :enabled %>
-      <%= f.button :submit %>
-    <% end %>
-  </div>
-</div>
+      <%= render 'admin/shared/form_toggle', f: f, attribute: :enabled %>
+    </div>
+  </section>
+
+  <%= render 'admin/shared/form_footer', f: f, cancel_url: admin_users_path %>
+<% end %>

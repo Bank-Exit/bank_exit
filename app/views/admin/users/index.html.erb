@@ -5,14 +5,16 @@
 <% content_for :page_actions do %>
   <% if allowed_to?(:create?, User) %>
     <li>
-      <%= add_link_to new_admin_user_path, hotkey: 'a' %>
+      <%= add_link_to new_admin_user_path,
+                      class: 'btn btn-sm btn-primary',
+                      hotkey: 'a' %>
     </li>
   <% end %>
 <% end %>
 
 <section class="space-y-3">
   <div class="table-wrapper">
-    <table class="table table-zebra">
+    <table class="table admin-table">
       <thead>
         <tr>
           <th scope="col"><%= User.human_attribute_name(:email_address) %></th>

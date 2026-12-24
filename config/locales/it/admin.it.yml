@@ -260,7 +260,6 @@ it:
     profiles:
       edit:
         title: Modifica il mio profilo
-        submit: Aggiorna il mio profilo
         new_password: Nuova password
         new_password_confirmation: Conferma della nuova password
         account_legend: Account

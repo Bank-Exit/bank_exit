@@ -1,18 +1,28 @@
 <%# locals: (ecosystem_item:) %>
 
-<%= content_for :dropdown_menu, flush: true do %>
+<% content_for :dropdown_menu, flush: true do %>
   <% if allowed_to?(:update?, ecosystem_item) %>
     <li>
-      <%= edit_link_to edit_admin_ecosystem_item_path(ecosystem_item) %>
+      <%= row_action_link edit_admin_ecosystem_item_path(ecosystem_item),
+                          t('edit'),
+                          icon: 'pencil' %>
     </li>
   <% end %>
 
   <% if allowed_to?(:destroy?, ecosystem_item) %>
+    <li></li>
+
     <li>
-      <%= destroy_link_to admin_ecosystem_item_path(ecosystem_item),
-            turbo_confirm: t('.destroy_confirm') %>
+      <%= row_action_link admin_ecosystem_item_path(ecosystem_item),
+                          t('destroy'),
+                          icon: 'trash',
+                          level: :destructive,
+                          data: {
+                            turbo_method: :delete,
+                            turbo_confirm: t('.destroy_confirm')
+                          } %>
     </li>
   <% end %>
 <% end %>
 
-<%= render 'application/dropdown_actions', item: ecosystem_item %>
+<%= render 'admin/shared/row_actions', item: ecosystem_item %>

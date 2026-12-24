@@ -8,12 +8,12 @@ module UsersHelper
     end
   end
 
-  def user_badge_color_for_role(role)
+  def user_status_by_role(role)
     {
-      super_admin: 'badge-error',
-      admin: 'badge-warning',
-      publisher: 'badge-info',
-      moderator: 'badge-success'
+      super_admin: 'status-error',
+      admin: 'status-warning',
+      publisher: 'status-info',
+      moderator: 'status-success'
     }[role.to_sym]
   end
 

@@ -1,22 +1,18 @@
 <%# locals: (user:) %>
 
-<tr class="<%= class_names('opacity-25': !user.enabled?) %>">
+<tr class="<%= class_names('opacity-60': !user.enabled?) %>">
   <th><%= user.email_address %></th>
 
   <td>
-    <div class="badge <%= user_badge_color_for_role(user.role) %>">
-      <%= User.human_enum_name(:role, user.role) %>
-    </div>
+    <%= render 'admin/shared/dot',
+               text: User.human_enum_name(:role, user.role),
+               status: user_status_by_role(user.role) %>
   </td>
 
   <td><%= l(user.created_at) %></td>
 
   <td>
-    <% if user.enabled? %>
-      <%= status_icon :success %>
-    <% else %>
-      <%= status_icon :error %>
-    <% end %>
+    <%= render 'admin/shared/status', enabled: user.enabled? %>
   </td>
 
   <td>
@@ -24,7 +20,7 @@
       <% if allowed_to?(:impersonate?, user) %>
         <%= button_to t('.logged_in_as'),
                       impersonate_admin_user_path(user),
-                      class: 'btn btn-secondary btn-sm',
+                      class: 'btn btn-soft btn-primary btn-sm',
                       data: {
                         turbo_confirm: t('.logged_in_as_confirm_html', email: user.email_address) } %>
       <% end %>

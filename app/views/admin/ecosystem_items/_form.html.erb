@@ -1,42 +1,52 @@
 <%# locals: (ecosystem_item:) %>
 
 <%= simple_form_for [:admin, ecosystem_item],
-                    html: { class: 'space-y-5' } do |f| %>
-  <%= render 'application/form_errors', record: ecosystem_item %>
+                    html: { class: 'admin-form' } do |f| %>
+  <%= render 'application/form_errors',
+             record: ecosystem_item,
+             html_class: 'mb-8' %>
 
-  <div class="tabs tabs-box">
-    <% locales_select_helper.each do |label_value, locale| %>
-      <input
-        class="tab mb-1"
-        name="tabs_ecosystem_item"
-        type="radio"
-        aria-label="<%= label_value %>"
-        <% if locale == I18n.default_locale %>
-          checked
-        <% end %>
-      >
+  <section class="admin-section">
+    <%= render 'admin/shared/section_header',
+               title: t('admin.shared.form_sections.content'),
+               hint: t('admin.shared.form_sections.content_hint') %>
 
-      <div class="tab-content bg-base-100 border-base-300 rounded-box p-6 space-y-2">
-        <% name = :"name_#{Mobility.normalize_locale(locale)}"
-          description = :"description_#{Mobility.normalize_locale(locale)}" %>
+    <div class="space-y-5">
+      <%= render 'admin/shared/locale_tabs',
+                 name: 'tabs_ecosystem_item' do |locale| %>
+        <%= f.input :"name_#{locale}",
+                    label: EcosystemItem.human_attribute_name(:name) %>
+        <%= f.input :"description_#{locale}",
+                    as: :text,
+                    label: EcosystemItem.human_attribute_name(:description) %>
+      <% end %>
 
-        <%= f.input name, label: EcosystemItem.human_attribute_name(:name) %>
-        <%= f.input description, as: :text, label: EcosystemItem.human_attribute_name(:description) %>
-      </div>
-    <% end %>
-  </div>
+      <%= f.input :url, as: :url %>
+    </div>
+  </section>
 
-  <%= f.input :url, as: :url %>
+  <section class="admin-section">
+    <%= render 'admin/shared/section_header',
+               title: t('admin.shared.form_sections.pictures'),
+               hint: t('admin.shared.form_sections.pictures_hint') %>
 
-  <div>
-    <%= f.input :picture, as: :file %>
+    <%= render 'admin/shared/form_picture',
+               f: f,
+               attribute: :picture,
+               variant: :small %>
+  </section>
 
-    <% if f.object.picture.persisted? && f.object.picture.attached? %>
-      <%= image_tag url_for(f.object.picture.variant(:small)), class: 'w-32 rounded-lg my-1', alt: "Picture" %>
-      <%= f.input :remove_picture, as: :boolean %>
-    <% end %>
-  </div>
+  <section class="admin-section">
+    <%= render 'admin/shared/section_header',
+               title: t('admin.shared.form_sections.publication'),
+               hint: t('admin.shared.form_sections.publication_hint') %>
 
-  <%= f.input :enabled %>
-  <%= f.button :submit %>
+    <div>
+      <%= render 'admin/shared/form_toggle', f: f, attribute: :enabled %>
+    </div>
+  </section>
+
+  <%= render 'admin/shared/form_footer',
+             f: f,
+             cancel_url: admin_ecosystem_items_path %>
 <% end %>

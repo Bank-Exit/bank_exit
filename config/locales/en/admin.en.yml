@@ -260,7 +260,6 @@ en:
     profiles:
       edit:
         title: Edit my profile
-        submit: Update my profile
         new_password: New password
         new_password_confirmation: New password confirmation
         account_legend: Account
