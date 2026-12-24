@@ -50,6 +50,8 @@ class MerchantProposal
   validates :description, presence: true
   validates :coins, presence: true, inclusion: { in: ALLOWED_COINS.map(&:to_s) }
   validates :proposition_from, allow_blank: true, format: { with: URI::MailTo::EMAIL_REGEXP }
+  # A contact is `nil` when it is not selected in the form.
+  validates :phone, :email, :website, *CONTACT_ATTRIBUTES, presence: true, allow_nil: true
 
   def other_category_selected?
     category == 'other'

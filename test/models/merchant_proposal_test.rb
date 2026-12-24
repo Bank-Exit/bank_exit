@@ -25,6 +25,13 @@ class MerchantProposalTest < ActiveSupport::TestCase
     assert_not_matches allow_value('foobar').for(:proposition_from), MerchantProposal.new
   end
 
+  test 'should reject a contact selected without value' do
+    [:phone, :email, :website, *MerchantProposal::CONTACT_ATTRIBUTES].each do |attribute|
+      assert_matches allow_values(nil, 'foobar').for(attribute), MerchantProposal.new
+      assert_not_matches allow_value('').for(attribute), MerchantProposal.new
+    end
+  end
+
   test 'should be invalid when the captcha is filled' do
     assert_matches validate_absence_of(:nickname), MerchantProposal.new
   end

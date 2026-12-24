@@ -11,6 +11,9 @@ end %>
 <% selected_roles = contact_roles.reject do |role|
   merchant_proposal.public_send(contact_attributes[role]).nil?
 end %>
+<% invalid_contact = contact_attributes.values.any? do |attribute|
+  merchant_proposal.errors.include?(attribute)
+end %>
 
 <%= render "application/form_errors", record: merchant_proposal %>
 
@@ -136,7 +139,8 @@ end %>
     <%= render "proposals/optional_section",
           title: t("proposals.sections.contact"),
           icon: "contact",
-          open: selected_roles.any? do %>
+          open: selected_roles.any?,
+          invalid: invalid_contact do %>
       <div class="space-y-3" data-controller="contact-picker">
         <div class="space-y-3 noscript:hidden">
           <%= render "proposals/contact_chips",
@@ -147,9 +151,14 @@ end %>
 
         <div class="grid gap-3 sm:grid-cols-2">
           <% contact_attributes.each do |role, attribute| %>
+            <% selected = selected_roles.include?(role) %>
+
+            <%# Disabled until selected: a blank contact is invalid. %>
             <%= f.input attribute,
                         label: ContactWay.human_enum_name(:roles, role),
+                        disabled: !selected,
                         wrapper_html: {
+                          class: class_names(hidden: !selected),
                           data: { contact_picker_target: "field", role: role }
                         } %>
           <% end %>

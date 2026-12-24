@@ -80,6 +80,8 @@ class MerchantProposalsTest < ActionDispatch::IntegrationTest
 
     assert_select 'details[open] button[value="signal"][aria-pressed="true"]'
     assert_select 'button[value="facebook"][aria-pressed="false"]'
+    assert_select 'details.border-error [data-role="signal"] input.input-error:not([disabled])', count: 1
+    assert_select '[data-role="facebook"] input[disabled]:not(.input-error)', count: 1
   end
 
   test 'should keep the title and show the missing coins of a rejected proposal' do
