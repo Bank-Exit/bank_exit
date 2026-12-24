@@ -30,12 +30,12 @@ module Merchants
         flash.now[:notice] = t('.notice')
         head :ok
       elsif @merchant_report.valid?
-        open_github_issue(MerchantReportIssue, @merchant, @merchant_report)
-
         MerchantMailer
           .with(merchant: @merchant.object, description: description)
           .send_report_merchant
           .deliver_later
+
+        try_github_issue(MerchantReportIssue, @merchant, @merchant_report)
 
         flash.now[:notice] = t('.notice')
       else

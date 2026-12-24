@@ -44,8 +44,6 @@ class MerchantProposalsController < PublicController
     if spam?(@merchant_proposal.nickname)
       redirect_to maps_path, notice: t('.notice')
     elsif @merchant_proposal.valid?
-      open_github_issue(MerchantProposalIssue, @merchant_proposal)
-
       MerchantMailer
         .with(
           data: @merchant_proposal.to_osm,
@@ -53,6 +51,8 @@ class MerchantProposalsController < PublicController
         )
         .send_new_merchant
         .deliver_later
+
+      try_github_issue(MerchantProposalIssue, @merchant_proposal)
 
       redirect_to maps_path, notice: t('.notice')
     else
@@ -75,11 +75,6 @@ class MerchantProposalsController < PublicController
     set_faqs
 
     render :new, status: status
-  end
-
-  def github_issue_failed(error)
-    Rails.logger.error { "[#{self.class}] #{error.message}" }
-    redirect_to maps_path, alert: error.message
   end
 
   def merchant_proposal_params

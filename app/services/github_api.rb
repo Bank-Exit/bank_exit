@@ -1,21 +1,24 @@
 class GithubAPI
   include HTTParty
 
-  # Raised when GitHub answers with an error status.
+  # Raised when GitHub answers with an error status, or does not answer.
   class Error < StandardError; end
 
+  NETWORK_ERRORS = [
+    HTTParty::Error, Timeout::Error, SocketError, SystemCallError, OpenSSL::SSL::SSLError
+  ].freeze
+  private_constant :NETWORK_ERRORS
+
   base_uri 'https://api.github.com'
+  # Called while the visitor is waiting.
+  default_timeout 10
 
   def create_issue!(title:, body: nil, labels: [])
     post_body = { title: title }
     post_body[:body] = body if body
     post_body[:labels] = labels if labels
 
-    response = self.class.post(
-      "/repos/#{owner}/#{repo}/issues",
-      body: post_body.to_json,
-      headers: headers
-    )
+    response = request(:post, 'issues', body: post_body.to_json)
 
     return response if response.success?
 
@@ -28,11 +31,7 @@ class GithubAPI
     post_body[:body] = body if body
     post_body[:labels] = labels if labels.present?
 
-    response = self.class.patch(
-      "/repos/#{owner}/#{repo}/issues/#{id}",
-      body: post_body.to_json,
-      headers: headers
-    )
+    response = request(:patch, "issues/#{id}", body: post_body.to_json)
 
     return response if response.success?
 
@@ -41,10 +40,7 @@ class GithubAPI
 
   def get_last_tag!
     Rails.cache.fetch(:github_last_tag, expires_in: 1.day) do
-      response = self.class.get(
-        "/repos/#{owner}/#{repo}/tags",
-        headers: headers
-      )
+      response = request(:get, 'tags')
 
       raise Error, "[Github API error] #{response['message']}" unless response.success?
 
@@ -53,6 +49,14 @@ class GithubAPI
   end
 
   private
+
+  # @param path [String] relative to the repository
+  # @raise [Error] when GitHub does not answer
+  def request(http_method, path, **)
+    self.class.public_send(http_method, "/repos/#{owner}/#{repo}/#{path}", headers: headers, **)
+  rescue *NETWORK_ERRORS => e
+    raise Error, "Github API error: #{e.message}"
+  end
 
   def owner
     ENV.fetch('GITHUB_ORGANIZATION', nil)

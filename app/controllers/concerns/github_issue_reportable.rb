@@ -1,8 +1,8 @@
 # Shared flow of the public forms opening an issue on the Github
 # repository (see {GithubIssue}).
 #
-# A Github API error is logged and shown to the user as an alert.
-# Controllers can override {#github_issue_failed} to answer differently.
+# A Github API error is logged and shown to the user as an alert, unless the
+# form is also sent by email: see {#try_github_issue}.
 module GithubIssueReportable
   extend ActiveSupport::Concern
 
@@ -19,10 +19,23 @@ module GithubIssueReportable
     issue_class.call(*) if FeatureFlag.enabled?(:github)
   end
 
+  # For the forms already sent by email: an error is only logged.
+  #
+  # @param issue_class [Class<GithubIssue>]
+  def try_github_issue(issue_class, *)
+    open_github_issue(issue_class, *)
+  rescue GithubAPI::Error => e
+    log_github_error(e)
+  end
+
   # @param error [GithubAPI::Error]
   def github_issue_failed(error)
-    Rails.logger.error { "[#{self.class}] #{error.message}" }
+    log_github_error(error)
     flash.now[:alert] = error.message
     render :create, status: :unprocessable_content
+  end
+
+  def log_github_error(error)
+    Rails.logger.error { "[#{self.class}] #{error.message}" }
   end
 end

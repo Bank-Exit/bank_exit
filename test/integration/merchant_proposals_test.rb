@@ -32,13 +32,23 @@ class MerchantProposalsTest < ActionDispatch::IntegrationTest
     assert_equal I18n.t('merchant_proposals.create.notice'), flash[:notice]
   end
 
-  test 'should not propose the merchant when GitHub fails' do
+  test 'should propose the merchant by email when GitHub fails' do
     stub_request(:post, /api.github.com/).to_return_json(body: { message: 'Foobar error' }, status: 422)
 
-    assert_no_enqueued_mail(MerchantMailer, :send_new_merchant) { post_proposal(valid_proposal) }
+    assert_enqueued_mail(MerchantMailer, :send_new_merchant) { post_proposal(valid_proposal) }
 
     assert_redirected_to maps_path
-    assert_equal 'Github API error: Foobar error', flash[:alert]
+    assert_equal I18n.t('merchant_proposals.create.notice'), flash[:notice]
+    assert_nil flash[:alert]
+  end
+
+  test 'should propose the merchant by email when GitHub does not answer' do
+    stub_request(:post, /api.github.com/).to_timeout
+
+    assert_enqueued_mail(MerchantMailer, :send_new_merchant) { post_proposal(valid_proposal) }
+
+    assert_redirected_to maps_path
+    assert_nil flash[:alert]
   end
 
   {

@@ -50,13 +50,14 @@ module Merchants
       assert_equal I18n.t('merchants.reports.create.notice', locale: :en), flash[:notice]
     end
 
-    test 'should not report the merchant when GitHub fails' do
+    test 'should report the merchant by email when GitHub fails' do
       stub_request(:post, /api.github.com/).to_return_json(body: { message: 'Foobar error' }, status: 422)
 
-      assert_no_enqueued_mail(MerchantMailer, :send_report_merchant) { post_report(description: 'Foobar') }
+      assert_enqueued_mail(MerchantMailer, :send_report_merchant) { post_report(description: 'Foobar') }
 
-      assert_response :unprocessable_content
-      assert_equal 'Github API error: Foobar error', flash[:alert]
+      assert_response :ok
+      assert_equal I18n.t('merchants.reports.create.notice', locale: :en), flash[:notice]
+      assert_nil flash[:alert]
     end
 
     test 'should require a description' do
