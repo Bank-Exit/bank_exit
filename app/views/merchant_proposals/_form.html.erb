@@ -174,18 +174,10 @@ end %>
 
       <%= f.input :delivery,
                   as: :boolean,
-                  input_html: {
-                    data: {
-                      new_merchant_target: :delivery,
-                      action: "click->new-merchant#toggleDeliveryZone"
-                    }
-                  } %>
+                  wrapper_html: { class: "peer" } %>
 
       <%= f.input :delivery_zone,
-                  wrapper_html: {
-                    class: "hidden",
-                    data: { new_merchant_target: :deliveryZone }
-                  } %>
+                  wrapper_html: { class: "peer-not-has-checked:hidden" } %>
     <% end %>
 
     <%= render "proposals/optional_section",
