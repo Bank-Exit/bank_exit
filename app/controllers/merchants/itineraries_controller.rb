@@ -68,6 +68,9 @@ module Merchants
       else
         @no_results = true
       end
+    rescue OSRMRouterAPI::Error => e
+      Rails.logger.error { "[#{self.class}] #{e.message}" }
+      @no_results = true
     end
 
     # @param start [Array<Float>, nil] latitude and longitude of the start

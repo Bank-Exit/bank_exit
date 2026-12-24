@@ -150,6 +150,15 @@ module Merchants
       assert_response :ok
     end
 
+    test 'should display no result when OSRM does not answer' do
+      stub_request(:get, %r{router\.project-osrm\.org/route/v1/driving}).to_timeout
+
+      post_itinerary(my_address: 'Paris')
+
+      assert_response :ok
+      assert_select '.alert-warning', text: I18n.t('merchants.itineraries.details.no_results', locale: :en)
+    end
+
     test 'should compute the itinerary until the rate limit' do
       stub_osrm_success
 
