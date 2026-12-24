@@ -43,6 +43,10 @@ const POPUP_MARGIN = { x: 24, y: 90 };
 // button. Leaflet has no top right padding.
 const POPUP_PADDING_BOTTOM_RIGHT = [56, 5];
 
+// Centering the focused marker would show new ones, on and on around the world:
+// the Tab key would never leave the map. Also applies to the clusters.
+Marker.setDefaultOptions({ autoPanOnFocus: false });
+
 // Base of the map controllers. Its methods are shared with the subclasses.
 export default class MapBaseController extends Controller {
   static targets = ["loader"];
@@ -103,6 +107,10 @@ export default class MapBaseController extends Controller {
 
     // Markers clicks do not bubble to the map.
     this.map.on("click", () => this.popup.close());
+
+    this.map.on("keydown", ({ originalEvent }) => {
+      if (originalEvent.key === "Tab") this.#skipHiddenMarkers();
+    });
 
     this.addControls();
     // Leaflet credits OpenStreetMap by itself for its tiles.
@@ -246,6 +254,26 @@ export default class MapBaseController extends Controller {
     content
       .querySelectorAll("[data-popup-details]")
       .forEach((element) => element.remove());
+  }
+
+  // Leaflet also renders the markers around the view: the focus would be lost
+  // on them. The arrow keys move the map to reach them.
+  #skipHiddenMarkers() {
+    const view = this.element.getBoundingClientRect();
+    const markers = this.map
+      .getPane("markerPane")
+      .querySelectorAll(".leaflet-marker-icon[tabindex]");
+
+    markers.forEach((marker) => {
+      const { top, right, bottom, left } = marker.getBoundingClientRect();
+      const visible =
+        right > view.left &&
+        left < view.right &&
+        bottom > view.top &&
+        top < view.bottom;
+
+      marker.tabIndex = visible ? 0 : -1;
+    });
   }
 
   // Fits the popup in the map, whose size may have changed since the last
