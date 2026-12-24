@@ -5,51 +5,24 @@ module Statisticable
 
   def set_statistics
     @statistics_presenter = StatisticsPresenter.new(include_atms: include_atms?)
-    cache_version = Merchant.cache_version
 
-    @merchants_statistics = Rails.cache.fetch(
-      "concerns/statistics:merchants:#{cache_key_suffix}",
-      expires_in: Merchant::CACHE_EXPIRES_IN,
-      version: cache_version
-    ) do
-      @statistics_presenter.merchants_statistics
-    end
-
-    @countries_statistics = Rails.cache.fetch(
-      "concerns/statistics:countries:#{cache_key_suffix}",
-      expires_in: Merchant::CACHE_EXPIRES_IN,
-      version: cache_version
-    ) do
-      @statistics_presenter.countries_statistics
-    end
-
-    @categories_statistics = Rails.cache.fetch(
-      "concerns/statistics:categories:#{cache_key_suffix}",
-      expires_in: Merchant::CACHE_EXPIRES_IN,
-      version: cache_version
-    ) do
-      @statistics_presenter.categories_statistics
-    end
-
-    @coins_statistics = Rails.cache.fetch(
-      "concerns/statistics:grouped_coins:#{cache_key_suffix}",
-      expires_in: Merchant::CACHE_EXPIRES_IN,
-      version: cache_version
-    ) do
-      @statistics_presenter.coins_statistics
-    end
-
-    @directories_statistics = Rails.cache.fetch(
-      "concerns/statistics:directories:#{cache_key_suffix}",
-      expires_in: Merchant::CACHE_EXPIRES_IN,
-      version: cache_version
-    ) do
-      @statistics_presenter.directories_statistics
-    end
+    @merchants_statistics = cached_statistics(:merchants) { @statistics_presenter.merchants_statistics }
+    @countries_statistics = cached_statistics(:countries) { @statistics_presenter.countries_statistics }
+    @categories_statistics = cached_statistics(:categories) { @statistics_presenter.categories_statistics }
+    @coins_statistics = cached_statistics(:grouped_coins) { @statistics_presenter.coins_statistics }
+    @directories_statistics = cached_statistics(:directories) { @statistics_presenter.directories_statistics }
   end
 
-  def cache_key_suffix
-    "locale=#{I18n.locale}:with_atms=#{include_atms?}"
+  def cached_statistics(name, &)
+    # Read once for all the statistics, as the version is itself cached.
+    @merchants_cache_version ||= Merchant.cache_version
+
+    Rails.cache.fetch(
+      "concerns/statistics:#{name}:locale=#{I18n.locale}:with_atms=#{include_atms?}",
+      expires_in: Merchant::CACHE_EXPIRES_IN,
+      version: @merchants_cache_version,
+      &
+    )
   end
 
   def include_atms?
