@@ -1,5 +1,8 @@
 import { Controller } from "@hotwired/stimulus";
 
+// TODO: replace this controller with a CSS scroll-driven animation
+// (`animation-timeline: scroll(root)`) once Firefox < 159 and Safari < 26 are
+// rare enough, or behind `@supports` with an opaque header as a fallback.
 export default class extends Controller {
   static classes = ["background"];
   static values = {
