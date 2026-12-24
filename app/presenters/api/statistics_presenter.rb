@@ -2,12 +2,19 @@ module API
   class StatisticsPresenter < ::StatisticsPresenter
     private
 
+    # The country of a merchant is unknown until a sync assigns it.
+    def merchants_by_country(merchants)
+      super(merchants.where.not(country: [nil, '']))
+    end
+
     def country_entry(code, count)
+      country = CountryPresenter.new(code)
+
       {
         iso: code,
         continent: COUNTRY_TO_CONTINENT[code.to_s.upcase],
-        flag: ISO3166::Country[code].emoji_flag,
-        name: CountryPresenter.new(code).name,
+        flag: country.flag,
+        name: country.name,
         count: count
       }
     end

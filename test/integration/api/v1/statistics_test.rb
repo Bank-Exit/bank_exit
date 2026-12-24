@@ -25,6 +25,15 @@ module API
         assert_api_conform status: 200
       end
 
+      test 'show should leave the merchants without country out of the countries' do
+        FactoryBot.create(:merchant, :monero, country: nil)
+
+        api_get SHOW_PATH
+
+        assert_api_conform status: 200
+        assert_not_includes json.dig('data', 'merchants', 'by_countries', 'monero').pluck('iso'), nil
+      end
+
       test 'show should accept the ATMs filter' do
         api_get SHOW_PATH, atms: true
 
