@@ -8,61 +8,28 @@ export default class extends Controller {
     "batchEnableSubmit",
   ];
 
-  connect() {
-    this.currentIds = [];
+  toggle() {
+    this.#updateBatch();
   }
 
-  toggle(e) {
-    if (e.target.checked && !e.target.disabled) {
-      this.currentIds.push(e.target.value);
-    } else {
-      const index = this.currentIds.indexOf(e.target.value);
-      this.currentIds.splice(index, 1);
-    }
-
-    this.batchIdsInputTargets.forEach((input) => {
-      input.value = this.currentIds.join(",");
+  toggleAll({ target }) {
+    this.checkboxTargets.forEach((checkbox) => {
+      if (!checkbox.disabled) checkbox.checked = target.checked;
     });
 
-    if (this.#atLeastOneChecked()) {
-      this.batchDestroySubmitTarget.disabled = false;
-      this.batchEnableSubmitTarget.disabled = false;
-    } else {
-      this.batchDestroySubmitTarget.disabled = true;
-      this.batchEnableSubmitTarget.disabled = true;
-    }
+    this.#updateBatch();
   }
 
-  toggleAll(e) {
-    if (e.target.checked) {
-      this.checkboxTargets.forEach((row) => {
-        if (row.disabled) {
-          return;
-        }
-        row.checked = true;
-        this.currentIds.push(row.value);
-      });
-
-      if (this.#atLeastOneChecked()) {
-        this.batchDestroySubmitTarget.disabled = false;
-        this.batchEnableSubmitTarget.disabled = false;
-      }
-    } else {
-      this.checkboxTargets.forEach((row) => {
-        row.checked = false;
-      });
-      this.currentIds = [];
-
-      this.batchDestroySubmitTarget.disabled = true;
-      this.batchEnableSubmitTarget.disabled = true;
-    }
+  #updateBatch() {
+    const ids = this.checkboxTargets
+      .filter((checkbox) => checkbox.checked)
+      .map((checkbox) => checkbox.value);
 
     this.batchIdsInputTargets.forEach((input) => {
-      input.value = this.currentIds.join(",");
+      input.value = ids.join(",");
     });
-  }
 
-  #atLeastOneChecked() {
-    return Array.from(this.checkboxTargets).some((x) => x.checked);
+    this.batchDestroySubmitTarget.disabled = ids.length === 0;
+    this.batchEnableSubmitTarget.disabled = ids.length === 0;
   }
 }
