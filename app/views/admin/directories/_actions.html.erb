@@ -1,24 +1,51 @@
 <%# locals: (directory:) %>
 
-<%= content_for :dropdown_menu, flush: true do %>
+<% content_for :dropdown_menu, flush: true do %>
   <li>
-    <%= show_link_to directory_path(directory), target: :_blank do %>
-      <%= t('.view_public_page') %>
-    <% end %>
+    <%= row_action_link directory_path(directory),
+                        t('.view_public_page'),
+                        icon: 'eye',
+                        target: :_blank %>
   </li>
 
   <% if allowed_to?(:update?, directory) %>
     <li>
-      <%= edit_link_to edit_admin_directory_path(directory) %>
+      <%= row_action_link edit_admin_directory_path(directory),
+                          t('edit'),
+                          icon: 'pencil' %>
+    </li>
+
+    <li>
+      <% enabled = directory.enabled? %>
+
+      <%= row_action_link admin_directory_path(
+                            directory,
+                            directory: { enabled: !enabled }
+                          ),
+                          enabled ? t('.disable') : t('.publish'),
+                          icon: enabled ? 'eye-off' : 'send',
+                          level: :sensitive,
+                          data: {
+                            turbo_method: :patch,
+                            turbo_confirm: (t('.publish_confirm') unless enabled)
+                          } %>
     </li>
   <% end %>
 
   <% if allowed_to?(:destroy?, directory) %>
+    <li></li>
+
     <li>
-      <%= destroy_link_to admin_directory_path(directory),
-                          turbo_confirm: t('.destroy_confirm') %>
+      <%= row_action_link admin_directory_path(directory),
+                          t('destroy'),
+                          icon: 'trash',
+                          level: :destructive,
+                          data: {
+                            turbo_method: :delete,
+                            turbo_confirm: t('.destroy_confirm')
+                          } %>
     </li>
   <% end %>
 <% end %>
 
-<%= render 'application/dropdown_actions', item: directory %>
+<%= render 'admin/shared/row_actions', item: directory %>

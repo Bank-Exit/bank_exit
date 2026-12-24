@@ -4,7 +4,7 @@
 
 <% content_for :page_actions do %>
   <% if allowed_to?(:index?, Directory, namespace: Admin) %>
-    <li><%= back_link_to admin_directories_path %></li>
+    <li><%= back_link_to directories_list_url %></li>
   <% end %>
 <% end %>
 

@@ -4,6 +4,8 @@ module Admin
       edit update destroy update_position
     ]
 
+    helper_method :show_disabled?, :filters_in_use, :filter_params, :directories_list_url
+
     add_breadcrumb :i18n_resource_name, :admin_directories_path
 
     # @route GET /fr/admin/directories {locale: "fr"} (admin_directories_fr)
@@ -15,9 +17,16 @@ module Admin
     def index
       authorize!
 
-      directories = Directory.includes(:address, :coin_wallets, :contact_ways, :logo_attachment).by_position
-      directories = directories.mobility_search(query) if query.present?
-      @directories = directories.decorated
+      remember_url(:admin_directories_referer_url, request.url)
+
+      directories = filter_directories(Directory.all)
+
+      @tab_counts = {
+        enabled: directories.enabled.count,
+        disabled: directories.disabled.count
+      }
+
+      @directories = current_tab(directories)
     end
 
     # @route GET /fr/admin/directories/new {locale: "fr"} (new_admin_directory_fr)
@@ -89,7 +98,7 @@ module Admin
       if @directory.update(directory_params)
         flash[:notice] = t('.notice')
 
-        redirect_to admin_directories_path
+        redirect_to directories_list_url
       else
         @directory.build_address if @directory.address.blank?
 
@@ -110,7 +119,7 @@ module Admin
 
       flash[:notice] = t('.notice')
 
-      redirect_to admin_directories_path
+      redirect_to directories_list_url
     end
 
     # @route PATCH /fr/admin/directories/:id/update_position {locale: "fr"} (update_position_admin_directory_fr)
@@ -123,14 +132,18 @@ module Admin
       authorize! @directory
 
       if @directory.update(directory_params.slice(:position))
-        directories = Directory.by_position.includes(:logo_attachment, :address, :coin_wallets, :contact_ways)
-        @directories = directories.decorated
+        @directories = current_tab(filter_directories(Directory.all))
       else
         head :unprocessable_content
       end
     end
 
     private
+
+    # The list as it was left, with its filters.
+    def directories_list_url
+      session[:admin_directories_referer_url].presence || admin_directories_path
+    end
 
     def directory_params
       params.expect(directory: [
@@ -160,8 +173,39 @@ module Admin
       @directory = Directory.find(params.expect(:id))
     end
 
-    def query
-      @query ||= params[:query]
+    def filter_directories(directories)
+      directories = directories.mobility_search(filter_params[:query]) if filter_params[:query].present?
+      directories = directories.by_category(filter_params[:category]) if filter_params[:category].present?
+      directories = directories.spotlights if filter_params[:spotlight] == '1'
+      # In a subquery: a directory has several wallets.
+      directories = directories.where(id: Directory.by_coins(filter_params[:coins])) if filter_params[:coins].present?
+
+      directories
+    end
+
+    def current_tab(directories)
+      directories = show_disabled? ? directories.disabled : directories.enabled
+
+      directories.includes(:address, :coin_wallets, :contact_ways, :logo_attachment)
+                 .by_position.decorated
+    end
+
+    # Tab and filters in use, without the blank ones (`coins[]=` included).
+    def filter_params
+      @filter_params ||= begin
+        filters = params.permit(:query, :category, :show_disabled, :spotlight, coins: [])
+        filters[:coins] = filters[:coins].compact_blank if filters[:coins]
+        filters.compact_blank
+      end
+    end
+
+    def show_disabled?
+      filter_params[:show_disabled] == '1'
+    end
+
+    # Kept from a tab to the other.
+    def filters_in_use
+      filter_params.except(:show_disabled)
     end
   end
 end

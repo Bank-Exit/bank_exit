@@ -74,6 +74,9 @@ es:
         title: El directorio
         directory_entries: Entradas del directorio
         directory_entries_disabled: Entradas deshabilitadas
+        top_categories: Categorías más representadas
+        enabled_tab: Activadas
+        pending_tab: Pendientes de revisión
       new:
         title: Añadir una entrada al directorio
       create:
@@ -114,6 +117,9 @@ es:
         empty_results: El directorio está vacío
       actions:
         view_public_page: Ver página pública
+        publish: Publicar
+        publish_confirm: ¿Desea publicar esta entrada del directorio? Será visible para todos los visitantes.
+        disable: Desactivar
         destroy_confirm: ¿Desea eliminar esta entrada del directorio?
 
     ecosystem_items:

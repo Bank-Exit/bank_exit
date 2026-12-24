@@ -74,6 +74,9 @@ fr:
         title: L'annuaire
         directory_entries: Entrées d'annuaire
         directory_entries_disabled: Entrées désactivées
+        top_categories: Catégories les plus représentées
+        enabled_tab: Activées
+        pending_tab: En attente de review
       new:
         title: Ajouter une entrée à l'annuaire
       create:
@@ -114,6 +117,9 @@ fr:
         empty_results: L'annuaire est vide
       actions:
         view_public_page: Voir page publique
+        publish: Publier
+        publish_confirm: Voulez-vous publier cette entrée de l'annuaire ? Elle sera visible par tous les visiteurs.
+        disable: Désactiver
         destroy_confirm: Voulez-vous supprimer cette entrée de l'annuaire ?
 
     ecosystem_items:

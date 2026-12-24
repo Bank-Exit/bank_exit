@@ -1,11 +1,10 @@
-<%# locals: (f:, association:, item_partial:, add_label:) %>
+<%# locals: (f:, association:, item_partial:, add_label:, add_style: "border-base-content/20 bg-base-100") %>
 <% records = f.object.public_send(association) %>
 
 <div class="space-y-3" data-controller="nested-form">
   <%= f.simple_fields_for association,
                           records,
-                          wrapper: false,
-                          include_id: false do |ff| %>
+                          wrapper: false do |ff| %>
     <%= render item_partial, f: ff %>
   <% end %>
 
@@ -19,7 +18,7 @@
 
   <%= button_tag type: "button",
                  name: nil,
-                 class: "btn btn-sm border-base-content/20 bg-base-100",
+                 class: "btn btn-sm #{add_style}",
                  data: {
                    nested_form_target: "addItem",
                    action: "nested-form#addAssociation"

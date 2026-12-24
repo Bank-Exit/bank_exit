@@ -3,295 +3,167 @@
 <%# address_help / coin_wallet_help / delivery_zone_help %>
 <% %w[address coin_wallet delivery_zone].each do |model_key| %>
   <%= render_modal id: "#{model_key}_help",
-                   modal_title: model_key.classify.constantize.model_name.human.capitalize do %>
-    <%= simple_format t(".#{model_key}_body_help") %>
+                   modal_title: model_key.classify.constantize.model_name.human.capitalize,
+                   modal_icon: 'info' do %>
+    <%= simple_format t("admin.directories.form.#{model_key}_body_help") %>
   <% end %>
 <% end %>
 
 <%= simple_form_for [:admin, directory],
-                    html: { class: 'space-y-5' } do |f| %>
-  <%= render 'application/form_errors', record: directory, html_class: 'mt-3' %>
+                    html: { class: 'admin-form' } do |f| %>
+  <%= render 'application/form_errors', record: directory, html_class: 'mb-8' %>
 
-  <div class="tabs tabs-box">
-    <% locales_select_helper.each do |label_value, locale| %>
-      <input
-        class="tab"
-        name="tabs_directory"
-        type="radio"
-        aria-label="<%= label_value %>"
-        <% if locale == I18n.default_locale %>
-          checked
-        <% end %>
+  <section class="admin-section">
+    <%= render 'admin/shared/section_header',
+               title: t('admin.shared.form_sections.content'),
+               hint: t('admin.shared.form_sections.content_hint') %>
+
+    <div class="space-y-5">
+      <%= render 'admin/shared/locale_tabs',
+                 name: 'tabs_directory' do |locale| %>
+        <%= f.input :"name_#{locale}",
+                    label: Directory.human_attribute_name(:name) %>
+        <%= render 'application/description_with_counter',
+                   f: f,
+                   input_name: :"description_#{locale}" %>
+      <% end %>
+
+      <%= f.input :category,
+                  prompt: :translate,
+                  collection: directories_categories_select_helper %>
+    </div>
+  </section>
+
+  <section class="admin-section">
+    <%= render 'admin/shared/section_header',
+               title: t('admin.shared.form_sections.pictures'),
+               hint: t('admin.shared.form_sections.pictures_hint') %>
+
+    <div class="grid gap-5 sm:grid-cols-2">
+      <%= render 'admin/shared/form_picture',
+                 f: f,
+                 attribute: :logo,
+                 accept: Directory::ACCEPTED_CONTENT_TYPES.join(','),
+                 image_class: 'aspect-square rounded-full' %>
+
+      <%= render 'admin/shared/form_picture',
+                 f: f,
+                 attribute: :banner,
+                 accept: Directory::ACCEPTED_CONTENT_TYPES.join(',') %>
+    </div>
+  </section>
+
+  <section class="admin-section">
+    <%= render 'admin/shared/section_header',
+               title: CoinWallet.model_name.human.capitalize,
+               help_id: 'coin_wallet_help' %>
+
+    <%= render 'directories/nested_fields',
+               f: f,
+               association: :coin_wallets,
+               item_partial: 'admin/directories/coin_wallets_fields',
+               add_label: t('.new_coin_wallet'),
+               add_style: 'btn-outline btn-primary' %>
+  </section>
+
+  <section class="admin-section">
+    <%= render 'admin/shared/section_header',
+               title: ContactWay.model_name.human.capitalize %>
+
+    <%= render 'directories/nested_fields',
+               f: f,
+               association: :contact_ways,
+               item_partial: 'admin/directories/contact_ways_fields',
+               add_label: t('.new_contact_way'),
+               add_style: 'btn-outline btn-primary' %>
+  </section>
+
+  <section class="admin-section">
+    <%= render 'admin/shared/section_header',
+               title: DeliveryZone.model_name.human.upcase_first,
+               help_id: 'delivery_zone_help' %>
+
+    <%= render 'directories/nested_fields',
+               f: f,
+               association: :delivery_zones,
+               item_partial: 'directories/delivery_zone_fields',
+               add_label: t('.new_delivery_zone'),
+               add_style: 'btn-outline btn-primary' %>
+  </section>
+
+  <section class="admin-section">
+    <%= render 'admin/shared/section_header',
+               title: Address.model_name.human.capitalize,
+               help_id: 'address_help' %>
+
+    <div class="space-y-5">
+      <div
+        data-controller="admin--address"
+        data-admin--address-search-url-value="<%= addresses_search_path %>"
       >
+        <%= f.simple_fields_for :address do |ff| %>
+          <%= ff.input :label,
+                       input_html: {
+                         list: "addresses",
+                         data: {
+                           admin__address_target: :input,
+                           action: "input->admin--address#search"
+                         }
+                       },
+                       hint: false %>
+        <% end %>
 
-      <div class="tab-content bg-base-100 border-base-300 rounded-box p-6 space-y-2">
-        <% name = :"name_#{Mobility.normalize_locale(locale)}"
-           description = :"description_#{Mobility.normalize_locale(locale)}" %>
-
-        <%= f.input name, label: Directory.human_attribute_name(:name) %>
-        <%= render 'application/description_with_counter', f: f, input_name: description %>
+        <datalist
+          data-admin--address-target="datalist"
+          id="addresses"
+        ></datalist>
       </div>
-    <% end %>
-  </div>
 
-  <%= f.input :category,
-              prompt: :translate,
-              collection: directories_categories_select_helper %>
-
-  <% if params[:debug] == 'true' %>
-    <%= f.input :position %>
-  <% end %>
-
-  <div class="flex flex-col lg:flex-row gap-3">
-    <div class="space-y-2 lg:w-1/2">
-      <%= f.input :logo, as: :file,
-                  input_html: {
-                    accept: Directory::ACCEPTED_CONTENT_TYPES.join(',')
-                  } %>
-
-      <% if f.object.logo.persisted? && f.object.logo.attached? %>
-        <%= f.input :remove_logo, as: :boolean %>
-        <div class="avatar">
-          <div class="w-40 rounded-full">
-            <%= image_tag url_for(f.object.logo), alt: "Logo" %>
-          </div>
-        </div>
+      <% if f.object.address.persisted? %>
+        <ul
+          class="
+            grid gap-x-6 gap-y-1 text-sm text-base-content/70 sm:grid-cols-2
+          "
+        >
+          <li>Street: <%= f.object.address.street %></li>
+          <li>Postal code: <%= f.object.address.postcode %></li>
+          <li>City: <%= f.object.address.city %></li>
+          <li>Country: <%= f.object.address.country %></li>
+          <li>Latitude: <%= f.object.address.latitude %></li>
+          <li>Longitude: <%= f.object.address.longitude %></li>
+        </ul>
       <% end %>
-    </div>
-
-    <div class="space-y-2 lg:w-1/2">
-      <%= f.input :banner, as: :file,
-                  input_html: {
-                    accept: Directory::ACCEPTED_CONTENT_TYPES.join(',')
-                  } %>
-
-      <% if f.object.banner.persisted? && f.object.banner.attached? %>
-        <%= f.input :remove_banner, as: :boolean %>
-        <p><%= image_tag url_for(f.object.banner), alt: "Banner" %></p>
-      <% end %>
-    </div>
-  </div>
-
-  <section class="space-y-3">
-    <div class="flex items-center gap-1 mb-2 border-b-2 text-primary">
-      <h2 class="text-lg font-bold">
-        <%= Address.model_name.human.capitalize %>
-      </h2>
-
-      <button
-        type="button"
-        class="btn btn-ghost btn-xs btn-circle"
-        commandfor="address_help"
-        command="show-modal"
-      >
-        <%= lucide_icon 'info', class: 'w-4' %>
-      </button>
-    </div>
-
-    <div
-      data-controller="admin--address"
-      data-admin--address-search-url-value="<%= addresses_search_path %>"
-    >
-      <%= f.simple_fields_for :address do |ff| %>
-        <%= ff.input :label,
-                      wrapper_html: { class: 'mb-2' },
-                      input_html: {
-                        list: "addresses",
-                        data: {
-                          admin__address_target: :input,
-                          action: "input->admin--address#search"
-                        }
-                      },
-                      hint: false %>
-      <% end %>
-
-      <datalist data-admin--address-target="datalist" id="addresses"></datalist>
-    </div>
-
-    <% if f.object.address.persisted? %>
-      <ul class="bg-base-200 list-disc list-inside p-5 rounded-box text-sm opacity-70">
-        <li>
-          Street: <%= f.object.address.street %>
-        </li>
-
-        <li>
-          Postal code: <%= f.object.address.postcode %>
-        </li>
-
-        <li>
-          City: <%= f.object.address.city %>
-        </li>
-
-        <li>
-          Country: <%= f.object.address.country %>
-        </li>
-
-        <li>
-          Latitude: <%= f.object.address.latitude %>
-        </li>
-
-        <li>
-          Latitude: <%= f.object.address.longitude %>
-        </li>
-      </ul>
-    <% end %>
-  </section>
-
-  <section class="space-y-3 mb-3">
-    <div class="flex items-center gap-1 mb-2 border-b-2 text-primary">
-      <h2 class="text-lg font-bold">
-        <%= CoinWallet.model_name.human.capitalize %>
-      </h2>
-
-      <button
-        type="button"
-        class="btn btn-ghost btn-xs btn-circle"
-        commandfor="coin_wallet_help"
-        command="show-modal"
-      >
-        <%= lucide_icon 'info', class: 'w-4' %>
-      </button>
-    </div>
-
-    <div
-      class="grid grid-cols-1 lg:grid-cols-3 gap-3"
-      data-controller="nested-form"
-    >
-      <%= f.simple_fields_for :coin_wallets,
-                              directory.coin_wallets,
-                              wrapper: false,
-                              include_id: false do |ff| %>
-        <%= render 'admin/directories/coin_wallets_fields', f: ff %>
-      <% end %>
-
-      <template data-nested-form-target="template">
-        <%= f.simple_fields_for :coin_wallets,
-                                directory.coin_wallets.new,
-                                child_index: 'TEMPLATE_RECORD' do |ff| %>
-          <%= render 'admin/directories/coin_wallets_fields', f: ff %>
-        <% end %>
-      </template>
-
-      <%= button_tag t('.new_coin_wallet'),
-                     class: 'btn btn-success col-span-2 col-start-1 col-end-1',
-                     data: {
-                       nested_form_target: 'addItem',
-                       action: "click->nested-form#addAssociation"
-                     } %>
     </div>
   </section>
 
-  <section class="space-y-3 mb-3">
-    <div class="flex items-center gap-1 mb-2 border-b-2 text-primary">
-      <h2 class="text-lg font-bold">
-        <%= DeliveryZone.model_name.human.upcase_first %>
-      </h2>
+  <section class="admin-section">
+    <%= render 'admin/shared/section_header',
+               title: Weblink.model_name.human.capitalize %>
 
-      <button
-        type="button"
-        class="btn btn-ghost btn-xs btn-circle"
-        commandfor="delivery_zone_help"
-        command="show-modal"
-      >
-        <%= lucide_icon 'info', class: 'w-4' %>
-      </button>
-    </div>
+    <%= render 'directories/nested_fields',
+               f: f,
+               association: :weblinks,
+               item_partial: 'directories/weblink_fields',
+               add_label: t('.new_weblink'),
+               add_style: 'btn-outline btn-primary' %>
+  </section>
 
-    <div
-      class="grid grid-cols-1 lg:grid-cols-3 gap-3"
-      data-controller="nested-form"
-    >
-      <%= f.simple_fields_for :delivery_zones,
-                              directory.delivery_zones,
-                              wrapper: false,
-                              include_id: false do |ff| %>
-        <%= render 'admin/directories/delivery_zones_fields', f: ff %>
+  <section class="admin-section">
+    <%= render 'admin/shared/section_header',
+               title: t('admin.shared.form_sections.publication'),
+               hint: t('admin.shared.form_sections.publication_hint') %>
+
+    <div>
+      <% if params[:debug] == 'true' %>
+        <%= f.input :position %>
       <% end %>
 
-      <template data-nested-form-target="template">
-        <%= f.simple_fields_for :delivery_zones,
-                                directory.delivery_zones.new,
-                                child_index: 'TEMPLATE_RECORD' do |ff| %>
-          <%= render 'admin/directories/delivery_zones_fields', f: ff %>
-        <% end %>
-      </template>
-
-      <%= button_tag t('.new_delivery_zone'),
-                     class: 'btn btn-success col-span-3 col-start-1 col-end-1',
-                     data: {
-                       nested_form_target: 'addItem',
-                       action: "click->nested-form#addAssociation"
-                     } %>
+      <%= render 'admin/shared/form_toggle', f: f, attribute: :enabled %>
+      <%= render 'admin/shared/form_toggle', f: f, attribute: :spotlight %>
     </div>
   </section>
 
-  <section class="space-y-3 mb-3">
-    <h2 class="text-lg font-bold text-primary mb-2 border-b-2">
-      <%= ContactWay.model_name.human.capitalize %>
-    </h2>
-
-    <div
-      class="grid grid-cols-1 lg:grid-cols-3 gap-3"
-      data-controller="nested-form"
-    >
-      <%= f.simple_fields_for :contact_ways,
-                              directory.contact_ways,
-                              wrapper: false,
-                              include_id: false do |ff| %>
-        <%= render 'admin/directories/contact_ways_fields', f: ff %>
-      <% end %>
-
-      <template data-nested-form-target="template">
-        <%= f.simple_fields_for :contact_ways,
-                                directory.contact_ways.new,
-                                child_index: 'TEMPLATE_RECORD' do |ff| %>
-          <%= render 'admin/directories/contact_ways_fields', f: ff %>
-        <% end %>
-      </template>
-
-      <%= button_tag t('.new_contact_way'),
-                     class: 'btn btn-success col-span-3 col-start-1 col-end-1',
-                     data: {
-                       nested_form_target: 'addItem',
-                       action: "click->nested-form#addAssociation"
-                     } %>
-    </div>
-  </section>
-
-  <section class="space-y-3 mb-3">
-    <h2 class="text-lg font-bold text-primary mb-2 border-b-2">
-      <%= Weblink.model_name.human.capitalize %>
-    </h2>
-
-    <div
-      class="grid grid-cols-1 lg:grid-cols-3 gap-3"
-      data-controller="nested-form"
-    >
-      <%= f.simple_fields_for :weblinks,
-                              directory.weblinks,
-                              wrapper: false,
-                              include_id: false do |ff| %>
-        <%= render 'admin/directories/weblinks_fields', f: ff %>
-      <% end %>
-
-      <template data-nested-form-target="template">
-        <%= f.simple_fields_for :weblinks,
-                                directory.weblinks.new,
-                                child_index: 'TEMPLATE_RECORD' do |ff| %>
-          <%= render 'admin/directories/weblinks_fields', f: ff %>
-        <% end %>
-      </template>
-
-      <%= button_tag t('.new_weblink'),
-                     class: 'btn btn-success col-span-3 col-start-1 col-end-1',
-                     data: {
-                       nested_form_target: 'addItem',
-                       action: "click->nested-form#addAssociation"
-                     } %>
-    </div>
-  </section>
-
-  <%= f.input :spotlight %>
-  <%= f.input :enabled %>
-  <%= f.button :submit %>
+  <%= render 'admin/shared/form_footer',
+             f: f,
+             cancel_url: directories_list_url %>
 <% end %>

@@ -1,0 +1,13 @@
+<%= turbo_stream.update :directories do %>
+  <%= render 'admin/directories/directories', directories: @directories %>
+<% end %>
+
+<%= turbo_stream.update :directories_count do %>
+  <%= t('x_results',
+        count: @directories.size,
+        formatted_count: number_with_delimiter(@directories.size)) %>
+<% end %>
+
+<%= turbo_stream.replace :directories_tabs do %>
+  <%= render 'admin/directories/tabs', counts: @tab_counts %>
+<% end %>

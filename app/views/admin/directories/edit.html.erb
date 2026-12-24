@@ -4,13 +4,13 @@
 
 <% content_for :page_actions do %>
   <% if allowed_to?(:index?, Directory, namespace: Admin) %>
-    <li><%= back_link_to admin_directories_path %></li>
+    <li><%= back_link_to directories_list_url %></li>
   <% end %>
 <% end %>
 
-<section>
+<section class="space-y-5">
   <% unless @directory.enabled? %>
-    <div class="alert alert-error mb-3">
+    <div class="alert alert-error alert-outline max-w-6xl">
       <p>
         <%= lucide_icon 'triangle-alert', class: 'inline-flex w-4 mr-1' %>
         <%= t('.entry_disabled') %>
@@ -19,7 +19,7 @@
   <% end %>
 
   <% if @directory.merchant %>
-    <div class="alert alert-warning mb-3">
+    <div class="alert alert-warning alert-outline max-w-6xl">
       <p>
         <%= t('.entry_associated_to_merchant_html',
               merchant_link: link_to(

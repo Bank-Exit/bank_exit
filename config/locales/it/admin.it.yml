@@ -74,6 +74,9 @@ it:
         title: Directory
         directory_entries: Voci della directory
         directory_entries_disabled: Voci disabilitate
+        top_categories: Categorie più rappresentate
+        enabled_tab: Abilitate
+        pending_tab: In attesa di revisione
       new:
         title: Aggiungi una voce alla directory
       create:
@@ -114,6 +117,9 @@ it:
         empty_results: La directory è vuota
       actions:
         view_public_page: Visualizza pagina pubblica
+        publish: Pubblica
+        publish_confirm: Vuoi pubblicare questa voce della directory? Sarà visibile a tutti i visitatori.
+        disable: Disattiva
         destroy_confirm: Vuoi eliminare questa voce della directory?
 
     ecosystem_items:

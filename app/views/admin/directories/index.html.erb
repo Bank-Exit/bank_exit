@@ -5,67 +5,71 @@
 <% content_for :page_actions do %>
   <% if allowed_to?(:create?, Directory, namespace: Admin) %>
     <li>
-      <%= add_link_to new_admin_directory_path, hotkey: 'a' %>
+      <%= add_link_to new_admin_directory_path,
+                      class: 'btn btn-sm btn-primary',
+                      hotkey: 'a' %>
     </li>
   <% end %>
 <% end %>
 
-<div class="stats shadow bg-base-200 mb-5 w-full lg:w-auto">
-  <div class="stat">
-    <div class="stat-figure">
-      <%= lucide_icon 'notebook', class: 'size-12' %>
+<div class="admin-stats">
+  <%= render 'admin/shared/stat',
+             title: t('.directory_entries'),
+             value: Directory.enabled.count,
+             icon: 'notebook',
+             icon_class: 'text-success-strong',
+             desc: t('statistics.statistics_numbers.dated', date: l(Date.current)) %>
+
+  <%= render 'admin/shared/stat',
+             title: t('.directory_entries_disabled'),
+             value: Directory.disabled.count,
+             icon: 'notebook',
+             icon_class: 'text-error-strong' %>
+
+  <% top_categories = Directory.enabled.top_categories %>
+
+  <% if top_categories.any? %>
+    <div class="stat">
+      <h2 class="stat-title"><%= t('.top_categories') %></h2>
+
+      <ul class="mt-2 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+        <% top_categories.each do |category, count| %>
+          <li class="flex items-center gap-2">
+            <%= link_to t(category, scope: :directories_categories),
+                        admin_directories_path(category: category),
+                        class: 'link link-hover' %>
+            <span class="badge badge-primary badge-sm font-semibold tabular-nums">
+              <%= count %>
+            </span>
+          </li>
+        <% end %>
+      </ul>
     </div>
-
-    <div class="stat-title">
-      <span class="status status-success status-lg"></span> <%= t('.directory_entries') %>
-    </div>
-
-    <div class="stat-value"><%= Directory.enabled.count %></div>
-
-    <div class="stat-desc">
-      <%= I18n.t('statistics.statistics_numbers.dated', date: l(Date.current)) %>
-    </div>
-  </div>
-
-  <div class="stat">
-    <div class="stat-figure">
-      <%= lucide_icon 'notebook', class: 'size-12' %>
-    </div>
-
-    <div class="stat-title">
-      <span class="status status-error status-lg"></span> <%= t('.directory_entries_disabled') %>
-    </div>
-
-    <div class="stat-value"><%= Directory.disabled.count %></div>
-  </div>
+  <% end %>
 </div>
 
-<section>
-  <div class="flex flex-col lg:flex-row items-center justify-center gap-3 mb-3">
-    <%= simple_form_for '',
-                        url: '#',
-                        method: :get,
-                        html: { \
-                        class: 'w-full lg:w-1/2',
-                        } do |f| %>
-      <%= f.input :query,
-                  label: false,
-                  input_html: {
-                    value: params.dig(:query),
-                  },
-                  wrapper: false %>
-    <% end %>
+<section class="space-y-4">
+  <%= render 'admin/shared/filters',
+             url: admin_directories_path,
+             tabs: render('admin/directories/tabs', counts: @tab_counts),
+             count_id: 'directories_count',
+             count: @directories.size,
+             tab: show_disabled? ? { show_disabled: 1 } : {} do |f| %>
+    <%= f.input :category,
+                collection: directories_categories_select_helper,
+                required: false,
+                include_blank: :translate,
+                selected: params[:category] %>
 
-    <% if params[:query].present? %>
-      <p class="text-sm badge badge-primary">
-        <strong id="directories_count">
-          <%= I18n.t('x_results', count: @directories.count, formatted_count: number_with_delimiter(@directories.count)) %>
-        </strong>
-      </p>
-    <% end %>
-  </div>
+    <%= render 'admin/shared/filter_coins' %>
+
+    <%= render 'admin/shared/filter_toggle',
+               name: :spotlight,
+               text: t('spotlight') %>
+  <% end %>
 
   <div id="directories">
-    <%= render 'admin/directories/directories', directories: @directories %>
+    <%= render 'admin/directories/directories',
+               directories: @directories %>
   </div>
 </section>

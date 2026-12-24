@@ -16,7 +16,13 @@ export default class extends Controller {
       return;
     }
 
-    const newPosition = e.newIndex + 1;
+    // The directories of the other tab or hidden by the filters have a position
+    // too: take the one of the row which was there, not the index.
+    const replacedRow =
+      e.newIndex > e.oldIndex
+        ? e.item.previousElementSibling
+        : e.item.nextElementSibling;
+    const newPosition = Number(replacedRow.dataset.position);
 
     patch(e.item.dataset.updateUrl, {
       responseKind: "turbo-stream",

@@ -24,4 +24,11 @@
       <%= lucide_icon "trash-2", class: "size-5", "aria-hidden": true %>
     <% end %>
   </div>
+
+  <%# A proposal is enabled as a whole, by the team. %>
+  <% unless f.options[:parent_builder].object.requested_by_user? %>
+    <div class="order-last col-span-full">
+      <%= f.input :enabled, as: :boolean %>
+    </div>
+  <% end %>
 </div>

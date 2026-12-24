@@ -59,6 +59,123 @@ module Admin
       end
     end
 
+    {
+      'the category' => { category: 'food' },
+      'the disabled ones' => { show_disabled: '1' },
+      'the spotlight' => { spotlight: '1' },
+      'the coins' => { coins: ['june'] }
+    }.each do |description, filter|
+      test "should filter the directories by #{description}" do
+        directory = FactoryBot.create(:directory, name_en: 'Filtered shop', spotlight: true,
+                                                  enabled: filter.exclude?(:show_disabled))
+        directory.update_columns(category: 'food')
+        FactoryBot.create(:coin_wallet, :june, walletable: directory)
+        @directory.update_columns(category: 'health')
+        sign_in_with_role(:super_admin)
+
+        get '/en/admin/directories', params: filter
+
+        assert_select 'tbody tr', count: 1
+        assert_select 'tbody a', text: 'Filtered shop'
+      end
+    end
+
+    test 'should go back to the filtered directories after an update' do
+      sign_in_with_role(:super_admin)
+      get '/en/admin/directories', params: { category: 'food' }
+
+      patch "/en/admin/directories/#{@directory.id}", params: { directory: { name_en: 'Name updated' } }
+
+      assert_redirected_to '/en/admin/directories?category=food'
+    end
+
+    { true => 'Disable', false => 'Publish' }.each do |enabled, label|
+      test "should #{label.downcase} a directory from the list" do
+        @directory.update!(enabled: enabled)
+        sign_in_with_role(:super_admin)
+        get '/en/admin/directories', params: { show_disabled: enabled ? nil : '1' }.compact
+        link = css_select('a[data-turbo-method="patch"]').find { it.text.squish == label }
+
+        patch link['href']
+
+        assert_equal !enabled, @directory.reload.enabled?
+      end
+    end
+
+    test 'should ask for a confirmation before publishing a directory' do
+      @directory.update!(enabled: false)
+      sign_in_with_role(:super_admin)
+
+      get '/en/admin/directories', params: { show_disabled: '1' }
+
+      assert_select 'a[data-turbo-method="patch"][data-turbo-confirm^="Do you want to publish"]', count: 1
+    end
+
+    test 'should list only the enabled directories by default' do
+      FactoryBot.create(:directory, name_en: 'Pending shop', enabled: false)
+      sign_in_with_role(:super_admin)
+
+      get '/en/admin/directories'
+
+      assert_select 'tbody tr', count: 1
+      assert_select 'tbody a', text: 'Pending shop', count: 0
+      assert_select '.tab[aria-current="page"]', text: /Enabled\s+1/
+      assert_select '.tab', text: /Pending review\s+1/
+    end
+
+    test 'should search the directories in both tabs' do
+      FactoryBot.create(:directory, name_en: 'Searched shop')
+      FactoryBot.create_list(:directory, 2, name_en: 'Searched shop', enabled: false)
+      sign_in_with_role(:super_admin)
+
+      get '/en/admin/directories', params: { query: 'Searched' }
+
+      assert_select 'tbody tr', count: 1
+      assert_select '.tab', text: /Enabled\s+1/
+      assert_select '.tab[href="/en/admin/directories?query=Searched&show_disabled=1"]', text: /Pending review\s+2/
+    end
+
+    test 'should filter the directories within the current tab' do
+      sign_in_with_role(:super_admin)
+
+      get '/en/admin/directories', params: { show_disabled: '1' }
+
+      assert_select 'form[role="search"] input[type="hidden"][name="show_disabled"][value="1"]'
+      assert_select '.admin-filters-reset[href="/en/admin/directories?show_disabled=1"]'
+    end
+
+    test 'should update the filtered directories and their count as a Turbo Stream' do
+      sign_in_with_role(:super_admin)
+
+      get '/admin/directories', params: { spotlight: '1' }, as: :turbo_stream
+
+      assert_select 'turbo-stream[action="update"][target="directories"]'
+      assert_select 'turbo-stream[action="update"][target="directories_count"]'
+      assert_select 'turbo-stream[action="replace"][target="directories_tabs"]'
+    end
+
+    test 'should list the most represented categories' do
+      @directory.update!(category: 'food')
+      sign_in_with_role(:super_admin)
+
+      get '/en/admin/directories'
+
+      assert_select '.admin-stats a[href$="category=food"]', count: 1
+    end
+
+    test 'should notify of the disabled directories' do
+      sign_in_with_role(:super_admin)
+
+      get '/en/admin/directories'
+
+      assert_select '#popover-bell a[href$="show_disabled=1"]', count: 0
+
+      @directory.update!(enabled: false)
+      get '/en/admin/directories'
+
+      assert_select '#popover-bell a[href$="show_disabled=1"]', count: 1
+    end
+
     test 'should warn on the form of a disabled directory linked to a merchant' do
       merchant = FactoryBot.create(:merchant, name: 'Linked shop')
       @directory.update!(enabled: false, merchant: merchant)
@@ -174,6 +291,31 @@ module Admin
         assert_response :ok
         assert_equal 5, @directory.reload.position
       end
+    end
+
+    test 'should ignore a blank coin' do
+      sign_in_with_role(:super_admin)
+
+      get '/en/admin/directories', params: { coins: [''] }
+
+      assert_select 'tbody tr[data-position]', count: 1
+      assert_select 'td.handle', count: 1
+      assert_select '.tab[href="/en/admin/directories"]', count: 1
+    end
+
+    test 'should be able to move the directories of a filtered tab' do
+      pending = FactoryBot.create_list(:directory, 2, name_en: 'Pending shop', enabled: false)
+      sign_in_with_role(:super_admin)
+      get '/en/admin/directories', params: { show_disabled: '1', query: 'Pending' }
+
+      assert_select 'td.handle', count: 2
+
+      patch css_select('tbody tr').last['data-update-url'],
+            params: { directory: { position: pending.first.position } },
+            as: :turbo_stream
+
+      assert_operator pending.last.reload.position, :<, pending.first.reload.position
+      assert_select 'tbody tr', count: 2
     end
 
     test_access_restricted_to ALLOWED_ROLES, 'display the new directory form' do

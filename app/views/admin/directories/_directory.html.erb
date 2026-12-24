@@ -1,19 +1,18 @@
-<%# locals: (directory:) %>
-
-<% can_update_position = allowed_to?(:update_position?, Directory) %>
+<%# locals: (directory:, sortable:) %>
 
 <tr
-  data-update-url="<%= update_position_admin_directory_path(directory) if can_update_position %>"
-  class="<%= class_names('opacity-25': !directory.enabled?) %>"
+  data-position="<%= directory.position %>"
+  data-update-url="<%= update_position_admin_directory_path(directory, filter_params) if sortable %>"
+  class="<%= class_names('opacity-60': !directory.enabled?) %>"
 >
-  <% if can_update_position %>
-    <td class="handle cursor-grab bg-primary/5">
+  <% if sortable %>
+    <td class="handle cursor-grab text-base-content/50">
       <%= lucide_icon 'grip-vertical', class: 'mx-auto' %>
     </td>
   <% end %>
 
   <td>
-    <span class="font-bold">#<%= directory.position %></span>
+    <span class="tabular-nums">#<%= directory.position %></span>
   </td>
 
   <td class="relative">
@@ -27,20 +26,20 @@
   </td>
 
   <td scope="row">
-    <p class="mb-1">
+    <p>
       <% if allowed_to?(:update?, directory) %>
-        <%= link_to edit_admin_directory_path(directory), class: 'font-bold' do %>
+        <%= link_to edit_admin_directory_path(directory), class: 'font-semibold' do %>
           <%= highlight(directory.name, params[:query]) %>
         <% end %>
       <% else %>
-        <span class="font-bold">
+        <span class="font-semibold">
           <%= highlight(directory.name, params[:query]) %>
         </span>
       <% end %>
     </p>
 
     <% if directory.category.present? %>
-      <p class="text-xs">
+      <p class="text-xs text-base-content/70">
         <%= t(directory.category, scope: :directories_categories) %>
       </p>
     <% end %>
@@ -61,7 +60,7 @@
   </td>
 
   <td>
-    <div class="flex flex-col items-center gap-3">
+    <div class="flex items-center gap-2">
       <% directory.coin_wallets.each do |coin_wallet| %>
         <%= image_tag icon_by_coin(coin_wallet.coin),
                       class: class_names(
@@ -78,14 +77,17 @@
     <%= render 'directories/contact_ways_list', directory: directory %>
   </td>
 
-  <td class="<%= class_names("min-w-50", "text-center": directory.updated?) %>">
+  <td class="whitespace-nowrap">
     <p title="<%= Merchant.human_attribute_name(:created_at) %>">
       <%= l(directory.created_at) %>
     </p>
 
     <% if directory.updated? %>
-      <%= lucide_icon 'move-left', class: 'mx-auto size-5 -rotate-90 bg-primary text-primary-content rounded-full my-2 p-1' %>
-      <p title="<%= Merchant.human_attribute_name(:updated_at) %>">
+      <p
+        class="text-xs text-base-content/70"
+        title="<%= Merchant.human_attribute_name(:updated_at) %>"
+      >
+        <%= lucide_icon 'pencil', class: 'inline-flex size-3' %>
         <%= l(directory.updated_at) %>
       </p>
     <% end %>

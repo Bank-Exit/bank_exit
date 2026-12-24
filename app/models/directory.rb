@@ -77,6 +77,15 @@ class Directory < ApplicationRecord
     joins(:coin_wallets).merge(CoinWallet.enabled).where(coin_wallets: { coin: coins })
   }
 
+  # @return [Hash{String => Integer}] number of directories by category
+  def self.top_categories(limit: 3)
+    where.not(category: [nil, ''])
+         .group(:category)
+         .order(count_all: :desc, category: :asc)
+         .limit(limit)
+         .count
+  end
+
   def allowed_categories
     I18n.t('directories_categories').keys.map(&:to_s)
   end

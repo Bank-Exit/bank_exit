@@ -1,14 +1,16 @@
 <%# locals: (directories:) %>
 
+<% sortable = allowed_to?(:update_position?, Directory) %>
+
 <section class="table-wrapper">
-  <table class="table table-zebra">
+  <table class="table admin-table">
     <thead>
       <tr>
-        <th scope="col"></th>
-
-        <% if allowed_to?(:update_position?, Directory) %>
-          <th scope="col"><%= Directory.human_attribute_name(:position) %></th>
+        <% if sortable %>
+          <th scope="col"></th>
         <% end %>
+
+        <th scope="col"><%= Directory.human_attribute_name(:position) %></th>
 
         <th scope="col"><%= Directory.human_attribute_name(:logo) %></th>
         <th scope="col"><%= Directory.human_attribute_name(:name) %></th>
@@ -21,16 +23,15 @@
     </thead>
 
     <tbody
-      data-controller="<%= "admin--directories" if allowed_to?(:update_position?, Directory) %>"
+      data-controller="<%= "admin--directories" if sortable %>"
     >
-      <%= render directories %>
+      <%= render partial: "admin/directories/directory",
+                 collection: directories,
+                 as: :directory,
+                 locals: { sortable: sortable } %>
 
       <% if directories.blank? %>
-        <tr>
-          <td class="text-center italic" colspan="100%">
-            <%= t('.empty_results') %>
-          </td>
-        </tr>
+        <%= render 'admin/shared/empty_row', text: t('.empty_results') %>
       <% end %>
     </tbody>
   </table>

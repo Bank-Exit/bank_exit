@@ -1,32 +1,10 @@
 <%# locals: (f:) %>
+<% role_input = f.input(
+     :role,
+     collection: select_options_for(ContactWay, :roles),
+     include_blank: false
+   ) %>
 
-<div class="<%= class_names('nested-fields relative card bg-base-200', 'opacity-50': !f.object.enabled?) %>">
-  <div class="card-body">
-    <%= f.input :id,
-                as: :hidden,
-                wrapper: false %>
-
-    <%= f.input :_destroy,
-                as: :hidden,
-                wrapper: false %>
-
-    <div class="flex flex-col items-center gap-3">
-      <%= f.input :role,
-                  collection: select_options_for(ContactWay, :roles),
-                  include_blank: false %>
-
-      <%= f.input :value %>
-
-      <%= f.input :enabled,
-                  as: :boolean unless f.object.contactable.requested_by_user? %>
-    </div>
-  </div>
-
-  <div class="remove-link-wrapper absolute top-2 right-2">
-    <%= button_tag lucide_icon('x'),
-                   class: 'btn btn-square btn-xs btn-error',
-                   data: {
-                     action: "click->nested-form#removeAssociation"
-                   } %>
-  </div>
-</div>
+<%= render "directories/nested_row", f: f, first_field: role_input do %>
+  <%= f.input :value %>
+<% end %>

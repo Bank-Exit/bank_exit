@@ -74,6 +74,9 @@ de:
         title: Verzeichnis
         directory_entries: Verzeichniseinträge
         directory_entries_disabled: Einträge deaktiviert
+        top_categories: Am häufigsten vertretene Kategorien
+        enabled_tab: Aktiviert
+        pending_tab: Prüfung ausstehend
       new:
         title: Verzeichniseintrag hinzufügen
       create:
@@ -114,6 +117,9 @@ de:
         empty_results: Das Verzeichnis ist leer
       actions:
         view_public_page: Öffentliche Seite ansehen
+        publish: Veröffentlichen
+        publish_confirm: Möchten Sie diesen Verzeichniseintrag veröffentlichen? Er wird für alle Besucher sichtbar sein.
+        disable: Deaktivieren
         destroy_confirm: Möchten Sie diesen Verzeichniseintrag löschen?
 
     ecosystem_items:
