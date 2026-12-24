@@ -67,7 +67,10 @@ class CommentsTest < ActionDispatch::IntegrationTest
 
     {
       'without the affidavit' => VALID_COMMENT.except(:affidavit),
-      'without content' => { content: '', affidavit: '1' }
+      'without content' => { content: '', affidavit: '1' },
+      'with a rating of 0' => { **VALID_COMMENT, rating: 0 },
+      'with a content which is too long' => { **VALID_COMMENT, content: 'a' * (Comment::CONTENT_MAX_LENGTH + 1) },
+      'with a pseudonym which is too long' => { **VALID_COMMENT, pseudonym: 'a' * (Comment::PSEUDONYM_MAX_LENGTH + 1) }
     }.each do |description, comment|
       test "should not comment a #{factory} #{description}" do
         path = "/en#{commentable_path.call(FactoryBot.create(factory))}/comments"

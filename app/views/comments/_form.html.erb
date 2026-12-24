@@ -3,14 +3,16 @@
 <div class="alert alert-info"><%= t('.introduction') %></div>
 
 <%= simple_form_for [commentable, comment], html: { class: 'space-y-2 px-1' } do |f| %>
-  <%= f.input :content %>
+  <%= f.input :content,
+              input_html: { maxlength: Comment::CONTENT_MAX_LENGTH } %>
 
   <div class="flex flex-col lg:flex-row gap-3">
     <%= f.input :rating,
                 collection: comment_rating_select_input,
                 prompt: false %>
 
-    <%= f.input :pseudonym %>
+    <%= f.input :pseudonym,
+                input_html: { maxlength: Comment::PSEUDONYM_MAX_LENGTH } %>
     <%= f.input :nickname, as: :hidden, wrapper: false %>
   </div>
 
