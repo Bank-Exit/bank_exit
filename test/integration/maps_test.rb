@@ -32,6 +32,18 @@ class MapsTest < ActionDispatch::IntegrationTest
     }], response.parsed_body
   end
 
+  test 'should show the end of the last synchronization rather than the one of a cleanup' do
+    merchant_sync = FactoryBot.create(:merchant_sync, :success_with_error, ended_at: 2.days.ago)
+    FactoryBot.create(:merchant_sync, :success, mode: :clear, ended_at: 1.day.ago)
+
+    get '/en/map'
+
+    updated_at = I18n.l(merchant_sync.ended_at, locale: :en)
+
+    assert_select '#merchants_filters p',
+                  text: I18n.t('maps.dropdown_map_actions.last_updated_at', last_updated_at: updated_at, locale: :en)
+  end
+
   test 'should redirect the map without locale to its localized short URL' do
     get '/map', params: { country: 'IT' }
 

@@ -71,6 +71,14 @@ class MerchantSync < ApplicationRecord
     where(SEARCHABLE_PAYLOADS.map { arel_table[it].matches(pattern, '\\') }.reduce(:or))
   end
 
+  # End of the last synchronization which updated the merchants, even when some
+  # of its non critical steps failed.
+  #
+  # @return [ActiveSupport::TimeWithZone, nil]
+  def self.merchants_updated_at
+    sync.where(status: %i[success success_with_error]).order(id: :desc).pick(:ended_at)
+  end
+
   # Whether a new manual synchronization can be started, from the state
   # of the last one.
   #

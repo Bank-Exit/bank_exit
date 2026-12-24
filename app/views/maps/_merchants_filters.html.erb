@@ -1,4 +1,4 @@
-<%# locals: (pagy:, merchant_sync:, coins_count:) %>
+<%# locals: (pagy:, updated_at:, coins_count:) %>
 
 <section
   id="merchants_filters"
@@ -29,7 +29,7 @@
       <%= render "maps/merchants_filters_form" %>
     <% end %>
 
-    <%= render 'maps/dropdown_map_actions', merchant_sync: merchant_sync,
+    <%= render 'maps/dropdown_map_actions', updated_at: updated_at,
                                             exportable: pagy.count.positive? %>
   </div>
 </section>

@@ -7,7 +7,7 @@
 <% if params[:display].blank? %>
   <%= turbo_stream.replace :merchants_filters, method: :morph do %>
     <%= render 'maps/merchants_filters', pagy: @pagy,
-                                         merchant_sync: @merchant_sync,
+                                         updated_at: @merchants_updated_at,
                                          coins_count: @map_statistics[:coins] %>
   <% end %>
 

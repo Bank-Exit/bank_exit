@@ -34,6 +34,15 @@ module API
         assert_not_includes json.dig('data', 'merchants', 'by_countries', 'monero').pluck('iso'), nil
       end
 
+      test 'show should give the end of the last synchronization rather than the one of a cleanup' do
+        merchant_sync = FactoryBot.create(:merchant_sync, :success_with_error, ended_at: 2.hours.ago)
+        FactoryBot.create(:merchant_sync, :success, mode: :clear, ended_at: 1.hour.ago)
+
+        api_get SHOW_PATH
+
+        assert_equal merchant_sync.ended_at.iso8601, json.dig('data', 'merchants', 'last_update')
+      end
+
       test 'show should accept the ATMs filter' do
         api_get SHOW_PATH, atms: true
 

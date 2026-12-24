@@ -69,7 +69,7 @@ class MapsController < PublicController
     @merchants = merchants.decorated
 
     @map_statistics = map_statistics
-    @merchant_sync = MerchantSync.success.last
+    @merchants_updated_at = MerchantSync.merchants_updated_at
 
     respond_to do |format|
       format.html do

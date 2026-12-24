@@ -1,4 +1,4 @@
-<%# locals: (merchant_sync:, exportable:) %>
+<%# locals: (updated_at:, exportable:) %>
 
 <% content_for(:dropdown_header) do %>
   <div class="px-4 py-2 text-sm bg-base-300 text-center rounded-t-box">
@@ -6,9 +6,9 @@
       <%= t(".map_title") %>
     </p>
 
-    <% if merchant_sync %>
+    <% if updated_at %>
       <p class="text-xs mt-1">
-        <%= t(".last_updated_at", last_updated_at: l(merchant_sync.ended_at)) %>
+        <%= t(".last_updated_at", last_updated_at: l(updated_at)) %>
       </p>
     <% end %>
   </div>

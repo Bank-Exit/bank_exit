@@ -44,6 +44,32 @@ class MerchantSyncTest < ActiveSupport::TestCase
     assert_empty MerchantSync.by_query('%')
   end
 
+  test 'should not have any merchants update without a synchronization' do
+    assert_nil MerchantSync.merchants_updated_at
+  end
+
+  %i[success success_with_error].each do |status|
+    test "should update the merchants with a synchronization in #{status}" do
+      FactoryBot.create(:merchant_sync, :success, ended_at: 3.days.ago)
+      merchant_sync = FactoryBot.create(:merchant_sync, status, ended_at: 2.days.ago)
+
+      assert_equal merchant_sync.reload.ended_at, MerchantSync.merchants_updated_at
+    end
+  end
+
+  {
+    'a cleanup' => { mode: :clear, status: :success },
+    'a failed synchronization' => { status: :error },
+    'a running synchronization' => { status: :pending, ended_at: nil }
+  }.each do |description, attributes|
+    test "should not update the merchants with #{description}" do
+      merchant_sync = FactoryBot.create(:merchant_sync, :success, ended_at: 2.days.ago)
+      FactoryBot.create(:merchant_sync, **attributes)
+
+      assert_equal merchant_sync.reload.ended_at, MerchantSync.merchants_updated_at
+    end
+  end
+
   test 'should match the previous updated merchants by id' do
     merchant_sync = MerchantSync.new(
       payload_before_updated_merchants: [{ 'id' => 'node/2', 'v' => 1 }],

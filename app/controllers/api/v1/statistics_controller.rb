@@ -45,7 +45,7 @@ module API
         {
           totals: { bitcoin: coins[:bitcoin_world], monero: coins[:monero_world], june: coins[:june_world] },
           new: { today: merchants[:today], yesterday: merchants[:yesterday] },
-          last_update: merchant_sync&.ended_at&.iso8601,
+          last_update: MerchantSync.merchants_updated_at&.iso8601,
           categories: { top: presenter.categories_statistics[:podium_categories] },
           by_countries: { monero: countries[:monero_by_country], june: countries[:june_by_country] }
         }
@@ -53,10 +53,6 @@ module API
 
       def with_atms?
         params[:atms] == 'true'
-      end
-
-      def merchant_sync
-        @merchant_sync ||= MerchantSync.success.last
       end
     end
   end
