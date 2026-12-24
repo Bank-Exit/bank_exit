@@ -1,4 +1,10 @@
 ---
+- title: "Digital hygiene: good habits to protect your privacy"
+  identifier: digital-hygiene
+  created_at: "2026-12-24"
+  overview: "Email aliases, forgotten accounts, KYC, pickup points, phone permissions: simple steps to leave fewer traces online."
+  content_origin: ai_generated
+
 - title: "GrapheneOS: a private and secure Android phone without Google"
   identifier: grapheneos-private-phone
   created_at: "2026-12-21"

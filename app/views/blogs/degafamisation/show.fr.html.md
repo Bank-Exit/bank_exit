@@ -143,6 +143,12 @@ Dernière étape, héberger soi-même ses services : vos fichiers, vos photos ou
 
 Un serveur à la maison reste allumé en permanence et dépend de votre connexion : prévoyez une sauvegarde de vos données sur un autre support.
 
+## Adopter une bonne hygiène numérique
+
+Changer d'outils ne suffit pas si l'on continue à semer ses données partout. Quelques réflexes, valables quels que soient vos logiciels, réduisent nettement les traces que vous laissez : créer un alias e-mail par site, fermer les comptes que vous n'utilisez plus, éviter les services qui exigent une pièce d'identité, se faire livrer en point relais, ou couper l'accès des applications au micro, à la caméra et à la position.
+
+L'article <%= article_link_to(Blog, "digital-hygiene") %> détaille ces habitudes et indique par où commencer.
+
 ## Les limites à connaître
 
 Dégafamiser demande un effort. Certaines alternatives sont moins polies que les services des GAFAM, et s'auto-héberger implique de maintenir son serveur, de faire ses sauvegardes et ses mises à jour. Passer par un hébergeur associatif ou un service payant mais respectueux est souvent un bon compromis. Le coût est d'ailleurs un bon signe : un service que vous payez a moins de raisons de vous vendre.

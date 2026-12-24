@@ -143,6 +143,12 @@ As a last step, you can host your own services: your files, your photos or your 
 
 A home server stays on all the time and depends on your connection: plan a backup of your data on another medium.
 
+## Adopting good digital hygiene
+
+Changing tools is not enough if you keep scattering your data everywhere. A few habits, valid whatever software you use, greatly reduce the traces you leave: creating one email alias per website, closing the accounts you no longer use, avoiding services that require an identity document, having parcels delivered to a pickup point, or cutting off apps' access to the microphone, the camera and your location.
+
+The article <%= article_link_to(Blog, "digital-hygiene") %> details these habits and shows where to start.
+
 ## The limits to know
 
 De-GAFAMizing takes effort. Some alternatives are less polished than the GAFAM's services, and self-hosting means maintaining your server, making backups and applying updates. Going through a non-profit host or a paid but respectful service is often a good compromise. The cost is actually a good sign: a service you pay for has fewer reasons to sell you.
