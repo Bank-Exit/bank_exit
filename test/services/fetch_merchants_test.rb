@@ -57,6 +57,31 @@ class FetchMerchantsTest < ActiveSupport::TestCase
     assert_statuses 'success', overpass_api: 'success'
   end
 
+  test 'should retry Overpass after an incomplete response' do
+    incomplete_response = { elements: [], remark: 'runtime error: Query timed out' }
+    stub_request(:get, /overpass-api.de/).to_return_json(body: incomplete_response)
+                                         .then.to_return_json(body: overpass_response)
+
+    sync
+
+    assert_equal 3, Merchant.count
+    assert_statuses 'success', overpass_api: 'success'
+  end
+
+  {
+    'with a part of the merchants' => { elements: [{ type: 'node', id: 1 }], remark: 'runtime error: out of memory' },
+    'without merchants' => { elements: [] }
+  }.each do |description, response|
+    test "should not disable the merchants when Overpass only answers #{description}" do
+      stub_request(:get, /overpass-api.de/).to_return_json(body: response)
+
+      sync
+
+      assert_statuses 'error', overpass_api: 'error'
+      assert_empty @calls[Merchants::CheckAndReportRemovedOnOSM]
+    end
+  end
+
   test 'should fail the sync when Overpass fails' do
     stub_request(:get, /overpass-api.de/).to_raise('Overpass Exception !')
 

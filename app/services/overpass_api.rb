@@ -1,6 +1,10 @@
 class OverpassAPI
   include HTTParty
 
+  # Raised when Overpass answers successfully without all the merchants. An
+  # HTTParty error, so that the sync tries again.
+  class IncompleteResponse < HTTParty::Error; end
+
   base_uri 'https://overpass-api.de'
   headers(
     'Accept' => 'application/json',
@@ -12,8 +16,10 @@ class OverpassAPI
 
   # API call that returns XBT, lightning, XMR and XG1 results.
   # Ways come with their `center`, so their nodes are not needed.
+  #
+  # @raise [IncompleteResponse]
   def fetch_merchants
-    self.class.get(
+    response = self.class.get(
       '/api/interpreter',
       query: {
         data: <<-OVERPASSQL
@@ -38,5 +44,18 @@ class OverpassAPI
         OVERPASSQL
       }
     )
+
+    ensure_complete!(response)
+    response
+  end
+
+  private
+
+  # A query out of time or memory still answers `200`, with the error in the
+  # `remark` and only a part of the elements.
+  def ensure_complete!(response)
+    remark = response['remark']
+    raise IncompleteResponse, "Overpass error: #{remark}" if remark.present?
+    raise IncompleteResponse, 'Overpass returned no merchant' if response['elements'].blank?
   end
 end

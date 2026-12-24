@@ -5,14 +5,26 @@ module Merchants
   class CheckAndReportRemovedOnOSM < ApplicationService
     include Rails.application.routes.url_helpers
 
+    # Raised instead of disabling a large part of the map at once.
+    class TooManyRemovals < StandardError; end
+
+    # Largest share of the available merchants disabled by a single sync.
+    MAX_REMOVED_RATIO = 0.1
+
+    # Always accepted, whatever their share of the merchants.
+    ACCEPTED_REMOVALS = 50
+
     attr_reader :geojson_merchant_ids
 
     def initialize(geojson_merchant_ids)
       @geojson_merchant_ids = geojson_merchant_ids
     end
 
+    # @raise [TooManyRemovals]
     def call
       @diff_ids = Merchant.pluck(:original_identifier) - geojson_merchant_ids
+
+      ensure_plausible_removals!
 
       # Soft delete the merchants removed from OSM
       all_merchants.available.update_all(deleted_at: Time.current)
@@ -25,6 +37,16 @@ module Merchants
     end
 
     private
+
+    def ensure_plausible_removals!
+      removed_count = all_merchants.available.count
+      return if removed_count <= ACCEPTED_REMOVALS
+
+      available_count = Merchant.available.count
+      return if removed_count <= available_count * MAX_REMOVED_RATIO
+
+      raise TooManyRemovals, "#{removed_count} of the #{available_count} merchants are missing on OpenStreetMap"
+    end
 
     def body
       if merchants_list.none?

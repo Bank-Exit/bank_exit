@@ -51,6 +51,15 @@ module Merchants
       assert_not_predicate @merchant.reload, :available?
     end
 
+    test 'should not disable a large part of the merchants at once' do
+      stub_const(CheckAndReportRemovedOnOSM, :ACCEPTED_REMOVALS, 0) do
+        assert_raises(CheckAndReportRemovedOnOSM::TooManyRemovals) { CheckAndReportRemovedOnOSM.call(['node/123']) }
+      end
+
+      assert_predicate @merchant.reload, :available?
+      assert_not_requested :patch, /api.github.com/
+    end
+
     test 'should raise the error of the Github API' do
       stub_request(:patch, /api.github.com/).to_return_json(status: 422, body: { message: 'Validation Failed' })
 
