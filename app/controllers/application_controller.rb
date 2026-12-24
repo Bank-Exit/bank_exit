@@ -5,6 +5,9 @@ class ApplicationController < ActionController::Base
   prepend ActionPolicy::SimpleDelegator
   include Pagy::Method
 
+  # The session is stored in a cookie of 4 KB at most, which holds several URLs.
+  REMEMBERED_URL_MAX_LENGTH = 500
+
   rate_limit to: 100, within: 1.minute, by: -> { hashed_ip }
 
   rescue_from ActionPolicy::Unauthorized, with: :unauthorized_access
@@ -21,6 +24,16 @@ class ApplicationController < ActionController::Base
 
   def comments_enabled?
     FeatureFlag.enabled?(:comments)
+  end
+
+  # Remembers a URL in session, or forgets the previous one when it is too long:
+  # a full cookie raises `ActionDispatch::Cookies::CookieOverflow`.
+  def remember_url(session_key, url)
+    if url.length <= REMEMBERED_URL_MAX_LENGTH
+      session[session_key] = url
+    else
+      session.delete(session_key)
+    end
   end
 
   def unauthorized_access(exception)

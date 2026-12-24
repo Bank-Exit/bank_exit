@@ -407,6 +407,14 @@ class MapsTest < ActionDispatch::IntegrationTest
     assert session[:map_referer_url].end_with?('/en/map/6/123.45/-678.90?country=IT')
   end
 
+  test 'should forget the map URL when it is too long for the session cookie' do
+    get '/en/map/6/123.45/-678.90?country=IT'
+    get '/en/map/6/123.45/-678.90', params: { search: 'a' * 4000 }
+
+    assert_response :ok
+    assert_nil session[:map_referer_url]
+  end
+
   test 'should label the filters' do
     get '/en/map/5/45.7831/3.0824'
 

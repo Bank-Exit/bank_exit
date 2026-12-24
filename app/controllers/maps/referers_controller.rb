@@ -6,7 +6,7 @@ module Maps
     # @route PUT /maps/referer (maps_referer)
     def update
       url = params[:map_referer_url]
-      session[:map_referer_url] = url if website_url?(url)
+      remember_url(:map_referer_url, url) if website_url?(url)
 
       head :ok
     end

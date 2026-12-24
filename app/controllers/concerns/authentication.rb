@@ -27,7 +27,7 @@ module Authentication
   end
 
   def request_authentication
-    session[:return_to_after_authenticating] = request.url
+    remember_url(:return_to_after_authenticating, request.url)
 
     redirect_to main_url_helpers.new_session_path,
                 alert: t('authorization.not_authenticated'),

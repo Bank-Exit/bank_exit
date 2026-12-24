@@ -22,6 +22,13 @@ class SessionsTest < ActionDispatch::IntegrationTest
     assert_response :ok
   end
 
+  test 'should ask to log in when the requested URL is too long for the session cookie' do
+    get '/en/admin/merchants', params: { query: 'a' * 4000 }
+
+    assert_response :see_other
+    assert_nil session[:return_to_after_authenticating]
+  end
+
   test 'should redirect the login form to the back-office when logged in' do
     sign_in_as FactoryBot.create(:user, role: :admin)
 

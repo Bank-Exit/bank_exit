@@ -28,7 +28,7 @@ class DirectoriesController < PublicController
   # @route GET /en/directory {locale: "en"} (directories_en)
   # @route GET /directory
   def index
-    session[:directories_referer_url] = url_without_blank_params(request.url)
+    remember_url(:directories_referer_url, url_without_blank_params(request.url))
     remember_page_display(:directories_display, params[:display])
 
     directories_filter = Directories::Filter.new(**filter_params, **my_position)
