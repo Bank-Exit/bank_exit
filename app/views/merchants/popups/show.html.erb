@@ -65,28 +65,31 @@
       <% end %>
     </div>
 
-    <% if @merchant.comments_count > 0 %>
+    <% if allowed_to?(:index?, Comment) && @merchant.comments_count.positive? %>
       <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
         <div class="text-xs text-base-content/70">
           <%= t(".notes_and_comments") %>
         </div>
 
         <div class="flex items-center gap-3">
-          <div class="flex items-center gap-1">
-            <div class="rating rating-xs">
-              <div
-                class="mask mask-star bg-primary"
-                aria-label="<%= @merchant.average_rating %> star"
-                aria-current="true"
-              ></div>
-            </div>
+          <%# No rating when every comment is flagged. %>
+          <% if @merchant.average_rating %>
+            <div class="flex items-center gap-1">
+              <div class="rating rating-xs">
+                <div
+                  class="mask mask-star bg-primary"
+                  aria-label="<%= @merchant.average_rating %> star"
+                  aria-current="true"
+                ></div>
+              </div>
 
-            <%= number_with_precision(
-                  @merchant.average_rating,
-                  strip_insignificant_zeros: true,
-                  precision: 1
-                ) %>/5
-          </div>
+              <%= number_with_precision(
+                    @merchant.average_rating,
+                    strip_insignificant_zeros: true,
+                    precision: 1
+                  ) %>/5
+            </div>
+          <% end %>
 
           <div
             class="flex items-center gap-1"

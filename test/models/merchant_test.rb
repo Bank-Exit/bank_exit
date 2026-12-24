@@ -123,6 +123,17 @@ class MerchantTest < ActiveSupport::TestCase
     assert_nil merchant.average_rating
   end
 
+  test 'should average the ratings of the preloaded comments' do
+    rated = FactoryBot.create(:merchant)
+    FactoryBot.create(:comment, commentable: rated, rating: 5)
+    FactoryBot.create(:comment, commentable: rated, rating: 4)
+    flagged = FactoryBot.create(:comment, :flagged).commentable
+
+    merchants = Merchant.preload(:available_comments).find(rated.id, flagged.id)
+
+    assert_no_queries { assert_equal [4.5, nil], merchants.map(&:average_rating) }
+  end
+
   test 'should list the deleted and the available merchants apart' do
     available = FactoryBot.create_list(:merchant, 2)
     deleted = FactoryBot.create(:merchant, :deleted)

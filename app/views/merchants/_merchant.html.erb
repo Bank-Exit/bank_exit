@@ -114,28 +114,31 @@
               <%= merchant.comments_count %>
             </div>
 
-            <div class="flex items-center gap-1">
-              <div class="rating rating-xs">
-                <div
-                  class="
-                    mask mask-star bg-primary
-                    group-hover:bg-primary-content
-                    group-focus-visible:bg-primary-content
-                  "
-                  aria-label="<%= merchant.average_rating %> star"
-                  aria-current="true"
-                  title="<%= merchant.average_rating %>/5"
-                ></div>
-              </div>
+            <%# No rating when every comment is flagged. %>
+            <% if merchant.average_rating %>
+              <div class="flex items-center gap-1">
+                <div class="rating rating-xs">
+                  <div
+                    class="
+                      mask mask-star bg-primary
+                      group-hover:bg-primary-content
+                      group-focus-visible:bg-primary-content
+                    "
+                    aria-label="<%= merchant.average_rating %> star"
+                    aria-current="true"
+                    title="<%= merchant.average_rating %>/5"
+                  ></div>
+                </div>
 
-              <p>
-                <%= number_with_precision(
-                  merchant.average_rating,
-                  strip_insignificant_zeros: true,
-                  precision: 2
-                ) %>/5
-              </p>
-            </div>
+                <p>
+                  <%= number_with_precision(
+                    merchant.average_rating,
+                    strip_insignificant_zeros: true,
+                    precision: 2
+                  ) %>/5
+                </p>
+              </div>
+            <% end %>
           </div>
         <% end %>
       <% end %>

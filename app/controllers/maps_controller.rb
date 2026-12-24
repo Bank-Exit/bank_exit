@@ -63,9 +63,10 @@ class MapsController < PublicController
 
     @pagy, page_ids = pagy(:offset, merchant_ids, limit: Merchant::PER_PAGE)
 
-    @merchants = Merchant.in_order_of(:id, page_ids)
-                         .with_attached_banner.with_attached_logo
-                         .decorated
+    merchants = Merchant.in_order_of(:id, page_ids).with_attached_banner.with_attached_logo
+    # Only the grid shows the ratings.
+    merchants = merchants.preload(:available_comments) if comments_enabled? && helpers.merchants_as_grid?
+    @merchants = merchants.decorated
 
     @map_statistics = map_statistics
     @merchant_sync = MerchantSync.success.last

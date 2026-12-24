@@ -77,6 +77,24 @@ module Merchants
       assert_includes response.body, '4/5'
     end
 
+    test 'should not display the rating of the merchant when every comment is flagged' do
+      merchant = FactoryBot.create(:comment, :flagged).commentable
+
+      get "/en/merchants/#{merchant.identifier}/popup"
+
+      assert_response :ok
+      assert_select '.rating', count: 0
+    end
+
+    test 'should not display the rating of the merchant when the comments are disabled' do
+      merchant = FactoryBot.create(:comment).commentable
+
+      with_feature(:comments, false) { get "/en/merchants/#{merchant.identifier}/popup" }
+
+      assert_response :ok
+      assert_select '.rating', count: 0
+    end
+
     test 'should not find the popup of an unknown merchant' do
       get '/en/merchants/fakeID/popup'
 
