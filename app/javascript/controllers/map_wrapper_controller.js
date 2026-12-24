@@ -1,7 +1,7 @@
 import { Controller } from "@hotwired/stimulus";
 
 export default class extends Controller {
-  static targets = ["toggleExpandButton", "maximizeIcon", "minimizeIcon"];
+  static targets = ["toggleExpandButton"];
 
   static values = {
     expandLabel: String,
@@ -10,9 +10,6 @@ export default class extends Controller {
 
   toggleExpand() {
     this.element.classList.toggle("is-expanded");
-
-    this.maximizeIconTarget.classList.toggle("hidden");
-    this.minimizeIconTarget.classList.toggle("hidden");
 
     const expanded = this.element.classList.contains("is-expanded");
 

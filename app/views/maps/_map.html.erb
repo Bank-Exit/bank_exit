@@ -24,21 +24,15 @@
       type="button"
       data-map-wrapper-target="toggleExpandButton"
       data-action="click->map-wrapper#toggleExpand"
-      class="max-lg:hidden absolute top-2 left-2 z-1000 btn btn-circle btn-sm"
+      class="
+        group max-lg:hidden absolute top-2 left-2 z-1000 btn btn-circle btn-sm
+      "
       aria-label="<%= t('maps.index.expand_map') %>"
       title="<%= t('maps.index.expand_map') %>"
     >
-      <%= lucide_icon "maximize-2",
-                      data: {
-                        map_wrapper_target: "maximizeIcon"
-                      },
-                      class: "w-4" %>
-
+      <%= lucide_icon "maximize-2", class: "w-4 group-aria-expanded:hidden" %>
       <%= lucide_icon "minimize-2",
-                      data: {
-                        map_wrapper_target: "minimizeIcon"
-                      },
-                      class: "hidden w-4" %>
+                      class: "hidden w-4 group-aria-expanded:block" %>
     </button>
   <% end %>
 
