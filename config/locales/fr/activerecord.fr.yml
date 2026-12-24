@@ -53,6 +53,7 @@ fr:
   errors:
     messages:
       invalid_url: n'est pas une URL valide
+      invalid_crypto_address: n'est pas au bon format
 
   activemodel:
     models:

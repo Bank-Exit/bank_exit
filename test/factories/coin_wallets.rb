@@ -30,8 +30,9 @@ FactoryBot.define do
   end
 
   sequence :bitcoin_address do |n|
-    # Starts with bc1, followed by 25 to 39 base58 chars (excluding I,O,l)
-    "bc1q#{SecureRandom.base58(25 + (n % 15))}"
+    # Starts with bc1, followed by 25 to 39 base58 chars (excluding I,O,l),
+    # including the q
+    "bc1q#{SecureRandom.base58(24 + (n % 15))}"
   end
 
   sequence :lightning_invoice do |n|
