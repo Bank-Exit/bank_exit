@@ -3,6 +3,9 @@ en:
     announcements:
       index:
         title: Announcements
+        enabled_tab: Enabled
+        expired_tab: Expired
+        disabled_tab: Disabled
       new:
         title: Add an announcement
       create:
@@ -16,14 +19,20 @@ en:
 
       announcements:
         empty_results: There is no announcement to display
-      announcement:
-        date_overpass_title: Publication date passed
+      statuses:
+        online: Online
+        scheduled: Scheduled
+        expired: Expired
+        disabled: Disabled
       actions:
         destroy_confirm: Do you want to delete this announcement ?
 
     api_tokens:
       index:
         title: API keys
+        enabled_tab: Enabled
+        expired_tab: Expired
+        disabled_tab: Disabled
       new:
         title: Add an API key
       create:

@@ -44,7 +44,7 @@ module Admin
       )
       sign_in_with_role(:super_admin)
 
-      get '/en/admin/announcements'
+      get '/en/admin/announcements', params: { status: 'disabled' }
 
       assert_select 'a[href="https://example.com"]'
       assert_select '.status-error'
@@ -53,6 +53,37 @@ module Admin
       get "/en/admin/announcements/#{announcement.id}/edit"
 
       assert_select 'img[alt="Picture"]'
+    end
+
+    test 'should not list an expired announcement as online' do
+      @announcement.update!(unpublished_at: 1.day.ago)
+      sign_in_with_role(:super_admin)
+
+      get '/en/admin/announcements', params: { status: 'expired' }
+
+      assert_select 'tbody td', text: 'Expired'
+      assert_select 'tbody td', text: 'Online', count: 0
+    end
+
+    { nil => 'Enabled 1', 'expired' => 'Expired 2', 'disabled' => 'Disabled 3' }.each do |status, tab|
+      test "should list only the announcements of the tab #{tab}" do
+        FactoryBot.create_list(:announcement, 2, unpublished_at: 1.day.ago)
+        FactoryBot.create_list(:announcement, 3, enabled: false)
+        sign_in_with_role(:super_admin)
+
+        get '/en/admin/announcements', params: { status: status }.compact
+
+        assert_equal tab, css_select('.tab[aria-current="page"]').text.squish
+        assert_select 'tbody tr', count: tab[/\d+/].to_i
+      end
+    end
+
+    test 'should go to the tab of a disabled announcement' do
+      sign_in_with_role(:super_admin)
+
+      patch "/en/admin/announcements/#{@announcement.id}", params: { announcement: { enabled: '0' } }
+
+      assert_redirected_to '/en/admin/announcements?status=disabled'
     end
 
     test 'should display the new announcement form to a super_admin' do

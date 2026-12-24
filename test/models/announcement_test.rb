@@ -42,4 +42,19 @@ class AnnouncementTest < ActiveSupport::TestCase
       assert_not_predicate FactoryBot.build(:announcement, unpublished_at: unpublished_at), :overpass?
     end
   end
+
+  {
+    online: { published_at: 1.day.ago, unpublished_at: 1.day.from_now },
+    scheduled: { published_at: 1.day.from_now },
+    expired: { published_at: 2.days.ago, unpublished_at: 1.day.ago },
+    disabled: { enabled: false, unpublished_at: 1.day.ago }
+  }.each do |status, attributes|
+    test "should be #{status}" do
+      assert_equal status, FactoryBot.build(:announcement, attributes).status
+    end
+  end
+
+  test 'should be online without publication dates' do
+    assert_equal :online, FactoryBot.build(:announcement).status
+  end
 end

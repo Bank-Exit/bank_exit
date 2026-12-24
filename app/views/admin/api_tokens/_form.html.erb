@@ -1,12 +1,33 @@
 <%# locals: (api_token:) %>
 
 <%= simple_form_for [:admin, api_token],
-                    html: { class: 'space-y-5' } do |f| %>
-  <%= render 'application/form_errors', record: api_token %>
+                    html: { class: 'admin-form' } do |f| %>
+  <%= render 'application/form_errors',
+             record: api_token,
+             html_class: 'mb-8' %>
 
-  <%= f.input :name %>
-  <%= f.input :description, as: :text %>
-  <%= f.input :expired_at, html5: true, input_html: { min: Date.current } %>
-  <%= f.input :enabled %>
-  <%= f.button :submit %>
+  <section class="admin-section">
+    <%= render 'admin/shared/section_header',
+               title: t('admin.shared.form_sections.information') %>
+
+    <div class="space-y-5">
+      <%= f.input :name %>
+      <%= f.input :description, as: :text %>
+    </div>
+  </section>
+
+  <section class="admin-section">
+    <%= render 'admin/shared/section_header',
+               title: t('admin.shared.form_sections.activation'),
+               hint: t('admin.shared.form_sections.activation_hint') %>
+
+    <div class="space-y-5">
+      <%= f.input :expired_at, html5: true, input_html: { min: Date.current } %>
+      <%= render 'admin/shared/form_toggle', f: f, attribute: :enabled %>
+    </div>
+  </section>
+
+  <%= render 'admin/shared/form_footer',
+             f: f,
+             cancel_url: api_tokens_tab_path(api_token) %>
 <% end %>

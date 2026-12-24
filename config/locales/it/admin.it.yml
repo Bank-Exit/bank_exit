@@ -3,6 +3,9 @@ it:
     announcements:
       index:
         title: Annunci
+        enabled_tab: Abilitati
+        expired_tab: Scaduti
+        disabled_tab: Disabilitati
       new:
         title: Aggiungi un annuncio
       create:
@@ -16,14 +19,20 @@ it:
 
       announcements:
         empty_results: Non ci sono annunci da visualizzare
-      announcement:
-        date_overpass_title: Data di pubblicazione superata
+      statuses:
+        online: Online
+        scheduled: Programmato
+        expired: Scaduto
+        disabled: Disattivato
       actions:
         destroy_confirm: Vuoi eliminare questo annuncio?
 
     api_tokens:
       index:
         title: Chiavi API
+        enabled_tab: Abilitate
+        expired_tab: Scadute
+        disabled_tab: Disabilitate
       new:
         title: Aggiungi una chiave API
       create:

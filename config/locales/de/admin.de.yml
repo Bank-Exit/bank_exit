@@ -3,6 +3,9 @@ de:
     announcements:
       index:
         title: Ankündigungen
+        enabled_tab: Aktiviert
+        expired_tab: Abgelaufen
+        disabled_tab: Deaktiviert
       new:
         title: Eine Ankündigung hinzufügen
       create:
@@ -16,14 +19,20 @@ de:
 
       announcements:
         empty_results: Es gibt keine Ankündigung zum Anzeigen
-      announcement:
-        date_overpass_title: Veröffentlichungsdatum überschritten
+      statuses:
+        online: Online
+        scheduled: Geplant
+        expired: Abgelaufen
+        disabled: Deaktiviert
       actions:
         destroy_confirm: Möchten Sie diese Ankündigung löschen?
 
     api_tokens:
       index:
         title: API-Schlüssel
+        enabled_tab: Aktiviert
+        expired_tab: Abgelaufen
+        disabled_tab: Deaktiviert
       new:
         title: API-Schlüssel hinzufügen
       create:

@@ -4,6 +4,8 @@ module Admin
       show edit update destroy
     ]
 
+    helper_method :current_status, :announcements_tab_path
+
     add_breadcrumb :i18n_resource_name, :admin_announcements_path
 
     # @route GET /fr/admin/announcements {locale: "fr"} (admin_announcements_fr)
@@ -15,7 +17,9 @@ module Admin
     def index
       authorize!
 
-      @pagy, @announcements = pagy(Announcement.all)
+      @tab_counts = announcements_by_status.transform_values(&:count)
+
+      @pagy, @announcements = pagy(announcements_by_status[current_status])
     end
 
     # @route GET /fr/admin/announcements/:id {locale: "fr"} (admin_announcement_fr)
@@ -66,7 +70,7 @@ module Admin
       if @announcement.save
         flash[:notice] = t('.notice')
 
-        redirect_to admin_announcements_path
+        redirect_to announcements_tab_path(@announcement)
       else
         render :new, status: :unprocessable_content
       end
@@ -90,7 +94,7 @@ module Admin
       if @announcement.update(announcement_params)
         flash[:notice] = t('.notice')
 
-        redirect_to admin_announcements_path
+        redirect_to announcements_tab_path(@announcement)
       else
         render :edit, status: :unprocessable_content
       end
@@ -109,10 +113,31 @@ module Admin
 
       flash[:notice] = t('.notice')
 
-      redirect_to admin_announcements_path
+      redirect_to announcements_tab_path(@announcement)
     end
 
     private
+
+    # One tab for each status, each announcement being in only one of them.
+    def announcements_by_status
+      @announcements_by_status ||= {
+        enabled: Announcement.enabled.unexpired,
+        expired: Announcement.enabled.expired,
+        disabled: Announcement.disabled
+      }
+    end
+
+    def current_status
+      announcements_by_status.keys.find { it.to_s == params[:status] } || :enabled
+    end
+
+    # Tab in which the announcement is.
+    def announcements_tab_path(announcement)
+      return admin_announcements_path if announcement.new_record?
+
+      status = announcement.status
+      admin_announcements_path(status: status.in?(%i[expired disabled]) ? status : nil)
+    end
 
     def announcement_params
       params.expect(announcement: [

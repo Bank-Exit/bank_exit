@@ -1,26 +1,37 @@
 <%# locals: (announcement:) %>
 
-<%= content_for :dropdown_menu, flush: true do %>
+<% content_for :dropdown_menu, flush: true do %>
   <% if allowed_to?(:show?, announcement) %>
     <li>
-      <%= show_link_to admin_announcement_path(announcement),
-            label: t('preview'),
-            data: { turbo_stream: true } %>
+      <%= row_action_link admin_announcement_path(announcement),
+                          t('preview'),
+                          icon: 'eye',
+                          data: { turbo_stream: true } %>
     </li>
   <% end %>
 
   <% if allowed_to?(:update?, announcement) %>
     <li>
-      <%= edit_link_to edit_admin_announcement_path(announcement) %>
+      <%= row_action_link edit_admin_announcement_path(announcement),
+                          t('edit'),
+                          icon: 'pencil' %>
     </li>
   <% end %>
 
   <% if allowed_to?(:destroy?, announcement) %>
+    <li></li>
+
     <li>
-      <%= destroy_link_to admin_announcement_path(announcement),
-            turbo_confirm: t('.destroy_confirm') %>
+      <%= row_action_link admin_announcement_path(announcement),
+                          t('destroy'),
+                          icon: 'trash',
+                          level: :destructive,
+                          data: {
+                            turbo_method: :delete,
+                            turbo_confirm: t('.destroy_confirm')
+                          } %>
     </li>
   <% end %>
 <% end %>
 
-<%= render 'application/dropdown_actions', item: announcement %>
+<%= render 'admin/shared/row_actions', item: announcement %>

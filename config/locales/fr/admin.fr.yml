@@ -3,6 +3,9 @@ fr:
     announcements:
       index:
         title: Les annonces
+        enabled_tab: Activées
+        expired_tab: Expirées
+        disabled_tab: Désactivées
       new:
         title: Ajouter une annonce
       create:
@@ -16,14 +19,20 @@ fr:
 
       announcements:
         empty_results: Il n'y a aucune annonce à afficher
-      announcement:
-        date_overpass_title: Date de publication dépassée
+      statuses:
+        online: En ligne
+        scheduled: Programmée
+        expired: Expirée
+        disabled: Désactivée
       actions:
         destroy_confirm: Voulez-vous supprimer cette annonce ?
 
     api_tokens:
       index:
         title: Les clés d'API
+        enabled_tab: Activées
+        expired_tab: Expirées
+        disabled_tab: Désactivées
       new:
         title: Ajouter une clé d'API
       create:

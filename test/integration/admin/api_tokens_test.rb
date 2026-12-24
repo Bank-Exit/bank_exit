@@ -37,6 +37,27 @@ module Admin
       assert_response :ok
     end
 
+    { nil => 'Enabled 1', 'expired' => 'Expired 2', 'disabled' => 'Disabled 3' }.each do |status, tab|
+      test "should list only the API tokens of the tab #{tab}" do
+        FactoryBot.create_list(:api_token, 2, :expired)
+        FactoryBot.create_list(:api_token, 3, enabled: false)
+        sign_in_with_role(:super_admin)
+
+        get '/en/admin/api_tokens', params: { status: status }.compact
+
+        assert_equal tab, css_select('.tab[aria-current="page"]').text.squish
+        assert_select 'tbody tr', count: tab[/\d+/].to_i
+      end
+    end
+
+    test 'should go to the tab of a disabled API token' do
+      sign_in_with_role(:super_admin)
+
+      patch "/en/admin/api_tokens/#{@api_token.id}", params: { api_token: { enabled: '0' } }
+
+      assert_redirected_to '/en/admin/api_tokens?status=disabled'
+    end
+
     test 'should display the new API token form to a super_admin' do
       sign_in_with_role(:super_admin)
 

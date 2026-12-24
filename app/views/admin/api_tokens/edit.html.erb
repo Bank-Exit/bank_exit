@@ -5,7 +5,7 @@
 <% content_for :page_actions do %>
   <% if allowed_to?(:index?, APIToken, namespace: Admin) %>
     <li>
-      <%= back_link_to admin_api_tokens_path %>
+      <%= back_link_to api_tokens_tab_path(@api_token) %>
     </li>
   <% end %>
 <% end %>

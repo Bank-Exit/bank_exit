@@ -10,12 +10,22 @@ module AnnouncementsHelper
     end
   end
 
-  def announcement_color_by_mode(mode)
+  def announcement_status_by_mode(mode)
     case mode
-    when 'success' then 'badge-success'
-    when 'info' then 'badge-info'
-    when 'warning' then 'badge-warning'
-    when 'error' then 'badge-error'
+    when 'success' then 'status-success'
+    when 'info' then 'status-info'
+    when 'warning' then 'status-warning'
+    when 'error' then 'status-error'
+    else
+      ''
+    end
+  end
+
+  def announcement_publication_status(status)
+    case status
+    when :online then 'status-success'
+    when :scheduled then 'status-info'
+    when :disabled then 'status-error'
     else
       ''
     end

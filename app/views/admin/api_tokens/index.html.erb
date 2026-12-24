@@ -5,21 +5,38 @@
 <% content_for :page_actions do %>
   <li>
     <%= raw_link_to api_docs_path,
-          class: 'btn btn-sm btn-info',
+          class: 'btn btn-sm btn-soft btn-info text-info-strong',
           target: :_blank do %>
-      <%= lucide_icon 'book', class: 'w-5' %> Documentation
+      <%= lucide_icon 'book', class: 'size-4' %> Documentation
     <% end %>
   </li>
 
   <% if allowed_to?(:create?, APIToken, namespace: Admin) %>
     <li>
-      <%= add_link_to new_admin_api_token_path, hotkey: 'a' %>
+      <%= add_link_to new_admin_api_token_path,
+                      class: 'btn btn-sm btn-primary',
+                      hotkey: 'a' %>
     </li>
   <% end %>
 <% end %>
 
-<div id="api_tokens">
-  <%= render 'admin/api_tokens/api_tokens', api_tokens: @api_tokens, pagy: @pagy %>
-</div>
+<section class="space-y-4">
+  <% tabs = @tab_counts.map do |status, count|
+    {
+      text: t(".#{status}_tab"),
+      url: admin_api_tokens_path(status: (status unless status == :enabled)),
+      count: count,
+      current: status == current_status
+    }
+  end %>
+
+  <%= render 'admin/shared/tabs', tabs: tabs %>
+
+  <div id="api_tokens">
+    <%= render 'admin/api_tokens/api_tokens',
+               api_tokens: @api_tokens,
+               pagy: @pagy %>
+  </div>
+</section>
 
 <div class="fixed lg:w-1/2 mx-auto z-50 space-y-2" id="api_token_preview"></div>

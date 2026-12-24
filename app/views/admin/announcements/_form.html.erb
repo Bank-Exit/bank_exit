@@ -1,53 +1,61 @@
 <%# locals: (announcement:) %>
 
 <%= simple_form_for [:admin, announcement],
-                    html: { class: 'space-y-5' } do |f| %>
-  <%= render 'application/form_errors', record: announcement %>
+                    html: { class: 'admin-form' } do |f| %>
+  <%= render 'application/form_errors',
+             record: announcement,
+             html_class: 'mb-8' %>
 
-  <div class="tabs tabs-box">
-    <% locales_select_helper.each do |label_value, locale| %>
-      <input
-        class="tab mb-1"
-        name="tabs_announcement"
-        type="radio"
-        aria-label="<%= label_value %>"
-        <% if locale == I18n.default_locale %>
-          checked
-        <% end %>
-      >
+  <section class="admin-section">
+    <%= render 'admin/shared/section_header',
+               title: t('admin.shared.form_sections.content'),
+               hint: t('admin.shared.form_sections.content_hint') %>
 
-      <div class="tab-content bg-base-100 border-base-300 rounded-box p-6 space-y-2">
-        <% title = :"title_#{Mobility.normalize_locale(locale)}"
-          description = :"description_#{Mobility.normalize_locale(locale)}"
-          link_to_visit = :"link_to_visit_#{Mobility.normalize_locale(locale)}" %>
+    <%= render 'admin/shared/locale_tabs',
+               name: 'tabs_announcement' do |locale| %>
+      <%= f.input :"title_#{locale}",
+                  label: Announcement.human_attribute_name(:title) %>
+      <%= f.input :"description_#{locale}",
+                  as: :text,
+                  label: Announcement.human_attribute_name(:description) %>
+      <%= f.input :"link_to_visit_#{locale}",
+                  label: Announcement.human_attribute_name(:link_to_visit) %>
+    <% end %>
+  </section>
 
-        <%= f.input title, label: Announcement.human_attribute_name(:title) %>
-        <%= f.input description, as: :text, label: Announcement.human_attribute_name(:description) %>
-        <%= f.input link_to_visit, label: Announcement.human_attribute_name(:link_to_visit) %>
+  <section class="admin-section">
+    <%= render 'admin/shared/section_header',
+               title: t('admin.shared.form_sections.pictures'),
+               hint: t('admin.shared.form_sections.pictures_hint') %>
+
+    <div class="space-y-5">
+      <%= render 'admin/shared/form_picture',
+                 f: f,
+                 attribute: :picture,
+                 variant: :small %>
+
+      <%= f.input :mode,
+                  collection: select_options_for(Announcement, :modes),
+                  include_blank: false %>
+    </div>
+  </section>
+
+  <section class="admin-section">
+    <%= render 'admin/shared/section_header',
+               title: t('admin.shared.form_sections.publication'),
+               hint: t('admin.shared.form_sections.publication_hint') %>
+
+    <div class="space-y-5">
+      <div class="grid gap-5 sm:grid-cols-2">
+        <%= f.input :published_at, html5: true %>
+        <%= f.input :unpublished_at, html5: true %>
       </div>
-    <% end %>
-  </div>
 
-  <div>
-    <%= f.input :picture, as: :file %>
+      <%= render 'admin/shared/form_toggle', f: f, attribute: :enabled %>
+    </div>
+  </section>
 
-    <% if f.object.picture.persisted? && f.object.picture.attached? %>
-      <%= image_tag url_for(f.object.picture.variant(:small)), class: 'w-32 rounded-lg my-1', alt: "Picture" %>
-      <%= f.input :remove_picture, as: :boolean %>
-    <% end %>
-  </div>
-
-  <div class="flex flex-col lg:flex-row gap-3">
-    <%= f.input :mode,
-                collection: select_options_for(Announcement, :modes),
-                include_blank: false %>
-  </div>
-
-  <div class="flex flex-col lg:flex-row gap-3">
-    <%= f.input :published_at, html5: true, wrapper_html: { class: 'w-1/2' } %>
-    <%= f.input :unpublished_at, html5: true, wrapper_html: { class: 'w-1/2' } %>
-  </div>
-
-  <%= f.input :enabled %>
-  <%= f.button :submit %>
+  <%= render 'admin/shared/form_footer',
+             f: f,
+             cancel_url: announcements_tab_path(announcement) %>
 <% end %>

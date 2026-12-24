@@ -4,6 +4,19 @@ class APIToken < ApplicationRecord
   validates :name, presence: true
   validates :token, presence: true, uniqueness: true
 
+  scope :enabled, -> { where(enabled: true) }
+  scope :disabled, -> { where(enabled: false) }
+  scope :expired, -> { where(expired_at: ...Time.current) }
+  scope :unexpired, -> { where(expired_at: [nil, Time.current..]) }
+
+  # @return [Symbol]
+  def status
+    return :disabled unless enabled?
+    return :expired if expired?
+
+    :enabled
+  end
+
   def live?
     enabled? && available?
   end

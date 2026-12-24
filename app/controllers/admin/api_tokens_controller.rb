@@ -4,6 +4,8 @@ module Admin
       show edit update destroy
     ]
 
+    helper_method :current_status, :api_tokens_tab_path
+
     add_breadcrumb :i18n_resource_name, :admin_api_tokens_path
 
     # @route GET /fr/admin/api_tokens {locale: "fr"} (admin_api_tokens_fr)
@@ -15,7 +17,9 @@ module Admin
     def index
       authorize!
 
-      @pagy, @api_tokens = pagy(APIToken.all)
+      @tab_counts = api_tokens_by_status.transform_values(&:count)
+
+      @pagy, @api_tokens = pagy(api_tokens_by_status[current_status])
     end
 
     # @route GET /fr/admin/api_tokens/:id {locale: "fr"} (admin_api_token_fr)
@@ -68,7 +72,7 @@ module Admin
       if @api_token.save
         flash[:notice] = t('.notice')
 
-        redirect_to admin_api_tokens_path
+        redirect_to api_tokens_tab_path(@api_token)
       else
         render :new, status: :unprocessable_content
       end
@@ -92,7 +96,7 @@ module Admin
       if @api_token.update(api_token_params)
         flash[:notice] = t('.notice')
 
-        redirect_to admin_api_tokens_path
+        redirect_to api_tokens_tab_path(@api_token)
       else
         render :edit, status: :unprocessable_content
       end
@@ -111,10 +115,31 @@ module Admin
 
       flash[:notice] = t('.notice')
 
-      redirect_to admin_api_tokens_path
+      redirect_to api_tokens_tab_path(@api_token)
     end
 
     private
+
+    # One tab for each status, each API token being in only one of them.
+    def api_tokens_by_status
+      @api_tokens_by_status ||= {
+        enabled: APIToken.enabled.unexpired,
+        expired: APIToken.enabled.expired,
+        disabled: APIToken.disabled
+      }
+    end
+
+    def current_status
+      api_tokens_by_status.keys.find { it.to_s == params[:status] } || :enabled
+    end
+
+    # Tab in which the API token is.
+    def api_tokens_tab_path(api_token)
+      return admin_api_tokens_path if api_token.new_record?
+
+      status = api_token.status
+      admin_api_tokens_path(status: status.in?(%i[expired disabled]) ? status : nil)
+    end
 
     def api_token_params
       params.expect(

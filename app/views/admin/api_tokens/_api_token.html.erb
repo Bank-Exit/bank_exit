@@ -1,23 +1,22 @@
 <%# locals: (api_token:) %>
 
-<tr class="<%= class_names('opacity-25': !api_token.live?) %>">
+<tr class="<%= class_names('opacity-60': !api_token.live?) %>">
   <th><%= api_token.name %></th>
 
   <td><%= api_token.requests_count %></td>
 
   <td>
     <% if api_token.expired_at %>
-      <div class="flex items-center gap-2">
-        <%= render 'application/enabled_or_disabled', enabled: api_token.expired? %>
+      <span class="<%= class_names('text-error-strong': api_token.expired?) %>">
         <%= I18n.l(api_token.expired_at) %>
-      </div>
+      </span>
     <% else %>
       --
     <% end %>
   </td>
 
   <td>
-    <%= render 'application/enabled_or_disabled', enabled: api_token.enabled? %>
+    <%= render 'admin/shared/status', enabled: api_token.enabled? %>
   </td>
 
   <td>

@@ -5,14 +5,31 @@
 <% content_for :page_actions do %>
   <% if allowed_to?(:create?, Announcement, namespace: Admin) %>
     <li>
-      <%= add_link_to new_admin_announcement_path, hotkey: 'a' %>
+      <%= add_link_to new_admin_announcement_path,
+                      class: 'btn btn-sm btn-primary',
+                      hotkey: 'a' %>
     </li>
   <% end %>
 <% end %>
 
-<div id="announcements">
-  <%= render 'admin/announcements/announcements', announcements: @announcements, pagy: @pagy %>
-</div>
+<section class="space-y-4">
+  <% tabs = @tab_counts.map do |status, count|
+    {
+      text: t(".#{status}_tab"),
+      url: admin_announcements_path(status: (status unless status == :enabled)),
+      count: count,
+      current: status == current_status
+    }
+  end %>
+
+  <%= render 'admin/shared/tabs', tabs: tabs %>
+
+  <div id="announcements">
+    <%= render 'admin/announcements/announcements',
+               announcements: @announcements,
+               pagy: @pagy %>
+  </div>
+</section>
 
 <div
   class="fixed bottom-5 left-5 right-5 lg:w-1/2 mx-auto z-50 space-y-2"

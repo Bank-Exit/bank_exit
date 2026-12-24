@@ -1,14 +1,17 @@
 <%= turbo_stream.update :api_token_preview do %>
-  <% content_for(:modal_title) do %>
-    <%= @api_token.name %>
-  <% end %>
+  <%= render_modal modal_title: @api_token.name,
+                   modal_icon: "key-round",
+                   modal_icon_class: "text-primary",
+                   auto_open: true do %>
+    <%= simple_format @api_token.description %>
 
-  <%= render_modal auto_open: true do %>
-    <div class="mb-5">
-      <%== simple_format @api_token.description %>
-    </div>
-
-    <div class="alert justify-center overflow-x-auto font-bold select-all text-lg <%= @api_token.live? ? 'alert-success' : 'alert-error' %>">
+    <div
+      class="
+        overflow-x-auto rounded-field border border-l-4 border-base-content/15
+        px-4 py-3 text-center font-mono text-lg font-bold select-all
+        <%= @api_token.live? ? "border-l-success" : "border-l-error" %>
+      "
+    >
       <%= @api_token.token %>
     </div>
   <% end %>

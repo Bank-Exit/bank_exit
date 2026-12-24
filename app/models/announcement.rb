@@ -28,6 +28,9 @@ class Announcement < ApplicationRecord
             size: { less_than: 1.megabyte }
 
   scope :enabled, -> { where(enabled: true) }
+  scope :disabled, -> { where(enabled: false) }
+  scope :expired, -> { where(unpublished_at: ...Time.current) }
+  scope :unexpired, -> { where(unpublished_at: [nil, Time.current..]) }
   scope :published, lambda {
     where(
       arel_table[:published_at].lteq(Time.current).or(
@@ -44,6 +47,15 @@ class Announcement < ApplicationRecord
     return false unless unpublished_at
 
     unpublished_at < Time.current
+  end
+
+  # @return [Symbol] what the visitors see, unlike `enabled` alone
+  def status
+    return :disabled unless enabled?
+    return :expired if overpass?
+    return :scheduled if published_at&.future?
+
+    :online
   end
 end
 

@@ -3,6 +3,9 @@ es:
     announcements:
       index:
         title: Los anuncios
+        enabled_tab: Activados
+        expired_tab: Caducados
+        disabled_tab: Desactivados
       new:
         title: Añadir un anuncio
       create:
@@ -16,14 +19,20 @@ es:
 
       announcements:
         empty_results: No hay ningún anuncio para mostrar
-      announcement:
-        date_overpass_title: Fecha de publicación pasada
+      statuses:
+        online: En línea
+        scheduled: Programado
+        expired: Caducado
+        disabled: Desactivado
       actions:
         destroy_confirm: ¿Desea eliminar este anuncio?
 
     api_tokens:
       index:
         title: Claves API
+        enabled_tab: Activadas
+        expired_tab: Caducadas
+        disabled_tab: Desactivadas
       new:
         title: Añadir una clave API
       create:
