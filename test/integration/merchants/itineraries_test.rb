@@ -141,6 +141,18 @@ module Merchants
       assert_response :ok
     end
 
+    {
+      'without parameters' => {},
+      'with a text instead of its parameters' => { itinerary: 'Paris' },
+      'with a list of addresses' => { itinerary: { my_address: ['Paris'] } }
+    }.each do |description, params|
+      test "should reject an itinerary #{description}" do
+        post "/en/merchants/#{@merchant.identifier}/itinerary", params: params, as: :turbo_stream
+
+        assert_response :bad_request
+      end
+    end
+
     test 'should display the routing in debug mode' do
       stub_osrm_success
 

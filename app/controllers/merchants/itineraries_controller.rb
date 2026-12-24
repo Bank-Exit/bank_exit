@@ -39,19 +39,25 @@ module Merchants
       @merchant = Merchant.find_by_param!(params.expect(:merchant_id)).decorate
     end
 
+    def itinerary_params
+      @itinerary_params ||= params.expect(
+        itinerary: %i[my_address use_my_position latitude longitude detailed_steps app]
+      )
+    end
+
     # @return [Array<Float>, nil] latitude and longitude of the start
     def start_coordinates
       return my_position if use_my_position?
 
-      Geocoder.search(params.dig(:itinerary, :my_address)).first&.coordinates
+      Geocoder.search(itinerary_params[:my_address]).first&.coordinates
     end
 
     # Given by the geolocation of the browser.
     #
     # @return [Array<Float>, nil]
     def my_position
-      latitude = Float(params.dig(:itinerary, :latitude), exception: false)
-      longitude = Float(params.dig(:itinerary, :longitude), exception: false)
+      latitude = Float(itinerary_params[:latitude], exception: false)
+      longitude = Float(itinerary_params[:longitude], exception: false)
 
       [latitude, longitude] if latitude && longitude
     end
@@ -86,15 +92,15 @@ module Merchants
 
     # @return [String, nil] a key of {NavigationApp::NAMES}, or `nil` for the itinerary of the site
     def navigation_app
-      params.dig(:itinerary, :app).presence_in(NavigationApp::NAMES.keys)
+      itinerary_params[:app].presence_in(NavigationApp::NAMES.keys)
     end
 
     def use_my_position?
-      params.dig(:itinerary, :use_my_position) == '1'
+      itinerary_params[:use_my_position] == '1'
     end
 
     def detailed_steps?
-      params.dig(:itinerary, :detailed_steps) == '1'
+      itinerary_params[:detailed_steps] == '1'
     end
   end
 end
