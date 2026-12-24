@@ -1,11 +1,5 @@
 module Merchants
   class OSMConverter < ApplicationService
-    SOCIAL_NETWORKS = %i[
-      facebook twitter instagram youtube tiktok
-      telegram matrix jabber linkedin tripadvisor
-      odysee crowdbunker francelibretv nostr
-    ].freeze
-
     # Coin of the proposal => its OpenStreetMap key.
     COIN_KEYS = {
       'bitcoin' => 'currency:XBT',
@@ -67,7 +61,7 @@ module Merchants
     end
 
     def set_social_contact_keys
-      SOCIAL_NETWORKS.each do |social|
+      Merchant::SOCIAL_NETWORKS.each do |social|
         value = merchant_proposal.public_send("contact_#{social}")
 
         @data << ["contact:#{social}", SocialUrlPrefixer.call(social, value)]

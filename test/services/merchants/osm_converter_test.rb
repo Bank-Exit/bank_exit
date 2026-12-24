@@ -39,6 +39,14 @@ module Merchants
       assert_equal expected, OSMConverter.call(merchant_proposal)
     end
 
+    Merchant::SOCIAL_NETWORKS.each do |network|
+      test "should convert the #{network} contact of a proposal" do
+        merchant_proposal = FactoryBot.build_stubbed(:merchant_proposal, "contact_#{network}": 'foobar')
+
+        assert_match(/^contact:#{network}=.*foobar$/, OSMConverter.call(merchant_proposal))
+      end
+    end
+
     # Attributes of the proposal => [present tags, absent tags]
     {
       { contact_nostr: nil } => [[], ['contact:nostr']],
