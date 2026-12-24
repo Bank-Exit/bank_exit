@@ -56,13 +56,19 @@ class MerchantProposalsController < PublicController
 
       redirect_to maps_path, notice: t('.notice')
     else
-      set_faqs
-
-      render :new, status: :unprocessable_content
+      render_form(status: :unprocessable_content)
     end
   end
 
   private
+
+  def render_form(status:)
+    add_breadcrumb t('merchant_proposals.new.title'), new_merchant_proposal_path
+    set_meta_tags title: t('merchant_proposals.new.title')
+    set_faqs
+
+    render :new, status: status
+  end
 
   def github_issue_failed(error)
     Rails.logger.error { "[#{self.class}] #{error.message}" }

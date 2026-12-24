@@ -17,6 +17,9 @@ export default class extends Controller {
   }
 
   change(e) {
+    // A Turbo morph removes the generated id.
+    this.#assignId();
+
     let params = new URLSearchParams();
     params.append(this.paramValue, e.target.selectedOptions[0].value);
     params.append("target", this.selectTarget.id);

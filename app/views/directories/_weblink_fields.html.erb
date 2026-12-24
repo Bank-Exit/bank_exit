@@ -1,0 +1,5 @@
+<%# locals: (f:) %>
+
+<%= render "directories/nested_row", f: f, first_field: f.input(:url) do %>
+  <%= f.input :title %>
+<% end %>

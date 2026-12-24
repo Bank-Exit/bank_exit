@@ -328,18 +328,51 @@ en:
     directory_friends:
       other_directories_to_spend_title: Other ways to spend
 
+  proposals:
+    kind_switch:
+      label: "Type of shop"
+      merchant:
+        title: "Physical store"
+        description: "Shown on the map"
+      directory:
+        title: "Online or remote"
+        description: "Shown in the directory"
+    sections:
+      shop: "The shop"
+      address: "The address"
+      coordinates: "Specify the GPS coordinates"
+      payments: "Payments"
+      accepted_coins: "Accepted coins (at least one)"
+      optional: "Optional details"
+      contact: "Means of contact"
+      opening_hours_and_delivery: "Opening hours and delivery"
+      verification: "Verification date"
+      approximate_address: "Approximate address"
+      sources: "Source links"
+    kyc:
+      question: "Is an ID required to pay (KYC)?"
+      unknown: "I don't know"
+    address_format:
+      starts_with: "Starts with"
+      or: "or"
+      bitcoin: "Between 26 and 62 letters and digits, to copy with the “Receive” button of the wallet."
+      monero: "95 letters and digits (sometimes 106), to copy with the “Receive” button of the wallet."
+      june: "Public key of the Ğ1 account: between 42 and 55 letters and digits, without spaces or punctuation."
+      lightning: "Lightning invoice, to copy from the wallet. An address like name@domain.com is not accepted."
+    contact_chips:
+      hint: "Choose the means of contact to fill in."
+      others: "Other means of contact"
+    aside:
+      title: "Your proposal"
+      completed: "(completed)"
+      next_step:
+        merchant: "Next, the Collective checks the data, then adds the shop to OpenStreetMap."
+        directory: "Next, the Collective checks the data, then publishes the entry in the directory."
+
   merchant_proposals:
     new:
       title: Proposal for a new merchant
       introduction_html: You can suggest a new merchant by filling in the following form. An issue will be then opened at Github so the Collective could check it and add the merchant to OpenStreetMap.
-      physical_store_notice_html: Only use this form if the merchant has a physical store. For online shops, please fill the %{link}.
-      directory_proposal_link: directory proposal form
-      form:
-        general_info: General informations
-        coins: Accepted coins
-        contact: Means of contact
-        other_contact: Other means of contact
-        additional_info: Additional information
 
     create:
       notice: Thank you, your request to add a merchant has been sent and will be processed by the Collectif as soon as possible!
@@ -492,18 +525,13 @@ en:
     new:
       title: Suggest a directory entry
       introduction_html: You can suggest a new merchant to add to the directory by completing the following form. A member of the Collective will review the request. Your suggestion will remain invisible until it has been approved by the Collective.
-      online_shop_notice_html: Only use this form if the merchant has an online shop. For physical stores, please fill the %{link}.
-      merchant_proposal_link: merchant proposal form
 
     form:
-      new_coin_wallet: New crypto wallet
       new_delivery_zone: New delivery or action zone
-      new_contact_way: New contact
       new_weblink: New source
 
       coin_wallet_description: Specify the cryptocurrencies accepted by the merchant and the associated public receiving address if necessary (optional)
       delivery_zone_description: Specify the delivery or action zone(s) of this merchant (optional)
-      contact_way_description: Specify the contact method(s) of the merchant (optional)
       weblink_description: Specify the source link(s) associated with this merchant (optional)
 
     create:

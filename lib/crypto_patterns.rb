@@ -6,6 +6,22 @@ module CryptoPatterns
   MONERO_ADDRESS_REGEX    = /\A(4[1-9A-HJ-NP-Za-km-z]{94}|4[1-9A-HJ-NP-Za-km-z]{105}|8[1-9A-HJ-NP-Za-km-z]{94})\z/
   JUNE_KEY_REGEX          = /\A[A-Za-z0-9]{42,55}\z/
 
+  # First characters of the addresses, shown to help filling them. The June keys
+  # have none.
+  PREFIXES = {
+    bitcoin: %w[bc1q bc1p 1 3],
+    monero: %w[4 8],
+    lightning: %w[lnbc]
+  }.freeze
+
+  # Shortened examples, not valid by themselves.
+  EXAMPLES = {
+    bitcoin: 'bc1qw508d6qejxt…',
+    monero: '48dHfnvZ1NYJNTF…',
+    june: '6kUoMgMZzptzKq5…',
+    lightning: 'lnbc1pvjluezsp5…'
+  }.freeze
+
   def self.detect_type(value)
     case value
     when BITCOIN_ADDRESS_REGEX

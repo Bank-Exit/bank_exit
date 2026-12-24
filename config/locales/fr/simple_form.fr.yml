@@ -183,7 +183,6 @@ fr:
 
       merchant_proposal:
         email: Email public visible par tout le monde
-        ask_kyc: Cocher si le commerçant demande une validation d'identité (KYC) pour accepter le paiement
         proposition_from: Indiquez un email privé ou anonyme si vous souhaitez être tenu informé de l'ajout de ce commerçant. Votre email ne sera pas utilisé à d'autres fins que celle-ci.
 
         latitude: Indiquez la latitude si vous la connaissez

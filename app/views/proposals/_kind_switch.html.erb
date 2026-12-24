@@ -1,0 +1,33 @@
+<%# locals: (current:) %>
+<% kinds = {
+  merchant: { path: new_merchant_proposal_path, icon: "map-pin" },
+  directory: { path: new_directory_path, icon: "globe" }
+} %>
+
+<nav aria-label="<%= t(".label") %>">
+  <ul class="grid gap-3 sm:grid-cols-2">
+    <% kinds.each do |kind, options| %>
+      <li>
+        <%= link_to options[:path],
+              class: "
+                flex h-full items-center gap-4 rounded-box border
+                border-base-content/20 bg-base-100 p-4 hover:border-primary/60
+                aria-[current=page]:border-primary
+                aria-[current=page]:bg-primary/10
+              ",
+              "aria-current": ("page" if kind == current) do %>
+          <%= lucide_icon options[:icon],
+                class: "size-7 shrink-0 text-primary",
+                "aria-hidden": true %>
+
+          <span>
+            <span class="block font-bold"><%= t(".#{kind}.title") %></span>
+            <span class="block text-sm text-base-content/70">
+              <%= t(".#{kind}.description") %>
+            </span>
+          </span>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+</nav>

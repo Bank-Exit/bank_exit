@@ -183,7 +183,6 @@ en:
 
       merchant_proposal:
         email: Public email visible to everyone
-        ask_kyc: Check if the merchant requires identity verification to be payed
         proposition_from: Please provide a private or anonymous email address if you would like to be notified when this merchant is added. Your email address will not be used for any purpose other than this.
 
         latitude: Specify the latitude if you know it

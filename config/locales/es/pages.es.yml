@@ -328,18 +328,51 @@ es:
     directory_friends:
       other_directories_to_spend_title: Otras formas de gastar
 
+  proposals:
+    kind_switch:
+      label: "Tipo de comercio"
+      merchant:
+        title: "Tienda física"
+        description: "Visible en el mapa"
+      directory:
+        title: "En línea o a distancia"
+        description: "Visible en el directorio"
+    sections:
+      shop: "El comercio"
+      address: "La dirección"
+      coordinates: "Indicar las coordenadas GPS"
+      payments: "Los pagos"
+      accepted_coins: "Monedas aceptadas (al menos una)"
+      optional: "Información opcional"
+      contact: "Medios de contacto"
+      opening_hours_and_delivery: "Horarios y entrega"
+      verification: "Fecha de verificación"
+      approximate_address: "Dirección aproximada"
+      sources: "Enlaces de fuentes"
+    kyc:
+      question: "¿Se pide un documento de identidad para pagar (KYC)?"
+      unknown: "No lo sé"
+    address_format:
+      starts_with: "Empieza por"
+      or: "o"
+      bitcoin: "Entre 26 y 62 letras y números, que se copian con el botón «Recibir» del monedero."
+      monero: "95 letras y números (a veces 106), que se copian con el botón «Recibir» del monedero."
+      june: "Clave pública de la cuenta Ğ1: entre 42 y 55 letras y números, sin espacios ni puntuación."
+      lightning: "Factura Lightning, que se copia desde el monedero. No se acepta una dirección del tipo nombre@dominio.com."
+    contact_chips:
+      hint: "Elija los medios de contacto que desea indicar."
+      others: "Otros medios de contacto"
+    aside:
+      title: "Su propuesta"
+      completed: "(completado)"
+      next_step:
+        merchant: "Después, el Colectivo verifica los datos y añade el comercio a OpenStreetMap."
+        directory: "Después, el Colectivo verifica los datos y publica la ficha en el directorio."
+
   merchant_proposals:
     new:
       title: Propuesta de un nuevo comerciante
       introduction_html: Puedes sugerir un nuevo comerciante rellenando el siguiente formulario. Luego se abrirá un issue en Github para que el Colectivo pueda verificarlo y agregar al comerciante a OpenStreetMap.
-      physical_store_notice_html: Utilice este formulario solo si el comerciante tiene una tienda física. Para las tiendas en línea, complete el %{link}.
-      directory_proposal_link: formulario de propuesta de directorio
-      form:
-        general_info: Información general
-        coins: Monedas aceptadas
-        contact: Medios de contacto
-        other_contact: Otros medios de contacto
-        additional_info: Información adicional
 
     create:
       notice: ¡Gracias, su solicitud para agregar un comerciante ha sido enviada y será procesada por el Colectivo muy rápidamente!
@@ -492,18 +525,13 @@ es:
     new:
       title: Propuesta de una entrada en el directorio
       introduction_html: Puede sugerir un nuevo comerciante para añadirlo al directorio completando el siguiente formulario. Un miembro del Colectivo revisará la solicitud. Su sugerencia permanecerá oculta hasta que el Colectivo la apruebe.
-      online_shop_notice_html: Utilice este formulario solo si el comerciante tiene una tienda en línea. Para las tiendas físicas, complete el %{link}.
-      merchant_proposal_link: formulario de propuesta de comerciante
 
     form:
-      new_coin_wallet: Nueva cartera de criptomonedas
       new_delivery_zone: Nueva zona de entrega o acción
-      new_contact_way: Nuevo contacto
       new_weblink: Nueva fuente
 
       coin_wallet_description: Especifique las criptomonedas aceptadas por el comerciante y la dirección pública de recepción asociada si es necesario (opcional)
       delivery_zone_description: Especifique la(s) zona(s) de entrega o acción de este comerciante (opcional)
-      contact_way_description: Especifique los medios de contacto del comerciante (opcional)
       weblink_description: Especifique el(los) enlace(s) fuente asociados con este comerciante (opcional)
 
     create:

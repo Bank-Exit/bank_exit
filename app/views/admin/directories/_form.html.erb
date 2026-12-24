@@ -161,14 +161,14 @@
                               directory.coin_wallets,
                               wrapper: false,
                               include_id: false do |ff| %>
-        <%= render 'directories/coin_wallets_fields', f: ff %>
+        <%= render 'admin/directories/coin_wallets_fields', f: ff %>
       <% end %>
 
       <template data-nested-form-target="template">
         <%= f.simple_fields_for :coin_wallets,
                                 directory.coin_wallets.new,
                                 child_index: 'TEMPLATE_RECORD' do |ff| %>
-          <%= render 'directories/coin_wallets_fields', f: ff %>
+          <%= render 'admin/directories/coin_wallets_fields', f: ff %>
         <% end %>
       </template>
 
@@ -205,14 +205,14 @@
                               directory.delivery_zones,
                               wrapper: false,
                               include_id: false do |ff| %>
-        <%= render 'directories/delivery_zones_fields', f: ff %>
+        <%= render 'admin/directories/delivery_zones_fields', f: ff %>
       <% end %>
 
       <template data-nested-form-target="template">
         <%= f.simple_fields_for :delivery_zones,
                                 directory.delivery_zones.new,
                                 child_index: 'TEMPLATE_RECORD' do |ff| %>
-          <%= render 'directories/delivery_zones_fields', f: ff %>
+          <%= render 'admin/directories/delivery_zones_fields', f: ff %>
         <% end %>
       </template>
 
@@ -238,14 +238,14 @@
                               directory.contact_ways,
                               wrapper: false,
                               include_id: false do |ff| %>
-        <%= render 'directories/contact_ways_fields', f: ff %>
+        <%= render 'admin/directories/contact_ways_fields', f: ff %>
       <% end %>
 
       <template data-nested-form-target="template">
         <%= f.simple_fields_for :contact_ways,
                                 directory.contact_ways.new,
                                 child_index: 'TEMPLATE_RECORD' do |ff| %>
-          <%= render 'directories/contact_ways_fields', f: ff %>
+          <%= render 'admin/directories/contact_ways_fields', f: ff %>
         <% end %>
       </template>
 
@@ -271,14 +271,14 @@
                               directory.weblinks,
                               wrapper: false,
                               include_id: false do |ff| %>
-        <%= render 'directories/weblinks_fields', f: ff %>
+        <%= render 'admin/directories/weblinks_fields', f: ff %>
       <% end %>
 
       <template data-nested-form-target="template">
         <%= f.simple_fields_for :weblinks,
                                 directory.weblinks.new,
                                 child_index: 'TEMPLATE_RECORD' do |ff| %>
-          <%= render 'directories/weblinks_fields', f: ff %>
+          <%= render 'admin/directories/weblinks_fields', f: ff %>
         <% end %>
       </template>
 

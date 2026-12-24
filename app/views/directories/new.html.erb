@@ -5,17 +5,11 @@
         headline: t(".introduction_html") %>
 
   <div class="article-body max-w-6xl">
-    <%= render 'application/breadcrumb' %>
+    <%= render "application/breadcrumb" %>
 
-    <div class="alert alert-info alert-soft">
-      <p>
-        <%= t('.online_shop_notice_html',
-              link: link_to(t('.merchant_proposal_link'), new_merchant_proposal_path)
-        ) %>
-      </p>
-    </div>
+    <%= render "proposals/kind_switch", current: :directory %>
 
-    <%= render 'directories/form', directory: @directory %>
+    <%= render "directories/form", directory: @directory %>
 
     <div class="pt-12"><%= render "faqs/block", faqs: @faqs %></div>
   </div>

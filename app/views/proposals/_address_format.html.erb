@@ -1,0 +1,21 @@
+<%# locals: (id:, coin:) %>
+<% prefixes = CryptoPatterns::PREFIXES.fetch(coin.to_sym, []) %>
+
+<div
+  id="<%= id %>"
+  class="space-y-1.5 rounded-field bg-base-300 p-3 text-xs leading-relaxed"
+>
+  <% if prefixes.any? %>
+    <p class="flex flex-wrap items-center gap-1.5">
+      <%= t(".starts_with") %>
+      <% prefixes.each_with_index do |prefix, index| %>
+        <% if index.positive? %>
+          <span><%= t(".or") %></span>
+        <% end %>
+        <code class="badge badge-sm badge-primary font-bold"><%= prefix %></code>
+      <% end %>
+    </p>
+  <% end %>
+
+  <p><%= t(".#{coin}") %></p>
+</div>

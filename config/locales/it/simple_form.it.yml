@@ -184,7 +184,6 @@ it:
 
       merchant_proposal:
         email: Email pubblica visibile a tutti
-        ask_kyc: Verifica se il commerciante richiede l'identificazione per accettare pagamenti
         proposition_from: Inserisci la tua email se desideri essere informato sullo stato di elaborazione di questo commerciante
 
         latitude: Indica la latitudine se la conosci

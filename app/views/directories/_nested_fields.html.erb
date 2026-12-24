@@ -1,0 +1,30 @@
+<%# locals: (f:, association:, item_partial:, add_label:) %>
+<% records = f.object.public_send(association) %>
+
+<div class="space-y-3" data-controller="nested-form">
+  <%= f.simple_fields_for association,
+                          records,
+                          wrapper: false,
+                          include_id: false do |ff| %>
+    <%= render item_partial, f: ff %>
+  <% end %>
+
+  <template data-nested-form-target="template">
+    <%= f.simple_fields_for association,
+                            records.new,
+                            child_index: "TEMPLATE_RECORD" do |ff| %>
+      <%= render item_partial, f: ff %>
+    <% end %>
+  </template>
+
+  <%= button_tag type: "button",
+                 name: nil,
+                 class: "btn btn-sm border-base-content/20 bg-base-100",
+                 data: {
+                   nested_form_target: "addItem",
+                   action: "nested-form#addAssociation"
+                 } do %>
+    <%= lucide_icon "plus", class: "size-4", "aria-hidden": true %>
+    <%= add_label %>
+  <% end %>
+</div>

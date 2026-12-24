@@ -183,7 +183,6 @@ de:
 
       merchant_proposal:
         email: Öffentliche E-Mail, für alle sichtbar
-        ask_kyc: Prüfen, ob der Händler eine Identitätsprüfung verlangt
         proposition_from: Bitte gib deine E-Mail-Adresse an, wenn du über die Bearbeitung informiert werden möchtest.
 
         latitude: Gib den Breitengrad an, falls du ihn kennst

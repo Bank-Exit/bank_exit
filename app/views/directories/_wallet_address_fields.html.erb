@@ -1,0 +1,33 @@
+<%# locals: (f:, displayed:) %>
+<% coin = f.object.coin
+   coin_name = MerchantProposal.human_attribute_name(coin)
+   label = "#{CoinWallet.human_attribute_name(:public_address)} (#{coin_name})" %>
+
+<div
+  class="<%= class_names("space-y-1 noscript:block", hidden: !displayed) %>"
+  data-proposal-target="wallet"
+  data-coin="<%= coin %>"
+>
+  <%= f.input :public_address,
+              label: safe_join([
+                image_tag(
+                  icon_by_coin(coin),
+                  class: "size-5 rounded-full",
+                  alt: ""
+                ),
+                label
+              ]),
+              label_html: { class: "justify-start" },
+              placeholder: CryptoPatterns::EXAMPLES[coin.to_sym],
+              input_html: {
+                class: "font-mono",
+                autocomplete: "off",
+                autocapitalize: "none",
+                spellcheck: false,
+                "aria-describedby": "#{coin}-address-format"
+              } %>
+
+  <%= render "proposals/address_format",
+        id: "#{coin}-address-format",
+        coin: coin %>
+</div>

@@ -1,0 +1,27 @@
+<%# locals: (roles:, data:, selected_roles: nil) %>
+<% main_roles = ContactWay::MAIN_ROLES & roles
+   other_roles = roles - ContactWay::MAIN_ROLES %>
+
+<p class="text-sm text-base-content/70"><%= t(".hint") %></p>
+
+<div class="flex flex-wrap gap-2">
+  <%= render partial: "proposals/contact_chip",
+        collection: main_roles,
+        as: :role,
+        locals: { data: data, selected_roles: selected_roles } %>
+</div>
+
+<details
+  <% if other_roles.intersect?(selected_roles.to_a) %>
+    open
+  <% end %>
+>
+  <summary class="cursor-pointer text-sm"><%= t(".others") %></summary>
+
+  <div class="mt-3 flex flex-wrap gap-2">
+    <%= render partial: "proposals/contact_chip",
+          collection: other_roles,
+          as: :role,
+          locals: { data: data, selected_roles: selected_roles } %>
+  </div>
+</details>

@@ -1,0 +1,20 @@
+<%# locals: (f:) %>
+<% role = f.object.role
+   selected = f.object.contactable.present? %>
+
+<%# Disabled until selected: a contact submitted without value is invalid. %>
+<div
+  class="<%= class_names(hidden: !selected) %>"
+  data-contact-picker-target="field"
+  data-role="<%= role %>"
+>
+  <%= f.hidden_field :role, disabled: !selected %>
+
+  <%= f.input :value,
+              label: ContactWay.human_enum_name(:roles, role),
+              placeholder: t(
+                "simple_form.placeholders.merchant_proposal.contact_#{role}",
+                default: [:"simple_form.placeholders.defaults.#{role}", ""]
+              ),
+              disabled: !selected %>
+</div>

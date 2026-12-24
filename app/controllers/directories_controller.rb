@@ -89,10 +89,7 @@ class DirectoriesController < PublicController
   # @route POST /en/directory {locale: "en"} (directories_en)
   # @route POST /directory
   def create
-    @directory = Directory.new(directory_params) do |directory|
-      directory.requested_by_user = true
-      directory.enabled = false
-    end
+    @directory = build_directory
 
     if spam?(@directory.nickname)
       redirect_to directories_path, notice: t('.notice')
@@ -107,16 +104,28 @@ class DirectoriesController < PublicController
 
       redirect_to directories_path, notice: t('.notice')
     else
-      add_breadcrumb t('directories.new.title')
-      set_faqs
-
-      @directory.build_address if @directory.address.blank?
-
-      render :new, status: :unprocessable_content
+      render_form(status: :unprocessable_content)
     end
   end
 
   private
+
+  def build_directory
+    Directory.new(directory_params) do |directory|
+      directory.requested_by_user = true
+      directory.enabled = false
+    end
+  end
+
+  def render_form(status:)
+    add_breadcrumb t('directories.new.title')
+    set_meta_tags title: t('directories.new.title')
+    set_faqs
+
+    @directory.build_address if @directory.address.blank?
+
+    render :new, status: status
+  end
 
   def set_directory
     @directory = Directory.enabled.find(params.expect(:id)).decorate

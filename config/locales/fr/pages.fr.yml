@@ -329,18 +329,51 @@ fr:
     directory_friends:
       other_directories_to_spend_title: Autres moyens de dépenser
 
+  proposals:
+    kind_switch:
+      label: "Type de commerce"
+      merchant:
+        title: "Boutique physique"
+        description: "Affichée sur la carte"
+      directory:
+        title: "En ligne ou à distance"
+        description: "Affichée dans l'annuaire"
+    sections:
+      shop: "Le commerce"
+      address: "L'adresse"
+      coordinates: "Préciser les coordonnées GPS"
+      payments: "Les paiements"
+      accepted_coins: "Monnaies acceptées (au moins une)"
+      optional: "Compléments facultatifs"
+      contact: "Moyens de contact"
+      opening_hours_and_delivery: "Horaires et livraison"
+      verification: "Date de vérification"
+      approximate_address: "Adresse approximative"
+      sources: "Liens sources"
+    kyc:
+      question: "Une pièce d'identité est-elle demandée pour payer (KYC) ?"
+      unknown: "Je ne sais pas"
+    address_format:
+      starts_with: "Commence par"
+      or: "ou"
+      bitcoin: "Entre 26 et 62 lettres et chiffres, à copier avec le bouton « Recevoir » du portefeuille."
+      monero: "95 lettres et chiffres (parfois 106), à copier avec le bouton « Recevoir » du portefeuille."
+      june: "Clé publique du compte Ğ1 : entre 42 et 55 lettres et chiffres, sans espace ni ponctuation."
+      lightning: "Facture Lightning, à copier depuis le portefeuille. Une adresse du type nom@domaine.com n'est pas acceptée."
+    contact_chips:
+      hint: "Choisissez les moyens de contact à renseigner."
+      others: "Autres moyens de contact"
+    aside:
+      title: "Votre proposition"
+      completed: "(complété)"
+      next_step:
+        merchant: "Ensuite, le Collectif vérifie les données, puis ajoute le commerce sur OpenStreetMap."
+        directory: "Ensuite, le Collectif vérifie les données, puis publie la fiche dans l'annuaire."
+
   merchant_proposals:
     new:
       title: Proposition d'un nouveau commerçant
       introduction_html: Vous pouvez suggérer un nouveau commerçant en remplissant le formulaire suivant. Une issue sera alors ouverte sur Github afin que le Collectif puisse vérifier les données et ajouter le commerçant sur OpenStreetMap.
-      physical_store_notice_html: Utilisez ce formulaire uniquement si le commerçant possède une boutique physique. Pour les boutiques en ligne, veuillez remplir le %{link}.
-      directory_proposal_link: formulaire de proposition d’annuaire
-      form:
-        general_info: Informations générales
-        coins: Les monnaies acceptées
-        contact: Les moyens de contact
-        other_contact: Les autres moyens de contact
-        additional_info: Informations additionnelles
 
     create:
       notice: Merci, votre demande d'ajout d'un commerçant a bien été envoyée et sera traitée par le Collectif très rapidement !
@@ -493,18 +526,13 @@ fr:
     new:
       title: Proposition d'une entrée de l'annuaire
       introduction_html: Vous pouvez suggérer un nouveau commerçant à ajouter à l'annuaire en remplissant le formulaire suivant. Un membre du Collectif analysera la demande. Votre proposition restera invisible tant qu'elle n'aura pas été validée par le Collectif.
-      online_shop_notice_html: Utilisez ce formulaire uniquement si le commerçant possède une boutique en ligne. Pour les boutiques physiques, veuillez remplir le %{link}.
-      merchant_proposal_link: formulaire de proposition de commerçant
 
     form:
-      new_coin_wallet: Nouveau portefeuille crypto
       new_delivery_zone: Nouvelle zone de livraison ou d'action
-      new_contact_way: Nouveau contact
       new_weblink: Nouvelle source
 
       coin_wallet_description: Spécifier les cryptomonnaies acceptées par le commerçant ainsi que l'adresse de réception publique associée si nécessaire (facultatif)
       delivery_zone_description: Spécifier la ou les zones de livraison ou d'action de ce commerçant (facultatif)
-      contact_way_description: Spécifier le ou les différents moyens de contact du commerçant (facultatif)
       weblink_description: Spécifier le ou les liens sources associés à ce commerçant (facultatif)
 
     create:

@@ -1,0 +1,19 @@
+<%# locals: (coin:, name:, checked:) %>
+
+<%= check_box_tag name,
+      coin,
+      checked,
+      id: "#{coin}-option",
+      class: "sr-only peer" %>
+
+<label
+  class="
+    pretty-checkbox flex h-full flex-col items-center gap-2 py-4 text-center
+  "
+  for="<%= coin %>-option"
+>
+  <%= image_tag icon_by_coin(coin), class: "size-16 rounded-full", alt: "" %>
+  <span class="text-sm leading-tight font-semibold">
+    <%= MerchantProposal.human_attribute_name(coin) %>
+  </span>
+</label>

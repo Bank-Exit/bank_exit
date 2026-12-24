@@ -1,0 +1,25 @@
+<%# locals: (title:, icon:, open: false) %>
+<%# Same spacing as `application/section` once open. %>
+
+<details
+  class="group collapse-arrow collapse rounded-box border-0 bg-base-200"
+  <% if open %>
+    open
+  <% end %>
+>
+  <summary
+    class="
+      collapse-title py-5 pl-5 font-bold text-primary uppercase
+      group-open:pb-3 after:top-8
+    "
+  >
+    <span class="flex items-center gap-2">
+      <%= lucide_icon icon, class: "size-5 shrink-0", "aria-hidden": true %>
+      <%= title %>
+    </span>
+  </summary>
+
+  <div class="collapse-content space-y-3 px-5 group-open:pb-5">
+    <%= yield %>
+  </div>
+</details>

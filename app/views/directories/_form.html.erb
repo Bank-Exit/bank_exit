@@ -1,228 +1,179 @@
 <%# locals: (directory:) %>
+<% contact_ways = directory.contact_ways.index_by(&:role) %>
+<% contact_roles = ContactWay::MAIN_ROLES | ContactWay.roles.keys %>
+<% wallets = CoinWallet.coins.keys.index_with do |coin|
+  directory.coin_wallets.find { it.coin == coin }
+end %>
+
+<%= render "application/form_errors", record: directory %>
 
 <%= simple_form_for directory,
-                    html: { class: 'space-y-10' } do |f| %>
-  <%= render 'application/form_errors', record: directory %>
+                    html: {
+                      class: "grid items-start gap-5 lg:grid-cols-3 lg:gap-8",
+                      data: {
+                        controller: "proposal",
+                        action: "
+                          input->proposal#refresh change->proposal#refresh
+                          turbo:morph@window->proposal#refresh
+                        ".squish
+                      }
+                    } do |f| %>
+  <div class="min-w-0 space-y-5 lg:col-span-2">
+    <%= render "proposals/step",
+          id: "proposal-shop",
+          title: t("proposals.sections.shop"),
+          icon: "store" do %>
+      <div class="grid gap-3 sm:grid-cols-2">
+        <%= f.input :name_en,
+                    required: true,
+                    label: Directory.human_attribute_name(:name) %>
 
-  <section class="space-y-3">
-    <h2 class="font-bold text-primary uppercase">
-      <%= t('merchant_proposals.new.form.general_info') %>
-    </h2>
+        <%= f.input :category,
+                    required: true,
+                    prompt: :translate,
+                    collection: directories_categories_select_helper %>
+      </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 lg:gap-6">
-      <%= f.input :name_en,
-                  label: Directory.human_attribute_name(:name) %>
+      <%= render "application/description_with_counter",
+            f: f,
+            input_name: :description_en,
+            required: true %>
 
-      <%= f.input :category,
-                  required: true,
-                  prompt: :translate,
-                  collection: directories_categories_select_helper %>
-    </div>
+      <div class="grid gap-3 sm:grid-cols-2">
+        <% %i[logo banner].each do |image| %>
+          <%= f.input image,
+                      as: :file,
+                      input_html: {
+                        class: "w-full",
+                        accept: Directory::ACCEPTED_CONTENT_TYPES.join(",")
+                      } %>
+        <% end %>
+      </div>
+    <% end %>
 
-    <%= render 'application/description_with_counter',
-               f: f,
-               input_name: :description_en %>
+    <%= render "proposals/step",
+          id: "proposal-payments",
+          title: t("proposals.sections.payments"),
+          icon: "coins" do %>
+      <p class="text-sm text-base-content/70">
+        <%= t("directories.form.coin_wallet_description") %>
+      </p>
 
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 lg:gap-6">
-      <%= f.input :logo,
-                  as: :file,
-                  input_html: {
-                    accept: Directory::ACCEPTED_CONTENT_TYPES.join(',')
-                  } %>
+      <div class="grid auto-rows-fr grid-cols-2 gap-3 sm:grid-cols-4">
+        <% wallets.each_with_index do |(coin, wallet), index| %>
+          <div>
+            <%= render "proposals/coin_tile",
+                  coin: coin,
+                  name: "directory[coin_wallets_attributes][#{index}][coin]",
+                  checked: wallet.present? %>
+          </div>
+        <% end %>
+      </div>
 
-      <%= f.input :banner,
-                  as: :file,
-                  input_html: {
-                    accept: Directory::ACCEPTED_CONTENT_TYPES.join(',')
-                  } %>
-    </div>
-  </section>
-
-  <section class="space-y-3">
-    <h2 class="font-bold text-primary uppercase">
-      <%= Address.model_name.human.capitalize %>
-    </h2>
-
-    <div
-      class="alert"
-      data-controller="admin--address"
-      data-admin--address-search-url-value="<%= addresses_search_path %>"
-    >
-      <%= f.simple_fields_for :address do |ff| %>
-        <%= ff.input :label,
-                     label_html: { class: 'mb-2' },
-                     hint_html: { class: 'mt-2' },
-                     wrapper_html: { class: 'auto-search-wrapper' },
-                     input_html: {
-                       list: 'addresses',
-                       data: {
-                         admin__address_target: :input,
-                         action: 'input->admin--address#search'
-                       }
-                     } %>
-      <% end %>
-
-      <datalist id="addresses" data-admin--address-target="datalist"></datalist>
-    </div>
-  </section>
-
-  <section class="space-y-3">
-    <h2 class="font-bold text-primary uppercase">
-      <%= CoinWallet.model_name.human.capitalize %>
-    </h2>
-
-    <p>
-      <%= t('.coin_wallet_description') %>
-    </p>
-
-    <div
-      class="grid grid-cols-1 lg:grid-cols-3 gap-3"
-      data-controller="nested-form"
-    >
-      <%= f.simple_fields_for :coin_wallets,
-                              directory.coin_wallets,
-                              wrapper: false,
-                              include_id: false do |ff| %>
-        <%= render 'directories/coin_wallets_fields', f: ff %>
-      <% end %>
-
-      <template data-nested-form-target="template">
+      <% wallets.each_with_index do |(coin, wallet), index| %>
         <%= f.simple_fields_for :coin_wallets,
-                                directory.coin_wallets.new,
-                                child_index: 'TEMPLATE_RECORD' do |ff| %>
-          <%= render 'directories/coin_wallets_fields', f: ff %>
+                                wallet || CoinWallet.new(coin: coin),
+                                child_index: index,
+                                include_id: false do |ff| %>
+          <%= render "directories/wallet_address_fields",
+                f: ff,
+                displayed: wallet.present? %>
         <% end %>
-      </template>
+      <% end %>
+    <% end %>
 
-      <%= button_tag t('.new_coin_wallet'),
-                     class: 'btn btn-success col-span-2 col-start-1 col-end-1',
-                     data: {
-                       nested_form_target: 'addItem',
-                       action: "click->nested-form#addAssociation"
-                     } %>
-    </div>
-  </section>
-
-  <section class="space-y-3">
-    <h2 class="font-bold text-primary uppercase">
-      <%= DeliveryZone.model_name.human.upcase_first %>
+    <h2 class="pt-4 text-lg font-bold">
+      <%= t("proposals.sections.optional") %>
     </h2>
 
-    <p>
-      <%= t('.delivery_zone_description') %>
-    </p>
+    <%= render "proposals/optional_section",
+          title: t("proposals.sections.contact"),
+          icon: "contact",
+          open: contact_ways.any? do %>
+      <div class="space-y-3" data-controller="contact-picker">
+        <div class="space-y-3 noscript:hidden">
+          <%= render "proposals/contact_chips",
+                roles: contact_roles,
+                selected_roles: contact_ways.keys,
+                data: { action: "contact-picker#toggle" } %>
+        </div>
 
-    <div
-      class="grid grid-cols-1 lg:grid-cols-3 gap-3"
-      data-controller="nested-form"
-    >
-      <%= f.simple_fields_for :delivery_zones,
-                              directory.delivery_zones,
-                              wrapper: false,
-                              include_id: false do |ff| %>
-        <%= render 'directories/delivery_zones_fields', f: ff %>
-      <% end %>
+        <div class="grid gap-3 sm:grid-cols-2">
+          <% contact_roles.each_with_index do |role, index| %>
+            <% contact_way = contact_ways[role] || ContactWay.new(role: role) %>
 
-      <template data-nested-form-target="template">
-        <%= f.simple_fields_for :delivery_zones,
-                                directory.delivery_zones.new,
-                                child_index: 'TEMPLATE_RECORD' do |ff| %>
-          <%= render 'directories/delivery_zones_fields', f: ff %>
+            <%= f.simple_fields_for :contact_ways,
+                                    contact_way,
+                                    child_index: index,
+                                    include_id: false do |ff| %>
+              <%= render "directories/contact_way_fields", f: ff %>
+            <% end %>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+
+    <%= render "proposals/optional_section",
+          title: DeliveryZone.model_name.human.upcase_first,
+          icon: "truck",
+          open: directory.delivery_zones.any? do %>
+      <p class="text-sm text-base-content/70">
+        <%= t("directories.form.delivery_zone_description") %>
+      </p>
+
+      <%= render "directories/nested_fields",
+            f: f,
+            association: :delivery_zones,
+            item_partial: "directories/delivery_zone_fields",
+            add_label: t("directories.form.new_delivery_zone") %>
+    <% end %>
+
+    <%= render "proposals/optional_section",
+          title: t("proposals.sections.approximate_address"),
+          icon: "map-pin",
+          open: directory.address&.label.present? do %>
+      <div
+        data-controller="admin--address"
+        data-admin--address-search-url-value="<%= addresses_search_path %>"
+      >
+        <%= f.simple_fields_for :address do |ff| %>
+          <%= ff.input :label,
+                       wrapper_html: { class: "auto-search-wrapper" },
+                       input_html: {
+                         list: "addresses",
+                         data: {
+                           admin__address_target: :input,
+                           action: "input->admin--address#search"
+                         }
+                       } %>
         <% end %>
-      </template>
 
-      <%= button_tag t('.new_delivery_zone'),
-                     class: 'btn btn-success col-span-3 col-start-1 col-end-1',
-                     data: {
-                       nested_form_target: 'addItem',
-                       action: "click->nested-form#addAssociation"
-                     } %>
-    </div>
-  </section>
+        <datalist
+          id="addresses"
+          data-admin--address-target="datalist"
+        ></datalist>
+      </div>
+    <% end %>
 
-  <section class="space-y-3">
-    <h2 class="font-bold text-primary uppercase">
-      <%= ContactWay.model_name.human.capitalize %>
-    </h2>
+    <%= render "proposals/optional_section",
+          title: t("proposals.sections.sources"),
+          icon: "link",
+          open: directory.weblinks.any? do %>
+      <p class="text-sm text-base-content/70">
+        <%= t("directories.form.weblink_description") %>
+      </p>
 
-    <p>
-      <%= t('.contact_way_description') %>
-    </p>
-
-    <div
-      class="grid grid-cols-1 lg:grid-cols-3 gap-3"
-      data-controller="nested-form"
-    >
-      <%= f.simple_fields_for :contact_ways,
-                              directory.contact_ways,
-                              wrapper: false,
-                              include_id: false do |ff| %>
-        <%= render 'directories/contact_ways_fields', f: ff %>
-      <% end %>
-
-      <template data-nested-form-target="template">
-        <%= f.simple_fields_for :contact_ways,
-                                directory.contact_ways.new,
-                                child_index: 'TEMPLATE_RECORD' do |ff| %>
-          <%= render 'directories/contact_ways_fields', f: ff %>
-        <% end %>
-      </template>
-
-      <%= button_tag t('.new_contact_way'),
-                     class: 'btn btn-success col-span-3 col-start-1 col-end-1',
-                     data: {
-                       nested_form_target: 'addItem',
-                       action: "click->nested-form#addAssociation"
-                     } %>
-    </div>
-  </section>
-
-  <section class="space-y-3">
-    <h2 class="font-bold text-primary uppercase">
-      <%= Weblink.model_name.human.capitalize %>
-    </h2>
-
-    <p>
-      <%= t('.weblink_description') %>
-    </p>
-
-    <div
-      class="grid grid-cols-1 lg:grid-cols-3 gap-3"
-      data-controller="nested-form"
-    >
-      <%= f.simple_fields_for :weblinks,
-                              directory.weblinks,
-                              wrapper: false,
-                              include_id: false do |ff| %>
-        <%= render 'directories/weblinks_fields', f: ff %>
-      <% end %>
-
-      <template data-nested-form-target="template">
-        <%= f.simple_fields_for :weblinks,
-                                directory.weblinks.new,
-                                child_index: 'TEMPLATE_RECORD' do |ff| %>
-          <%= render 'directories/weblinks_fields', f: ff %>
-        <% end %>
-      </template>
-
-      <%= button_tag t('.new_weblink'),
-                     class: 'btn btn-success col-span-3 col-start-1 col-end-1',
-                     data: {
-                       nested_form_target: 'addItem',
-                       action: "click->nested-form#addAssociation"
-                     } %>
-    </div>
-  </section>
-
-  <div>
-    <%= f.input :proposition_from, as: :email %>
-
-    <%# Captcha to trick bots, must remain empty to be valid %>
-    <%= f.input :nickname,
-                wrapper_html: { class: 'hidden' } %>
+      <%= render "directories/nested_fields",
+            f: f,
+            association: :weblinks,
+            item_partial: "directories/weblink_fields",
+            add_label: t("directories.form.new_weblink") %>
+    <% end %>
   </div>
 
-  <div class="text-center lg:text-right">
-    <%= f.button :submit, t('helpers.submit.directory.suggest') %>
-  </div>
+  <%= render "proposals/aside",
+        f: f,
+        steps: { "proposal-shop" => t("proposals.sections.shop") },
+        submit: t("helpers.submit.directory.suggest"),
+        next_step: t("proposals.aside.next_step.directory") %>
 <% end %>

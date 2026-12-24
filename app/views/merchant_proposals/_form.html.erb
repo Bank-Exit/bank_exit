@@ -1,0 +1,198 @@
+<%# locals: (merchant_proposal:) %>
+<% filled = lambda do |*attributes|
+  attributes.any? { merchant_proposal.public_send(it).present? }
+end %>
+<% networks = Merchant::SOCIAL_NETWORKS.map(&:to_s) %>
+<% contact_roles = ContactWay::MAIN_ROLES | networks %>
+<% contact_attributes = contact_roles.index_with do |role|
+  merchant_proposal.respond_to?(role) ? role : "contact_#{role}"
+end %>
+<%# The contacts not selected are not submitted: `nil` instead of blank. %>
+<% selected_roles = contact_roles.reject do |role|
+  merchant_proposal.public_send(contact_attributes[role]).nil?
+end %>
+
+<%= render "application/form_errors", record: merchant_proposal %>
+
+<%= simple_form_for merchant_proposal,
+                    html: {
+                      class: "grid items-start gap-5 lg:grid-cols-3 lg:gap-8",
+                      data: {
+                        turbo: false,
+                        controller: "new-merchant proposal",
+                        action: "
+                          input->proposal#refresh change->proposal#refresh
+                        ".squish
+                      }
+                    } do |f| %>
+  <div class="min-w-0 space-y-5 lg:col-span-2">
+    <%= render "proposals/step",
+          id: "proposal-shop",
+          title: t("proposals.sections.shop"),
+          icon: "store" do %>
+      <div class="grid gap-3 sm:grid-cols-2">
+        <%= f.input :name, required: true %>
+
+        <%= f.input :category,
+                    required: true,
+                    collection: merchant_categories_select_helper,
+                    prompt: :translate,
+                    input_html: {
+                      data: {
+                        action: "new-merchant#displayOrHideOtherCategory"
+                      }
+                    } %>
+
+        <%= f.input :other_category,
+                    as: :string,
+                    required: true,
+                    wrapper_html: {
+                      class: class_names(
+                        "sm:col-span-2",
+                        hidden: !merchant_proposal.other_category_selected?
+                      ),
+                      data: { new_merchant_target: :otherCategoryWrapper }
+                    },
+                    input_html: {
+                      data: { new_merchant_target: :otherCategoryInput }
+                    } %>
+      </div>
+
+      <%= render "application/description_with_counter",
+            f: f,
+            required: true %>
+    <% end %>
+
+    <%= render "proposals/step",
+          id: "proposal-address",
+          title: t("proposals.sections.address"),
+          icon: "map-pin" do %>
+      <%= f.input :street, required: true %>
+
+      <div class="grid gap-3 sm:grid-cols-3">
+        <%= f.input :postcode, required: true %>
+        <%= f.input :city, required: true %>
+
+        <%= f.input :country,
+                    required: true,
+                    prompt: :translate,
+                    format: :with_flag,
+                    input_html: { autocomplete: "off" } %>
+      </div>
+
+      <details
+        <% if filled.call(:latitude, :longitude) %>
+          open
+        <% end %>
+      >
+        <summary class="cursor-pointer text-sm">
+          <%= t("proposals.sections.coordinates") %>
+        </summary>
+
+        <div class="mt-3 grid gap-3 sm:grid-cols-2">
+          <%= f.input :latitude, as: :float %>
+          <%= f.input :longitude, as: :float %>
+        </div>
+      </details>
+    <% end %>
+
+    <%= render "proposals/step",
+          id: "proposal-payments",
+          title: t("proposals.sections.payments"),
+          icon: "coins" do %>
+      <fieldset>
+        <legend class="fieldset-legend mb-2 pt-1 text-xs">
+          <%= t("proposals.sections.accepted_coins") %>
+        </legend>
+
+        <div class="grid auto-rows-fr grid-cols-2 gap-3 sm:grid-cols-4">
+          <% MerchantProposal::ALLOWED_COINS.each do |coin| %>
+            <div>
+              <%= render "proposals/coin_tile",
+                    coin: coin,
+                    name: "merchant_proposal[coins][]",
+                    checked: merchant_proposal.coins.include?(coin.to_s) %>
+            </div>
+          <% end %>
+        </div>
+
+        <%= f.error :coins, error_tag: :p, class: "with-error mt-2" %>
+      </fieldset>
+
+      <%= f.input :ask_kyc,
+                  as: :select,
+                  label: t("proposals.kyc.question"),
+                  collection: [
+                    [t("simple_form.no"), false],
+                    [t("simple_form.yes"), true]
+                  ],
+                  include_blank: t("proposals.kyc.unknown") %>
+    <% end %>
+
+    <h2 class="pt-4 text-lg font-bold">
+      <%= t("proposals.sections.optional") %>
+    </h2>
+
+    <%= render "proposals/optional_section",
+          title: t("proposals.sections.contact"),
+          icon: "contact",
+          open: selected_roles.any? do %>
+      <div class="space-y-3" data-controller="contact-picker">
+        <div class="space-y-3 noscript:hidden">
+          <%= render "proposals/contact_chips",
+                roles: contact_roles,
+                selected_roles: selected_roles,
+                data: { action: "contact-picker#toggle" } %>
+        </div>
+
+        <div class="grid gap-3 sm:grid-cols-2">
+          <% contact_attributes.each do |role, attribute| %>
+            <%= f.input attribute,
+                        label: ContactWay.human_enum_name(:roles, role),
+                        wrapper_html: {
+                          data: { contact_picker_target: "field", role: role }
+                        } %>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+
+    <%= render "proposals/optional_section",
+          title: t("proposals.sections.opening_hours_and_delivery"),
+          icon: "clock",
+          open: filled.call(:opening_hours, :delivery, :delivery_zone) do %>
+      <%= f.input :opening_hours %>
+
+      <%= f.input :delivery,
+                  as: :boolean,
+                  input_html: {
+                    data: {
+                      new_merchant_target: :delivery,
+                      action: "click->new-merchant#toggleDeliveryZone"
+                    }
+                  } %>
+
+      <%= f.input :delivery_zone,
+                  wrapper_html: {
+                    class: "hidden",
+                    data: { new_merchant_target: :deliveryZone }
+                  } %>
+    <% end %>
+
+    <%= render "proposals/optional_section",
+          title: t("proposals.sections.verification"),
+          icon: "calendar-check",
+          open: filled.call(:last_survey_on) do %>
+      <%= f.input :last_survey_on, as: :date, html5: true %>
+    <% end %>
+  </div>
+
+  <%= render "proposals/aside",
+        f: f,
+        steps: {
+          "proposal-shop" => t("proposals.sections.shop"),
+          "proposal-address" => t("proposals.sections.address"),
+          "proposal-payments" => t("proposals.sections.payments")
+        },
+        next_step: t("proposals.aside.next_step.merchant") %>
+<% end %>

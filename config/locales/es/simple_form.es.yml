@@ -183,7 +183,6 @@ es:
 
       merchant_proposal:
         email: Correo electrónico público visible para todos
-        ask_kyc: Marca si el comerciante requiere una validación de identidad para pagar
         proposition_from: Proporcione su dirección de correo electrónico si desea mantenerse informado sobre el procesamiento de este comerciante.
 
         latitude: Indique la latitud si la conoce

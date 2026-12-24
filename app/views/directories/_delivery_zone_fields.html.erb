@@ -1,0 +1,24 @@
+<%# locals: (f:) %>
+<% mode = f.object.mode
+   values = case mode
+            when "region" then french_regions_select_helper
+            when "department" then french_departments_select_helper
+            when "continent" then continents_select_helper
+            end
+   mode_input = f.input(
+     :mode,
+     collection: select_options_for(DeliveryZone, :modes),
+     include_blank: false,
+     input_html: { data: { action: "delivery-zones#change" } }
+   ) %>
+
+<div
+  data-controller="admin--address delivery-zones"
+  data-admin--address-search-url-value="<%= addresses_search_path %>"
+  data-delivery-zones-url-value="<%= mode_values_delivery_zones_path %>"
+  data-delivery-zones-param-value="mode"
+>
+  <%= render "directories/nested_row", f: f, first_field: mode_input do %>
+    <%= render "delivery_zones/input_value", f: f, mode: mode, data: values %>
+  <% end %>
+</div>

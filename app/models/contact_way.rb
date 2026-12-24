@@ -26,6 +26,9 @@ class ContactWay < ApplicationRecord
        validate: true,
        default: :website
 
+  # Roles suggested first in the proposal forms.
+  MAIN_ROLES = %w[website phone email facebook instagram telegram twitter].freeze
+
   belongs_to :contactable, polymorphic: true
 
   scope :enabled, -> { where(enabled: true) }

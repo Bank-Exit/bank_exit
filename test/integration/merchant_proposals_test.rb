@@ -55,6 +55,39 @@ class MerchantProposalsTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test 'should keep the choices of a rejected proposal' do
+    post_proposal(coins: ['june'], ask_kyc: 'false', contact_signal: 'kept-contact')
+
+    assert_response :unprocessable_content
+    assert_select 'input[value="june"][checked]'
+    assert_select 'input[value="monero"][checked]', count: 0
+    assert_select 'select[name="merchant_proposal[ask_kyc]"] option[selected][value="false"]'
+    assert_select 'details[open] input[value="kept-contact"]'
+  end
+
+  test 'should keep the contacts selected without value of a rejected proposal' do
+    post_proposal(name: 'Foobar', contact_signal: '')
+
+    assert_select 'details[open] button[value="signal"][aria-pressed="true"]'
+    assert_select 'button[value="facebook"][aria-pressed="false"]'
+  end
+
+  test 'should keep the title and show the missing coins of a rejected proposal' do
+    post_proposal(name: 'Foobar')
+
+    assert_select 'title', text: /#{I18n.t('merchant_proposals.new.title')}/
+    assert_select 'fieldset .with-error', count: 1
+  end
+
+  test 'should let the identity verification unspecified by default' do
+    get '/en/merchant_proposals/new'
+
+    assert_select 'select[name="merchant_proposal[ask_kyc]"]' do
+      assert_select 'option:first-child[value=""]', text: I18n.t('proposals.kyc.unknown')
+      assert_select 'option[selected]', count: 0
+    end
+  end
+
   test 'should pretend to propose the merchant when the captcha is filled' do
     assert_no_enqueued_mail(MerchantMailer, :send_new_merchant) do
       post_proposal({ **MINIMAL_PROPOSAL, category: 'dentist', nickname: 'bot' })

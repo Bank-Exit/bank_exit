@@ -1,0 +1,27 @@
+<%# locals: (f:, first_field:) %>
+<%# `first_field` stays beside the remove button on mobile, above the block. %>
+
+<div
+  class="
+    nested-fields grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3
+    sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]
+    [&_.fieldset-legend]:mb-0
+  "
+>
+  <div><%= first_field %></div>
+
+  <div class="max-sm:order-last max-sm:col-span-2"><%= yield %></div>
+
+  <div>
+    <%= f.input :_destroy, as: :hidden, wrapper: false %>
+
+    <%= button_tag type: "button",
+                   name: nil,
+                   class: "btn btn-square btn-ghost mt-7",
+                   title: t("destroy"),
+                   "aria-label": t("destroy"),
+                   data: { action: "nested-form#removeAssociation" } do %>
+      <%= lucide_icon "trash-2", class: "size-5", "aria-hidden": true %>
+    <% end %>
+  </div>
+</div>

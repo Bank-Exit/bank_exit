@@ -341,6 +341,28 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test 'should describe the expected address of each coin of a directory proposal' do
+    get '/fr/directory/new'
+
+    CoinWallet.coins.each_key do |coin|
+      hint = I18n.t("proposals.address_format.#{coin}", locale: :fr)
+
+      assert_select %(input[name$="[public_address]"][aria-describedby="#{coin}-address-format"])
+      assert_select "##{coin}-address-format", text: /#{Regexp.escape(hint)}/
+    end
+  end
+
+  test 'should only save the wallets of the checked coins of a directory proposal' do
+    post_directory(name_en: 'Nouveau', description_en: 'Desc', category: :food,
+                   coin_wallets_attributes: {
+                     '0' => { public_address: '' },
+                     '1' => { coin: 'monero', public_address: '' }
+                   })
+
+    assert_redirected_to directories_path
+    assert_equal ['monero'], Directory.last.coin_wallets.map(&:coin)
+  end
+
   test 'should pretend to propose the directory when the captcha is filled' do
     assert_no_enqueued_mail(DirectoryMailer, :send_new_directory) do
       assert_no_difference -> { Directory.count } do

@@ -1,0 +1,45 @@
+<%# locals: (f:, steps:, next_step:, submit: nil) %>
+
+<aside class="min-w-0 lg:sticky lg:top-24">
+  <%= render "application/section",
+        title: t("proposals.aside.title"),
+        icon: "clipboard-list" do %>
+    <ul class="space-y-2">
+      <% steps.each do |id, title| %>
+        <li>
+          <a
+            href="#<%= id %>"
+            class="
+              group flex items-center gap-2 underline decoration-transparent
+              hover:decoration-current
+            "
+            data-proposal-target="step"
+          >
+            <%= lucide_icon "circle",
+                  class: "size-5 shrink-0 group-data-complete:hidden",
+                  "aria-hidden": true %>
+            <%= lucide_icon "circle-check",
+                  class: "
+                    hidden size-5 shrink-0 text-success
+                    group-data-complete:block
+                  ",
+                  "aria-hidden": true %>
+            <%= title %>
+            <span class="sr-only hidden group-data-complete:inline">
+              <%= t("proposals.aside.completed") %>
+            </span>
+          </a>
+        </li>
+      <% end %>
+    </ul>
+
+    <%= f.input :proposition_from, as: :email %>
+
+    <%# Captcha to trick bots, must remain empty to be valid %>
+    <%= f.input :nickname, wrapper_html: { class: "hidden" } %>
+
+    <%= f.button :submit, *submit, class: "lg:w-full!" %>
+
+    <p class="text-sm text-base-content/70"><%= next_step %></p>
+  <% end %>
+</aside>

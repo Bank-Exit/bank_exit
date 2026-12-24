@@ -1,4 +1,4 @@
-<%# locals: (f:, input_name: :description) %>
+<%# locals: (f:, input_name: :description, required: nil) %>
 <% max_counter_value = Setting::MAX_DEFAULT_DESCRIPTION_LENGTH
 content_length = f.object.send(input_name)&.length || 0 %>
 
@@ -11,6 +11,7 @@ content_length = f.object.send(input_name)&.length || 0 %>
 >
   <%= f.input input_name,
               as: :text,
+              required: required,
               label: f.object.class.human_attribute_name(:description),
               input_html: {
                 data: { action: 'keyup->character-counter#change' }

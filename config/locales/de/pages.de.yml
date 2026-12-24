@@ -328,18 +328,51 @@ de:
     directory_friends:
       other_directories_to_spend_title: Weitere Ausgabemöglichkeiten
 
+  proposals:
+    kind_switch:
+      label: "Art des Geschäfts"
+      merchant:
+        title: "Ladengeschäft"
+        description: "Auf der Karte sichtbar"
+      directory:
+        title: "Online oder aus der Ferne"
+        description: "Im Verzeichnis sichtbar"
+    sections:
+      shop: "Das Geschäft"
+      address: "Die Adresse"
+      coordinates: "GPS-Koordinaten angeben"
+      payments: "Zahlungen"
+      accepted_coins: "Akzeptierte Coins (mindestens einer)"
+      optional: "Optionale Angaben"
+      contact: "Kontaktmöglichkeiten"
+      opening_hours_and_delivery: "Öffnungszeiten und Lieferung"
+      verification: "Datum der Überprüfung"
+      approximate_address: "Ungefähre Adresse"
+      sources: "Quellenlinks"
+    kyc:
+      question: "Wird zum Bezahlen ein Ausweis verlangt (KYC)?"
+      unknown: "Ich weiß es nicht"
+    address_format:
+      starts_with: "Beginnt mit"
+      or: "oder"
+      bitcoin: "Zwischen 26 und 62 Buchstaben und Ziffern, zu kopieren über die Schaltfläche „Empfangen“ der Wallet."
+      monero: "95 Buchstaben und Ziffern (manchmal 106), zu kopieren über die Schaltfläche „Empfangen“ der Wallet."
+      june: "Öffentlicher Schlüssel des Ğ1-Kontos: zwischen 42 und 55 Buchstaben und Ziffern, ohne Leer- und Satzzeichen."
+      lightning: "Lightning-Rechnung, aus der Wallet zu kopieren. Eine Adresse wie name@domain.com wird nicht akzeptiert."
+    contact_chips:
+      hint: "Wähle die Kontaktmöglichkeiten aus, die du angeben möchtest."
+      others: "Weitere Kontaktmöglichkeiten"
+    aside:
+      title: "Dein Vorschlag"
+      completed: "(ausgefüllt)"
+      next_step:
+        merchant: "Danach prüft das Kollektiv die Daten und fügt das Geschäft zu OpenStreetMap hinzu."
+        directory: "Danach prüft das Kollektiv die Daten und veröffentlicht den Eintrag im Verzeichnis."
+
   merchant_proposals:
     new:
       title: Vorschlag für einen neuen Händler
       introduction_html: Du kannst einen neuen Händler vorschlagen, indem du das folgende Formular ausfüllst. Ein Issue wird dann auf Github erstellt, damit das Kollektiv den Vorschlag prüfen und den Händler zu OpenStreetMap hinzufügen kann.
-      physical_store_notice_html: Verwenden Sie dieses Formular nur, wenn der Händler ein Ladengeschäft hat. Für Online-Shops füllen Sie bitte das %{link} aus.
-      directory_proposal_link: Verzeichnis-Vorschlagsformular
-      form:
-        general_info: Allgemeine Informationen
-        coins: Akzeptierte Coins
-        contact: Kontaktmöglichkeit
-        other_contact: Weitere Kontaktmöglichkeit
-        additional_info: Zusätzliche Informationen
 
     create:
       notice: Danke! Deine Anfrage wurde an das Kollektiv gesendet und wird so bald wie möglich bearbeitet.
@@ -492,18 +525,13 @@ de:
     new:
       title: Verzeichniseintrag vorschlagen
       introduction_html: Du kannst einen neuen Händler vorschlagen, indem du das folgende Formular ausfüllst. Ein Mitglied des Kollektivs wird die Anfrage prüfen. Dein Vorschlag bleibt unsichtbar, bis er vom Kollektiv bestätigt wurde.
-      online_shop_notice_html: Verwenden Sie dieses Formular nur, wenn der Händler einen Online-Shop hat. Für Ladengeschäfte füllen Sie bitte das %{link} aus.
-      merchant_proposal_link: Händler-Vorschlagsformular
 
     form:
-      new_coin_wallet: Neue Wallet-Adresse
       new_delivery_zone: Neues Liefer- oder Einsatzgebiet
-      new_contact_way: Neuer Kontaktweg
       new_weblink: Neue Quelle
 
       coin_wallet_description: Gib die akzeptierten Kryptowährungen und ggf. die zugehörige öffentliche Empfangsadresse an (optional)
       delivery_zone_description: Gib das/die Liefer- oder Einsatzgebiet(e) dieses Händlers an (optional)
-      contact_way_description: Gib den/die Kontaktweg(e) des Händlers an (optional)
       weblink_description: Gib die zugehörige(n) Quelle(n) zum Händler an (optional)
 
     create:

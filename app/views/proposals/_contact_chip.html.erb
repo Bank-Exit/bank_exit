@@ -1,0 +1,15 @@
+<%# locals: (role:, data:, selected_roles: nil) %>
+
+<%= button_tag type: "button",
+               value: role,
+               name: nil,
+               class: "
+                 btn btn-sm aria-pressed:btn-primary
+                 not-aria-pressed:border-base-content/20
+                 not-aria-pressed:bg-base-100
+               ",
+               "aria-pressed": selected_roles&.include?(role),
+               data: data do %>
+  <span class="flex" aria-hidden="true"><%= social_contact_icon(role) %></span>
+  <%= ContactWay.human_enum_name(:roles, role) %>
+<% end %>
