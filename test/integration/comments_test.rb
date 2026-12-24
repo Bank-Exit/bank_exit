@@ -99,6 +99,18 @@ class CommentsTest < ActionDispatch::IntegrationTest
     assert_equal 0, other_merchant.comments.count
   end
 
+  test 'should neither list nor add the comments of a disabled directory' do
+    path = "/en/directory/#{FactoryBot.create(:directory, enabled: false).id}/comments"
+
+    get path
+
+    assert_response :not_found
+
+    assert_no_difference(-> { Comment.count }) { post_comment(path, VALID_COMMENT) }
+
+    assert_response :not_found
+  end
+
   test 'should not comment an unknown merchant' do
     post_comment('/en/merchants/unknown-merchant/comments', VALID_COMMENT)
 

@@ -51,7 +51,7 @@ module API
       end
 
       def set_directory
-        @directory = Directory.find(params.expect(:id))
+        @directory = Directory.enabled.find(params.expect(:id))
       end
 
       def per

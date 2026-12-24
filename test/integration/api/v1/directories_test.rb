@@ -84,6 +84,14 @@ module API
         assert_equal 1, json.dig('data', 'attributes', 'comments').size
       end
 
+      test 'show should not return a disabled directory' do
+        @directory.update!(enabled: false)
+
+        api_get @show_path
+
+        assert_api_conform status: 404
+      end
+
       test 'show should return an error when the directory does not exist' do
         api_get "#{INDEX_PATH}/nonexistent-id"
 

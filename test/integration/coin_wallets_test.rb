@@ -15,6 +15,14 @@ class CoinWalletsTest < ActionDispatch::IntegrationTest
     assert_response :not_found
   end
 
+  test 'should not display the wallet of a disabled directory' do
+    coin_wallet = FactoryBot.create(:coin_wallet, walletable: FactoryBot.create(:directory, enabled: false))
+
+    get "/en/coin_wallets/#{coin_wallet.id}", as: :turbo_stream
+
+    assert_response :not_found
+  end
+
   test 'should redirect the HTML wallet to its directory' do
     coin_wallet = FactoryBot.create(:coin_wallet)
 

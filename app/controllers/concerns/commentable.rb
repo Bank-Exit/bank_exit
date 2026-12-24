@@ -18,7 +18,7 @@ module Commentable
     if params.key?(:merchant_id)
       Merchant.find_by_param!(params.expect(:merchant_id))
     else
-      Directory.find(params.expect(:directory_id))
+      Directory.enabled.find(params.expect(:directory_id))
     end
   end
 end

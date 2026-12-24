@@ -13,6 +13,6 @@ class CoinWalletsController < PublicController
   private
 
   def set_coin_wallet
-    @coin_wallet = CoinWallet.enabled.find(params.expect(:id))
+    @coin_wallet = CoinWallet.enabled.where(walletable: Directory.enabled).find(params.expect(:id))
   end
 end
