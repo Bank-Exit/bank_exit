@@ -1,0 +1,9 @@
+<%# locals: (name:, text:) %>
+
+<label class="flex h-8 cursor-pointer items-center gap-2 text-sm">
+  <%= check_box_tag name,
+                    "1",
+                    params[name] == "1",
+                    class: "toggle toggle-primary toggle-sm" %>
+  <%= text %>
+</label>

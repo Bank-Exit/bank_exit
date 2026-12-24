@@ -133,6 +133,8 @@ en:
       index:
         title: Merchants
         title_for_disabled: Disabled merchants
+        enabled_tab: Enabled
+        disabled_tab: Disabled
         history: History
 
       edit:
@@ -171,8 +173,8 @@ en:
       actions:
         merchant_admin_page: Admin profile
         merchant_public_page: Public profile
-        merchant_on_osm: Merchant on OpenStreetMap
-        convert_to_directory: Convert to directory entry
+        merchant_on_osm: View on OpenStreetMap
+        convert_to_directory: Copy to the directory
         convert_to_directory_confirm_html: Do you want to convert this merchant and add it to the directory?<br />(the merchant on the map will not be modified)
         reactivate_confirm: Do you want to reactivate this merchant to reference them again on the map?
         destroy_confirm_html: Do you want to delete this merchant?<br /> ⚠️ They will no longer be listed on the map.
@@ -281,6 +283,9 @@ en:
         edit_my_profile: Edit my profile
         notifications: Notifications
         open_menu: Open the menu
+      filters:
+        submit: Filter
+        reset: Reset
       form_footer:
         submit: Save
       form_sections:

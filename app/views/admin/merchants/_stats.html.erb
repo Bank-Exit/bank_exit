@@ -4,75 +4,65 @@
 dated_i18n = t('statistics.statistics_numbers.dated', date: today_i18n)
 merchant_deleted_count = Merchant.deleted.count %>
 
-<div class="mb-6" id="merchant_stats">
-  <div class="stats shadow bg-base-200 w-full mb-2 overflow-y-auto">
-    <div class="stat">
-      <div class="stat-figure">
-        <%= lucide_icon 'store', class: 'size-12' %>
+<%# Out of the block of the figure, where `t` has the scope of its partial. %>
+<% if merchant_deleted_count > 0 %>
+  <%= render_modal id: :merchants_deleted_help,
+                   modal_title: t('.merchants_disabled'),
+                   modal_icon: 'info' do %>
+    <%= simple_format t('admin.merchants.stats.merchant_disabled_body_html') %>
+  <% end %>
+<% end %>
+
+<div
+  id="merchant_stats"
+  class="admin-stats"
+>
+  <%= render 'admin/shared/stat',
+             title: t('.merchants_visibles'),
+             value: number_with_delimiter(Merchant.available.count),
+             icon: 'store',
+             icon_class: 'text-success-strong',
+             desc: dated_i18n %>
+
+  <%= render 'admin/shared/stat',
+             title: t('.merchants_disabled'),
+             value: number_with_delimiter(merchant_deleted_count),
+             icon: 'store',
+             icon_class: 'text-error-strong' do %>
+    <% if merchant_deleted_count > 0 %>
+      <div class="stat-actions mt-1 flex items-center gap-1">
+        <% req_params = request.query_parameters.compact_blank %>
+
+        <%= link_to t('display'),
+                    admin_merchants_path(params: req_params.merge(show_deleted: true)),
+                    class: 'link text-sm text-error-strong' %>
+
+        <button
+          class="btn btn-circle btn-ghost btn-xs"
+          commandfor="merchants_deleted_help"
+          command="show-modal"
+          aria-label="<%= t('details') %>"
+        >
+          <%= lucide_icon 'circle-question-mark', class: 'size-4' %>
+        </button>
       </div>
+    <% end %>
+  <% end %>
 
-      <div class="stat-title">
-        <span class="status status-success status-lg"></span>
-        <%= t('.merchants_visibles') %>
-      </div>
+  <%= render 'admin/merchants/merchant_sync_stat',
+             merchant_sync: merchant_sync %>
 
-      <div class="stat-value">
-        <%= number_with_delimiter(Merchant.available.count) %>
-      </div>
+  <%= render 'admin/merchants/next_recurring_run',
+             title: t('.next_recurring_sync_at'),
+             icon: 'clock-arrow-down',
+             next_run: dashboard_presenter.next_recurring_run_at(
+               'periodic_fetch_merchants'
+             ) %>
 
-      <div class="stat-desc"><%= dated_i18n %></div>
-    </div>
-
-    <div class="stat">
-      <div class="stat-figure">
-        <%= lucide_icon 'store', class: 'size-12' %>
-      </div>
-
-      <div class="stat-title">
-        <span class="status status-error status-lg"></span>
-        <%= t('.merchants_disabled') %>
-      </div>
-
-      <div class="stat-value">
-        <%= number_with_delimiter(merchant_deleted_count) %>
-      </div>
-
-      <% if merchant_deleted_count > 0 %>
-        <div class="stat-actions mt-1">
-          <% req_params = request.query_parameters.compact_blank %>
-
-          <%= link_to t('display'), admin_merchants_path(params: req_params.merge(show_deleted: true)), class: 'btn btn-error btn-xs' %>
-
-          <button
-            class="btn btn-square btn-ghost btn-xs ml-1"
-            commandfor="merchants_deleted_help"
-            command="show-modal"
-          >
-            <%= lucide_icon 'circle-question-mark', class: 'w-4' %>
-          </button>
-        </div>
-        <%= render_modal id: :merchants_deleted_help,
-                         modal_title: t('.merchants_disabled') do %>
-          <%= simple_format t('.merchant_disabled_body_html') %>
-        <% end %>
-      <% end %>
-    </div>
-
-    <%= render 'admin/merchants/merchant_sync_stat',
-               merchant_sync: merchant_sync %>
-
-    <%= render 'admin/merchants/next_recurring_run',
-               icon: 'clock-arrow-down',
-               title: t('.next_recurring_sync_at'),
-               next_run: dashboard_presenter.next_recurring_run_at(
-                 'periodic_fetch_merchants'
-               ) %>
-
-    <%= render 'admin/merchants/next_recurring_run',
-               icon: 'calendar-clock',
-               title: t('.next_recurring_clean_at'),
-               next_run: dashboard_presenter.next_recurring_run_at(
-                 'periodic_clear_merchants'
-               ) %>
-  </div>
+  <%= render 'admin/merchants/next_recurring_run',
+             title: t('.next_recurring_clean_at'),
+             icon: 'calendar-clock',
+             next_run: dashboard_presenter.next_recurring_run_at(
+               'periodic_clear_merchants'
+             ) %>
 </div>

@@ -133,6 +133,8 @@ de:
       index:
         title: Händler
         title_for_disabled: Deaktivierte Händler
+        enabled_tab: Aktiviert
+        disabled_tab: Deaktiviert
         history: Verlauf
 
       edit:
@@ -171,8 +173,8 @@ de:
       actions:
         merchant_admin_page: Admin-Profil
         merchant_public_page: Öffentliches Profil
-        merchant_on_osm: Händler auf OpenStreetMap
-        convert_to_directory: In Verzeichniseintrag umwandeln
+        merchant_on_osm: Auf OpenStreetMap ansehen
+        convert_to_directory: Ins Verzeichnis kopieren
         convert_to_directory_confirm_html: Möchten Sie diesen Händler umwandeln und zum Verzeichnis hinzufügen?<br />(Der Händler auf der Karte wird nicht geändert)
         reactivate_confirm: Möchten Sie diesen Händler reaktivieren, um ihn wieder auf der Karte zu referenzieren?
         destroy_confirm_html: Möchten Sie diesen Händler löschen?<br /> ⚠️ Er wird nicht mehr auf der Karte aufgeführt.
@@ -281,6 +283,9 @@ de:
         edit_my_profile: Mein Profil bearbeiten
         notifications: Benachrichtigungen
         open_menu: Menü öffnen
+      filters:
+        submit: Filtern
+        reset: Zurücksetzen
       form_footer:
         submit: Speichern
       form_sections:

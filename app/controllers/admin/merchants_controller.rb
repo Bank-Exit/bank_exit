@@ -4,6 +4,8 @@ module Admin
       show edit update destroy
     ]
 
+    helper_method :merchants_list_url, :show_deleted?, :filters_in_use
+
     add_breadcrumb :i18n_resource_name, :admin_merchants_path
 
     # @route GET /fr/admin/merchants {locale: "fr"} (admin_merchants_fr)
@@ -15,7 +17,7 @@ module Admin
     def index
       authorize!
 
-      session[:admin_merchant_referer_url] = request.url
+      remember_url(:admin_merchant_referer_url, request.url)
 
       @dashboard_presenter = Admin::DashboardPresenter.new
 
@@ -29,6 +31,11 @@ module Admin
       )
       # Rely on the counter cache to avoid a `JOIN` (and its `DISTINCT`).
       merchants = merchants.where(comments_count: 1..) if with_comments?
+
+      @tab_counts = {
+        enabled: merchants.available.count(:all),
+        disabled: merchants.deleted.count(:all)
+      }
 
       merchants = if show_deleted?
                     merchants.deleted.reorder(deleted_at: :desc)
@@ -89,7 +96,7 @@ module Admin
       if @merchant.update(merchant_update_params)
         flash[:notice] = t('.notice')
 
-        redirect_to admin_merchants_path
+        redirect_to merchants_list_url
       else
         render :edit, status: :unprocessable_content
       end
@@ -112,6 +119,11 @@ module Admin
     end
 
     private
+
+    # The list as it was left, with its filters and its page.
+    def merchants_list_url
+      session[:admin_merchant_referer_url].presence || admin_merchants_path
+    end
 
     def merchant_params
       @merchant_params ||= params.permit(
@@ -154,6 +166,11 @@ module Admin
 
     def show_deleted?
       merchant_params[:show_deleted] == 'true'
+    end
+
+    # Kept from a tab to the other.
+    def filters_in_use
+      merchant_params.except(:show_deleted).compact_blank
     end
   end
 end

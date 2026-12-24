@@ -1,0 +1,21 @@
+<%# locals: (counts:) %>
+
+<%# Every tab keeps the search and the filters. %>
+<%= render 'admin/shared/tabs',
+           id: 'merchants_tabs',
+           tabs: [
+             {
+               text: t('admin.merchants.index.enabled_tab'),
+               url: admin_merchants_path(params: filters_in_use),
+               count: counts[:enabled],
+               current: !show_deleted?
+             },
+             {
+               text: t('admin.merchants.index.disabled_tab'),
+               url: admin_merchants_path(
+                 params: filters_in_use.merge(show_deleted: true)
+               ),
+               count: counts[:disabled],
+               current: show_deleted?
+             }
+           ] %>

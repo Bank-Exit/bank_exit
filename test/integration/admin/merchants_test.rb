@@ -49,6 +49,18 @@ module Admin
       end
     end
 
+    test 'should search the merchants in both tabs' do
+      FactoryBot.create(:merchant, name: 'Searched shop')
+      FactoryBot.create_list(:merchant, 2, :deleted, name: 'Searched shop')
+      sign_in_with_role(:admin)
+
+      get '/en/admin/merchants', params: { query: 'Searched' }
+
+      assert_select 'tbody tr', count: 1
+      assert_select '.tab', text: /Enabled\s+1/
+      assert_select '.tab[href="/en/admin/merchants?query=Searched&show_deleted=true"]', text: /Disabled\s+2/
+    end
+
     test 'should display the banner and the comments of a merchant' do
       merchant = FactoryBot.create(:merchant, :with_banner)
       FactoryBot.create_list(:comment, 2, commentable: merchant)
@@ -114,6 +126,15 @@ module Admin
       assert_equal 'Europe/Madrid', merchant.reload.time_zone
     end
 
+    test 'should go back to the filtered merchants after an update' do
+      sign_in_with_role(:admin)
+      get '/en/admin/merchants', params: { country: 'FR' }
+
+      patch "/en/admin/merchants/#{@merchant.to_param}", params: { merchant: { remove_logo: '1' } }
+
+      assert_redirected_to '/en/admin/merchants?country=FR'
+    end
+
     test 'should detect again the time zone of a merchant left blank' do
       merchant = FactoryBot.create(:merchant, country: 'ES', latitude: 28.12, longitude: -15.43,
                                               time_zone: 'Europe/Madrid')
@@ -172,6 +193,7 @@ module Admin
 
         assert_includes response.body, listed_name
         assert_not_includes response.body, hidden_name
+        assert_select '.tab[aria-current="page"]', count: 1
       end
     end
 

@@ -1,9 +1,17 @@
 <%= render_turbo_stream_flash_messages %>
 
+<%= turbo_stream.update :page_title do %>
+  <%= show_deleted? ? t('.title_for_disabled') : t('.title') %>
+<% end %>
+
 <%= turbo_stream.update :merchants do %>
   <%= render 'admin/merchants/merchants', merchants: @merchants, pagy: @pagy %>
 <% end %>
 
 <%= turbo_stream.update :merchants_count do %>
   <%= I18n.t('x_results', count: @pagy.count, formatted_count: number_with_delimiter(@pagy.count)) %>
+<% end %>
+
+<%= turbo_stream.replace :merchants_tabs do %>
+  <%= render 'admin/merchants/tabs', counts: @tab_counts %>
 <% end %>

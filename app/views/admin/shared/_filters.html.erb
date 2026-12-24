@@ -1,0 +1,59 @@
+<%# locals: (url:, tabs:, count_id:, count:, search: true, placeholder: nil, tab: {}) %>
+
+<%#
+  Search and filters of a list, applied as they change, above its `tabs`: they
+  apply to each of them. The block receives the form builder and adds the fields
+  following the search one, if any. `tab` holds the params of the current tab.
+%>
+<%= simple_form_for "",
+                    url: url,
+                    method: :get,
+                    html: {
+                      class: "admin-filters",
+                      role: "search",
+                      data: {
+                        controller: "admin--search",
+                        turbo_stream: true,
+                        action: "input->admin--search#submit"
+                      }
+                    } do |f| %>
+  <% tab.each do |name, value| %>
+    <%= hidden_field_tag name, value, id: nil %>
+  <% end %>
+
+  <% if search %>
+    <label class="input w-full @lg:w-80">
+      <%= lucide_icon "search", class: "size-4 opacity-60", "aria-hidden": true %>
+      <%= search_field_tag :query,
+                           params[:query],
+                           placeholder: placeholder || t("simple_form.placeholders.defaults.query"),
+                           aria: { label: t("simple_form.labels.defaults.query") } %>
+    </label>
+  <% end %>
+
+  <%= yield f %>
+
+  <%= link_to [url, tab.to_query.presence].compact.join("?"),
+              class: "admin-filters-reset btn btn-soft btn-primary btn-sm" do %>
+    <%= lucide_icon "x", class: "size-4", "aria-hidden": true %>
+    <%= t(".reset") %>
+  <% end %>
+
+  <noscript>
+    <%= button_tag t(".submit"), name: nil, class: "btn btn-sm" %>
+  </noscript>
+<% end %>
+
+<div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+  <%= tabs %>
+
+  <p
+    id="<%= count_id %>"
+    class="text-lg font-semibold whitespace-nowrap tabular-nums"
+    aria-live="polite"
+  >
+    <%= t("x_results",
+          count: count,
+          formatted_count: number_with_delimiter(count)) %>
+  </p>
+</div>

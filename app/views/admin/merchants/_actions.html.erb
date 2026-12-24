@@ -2,54 +2,76 @@
 
 <% content_for :dropdown_menu, flush: true do %>
   <li>
-    <%= link_to admin_merchant_path(merchant) do %>
-      <%= t('.merchant_admin_page') %>
-    <% end %>
+    <%= row_action_link admin_merchant_path(merchant),
+                        t('.merchant_admin_page'),
+                        icon: 'store' %>
   </li>
 
   <li>
-    <%= link_to merchant_path(merchant, debug: merchant.deleted? ? 'true' : nil),
-                target: :_blank do %>
-      <%= t('.merchant_public_page') %>
-    <% end %>
+    <%= row_action_link merchant_path(
+                          merchant,
+                          debug: merchant.deleted? ? 'true' : nil
+                        ),
+                        t('.merchant_public_page'),
+                        icon: 'eye',
+                        target: :_blank %>
   </li>
 
   <li>
-    <%= link_to merchant.osm_link, target: :_blank do %>
-      <%= t('.merchant_on_osm') %>
-    <% end %>
+    <%= row_action_link merchant.osm_link,
+                        t('.merchant_on_osm'),
+                        icon: 'map',
+                        target: :_blank %>
   </li>
 
   <% if allowed_to?(:update?, merchant) %>
     <li>
-      <%= edit_link_to edit_admin_merchant_path(merchant) %>
+      <%= row_action_link edit_admin_merchant_path(merchant),
+                          t('edit'),
+                          icon: 'pencil' %>
     </li>
   <% end %>
 
   <% if allowed_to?(:create?, merchant, with: Admin::Merchants::DirectoryConverterPolicy) %>
     <li>
-      <%= create_link_to admin_directory_converters_path(merchant),
-                         turbo_confirm: t('.convert_to_directory_confirm_html') do %>
-        <%= t('.convert_to_directory') %>
-      <% end %>
+      <%= row_action_link admin_directory_converters_path(merchant),
+                          t('.convert_to_directory'),
+                          icon: 'notebook',
+                          level: :sensitive,
+                          data: {
+                            turbo_method: :post,
+                            turbo_confirm: t('.convert_to_directory_confirm_html')
+                          } %>
     </li>
   <% end %>
 
   <% if allowed_to?(:reactivate?, merchant) %>
     <li>
-      <%= create_link_to admin_merchant_reactivate_path(merchant),
-                         turbo_confirm: t('.reactivate_confirm') do %>
-        <%= t('reactivate') %>
-      <% end %>
+      <%= row_action_link admin_merchant_reactivate_path(merchant),
+                          t('reactivate'),
+                          icon: 'rotate-ccw',
+                          level: :sensitive,
+                          data: {
+                            turbo_method: :post,
+                            turbo_confirm: t('.reactivate_confirm')
+                          } %>
     </li>
   <% end %>
 
   <% if allowed_to?(:destroy?, merchant) %>
+    <li></li>
+
     <li>
-      <%= destroy_link_to admin_merchant_path(merchant),
-                          turbo_confirm: t('.destroy_confirm_html') %>
+      <%= row_action_link admin_merchant_path(merchant),
+                          t('destroy'),
+                          icon: 'trash',
+                          level: :destructive,
+                          data: {
+                            turbo_method: :delete,
+                            turbo_confirm: t('.destroy_confirm_html')
+                          } %>
     </li>
   <% end %>
 <% end %>
 
-<%= render 'application/dropdown_actions', item: merchant %>
+<%= render 'admin/shared/row_actions', item: merchant %>

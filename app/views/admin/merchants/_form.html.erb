@@ -1,69 +1,51 @@
 <%# locals: (merchant:) %>
 
 <%= simple_form_for [:admin, merchant],
-                    html: {
-                      class: 'space-y-8'
-                    } do |f| %>
-  <%= render 'application/form_errors', record: merchant %>
+                    html: { class: 'admin-form' } do |f| %>
+  <%= render 'application/form_errors', record: merchant, html_class: 'mb-8' %>
 
-  <div class="flex flex-col lg:flex-row gap-3">
-    <%= f.input :identifier, disabled: true %>
-    <%= f.input :name, disabled: true %>
-  </div>
+  <section class="admin-section">
+    <%= render 'admin/shared/section_header',
+               title: t('admin.shared.form_sections.information') %>
 
-  <%# The daisyUI `label` of the hint does not wrap its text. %>
-  <% time_zone_hint_html = tag.span(
-       class: "flex items-start gap-1.5 whitespace-normal text-base-content/70"
-     ) do %>
-    <%= lucide_icon "info",
-                    class: "size-4 shrink-0 text-info",
-                    "aria-hidden": true %>
-    <%= t(".time_zone_hint") %>
-  <% end %>
+    <div class="space-y-5">
+      <div class="grid gap-5 sm:grid-cols-2">
+        <%= f.input :identifier, disabled: true %>
+        <%= f.input :name, disabled: true %>
+      </div>
 
-  <%# `grouped_select` has no daisyUI wrapper by default. %>
-  <%= f.input :time_zone,
-              as: :grouped_select,
-              wrapper: :daisy_select,
-              collection: merchant_time_zone_groups(merchant),
-              group_method: :last,
-              include_blank: t(".automatic_time_zone"),
-              label: t(".time_zone"),
-              hint: time_zone_hint_html %>
-
-  <div class="flex flex-col lg:flex-row gap-3">
-    <div class="space-y-2 lg:w-1/2">
-      <%= f.input :logo,
-                  as: :file,
-                  input_html: {
-                    accept: Merchant::ACCEPTED_CONTENT_TYPES.join(',')
-                  } %>
-
-      <% if f.object.logo.persisted? && f.object.logo.attached? %>
-        <%= f.input :remove_logo, as: :boolean %>
-        <div class="avatar">
-          <div class="w-40 rounded-full">
-            <%= image_tag url_for(f.object.logo), alt: 'Logo' %>
-          </div>
-        </div>
-      <% end %>
+      <%# `grouped_select` has no daisyUI wrapper by default. %>
+      <%= f.input :time_zone,
+                  as: :grouped_select,
+                  wrapper: :daisy_select,
+                  collection: merchant_time_zone_groups(merchant),
+                  group_method: :last,
+                  include_blank: t('.automatic_time_zone'),
+                  label: t('.time_zone'),
+                  hint: t('.time_zone_hint') %>
     </div>
+  </section>
 
-    <div class="space-y-2 lg:w-1/2">
-      <%= f.input :banner,
-                  as: :file,
-                  input_html: {
-                    accept: Merchant::ACCEPTED_CONTENT_TYPES.join(',')
-                  } %>
+  <section class="admin-section">
+    <%= render 'admin/shared/section_header',
+               title: t('admin.shared.form_sections.pictures'),
+               hint: t('admin.shared.form_sections.pictures_hint') %>
 
-      <% if f.object.banner.persisted? && f.object.banner.attached? %>
-        <%= f.input :remove_banner, as: :boolean %>
-        <p>
-          <%= image_tag url_for(f.object.banner), alt: 'Banner' %>
-        </p>
-      <% end %>
+    <div class="grid gap-5 sm:grid-cols-2">
+      <%= render 'admin/shared/form_picture',
+                 f: f,
+                 attribute: :logo,
+                 accept: Merchant::ACCEPTED_CONTENT_TYPES.join(','),
+                 image_class: 'aspect-square rounded-full' %>
+
+      <%= render 'admin/shared/form_picture',
+                 f: f,
+                 attribute: :banner,
+                 accept: Merchant::ACCEPTED_CONTENT_TYPES.join(',') %>
     </div>
-  </div>
+  </section>
 
-  <%= f.button :submit %>
+  <%= render 'admin/shared/form_footer',
+             f: f,
+             cancel_url: admin_merchant_path(merchant) %>
 <% end %>

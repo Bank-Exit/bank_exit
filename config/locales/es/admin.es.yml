@@ -133,6 +133,8 @@ es:
       index:
         title: Los comerciantes
         title_for_disabled: Comerciantes deshabilitados
+        enabled_tab: Activados
+        disabled_tab: Desactivados
         history: Historial
 
       edit:
@@ -171,8 +173,8 @@ es:
       actions:
         merchant_admin_page: Ficha admin
         merchant_public_page: Ficha pública
-        merchant_on_osm: Comerciante en OSM
-        convert_to_directory: Convertir en entrada del directorio
+        merchant_on_osm: Ver en OpenStreetMap
+        convert_to_directory: Copiar en el directorio
         convert_to_directory_confirm_html: ¿Desea convertir este comerciante e integrarlo en el directorio?<br />(el comerciante del mapa no será modificado)
         reactivate_confirm: ¿Desea reactivar este comerciante para volver a referenciarlo en el mapa?
         destroy_confirm_html: ¿Desea eliminar este comerciante?<br /> ⚠️ Ya no aparecerá en el mapa.
@@ -281,6 +283,9 @@ es:
         edit_my_profile: Editar mi perfil
         notifications: Notificaciones
         open_menu: Abrir el menú
+      filters:
+        submit: Filtrar
+        reset: Restablecer
       form_footer:
         submit: Guardar
       form_sections:

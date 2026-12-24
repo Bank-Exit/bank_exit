@@ -133,6 +133,8 @@ fr:
       index:
         title: Les commerçants
         title_for_disabled: Les commerçants désactivés
+        enabled_tab: Activés
+        disabled_tab: Désactivés
         history: Historique
 
       edit:
@@ -171,8 +173,8 @@ fr:
       actions:
         merchant_admin_page: Fiche admin
         merchant_public_page: Fiche publique
-        merchant_on_osm: Commerçant sur OpenStreetMap
-        convert_to_directory: Convertir en entrée d'annuaire
+        merchant_on_osm: Voir sur OpenStreetMap
+        convert_to_directory: Copier dans l'annuaire
         convert_to_directory_confirm_html: Voulez-vous convertir ce commerçant et l'intégrer dans l'annuaire ?<br />(le commerçant de la carte ne sera pas modifié)
         reactivate_confirm: Voulez-vous réactiver ce commerçant pour le référencer à nouveau sur la carte ?
         destroy_confirm_html: Voulez-vous supprimer ce commerçant ? <br /> ⚠️ Il ne sera plus référencé sur la carte.
@@ -281,6 +283,9 @@ fr:
         edit_my_profile: Modifier mon profil
         notifications: Notifications
         open_menu: Ouvrir le menu
+      filters:
+        submit: Filtrer
+        reset: Réinitialiser
       form_footer:
         submit: Enregistrer
       form_sections:

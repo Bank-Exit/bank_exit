@@ -8,7 +8,7 @@
   <% end %>
 
   <div class="table-wrapper">
-    <table class="table table-zebra">
+    <table class="table admin-table">
       <thead>
         <tr>
           <% if can_batch_merchants %>
@@ -16,7 +16,7 @@
               <%= check_box_tag nil,
                                 nil,
                                 false,
-                                class: 'checkbox bg-white/5 checked:border-primary checked:bg-primary checked:text-primary-content',
+                                class: 'checkbox checkbox-sm checkbox-primary',
                                 data: {
                                   action: 'input->admin--table#toggleAll'
                                 } %>
@@ -61,11 +61,7 @@
         <%= render merchants %>
 
         <% if merchants.blank? %>
-          <tr>
-            <td class="text-center italic" colspan="100%">
-              <%= t('.empty_results') %>
-            </td>
-          </tr>
+          <%= render 'admin/shared/empty_row', text: t('.empty_results') %>
         <% end %>
       </tbody>
     </table>

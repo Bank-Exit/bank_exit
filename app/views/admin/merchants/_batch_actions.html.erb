@@ -1,4 +1,4 @@
-<div class="flex items-center gap-2">
+<div class="flex flex-wrap items-center gap-2 not-has-enabled:hidden">
   <% if allowed_to?(:update?, with: Admin::Merchants::BatchActionPolicy) %>
     <%= simple_form_for :batch_actions,
                         url: admin_merchants_batch_actions_path,
@@ -18,13 +18,13 @@
                     }
                   } %>
 
-      <%= button_tag class: 'btn btn-success btn-square',
-                     title: t('.reactivate_title'),
+      <%= button_tag class: 'btn btn-success btn-sm disabled:hidden',
                      data: {
                        admin__table_target: 'batchEnableSubmit'
                      },
                      disabled: true do %>
-        <%= lucide_icon('check-check') %>
+        <%= lucide_icon 'check-check', class: 'size-4' %>
+        <%= t('.reactivate_title') %>
       <% end %>
     <% end %>
   <% end %>
@@ -48,13 +48,13 @@
                     }
                   } %>
 
-      <%= button_tag class: 'btn btn-error btn-square',
-                     title: t('.destroy_title'),
+      <%= button_tag class: 'btn btn-error btn-sm disabled:hidden',
                      data: {
                        admin__table_target: 'batchDestroySubmit'
                      },
                      disabled: true do %>
-        <%= lucide_icon('trash-2') %>
+        <%= lucide_icon 'trash-2', class: 'size-4' %>
+        <%= t('.destroy_title') %>
       <% end %>
     <% end %>
   <% end %>

@@ -1,0 +1,20 @@
+<%# locals: () %>
+
+<div
+  class="-ml-1.5 flex items-center gap-1"
+  role="group"
+  aria-label="<%= Merchant.human_attribute_name(:coins) %>"
+>
+  <% %w[monero bitcoin june].each do |coin| %>
+    <label class="admin-filter-coin" title="<%= coin.capitalize %>">
+      <%= check_box_tag "coins[]",
+                        coin,
+                        Array(params[:coins]).include?(coin),
+                        id: "#{coin}-option",
+                        class: "sr-only",
+                        aria: { label: coin.capitalize } %>
+      <%= lightning_logo(size: "w-5") if coin == "bitcoin" %>
+      <%= image_tag "coins/logo-#{coin}.svg", class: "w-5", alt: "" %>
+    </label>
+  <% end %>
+</div>

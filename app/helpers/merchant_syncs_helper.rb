@@ -8,6 +8,16 @@ module MerchantSyncsHelper
     count <= MAX_DISPLAYED_MERCHANTS || params[:debug] == 'true'
   end
 
+  # @return [String] daisyUI `status-*` class
+  def merchant_sync_status_class(merchant_sync)
+    {
+      pending: 'status-primary motion-safe:animate-pulse',
+      success: 'status-success',
+      error: 'status-error',
+      success_with_error: 'status-warning'
+    }.fetch(merchant_sync.status.to_sym)
+  end
+
   # Links the URLs of a colorized payload, then highlights the searched
   # query: highlighted first, a URL would be cut by the `<mark>` tags.
   #
