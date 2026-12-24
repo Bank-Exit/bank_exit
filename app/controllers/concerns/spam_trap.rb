@@ -4,12 +4,19 @@
 module SpamTrap
   extend ActiveSupport::Concern
 
+  RATE_LIMIT = 10
+  SUBMISSIONS_PERIOD = 3.minutes
+
   class_methods do
     # Limits the submissions of a public form by IP, since each one sends
     # emails or opens a Github issue. Bots ignoring the honeypot field are
     # answered with a `429 Too Many Requests`.
+    #
+    # Without its own name, the limit shares the counter of the global one, so
+    # the pages viewed are counted as submissions.
     def rate_limit_submissions
-      rate_limit to: 5, within: 10.minutes, only: :create, by: -> { hashed_ip }
+      rate_limit to: RATE_LIMIT, within: SUBMISSIONS_PERIOD, only: :create,
+                 name: 'submissions', by: -> { hashed_ip }
     end
   end
 
