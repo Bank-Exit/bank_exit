@@ -1,0 +1,16 @@
+<%# locals: (url:, icon:, text:, controller: nil, hotkey: nil, target: nil) %>
+
+<%# `controller` is the one of the pages for which the link is the current one. %>
+<% current = controller.present? && controller_path == controller %>
+
+<li>
+  <%= raw_link_to url,
+                  class: "admin-nav-link",
+                  title: text,
+                  target: target,
+                  hotkey: hotkey,
+                  aria: { current: ("page" if current) } do %>
+    <%= lucide_icon icon %>
+    <span class="admin-sidebar-label truncate"><%= text %></span>
+  <% end %>
+</li>

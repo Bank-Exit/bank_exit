@@ -268,6 +268,7 @@ it:
       sidebar:
         title: Bank-Exit
         subtitle: Admin
+        toggle: Espandi o riduci il menu
 
         general: Generale
         api: API
@@ -278,6 +279,8 @@ it:
         back_to_map: Torna alla mappa
       navbar:
         edit_my_profile: Modifica il mio profilo
+        notifications: Notifiche
+        open_menu: Apri il menu
       form_footer:
         submit: Salva
       form_sections:
@@ -290,16 +293,18 @@ it:
         activation: Attivazione
         activation_hint: Autorizza o blocca l'utilizzo.
         information: Informazioni
+      notifications:
+        disabled_monero_merchants: Commercianti Monero disabilitati
+        disabled_directories: Voci della directory disabilitate
+        empty: Niente da esaminare per ora
 
     pretender_message:
       logged_in_as_html: Sei attualmente connesso come <strong>%{email}</strong> (%{role})
-      back_to_dashboard: "Per tornare alla tua dashboard, clicca sul seguente link:"
       back_to_true_account: Torna al mio vero account
 
     sidebar:
       monero_ecosystem: Ecosistema Monero
 
-      merchants_disabled: Commercianti disabilitati
       comments_disabled: Commenti disabilitati
 
     nostr_events:

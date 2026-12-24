@@ -1,7 +1,7 @@
 <div
   class="
-    alert alert-warning alert-vertical place-items-center justify-center
-    text-center
+    alert alert-warning alert-soft flex flex-wrap justify-center gap-x-4 gap-y-1
+    rounded-none py-2 text-center
   "
 >
   <p>
@@ -12,9 +12,9 @@
     ) %>
   </p>
 
-  <p><%= t(".back_to_dashboard") %></p>
-
-  <%= button_to t(".back_to_true_account"),
-                stop_impersonating_admin_users_path,
-                class: "underline cursor-pointer" %>
+  <%= button_to stop_impersonating_admin_users_path,
+                class: "link flex items-center gap-2 font-semibold" do %>
+    <%= lucide_icon "undo-2", class: "size-4", "aria-hidden": true %>
+    <%= t(".back_to_true_account") %>
+  <% end %>
 </div>

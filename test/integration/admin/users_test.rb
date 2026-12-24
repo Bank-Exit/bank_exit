@@ -148,6 +148,7 @@ module Admin
       get '/en/admin/dashboard'
 
       assert_includes response.body, "logged in as <strong>#{impersonated_user.email_address}</strong>"
+      assert_select '.drawer-content form[action$="/stop_impersonating"] button', count: 1
     end
 
     test 'should browse as the logged in user again when the impersonation stops' do

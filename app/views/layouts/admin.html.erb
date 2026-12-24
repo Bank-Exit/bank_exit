@@ -23,21 +23,44 @@
     <div class="drawer lg:drawer-open">
       <input id="admin-drawer" type="checkbox" class="drawer-toggle">
 
-      <div class="drawer-content flex flex-col">
-        <%= render "admin/shared/navbar", bell_counter: @bell_counter %>
+      <div class="drawer-content flex min-h-dvh min-w-0 flex-col">
+        <div class="sticky top-0 z-30 bg-base-100 print:hidden">
+          <% if true_user != current_user %>
+            <%= render 'admin/pretender_message' %>
+          <% end %>
 
-        <main class="@container flex-1 p-4 space-y-4">
-          <% if defined?(breadcrumbs) && breadcrumbs.count > 1 %>
-            <div class="flex justify-between gap-5">
-              <%= render 'application/breadcrumb' %>
+          <%= render "admin/shared/navbar", bell_counter: @bell_counter %>
+        </div>
+
+        <main
+          class="
+            @container mx-auto w-full max-w-screen-2xl flex-1 space-y-6 p-4
+            lg:p-8
+          "
+        >
+          <%# The dashboard has its title in the navbar. %>
+          <% if content_for?(:page_title) %>
+            <header class="flex flex-wrap items-center justify-between gap-4">
+              <div class="flex min-w-0 items-center gap-3">
+                <h1
+                  id="page_title"
+                  class="
+                    flex min-w-0 items-center gap-3 text-2xl font-bold
+                    tracking-tight
+                  "
+                >
+                  <%= yield :page_title %>
+                </h1>
+
+                <%= yield :page_title_extra %>
+              </div>
 
               <% if content_for?(:page_actions) %>
-                <%= content_for :dropdown_menu, flush: true do %>
+                <ul class="flex flex-wrap items-center gap-2 print:hidden">
                   <%= yield :page_actions %>
-                <% end %>
-                <%= render "application/dropdown_actions", item: "page_actions" %>
+                </ul>
               <% end %>
-            </div>
+            </header>
           <% end %>
 
           <%= yield %>

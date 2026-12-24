@@ -1,3 +1,5 @@
+<%# locals: (btn_style: '') %>
+
 <div class="js-only flex items-center gap-2">
   <div
     aria-label="<%= t('.title') %>"
@@ -7,7 +9,7 @@
   >
     <%# Light %>
     <label
-      class="join-item btn btn-square has-checked:btn-primary"
+      class="join-item btn btn-square <%= btn_style %> has-checked:btn-primary"
       title="<%= t('.switch_to_light') %>"
     >
       <input
@@ -25,7 +27,7 @@
 
     <%# Dark %>
     <label
-      class="join-item btn btn-square has-checked:btn-primary"
+      class="join-item btn btn-square <%= btn_style %> has-checked:btn-primary"
       title="<%= t('.switch_to_dark') %>"
     >
       <input
@@ -43,7 +45,7 @@
 
     <%# Auto %>
     <label
-      class="join-item btn btn-square has-checked:btn-primary"
+      class="join-item btn btn-square <%= btn_style %> has-checked:btn-primary"
       title="<%= t('.switch_to_auto') %>"
     >
       <input

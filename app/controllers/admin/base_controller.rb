@@ -11,16 +11,22 @@ module Admin
 
     private
 
+    # Counts of what is waiting for a decision, `nil` when there is nothing.
     def set_bell_counter
       @bell_counter = {}
 
       if allowed_to?(:index?, Merchant, with: Admin::MerchantPolicy)
-        @bell_counter[:deleted_merchants] = Merchant.deleted.any?
+        # Never removed by `Merchants::ClearOutdated`: to check manually.
+        @bell_counter[:deleted_monero_merchants] = Merchant.deleted.monero.count.nonzero?
+      end
+
+      if allowed_to?(:index?, Directory, with: Admin::DirectoryPolicy)
+        @bell_counter[:disabled_directories] = Directory.disabled.count.nonzero?
       end
 
       return unless allowed_to?(:index?, Comment, with: Admin::CommentPolicy)
 
-      @bell_counter[:flagged_comments] = Comment.flagged.any?
+      @bell_counter[:flagged_comments] = Comment.flagged.count.nonzero?
     end
 
     # Permitted Mobility attributes for every available locale.

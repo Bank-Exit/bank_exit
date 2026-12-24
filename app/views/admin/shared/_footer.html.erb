@@ -1,7 +1,16 @@
-<footer class="footer footer-center p-4 border-t border-base-300 bg-base-100">
-  <aside>
-    <p>
-      &copy; <%= Date.current.year %> — Administration
-    </p>
-  </aside>
+<footer class="px-4 lg:px-8 print:hidden">
+  <div
+    class="
+      flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t
+      border-base-content/10 py-3 text-xs text-base-content/70
+    "
+  >
+    <div class="flex items-center gap-2">
+      <%# At the bottom of the page, so the dropdown opens upwards. %>
+      <%= render 'application/language_switcher', open_upwards: true %>
+      <%= render 'application/theme_switcher', btn_style: 'btn-ghost' %>
+    </div>
+
+    <p>&copy; <%= Date.current.year %> — Administration</p>
+  </div>
 </footer>

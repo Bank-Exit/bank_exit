@@ -1,0 +1,38 @@
+<%# locals: (bell_counter:) %>
+
+<%# Items of a `menu`: what is waiting for a decision of the team. %>
+<% if bell_counter[:deleted_monero_merchants] %>
+  <li>
+    <%= link_to admin_merchants_path(
+                  show_deleted: true,
+                  coins: ["monero"]
+                ) do %>
+      <%= lucide_icon "store", class: "size-4 text-error-strong" %>
+      <%= t(".disabled_monero_merchants") %>
+    <% end %>
+  </li>
+<% end %>
+
+<% if bell_counter[:disabled_directories] %>
+  <li>
+    <%= link_to admin_directories_path(show_disabled: 1) do %>
+      <%= lucide_icon "notebook", class: "size-4 text-error-strong" %>
+      <%= t(".disabled_directories") %>
+    <% end %>
+  </li>
+<% end %>
+
+<% if bell_counter[:flagged_comments] %>
+  <li>
+    <%= link_to admin_comments_path(show_flagged: true) do %>
+      <%= lucide_icon "flag", class: "size-4 text-error-strong" %>
+      <%= t("admin.sidebar.comments_disabled") %>
+    <% end %>
+  </li>
+<% end %>
+
+<% if bell_counter.values.none? %>
+  <li class="px-3 py-1.5 text-base-content/70">
+    <%= t(".empty") %>
+  </li>
+<% end %>

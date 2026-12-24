@@ -18,6 +18,19 @@ module Admin
       end
     end
 
+    test 'should only show the icons of the sidebar until it is expanded' do
+      sign_in_with_role(:admin)
+
+      get '/admin/dashboard'
+
+      assert_select '#admin_sidebar_expanded:not([checked])'
+
+      cookies['admin_sidebar_expanded'] = 'true'
+      get '/admin/dashboard'
+
+      assert_select '#admin_sidebar_expanded[checked]'
+    end
+
     test 'should show the environment ribbon in the back-office when the feature is enabled' do
       sign_in_with_role(:admin)
 
@@ -63,12 +76,12 @@ module Admin
       assert_access_unauthenticated
     end
 
-    test 'should open the language dropdown upwards from the bottom of the sidebar' do
+    test 'should open the language dropdown upwards from the footer' do
       sign_in_with_role(:admin)
 
       get '/admin/dashboard'
 
-      assert_includes response.parsed_body.at_css('#popover-language')['class'], 'dropdown-top'
+      assert_includes response.parsed_body.at_css('footer #popover-language')['class'], 'dropdown-top'
     end
   end
 end
