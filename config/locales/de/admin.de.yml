@@ -45,6 +45,8 @@ de:
         title: Kommentare
         comments_visibles: Sichtbare Kommentare
         comments_reported: Gemeldete Kommentare
+        all_comments: Alle Kommentare
+        all_ratings: ⭐ Alle Bewertungen
         comments_disabled: Kommentare deaktiviert ⚠️
         comments_disabled_body_html: |
           Die Kommentarfunktion ist durch die Umgebungsvariable <mark>FF_COMMENTS_ENABLED</mark> (Feature-Flag) deaktiviert.
@@ -61,7 +63,7 @@ de:
         report: Melden
         empty_results: Es gibt keinen Kommentar zum Anzeigen
       actions:
-        view_merchant_public_page: Händler-Öffentliche Seite ansehen
+        view_merchant_public_page: Öffentliche Seite ansehen
         reactivate_confirm: Möchten Sie die Meldung von diesem Kommentar entfernen?
         destroy_confirm: Möchten Sie diesen Kommentar löschen?
 

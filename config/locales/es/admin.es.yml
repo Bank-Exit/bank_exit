@@ -45,6 +45,8 @@ es:
         title: Los comentarios
         comments_visibles: Comentarios visibles
         comments_reported: Comentarios reportados
+        all_comments: Todos los comentarios
+        all_ratings: ⭐ Todas las notas
         comments_disabled: Comentarios deshabilitados ⚠️
         comments_disabled_body_html: |
           La funcionalidad de comentarios está deshabilitada mediante la variable de entorno <mark>FF_COMMENTS_ENABLED</mark> (Feature Flag).
@@ -61,7 +63,7 @@ es:
         report: Reporte
         empty_results: No hay ningún comentario para mostrar
       actions:
-        view_merchant_public_page: Ver página pública del comerciante
+        view_merchant_public_page: Ver página pública
         reactivate_confirm: ¿Desea quitar el reporte de este comentario?
         destroy_confirm: ¿Desea eliminar este comentario?
 

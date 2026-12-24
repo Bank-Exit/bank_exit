@@ -45,6 +45,8 @@ fr:
         title: Les commentaires
         comments_visibles: Commentaires visibles
         comments_reported: Commentaires signalés
+        all_comments: Tous les commentaires
+        all_ratings: ⭐ Toutes les notes
         comments_disabled: Commentaires désactivés ⚠️
         comments_disabled_body_html: |
           La fonctionnalité des commentaires est désactivée par la variable d'environnement <mark>FF_COMMENTS_ENABLED</mark> (Feature Flag).
@@ -61,7 +63,7 @@ fr:
         report: Signalement
         empty_results: Il n'y a aucun commentaire à afficher
       actions:
-        view_merchant_public_page: Voir page publique commerçant
+        view_merchant_public_page: Voir page publique
         reactivate_confirm: Voulez-vous retirer le signalement de ce commentaire ?
         destroy_confirm: Voulez-vous supprimer ce commentaire ?
 

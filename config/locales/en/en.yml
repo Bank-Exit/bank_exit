@@ -23,7 +23,6 @@ en:
   filters: Filters
   edit: Edit
   create: Create
-  update: Update
   destroy: Destroy
   logout: Logout
   back: Back
@@ -68,7 +67,6 @@ en:
 
   destroy_confirm: Are you sure you want to destroy this element ?
   create_confirm: Are you sure you want to create this element ?
-  update_confirm: Are you sure you want to update this element ?
 
   opening_hours:
     by_appointment: By appointment

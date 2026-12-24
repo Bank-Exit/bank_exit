@@ -1,28 +1,40 @@
 <%# locals: (comment:) %>
 
-<% commentable = comment.commentable %>
-
-<%= content_for :dropdown_menu, flush: true do %>
+<% content_for :dropdown_menu, flush: true do %>
   <li>
-    <%= show_link_to polymorphic_path([commentable]), target: :_blank do %>
-      <%= t('.view_merchant_public_page') %>
-    <% end %>
+    <%= row_action_link polymorphic_path([comment.commentable]),
+                        t('.view_merchant_public_page'),
+                        icon: 'eye',
+                        target: :_blank %>
   </li>
 
   <% if allowed_to?(:update?, comment) %>
     <li>
-      <%= update_link_to admin_comment_path(comment),
-            label: t('reactivate'),
-            turbo_confirm: t('.reactivate_confirm') %>
+      <%= row_action_link admin_comment_path(comment),
+                          t('reactivate'),
+                          icon: 'rotate-ccw',
+                          level: :sensitive,
+                          data: {
+                            turbo_method: :patch,
+                            turbo_confirm: t('.reactivate_confirm')
+                          } %>
     </li>
   <% end %>
 
   <% if allowed_to?(:destroy?, comment) %>
+    <li></li>
+
     <li>
-      <%= destroy_link_to admin_comment_path(comment),
-            turbo_confirm: t('.destroy_confirm') %>
+      <%= row_action_link admin_comment_path(comment),
+                          t('destroy'),
+                          icon: 'trash',
+                          level: :destructive,
+                          data: {
+                            turbo_method: :delete,
+                            turbo_confirm: t('.destroy_confirm')
+                          } %>
     </li>
   <% end %>
 <% end %>
 
-<%= render 'application/dropdown_actions', item: comment %>
+<%= render 'admin/shared/row_actions', item: comment %>

@@ -2,6 +2,8 @@ module Admin
   class CommentsController < BaseController
     before_action :set_comment, only: %i[update destroy]
 
+    helper_method :show_flagged?, :rating
+
     add_breadcrumb :i18n_resource_name, :admin_comments_path
 
     # @route GET /fr/admin/comments {locale: "fr"} (admin_comments_fr)
@@ -18,6 +20,13 @@ module Admin
       @flagged_comments_count = Comment.flagged.count
 
       comments = Comment.includes(:commentable)
+      comments = comments.where(rating: rating) if rating
+
+      @tab_counts = {
+        all: comments.count,
+        flagged: comments.flagged.count
+      }
+
       comments = comments.flagged if show_flagged?
 
       @pagy, @comments = pagy(:offset, comments)
@@ -69,6 +78,10 @@ module Admin
 
     def show_flagged?
       params[:show_flagged] == 'true'
+    end
+
+    def rating
+      params[:rating].presence
     end
   end
 end

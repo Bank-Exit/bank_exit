@@ -12,13 +12,13 @@
       </div>
 
       <div>
-        <div class="font-bold">
+        <div class="font-semibold">
           <%= link_to polymorphic_path([:admin, commentable]) do %>
             <%= commentable.name %>
           <% end %>
         </div>
 
-        <p class="badge badge-secondary badge-sm">
+        <p class="text-xs text-base-content/70">
           <%= commentable.friendly_category %>
         </p>
       </div>
@@ -36,11 +36,11 @@
   <td>
     <% if comment.flag_reason %>
       <div
-        class="tooltip status status-lg status-error"
+        class="tooltip status status-lg admin-dot status-error"
         data-tip="<%= Comment.human_enum_name(:flag_reason, comment.flag_reason) %>"
       ></div>
     <% else %>
-      <div class="status status-lg status-success"></div>
+      <div class="status status-lg admin-dot status-success"></div>
     <% end %>
   </td>
 

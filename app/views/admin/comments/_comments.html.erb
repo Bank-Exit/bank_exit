@@ -2,7 +2,7 @@
 
 <section class="space-y-3">
   <div class="table-wrapper">
-    <table class="table">
+    <table class="table admin-table">
       <thead>
         <tr>
           <th scope="col"><%= t('.resource') %></th>
@@ -21,11 +21,7 @@
         <%= render comments %>
 
         <% if comments.blank? %>
-          <tr>
-            <td class="text-center italic" colspan="100%">
-              <%= t('.empty_results') %>
-            </td>
-          </tr>
+          <%= render 'admin/shared/empty_row', text: t('.empty_results') %>
         <% end %>
       </tbody>
     </table>

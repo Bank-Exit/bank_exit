@@ -1,0 +1,19 @@
+<%# locals: (counts:) %>
+
+<%# Every tab keeps the rating. %>
+<%= render 'admin/shared/tabs',
+           id: 'comments_tabs',
+           tabs: [
+             {
+               text: t('admin.comments.index.all_comments'),
+               url: admin_comments_path(rating: rating),
+               count: counts[:all],
+               current: !show_flagged?
+             },
+             {
+               text: t('admin.comments.index.comments_reported'),
+               url: admin_comments_path(rating: rating, show_flagged: true),
+               count: counts[:flagged],
+               current: show_flagged?
+             }
+           ] %>

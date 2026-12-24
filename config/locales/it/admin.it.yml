@@ -45,6 +45,8 @@ it:
         title: Commenti
         comments_visibles: Commenti visibili
         comments_reported: Commenti segnalati
+        all_comments: Tutti i commenti
+        all_ratings: ⭐ Tutte le valutazioni
         comments_disabled: Commenti disabilitati ⚠️
         comments_disabled_body_html: |
           La funzione di commento è disabilitata dalla variabile di ambiente <mark>FF_COMMENTS_ENABLED</mark> (Feature Flag).
@@ -61,7 +63,7 @@ it:
         report: Segnala
         empty_results: Non ci sono commenti da visualizzare
       actions:
-        view_merchant_public_page: Visualizza pagina pubblica del commerciante
+        view_merchant_public_page: Visualizza pagina pubblica
         reactivate_confirm: Vuoi rimuovere la segnalazione da questo commento?
         destroy_confirm: Vuoi eliminare questo commento?
 

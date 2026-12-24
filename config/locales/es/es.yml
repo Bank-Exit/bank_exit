@@ -23,7 +23,6 @@ es:
   filters: Filtros
   edit: Editar
   create: Crear
-  update: Actualizar
   destroy: Eliminar
   logout: Cerrar sesión
   back: Volver
@@ -68,7 +67,6 @@ es:
 
   destroy_confirm: ¿Está seguro de que desea eliminar este elemento?
   create_confirm: ¿Está seguro de que desea crear este elemento?
-  update_confirm: ¿Está seguro de que desea actualizar este elemento?
 
   opening_hours:
     by_appointment: Con cita previa

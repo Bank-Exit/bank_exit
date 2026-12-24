@@ -45,6 +45,8 @@ en:
         title: Comments
         comments_visibles: Visibles comments
         comments_reported: Reported comments
+        all_comments: All comments
+        all_ratings: ⭐ All ratings
         comments_disabled: Comments disabled ⚠️
         comments_disabled_body_html: |
           The commenting feature is disabled by the <mark>FF_COMMENTS_ENABLED</mark> environment variable (Feature Flag).
@@ -61,7 +63,7 @@ en:
         report: Report
         empty_results: There is no comment to display
       actions:
-        view_merchant_public_page: View merchant public page
+        view_merchant_public_page: View public page
         reactivate_confirm: Do you want to remove the report from this comment?
         destroy_confirm: Do you want to delete this comment?
 

@@ -23,7 +23,6 @@ de:
   filters: Filter
   edit: Bearbeiten
   create: Erstellen
-  update: Aktualisieren
   destroy: Löschen
   logout: Abmelden
   back: Zurück
@@ -68,7 +67,6 @@ de:
 
   destroy_confirm: Sind Sie sicher, dass Sie dieses Element löschen möchten?
   create_confirm: Sind Sie sicher, dass Sie dieses Element erstellen möchten?
-  update_confirm: Sind Sie sicher, dass Sie dieses Element aktualisieren möchten?
 
   opening_hours:
     by_appointment: Nach Vereinbarung

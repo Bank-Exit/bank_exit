@@ -1,0 +1,13 @@
+<%= turbo_stream.update :comments do %>
+  <%= render 'admin/comments/comments', comments: @comments, pagy: @pagy %>
+<% end %>
+
+<%= turbo_stream.update :comments_count do %>
+  <%= t('x_results',
+        count: @pagy.count,
+        formatted_count: number_with_delimiter(@pagy.count)) %>
+<% end %>
+
+<%= turbo_stream.replace :comments_tabs do %>
+  <%= render 'admin/comments/tabs', counts: @tab_counts %>
+<% end %>

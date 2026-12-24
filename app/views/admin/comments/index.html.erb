@@ -8,60 +8,55 @@ dated_i18n = t('statistics.statistics_numbers.dated', date: today_i18n) %>
 <% unless comments_enabled? %>
   <% content_for :page_title_extra do %>
     <button
-      class="btn btn-circle btn-warning btn-md"
+      class="btn btn-circle btn-ghost btn-sm text-warning-strong"
+      aria-label="<%= t('.comments_disabled') %>"
       commandfor="comments_disabled_help"
       command="show-modal"
     >
-      <%= lucide_icon 'triangle-alert', class: 'w-6' %>
+      <%= lucide_icon 'triangle-alert', class: 'size-4' %>
     </button>
 
     <%= render_modal id: :comments_disabled_help,
-                     modal_title: t('.comments_disabled') do %>
-      <%= simple_format t('.comments_disabled_body_html') %>
+                     modal_title: t('.comments_disabled'),
+                     modal_icon: 'triangle-alert',
+                     modal_icon_class: 'text-warning-strong' do %>
+      <%= simple_format t('admin.comments.index.comments_disabled_body_html') %>
     <% end %>
   <% end %>
 <% end %>
 
-<section class="mb-3 space-y-2">
-  <div class="stats shadow bg-base-200 mb-3 w-full lg:w-auto">
-    <div class="stat">
-      <div class="stat-figure">
-        <%= lucide_icon 'message-square', class: 'size-12' %>
-      </div>
+<div class="admin-stats">
+  <%= render 'admin/shared/stat',
+             title: t('.comments_visibles'),
+             value: number_with_delimiter(@available_comments_count),
+             icon: 'message-square',
+             icon_class: 'text-success-strong',
+             desc: dated_i18n %>
 
-      <div class="stat-title">
-        <span class="status status-success status-lg"></span> <%= t('.comments_visibles') %>
-      </div>
+  <%= render 'admin/shared/stat',
+             title: t('.comments_reported'),
+             value: number_with_delimiter(@flagged_comments_count),
+             icon: 'flag',
+             icon_class: 'text-error-strong' %>
+</div>
 
-      <div class="stat-value">
-        <%= number_with_delimiter(@available_comments_count) %>
-      </div>
+<section class="space-y-4">
+  <%= render 'admin/shared/filters',
+             url: admin_comments_path,
+             search: false,
+             tabs: render('admin/comments/tabs', counts: @tab_counts),
+             count_id: 'comments_count',
+             count: @pagy.count,
+             tab: show_flagged? ? { show_flagged: true } : {} do |f| %>
+    <%= f.input :rating,
+                collection: comment_rating_select_input,
+                label: Comment.human_attribute_name(:rating),
+                required: false,
+                include_blank: t('admin.comments.index.all_ratings'),
+                selected: rating %>
+  <% end %>
 
-      <div class="stat-desc"><%= dated_i18n %></div>
-    </div>
-
-    <div class="stat">
-      <div class="stat-figure">
-        <%= lucide_icon 'message-square', class: 'size-12' %>
-      </div>
-
-      <div class="stat-title">
-        <span class="status status-error status-lg"></span> <%= t('.comments_reported') %>
-      </div>
-
-      <div class="stat-value">
-        <%= number_with_delimiter(@flagged_comments_count) %>
-      </div>
-
-      <% if @flagged_comments_count > 0 %>
-        <div class="stat-actions mt-1">
-          <%= link_to t('display'), admin_comments_path(show_flagged: true), class: 'btn btn-error btn-xs' %>
-        </div>
-      <% end %>
-    </div>
+  <div id="comments">
+    <%= render 'admin/comments/comments', comments: @comments, pagy: @pagy %>
   </div>
 </section>
-
-<div id="comments">
-  <%= render 'admin/comments/comments', comments: @comments, pagy: @pagy %>
-</div>

@@ -60,20 +60,6 @@ module ButtonsHelper
     )
   end
 
-  def update_link_to(url, label: t('update'), hotkey: false, **options, &)
-    base_link_to(
-      url, label, 'pencil', hotkey,
-      class: 'btn btn-sm btn-success',
-      **options.merge(
-        data: {
-          turbo_method: :patch,
-          turbo_confirm: options[:turbo_confirm].presence || t('update_confirm')
-        }
-      ),
-      &
-    )
-  end
-
   def destroy_link_to(url, label: t('destroy'), hotkey: false, **options, &)
     base_link_to(
       url, label, 'trash', hotkey,
