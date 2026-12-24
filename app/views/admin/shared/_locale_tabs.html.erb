@@ -1,0 +1,25 @@
+<%# locals: (name:) %>
+
+<%# The block receives the suffix of the attributes translated by Mobility. %>
+<div class="tabs tabs-border">
+  <% locales_select_helper.each do |label_value, locale| %>
+    <input
+      class="tab checked:text-primary"
+      name="<%= name %>"
+      type="radio"
+      aria-label="<%= label_value %>"
+      <% if locale == I18n.default_locale %>
+        checked
+      <% end %>
+    >
+
+    <div
+      class="
+        tab-content space-y-5 rounded-none border-x-0 border-t border-b-0
+        border-base-content/15 pt-5
+      "
+    >
+      <%= yield Mobility.normalize_locale(locale) %>
+    </div>
+  <% end %>
+</div>

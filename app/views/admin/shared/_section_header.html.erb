@@ -1,0 +1,24 @@
+<%# locals: (title:, hint: nil, help_id: nil) %>
+
+<%# Left column of an `admin-section`. `help_id` is the id of a modal. %>
+<header>
+  <div class="flex items-center gap-1">
+    <h2 class="font-semibold"><%= title %></h2>
+
+    <% if help_id %>
+      <button
+        type="button"
+        class="btn btn-ghost btn-xs btn-circle"
+        commandfor="<%= help_id %>"
+        command="show-modal"
+        aria-label="<%= t("details") %>"
+      >
+        <%= lucide_icon "info", class: "size-4" %>
+      </button>
+    <% end %>
+  </div>
+
+  <% if hint %>
+    <p class="mt-1 text-sm text-base-content/70"><%= hint %></p>
+  <% end %>
+</header>

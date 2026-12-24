@@ -278,6 +278,18 @@ es:
         back_to_map: Volver al mapa
       navbar:
         edit_my_profile: Editar mi perfil
+      form_footer:
+        submit: Guardar
+      form_sections:
+        content: Presentación
+        content_hint: Textos mostrados en el sitio, en cada idioma.
+        pictures: Imágenes
+        pictures_hint: Imágenes mostradas en el sitio.
+        publication: Publicación
+        publication_hint: Visibilidad en el sitio público.
+        activation: Activación
+        activation_hint: Autoriza o bloquea su uso.
+        information: Información
 
     pretender_message:
       logged_in_as_html: Actualmente ha iniciado sesión como <strong>%{email}</strong> (%{role})

@@ -1,0 +1,12 @@
+<%# locals: (f:, cancel_url:) %>
+
+<%# Always reachable, whatever the length of the form. %>
+<div
+  class="
+    sticky bottom-0 z-10 flex items-center justify-end gap-2 border-t
+    border-base-content/15 bg-base-100 py-4
+  "
+>
+  <%= link_to t("cancel"), cancel_url, class: "btn btn-ghost" %>
+  <%= f.button :submit, t(".submit"), class: "w-auto" %>
+</div>

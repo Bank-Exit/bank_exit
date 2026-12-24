@@ -1,0 +1,5 @@
+<%# locals: (enabled:) %>
+
+<%= render "admin/shared/dot",
+           text: enabled ? t("enabled") : t("disabled"),
+           status: enabled ? "status-success" : "status-error" %>

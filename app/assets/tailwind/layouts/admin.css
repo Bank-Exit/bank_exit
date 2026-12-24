@@ -1,0 +1,241 @@
+/*
+ * Back-office. Every page is a single `base-100` surface, structured by thin
+ * lines and typography. The colors are the ones of the actions, the states and
+ * the icons, not of the backgrounds.
+ */
+
+/* Form of a record: `admin-section` blocks, ended by the form footer. */
+@utility admin-form {
+    @apply max-w-6xl;
+
+    .fieldset {
+        @apply p-0 text-sm;
+    }
+
+    .fieldset-legend {
+        @apply mb-0.5 font-medium;
+    }
+
+    .fieldset .label {
+        @apply text-xs text-base-content/70;
+    }
+
+    [data-character-counter-target="counter"] {
+        @apply badge-soft;
+    }
+
+    /* Rows of the nested records */
+    .nested-fields {
+        @apply border-b border-base-content/10 pb-4;
+    }
+}
+
+/* The title on the left, the content on the right. */
+@utility admin-section {
+    @apply grid gap-x-12 gap-y-5 border-t border-base-content/15 py-8 @4xl:grid-cols-[15rem_minmax(0,1fr)];
+
+    > * {
+        @apply min-w-0;
+    }
+}
+
+/*
+ * Key figures, side by side. The line on the left of the first figure of each
+ * row is hidden by the overflow, whatever the number of rows.
+ */
+@utility admin-stats {
+    @apply flex flex-wrap overflow-hidden border-y border-base-content/15;
+
+    > .stat {
+        @apply -mt-px -ml-px w-auto min-w-40 flex-1 content-start border-0 border-t border-l border-solid border-base-content/15 px-5 py-4;
+    }
+
+    .stat-title,
+    .stat-desc {
+        @apply text-base-content/70;
+    }
+}
+
+/* Toolbar of a list: only the filters in use stand out. */
+@utility admin-filters {
+    @apply flex flex-wrap items-center gap-x-5 gap-y-2;
+
+    .fieldset {
+        @apply w-auto p-0;
+    }
+
+    .fieldset-legend {
+        @apply sr-only;
+    }
+
+    .select {
+        /* The text is aligned with the search field and the table. */
+        @apply -ml-3 field-sizing-content w-auto max-w-60 select-ghost select-sm text-sm;
+
+        &:has(option:checked:not([value=""])) {
+            @apply font-medium text-primary;
+        }
+    }
+
+    .admin-filter-coin {
+        @apply flex h-8 cursor-pointer items-center rounded-field border border-transparent px-1.5 opacity-60 hover:opacity-100 has-checked:border-primary has-checked:opacity-100 has-focus-visible:outline-2;
+    }
+
+    &:not(
+            :has(
+                input:checked,
+                option:checked:not([value=""]),
+                [type="search"]:not(:placeholder-shown)
+            )
+        )
+        .admin-filters-reset {
+        @apply hidden;
+    }
+}
+
+/* Added to a daisyUI `table`. */
+@utility admin-table {
+    thead th {
+        @apply text-xs font-normal text-base-content/70;
+    }
+
+    th,
+    td {
+        @apply first:pl-0 last:pr-0 last:not-first:text-right;
+    }
+
+    .chat-bubble {
+        @apply min-h-0 bg-transparent p-0 before:hidden;
+    }
+}
+
+/* Charts of the dashboard, aligned with the title of their section. */
+@utility admin-charts {
+    @apply -mx-4;
+
+    .chart {
+        @apply py-4;
+    }
+
+    .chart-title {
+        @apply text-left text-sm font-medium;
+    }
+}
+
+/* Link of the sidebar. A bar is drawn on the side of the current page. */
+@utility admin-nav-link {
+    --menu-active-fg: var(--color-primary);
+    --menu-active-bg: color-mix(
+        in oklab,
+        var(--color-primary) 10%,
+        transparent
+    );
+
+    @apply gap-3 py-2;
+
+    svg {
+        @apply size-4.5;
+    }
+
+    &[aria-current="page"] {
+        @apply relative font-semibold;
+
+        &::before {
+            @apply absolute inset-y-1.5 -left-3 w-0.5 bg-primary;
+            content: "";
+        }
+    }
+}
+
+/*
+ * On a large screen, only the icons are shown until the sidebar is expanded by
+ * its checkbox. The labels stay readable by the screen readers.
+ */
+@utility admin-sidebar {
+    @apply w-72;
+
+    @variant lg {
+        &:not(:has(#admin_sidebar_expanded:checked)) {
+            @apply w-16;
+
+            .admin-sidebar-label {
+                @apply sr-only;
+            }
+
+            .admin-sidebar-header {
+                @apply flex-col px-3;
+            }
+
+            /* A wrapping menu is as wide as its hidden titles. */
+            .menu {
+                @apply flex-nowrap;
+            }
+
+            .menu-title {
+                @apply mx-2 my-2 h-px overflow-hidden bg-base-content/15 p-0;
+            }
+
+            .admin-nav-link {
+                @apply flex justify-center px-0;
+
+                /* Icon of the external links. */
+                &[target="_blank"]::after {
+                    @apply hidden;
+                }
+            }
+
+            .shortcut-hint,
+            .shortcut-hint-group {
+                @apply hidden!;
+            }
+        }
+    }
+}
+
+/* Items of a daisyUI `menu` without background: the color tells the danger. */
+@utility admin-row-actions {
+    a {
+        @apply whitespace-nowrap underline-offset-4 hover:underline focus-visible:outline-2;
+
+        &:is(:hover, :active, :focus-visible) {
+            background: none;
+            box-shadow: none;
+        }
+    }
+}
+
+/* Added to a daisyUI `status`: flat, in a softer color. */
+@utility admin-dot {
+    --depth: 0;
+
+    background-color: color-mix(
+        in oklab,
+        currentcolor 72%,
+        var(--color-base-content)
+    );
+}
+
+/* Steps of a sync, on the dark background of a daisyUI `mockup-code`. */
+@utility admin-steps {
+    @apply text-left!;
+
+    pre {
+        @apply w-full pl-12 -indent-12 whitespace-pre-wrap before:indent-0;
+    }
+
+    .tooltip {
+        @apply indent-0;
+    }
+
+    .text-warning-strong {
+        @apply text-warning;
+    }
+
+    .text-success-strong {
+        @apply text-success;
+    }
+
+    .text-error-strong {
+        @apply text-error;
+    }
+}

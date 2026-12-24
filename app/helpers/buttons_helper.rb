@@ -1,4 +1,12 @@
 module ButtonsHelper
+  # Color of a row action, by what it changes: nothing by itself, what the
+  # visitors see, or a deletion.
+  ROW_ACTION_COLORS = {
+    safe: 'text-base-content',
+    sensitive: 'text-warning-strong',
+    destructive: 'text-error-strong'
+  }.freeze
+
   def raw_link_to(url, label: nil, hotkey: false, **, &)
     base_link_to(
       url, label, nil, hotkey,
@@ -80,6 +88,15 @@ module ButtonsHelper
     )
   end
 
+  # Item of the actions menu of a row in the admin.
+  #
+  # @param level [Symbol] a key of {ROW_ACTION_COLORS}
+  def row_action_link(url, text, icon:, level: :safe, **)
+    link_to(url, class: ROW_ACTION_COLORS.fetch(level), **) do
+      lucide_icon(icon, class: 'size-4', 'aria-hidden': true) + tag.span(text)
+    end
+  end
+
   private
 
   def build_hotkey_kbd(hotkey, **)
@@ -102,7 +119,7 @@ module ButtonsHelper
     kbd = build_hotkey_kbd(hotkey, **options.slice(:size))
 
     link_to(url, **options.slice(
-      :data, :class, :id, :title, :target
+      :data, :class, :id, :title, :target, :aria
     )) do
       if block_given?
         capture(&) + kbd

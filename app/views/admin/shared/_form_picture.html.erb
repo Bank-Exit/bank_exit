@@ -1,0 +1,18 @@
+<%# locals: (f:, attribute:, accept: nil, variant: nil, image_class: "rounded-field") %>
+
+<% attachment = f.object.public_send(attribute)
+   attached = attachment.persisted? && attachment.attached? %>
+
+<div class="space-y-3">
+  <%= f.input attribute,
+              as: :file,
+              input_html: { class: "w-full", accept: accept } %>
+
+  <% if attached %>
+    <%= image_tag url_for(variant ? attachment.variant(variant) : attachment),
+                  class: "max-h-32 max-w-full object-cover #{image_class}",
+                  alt: attribute.to_s.capitalize %>
+
+    <%= f.input :"remove_#{attribute}", as: :boolean %>
+  <% end %>
+</div>

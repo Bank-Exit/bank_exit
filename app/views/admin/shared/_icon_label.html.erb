@@ -1,0 +1,11 @@
+<%# locals: (icon:, text:, color_class:) %>
+
+<span
+  class="
+    inline-flex items-center gap-2 font-medium whitespace-nowrap
+    <%= color_class %>
+  "
+>
+  <%= lucide_icon icon, class: "size-4", "aria-hidden": true %>
+  <%= text %>
+</span>

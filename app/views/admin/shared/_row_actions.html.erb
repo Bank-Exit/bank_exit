@@ -1,0 +1,9 @@
+<%# locals: (item:) %>
+
+<%# The items of the menu are given by `content_for :dropdown_menu`. %>
+<%= render "application/dropdown_actions",
+           item: item,
+           btn_style: "btn-ghost btn-sm",
+           dropdown_style: "w-max shadow-lg",
+           menu_html: "admin-row-actions",
+           aria: { label: t("actions") } %>

@@ -1,0 +1,26 @@
+<%# locals: (tabs:, id: nil) %>
+
+<%# Tabs of a list: `text`, `url`, `count` and `current` for each one. %>
+<%# The text of the first tab is aligned with the content of the page. %>
+<%= tag.nav id: id,
+            class: "tabs tabs-border -ml-3",
+            aria: { label: t("filters") } do %>
+  <% tabs.each do |tab| %>
+    <%= link_to tab[:url],
+                class: [
+                  "tab gap-2",
+                  { "tab-active text-primary": tab[:current] }
+                ],
+                aria: { current: ("page" if tab[:current]) } do %>
+      <%= tab[:text] %>
+      <span
+        class="<%= class_names(
+          "badge badge-sm font-semibold tabular-nums",
+          "badge-primary": tab[:current]
+        ) %>"
+      >
+        <%= number_with_delimiter(tab[:count]) %>
+      </span>
+    <% end %>
+  <% end %>
+<% end %>

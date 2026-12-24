@@ -1,0 +1,31 @@
+<%# locals: (title:, value:, desc: nil, icon: nil, icon_class: "text-primary", image: nil, value_class: "text-2xl") %>
+
+<%#
+  Child of an `admin-stats`. `image` replaces the `icon`. The block adds content
+  below the value.
+%>
+<div class="stat">
+  <% if image || icon %>
+    <div class="stat-figure self-start">
+      <% if image %>
+        <%= image_tag image, class: "size-6 rounded-full", alt: "" %>
+      <% else %>
+        <%= lucide_icon icon,
+                        class: "size-6 #{icon_class}",
+                        "aria-hidden": true %>
+      <% end %>
+    </div>
+  <% end %>
+
+  <div class="stat-title whitespace-normal"><%= title %></div>
+
+  <div class="stat-value font-semibold tabular-nums <%= value_class %>">
+    <%= value %>
+  </div>
+
+  <% if desc %>
+    <div class="stat-desc whitespace-normal"><%= desc %></div>
+  <% end %>
+
+  <%= yield %>
+</div>

@@ -278,6 +278,18 @@ en:
         back_to_map: Back to map
       navbar:
         edit_my_profile: Edit my profile
+      form_footer:
+        submit: Save
+      form_sections:
+        content: Presentation
+        content_hint: Texts shown on the website, in each language.
+        pictures: Pictures
+        pictures_hint: Images shown on the website.
+        publication: Publication
+        publication_hint: Visibility on the public website.
+        activation: Activation
+        activation_hint: Allows or blocks its use.
+        information: Information
 
     pretender_message:
       logged_in_as_html: You are currently logged in as <strong>%{email}</strong> (%{role})

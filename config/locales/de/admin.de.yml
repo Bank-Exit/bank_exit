@@ -278,6 +278,18 @@ de:
         back_to_map: Zurück zur Karte
       navbar:
         edit_my_profile: Mein Profil bearbeiten
+      form_footer:
+        submit: Speichern
+      form_sections:
+        content: Vorstellung
+        content_hint: Texte der Website, in jeder Sprache.
+        pictures: Bilder
+        pictures_hint: Auf der Website angezeigte Bilder.
+        publication: Veröffentlichung
+        publication_hint: Sichtbarkeit auf der öffentlichen Website.
+        activation: Aktivierung
+        activation_hint: Erlaubt oder sperrt die Nutzung.
+        information: Informationen
 
     pretender_message:
       logged_in_as_html: Sie sind derzeit angemeldet als <strong>%{email}</strong> (%{role})

@@ -1,0 +1,17 @@
+<%# locals: (f:, attribute:) %>
+
+<div class="border-b border-base-content/10 py-4 first:pt-0 last:border-0">
+  <label class="flex cursor-pointer items-center justify-between gap-6">
+    <span>
+      <span class="block text-sm font-medium">
+        <%= f.object.class.human_attribute_name(attribute) %>
+      </span>
+
+      <%= f.hint attribute, class: "block text-xs text-base-content/70" %>
+    </span>
+
+    <%= f.check_box attribute, class: "toggle toggle-primary" %>
+  </label>
+
+  <%= f.error attribute, class: "with-error" %>
+</div>

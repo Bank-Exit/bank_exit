@@ -51,6 +51,9 @@
 @import "./components/pagy.css" layer(components);
 @import "./components/ribbon.css" layer(components);
 
+/* Layouts: styles of a whole area of the website */
+@import "./layouts/admin.css";
+
 @theme {
     /* Tailwind default stack, with the country flags first (see `base/fonts.css`). */
     --font-sans:

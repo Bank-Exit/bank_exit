@@ -278,6 +278,18 @@ it:
         back_to_map: Torna alla mappa
       navbar:
         edit_my_profile: Modifica il mio profilo
+      form_footer:
+        submit: Salva
+      form_sections:
+        content: Presentazione
+        content_hint: Testi mostrati sul sito, in ogni lingua.
+        pictures: Immagini
+        pictures_hint: Immagini mostrate sul sito.
+        publication: Pubblicazione
+        publication_hint: Visibilità sul sito pubblico.
+        activation: Attivazione
+        activation_hint: Autorizza o blocca l'utilizzo.
+        information: Informazioni
 
     pretender_message:
       logged_in_as_html: Sei attualmente connesso come <strong>%{email}</strong> (%{role})
