@@ -329,6 +329,7 @@ en:
       other_directories_to_spend_title: Other ways to spend
 
   proposals:
+    rate_limited: "You have submitted this form too many times in a row. Wait %{minutes} minutes before trying again: your entries are kept."
     kind_switch:
       label: "Type of shop"
       merchant:

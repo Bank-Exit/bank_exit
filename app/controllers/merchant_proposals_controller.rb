@@ -3,7 +3,7 @@ class MerchantProposalsController < PublicController
 
   FAQ_IDENTIFIERS = %w[merchant_not_visible map_vs_directory kyc_definition kyc_risks].freeze
 
-  rate_limit_submissions
+  rate_limit_submissions with: :render_rate_limited_form
 
   before_action :set_faqs, only: :new
 
@@ -61,6 +61,13 @@ class MerchantProposalsController < PublicController
   end
 
   private
+
+  def render_rate_limited_form
+    @merchant_proposal = MerchantProposal.new(merchant_proposal_params)
+    add_rate_limit_error(@merchant_proposal)
+
+    render_form(status: :too_many_requests)
+  end
 
   def render_form(status:)
     add_breadcrumb t('merchant_proposals.new.title'), new_merchant_proposal_path

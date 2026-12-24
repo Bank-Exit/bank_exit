@@ -329,6 +329,7 @@ it:
       other_directories_to_spend_title: Altri modi per spendere
 
   proposals:
+    rate_limited: "Hai inviato questo modulo troppe volte di seguito. Attendi %{minutes} minuti prima di riprovare: i dati inseriti sono conservati."
     kind_switch:
       label: "Tipo di attività"
       merchant:

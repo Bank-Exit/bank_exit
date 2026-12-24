@@ -3,7 +3,7 @@ class DirectoriesController < PublicController
 
   FAQ_IDENTIFIERS = %w[map_vs_directory online_shops geolocation first_steps].freeze
 
-  rate_limit_submissions
+  rate_limit_submissions with: :render_rate_limited_form
 
   # Each new position queries Nominatim, which allows about one request per
   # second. Also counts the filters and the pages changed around the position.
@@ -115,6 +115,13 @@ class DirectoriesController < PublicController
       directory.requested_by_user = true
       directory.enabled = false
     end
+  end
+
+  def render_rate_limited_form
+    @directory = build_directory
+    add_rate_limit_error(@directory)
+
+    render_form(status: :too_many_requests)
   end
 
   def render_form(status:)

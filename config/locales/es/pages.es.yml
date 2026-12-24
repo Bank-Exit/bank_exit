@@ -329,6 +329,7 @@ es:
       other_directories_to_spend_title: Otras formas de gastar
 
   proposals:
+    rate_limited: "Ha enviado este formulario demasiadas veces seguidas. Espere %{minutes} minutos antes de volver a intentarlo: sus datos se conservan."
     kind_switch:
       label: "Tipo de comercio"
       merchant:

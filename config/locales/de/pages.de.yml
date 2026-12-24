@@ -329,6 +329,7 @@ de:
       other_directories_to_spend_title: Weitere Ausgabemöglichkeiten
 
   proposals:
+    rate_limited: "Du hast dieses Formular zu oft hintereinander abgeschickt. Warte %{minutes} Minuten, bevor du es erneut versuchst: Deine Eingaben bleiben erhalten."
     kind_switch:
       label: "Art des Geschäfts"
       merchant:

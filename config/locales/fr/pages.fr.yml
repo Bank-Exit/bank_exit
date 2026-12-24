@@ -330,6 +330,7 @@ fr:
       other_directories_to_spend_title: Autres moyens de dépenser
 
   proposals:
+    rate_limited: "Vous avez envoyé ce formulaire trop de fois de suite. Patientez %{minutes} minutes avant de réessayer : votre saisie est conservée."
     kind_switch:
       label: "Type de commerce"
       merchant:

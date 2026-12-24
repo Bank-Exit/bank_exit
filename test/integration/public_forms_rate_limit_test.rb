@@ -12,11 +12,12 @@ class PublicFormsRateLimitTest < ActionDispatch::IntegrationTest
       assert_not_equal 429, response.status
     end
 
-    test "should refuse the submissions of #{path} beyond the limit" do
+    test "should refuse the submissions of #{path} beyond the limit and show the form again" do
       assert_no_enqueued_emails { post_submission(path, params, count: SpamTrap::RATE_LIMIT + 1) }
 
       assert_response :too_many_requests
-      assert_includes response.body, 'Too Many Requests'
+      assert_select 'main [role="alert"]', text: /#{I18n.t('proposals.rate_limited', minutes: SpamTrap::SUBMISSIONS_PERIOD.in_minutes.to_i)}/
+      assert_select 'main form [selected][value="food"], main form [value="Foo"]', count: 1
     end
   end
 
