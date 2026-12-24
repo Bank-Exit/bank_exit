@@ -35,6 +35,14 @@ module Merchants
                     text: 'Start identified: Bourg-La-Reine'
     end
 
+    test 'should name the start of the map in the language of the visitor' do
+      stub_osrm_success
+
+      post_itinerary(my_address: 'Paris')
+
+      assert_includes response.body, 'data-map--itinerary-start-label-value="Departure"'
+    end
+
     test 'should escape the start identified by OSRM' do
       routing = {
         code: 'Ok',

@@ -11,6 +11,7 @@ export default class MapItineraryController extends MapBaseController {
     legs: { type: Array },
     myLat: { type: Number },
     myLon: { type: Number },
+    startLabel: { type: String },
     detailedSteps: { type: Boolean, default: false },
 
     strokeColor: { type: String, default: "var(--map-road-color)" },
@@ -33,7 +34,7 @@ export default class MapItineraryController extends MapBaseController {
 
     const homeMarker = new Marker([this.myLatValue, this.myLonValue], {
       icon: this.assignMarker("home", "home-icon"),
-      title: "Départ",
+      title: this.startLabelValue,
     });
     homeMarker.addTo(this.map);
 
