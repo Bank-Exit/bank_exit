@@ -81,6 +81,13 @@ module MerchantSyncSteps
       assert_equal 1, reads
     end
 
+    test 'should purge the GeoJSON of the other syncs again' do
+      step = rerun_step(:purge_old_attachments)
+
+      assert_equal 1, count_calls(@merchant_sync, :purge_all_attachments_not_self) { Rerun.call(step) }
+      assert_predicate step.reload, :success?
+    end
+
     test 'should run the next steps when one of them fails again' do
       opening_slots_step = rerun_step(:assign_opening_slots)
       time_zone_step = rerun_step(:assign_time_zone)

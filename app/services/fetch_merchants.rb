@@ -4,6 +4,7 @@ require 'retry'
 # the Overpass API.
 class FetchMerchants < ApplicationService
   include Mixin::SyncSteppable
+  include Mixin::RerunnableSyncSteps
 
   RETRYABLE_ERRORS = [HTTParty::Error, Timeout::Error].freeze
 
@@ -33,21 +34,21 @@ class FetchMerchants < ApplicationService
     geojson, geojson_merchant_ids = convert_to_geojson_step(overpass_response)
 
     save_data_step(geojson)
-    assign_opening_slots_step
-    assign_country_step unless skip_countries?
+    rerunnable_step(:assign_opening_slots)
+    rerunnable_step(:assign_country) unless skip_countries?
     # The time zone depends on the country.
-    assign_time_zone_step
+    rerunnable_step(:assign_time_zone)
 
-    notify_github_step(geojson_merchant_ids)
-    reactivate_disabled_step(geojson_merchant_ids)
+    rerunnable_step(:notify_github) { geojson_merchant_ids }
+    rerunnable_step(:reactivate_disabled) { geojson_merchant_ids }
     diff_change_step
 
     attach_json_step(geojson)
-    purge_old_attachments_step
+    rerunnable_step(:purge_old_attachments)
 
     if FeatureFlag.enabled?(:nostr) &&
        @merchant_sync.added_merchants_count.positive?
-      publish_to_nostr_step
+      rerunnable_step(:publish_to_nostr)
     end
 
     @merchant_sync.merchant_sync_steps.create!(step: :end_of_sync, status: :success)
@@ -139,28 +140,8 @@ class FetchMerchants < ApplicationService
 
   # Non critical steps: the sync goes on when they fail.
 
-  def notify_github_step(geojson_merchant_ids)
-    run_step(:notify_github) do
-      I18n.with_locale(I18n.default_locale) do
-        Merchants::CheckAndReportRemovedOnOSM.call(geojson_merchant_ids)
-      end
-    end
-  end
-
-  def reactivate_disabled_step(geojson_merchant_ids)
-    run_step(:reactivate_disabled) { Merchants::CheckAndReactivate.call(geojson_merchant_ids) }
-  end
-
-  def assign_country_step
-    run_step(:assign_country) { Merchants::AssignCountry.call }
-  end
-
-  def assign_opening_slots_step
-    run_step(:assign_opening_slots) { Merchants::AssignOpeningSlots.call }
-  end
-
-  def assign_time_zone_step
-    run_step(:assign_time_zone) { Merchants::AssignTimeZone.call }
+  def rerunnable_step(step, &)
+    run_step(step) { perform_step(step, @merchant_sync, &) }
   end
 
   def diff_change_step
@@ -196,18 +177,6 @@ class FetchMerchants < ApplicationService
         payload_added_merchants: added_features,
         payload_soft_deleted_merchants: soft_deleted_features
       )
-    end
-  end
-
-  def purge_old_attachments_step
-    run_step(:purge_old_attachments) { @merchant_sync.purge_all_attachments_not_self }
-  end
-
-  def publish_to_nostr_step
-    run_step(:publish_to_nostr) do
-      I18n.with_locale(I18n.default_locale) do
-        NostrPublisher.call(@merchant_sync, identifier: SecureRandom.uuid)
-      end
     end
   end
 
