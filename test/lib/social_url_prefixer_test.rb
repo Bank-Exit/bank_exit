@@ -28,6 +28,9 @@ class SocialUrlPrefixerTest < ActiveSupport::TestCase
     ['signal', '+33612345678?utm_campaign=test', '+33612345678'],
     ['session', 'ABCD1234KEY?utm_source=google', 'ABCD1234KEY'],
     ['matrix', 'escape_the_matrix?utm_source=google', 'https://matrix.to/#/escape_the_matrix'],
+    ['matrix', '#room:matrix.org', 'https://matrix.to/#/#room:matrix.org'],
+    ['matrix', 'matrix.to/#/@osm:matrix.org?via=matrix.org', 'https://matrix.to/#/@osm:matrix.org'],
+    ['jabber', 'xmpp:osm@example.com?message', 'xmpp:osm@example.com'],
     ['unhandled', 'foobar?utm_source=google', 'foobar'],
     ['youtube', 'youtube.com/@osmfr?utm_source=foo&ref=bar', 'https://youtube.com/@osmfr'],
     # Protocol
@@ -45,6 +48,15 @@ class SocialUrlPrefixerTest < ActiveSupport::TestCase
   ].each do |platform, value, cleaned|
     test "should clean the #{platform} value #{value}" do
       assert_equal cleaned, SocialUrlPrefixer.call(platform, value)
+    end
+  end
+
+  # The contacts are normalized again at each validation.
+  %w[facebook x tiktok telegram matrix jabber odysee signal].each do |platform|
+    test "should not change an already cleaned #{platform} value" do
+      cleaned = SocialUrlPrefixer.call(platform, 'osm')
+
+      assert_equal cleaned, SocialUrlPrefixer.call(platform, cleaned)
     end
   end
 

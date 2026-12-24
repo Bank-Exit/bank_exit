@@ -16,6 +16,8 @@ class SocialUrlPrefixer
   # - legacy_hosts: former hosts of the platform, rewritten to the prefix host
   # - aliases:      former platform names (e.g. OSM tags, contact roles)
   # - handle_only:  value is never converted to an URL
+  # - handle_after: what precedes the handle in an URL that cannot be cleaned
+  #                 as a web page (e.g. handle in the fragment)
   PLATFORMS = {
     'facebook' => { prefix: 'https://facebook.com/', params: %w[id] },
     'x' => { prefix: 'https://x.com/', aliases: %w[twitter], legacy_hosts: %w[twitter.com] },
@@ -23,8 +25,8 @@ class SocialUrlPrefixer
     'youtube' => { prefix: 'https://youtube.com/', params: %w[v], other_hosts: %w[youtu.be] },
     'tiktok' => { prefix: 'https://tiktok.com/@' },
     'telegram' => { prefix: 'https://t.me/' },
-    'matrix' => { prefix: 'https://matrix.to/#/' },
-    'jabber' => { prefix: 'xmpp:' },
+    'matrix' => { prefix: 'https://matrix.to/#/', handle_after: 'matrix.to/#/' },
+    'jabber' => { prefix: 'xmpp:', handle_after: 'xmpp:' },
     'linkedin' => { prefix: 'https://linkedin.com/in/' },
     'tripadvisor' => { prefix: 'https://tripadvisor.com/Profile/' },
     'odysee' => { prefix: 'https://odysee.com/@' },
@@ -48,6 +50,7 @@ class SocialUrlPrefixer
       value = value.to_s.strip
 
       return clean_handle(value) if config[:handle_only]
+      return rebuild_url(value, config) if handle_in_url?(value, config)
       return normalize_url(value, config) if url_like?(value)
 
       "#{config[:prefix]}#{clean_handle(value)}"
@@ -75,6 +78,16 @@ class SocialUrlPrefixer
       PLATFORMS.fetch(aliases.fetch(name, name), {})
     end
 
+    def handle_in_url?(value, config)
+      config[:handle_after].present? && value.include?(config[:handle_after])
+    end
+
+    def rebuild_url(url, config)
+      handle = url.split(config[:handle_after], 2).last
+
+      "#{config[:prefix]}#{handle.split('?').first}"
+    end
+
     def normalize_url(url, config)
       url = "https://#{url}" unless URL_SCHEME.match?(url)
       uri = parse_uri(url)
@@ -86,8 +99,9 @@ class SocialUrlPrefixer
       query.empty? ? base : "#{base}?#{query}"
     end
 
+    # A leading `#` is kept, as it belongs to the name of a Matrix room.
     def clean_handle(value)
-      value.strip.delete_prefix('@').split(/[?#]/).first
+      value.strip.delete_prefix('@').split(/\?|(?<!\A)#/).first
     end
 
     def essential_query(uri, params)

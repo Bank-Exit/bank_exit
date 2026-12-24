@@ -70,8 +70,9 @@ class ContactWay < ApplicationRecord
     self.value = SocialUrlPrefixer.call(role, value).presence || value
   end
 
+  # The contact of a SimpleX link is in its fragment, removed by the prefixer.
   def social_network?
-    !email? && !website? && !phone? && !substack? && !nostr?
+    !email? && !website? && !phone? && !substack? && !nostr? && !simplex?
   end
 end
 
