@@ -57,15 +57,24 @@ module Admin
       assert_select 'a[href$="/note1abc"]'
     end
 
-    { 'with' => 'foo', 'without' => nil }.each do |description, query|
-      test "should search the syncs #{description} query" do
-        FactoryBot.create(:merchant_sync, :success, payload_added_merchants: { foo: 'bar' })
-        sign_in_with_role(:super_admin)
+    test 'should list only the syncs matching the query' do
+      other_sync = FactoryBot.create(:merchant_sync, :success, payload_added_merchants: { baz: 'bar' })
+      sign_in_with_role(:super_admin)
 
-        get '/admin/merchant_syncs', params: { query: query }, as: :turbo_stream
+      get '/admin/merchant_syncs', params: { query: 'foo' }, as: :turbo_stream
 
-        assert_response :ok
-      end
+      assert_select "#merchant_sync_#{@merchant_sync.id}", count: 1
+      assert_select "#merchant_sync_#{other_sync.id}", count: 0
+    end
+
+    test 'should list every sync without query' do
+      other_sync = FactoryBot.create(:merchant_sync, :success, payload_added_merchants: { baz: 'bar' })
+      sign_in_with_role(:super_admin)
+
+      get '/admin/merchant_syncs', params: { query: '' }, as: :turbo_stream
+
+      assert_select "#merchant_sync_#{@merchant_sync.id}", count: 1
+      assert_select "#merchant_sync_#{other_sync.id}", count: 1
     end
 
     test 'should display a sync to a super_admin' do
