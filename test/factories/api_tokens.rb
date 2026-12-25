@@ -1,6 +1,6 @@
 FactoryBot.define do
   factory :api_token do
-    name { Faker::Name.name }
+    name { 'Foobar' }
 
     enabled { true }
 

@@ -1,5 +1,5 @@
 FactoryBot.define do
   factory :weblink do
-    url { Faker::Internet.url(host: 'example.com') }
+    url { 'https://example.com' }
   end
 end
