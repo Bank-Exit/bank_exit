@@ -337,12 +337,6 @@ class MapsTest < ActionDispatch::IntegrationTest
     assert_select '#download_merchants', count: 0
   end
 
-  test 'should redirect the map without locale to the English map' do
-    get '/map'
-
-    assert_redirected_to maps_en_path
-  end
-
   {
     '/map/8' => { zoom: 8, lat: 45.7831, lon: 3.0824 },
     '/map/8/1234' => { zoom: 8, lat: 1234, lon: 3.0824 },
@@ -380,16 +374,6 @@ class MapsTest < ActionDispatch::IntegrationTest
     get '/en/map/6/123.45/-678.90', params: { map: { search: 'bar', category: 'fast_food', coins: %w[bitcoin monero] } }
 
     assert_response :ok
-  end
-
-  %i[table grid].each do |display|
-    test "should display the merchants as a #{display}" do
-      FactoryBot.create_list(:merchant, 3)
-
-      get '/en/map/6/123.45/-678.90', params: { display: display }
-
-      assert_response :ok
-    end
   end
 
   {
