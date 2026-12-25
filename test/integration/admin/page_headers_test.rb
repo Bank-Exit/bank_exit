@@ -6,12 +6,11 @@ module Admin
       sign_in_with_role(:super_admin)
     end
 
-    { merchants: 2, directories: 2, ecosystem_items: 2, users: 0 }.each do |list, images|
-      test "should show a banner with #{images} images above the #{list}" do
+    { merchants: 1, directories: 1, ecosystem_items: 1, users: 0 }.each do |list, images|
+      test "should show a banner with #{images} #{'image'.pluralize(images)} above the #{list}" do
         get polymorphic_path([:admin, list])
 
         assert_select 'main > header.bg-glow h1', count: 1
-        # The light and the dark versions of the illustration.
         assert_select 'main > header img', count: images
       end
     end
