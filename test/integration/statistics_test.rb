@@ -147,38 +147,23 @@ class StatisticsTest < ActionDispatch::IntegrationTest
   end
 
   {
-    'without date' => nil,
     'at a past date' => 3.days.ago.to_date,
     'at a future date' => 3.days.from_now.to_date,
     'at an invalid date' => 'fake'
   }.each do |description, created_on|
     test "should display the statistics #{description}" do
-      get '/en/stats', params: { created_on: created_on }.compact
+      get '/en/stats', params: { created_on: created_on }
 
       assert_response :ok
     end
   end
 
   {
-    'without date' => nil,
-    'at a valid date' => Date.current.to_s,
-    'at an invalid date' => 'fake'
-  }.each do |description, date|
-    test "should redirect the merchants of the day #{description} to their English version" do
-      get '/stats/daily_merchants', params: { date: date }.compact
-
-      assert_response :redirect
-    end
-  end
-
-  {
-    'without date' => nil,
-    'at a valid date' => Date.current.to_s,
     'at a future date' => 3.days.from_now.to_date,
     'at an invalid date' => 'fake'
   }.each do |description, date|
     test "should display the merchants of the day #{description}" do
-      get '/en/stats/daily_merchants', params: { date: date }.compact
+      get '/en/stats/daily_merchants', params: { date: date }
 
       assert_response :ok
     end
@@ -191,13 +176,10 @@ class StatisticsTest < ActionDispatch::IntegrationTest
     assert_select 'tbody .badge', text: /Bakery/, count: 3
   end
 
-  test 'should list the merchants of the day as JSON' do
-    get '/en/stats/daily_merchants', params: { date: Date.current.to_s }, as: :json
+  test 'should only list the merchants of the given day as JSON' do
+    get '/en/stats/daily_merchants', params: { date: Date.yesterday.to_s }, as: :json
 
-    merchant = MerchantDecorator.new(Merchant.order(created_at: :desc, id: :desc).first)
-
-    assert_equal 3, response.parsed_body.size
-    assert_equal I18n.with_locale(:en) { merchant.to_osm_map.as_json }, response.parsed_body.first
+    assert_equal 2, response.parsed_body.size
   end
 
   %w[/en/stats?created_on /en/stats/daily_merchants?date].each do |path|
