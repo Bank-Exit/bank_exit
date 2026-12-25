@@ -21,7 +21,7 @@ class MerchantProposalTest < ActiveSupport::TestCase
 
   test 'should accept a valid email address or none for its author' do
     assert_matches validate_presence_of(:proposition_from).allow_blank, MerchantProposal.new
-    assert_matches allow_values(nil, '', 'foobar@demo.com').for(:proposition_from), MerchantProposal.new
+    assert_matches allow_values(nil, '', 'foobar@example.com').for(:proposition_from), MerchantProposal.new
     assert_not_matches allow_value('foobar').for(:proposition_from), MerchantProposal.new
   end
 

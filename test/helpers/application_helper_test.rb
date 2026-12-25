@@ -14,16 +14,16 @@ class ApplicationHelperTest < ActionView::TestCase
   end
 
   [
-    'http://foobar.test',
-    'https://foobar.test',
-    'www.foobar.test',
-    'http://www.foobar.test',
-    'https://www.foobar.test',
-    'https://www.foobar.test/',
-    'https://www.foobar.test/?foo=bar'
+    'http://example.com',
+    'https://example.com',
+    'www.example.com',
+    'http://www.example.com',
+    'https://www.example.com',
+    'https://www.example.com/',
+    'https://www.example.com/?foo=bar'
   ].each do |url|
     test "should display #{url} as its host" do
-      assert_equal 'foobar.test', display_url(url)
+      assert_equal 'example.com', display_url(url)
     end
   end
 

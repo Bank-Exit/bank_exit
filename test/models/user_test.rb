@@ -126,7 +126,7 @@ class UserTest < ActiveSupport::TestCase
     user = user_with_sessions
 
     assert_no_difference -> { user.sessions.count } do
-      user.update!(email_address: 'new@demo.test')
+      user.update!(email_address: 'new@example.com')
     end
   end
 

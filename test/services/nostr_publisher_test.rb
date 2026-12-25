@@ -3,7 +3,7 @@ require 'test_helper'
 class NostrPublisherTest < ActiveSupport::TestCase
   NOSTR_ENV = {
     'NOSTR_PRIVATE_KEY' => 'private_key',
-    'NOSTR_RELAYS_URLS' => 'wss://demo.test',
+    'NOSTR_RELAYS_URLS' => 'wss://example.com',
     'NOSTR_BANK_EXIT_PUBKEY' => 'mynostrpubkey'
   }.freeze
 
@@ -64,10 +64,10 @@ class NostrPublisherTest < ActiveSupport::TestCase
   test 'should publish the same signed event on every given relay' do
     merchant_sync = create_sync_of(FactoryBot.create(:merchant, :bitcoin, original_identifier: 'node/123'))
 
-    publish(merchant_sync, relays: ['wss://foobar.test', 'wss://lorem.ipsum'], env: { 'NOSTR_RELAYS_URLS' => nil })
+    publish(merchant_sync, relays: ['wss://example.org', 'wss://example.net'], env: { 'NOSTR_RELAYS_URLS' => nil })
 
-    assert_equal [{ private_key: 'private_key', relay: 'wss://foobar.test' },
-                  { private_key: 'private_key', relay: 'wss://lorem.ipsum' }], @client_options
+    assert_equal [{ private_key: 'private_key', relay: 'wss://example.org' },
+                  { private_key: 'private_key', relay: 'wss://example.net' }], @client_options
     assert_equal 1, @client.calls[:sign]
     assert_equal [[event, true]] * 2, @client.published
     assert_equal event.as_json, merchant_sync.nostr_event.payload_event
@@ -79,7 +79,7 @@ class NostrPublisherTest < ActiveSupport::TestCase
     response = publish(merchant_sync)
 
     assert_equal ACCEPTED, response
-    assert_equal [{ private_key: 'private_key', relay: 'wss://demo.test' }], @client_options
+    assert_equal [{ private_key: 'private_key', relay: 'wss://example.com' }], @client_options
     assert_equal 1, @client.calls[:connect]
     assert_instance_of Nostr::Event, event
   end
@@ -151,7 +151,7 @@ class NostrPublisherTest < ActiveSupport::TestCase
     @client = FakeClient.new(-> { REJECTED }, -> { ACCEPTED })
     merchant_sync = create_sync_of(*create_new_merchants)
 
-    publish(merchant_sync, relays: ['wss://foobar.test', 'wss://lorem.ipsum'])
+    publish(merchant_sync, relays: ['wss://example.org', 'wss://example.net'])
 
     assert_equal '1234567890', merchant_sync.nostr_event.event_identifier
     assert merchant_sync.nostr_event.payload_response.dig('data', 'success')

@@ -66,7 +66,7 @@ module Admin
     test 'should let a super_admin update a user' do
       sign_in_with_role(:super_admin)
 
-      patch "/admin/users/#{@user.id}", params: { user: { email_address: 'newemail@demo.test' } }
+      patch "/admin/users/#{@user.id}", params: { user: { email_address: 'newemail@example.com' } }
 
       assert_redirected_to admin_users_path
       assert_equal I18n.t('admin.users.update.notice'), flash[:notice]
@@ -109,7 +109,7 @@ module Admin
     end
 
     test_access_restricted_to ALLOWED_ROLES, 'update a user' do
-      patch "/admin/users/#{@user.id}", params: { user: { email_address: 'newemail@demo.test' } }
+      patch "/admin/users/#{@user.id}", params: { user: { email_address: 'newemail@example.com' } }
     end
 
     test_access_restricted_to ALLOWED_ROLES, 'delete a user' do

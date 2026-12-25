@@ -12,7 +12,7 @@ module Merchants
       'shop' => 'jewelry',
       'source' => 'foobar',
       'survey:date' => '2024-07-23',
-      'website' => 'https://foobar.com/',
+      'website' => 'https://example.com/',
       'contact:facebook' => 'https://facebook.com/profile.php?id=foobar'
     }.freeze
 
@@ -34,15 +34,15 @@ module Merchants
       'the contact street' => [{ 'contact:street' => 'Liberty Street' }, { street: 'Liberty Street' }],
       'the place as street' => [{ 'addr:place' => 'Liberty Street' }, { street: 'Liberty Street' }],
       'no street' => [{}, { street: nil }],
-      'the website' => [{ 'website' => 'https://mywebsite.com' }, { website: 'https://mywebsite.com' }],
-      'the website without its parameters' => [{ 'website' => 'https://mywebsite.com/foobar?foo=bar' },
-                                               { website: 'https://mywebsite.com/foobar' }],
+      'the website' => [{ 'website' => 'https://example.com' }, { website: 'https://example.com' }],
+      'the website without its parameters' => [{ 'website' => 'https://example.com/foobar?foo=bar' },
+                                               { website: 'https://example.com/foobar' }],
       'no website' => [{ 'website' => nil }, { website: nil }],
-      'the contact website' => [{ 'website' => nil, 'contact:website' => 'https://mywebsite.com' },
-                                { website: 'https://mywebsite.com' }],
+      'the contact website' => [{ 'website' => nil, 'contact:website' => 'https://example.com' },
+                                { website: 'https://example.com' }],
       'the contact website without its parameters' => [
-        { 'website' => nil, 'contact:website' => 'https://mywebsite.com/foobar?foo=bar' },
-        { website: 'https://mywebsite.com/foobar' }
+        { 'website' => nil, 'contact:website' => 'https://example.com/foobar?foo=bar' },
+        { website: 'https://example.com/foobar' }
       ],
       'no phone' => [{ 'phone' => nil }, { phone: nil }],
       'the phone' => [{ 'phone' => '+1234567890' }, { phone: '+1234567890' }],

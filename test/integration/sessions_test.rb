@@ -1,7 +1,7 @@
 require 'test_helper'
 
 class SessionsTest < ActionDispatch::IntegrationTest
-  CREDENTIALS = { email_address: 'foobar@demo.test', password: 'password' }.freeze
+  CREDENTIALS = { email_address: 'foobar@example.com', password: 'password' }.freeze
 
   test 'should redirect the session without locale to the login form' do
     get '/session'
@@ -33,9 +33,9 @@ class SessionsTest < ActionDispatch::IntegrationTest
 
   {
     'without credentials' => { email_address: '', password: '' },
-    'with invalid credentials' => { email_address: 'fake@demo.test', password: 'fake' },
+    'with invalid credentials' => { email_address: 'fake@example.com', password: 'fake' },
     # `User.authenticate_by` raises an `ArgumentError` without password
-    'without password' => { email_address: 'fake@demo.test' }
+    'without password' => { email_address: 'fake@example.com' }
   }.each do |description, credentials|
     test "should not log in #{description}" do
       post '/en/session', params: { session: credentials }
@@ -114,7 +114,7 @@ class SessionsTest < ActionDispatch::IntegrationTest
 
   test 'should render the login page after a failed login submitted by Turbo' do
     post '/en/session',
-         params: { session: { email_address: 'unknown@demo.test', password: 'unknown' } },
+         params: { session: { email_address: 'unknown@example.com', password: 'unknown' } },
          headers: turbo_form_headers
     follow_redirect!(headers: turbo_form_headers)
 

@@ -19,7 +19,7 @@ class JSONDiffTest < ActiveSupport::TestCase
   end
 
   test 'should add the new keys and remove the missing ones' do
-    diff = JSONDiff.new({ 'name' => 'Shop', 'phone' => '0123' }, { 'name' => 'Shop', 'email' => 'a@b.c' })
+    diff = JSONDiff.new({ 'name' => 'Shop', 'phone' => '0123' }, { 'name' => 'Shop', 'email' => 'foobar@example.com' })
 
     assert_includes removed_html(diff), 'phone'
     assert_includes added_html(diff), 'email'

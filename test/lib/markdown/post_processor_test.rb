@@ -13,7 +13,7 @@ class MarkdownPostProcessorTest < ActiveSupport::TestCase
       '/en/tutorials/session-messaging',
       '#installer-session',
       "http://#{Rails.application.routes.default_url_options[:host]}/en/maps",
-      'mailto:contact@example.test'
+      'mailto:contact@example.com'
     ].each do |href|
       link = process_link(href)
 

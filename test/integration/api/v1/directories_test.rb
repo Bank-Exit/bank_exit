@@ -65,7 +65,7 @@ module API
 
       test 'show should return the coins, contacts and delivery zones of the directory' do
         FactoryBot.create(:coin_wallet, :bitcoin, walletable: @directory)
-        FactoryBot.create(:contact_way, :email, value: 'foo@bar.baz', contactable: @directory)
+        FactoryBot.create(:contact_way, :email, value: 'foo@example.com', contactable: @directory)
         FactoryBot.create(:delivery_zone, :country_japan, deliverable: @directory)
 
         api_get @show_path

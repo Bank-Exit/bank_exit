@@ -7,7 +7,7 @@ class MerchantBlueprintTest < ActiveSupport::TestCase
       identifier: '123456', name: 'FooBar', description: 'Lorem ipsum !', category: 'toys',
       house_number: '1', street: 'Foobar street', postcode: '1234', city: 'Baz', country: 'FR',
       coins: %w[bitcoin monero], last_survey_on: '2025-09-25', opening_hours: '*',
-      website: 'https://foobar.baz', email: 'foo@bar.baz', phone: '111222333',
+      website: 'https://example.com', email: 'foo@example.com', phone: '111222333',
       contact_odysee: 'https://www.odysee.com/FooBar', contact_nostr: 'https://njump.to/npub1foobar'
     )
 
@@ -20,8 +20,8 @@ class MerchantBlueprintTest < ActiveSupport::TestCase
       ask_kyc: nil,
       last_survey_on: '2025-09-25',
       opening_hours: '*',
-      website: 'https://foobar.baz',
-      email: 'foo@bar.baz',
+      website: 'https://example.com',
+      email: 'foo@example.com',
       phone: '111222333',
       merchant_url: Rails.application.routes.url_helpers.merchant_url(merchant),
       address: { house_number: '1', street: 'Foobar street', postcode: '1234', city: 'Baz', country: 'FR' },

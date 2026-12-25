@@ -13,7 +13,7 @@ class MerchantMailerPreview < ActionMailer::Preview
       longitude: '2.209666999999996',
       description: "Eos est harum archit\nMy second line",
       coins: MerchantProposal::ALLOWED_COINS,
-      website: 'https://mywebsite.com',
+      website: 'https://example.com',
       phone: '0102030405',
       contact_session: 'https://example.com/session',
       contact_signal: 'https://example.com/signal',

@@ -15,9 +15,9 @@ module Admin
         user = sign_in_with_role(role)
 
         patch '/admin/profile',
-              params: { user: { email_address: 'newemail@demo.test', password_challenge: 'password' } }
+              params: { user: { email_address: 'newemail@example.com', password_challenge: 'password' } }
 
-        assert_equal 'newemail@demo.test', user.reload.email_address
+        assert_equal 'newemail@example.com', user.reload.email_address
         assert_redirected_to admin_root_path
         assert_equal I18n.t('admin.profiles.update.notice'), flash[:notice]
       end
@@ -36,7 +36,8 @@ module Admin
     end
 
     test_access_restricted_to AdminAccessTestHelper::ROLES, 'update the profile' do
-      patch '/admin/profile', params: { user: { email_address: 'newemail@demo.test', password_challenge: 'password' } }
+      patch '/admin/profile',
+            params: { user: { email_address: 'newemail@example.com', password_challenge: 'password' } }
     end
 
     test 'should log out the other sessions when the password changes' do
@@ -65,9 +66,9 @@ module Admin
       test "should not update the profile #{description}" do
         user = sign_in_with_role(:admin)
 
-        patch '/admin/profile', params: { user: { email_address: 'newemail@demo.test', **challenge } }
+        patch '/admin/profile', params: { user: { email_address: 'newemail@example.com', **challenge } }
 
-        assert_not_equal 'newemail@demo.test', user.reload.email_address
+        assert_not_equal 'newemail@example.com', user.reload.email_address
         assert_response :unprocessable_content
         assert_includes response.parsed_body.text, I18n.t('errors.messages.invalid')
       end

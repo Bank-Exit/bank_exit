@@ -2,11 +2,11 @@ require 'test_helper'
 
 class AnnouncementsHelperTest < ActionView::TestCase
   test 'should detect an external URL' do
-    assert announcement_external_link?('https://example.test/page')
+    assert announcement_external_link?('https://example.com/page')
   end
 
   test 'should detect an external URL in uppercase' do
-    assert announcement_external_link?('HTTP://EXAMPLE.TEST')
+    assert announcement_external_link?('HTTP://EXAMPLE.COM')
   end
 
   test 'should not consider a bank-exit.org URL as external' do

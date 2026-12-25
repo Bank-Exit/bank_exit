@@ -13,16 +13,16 @@ class ContactWayTest < ActiveSupport::TestCase
   test 'should require a valid email address for an email' do
     contact_way = FactoryBot.build_stubbed(:contact_way, :email)
 
-    assert_matches allow_value('foobar@test.com').for(:value), contact_way
-    assert_not_matches allow_values(nil, 'foobar', 'https://foobar.com').for(:value), contact_way
+    assert_matches allow_value('foobar@example.com').for(:value), contact_way
+    assert_not_matches allow_values(nil, 'foobar', 'https://example.com').for(:value), contact_way
   end
 
   test 'should require a valid URL for a website' do
     contact_way = FactoryBot.build_stubbed(:contact_way, :website)
 
-    assert_matches allow_values('https://foobar.com', 'http://foobar.com', 'foobar.com', 'foobar.com/index.html',
-                                'foobar.finance').for(:value), contact_way
-    assert_not_matches allow_values(nil, 'foobar', 'foobar@test.com').for(:value), contact_way
+    assert_matches allow_values('https://example.com', 'http://example.com', 'example.com', 'example.com/index.html',
+                                'foobar.example').for(:value), contact_way
+    assert_not_matches allow_values(nil, 'foobar', 'foobar@example.com').for(:value), contact_way
   end
 
   test 'should accept a SimpleX identifier or link' do
@@ -33,7 +33,7 @@ class ContactWayTest < ActiveSupport::TestCase
   # Roles whose value is not turned into an URL by {SocialUrlPrefixer}.
   %i[substack nostr simplex].each do |role|
     test "should accept a handle or an URL for #{role}" do
-      assert_matches allow_values('foobar', 'https://foobar.com', 'http://foobar.com').for(:value),
+      assert_matches allow_values('foobar', 'https://example.com', 'http://example.com').for(:value),
                      FactoryBot.build(:contact_way, role)
     end
 
@@ -46,7 +46,7 @@ class ContactWayTest < ActiveSupport::TestCase
     end
   end
 
-  ['https://foobar.com', 'xmpp:foo@bar.com', '@foobar'].each do |value|
+  ['https://example.com', 'xmpp:foo@example.com', '@foobar'].each do |value|
     test "should consider #{value} as a safe link" do
       assert_predicate FactoryBot.build(:contact_way, value: value), :safe_link?
     end

@@ -16,15 +16,15 @@ class SchemaDotOrgPlacesHelperTest < ActionView::TestCase
 
   test 'should give the contacts of a directory their own properties' do
     directory = FactoryBot.create(:directory)
-    FactoryBot.create(:contact_way, :email, value: 'foo@example.test', contactable: directory)
+    FactoryBot.create(:contact_way, :email, value: 'foo@example.com', contactable: directory)
     FactoryBot.create(:contact_way, :phone, value: '+33123456789', contactable: directory)
-    FactoryBot.create(:contact_way, :website, value: 'https://foo.example.test', contactable: directory)
+    FactoryBot.create(:contact_way, :website, value: 'https://foo.example.com', contactable: directory)
     twitter = FactoryBot.create(:contact_way, :twitter, value: 'foo', contactable: directory)
 
     json = schema_dot_org_directory(directory)
 
     assert_equal(
-      { email: 'foo@example.test', telephone: '+33123456789', url: 'https://foo.example.test',
+      { email: 'foo@example.com', telephone: '+33123456789', url: 'https://foo.example.com',
         sameAs: [twitter.value] },
       json.slice(:email, :telephone, :url, :sameAs)
     )

@@ -5,7 +5,7 @@ module Merchants
     test 'should convert a merchant proposal to OSM tags' do
       merchant_proposal = FactoryBot.build_stubbed(
         :merchant_proposal,
-        name: 'John Doe', email: 'foobar@demo.test', phone: '+1234567890', website: 'https://foobar.test',
+        name: 'John Doe', email: 'foobar@example.com', phone: '+1234567890', website: 'https://example.com',
         category: :bakery, street: '1 Foobar Street', postcode: '1234ABC', city: 'Barbaz', country: 'CH',
         coins: %w[bitcoin monero gold], ask_kyc: false, description: 'Lorem ipsum dolor sit amet',
         contact_twitter: 'foobarbaz', contact_facebook: 'https://facebook.com/Foobar', last_survey_on: '2025-11-11',
@@ -16,9 +16,9 @@ module Merchants
         name=John Doe
         category=Bakery
         description=Lorem ipsum dolor sit amet
-        email=foobar@demo.test
+        email=foobar@example.com
         phone=+1234567890
-        website=https://foobar.test
+        website=https://example.com
         addr:street=1 Foobar Street
         addr:postcode=1234ABC
         addr:city=Barbaz

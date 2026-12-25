@@ -3,9 +3,9 @@ require 'test_helper'
 class SEOHelperTest < ActionView::TestCase
   test 'should share the same image on every social network' do
     assert_equal(
-      { og: { image: 'https://foo.test/bar.jpg' },
-        twitter: { card: 'summary', image: 'https://foo.test/bar.jpg' } },
-      share_image_tags('https://foo.test/bar.jpg', card: 'summary')
+      { og: { image: 'https://example.com/bar.jpg' },
+        twitter: { card: 'summary', image: 'https://example.com/bar.jpg' } },
+      share_image_tags('https://example.com/bar.jpg', card: 'summary')
     )
   end
 

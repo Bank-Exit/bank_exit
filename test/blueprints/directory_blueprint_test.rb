@@ -44,15 +44,15 @@ class DirectoryBlueprintTest < ActiveSupport::TestCase
   end
 
   test 'should render the enabled contacts of the directory' do
-    FactoryBot.create(:contact_way, :website, value: 'https://mywebsite.com', contactable: @directory)
-    FactoryBot.create(:contact_way, :email, value: 'myemail@demo.test', contactable: @directory)
+    FactoryBot.create(:contact_way, :website, value: 'https://example.com', contactable: @directory)
+    FactoryBot.create(:contact_way, :email, value: 'myemail@example.com', contactable: @directory)
     FactoryBot.create(:contact_way, :telegram, value: 'https://t.me/foobar', contactable: @directory)
     FactoryBot.create(:contact_way, :facebook, contactable: @directory, enabled: false)
     FactoryBot.create(:contact_way, :matrix)
 
     expected = [
-      { name: 'website', value: 'https://mywebsite.com' },
-      { name: 'email', value: 'myemail@demo.test' },
+      { name: 'website', value: 'https://example.com' },
+      { name: 'email', value: 'myemail@example.com' },
       { name: 'telegram', value: 'https://t.me/foobar' }
     ]
 
