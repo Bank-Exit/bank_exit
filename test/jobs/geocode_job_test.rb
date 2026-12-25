@@ -41,6 +41,7 @@ class GeocodeJobTest < ActiveJob::TestCase
 
     assert_equal 'Atlantis', unknown.reload.value
     assert_nil unknown.country_code
+    assert_nil unknown.outline
   end
 
   test 'should try again later when Nominatim fails' do

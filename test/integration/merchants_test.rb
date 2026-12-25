@@ -5,8 +5,8 @@ class MerchantsTest < ActionDispatch::IntegrationTest
   KYC_BADGES = { true => 'kyc-badge-error', false => 'kyc-badge-success' }.freeze
 
   setup do
-    @merchant = FactoryBot.create(:merchant, :with_address, :with_opening_hours, :with_geometry_polygon,
-                                  :with_all_contacts, :with_logo, :with_banner)
+    @merchant = FactoryBot.create(:merchant, :with_opening_hours, :with_geometry_polygon, :with_all_contacts,
+                                  :with_logo, :with_banner)
   end
 
   test 'should redirect a merchant without locale to its English page' do
@@ -96,6 +96,14 @@ class MerchantsTest < ActionDispatch::IntegrationTest
       assert_includes CGI.unescape(link['href']), url
     end
 
+    test "should guide the first payment of a merchant #{layout}" do
+      merchant = FactoryBot.create(:merchant, :monero, *traits)
+
+      get "/en/merchants/#{merchant.identifier}"
+
+      assert_select '#first_payment a[href="/en/tutorials/cakewallet-monero"]'
+    end
+
     KYC_BADGES.each do |ask_kyc, badge|
       test "should show the KYC badge of a merchant asking KYC at #{ask_kyc} #{layout}" do
         merchant = FactoryBot.create(:merchant, *traits, ask_kyc: ask_kyc)
@@ -104,16 +112,6 @@ class MerchantsTest < ActionDispatch::IntegrationTest
 
         assert_select ".kyc-badge-xl.#{badge}", count: 1
       end
-    end
-  end
-
-  [[], [:with_banner]].each do |traits|
-    test "should guide the first payment of a merchant #{traits.any? ? 'with' : 'without'} banner" do
-      merchant = FactoryBot.create(:merchant, :monero, *traits)
-
-      get "/en/merchants/#{merchant.identifier}"
-
-      assert_select '#first_payment a[href="/en/tutorials/cakewallet-monero"]'
     end
   end
 

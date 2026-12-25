@@ -100,8 +100,7 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
     end
 
     test "should display a merchant and its comments in #{locale}" do
-      merchant = FactoryBot.create(:merchant, :with_address, :with_opening_hours, :with_geometry_polygon,
-                                   :with_all_contacts)
+      merchant = FactoryBot.create(:merchant, :with_opening_hours, :with_geometry_polygon, :with_all_contacts)
       FactoryBot.create_list(:comment, 3, commentable: merchant)
       FactoryBot.create(:comment, :flagged)
 

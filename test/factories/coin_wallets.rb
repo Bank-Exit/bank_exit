@@ -25,8 +25,6 @@ FactoryBot.define do
       coin { :june }
       public_address { generate(:june_key) }
     end
-
-    coin { :bitcoin }
   end
 
   sequence :bitcoin_address do |n|

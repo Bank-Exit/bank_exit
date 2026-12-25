@@ -232,16 +232,10 @@ class FetchMerchantsTest < ActiveSupport::TestCase
   test 'should attach the GeoJSON to the sync' do
     sync
 
-    assert_predicate MerchantSync.last.raw_json, :attached?
-    assert_statuses 'success', attach_json: 'success'
-  end
-
-  test 'should attach the GeoJSON as JSON' do
-    sync
-
     geojson = JSON.parse(MerchantSync.last.raw_json.download)
 
     assert_equal 'FeatureCollection', geojson['type']
+    assert_statuses 'success', attach_json: 'success'
   end
 
   test 'should fail the sync when the GeoJSON cannot be attached' do
