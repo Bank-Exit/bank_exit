@@ -109,7 +109,11 @@ class SessionsTest < ActionDispatch::IntegrationTest
   end
 
   test 'should log out to the login form' do
-    delete '/en/session'
+    sign_in_as FactoryBot.create(:user)
+
+    assert_difference 'Session.count', -1 do
+      delete '/en/session'
+    end
 
     assert_redirected_to new_session_en_path
   end
