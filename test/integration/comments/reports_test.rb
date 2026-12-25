@@ -32,7 +32,9 @@ module Comments
     end
 
     test 'should not find the report form of an unknown comment' do
-      get '/en/merchants/fakeID/comments/fakeID/report/new', as: :turbo_stream
+      merchant = FactoryBot.create(:merchant)
+
+      get "/en/merchants/#{merchant.to_param}/comments/unknown/report/new", as: :turbo_stream
 
       assert_response :not_found
     end
