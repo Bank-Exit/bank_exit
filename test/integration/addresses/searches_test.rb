@@ -11,6 +11,7 @@ module Addresses
       get '/addresses/search', as: :json
 
       assert_response :ok
+      assert_equal [], response.parsed_body
     end
 
     test 'should list the addresses found by Nominatim' do
