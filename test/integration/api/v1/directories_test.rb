@@ -12,12 +12,12 @@ module API
         @show_path = "#{INDEX_PATH}/#{@directory.id}"
       end
 
-      test 'index should require a live token' do
+      test 'should require a live token to list the directories' do
         assert_api_unauthorized INDEX_PATH
         assert_api_forbidden INDEX_PATH
       end
 
-      test 'index should list the directories' do
+      test 'should list the directories' do
         api_get INDEX_PATH
 
         assert_api_conform status: 200
@@ -28,7 +28,7 @@ module API
         )
       end
 
-      test 'index should link the other pages' do
+      test 'should link the other pages of the directories' do
         FactoryBot.create_list(:directory, 2)
 
         api_get INDEX_PATH, page: 2, per: 1
@@ -37,7 +37,7 @@ module API
         assert_equal %w[first last next previous], json['links'].keys.sort
       end
 
-      test 'index should accept every documented filter' do
+      test 'should accept every documented filter' do
         # `world` wins over the other zones, so nothing is geocoded
         api_get INDEX_PATH,
                 query: 'Title', coins: %w[monero bitcoin], category: 'food',
@@ -48,12 +48,12 @@ module API
         assert_api_conform status: 200
       end
 
-      test 'show should require a live token' do
+      test 'should require a live token to show a directory' do
         assert_api_unauthorized @show_path
         assert_api_forbidden @show_path
       end
 
-      test 'show should return the directory' do
+      test 'should return the directory' do
         api_get @show_path
 
         assert_api_conform status: 200
@@ -63,7 +63,7 @@ module API
         assert_includes json['links'], 'self'
       end
 
-      test 'show should return the coins, contacts and delivery zones of the directory' do
+      test 'should return the coins, contacts and delivery zones of the directory' do
         FactoryBot.create(:coin_wallet, :bitcoin, walletable: @directory)
         FactoryBot.create(:contact_way, :email, value: 'foo@example.com', contactable: @directory)
         FactoryBot.create(:delivery_zone, :country_japan, deliverable: @directory)
@@ -75,7 +75,7 @@ module API
         assert_equal %w[country], json.dig('data', 'attributes', 'delivery_zones').pluck('name')
       end
 
-      test 'show should include the comments when with_comments is true' do
+      test 'should include the comments of the directory when with_comments is true' do
         FactoryBot.create(:comment, commentable: @directory)
 
         api_get @show_path, with_comments: true
@@ -84,7 +84,7 @@ module API
         assert_equal 1, json.dig('data', 'attributes', 'comments').size
       end
 
-      test 'show should not return a disabled directory' do
+      test 'should not return a disabled directory' do
         @directory.update!(enabled: false)
 
         api_get @show_path
@@ -92,7 +92,7 @@ module API
         assert_api_conform status: 404
       end
 
-      test 'show should return an error when the directory does not exist' do
+      test 'should return an error when the directory does not exist' do
         api_get "#{INDEX_PATH}/unknown"
 
         assert_api_conform status: 404

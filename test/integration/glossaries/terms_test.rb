@@ -5,7 +5,7 @@ module Glossaries
     test 'should render the definition in the frame of the tooltip' do
       get '/fr/glossary/terms/KYC', headers: { 'Turbo-Frame' => 'glossary-term-2' }
 
-      assert_response :success
+      assert_response :ok
       assert_select 'turbo-frame#glossary-term-2 dfn', text: 'KYC'
       assert_select 'p', text: /Know Your Customer\s+Connaissance du client/
       assert_select %(a[href="/fr/glossary#KYC"]), text: 'Voir dans le glossaire'

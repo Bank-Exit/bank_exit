@@ -12,12 +12,12 @@ module API
         @show_path = "#{INDEX_PATH}/#{@merchant.identifier}"
       end
 
-      test 'index should require a live token' do
+      test 'should require a live token to list the merchants' do
         assert_api_unauthorized INDEX_PATH
         assert_api_forbidden INDEX_PATH
       end
 
-      test 'index should ignore a token given in the URL' do
+      test 'should ignore a token given in the URL' do
         token = FactoryBot.create(:api_token, :live)
 
         get INDEX_PATH, params: { token: token.token }
@@ -25,7 +25,7 @@ module API
         assert_response :unauthorized
       end
 
-      test 'index should list the merchants' do
+      test 'should list the merchants' do
         api_get INDEX_PATH
 
         assert_api_conform status: 200
@@ -36,7 +36,7 @@ module API
         )
       end
 
-      test 'index should link the other pages' do
+      test 'should link the other pages of the merchants' do
         FactoryBot.create_list(:merchant, 2)
 
         api_get INDEX_PATH, page: 2, per: 1
@@ -45,7 +45,7 @@ module API
         assert_equal %w[first last next previous], json['links'].keys.sort
       end
 
-      test 'index should accept every documented filter' do
+      test 'should accept every documented filter' do
         api_get INDEX_PATH,
                 query: 'Merchant', coins: %w[monero bitcoin], category: 'bakery',
                 country: 'FR', continent: 'EU', no_kyc: true, with_atms: true,
@@ -54,7 +54,7 @@ module API
         assert_api_conform status: 200
       end
 
-      test 'index should combine the filters' do
+      test 'should combine the filters' do
         matching = FactoryBot.create(:merchant, :monero, ask_kyc: false)
         FactoryBot.create(:merchant, :monero, ask_kyc: true)
         FactoryBot.create(:merchant, :bitcoin, ask_kyc: false)
@@ -64,7 +64,7 @@ module API
         assert_equal [matching.identifier], json['data'].pluck('id')
       end
 
-      test 'index should only include the ATMs when with_atms is true' do
+      test 'should only include the ATMs when with_atms is true' do
         atm = FactoryBot.create(:merchant, category: 'atm')
 
         api_get INDEX_PATH
@@ -80,12 +80,12 @@ module API
         assert_equal [@merchant.identifier, atm.identifier].sort, json['data'].pluck('id').sort
       end
 
-      test 'show should require a live token' do
+      test 'should require a live token to show a merchant' do
         assert_api_unauthorized @show_path
         assert_api_forbidden @show_path
       end
 
-      test 'show should return the merchant' do
+      test 'should return the merchant' do
         api_get @show_path
 
         assert_api_conform status: 200
@@ -95,7 +95,7 @@ module API
         assert_includes json['links'], 'self'
       end
 
-      test 'show should only include the filled social contacts' do
+      test 'should only include the filled social contacts' do
         contacts = { 'signal' => '+33612345678', 'odysee' => 'https://odysee.com/@foobar' }
         @merchant.update!(contacts.transform_keys { "contact_#{it}" })
 
@@ -105,7 +105,7 @@ module API
         assert_equal contacts, json.dig('data', 'attributes', 'social_contacts')
       end
 
-      test 'show should accept a merchant without optional values' do
+      test 'should accept a merchant without optional values' do
         @merchant.update!(
           name: nil, category: nil, house_number: nil, street: nil,
           postcode: nil, city: nil, country: nil
@@ -116,7 +116,7 @@ module API
         assert_api_conform status: 200
       end
 
-      test 'show should include the comments when with_comments is true' do
+      test 'should include the comments of the merchant when with_comments is true' do
         FactoryBot.create(:comment, commentable: @merchant)
 
         api_get @show_path, with_comments: true
@@ -125,7 +125,7 @@ module API
         assert_equal 1, json.dig('data', 'attributes', 'comments').size
       end
 
-      test 'show should return an error when the merchant does not exist' do
+      test 'should return an error when the merchant does not exist' do
         api_get "#{INDEX_PATH}/unknown"
 
         assert_api_conform status: 404

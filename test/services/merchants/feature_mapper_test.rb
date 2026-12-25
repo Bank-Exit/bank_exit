@@ -99,23 +99,23 @@ module Merchants
       end
     end
 
-    test 'delivery zone should be read from delivery:zone' do
+    test 'should read the delivery zone from delivery:zone' do
       assert_equal 'Paris', delivery_zone('delivery:zone' => 'Paris')
     end
 
-    test 'delivery zone should be read from delivery:area' do
+    test 'should read the delivery zone from delivery:area' do
       assert_equal 'Paris', delivery_zone('delivery:area' => 'Paris')
     end
 
-    test 'delivery zone should prefer delivery:zone to delivery:area' do
+    test 'should prefer delivery:zone to delivery:area as delivery zone' do
       assert_equal 'Paris', delivery_zone('delivery:zone' => 'Paris', 'delivery:area' => 'France')
     end
 
-    test 'delivery zone should skip a blank delivery:zone' do
+    test 'should skip a blank delivery:zone' do
       assert_equal 'France', delivery_zone('delivery:zone' => '', 'delivery:area' => 'France')
     end
 
-    test 'delivery zone should be nil without any key' do
+    test 'should not have a delivery zone without any key' do
       assert_nil delivery_zone({})
     end
 

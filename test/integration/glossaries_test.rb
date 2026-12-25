@@ -14,7 +14,7 @@ class GlossariesTest < ActionDispatch::IntegrationTest
   test 'should not show the list of a term without articles' do
     stub_method(Glossary, :articles_by_acronym, proc { {} }) { get '/fr/glossary' }
 
-    assert_response :success
+    assert_response :ok
     assert_not_includes css_select('#JSON').text, 'Cité dans'
   end
 end

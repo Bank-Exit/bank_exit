@@ -2,52 +2,52 @@ require 'test_helper'
 
 class AutoLinkerTest < ActiveSupport::TestCase
   {
-    'a text without URL' => [
+    'not change a text without URL' => [
       '<span class="json-string">"Bakery"</span>',
       '<span class="json-string">"Bakery"</span>'
     ],
-    'a URL in an HTML text' => [
+    'link a URL in an HTML text' => [
       '<span class="json-string">"https://example.com/a?b=1&amp;c=2"</span>',
       '<span class="json-string">"<a href="https://example.com/a?b=1&amp;c=2">https://example.com/a?b=1&amp;c=2</a>"</span>'
     ],
-    'a www URL' => [
+    'link a www URL' => [
       'Visit www.example.com',
       'Visit <a href="http://www.example.com">www.example.com</a>'
     ],
-    'URLs followed by a punctuation' => [
+    'link URLs followed by a punctuation' => [
       'Visit https://example.com. Or (https://example.org), or https://en.wikipedia.org/wiki/Foo_(bar).',
       'Visit <a href="https://example.com">https://example.com</a>. ' \
       'Or (<a href="https://example.org">https://example.org</a>), ' \
       'or <a href="https://en.wikipedia.org/wiki/Foo_(bar)">https://en.wikipedia.org/wiki/Foo_(bar)</a>.'
     ],
-    'URLs separated by a semicolon' => [
+    'link URLs separated by a semicolon' => [
       '"https://example.com/;http://example.org;www.example.net"',
       '"<a href="https://example.com/">https://example.com/</a>;' \
       '<a href="http://example.org">http://example.org</a>;' \
       '<a href="http://www.example.net">www.example.net</a>"'
     ],
-    'a URL containing a semicolon' => [
+    'link a URL containing a semicolon' => [
       'https://example.com/shop;lang=fr?page=1',
       '<a href="https://example.com/shop;lang=fr?page=1">https://example.com/shop;lang=fr?page=1</a>'
     ],
-    'an email address' => [
+    'link an email address' => [
       'Write to shop@example.com',
       'Write to <a href="mailto:shop@example.com">shop@example.com</a>'
     ],
-    'an existing link' => [
+    'not link an existing link again' => [
       '<a href="https://example.com">https://example.com</a>',
       '<a href="https://example.com">https://example.com</a>'
     ],
-    'HTML characters around the URL' => [
+    'keep the escaped HTML characters around a URL' => [
       '&lt;b&gt; https://example.com',
       '&lt;b&gt; <a href="https://example.com">https://example.com</a>'
     ],
-    'unsafe HTML' => [
+    'remove the unsafe HTML' => [
       '<script>alert(1)</script><b onclick="alert(1)">https://example.com</b>',
       'alert(1)<b><a href="https://example.com">https://example.com</a></b>'
     ]
   }.each do |description, (text, linked)|
-    test "should link #{description}" do
+    test "should #{description}" do
       assert_equal linked, AutoLinker.call(text)
     end
   end
