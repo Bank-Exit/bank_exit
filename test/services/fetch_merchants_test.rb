@@ -1,7 +1,7 @@
 require 'test_helper'
 
 class FetchMerchantsTest < ActiveSupport::TestCase
-  MERCHANT_IDS = ['node/296731584', 'node/445766280', 'way/125059083'].freeze
+  MERCHANT_IDS = ['node/123', 'node/456', 'way/789'].freeze
 
   # Services called by the sync, replaced to record their calls.
   SIDE_SERVICES = [
@@ -177,8 +177,8 @@ class FetchMerchantsTest < ActiveSupport::TestCase
   end
 
   test 'should store the features before and after the update of a merchant' do
-    old_feature = { 'id' => 'node/296731584', 'properties' => { 'name' => 'Old name' } }
-    FactoryBot.create(:merchant, identifier: '296731584', original_identifier: 'node/296731584',
+    old_feature = { 'id' => 'node/123', 'properties' => { 'name' => 'Old name' } }
+    FactoryBot.create(:merchant, identifier: '123', original_identifier: 'node/123',
                                  raw_feature: old_feature, created_at: 2.days.ago, updated_at: 2.days.ago)
 
     sync
@@ -186,12 +186,12 @@ class FetchMerchantsTest < ActiveSupport::TestCase
     merchant_sync = MerchantSync.last
 
     assert_equal [old_feature], merchant_sync.payload_before_updated_merchants
-    assert_equal ['node/296731584'], merchant_sync.payload_updated_merchants.pluck('id')
+    assert_equal ['node/123'], merchant_sync.payload_updated_merchants.pluck('id')
   end
 
   test 'should not list a merchant updated without change on OpenStreetMap' do
     feature = JSONToGeoJSON.call(JSON.parse(overpass_response))['features'].first
-    FactoryBot.create(:merchant, identifier: '296731584', original_identifier: 'node/296731584',
+    FactoryBot.create(:merchant, identifier: '123', original_identifier: 'node/123',
                                  name: 'Old name', raw_feature: feature,
                                  created_at: 2.days.ago, updated_at: 2.days.ago)
 

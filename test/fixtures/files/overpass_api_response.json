@@ -8,79 +8,79 @@
   "elements": [
     {
       "type": "node",
-      "id": 296731584,
-      "lat": 50.1033539,
-      "lon": 14.4504882,
+      "id": 123,
+      "lat": 50.1,
+      "lon": 14.45,
       "tags": {
         "addr:city": "Praha",
-        "addr:conscriptionnumber": "475",
-        "addr:housenumber": "475/43",
+        "addr:conscriptionnumber": "1",
+        "addr:housenumber": "1/2",
         "addr:postcode": "17000",
-        "addr:street": "Dělnická",
-        "addr:streetnumber": "43",
+        "addr:street": "Foobar",
+        "addr:streetnumber": "2",
         "amenity": "cafe",
         "cuisine": "no",
         "currency:XBT": "yes",
         "currency:XMR": "yes",
-        "email": "kavarna@paralelnipolis.cz",
+        "email": "foobar@example.com",
         "internet_access": "wlan",
         "internet_access:fee": "customers",
-        "internet_access:ssid": "ParalelniPolis",
-        "name": "Bitcoin Coffee",
+        "internet_access:ssid": "Foobar",
+        "name": "Foo merchant",
         "opening_hours": "Mo-Fr 08:00-20:00",
         "payment:lightning": "yes",
         "payment:lightning_contactless": "yes",
         "payment:onchain": "yes",
-        "phone": "+420 773 885 432",
+        "phone": "+420 123 456 789",
         "smoking": "outside",
         "source:addr": "cuzk:ruian",
         "survey:date": "2024-06-08",
         "toilets": "yes",
-        "website": "https://www.paralelnipolis.cz"
+        "website": "https://www.example.com"
       }
     },
     {
       "type": "node",
-      "id": 445766280,
-      "lat": 43.7136389,
-      "lon": 7.261765,
+      "id": 456,
+      "lat": 43.7,
+      "lon": 7.26,
       "tags": {
         "addr:city": "Nice",
-        "addr:housenumber": "30",
+        "addr:housenumber": "1",
         "addr:postcode": "06100",
-        "addr:street": "Av. Alfred Borriglione",
+        "addr:street": "Av. Foobar",
         "amenity": "cafe",
         "cuisine": "bakery",
         "currency:XMR": "yes",
-        "name": "MM salon de thé, pâtisserie, chocolaterie",
+        "name": "Bar, thé, pâtisserie",
         "opening_hours": "Tu-Sa 8:00-19:00",
         "payment:cash": "yes",
         "payment:credit_cards": "yes",
         "payment:cryptocurrencies": "yes",
         "payment:lightning": "yes",
         "payment:onchain": "yes",
-        "phone": "0966845502",
+        "phone": "0102030405",
         "survey:date": "2025-02-13",
-        "website": "https://patisseriemm-nice.com/"
+        "website": "https://example.com/"
       }
     },
     {
       "type": "way",
-      "id": 125059083,
+      "id": 789,
       "center": {
-        "lat": 16.1999045,
-        "lon": -61.4715638
+        "lat": 16.2,
+        "lon": -61.47
       },
       "tags": {
         "addr:city": "Le Gosier",
-        "addr:housenumber": "30",
+        "addr:housenumber": "1",
         "addr:postcode": "97190",
-        "addr:street": "rue Nelson Mandela",
+        "addr:street": "rue Foobar",
         "building": "house",
         "currency:XBT": "yes",
         "currency:XMR": "yes",
-        "description": "health coach; life coaching",
-        "name": "Feel SO'light",
+        "description": "Lorem ipsum; dolor sit amet",
+        "name": "Baz'merchant",
         "office": "company",
         "opening_hours": "Mo-Fr 08:00-18:00",
         "payment:cryptocurrencies": "yes",
@@ -88,7 +88,7 @@
         "payment:onchain": "yes",
         "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2010",
         "survey:date": "2024-08-20",
-        "website": "https://www.feel-so-light.com"
+        "website": "https://www.example.com"
       }
     }
   ]

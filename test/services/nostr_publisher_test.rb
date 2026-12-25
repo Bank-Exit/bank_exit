@@ -105,10 +105,10 @@ class NostrPublisherTest < ActiveSupport::TestCase
 
     bakery = merchants.first
 
-    assert_includes event.content, '**[Bitcoin Coffee](http://example.test/en/merchants/' \
-                                   "#{bakery.identifier}-bitcoin-coffee)** (Bakery) ₿ Bitcoin"
-    assert_includes event.content, 'MM salon de thé, pâtisserie, chocolaterie'
-    assert_includes event.content, 'Feel SO light'
+    assert_includes event.content, '**[Foo merchant](http://example.test/en/merchants/' \
+                                   "#{bakery.identifier}-foo-merchant)** (Bakery) ₿ Bitcoin"
+    assert_includes event.content, 'Bar merchant'
+    assert_includes event.content, 'Baz merchant'
     assert_not_includes event.content, 'Deleted merchant'
   end
 
@@ -183,12 +183,12 @@ class NostrPublisherTest < ActiveSupport::TestCase
   end
 
   test 'should list a merchant without category' do
-    merchant = FactoryBot.create(:merchant, :bitcoin, category: nil, name: 'Bitcoin Coffee',
+    merchant = FactoryBot.create(:merchant, :bitcoin, category: nil, name: 'Foo merchant',
                                                       original_identifier: 'node/123')
 
     publish(create_sync_of(merchant))
 
-    assert_includes event.content, 'Bitcoin Coffee'
+    assert_includes event.content, 'Foo merchant'
   end
 
   test 'should not connect to the relays without new merchants' do
@@ -230,11 +230,11 @@ class NostrPublisherTest < ActiveSupport::TestCase
   # @return [Array<Merchant>] Bitcoin merchants, the first of them being a bakery
   def create_new_merchants
     [
-      FactoryBot.create(:merchant, :bitcoin, original_identifier: 'node/123', name: 'Bitcoin Coffee',
+      FactoryBot.create(:merchant, :bitcoin, original_identifier: 'node/123', name: 'Foo merchant',
                                              category: 'bakery'),
       FactoryBot.create(:merchant, :bitcoin, original_identifier: 'node/456',
-                                             name: 'MM salon de thé, pâtisserie, chocolaterie'),
-      FactoryBot.create(:merchant, :bitcoin, original_identifier: 'way/789', name: 'Feel SO light')
+                                             name: 'Bar merchant'),
+      FactoryBot.create(:merchant, :bitcoin, original_identifier: 'way/789', name: 'Baz merchant')
     ]
   end
 
