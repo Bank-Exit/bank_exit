@@ -28,6 +28,7 @@ class FetchMerchants < ApplicationService
 
   def prepare
     @merchant_sync = MerchantSync.find_or_create_by!(
+      mode: :sync,
       status: :pending,
       instigator: instigator
     ) do |merchant_sync|

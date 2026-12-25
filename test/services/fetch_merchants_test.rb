@@ -61,6 +61,14 @@ class FetchMerchantsTest < ActiveSupport::TestCase
     assert_predicate merchant_sync.reload, :success?
   end
 
+  test 'should not take over an interrupted clearing' do
+    clearing = FactoryBot.create(:merchant_sync, :pending, mode: :clear, ended_at: nil)
+
+    assert_difference(-> { MerchantSync.sync.success.count }, 1) { sync }
+
+    assert_predicate clearing.reload, :pending?
+  end
+
   # Overpass API
 
   test 'should save the merchants of Overpass' do
