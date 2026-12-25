@@ -232,9 +232,12 @@ class MerchantIconTest < ActiveSupport::TestCase
   end
 
   test 'should only use icons of the spritesheet' do
-    spritesheet_icons = Rails.public_path.join('map/spritesheet.svg').read.scan(/<symbol[^>]* id="([^"]+)"/).flatten
+    assert_empty used_icons - spritesheet_icons
+  end
 
-    assert_empty MerchantIcon::CATEGORIES_BY_ICON.keys - spritesheet_icons
+  # Every visitor of the map downloads the whole file.
+  test 'should not have unused icons in the spritesheet' do
+    assert_empty spritesheet_icons - used_icons
   end
 
   test 'should map each category to a single icon' do
@@ -253,5 +256,13 @@ class MerchantIconTest < ActiveSupport::TestCase
 
   def categories
     MerchantIcon::CATEGORIES_BY_ICON.values.flatten
+  end
+
+  def used_icons
+    [*MerchantIcon::CATEGORIES_BY_ICON.keys, MerchantIcon::DEFAULT_ICON]
+  end
+
+  def spritesheet_icons
+    Rails.public_path.join('map/spritesheet.svg').read.scan(/<symbol[^>]* id="([^"]+)"/).flatten
   end
 end
