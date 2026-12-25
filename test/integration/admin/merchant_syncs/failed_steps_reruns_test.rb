@@ -14,9 +14,11 @@ module Admin
       test 'should offer to run the failed steps again from the details of the sync' do
         sign_in_with_role(:super_admin)
 
-        get "/admin/merchant_syncs/#{@merchant_sync.id}", as: :turbo_stream
+        get "/en/admin/merchant_syncs/#{@merchant_sync.id}", as: :turbo_stream
 
-        assert_select 'a[href$="/failed_steps_rerun"]', count: 1
+        path = "/en/admin/merchant_syncs/#{@merchant_sync.id}/failed_steps_rerun"
+
+        assert_select %(a[data-turbo-method="post"][href="#{path}"]), count: 1
       end
 
       test 'should let a super_admin run the failed steps again in a single job' do
@@ -51,16 +53,6 @@ module Admin
         assert_no_enqueued_jobs { rerun }
 
         assert_access_denied
-      end
-
-      test 'should offer to run the failed steps again at the bottom of the details of the sync' do
-        sign_in_with_role(:super_admin)
-
-        get "/en/admin/merchant_syncs/#{@merchant_sync.id}", as: :turbo_stream
-
-        path = "/en/admin/merchant_syncs/#{@merchant_sync.id}/failed_steps_rerun"
-
-        assert_select %(a[data-turbo-method="post"][href="#{path}"])
       end
 
       test_access_restricted_to %i[super_admin], 'run the failed steps of a sync again' do
