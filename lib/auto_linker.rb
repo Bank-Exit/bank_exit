@@ -12,7 +12,11 @@ class AutoLinker
     ActionView::Helpers::SanitizeHelper.sanitizer_vendor.safe_list_sanitizer.allowed_attributes + %w[target rel]
   ).freeze
 
-  URL_PATTERN = %r{(?:https?://|www\.)[^\s<>"']+}i
+  URL_START = %r{https?://|www\.}i
+
+  # A semicolon is valid in a URL, unless it separates it from another one, as
+  # in the multiple values of OpenStreetMap: `https://foo.com;https://bar.com`.
+  URL_PATTERN = /#{URL_START}(?:(?!;#{URL_START})[^\s<>"'])+/i
   EMAIL_PATTERN = /[\w.%+-]+@[\w-]+(?:\.[\w-]+)+/
 
   # Trailing punctuation, which ends the sentence rather than the URL.

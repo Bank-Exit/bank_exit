@@ -20,6 +20,16 @@ class AutoLinkerTest < ActiveSupport::TestCase
       'Or (<a href="https://example.org">https://example.org</a>), ' \
       'or <a href="https://en.wikipedia.org/wiki/Foo_(bar)">https://en.wikipedia.org/wiki/Foo_(bar)</a>.'
     ],
+    'URLs separated by a semicolon' => [
+      '"https://example.com/;http://example.org;www.example.net"',
+      '"<a href="https://example.com/">https://example.com/</a>;' \
+      '<a href="http://example.org">http://example.org</a>;' \
+      '<a href="http://www.example.net">www.example.net</a>"'
+    ],
+    'a URL containing a semicolon' => [
+      'https://example.com/shop;lang=fr?page=1',
+      '<a href="https://example.com/shop;lang=fr?page=1">https://example.com/shop;lang=fr?page=1</a>'
+    ],
     'an email address' => [
       'Write to shop@example.com',
       'Write to <a href="mailto:shop@example.com">shop@example.com</a>'
