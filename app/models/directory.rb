@@ -6,7 +6,7 @@ class Directory < ApplicationRecord
   include MobilitySearchable
 
   # Nested records of a proposal, by association. Each delivery zone queries
-  # Nominatim.
+  # Nominatim, see {GeocodeJob}.
   MAX_NESTED_RECORDS = {
     delivery_zones: 20,
     weblinks: 20

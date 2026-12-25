@@ -207,6 +207,19 @@ module Admin
       end
     end
 
+    test 'should geocode the updated address of a directory in the background' do
+      sign_in_with_role(:super_admin)
+
+      stub_method(Geocoder, :search, ->(*) { flunk 'The address must be geocoded in the background' }) do
+        patch "/en/admin/directory/#{@directory.id}", params: {
+          directory: { address_attributes: { label: 'Madrid' } }
+        }
+      end
+      perform_enqueued_jobs(only: GeocodeJob)
+
+      assert_equal 'Madrid', @directory.reload.address.city
+    end
+
     test 'should list the spotlight, the coins and the update of a directory' do
       @directory.update!(spotlight: true)
       FactoryBot.create(:coin_wallet, :bitcoin, walletable: @directory)

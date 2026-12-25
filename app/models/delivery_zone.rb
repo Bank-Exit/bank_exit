@@ -40,13 +40,19 @@ class DeliveryZone < ApplicationRecord
   before_validation :assign_country_and_continent, if: :country?
   before_validation :assign_continent, if: :continent?
 
-  after_validation :geocode, if: :geocode?
-  # After the geocoding, which gives the country to search in.
-  after_validation :assign_outline, if: :outline_outdated?
+  after_save_commit -> { GeocodeJob.perform_later(self) }, if: :saved_change_to_place?
 
   scope :enabled, -> { where(enabled: true) }
 
   validates :value, presence: true, unless: :world?
+
+  # Also finds the outline of the zone. The codes of the other modes are known
+  # without geocoding, see the callbacks above.
+  def geocode
+    super if city? || department?
+    # After the geocoding, which gives the country to search in.
+    self.outline = DeliveryZones::FetchOutline.call(self)
+  end
 
   private
 
@@ -65,16 +71,8 @@ class DeliveryZone < ApplicationRecord
     self.continent_code = value
   end
 
-  def assign_outline
-    self.outline = DeliveryZones::FetchOutline.call(self)
-  end
-
-  def outline_outdated?
-    errors.none? && (mode_changed? || value_changed?)
-  end
-
-  def geocode?
-    (city? || department?) && value_changed?
+  def saved_change_to_place?
+    saved_change_to_mode? || saved_change_to_value?
   end
 
   def continent_for_country_code(country_code)

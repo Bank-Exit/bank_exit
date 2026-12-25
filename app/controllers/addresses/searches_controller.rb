@@ -6,7 +6,7 @@ module Addresses
 
     # @route GET /addresses/search (addresses_search)
     def show
-      results = Geocoder.search(params[:q], lookup: @lookup)
+      results = SafeGeocoder.search(params[:q], lookup: @lookup)
 
       render json: labels(results).map { |label| { value: label, text: label } }
     end

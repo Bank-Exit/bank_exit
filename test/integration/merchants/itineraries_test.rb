@@ -179,6 +179,15 @@ module Merchants
       assert_select '.alert-warning', text: I18n.t('merchants.itineraries.details.no_results', locale: :en)
     end
 
+    test 'should display no result when Nominatim does not answer' do
+      stub_method(Geocoder, :search, ->(*) { raise Geocoder::LookupTimeout }) do
+        post_itinerary(my_address: 'Paris')
+      end
+
+      assert_response :ok
+      assert_select '.alert-warning', text: I18n.t('merchants.itineraries.details.no_results', locale: :en)
+    end
+
     test 'should compute the itinerary until the rate limit' do
       stub_osrm_success
 

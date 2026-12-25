@@ -48,7 +48,7 @@ module Directories
     end
 
     def geocoded_location
-      result = Geocoder.search(filter_value).first
+      result = SafeGeocoder.search(filter_value).first
       return unless result
 
       country_code = result.country_code&.upcase

@@ -46,6 +46,14 @@ module Admin
         assert_equal 'Paris', directory.address.label
       end
 
+      test 'should geocode the address of the directory in the background' do
+        sign_in_with_role(:admin)
+
+        perform_enqueued_jobs(only: GeocodeJob) { convert }
+
+        assert_equal 'Paris', Directory.last.address.city
+      end
+
       test 'should copy the contacts and the coins of the merchant into the directory' do
         sign_in_with_role(:admin)
 

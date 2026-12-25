@@ -21,7 +21,9 @@ class PropositionFromLogsTest < ActionDispatch::IntegrationTest
         post path, params: params.transform_values { it.merge(proposition_from: EMAIL) }
       end
 
-      assert_includes enqueued_jobs.sole[:args].to_s, EMAIL
+      mail_job = enqueued_jobs.select { it[:job] == MailDeliveryJob }.sole
+
+      assert_includes mail_job[:args].to_s, EMAIL
       assert_includes logs, '"proposition_from" => "[FILTERED]"'
       assert_includes logs, 'Enqueued MailDeliveryJob'
       assert_not_includes logs, EMAIL

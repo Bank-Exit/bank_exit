@@ -36,7 +36,7 @@ module Directories
     def my_location
       return @my_location if defined?(@my_location)
 
-      @my_location = Geocoder.search(my_position).first
+      @my_location = SafeGeocoder.search(my_position).first
     end
 
     private

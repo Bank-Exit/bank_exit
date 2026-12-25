@@ -56,7 +56,7 @@ module Merchants
     def country_attributes(merchant)
       return unless merchant.latitude && merchant.longitude
 
-      result = Geocoder.search([merchant.latitude, merchant.longitude]).first
+      result = SafeGeocoder.search([merchant.latitude, merchant.longitude]).first
 
       # After each lookup, even without result: it counts in the rate limit.
       sleep lookup_delay

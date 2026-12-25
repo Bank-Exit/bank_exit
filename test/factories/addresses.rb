@@ -5,5 +5,8 @@ FactoryBot.define do
     sequence(:label) { 'Paris' }
 
     association :addressable, factory: :directory
+
+    # Located at once, without running the enqueued job.
+    after(:create) { GeocodeJob.perform_now(it) }
   end
 end

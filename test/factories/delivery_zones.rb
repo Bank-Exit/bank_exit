@@ -2,6 +2,9 @@ FactoryBot.define do
   factory :delivery_zone do
     association :deliverable, factory: :directory
 
+    # Located at once, without running the enqueued job.
+    after(:create) { GeocodeJob.perform_now(it) }
+
     trait :department_75 do
       mode { :department }
       value { 'Paris' }

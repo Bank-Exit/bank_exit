@@ -313,6 +313,29 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
     assert_equal I18n.t('directories.create.notice'), flash[:notice]
   end
 
+  test 'should still show the directories page when Nominatim fails' do
+    stub_method(Geocoder, :search, ->(*) { raise Geocoder::LookupTimeout }) do
+      get '/en/directory', params: { city: 'Paris' }
+    end
+
+    assert_response :ok
+  end
+
+  test 'should not make the visitor wait for the geocoding of a proposal' do
+    stub_method(Geocoder, :search, ->(*) { flunk 'The proposal must be geocoded in the background' }) do
+      assert_difference(-> { Directory.count }, 1) { post_located_directory }
+    end
+  end
+
+  test 'should geocode the address and the delivery zones of a proposal in the background' do
+    perform_enqueued_jobs(only: GeocodeJob) { post_located_directory }
+
+    directory = Directory.last
+
+    assert_equal 'Paris', directory.address.city
+    assert_equal 'FR-77', directory.delivery_zones.sole.department_code
+  end
+
   {
     'invalid' => { category: :food },
     'with an invalid email' => FactoryBot.attributes_for(:directory).merge(proposition_from: 'fake')
@@ -456,6 +479,12 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
 
       "#{Directory.human_attribute_name(association)} #{message}"
     end
+  end
+
+  def post_located_directory
+    post_directory(name_en: 'Nouveau', description_en: 'Desc', category: :food,
+                   address_attributes: { label: 'Paris' },
+                   delivery_zones_attributes: { '0' => { mode: 'city', value: 'Jossigny' } })
   end
 
   def post_directory(directory)

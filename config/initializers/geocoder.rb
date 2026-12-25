@@ -36,6 +36,8 @@ Rails.application.config.to_prepare do
     use_https: true,
     # Called while the visitor is waiting, like {GithubAPI} and {OSRMRouterAPI}.
     timeout: 10,
+    # By default, a failure is the same as a place not found, see {SafeGeocoder}.
+    always_raise: :all,
     cache: SecureCacheStore.new(Rails.cache, { expiration: 10.minutes })
   )
 end

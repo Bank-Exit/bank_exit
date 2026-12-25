@@ -15,7 +15,7 @@ class Address < ApplicationRecord
     model.longitude = result.longitude
   end
 
-  after_validation :geocode, if: :label_changed?
+  after_save_commit -> { GeocodeJob.perform_later(self) }, if: :saved_change_to_label?
 end
 
 # == Schema Information

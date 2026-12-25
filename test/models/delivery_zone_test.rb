@@ -1,6 +1,8 @@
 require 'test_helper'
 
 class DeliveryZoneTest < ActiveSupport::TestCase
+  include ActiveJob::TestHelper
+
   test 'should define its modes as an enum' do
     assert_matches define_enum_for(:mode).with_values(%w[city department region country continent world]),
                    DeliveryZone.new
@@ -14,7 +16,15 @@ class DeliveryZoneTest < ActiveSupport::TestCase
     assert_not_matches validate_presence_of(:value), FactoryBot.build(:delivery_zone, mode: :world)
   end
 
-  test 'should store the outline of a place when it is created' do
+  test 'should be located in the background when it is created' do
+    directory = FactoryBot.create(:directory)
+
+    stub_method(Geocoder, :search, ->(*) { flunk 'The zone must be located in the background' }) do
+      assert_enqueued_jobs(1, only: GeocodeJob) { directory.delivery_zones.create!(mode: :city, value: 'Paris') }
+    end
+  end
+
+  test 'should store the outline of a located place' do
     delivery_zone = FactoryBot.create(:delivery_zone, mode: :city, value: 'Paris')
 
     assert_equal 'Polygon', delivery_zone.reload.outline['type']
@@ -30,16 +40,14 @@ class DeliveryZoneTest < ActiveSupport::TestCase
   test 'should remove the outline of a place replaced by a country' do
     delivery_zone = FactoryBot.create(:delivery_zone, mode: :city, value: 'Paris')
 
-    delivery_zone.update!(mode: :country, value: 'FR')
+    perform_enqueued_jobs(only: GeocodeJob) { delivery_zone.update!(mode: :country, value: 'FR') }
 
     assert_nil delivery_zone.reload.outline
   end
 
-  test 'should not search the outline again when the place is the same' do
+  test 'should not be located again when the place is the same' do
     delivery_zone = FactoryBot.create(:delivery_zone, mode: :city, value: 'Paris')
 
-    calls = count_calls(DeliveryZones::FetchOutline, :call) { delivery_zone.update!(enabled: false) }
-
-    assert_equal 0, calls
+    assert_no_enqueued_jobs(only: GeocodeJob) { delivery_zone.update!(enabled: false) }
   end
 end

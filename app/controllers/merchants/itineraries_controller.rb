@@ -49,7 +49,7 @@ module Merchants
     def start_coordinates
       return my_position if use_my_position?
 
-      Geocoder.search(itinerary_params[:my_address]).first&.coordinates
+      SafeGeocoder.search(itinerary_params[:my_address]).first&.coordinates
     end
 
     # Given by the geolocation of the browser.
