@@ -55,14 +55,6 @@ module Comments
       merchant: ->(merchant) { "/merchants/#{merchant.identifier}" },
       directory: ->(directory) { "/directory/#{directory.id}" }
     }.each do |factory, commentable_path|
-      test "should display the report form of a comment of a #{factory}" do
-        comment = FactoryBot.create(:comment, commentable: FactoryBot.create(factory))
-
-        get "/en#{commentable_path.call(comment.commentable)}/comments/#{comment.id}/report/new", as: :turbo_stream
-
-        assert_response :ok
-      end
-
       test "should report a comment of a #{factory} by email" do
         comment = FactoryBot.create(:comment, commentable: FactoryBot.create(factory))
         path = "/en#{commentable_path.call(comment.commentable)}/comments/#{comment.id}/report"

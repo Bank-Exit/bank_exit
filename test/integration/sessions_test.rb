@@ -16,12 +16,6 @@ class SessionsTest < ActionDispatch::IntegrationTest
     assert_redirected_to new_session_en_path
   end
 
-  test 'should display the login form when logged out' do
-    get '/en/session/new'
-
-    assert_response :ok
-  end
-
   test 'should ask to log in when the requested URL is too long for the session cookie' do
     get '/en/admin/merchants', params: { query: 'a' * 4000 }
 

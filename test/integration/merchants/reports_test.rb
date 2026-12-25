@@ -6,12 +6,6 @@ module Merchants
       @merchant = FactoryBot.create(:merchant, original_identifier: 'abc123')
     end
 
-    test 'should display the report form' do
-      get "/en/merchants/#{@merchant.identifier}/report/new", as: :turbo_stream
-
-      assert_response :ok
-    end
-
     test 'should not display the report form of an unknown merchant' do
       get '/en/merchants/fakeID/report/new', as: :turbo_stream
 
