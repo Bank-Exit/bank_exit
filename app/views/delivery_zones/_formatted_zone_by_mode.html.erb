@@ -14,18 +14,19 @@
   <% elsif delivery_zone.country? %>
     <%= formatted_country(delivery_zone.country_code) %>
   <% else %>
-    <span aria-hidden="true">
-      <%= formatted_country(delivery_zone.country_code, show_label: false) %>
-    </span>
+    <%# Without country until a city or a department is geocoded. %>
+    <% if delivery_zone.country_code? %>
+      <span aria-hidden="true">
+        <%= formatted_country(delivery_zone.country_code, show_label: false) %>
+      </span>
+    <% end %>
 
-    <span>
-      <%= delivery_zone.city_name if delivery_zone.city? %>
-      <%= t(delivery_zone.department_code, scope: "departments") if delivery_zone.department? %>
-      <%= t(delivery_zone.region_code, scope: "regions") if delivery_zone.region? %>
-    </span>
+    <span><%= delivery_zone_name(delivery_zone) %></span>
 
-    <span class="border-l border-current/40 pl-2 font-normal opacity-70">
-      <%= formatted_country(delivery_zone.country_code, show_flag: false) %>
-    </span>
+    <% if delivery_zone.country_code? %>
+      <span class="border-l border-current/40 pl-2 font-normal opacity-70">
+        <%= formatted_country(delivery_zone.country_code, show_flag: false) %>
+      </span>
+    <% end %>
   <% end %>
 </span>

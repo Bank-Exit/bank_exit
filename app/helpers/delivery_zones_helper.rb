@@ -30,6 +30,21 @@ module DeliveryZonesHelper
     end
   end
 
+  # Name of a city, a department or a region. The first two are shown as they
+  # were given until they are geocoded, see {GeocodeJob}.
+  #
+  # @param delivery_zone [DeliveryZone]
+  # @return [String]
+  def delivery_zone_name(delivery_zone)
+    # e.g. "Montcuq, Cahors, Lot, France", from the suggestions of the form.
+    return delivery_zone.city_name || delivery_zone.value.split(',').first if delivery_zone.city?
+    return t(delivery_zone.region_code, scope: 'regions') if delivery_zone.region?
+
+    # e.g. "FR-75 France", see {#french_departments_select_helper}.
+    department_code = delivery_zone.department_code || delivery_zone.value.split.first
+    t(department_code, scope: 'departments', default: delivery_zone.value)
+  end
+
   # Human readable location of a Nominatim result, from the city
   # to the continent. French regions are translated.
   #

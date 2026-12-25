@@ -63,6 +63,18 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test 'should name the delivery zones which are not geocoded yet' do
+    @directory.delivery_zones.create!(mode: :city, value: 'Montcuq, Cahors, Lot, France')
+    @directory.delivery_zones.create!(mode: :department, value: 'FR-77 France')
+
+    get "/fr/directory/#{@directory.id}"
+
+    names = css_select('main li.badge').map { it.text.squish }
+
+    assert_includes names, 'Montcuq'
+    assert_includes names, I18n.t('FR-77', scope: 'departments', locale: :fr)
+  end
+
   test 'should show the delivery zones of a directory on a map' do
     get "/en/directory/#{@directory.id}"
 
