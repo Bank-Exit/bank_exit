@@ -37,7 +37,7 @@ module SEOHelper
         url: canonical
       },
       icon: [
-        { href: image_url(logo_by_locale), type: 'image/png' },
+        { href: image_url("pwa/icon-#{logo_locale}-192x192.png"), type: 'image/png' },
         { href: apple_touch_icon_path, rel: 'apple-touch-icon', sizes: '180x180', type: 'image/png' }
       ],
       viewport: 'width=device-width,initial-scale=1',

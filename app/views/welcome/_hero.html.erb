@@ -1,4 +1,21 @@
-<section class="hero bg-fixed overflow-hidden <%= random_bg_hero_banner %>">
+<% banner = random_hero_banner
+   banner_class = "bg-banner-#{banner}" %>
+
+<%# Otherwise found late, once the styles are loaded. Not `preload_link_tag`:
+    its HTTP header ignores `media`, so both images would be downloaded. %>
+<% { "#{banner}.webp": "not all and (max-aspect-ratio: 2/3)",
+     "#{banner}-portrait.webp": "(max-aspect-ratio: 2/3)" }.each do |file, media| %>
+  <% content_for :head do %>
+    <%= tag.link rel: "preload",
+          as: "image",
+          type: "image/webp",
+          href: image_path("banners/home/#{file}"),
+          media: media,
+          fetchpriority: "high" %>
+  <% end %>
+<% end %>
+
+<section class="hero bg-fixed overflow-hidden <%= banner_class %>">
   <div class="hero-overlay"></div>
 
   <div class="container mx-auto px-4 pt-20 py-12 relative">

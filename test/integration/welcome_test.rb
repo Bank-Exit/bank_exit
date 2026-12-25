@@ -37,6 +37,18 @@ class WelcomeTest < ActionDispatch::IntegrationTest
     assert_not_includes response.body, 'snow-stack'
   end
 
+  test 'should preload the displayed hero banner' do
+    get '/en'
+
+    banner = css_select('section.hero').sole['class'][/bg-banner-(\d)/, 1]
+    landscape, portrait = css_select('head link[rel="preload"][as="image"]').to_a
+
+    assert_match %r{/banners/home/#{banner}-\h+\.webp\z}, landscape['href']
+    assert_match %r{/banners/home/#{banner}-portrait-\h+\.webp\z}, portrait['href']
+    assert_equal "not all and #{portrait['media']}", landscape['media']
+    assert_not_includes response.headers['link'].to_s, '/banners/home/'
+  end
+
   test 'should link to the main content' do
     get '/en'
 

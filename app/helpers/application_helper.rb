@@ -19,8 +19,11 @@ module ApplicationHelper
     FLASH_CLASSES.fetch(flash_type.to_s, FLASH_FALLBACK_CLASS)
   end
 
-  def random_bg_hero_banner
-    "bg-banner-#{rand(1..5)}"
+  # Number of the hero banner of the home page, see `utils/banners.css`.
+  #
+  # @return [Integer]
+  def random_hero_banner
+    rand(1..5)
   end
 
   def icon_for_category(category)
@@ -41,7 +44,7 @@ module ApplicationHelper
   end
 
   def logo_by_locale
-    "pwa/icon-#{logo_locale}-512x512.png"
+    "pwa/icon-#{logo_locale}-512x512.webp"
   end
 
   # @return [String] "fr" or "en", the languages of the logo

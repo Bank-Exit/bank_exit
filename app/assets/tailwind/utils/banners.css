@@ -2,19 +2,41 @@
     background-image: url("/banners/banner-default.jpg");
 }
 
-/* Hero of the home page, picked at random by `random_bg_hero_banner`. */
+/* Hero of the home page, picked at random by `random_hero_banner`. */
 .bg-banner-1 {
-    background-image: url("/banners/home/1.jpg");
+    background-image: url("/banners/home/1.webp");
 }
 .bg-banner-2 {
-    background-image: url("/banners/home/2.jpg");
+    background-image: url("/banners/home/2.webp");
 }
 .bg-banner-3 {
-    background-image: url("/banners/home/3.jpg");
+    background-image: url("/banners/home/3.webp");
 }
 .bg-banner-4 {
-    background-image: url("/banners/home/4.jpg");
+    background-image: url("/banners/home/4.webp");
 }
 .bg-banner-5 {
-    background-image: url("/banners/home/5.jpg");
+    background-image: url("/banners/home/5.webp");
+}
+
+/*
+ * Phones only show the center of the banner: these ones are cropped to 2:3.
+ * Same media query as the preload in `welcome/_hero.html.erb`.
+ */
+@media (max-aspect-ratio: 2/3) {
+    .bg-banner-1 {
+        background-image: url("/banners/home/1-portrait.webp");
+    }
+    .bg-banner-2 {
+        background-image: url("/banners/home/2-portrait.webp");
+    }
+    .bg-banner-3 {
+        background-image: url("/banners/home/3-portrait.webp");
+    }
+    .bg-banner-4 {
+        background-image: url("/banners/home/4-portrait.webp");
+    }
+    .bg-banner-5 {
+        background-image: url("/banners/home/5-portrait.webp");
+    }
 }
