@@ -70,6 +70,7 @@ module Comments
         assert_enqueued_mail(CommentMailer, :send_report_comment) { post_report(path, VALID_REPORT) }
 
         assert_response :ok
+        assert_equal 'spam', comment.reload.flag_reason
         assert_equal I18n.t('comments.reports.create.notice', locale: :en), flash[:notice]
       end
 
