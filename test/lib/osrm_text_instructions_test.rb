@@ -18,7 +18,7 @@ class OSRMTextInstructionsTest < ActiveSupport::TestCase
     'an optional part in the middle of the phrase' => [{ 'type' => 'end of road', 'modifier' => 'right' },
                                                        { 'name' => 'Main Street' },
                                                        'Turn right onto Main Street at the end of the road'],
-    'an unknown type' => [{ 'type' => 'teleport', 'modifier' => 'right' }, {}, 'Turn right'],
+    'an unknown type' => [{ 'type' => 'unknown', 'modifier' => 'right' }, {}, 'Turn right'],
     'an arrival' => [{ 'type' => 'arrive', 'modifier' => 'left' }, {},
                      'You have arrived at your destination, on the left'],
     'a roundabout exit' => [{ 'type' => 'roundabout', 'modifier' => 'right', 'exit' => 2 },

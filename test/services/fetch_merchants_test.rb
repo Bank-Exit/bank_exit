@@ -121,7 +121,7 @@ class FetchMerchantsTest < ActiveSupport::TestCase
   end
 
   test 'should fail the sync when Overpass fails' do
-    stub_request(:get, /overpass-api.de/).to_raise('Overpass Exception !')
+    stub_request(:get, /overpass-api.de/).to_raise('Foobar error')
 
     assert_no_difference(-> { Merchant.count }) { sync }
 
@@ -322,7 +322,7 @@ class FetchMerchantsTest < ActiveSupport::TestCase
   end
 
   test 'should expire the cache of the merchants after a failed sync' do
-    stub_request(:get, /overpass-api.de/).to_raise('Overpass Exception !')
+    stub_request(:get, /overpass-api.de/).to_raise('Foobar error')
 
     assert_equal 1, count_calls(Merchant, :expire_cache!) { sync }
   end

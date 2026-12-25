@@ -35,7 +35,7 @@ module Merchants
       failing_service = lambda do |original, *args|
         original.call(*args).tap do |service|
           service.send(:outdated_merchants).define_singleton_method(:destroy_all) do
-            raise StandardError, '#destroy_all raised it !'
+            raise StandardError, 'Foobar error'
           end
         end
       end

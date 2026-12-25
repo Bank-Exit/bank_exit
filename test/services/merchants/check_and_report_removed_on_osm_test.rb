@@ -10,7 +10,8 @@ module Merchants
 
     setup do
       freeze_time
-      @merchant = FactoryBot.create(:merchant, monero: true, name: 'John Monero', identifier: '111111', country: 'FR')
+      @merchant = FactoryBot.create(:merchant, monero: true, name: 'Monero merchant', identifier: '111111',
+                                               country: 'FR')
     end
 
     test 'should report that no merchant is disabled when all of them are on OpenStreetMap' do
@@ -23,22 +24,22 @@ module Merchants
     end
 
     test 'should report and disable the Monero and June merchants removed from OpenStreetMap' do
-      FactoryBot.create(:merchant, june: true, name: 'John June', identifier: '222222', country: 'FR')
-      FactoryBot.create(:merchant, bitcoin: true, name: 'John Bitcoin', identifier: '333333', country: 'FR')
+      FactoryBot.create(:merchant, june: true, name: 'June merchant', identifier: '222222', country: 'FR')
+      FactoryBot.create(:merchant, bitcoin: true, name: 'Bitcoin merchant', identifier: '333333', country: 'FR')
       issue = stub_github_issue(<<~MARKDOWN)
         **2** Monero and/or June merchants seems to have been removed on OpenStreetMap but are still present in Bank-Exit.org website.
         Please check the relevance of the information below:
 
-        - [ ] **John Monero** [#111111] 🇫🇷 France
+        - [ ] **Monero merchant** [#111111] 🇫🇷 France
           - Date: #{I18n.l(Time.current)}
           - Coins: Monero
-          - [On Bank-Exit](http://example.test/en/merchants/111111-john-monero?debug=true)
+          - [On Bank-Exit](http://example.test/en/merchants/111111-monero-merchant?debug=true)
           - [On OpenStreetMap](https://www.openstreetmap.org/node/111111)
 
-        - [ ] **John June** [#222222] 🇫🇷 France
+        - [ ] **June merchant** [#222222] 🇫🇷 France
           - Date: #{I18n.l(Time.current)}
           - Coins: June
-          - [On Bank-Exit](http://example.test/en/merchants/222222-john-june?debug=true)
+          - [On Bank-Exit](http://example.test/en/merchants/222222-june-merchant?debug=true)
           - [On OpenStreetMap](https://www.openstreetmap.org/node/222222)
 
 

@@ -24,8 +24,8 @@ class DirectoryTest < ActiveSupport::TestCase
   end
 
   test 'should search the directories by name or description' do
-    with_name = FactoryBot.create(:directory, name_en: 'It is John Doe')
-    with_description = FactoryBot.create(:directory, description_en: 'Here is John Doe description')
+    with_name = FactoryBot.create(:directory, name_en: 'John Doe')
+    with_description = FactoryBot.create(:directory, description_en: 'John Doe description')
     FactoryBot.create(:directory, name_en: 'Jane Doe name')
     FactoryBot.create(:directory, description_en: 'Jane Doe description')
 

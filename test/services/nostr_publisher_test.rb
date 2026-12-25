@@ -4,7 +4,7 @@ class NostrPublisherTest < ActiveSupport::TestCase
   NOSTR_ENV = {
     'NOSTR_PRIVATE_KEY' => 'private_key',
     'NOSTR_RELAYS_URLS' => 'wss://example.com',
-    'NOSTR_BANK_EXIT_PUBKEY' => 'mynostrpubkey'
+    'NOSTR_BANK_EXIT_PUBKEY' => 'public_key'
   }.freeze
 
   ACCEPTED = ParsedData.new(type: 'OK', event_id: '1234567890', success: true, message: '')
@@ -92,7 +92,7 @@ class NostrPublisherTest < ActiveSupport::TestCase
     assert_equal({ 'd' => 'foobar-123', 'title' => 'New Bank-Exit merchants (2025-11-20 at 16:30)',
                    'summary' => 'A list of merchants that accept Bitcoin, Monero, or June, mapped on the ' \
                                 'bank-exit.org website during the latest synchronization.',
-                   'p' => 'mynostrpubkey', 'published_at' => Time.current.to_i.to_s },
+                   'p' => 'public_key', 'published_at' => Time.current.to_i.to_s },
                  event.tags.reject { it.first == 't' }.to_h)
     assert_contains_exactly %w[Bank-Exit SortieDeBanque XBT Bitcoin], topics
   end

@@ -11,7 +11,7 @@ class MerchantMailerTest < ActionMailer::TestCase
   end
 
   test 'should describe the new merchant' do
-    assert_includes new_merchant_mail.body.encoded, 'Great merchant XMR'
+    assert_includes new_merchant_mail.body.encoded, 'Foobar merchant'
   end
 
   test 'should send the report of a merchant to the collective' do
@@ -37,7 +37,7 @@ class MerchantMailerTest < ActionMailer::TestCase
   private
 
   def new_merchant_mail
-    merchant_proposal = FactoryBot.build(:merchant_proposal, name: 'Great merchant XMR',
+    merchant_proposal = FactoryBot.build(:merchant_proposal, name: 'Foobar merchant',
                                                              proposition_from: 'foobar@example.com')
 
     MerchantMailer.with(data: merchant_proposal.to_osm, proposition_from: 'foobar@example.com').send_new_merchant

@@ -10,9 +10,9 @@ module Directories
 
     setup do
       @food = FactoryBot.create(:directory, name: 'Food', category: :food, position: 2)
-      @media = FactoryBot.create(:directory, name: 'H16', category: :media, position: 1)
+      @media = FactoryBot.create(:directory, name: 'Media', category: :media, position: 1)
       @without_delivery_zone = FactoryBot.create(:directory, category: :association, name: 'John Doe')
-      @japan = FactoryBot.create(:directory, category: :association, name: 'Japan Here')
+      @japan = FactoryBot.create(:directory, category: :association, name: 'Japan')
 
       FactoryBot.create(:delivery_zone, :department_75, deliverable: @food)
       FactoryBot.create(:delivery_zone, :department_77, deliverable: @media)
@@ -24,7 +24,7 @@ module Directories
     end
 
     test 'should filter the directories by query' do
-      assert_equal [@media], filter(query: 'H16')
+      assert_equal [@media], filter(query: 'Media')
     end
 
     test 'should filter the directories by category' do

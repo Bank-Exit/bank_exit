@@ -6,8 +6,8 @@ class MerchantDecoratorTest < ActiveSupport::TestCase
   {
     'Alice' => 'AL',
     'Alice Smith' => 'AS',
-    'John Ronald Reuel Tolkien' => 'JT',
-    '  Marie Curie  ' => 'MC',
+    'Foo Bar Baz Qux' => 'FQ',
+    '  Foo Bar  ' => 'FB',
     'Dr. John (Doe)?' => 'DD',
     "Mary-Kate O'Neil!" => 'MO',
     'Q' => 'Q',

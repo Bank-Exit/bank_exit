@@ -64,14 +64,14 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
   end
 
   test 'should name the delivery zones which are not geocoded yet' do
-    @directory.delivery_zones.create!(mode: :city, value: 'Montcuq, Cahors, Lot, France')
+    @directory.delivery_zones.create!(mode: :city, value: 'Foobar, Cahors, Lot, France')
     @directory.delivery_zones.create!(mode: :department, value: 'FR-77 France')
 
     get "/fr/directory/#{@directory.id}"
 
     names = css_select('main li.badge').map { it.text.squish }
 
-    assert_includes names, 'Montcuq'
+    assert_includes names, 'Foobar'
     assert_includes names, I18n.t('FR-77', scope: 'departments', locale: :fr)
   end
 
@@ -315,7 +315,7 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
   test 'should propose a disabled directory and send it by email' do
     assert_enqueued_mail(DirectoryMailer, :send_new_directory) do
       assert_difference -> { Directory.count }, 1 do
-        post_directory(name_en: 'Nouveau', description_en: 'Desc', category: :food,
+        post_directory(name_en: 'Foobar', description_en: 'Foobar', category: :food,
                        address_attributes: { label: 'Paris' })
       end
     end
@@ -386,7 +386,7 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
 
       assert_no_difference(-> { Directory.count }) do
         stub_method(Geocoder, :search, ->(*) { flunk 'The zones must not be geocoded' }) do
-          post_directory(name_en: 'Nouveau', description_en: 'Desc', category: :food,
+          post_directory(name_en: 'Foobar', description_en: 'Foobar', category: :food,
                          "#{association}_attributes": records)
         end
       end
@@ -403,7 +403,7 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
     links = (0..Directory::MAX_NESTED_RECORDS[:weblinks]).to_h { [it.to_s, { url: 'https://example.com' }] }
 
     stub_method(Geocoder, :search, ->(*) { flunk 'The zones must not be geocoded' }) do
-      post_directory(name_en: '', description_en: 'Desc', category: :food, proposition_from: 'fake',
+      post_directory(name_en: '', description_en: 'Foobar', category: :food, proposition_from: 'fake',
                      delivery_zones_attributes: zones, weblinks_attributes: links)
     end
 
@@ -421,7 +421,7 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
     test "should only outline the section of the #{association} beyond their limit" do
       maximum = Directory::MAX_NESTED_RECORDS.fetch(association)
 
-      post_directory(name_en: 'Nouveau', description_en: 'Desc', category: :food,
+      post_directory(name_en: 'Foobar', description_en: 'Foobar', category: :food,
                      "#{association}_attributes": (0..maximum).to_h { [it.to_s, attributes] })
 
       hint = I18n.t(association, scope: 'proposals.limits', count: maximum, locale: :en)
@@ -432,7 +432,7 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
   end
 
   test 'should outline the section of a contact way left blank' do
-    post_directory(name_en: 'Nouveau', description_en: 'Desc', category: :food,
+    post_directory(name_en: 'Foobar', description_en: 'Foobar', category: :food,
                    contact_ways_attributes: { '0' => { role: 'telegram', value: '' } })
 
     assert_select 'main [role="alert"] li', text: /Contact method can't be blank/
@@ -440,7 +440,7 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
   end
 
   test 'should name the delivery zone left blank' do
-    post_directory(name_en: 'Nouveau', description_en: 'Desc', category: :food,
+    post_directory(name_en: 'Foobar', description_en: 'Foobar', category: :food,
                    delivery_zones_attributes: { '0' => { mode: 'city', value: '' } })
 
     assert_response :unprocessable_content
@@ -469,7 +469,7 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
   end
 
   test 'should only save the wallets of the checked coins of a directory proposal' do
-    post_directory(name_en: 'Nouveau', description_en: 'Desc', category: :food,
+    post_directory(name_en: 'Foobar', description_en: 'Foobar', category: :food,
                    coin_wallets_attributes: {
                      '0' => { public_address: '' },
                      '1' => { coin: 'monero', public_address: '' }
@@ -502,7 +502,7 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
   end
 
   def post_located_directory
-    post_directory(name_en: 'Nouveau', description_en: 'Desc', category: :food,
+    post_directory(name_en: 'Foobar', description_en: 'Foobar', category: :food,
                    address_attributes: { label: 'Paris' },
                    delivery_zones_attributes: { '0' => { mode: 'city', value: 'Jossigny' } })
   end

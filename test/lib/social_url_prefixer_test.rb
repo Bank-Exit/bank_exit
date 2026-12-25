@@ -27,7 +27,7 @@ class SocialUrlPrefixerTest < ActiveSupport::TestCase
     # Tracking parameters
     ['signal', '+33612345678?utm_campaign=test', '+33612345678'],
     ['session', 'ABCD1234KEY?utm_source=google', 'ABCD1234KEY'],
-    ['matrix', 'escape_the_matrix?utm_source=google', 'https://matrix.to/#/escape_the_matrix'],
+    ['matrix', 'foobar?utm_source=google', 'https://matrix.to/#/foobar'],
     ['matrix', '#room:matrix.org', 'https://matrix.to/#/#room:matrix.org'],
     ['matrix', 'matrix.to/#/@osm:matrix.org?via=matrix.org', 'https://matrix.to/#/@osm:matrix.org'],
     ['jabber', 'xmpp:osm@example.com?message', 'xmpp:osm@example.com'],

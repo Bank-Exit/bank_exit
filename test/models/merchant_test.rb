@@ -183,9 +183,9 @@ class MerchantTest < ActiveSupport::TestCase
   end
 
   {
-    name: ['The DENTIST show', 'The dentist show', 'The DenTist show'],
-    full_address: ['1 street dentist, MyCity', '1 DENTIST street, MyCity'],
-    description: ['Lorem ipsum dentist dolor sit amet', 'Lorem ipsum DeNtIsT sit amet'],
+    name: ['Foobar DENTIST', 'Foobar dentist', 'Foobar Dentist'],
+    full_address: ['1 dentist street, Foobar', '1 DENTIST street, Foobar'],
+    description: ['Lorem ipsum dentist dolor sit amet', 'Lorem ipsum DENTIST dolor sit amet'],
     category: %w[dentist DENTIST]
   }.each do |attribute, matching_values|
     test "should search the merchants by #{attribute}, whatever the case" do

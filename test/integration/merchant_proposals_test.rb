@@ -117,36 +117,36 @@ class MerchantProposalsTest < ActionDispatch::IntegrationTest
 
   def valid_proposal
     {
-      name: 'Bonhomme de Bois',
-      street: '1 Toys street',
+      name: 'Foobar',
+      street: '1 Foobar street',
       postcode: '1234',
-      city: 'Toyzz',
+      city: 'Paris',
       country: 'FR',
       category: 'toys',
-      description: "Best toys.\nSolid.\nKids and olders.",
+      description: "Foo.\nBar.\nBaz.",
       coins: %w[bitcoin monero],
-      contact_odysee: 'https://www.odysee.com/WoodToys'
+      contact_odysee: 'https://www.odysee.com/foobar'
     }
   end
 
   def github_issue
     {
-      title: 'Proposal for a new merchant: `Bonhomme de Bois`',
+      title: 'Proposal for a new merchant: `Foobar`',
       body: <<~MARKDOWN,
         A new proposition for a merchant has been submitted. Please take a look and add it to OpenStreetMap if relevant:
 
         ```
-        name=Bonhomme de Bois
+        name=Foobar
         category=Toy
-        description=Best toys. Solid. Kids and olders.
-        addr:street=1 Toys street
+        description=Foo. Bar. Baz.
+        addr:street=1 Foobar street
         addr:postcode=1234
-        addr:city=Toyzz
+        addr:city=Paris
         addr:country=FR
         payment:onchain=yes
         currency:XBT=yes
         currency:XMR=yes
-        contact:odysee=https://www.odysee.com/WoodToys
+        contact:odysee=https://www.odysee.com/foobar
         source=<insert Github issue URL here>
         ```
 
