@@ -2,7 +2,12 @@ require 'test_helper'
 
 class ContactWayTest < ActiveSupport::TestCase
   test 'should define its roles as an enum' do
-    assert_matches define_enum_for(:role).with_values(ContactWay.roles.keys), ContactWay.new
+    roles = %w[
+      email phone website twitter facebook instagram tiktok youtube odysee crowdbunker francelibretv
+      session signal telegram substack matrix jabber linkedin tripadvisor simplex nostr
+    ]
+
+    assert_matches define_enum_for(:role).with_values(roles), ContactWay.new
   end
 
   test 'should require a valid email address for an email' do
