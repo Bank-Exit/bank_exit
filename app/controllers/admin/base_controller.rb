@@ -5,11 +5,19 @@ module Admin
 
     layout 'admin'
 
+    before_action :render_whole_page, if: -> { request.get? && flash.any? }
     before_action :set_bell_counter
 
     add_breadcrumb proc { I18n.t('admin.dashboards.show.title') }, :admin_dashboard_path
 
     private
+
+    # Turbo follows the redirect of a form by asking for a Turbo Stream: a list
+    # would only answer with its filtered results, and the form would stay
+    # displayed without the flash message.
+    def render_whole_page
+      request.format = :html
+    end
 
     # Counts of what is waiting for a decision, `nil` when there is nothing.
     def set_bell_counter
