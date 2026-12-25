@@ -53,6 +53,11 @@ class MerchantSync < ApplicationRecord
     payload_soft_deleted_merchants
   ].freeze
 
+  # A sync pending for longer was interrupted, e.g. by a restart of the
+  # server. Shorter than the 6 hours between two scheduled syncs, so that it
+  # prevents one of them at most.
+  MAX_DURATION = 5.hours
+
   # Yields the admin stream of each locale, within this locale, so that
   # the merchant syncs pages are updated live whatever their locale.
   #
@@ -77,6 +82,11 @@ class MerchantSync < ApplicationRecord
   # @return [ActiveSupport::TimeWithZone, nil]
   def self.merchants_updated_at
     sync.where(status: %i[success success_with_error]).order(id: :desc).pick(:ended_at)
+  end
+
+  # @return [Boolean] whether a manual synchronization is queued or running
+  def self.manual_in_progress?
+    sync.manual.pending.exists?(started_at: MAX_DURATION.ago..)
   end
 
   # Whether a new manual synchronization can be started, from the state

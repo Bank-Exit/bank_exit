@@ -31,6 +31,36 @@ class FetchMerchantsTest < ActiveSupport::TestCase
     stub_request(:get, /overpass-api.de/).with(query: hash_including(:data)).to_return_json(body: overpass_response)
   end
 
+  # Simultaneous syncs
+
+  test 'should skip a scheduled sync during a manual one' do
+    FactoryBot.create(:merchant_sync, :pending, instigator: :manual, started_at: 5.minutes.ago, ended_at: nil)
+
+    assert_no_difference(-> { MerchantSync.count }) { sync }
+
+    assert_not_requested :get, /overpass-api.de/
+  end
+
+  {
+    'ended' => { status: :success, started_at: 5.minutes.ago },
+    'was interrupted' => { status: :pending, started_at: 6.hours.ago, ended_at: nil }
+  }.each do |description, attributes|
+    test "should run a scheduled sync when the manual one #{description}" do
+      FactoryBot.create(:merchant_sync, instigator: :manual, **attributes)
+
+      assert_difference(-> { MerchantSync.task.success.count }, 1) { sync }
+    end
+  end
+
+  test 'should run the manual sync created by the admin' do
+    merchant_sync = FactoryBot.create(:merchant_sync, :pending, instigator: :manual,
+                                                                started_at: 1.minute.ago, ended_at: nil)
+
+    assert_no_difference(-> { MerchantSync.count }) { sync(instigator: :manual) }
+
+    assert_predicate merchant_sync.reload, :success?
+  end
+
   # Overpass API
 
   test 'should save the merchants of Overpass' do
@@ -305,7 +335,7 @@ class FetchMerchantsTest < ActiveSupport::TestCase
   # waiting between the retries, and with the replaced methods.
   #
   # @param replacing [Hash{Array(Object, Symbol) => Proc}] implementations by object and method
-  def sync(skip_countries: false, nostr: false, replacing: {})
+  def sync(instigator: :task, skip_countries: false, nostr: false, replacing: {})
     stubs = SIDE_SERVICES.to_h { |service| [[service, :call], recorder(service)] }
     stubs[[Retry, :on]] = lambda do |original, *errors, **options, &block|
       original.call(*errors, **options, waiting_time: 0, &block)
@@ -316,7 +346,7 @@ class FetchMerchantsTest < ActiveSupport::TestCase
     end
 
     with_feature(:nostr, nostr) do
-      with_stubs(stubs.merge(replacing)) { FetchMerchants.call(skip_countries: skip_countries) }
+      with_stubs(stubs.merge(replacing)) { FetchMerchants.call(instigator, skip_countries: skip_countries) }
     end
   end
 

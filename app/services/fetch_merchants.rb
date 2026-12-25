@@ -10,6 +10,14 @@ class FetchMerchants < ApplicationService
 
   attr_reader :instigator, :skip_countries
 
+  # A scheduled sync is skipped during a manual one, which fetches the same
+  # merchants. The opposite is prevented by {MerchantSync.refreshable?}.
+  def self.call(instigator = :task, **)
+    return if instigator == :task && MerchantSync.manual_in_progress?
+
+    super
+  end
+
   def initialize(instigator = :task, skip_countries: false)
     @instigator = instigator
     @skip_countries = skip_countries
