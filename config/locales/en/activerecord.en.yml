@@ -192,6 +192,9 @@ en:
       directory/contact_ways:
         value: Contact method
 
+      directory/delivery_zones:
+        value: Delivery zone
+
       delivery_zone:
         enabled: Enabled ?
         mode: Zone

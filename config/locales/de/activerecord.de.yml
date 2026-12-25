@@ -192,6 +192,9 @@ de:
       directory/contact_ways:
         value: Kontaktmethode
 
+      directory/delivery_zones:
+        value: Liefergebiet
+
       delivery_zone:
         enabled: Aktiviert?
         mode: Gebiet

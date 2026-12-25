@@ -21,8 +21,7 @@ class Directory < ApplicationRecord
   has_one :address, as: :addressable, dependent: :destroy
   has_many :coin_wallets, as: :walletable, dependent: :destroy
   has_many :contact_ways, as: :contactable, dependent: :destroy
-  # Validated below, only within the limit: each validation queries Nominatim.
-  has_many :delivery_zones, as: :deliverable, dependent: :destroy, validate: false
+  has_many :delivery_zones, as: :deliverable, dependent: :destroy
   has_many :weblinks, as: :weblinkable, dependent: :destroy
   has_many :comments, as: :commentable, dependent: :destroy
 
@@ -63,7 +62,7 @@ class Directory < ApplicationRecord
 
   validates_associated :coin_wallets
   validates_associated :contact_ways
-  validates_associated :delivery_zones, if: -> { errors.exclude?(:delivery_zones) }
+  validates_associated :delivery_zones
   validates_associated :weblinks
 
   scope :by_position, -> { order(position: :asc) }

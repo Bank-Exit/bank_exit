@@ -192,6 +192,9 @@ fr:
       directory/contact_ways:
         value: Moyen de contact
 
+      directory/delivery_zones:
+        value: Zone de livraison
+
       delivery_zone:
         enabled: Activé ?
         mode: Zone

@@ -427,6 +427,14 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
     assert_select 'main form details.border-error [data-role="telegram"] input.input-error', count: 1
   end
 
+  test 'should name the delivery zone left blank' do
+    post_directory(name_en: 'Nouveau', description_en: 'Desc', category: :food,
+                   delivery_zones_attributes: { '0' => { mode: 'city', value: '' } })
+
+    assert_response :unprocessable_content
+    assert_select 'main [role="alert"] li', text: /Delivery zone can't be blank/
+  end
+
   test 'should show the limits of a directory proposal' do
     get '/fr/directory/new'
 

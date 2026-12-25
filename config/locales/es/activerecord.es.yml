@@ -192,6 +192,9 @@ es:
       directory/contact_ways:
         value: Medio de contacto
 
+      directory/delivery_zones:
+        value: Zona de entrega
+
       delivery_zone:
         enabled: ¿Activado?
         mode: Área
