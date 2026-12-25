@@ -92,6 +92,11 @@ en:
         title:
           one: "%{number} merchant added in a year"
           other: "%{number} merchants added in a year"
+        title_of_year:
+          one: "%{number} merchant added in %{year}"
+          other: "%{number} merchants added in %{year}"
+        year: Year
+        last_twelve_months: Last 12 months
         day:
           zero: "No addition on %{date}"
           one: "%{count} addition on %{date}"

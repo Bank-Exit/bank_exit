@@ -92,6 +92,11 @@ it:
         title:
           one: "%{number} commerciante aggiunto in un anno"
           other: "%{number} commercianti aggiunti in un anno"
+        title_of_year:
+          one: "%{number} commerciante aggiunto nel %{year}"
+          other: "%{number} commercianti aggiunti nel %{year}"
+        year: Anno
+        last_twelve_months: Ultimi 12 mesi
         day:
           zero: "Nessuna aggiunta il %{date}"
           one: "%{count} aggiunta il %{date}"

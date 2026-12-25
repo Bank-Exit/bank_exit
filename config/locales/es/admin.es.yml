@@ -92,6 +92,11 @@ es:
         title:
           one: "%{number} comerciante añadido en un año"
           other: "%{number} comerciantes añadidos en un año"
+        title_of_year:
+          one: "%{number} comerciante añadido en %{year}"
+          other: "%{number} comerciantes añadidos en %{year}"
+        year: Año
+        last_twelve_months: Últimos 12 meses
         day:
           zero: "Ninguna incorporación el %{date}"
           one: "%{count} incorporación el %{date}"

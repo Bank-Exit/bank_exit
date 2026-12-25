@@ -75,7 +75,12 @@
   <%= render 'admin/dashboards/activities', activities: @activities %>
 </div>
 
-<%= render 'admin/dashboards/calendar', data: @merchants_by_day %>
+<%= turbo_frame_tag :calendar, class: 'group/calendar block' do %>
+  <%= render 'admin/dashboards/calendar',
+             data: @merchants_by_day,
+             year: @year,
+             years: @years %>
+<% end %>
 
 <div
   class="

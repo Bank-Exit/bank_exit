@@ -92,6 +92,11 @@ de:
         title:
           one: "%{number} Händler in einem Jahr hinzugefügt"
           other: "%{number} Händler in einem Jahr hinzugefügt"
+        title_of_year:
+          one: "%{number} Händler im Jahr %{year} hinzugefügt"
+          other: "%{number} Händler im Jahr %{year} hinzugefügt"
+        year: Jahr
+        last_twelve_months: Letzte 12 Monate
         day:
           zero: "Kein neuer Eintrag am %{date}"
           one: "%{count} neuer Eintrag am %{date}"

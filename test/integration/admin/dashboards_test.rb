@@ -77,6 +77,32 @@ module Admin
       assert_select '#calendar .chart-calendar-tooltip', count: 366
     end
 
+    test 'should show the merchants added over the selected year' do
+      travel_to Time.zone.local(2026, 12, 24, 12)
+      FactoryBot.create(:merchant, created_at: Time.utc(2023, 12, 31, 23, 59))
+      FactoryBot.create(:merchant, created_at: Time.utc(2024, 1, 1))
+      FactoryBot.create(:merchant, created_at: Time.utc(2024, 12, 31, 23, 59))
+      FactoryBot.create(:merchant, created_at: Time.utc(2025, 1, 1))
+      sign_in_with_role(:admin)
+
+      get '/en/admin/dashboard', params: { year: 2024 }
+
+      assert_equal ['', '2026', '2025', '2024', '2023'], css_select('#calendar option').pluck('value')
+      assert_select '#calendar option[selected]', count: 1, text: '2024'
+      assert_select '#calendar h2', text: /2 merchants added in 2024/
+      assert_select '#calendar .chart-calendar-tooltip', count: 366
+    end
+
+    test 'should show the last twelve months when the year is unknown' do
+      sign_in_with_role(:admin)
+
+      get '/en/admin/dashboard', params: { year: '1900' }
+
+      assert_response :ok
+      assert_select '#calendar option[selected]', count: 0
+      assert_select '#calendar h2', text: /4 merchants added in a year/
+    end
+
     test 'should show the additions of the last 30 days below the key figures' do
       FactoryBot.create(:merchant, monero: true, created_at: 10.days.ago)
       FactoryBot.create(:merchant, monero: true, created_at: 40.days.ago)

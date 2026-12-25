@@ -22,7 +22,9 @@ module Admin
       @categories_statistics = @dashboard_presenter.categories_statistics
       @coins_statistics = @dashboard_presenter.coins_statistics
       @directories_statistics = @dashboard_presenter.directories_statistics
-      @merchants_by_day = @dashboard_presenter.merchants_by_day_over_a_year
+      @years = @dashboard_presenter.merchants_years
+      @year = @years.find { it.to_s == params[:year] }
+      @merchants_by_day = @dashboard_presenter.merchants_by_day(year: @year)
       @trends = @dashboard_presenter.trends
       @activities = recent_activities
     end

@@ -63,20 +63,31 @@ module Admin
       Merchant.available.count
     end
 
-    # Merchants added by day and country, from the same day of the last year,
+    # Years since the first merchant was added, the current one first.
+    #
+    # @return [Array<Integer>]
+    def merchants_years
+      first_year = base_merchants.minimum(:created_at)&.utc&.year || today.year
+
+      (first_year..today.year).to_a.reverse
+    end
+
+    # Merchants added by day and country,
     # e.g. `{ date => { 'FR' => 3, 'CH' => 1 }, other_date => {} }`.
     #
+    # @param year [Integer, nil] from January 1st to December 31st, or from the
+    #   same day of the last year to today without it
     # @return [Hash{Date => Hash{String => Integer}}] the highest counts first
-    def merchants_by_day_over_a_year
-      first_day = 1.year.ago.to_date
+    def merchants_by_day(year: nil)
+      days = year ? Date.new(year).all_year : (1.year.ago.to_date..today.to_date)
       # The days are grouped in UTC, see `config/initializers/groupdate.rb`.
-      range = first_day.in_time_zone('UTC')..today
+      range = days.first.in_time_zone('UTC')..days.last.in_time_zone('UTC').end_of_day
 
       counts = base_merchants
                .group(:country)
                .group_by_day(:created_at, range: range, series: false)
                .count
-      countries_by_day = (first_day..today.to_date).index_with { {} }
+      countries_by_day = days.index_with { {} }
 
       counts.sort_by { |_, count| -count }.each do |(country, day), count|
         countries_by_day[day][country] = count
