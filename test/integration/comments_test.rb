@@ -115,7 +115,7 @@ class CommentsTest < ActionDispatch::IntegrationTest
   end
 
   test 'should not comment an unknown merchant' do
-    post_comment('/en/merchants/unknown-merchant/comments', VALID_COMMENT)
+    post_comment('/en/merchants/unknown/comments', VALID_COMMENT)
 
     assert_response :not_found
   end

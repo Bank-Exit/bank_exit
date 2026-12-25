@@ -16,9 +16,9 @@ class MerchantsTest < ActionDispatch::IntegrationTest
   end
 
   test 'should redirect an unknown merchant to the map' do
-    get '/merchants/fakeID'
+    get '/merchants/unknown'
 
-    assert_redirected_to merchant_en_path('fakeID')
+    assert_redirected_to merchant_en_path('unknown')
 
     follow_redirect!
 

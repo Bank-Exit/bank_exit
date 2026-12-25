@@ -13,7 +13,7 @@ module Glossaries
     end
 
     test 'should not find a term missing from the glossary' do
-      get '/fr/glossary/terms/Inconnu'
+      get '/fr/glossary/terms/unknown'
 
       assert_response :not_found
     end

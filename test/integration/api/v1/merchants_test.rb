@@ -126,7 +126,7 @@ module API
       end
 
       test 'show should return an error when the merchant does not exist' do
-        api_get "#{INDEX_PATH}/nonexistent-id"
+        api_get "#{INDEX_PATH}/unknown"
 
         assert_api_conform status: 404
         assert_api_error status: 404, title: 'Not Found',

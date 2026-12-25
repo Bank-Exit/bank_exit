@@ -96,7 +96,7 @@ module Merchants
     end
 
     test 'should not find the popup of an unknown merchant' do
-      get '/en/merchants/fakeID/popup'
+      get '/en/merchants/unknown/popup'
 
       assert_response :not_found
     end

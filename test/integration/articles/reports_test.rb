@@ -19,7 +19,7 @@ module Articles
       end
 
       test "should not find the report form of an unknown #{type}" do
-        get "/en/#{resource}/fakeID/report/new", as: :turbo_stream
+        get "/en/#{resource}/unknown/report/new", as: :turbo_stream
 
         assert_response :not_found
       end

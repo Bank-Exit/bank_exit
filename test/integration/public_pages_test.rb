@@ -47,8 +47,8 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
     '/projects/map/report/new'
   ].freeze
 
-  NOT_FOUND_PAGES = %w[/blogs/fake /projects/fake /tutorials/fake].freeze
-  NOT_FOUND_TURBO_STREAM_PAGES = %w[/coins/shitcoin /contacts/fakeID].freeze
+  NOT_FOUND_PAGES = %w[/blogs/unknown /projects/unknown /tutorials/unknown].freeze
+  NOT_FOUND_TURBO_STREAM_PAGES = %w[/coins/unknown /contacts/unknown].freeze
 
   setup do
     FactoryBot.create_list(:ecosystem_item, 3)

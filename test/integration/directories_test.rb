@@ -482,7 +482,7 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
   test 'should pretend to propose the directory when the captcha is filled' do
     assert_no_enqueued_mail(DirectoryMailer, :send_new_directory) do
       assert_no_difference -> { Directory.count } do
-        post_directory(FactoryBot.attributes_for(:directory).merge(nickname: 'iamabot'))
+        post_directory(FactoryBot.attributes_for(:directory).merge(nickname: 'bot'))
       end
     end
 

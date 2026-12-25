@@ -10,7 +10,7 @@ class FindableTest < ActiveSupport::TestCase
   end
 
   test 'should find no article when nothing matches the query' do
-    assert_empty search('zzz-no-article-zzz')
+    assert_empty search('foobar')
   end
 
   test 'should not render the articles again on the next searches' do

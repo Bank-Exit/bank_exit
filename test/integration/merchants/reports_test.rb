@@ -7,7 +7,7 @@ module Merchants
     end
 
     test 'should not display the report form of an unknown merchant' do
-      get '/en/merchants/fakeID/report/new', as: :turbo_stream
+      get '/en/merchants/unknown/report/new', as: :turbo_stream
 
       assert_response :not_found
     end

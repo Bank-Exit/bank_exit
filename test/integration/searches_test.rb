@@ -26,7 +26,7 @@ class SearchesTest < ActionDispatch::IntegrationTest
   end
 
   test 'should count the results for screen readers' do
-    get '/en/search', params: { query: 'zzz-no-result-zzz' }
+    get '/en/search', params: { query: 'foobar' }
 
     assert_equal 'No results', results_summary
   end
@@ -161,7 +161,7 @@ class SearchesTest < ActionDispatch::IntegrationTest
   end
 
   test 'should suggest no filter to remove without result of a text' do
-    get '/en/search', params: { query: 'zzz-no-result-zzz' }
+    get '/en/search', params: { query: 'foobar' }
 
     assert_select 'nav p', text: 'There are no results'
   end
