@@ -19,6 +19,14 @@ module Addresses
       assert_equal [{ 'value' => 'Paris, France', 'text' => 'Paris, France' }], response.parsed_body
     end
 
+    test 'should list once the places with the same name' do
+      names = ['Lille, Nord, France', 'Lille, Nord, France', 'Lille, Antwerp, Belgium']
+
+      search_addresses(lookup: 'nominatim', results: names.map { NominatimResult.new(display_name: it) })
+
+      assert_equal ['Lille, Nord, France', 'Lille, Antwerp, Belgium'], response.parsed_body.pluck('text')
+    end
+
     test 'should list the addresses found by the BAN' do
       feature = { 'properties' => { 'label' => '1 Rue de Rivoli 75001 Paris' } }
       result = BanDataGouvFrResult.new(data: { 'features' => [feature] })

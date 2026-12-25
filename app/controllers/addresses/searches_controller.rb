@@ -8,7 +8,8 @@ module Addresses
     def show
       results = SafeGeocoder.search(params[:q], lookup: @lookup)
 
-      render json: labels(results).map { |label| { value: label, text: label } }
+      # Nominatim knows several places by the same name, e.g. a city and its center.
+      render json: labels(results).uniq.map { |label| { value: label, text: label } }
     end
 
     private
