@@ -1,6 +1,6 @@
 module MapsHelper
   LEAFLET_STYLESHEETS = [
-    'https://unpkg.com/leaflet@2.0.0-beta.6/dist/leaflet.css',
+    'https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.css',
     'https://cdn.jsdelivr.net/npm/leaflet.markercluster@2.0.0-beta.1/dist/MarkerCluster.Default.css'
   ].freeze
 
