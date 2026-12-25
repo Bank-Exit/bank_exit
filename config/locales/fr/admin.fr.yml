@@ -348,6 +348,12 @@ fr:
       user:
         logged_in_as: Connexion en tant que
         logged_in_as_confirm_html: Voulez-vous vous connecter en tant que <strong>%{email}</strong> ?
+        send_test_email: Envoyer un email de test
+        send_test_email_confirm_html: Voulez-vous envoyer un email de test à <strong>%{email}</strong> ?
+
+      test_emails:
+        create:
+          notice: L'email de test est en cours d'envoi à %{email}. Vérifiez sa réception.
 
     shared:
       sidebar:

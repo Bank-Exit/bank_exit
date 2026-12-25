@@ -13,3 +13,7 @@ fr:
   comment_mailer:
     send_report_comment:
       subject: "[Sortie de Banque] Signalement d'un commentaire"
+
+  admin_mailer:
+    send_test_email:
+      subject: "[Sortie de Banque] Email de test"

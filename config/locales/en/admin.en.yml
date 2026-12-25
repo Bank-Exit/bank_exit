@@ -348,6 +348,12 @@ en:
       user:
         logged_in_as: Logged in as
         logged_in_as_confirm_html: Do you want to log in as <strong>%{email}</strong>?
+        send_test_email: Send a test email
+        send_test_email_confirm_html: Do you want to send a test email to <strong>%{email}</strong>?
+
+      test_emails:
+        create:
+          notice: The test email is being sent to %{email}. Check that it is received.
 
     shared:
       sidebar:

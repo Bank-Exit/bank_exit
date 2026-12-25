@@ -191,6 +191,12 @@ Rails.application.routes.draw do
     end
   end
 
+  namespace :admin do
+    resources :users, only: [] do
+      resource :test_email, only: :create, module: :users
+    end
+  end
+
   namespace :addresses do
     resource :search, only: :show
   end

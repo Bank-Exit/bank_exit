@@ -1,5 +1,7 @@
 module Admin
   class UserPolicy < ApplicationPolicy
+    MAIN_ADMINISTRATOR_ID = 1
+
     # Users can update themselves through `Admin::ProfilesController`
     # which does not permit `role` and `enabled`.
     pre_check :require_super_admins!
@@ -30,6 +32,11 @@ module Admin
 
     def impersonate?
       user.id != record.id
+    end
+
+    # Only the main administrator receives the test emails.
+    def send_test_email?
+      record.id == MAIN_ADMINISTRATOR_ID
     end
 
     def analytics?

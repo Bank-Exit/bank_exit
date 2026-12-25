@@ -348,6 +348,12 @@ it:
       user:
         logged_in_as: Connesso come
         logged_in_as_confirm_html: Vuoi accedere come <strong>%{email}</strong>?
+        send_test_email: Invia un'email di prova
+        send_test_email_confirm_html: Vuoi inviare un'email di prova a <strong>%{email}</strong>?
+
+      test_emails:
+        create:
+          notice: L'email di prova è in fase di invio a %{email}. Verifica la ricezione.
 
     shared:
       sidebar:
