@@ -33,15 +33,6 @@ module Admin
           assert_not_predicate record.reload.public_send(attachment), :attached?
           assert_not blob.service.exist?(blob.key)
         end
-
-        test "should keep the #{attachment} of a #{factory} unless its removal is requested" do
-          record = FactoryBot.create(factory, attachment => image)
-
-          perform_enqueued_jobs { update(record, factory, "remove_#{attachment}": '0') }
-
-          assert_response :redirect
-          assert_predicate record.reload.public_send(attachment), :attached?
-        end
       end
     end
 

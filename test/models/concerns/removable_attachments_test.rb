@@ -10,20 +10,13 @@ class RemovableAttachmentsTest < ActiveSupport::TestCase
     directory: %i[logo banner]
   }.each do |factory, attachments|
     attachments.each do |attachment|
-      test "should purge the #{factory} #{attachment} when its removal is requested" do
-        record = FactoryBot.create(factory, attachment => image)
-
-        record.update!("remove_#{attachment}": '1')
-
-        assert_not_predicate record.reload.public_send(attachment), :attached?
-      end
-
-      test "should delete the #{factory} #{attachment} file when its removal is requested" do
+      test "should purge the #{factory} #{attachment} and its file when its removal is requested" do
         record = FactoryBot.create(factory, attachment => image)
         blob = record.public_send(attachment).blob
 
         perform_enqueued_jobs { record.update!("remove_#{attachment}": '1') }
 
+        assert_not_predicate record.reload.public_send(attachment), :attached?
         assert_not blob.service.exist?(blob.key)
       end
 
