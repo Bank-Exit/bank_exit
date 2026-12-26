@@ -58,7 +58,7 @@ it:
         all_ratings: ⭐ Tutte le valutazioni
         comments_disabled: Commenti disabilitati ⚠️
         comments_disabled_body_html: |
-          La funzione di commento è disabilitata dalla variabile di ambiente <mark>FF_COMMENTS_ENABLED</mark> (Feature Flag).
+          La funzione di commento è disabilitata nelle impostazioni dell'admin.
 
           Gli utenti non possono più pubblicare commenti né vedere quelli esistenti finché la funzione rimane disabilitata.
 
@@ -245,6 +245,7 @@ it:
       merchant_sync_stat:
         last_update: Ultimo aggiornamento
         there_is: Ci sono %{time}
+        sync_disabled: Sincronizzazione disattivata
         assign_countries: Assegna i paesi
         assign_countries_confirm_html: Sei sicuro di voler assegnare i paesi mancanti ai commercianti?
 
@@ -283,6 +284,7 @@ it:
       refreshes:
         create:
           alert: Una sincronizzazione è in corso o è terminata da meno di %{minutes} minuti. Riprova più tardi.
+          disabled: La sincronizzazione dei commercianti è disattivata nelle impostazioni.
           notice: L’elenco dei commercianti è in fase di aggiornamento. Attendere, un messaggio ti informerà al completamento.
 
     merchant_sync_steps:
@@ -354,6 +356,23 @@ it:
       test_emails:
         create:
           notice: L'email di prova è in fase di invio a %{email}. Verifica la ricezione.
+
+    settings:
+      edit:
+        title: Impostazioni
+        merchants_legend: Commercianti
+        merchants_hint: Aggiornamento dei commercianti da OpenStreetMap.
+        minutes: minuti
+        position_legend: Posizione iniziale delle mappe
+        position_hint: Comune alla mappa del sito e alle mappe integrate.
+        map_legend: Mappa del sito (/map)
+        map_hint: Comportamento predefinito della pagina della mappa.
+        embed_legend: Mappe integrate in altri siti
+        embed_hint: Valori usati dalle mappe integrate in altri siti, quando il loro URL non li specifica.
+        features_legend: Funzionalità
+        features_hint: Attiva o disattiva parti del sito, senza un nuovo deployment.
+      update:
+        notice: Le impostazioni sono state salvate con successo
 
     shared:
       sidebar:

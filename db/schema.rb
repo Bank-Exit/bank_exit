@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_22_185500) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_26_100000) do
   create_table "active_analytics_browsers_per_days", force: :cascade do |t|
     t.string "site", null: false
     t.string "name", null: false
@@ -335,6 +335,32 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_185500) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["user_id"], name: "index_sessions_on_user_id"
+  end
+
+  create_table "settings", force: :cascade do |t|
+    t.boolean "merchants_sync_enabled", default: true, null: false
+    t.integer "merchants_sync_delay", default: 10, null: false
+    t.integer "map_zoom", default: 5, null: false
+    t.float "map_latitude", default: 45.7831, null: false
+    t.float "map_longitude", default: 3.0824, null: false
+    t.string "map_view", default: "keep", null: false
+    t.boolean "map_gesture_handling", default: false, null: false
+    t.string "embed_theme", default: "light", null: false
+    t.string "embed_country"
+    t.string "embed_continent"
+    t.json "embed_coins", default: [], null: false
+    t.boolean "embed_gesture_handling", default: true, null: false
+    t.boolean "embed_fit_bounds", default: false, null: false
+    t.boolean "embed_clusters", default: true, null: false
+    t.boolean "embed_attribution", default: true, null: false
+    t.boolean "comments_enabled", default: false, null: false
+    t.boolean "analytics_enabled", default: false, null: false
+    t.boolean "snowflakes_enabled", default: false, null: false
+    t.boolean "nostr_enabled", default: false, null: false
+    t.boolean "github_enabled", default: false, null: false
+    t.boolean "ribbon_enabled", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "users", force: :cascade do |t|

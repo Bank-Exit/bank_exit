@@ -10,3 +10,5 @@
 
 # Feed `merchants` table with Overpass API data
 # FetchMerchants.call
+
+Setting.create! if Setting.none?

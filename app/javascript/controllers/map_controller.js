@@ -36,6 +36,7 @@ export default class MapController extends MapBaseController {
   static values = {
     trackGeolocationInUrl: { type: Boolean, default: true },
     fitBounds: { type: Boolean, default: false },
+    defaultView: { type: String, default: "keep" },
     refererUrl: String,
     locateStrings: Object,
     nearbyRadiusLabel: String,
@@ -86,7 +87,7 @@ export default class MapController extends MapBaseController {
 
       this.bounds = this.merchantsBounds(merchants);
 
-      if (this.fitBoundsValue || storedMapView() === "merchants") {
+      if (this.fitBoundsValue || this.#currentView() === "merchants") {
         this.#fitMerchants();
       }
     } catch (error) {
@@ -99,7 +100,7 @@ export default class MapController extends MapBaseController {
     this.map.on("moveend", () => this.#syncPathname());
     // The "keep" view comes from the URL, already given to the referer by the
     // server. The other views remove it, e.g. from a shared link.
-    if (storedMapView() !== "keep") this.#syncPathname();
+    if (this.#currentView() !== "keep") this.#syncPathname();
   }
 
   disconnect() {
@@ -131,6 +132,10 @@ export default class MapController extends MapBaseController {
     } else {
       this.map.gestureHandling.disable();
     }
+  }
+
+  #currentView() {
+    return storedMapView(this.defaultViewValue);
   }
 
   // Follows the visitor until they move the map. Only on the maps whose view
@@ -196,7 +201,7 @@ export default class MapController extends MapBaseController {
       this.dispatch("unlocated", { target: window });
     });
 
-    const view = storedMapView();
+    const view = this.#currentView();
     if (view === "visitor") {
       control.start();
       return;
@@ -279,7 +284,7 @@ export default class MapController extends MapBaseController {
   #showLocateError(code) {
     const denied = code === GeolocationPositionError.PERMISSION_DENIED;
     // Otherwise each map would show the error again when it loads.
-    if (denied && storedMapView() === "visitor") storeMapView("keep");
+    if (denied && this.#currentView() === "visitor") storeMapView("keep");
 
     const template = denied
       ? this.locateDeniedTarget
@@ -302,7 +307,7 @@ export default class MapController extends MapBaseController {
     const [, prefix] = match;
     let pathname = prefix;
 
-    if (storedMapView() === "keep") {
+    if (this.#currentView() === "keep") {
       // Located, the view would give the position of the visitor, or a close
       // one, to the server and its logs: the URL keeps the previous view until
       // the map moves once the locate control is stopped. The locate control

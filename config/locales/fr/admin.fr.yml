@@ -58,7 +58,7 @@ fr:
         all_ratings: ⭐ Toutes les notes
         comments_disabled: Commentaires désactivés ⚠️
         comments_disabled_body_html: |
-          La fonctionnalité des commentaires est désactivée par la variable d'environnement <mark>FF_COMMENTS_ENABLED</mark> (Feature Flag).
+          La fonctionnalité des commentaires est désactivée dans les réglages de l'admin.
 
           Les utilisateurs ne peuvent donc plus publier de commentaires ou voir ceux déjà présents tant que la fonctionnalité restera désactivée.
 
@@ -245,6 +245,7 @@ fr:
       merchant_sync_stat:
         last_update: Dernière actualisation
         there_is: Il y a %{time}
+        sync_disabled: Synchronisation désactivée
         assign_countries: Assigner les pays
         assign_countries_confirm_html: Êtes-vous sûr de vouloir assigner les pays manquants aux commerçants ?
 
@@ -283,6 +284,7 @@ fr:
       refreshes:
         create:
           alert: Une synchronisation est en cours ou s’est terminée il y a moins de %{minutes} minutes. Veuillez réessayer plus tard.
+          disabled: La synchronisation des commerçants est désactivée dans les réglages.
           notice: La liste des commerçants est en cours de rafraîchissement. Veuillez patienter, un message vous informera dès que cela sera terminé.
 
     merchant_sync_steps:
@@ -354,6 +356,23 @@ fr:
       test_emails:
         create:
           notice: L'email de test est en cours d'envoi à %{email}. Vérifiez sa réception.
+
+    settings:
+      edit:
+        title: Réglages
+        merchants_legend: Commerçants
+        merchants_hint: Mise à jour des commerçants depuis OpenStreetMap.
+        minutes: minutes
+        position_legend: Position de départ des cartes
+        position_hint: Commune à la carte du site et aux cartes intégrées.
+        map_legend: Carte du site (/map)
+        map_hint: Comportement par défaut de la page de la carte.
+        embed_legend: Cartes intégrées à d'autres sites
+        embed_hint: Valeurs utilisées par les cartes intégrées à d'autres sites, quand leur URL ne les précise pas.
+        features_legend: Fonctionnalités
+        features_hint: Active ou désactive des parties du site, sans redéploiement.
+      update:
+        notice: Les réglages ont bien été enregistrés
 
     shared:
       sidebar:

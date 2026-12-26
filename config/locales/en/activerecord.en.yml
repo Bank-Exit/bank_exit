@@ -107,6 +107,9 @@ en:
         one: Ecosystem item
         other: Ecosystem items
       merchant_sync: Merchant Sync
+      setting:
+        one: setting
+        other: settings
 
     attributes:
       merchant:
@@ -216,6 +219,29 @@ en:
 
       address:
         label: Approximate address of the "merchant"
+
+      setting:
+        merchants_sync_enabled: Merchant synchronization
+        merchants_sync_delay: Delay between two synchronizations
+        map_zoom: Zoom
+        map_latitude: Latitude
+        map_longitude: Longitude
+        map_view: When the map loads
+        map_gesture_handling: Lock the map on scroll
+        embed_theme: Theme
+        embed_country: Displayed country
+        embed_continent: Displayed continent
+        embed_coins: Displayed coins
+        embed_gesture_handling: Lock the map on scroll
+        embed_fit_bounds: Center on the merchants
+        embed_clusters: Group the close merchants
+        embed_attribution: Show the attribution
+        comments_enabled: Comments
+        analytics_enabled: Visit statistics
+        snowflakes_enabled: Snowflakes
+        nostr_enabled: Nostr
+        github_enabled: GitHub
+        ribbon_enabled: Ribbon
 
       announcement:
         title: Title

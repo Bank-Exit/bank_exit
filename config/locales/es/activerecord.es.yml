@@ -107,6 +107,9 @@ es:
         one: Elemento del ecosistema
         other: Elementos del ecosistema
       merchant_sync: Sincronización de comerciantes
+      setting:
+        one: ajuste
+        other: ajustes
 
     attributes:
       merchant:
@@ -216,6 +219,29 @@ es:
 
       address:
         label: Dirección aproximada del "comerciante"
+
+      setting:
+        merchants_sync_enabled: Sincronización de los comerciantes
+        merchants_sync_delay: Intervalo entre dos sincronizaciones
+        map_zoom: Zoom
+        map_latitude: Latitud
+        map_longitude: Longitud
+        map_view: Al cargar el mapa
+        map_gesture_handling: Bloquear el mapa al desplazarse
+        embed_theme: Tema
+        embed_country: País mostrado
+        embed_continent: Continente mostrado
+        embed_coins: Monedas mostradas
+        embed_gesture_handling: Bloquear el mapa al desplazarse
+        embed_fit_bounds: Centrar en los comerciantes
+        embed_clusters: Agrupar los comerciantes cercanos
+        embed_attribution: Mostrar las menciones
+        comments_enabled: Comentarios
+        analytics_enabled: Estadísticas de visitas
+        snowflakes_enabled: Copos de nieve
+        nostr_enabled: Nostr
+        github_enabled: GitHub
+        ribbon_enabled: Cinta
 
       announcement:
         title: Título

@@ -8,6 +8,16 @@ es:
     error_notification:
       default_message: "Revise los problemas a continuación:"
 
+    options:
+      setting:
+        map_view:
+          merchants: Centrar en los comerciantes
+          visitor: Centrar en la posición del visitante
+          keep: No hacer nada
+        embed_theme:
+          light: Claro
+          dark: Oscuro
+
     labels:
       defaults:
         theme: Tema
@@ -202,6 +212,24 @@ es:
 
       weblinks:
         title: Déjelo en blanco para mostrar la URL o especificar un título fácil de entender.
+
+      setting:
+        merchants_sync_enabled: Si está desactivada, no puede iniciarse ni la sincronización programada ni la manual. La que está en curso termina.
+        merchants_sync_delay: Espera mínima antes de una nueva sincronización manual, salvo después de un fallo.
+        map_zoom: De 2 (mundo) a 18 (calle).
+        map_view: Se aplica mientras el visitante no elija otra vista en las opciones del mapa. Su posición requiere su autorización. Un enlace con coordenadas conserva su posición.
+        map_gesture_handling: Evita quedarse atrapado en el mapa al desplazarse por la página, sobre todo en el móvil. El visitante puede cambiarlo en las opciones del mapa.
+        embed_coins: Sin selección se muestran todas las monedas.
+        embed_gesture_handling: Evita mover el mapa al desplazarse por la página y quedarse atrapado en él en el móvil.
+        embed_fit_bounds: Adapta la vista a los comerciantes mostrados, en lugar de la posición por defecto.
+        embed_clusters: Agrupa los comerciantes cercanos en un solo marcador.
+        embed_attribution: Muestra el enlace al sitio Bank-Exit y el número de comerciantes.
+        comments_enabled: Visualización y publicación de los comentarios sobre los comerciantes y el directorio.
+        analytics_enabled: Registra las páginas vistas y da acceso a sus estadísticas en la administración.
+        snowflakes_enabled: Ambiente navideño en el sitio, del 10 de diciembre al 10 de enero.
+        nostr_enabled: Publica los nuevos comerciantes en Nostr después de una sincronización.
+        github_enabled: Abre incidencias en el repositorio de GitHub desde los formularios públicos y la sincronización.
+        ribbon_enabled: Muestra una cinta en el sitio y la administración, para distinguir un entorno de prueba.
 
       announcement:
         description: Contenido del anuncio. Puede incluir etiquetas HTML.

@@ -8,6 +8,16 @@ en:
     error_notification:
       default_message: "Please review the problems below:"
 
+    options:
+      setting:
+        map_view:
+          merchants: Center on the merchants
+          visitor: Center on the position of the visitor
+          keep: Do nothing
+        embed_theme:
+          light: Light
+          dark: Dark
+
     labels:
       defaults:
         theme: Theme
@@ -202,6 +212,24 @@ en:
 
       weblinks:
         title: Leave blank to display the URL or specify a human-friendly title
+
+      setting:
+        merchants_sync_enabled: If disabled, neither the scheduled nor the manual synchronization can start. The one in progress finishes.
+        merchants_sync_delay: Minimum wait before a new manual synchronization, except after a failure.
+        map_zoom: From 2 (world) to 18 (street).
+        map_view: Applies until the visitor chooses another view in the options of the map. Their position requires their permission. A link with coordinates keeps its position.
+        map_gesture_handling: Prevents the visitor from being trapped in the map while scrolling the page, especially on mobile. They can change it in the options of the map.
+        embed_coins: No selection shows all the coins.
+        embed_gesture_handling: Prevents the map from moving while scrolling the page, and from trapping the visitor in it on mobile.
+        embed_fit_bounds: Fits the view to the displayed merchants, instead of the default position.
+        embed_clusters: Groups the close merchants in a single marker.
+        embed_attribution: Shows the link to the Bank-Exit website and the number of merchants.
+        comments_enabled: Display and publication of the comments on the merchants and the directory.
+        analytics_enabled: Records the page views and gives access to their statistics in the admin.
+        snowflakes_enabled: Christmas mood on the website, from December 10th to January 10th.
+        nostr_enabled: Publishes the new merchants on Nostr after a synchronization.
+        github_enabled: Opens issues on the GitHub repository from the public forms and the synchronization.
+        ribbon_enabled: Shows a ribbon on the website and the admin, to tell a test environment apart.
 
       announcement:
         description: Announcement content. May include HTML tags.

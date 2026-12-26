@@ -8,6 +8,16 @@ it:
     error_notification:
       default_message: "Si prega di controllare i seguenti problemi:"
 
+    options:
+      setting:
+        map_view:
+          merchants: Centrare sui commercianti
+          visitor: Centrare sulla posizione del visitatore
+          keep: Non fare nulla
+        embed_theme:
+          light: Chiaro
+          dark: Scuro
+
     labels:
       defaults:
         theme: Tema
@@ -203,6 +213,24 @@ it:
 
       weblinks:
         title: Lascia vuoto per mostrare l’URL oppure specifica un titolo leggibile
+
+      setting:
+        merchants_sync_enabled: Se disattivata, non possono avviarsi né la sincronizzazione programmata né quella manuale. Quella in corso termina.
+        merchants_sync_delay: Attesa minima prima di una nuova sincronizzazione manuale, salvo dopo un errore.
+        map_zoom: Da 2 (mondo) a 18 (strada).
+        map_view: Si applica finché il visitatore non sceglie un'altra vista nelle opzioni della mappa. La sua posizione richiede la sua autorizzazione. Un link con coordinate mantiene la sua posizione.
+        map_gesture_handling: Evita di restare bloccati nella mappa scorrendo la pagina, soprattutto su mobile. Il visitatore può cambiarlo nelle opzioni della mappa.
+        embed_coins: Nessuna selezione mostra tutte le monete.
+        embed_gesture_handling: Evita di spostare la mappa scorrendo la pagina e di restarvi bloccati su mobile.
+        embed_fit_bounds: Adatta la vista ai commercianti mostrati, invece della posizione predefinita.
+        embed_clusters: Raggruppa i commercianti vicini in un solo segnaposto.
+        embed_attribution: Mostra il link al sito Bank-Exit e il numero di commercianti.
+        comments_enabled: Visualizzazione e pubblicazione dei commenti sui commercianti e sulla directory.
+        analytics_enabled: Registra le pagine viste e dà accesso alle loro statistiche nell'admin.
+        snowflakes_enabled: Atmosfera natalizia sul sito, dal 10 dicembre al 10 gennaio.
+        nostr_enabled: Pubblica i nuovi commercianti su Nostr dopo una sincronizzazione.
+        github_enabled: Apre issue sul repository GitHub dai moduli pubblici e dalla sincronizzazione.
+        ribbon_enabled: Mostra un nastro sul sito e nell'admin, per distinguere un ambiente di test.
 
       announcement:
         description: Contenuto dell'annuncio. Può includere tag HTML.

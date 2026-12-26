@@ -16,7 +16,9 @@
       <%= render 'maps/map', latitude: @latitude,
                              longitude: @longitude,
                              zoom: @zoom,
-                             map_class: "rounded-box" %>
+                             map_class: "rounded-box",
+                             default_view: default_map_view,
+                             gesture_handling: Setting.current.map_gesture_handling %>
     <% end %>
   <% end %>
 <% end %>

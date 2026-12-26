@@ -6,10 +6,6 @@ class AnalyticsTest < ActionDispatch::IntegrationTest
   OTHER_IP = '203.0.113.5'.freeze
 
   setup do
-    # Defines `request.is_crawler?`: the middleware is only used by the
-    # application when the analytics are enabled at boot.
-    Rack::CrawlerDetect.new(nil)
-
     @original_cache = Rails.cache
     Rails.cache = ActiveSupport::Cache::MemoryStore.new
   end

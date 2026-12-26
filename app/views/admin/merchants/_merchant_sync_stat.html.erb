@@ -44,7 +44,9 @@
   <% end %>
 
   <div class="stat-actions mt-2 flex flex-wrap items-center gap-2">
-    <% unless merchant_sync&.pending? %>
+    <% if Setting.current.merchants_sync_disabled? %>
+      <span class="badge badge-warning badge-sm"><%= t('.sync_disabled') %></span>
+    <% elsif !merchant_sync&.pending? %>
       <%= render 'admin/merchant_syncs/refresh_button',
                  disabled: merchant_sync.present? && !merchant_sync.refreshable? %>
     <% end %>

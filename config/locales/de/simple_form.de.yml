@@ -8,6 +8,16 @@ de:
     error_notification:
       default_message: "Bitte überprüfen Sie die unten aufgeführten Probleme:"
 
+    options:
+      setting:
+        map_view:
+          merchants: Auf die Händler zentrieren
+          visitor: Auf den Standort des Besuchers zentrieren
+          keep: Nichts tun
+        embed_theme:
+          light: Hell
+          dark: Dunkel
+
     labels:
       defaults:
         theme: Thema
@@ -202,6 +212,24 @@ de:
 
       weblinks:
         title: Leer lassen, um die URL anzuzeigen oder einen benutzerfreundlichen Titel angeben
+
+      setting:
+        merchants_sync_enabled: Wenn deaktiviert, kann weder die geplante noch die manuelle Synchronisierung starten. Eine laufende wird beendet.
+        merchants_sync_delay: Mindestwartezeit vor einer neuen manuellen Synchronisierung, außer nach einem Fehler.
+        map_zoom: Von 2 (Welt) bis 18 (Straße).
+        map_view: Gilt, bis der Besucher in den Kartenoptionen eine andere Ansicht wählt. Sein Standort erfordert seine Erlaubnis. Ein Link mit Koordinaten behält seine Position.
+        map_gesture_handling: Verhindert, dass man beim Scrollen der Seite in der Karte hängen bleibt, vor allem auf dem Smartphone. Der Besucher kann dies in den Kartenoptionen ändern.
+        embed_coins: Ohne Auswahl werden alle Währungen angezeigt.
+        embed_gesture_handling: Verhindert, dass sich die Karte beim Scrollen der Seite bewegt und man auf dem Smartphone darin hängen bleibt.
+        embed_fit_bounds: Passt die Ansicht an die angezeigten Händler an, statt an die Standardposition.
+        embed_clusters: Fasst nahe gelegene Händler in einer Markierung zusammen.
+        embed_attribution: Zeigt den Link zur Website Bank-Exit und die Anzahl der Händler.
+        comments_enabled: Anzeige und Veröffentlichung der Kommentare zu den Händlern und zum Verzeichnis.
+        analytics_enabled: Erfasst die Seitenaufrufe und zeigt ihre Statistiken im Adminbereich.
+        snowflakes_enabled: Weihnachtsstimmung auf der Website, vom 10. Dezember bis 10. Januar.
+        nostr_enabled: Veröffentlicht die neuen Händler nach einer Synchronisierung auf Nostr.
+        github_enabled: Eröffnet Issues im GitHub-Repository aus den öffentlichen Formularen und der Synchronisierung.
+        ribbon_enabled: Zeigt eine Banderole auf der Website und im Adminbereich, um eine Testumgebung zu erkennen.
 
       announcement:
         description: Inhalt der Ankündigung. Kann HTML-Tags enthalten.

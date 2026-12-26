@@ -34,6 +34,20 @@ class MapTest < ApplicationSystemTestCase
     assert_selector '#map_popup', text: 'Paris Bakery'
   end
 
+  test 'should center on the merchants by default when chosen in the settings' do
+    Setting.current.update!(map_view: 'merchants')
+
+    visit_with_stimulus '/en/map/14/-40/-100'
+
+    assert_no_selector '#map [data-map-target="loader"]'
+    assert_no_selector '#map .custom-pin-icon'
+
+    visit_with_stimulus '/en/map'
+
+    assert_selector '#map .custom-pin-icon'
+    assert_current_path '/en/map'
+  end
+
   private
 
   def marker

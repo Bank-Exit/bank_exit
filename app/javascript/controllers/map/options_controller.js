@@ -1,11 +1,17 @@
 import { Controller } from "@hotwired/stimulus";
 import {
+  storedGestureHandling,
   storedMapView,
+  storeGestureHandling,
   storeMapView,
 } from "controllers/helpers/map_view";
 
 export default class extends Controller {
   static targets = ["view", "gestureHandling"];
+  static values = {
+    defaultView: String,
+    gestureHandling: Boolean,
+  };
 
   changeView({ target: { value } }) {
     storeMapView(value);
@@ -14,11 +20,7 @@ export default class extends Controller {
   }
 
   toggleGestureHandling(e) {
-    if (e.target.checked) {
-      localStorage.setItem("force-gesture-handling", true);
-    } else {
-      localStorage.removeItem("force-gesture-handling");
-    }
+    storeGestureHandling(e.target.checked);
 
     this.dispatch("toggleGestureHandling");
   }
@@ -26,12 +28,13 @@ export default class extends Controller {
   // Before showing the options: the server renders them unset, the
   // filters morph them back, and the map can reset the view.
   sync() {
-    const view = storedMapView();
+    const view = storedMapView(this.defaultViewValue);
 
     this.viewTargets.forEach((radio) => {
       radio.checked = radio.value === view;
     });
-    this.gestureHandlingTarget.checked =
-      localStorage.getItem("force-gesture-handling") === "true";
+    this.gestureHandlingTarget.checked = storedGestureHandling(
+      this.gestureHandlingValue,
+    );
   }
 }

@@ -58,7 +58,7 @@ de:
         all_ratings: ⭐ Alle Bewertungen
         comments_disabled: Kommentare deaktiviert ⚠️
         comments_disabled_body_html: |
-          Die Kommentarfunktion ist durch die Umgebungsvariable <mark>FF_COMMENTS_ENABLED</mark> (Feature-Flag) deaktiviert.
+          Die Kommentarfunktion ist in den Einstellungen des Adminbereichs deaktiviert.
 
           Benutzer können keine Kommentare mehr posten oder bestehende Kommentare sehen, solange die Funktion deaktiviert ist.
 
@@ -245,6 +245,7 @@ de:
       merchant_sync_stat:
         last_update: Letzte Aktualisierung
         there_is: Es gibt %{time}
+        sync_disabled: Synchronisierung deaktiviert
         assign_countries: Länder zuweisen
         assign_countries_confirm_html: Sind Sie sicher, dass Sie den Händlern die fehlenden Länder zuweisen möchten?
 
@@ -283,6 +284,7 @@ de:
       refreshes:
         create:
           alert: Eine Synchronisierung läuft gerade oder wurde vor weniger als %{minutes} Minuten beendet. Bitte versuche es später erneut.
+          disabled: Die Synchronisierung der Händler ist in den Einstellungen deaktiviert.
           notice: Die Händlerliste wird gerade aktualisiert. Bitte warte, eine Nachricht informiert dich, sobald der Vorgang abgeschlossen ist.
 
     merchant_sync_steps:
@@ -354,6 +356,23 @@ de:
       test_emails:
         create:
           notice: Die Test-E-Mail wird an %{email} gesendet. Überprüfen Sie den Empfang.
+
+    settings:
+      edit:
+        title: Einstellungen
+        merchants_legend: Händler
+        merchants_hint: Aktualisierung der Händler aus OpenStreetMap.
+        minutes: Minuten
+        position_legend: Startposition der Karten
+        position_hint: Gilt für die Karte der Website und die eingebetteten Karten.
+        map_legend: Karte der Website (/map)
+        map_hint: Standardverhalten der Kartenseite.
+        embed_legend: In andere Websites eingebettete Karten
+        embed_hint: Werte der in andere Websites eingebetteten Karten, wenn ihre URL sie nicht angibt.
+        features_legend: Funktionen
+        features_hint: Aktiviert oder deaktiviert Teile der Website, ohne neues Deployment.
+      update:
+        notice: Die Einstellungen wurden erfolgreich gespeichert
 
     shared:
       sidebar:

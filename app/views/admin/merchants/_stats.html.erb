@@ -52,12 +52,14 @@ merchant_deleted_count = Merchant.deleted.count %>
   <%= render 'admin/merchants/merchant_sync_stat',
              merchant_sync: merchant_sync %>
 
-  <%= render 'admin/merchants/next_recurring_run',
-             title: t('.next_recurring_sync_at'),
-             icon: 'clock-arrow-down',
-             next_run: dashboard_presenter.next_recurring_run_at(
-               'periodic_fetch_merchants'
-             ) %>
+  <% if Setting.current.merchants_sync_enabled? %>
+    <%= render 'admin/merchants/next_recurring_run',
+               title: t('.next_recurring_sync_at'),
+               icon: 'clock-arrow-down',
+               next_run: dashboard_presenter.next_recurring_run_at(
+                 'periodic_fetch_merchants'
+               ) %>
+  <% end %>
 
   <%= render 'admin/merchants/next_recurring_run',
              title: t('.next_recurring_clean_at'),

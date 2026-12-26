@@ -6,10 +6,11 @@
   data-map--embed-latitude-value="<%= @latitude %>"
   data-map--embed-longitude-value="<%= @longitude %>"
   data-map--embed-zoom-value="<%= @zoom %>"
-  data-map--embed-gesture-handling-value="<%= @gesture_handling.to_s %>"
-  data-map--embed-fit-bounds-value="<%= @fit_bounds.to_s %>"
-  data-map--embed-use-clusters-value="<%= @use_clusters.to_s %>"
-  data-map--embed-show-attribution-value="<%= @show_attribution.to_s %>"
+  data-map--embed-default-filters-value="<%= @default_filters.to_query %>"
+  data-map--embed-gesture-handling-value="<%= @gesture_handling %>"
+  data-map--embed-fit-bounds-value="<%= @fit_bounds %>"
+  data-map--embed-use-clusters-value="<%= @use_clusters %>"
+  data-map--embed-show-attribution-value="<%= @show_attribution %>"
   data-map--embed-attribution-html-value="<%= html_escape_once(embed_map_attribution_html) %>"
 >
   <div class="absolute inset-0 z-999" data-map--embed-target="loader">

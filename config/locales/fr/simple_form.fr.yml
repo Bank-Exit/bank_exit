@@ -8,6 +8,16 @@ fr:
     error_notification:
       default_message: "Veuillez vérifier les problèmes suivants:"
 
+    options:
+      setting:
+        map_view:
+          merchants: Centrer sur les commerçants
+          visitor: Centrer sur la position du visiteur
+          keep: Ne rien faire
+        embed_theme:
+          light: Clair
+          dark: Sombre
+
     labels:
       defaults:
         theme: Thème
@@ -202,6 +212,24 @@ fr:
 
       weblinks:
         title: Laisser vide pour afficher l'URL ou spécifier un titre adapté aux humains
+
+      setting:
+        merchants_sync_enabled: Si désactivée, ni la synchronisation programmée ni la synchronisation manuelle ne peuvent démarrer. Celle en cours se termine.
+        merchants_sync_delay: Attente minimale avant de relancer une synchronisation manuelle, sauf après un échec.
+        map_zoom: De 2 (monde) à 18 (rue).
+        map_view: S'applique tant que le visiteur n'a pas choisi une autre vue dans les options de la carte. Sa position nécessite son autorisation. Un lien avec des coordonnées garde sa position.
+        map_gesture_handling: Évite de rester piégé dans la carte en faisant défiler la page, surtout sur mobile. Le visiteur peut changer ce choix dans les options de la carte.
+        embed_coins: Aucune sélection affiche toutes les monnaies.
+        embed_gesture_handling: Évite de déplacer la carte en faisant défiler la page, et de rester piégé dedans sur mobile.
+        embed_fit_bounds: Adapte la vue aux commerçants affichés, au lieu de la position par défaut.
+        embed_clusters: Regroupe les commerçants proches en un seul repère.
+        embed_attribution: Affiche le lien vers le site Sortie de Banque et le nombre de commerçants.
+        comments_enabled: Affichage et publication des commentaires sur les commerçants et l'annuaire.
+        analytics_enabled: Enregistre les pages vues et donne accès à leurs statistiques dans l'admin.
+        snowflakes_enabled: Ambiance de Noël sur le site, du 10 décembre au 10 janvier.
+        nostr_enabled: Publie les nouveaux commerçants sur Nostr après une synchronisation.
+        github_enabled: Ouvre des tickets sur le dépôt GitHub depuis les formulaires publics et la synchronisation.
+        ribbon_enabled: Affiche un ruban sur le site et l'admin, pour distinguer un environnement de test.
 
       announcement:
         description: Contenu de l'annonce. Peut inclure des balises HTML.

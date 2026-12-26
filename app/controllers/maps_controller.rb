@@ -32,7 +32,7 @@ class MapsController < PublicController
   before_action :redirect_with_coordinates, if: :partial_coordinates?, only: :index
   before_action :set_page_display, only: :index
 
-  helper_method :current_map_path, :fit_map_to_location?, :with_atms?
+  helper_method :current_map_path, :default_map_view, :fit_map_to_location?, :with_atms?
 
   skip_after_action :record_page_view, only: :fetch_markers
 
@@ -195,15 +195,15 @@ class MapsController < PublicController
   end
 
   def set_zoom
-    @zoom = map_params[:zoom].presence || Setting::MAP_DEFAULT_ZOOM
+    @zoom = map_params[:zoom].presence || Setting.current.map_zoom
   end
 
   def set_latitude
-    @latitude = map_params[:lat].presence || Setting::MAP_DEFAULT_LATITUDE
+    @latitude = map_params[:lat].presence || Setting.current.map_latitude
   end
 
   def set_longitude
-    @longitude = map_params[:lon].presence || Setting::MAP_DEFAULT_LONGITUDE
+    @longitude = map_params[:lon].presence || Setting.current.map_longitude
   end
 
   # The same map is served for any coordinates and filters: only its short
@@ -230,7 +230,20 @@ class MapsController < PublicController
 
   # Without coordinates, the default ones may be far from the given location.
   def fit_map_to_location?
-    coordinates_params.none? && (country.present? || continent.present?)
+    coordinates_params.none? && filtered_by_location?
+  end
+
+  # View of the visitors who have not chosen one in the options of the map.
+  # Their position may be far from the given location.
+  def default_map_view
+    view = Setting.current.map_view
+    return 'merchants' if view == 'visitor' && filtered_by_location?
+
+    view
+  end
+
+  def filtered_by_location?
+    country.present? || continent.present?
   end
 
   def unlocalized_map?

@@ -52,6 +52,23 @@ module Admin
         assert_not_refreshed
       end
 
+      test 'should use the delay of the settings between two syncs' do
+        sign_in_with_role(:super_admin)
+        FactoryBot.create(:merchant_sync, :success, ended_at: 9.minutes.ago)
+
+        Setting.current.update!(merchants_sync_delay: 5)
+
+        assert_refreshed
+      end
+
+      test 'should not refresh when the synchronization is disabled' do
+        sign_in_with_role(:super_admin)
+
+        Setting.current.update!(merchants_sync_enabled: false)
+
+        assert_not_refreshed(alert: I18n.t('admin.merchants.refreshes.create.disabled'))
+      end
+
       private
 
       def assert_refreshed
@@ -63,13 +80,13 @@ module Admin
         assert_equal I18n.t('admin.merchants.refreshes.create.notice'), flash[:notice]
       end
 
-      def assert_not_refreshed
+      def assert_not_refreshed(alert: I18n.t('admin.merchants.refreshes.create.alert', minutes: 10))
         assert_no_difference -> { MerchantSync.count } do
           assert_no_enqueued_jobs(only: CallableJob) { refresh }
         end
 
         assert_response :unprocessable_content
-        assert_equal I18n.t('admin.merchants.refreshes.create.alert', minutes: 10), flash[:alert]
+        assert_equal alert, flash[:alert]
       end
 
       def refresh

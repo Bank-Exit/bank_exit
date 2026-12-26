@@ -1,0 +1,120 @@
+<% content_for :page_title do %>
+  <%= t('.title') %>
+<% end %>
+
+<%= simple_form_for @setting,
+                    url: admin_setting_path,
+                    html: { class: 'admin-form' } do |f| %>
+  <%= render 'application/form_errors', record: @setting, html_class: 'mb-8' %>
+
+  <section class="admin-section">
+    <%= render 'admin/shared/section_header',
+               title: t('.merchants_legend'),
+               hint: t('.merchants_hint') %>
+
+    <div class="space-y-5">
+      <%= render 'admin/shared/form_toggle',
+                 f: f,
+                 attribute: :merchants_sync_enabled %>
+
+      <%= f.input :merchants_sync_delay do %>
+        <label class="input w-full">
+          <%= f.number_field :merchants_sync_delay %>
+          <span class="label"><%= t('.minutes') %></span>
+        </label>
+      <% end %>
+    </div>
+  </section>
+
+  <section class="admin-section">
+    <%= render 'admin/shared/section_header',
+               title: t('.position_legend'),
+               hint: t('.position_hint') %>
+
+    <div class="grid gap-5 sm:grid-cols-3">
+      <%= f.input :map_latitude %>
+      <%= f.input :map_longitude %>
+      <%= f.input :map_zoom %>
+    </div>
+  </section>
+
+  <section class="admin-section">
+    <%= render 'admin/shared/section_header',
+               title: t('.map_legend'),
+               hint: t('.map_hint') %>
+
+    <div class="space-y-5">
+      <%= f.input :map_view,
+                  collection: Setting::MAP_VIEWS,
+                  include_blank: false %>
+
+      <%= render 'admin/shared/form_toggle',
+                 f: f,
+                 attribute: :map_gesture_handling %>
+    </div>
+  </section>
+
+  <section class="admin-section">
+    <%= render 'admin/shared/section_header',
+               title: t('.embed_legend'),
+               hint: t('.embed_hint') %>
+
+    <div class="space-y-5">
+      <div class="grid gap-5 sm:grid-cols-3">
+        <%= f.input :embed_theme,
+                    collection: Setting::EMBED_THEMES.keys.map(&:to_sym),
+                    include_blank: false %>
+        <%= f.input :embed_country,
+                    format: :with_flag,
+                    include_blank: t('simple_form.include_blanks.defaults.country') %>
+        <%= f.input :embed_continent,
+                    collection: merchant_continents_select_helper,
+                    include_blank: t('simple_form.include_blanks.defaults.continent') %>
+      </div>
+
+      <fieldset class="fieldset">
+        <legend class="fieldset-legend">
+          <%= Setting.human_attribute_name(:embed_coins) %>
+        </legend>
+
+        <%# Sent when no coin is checked. %>
+        <%= hidden_field_tag 'setting[embed_coins][]', '', id: nil %>
+
+        <div class="grid auto-rows-fr grid-cols-2 gap-3 sm:grid-cols-5">
+          <% Setting::MERCHANTS_FILTER_COINS.each do |coin| %>
+            <div>
+              <%= render 'proposals/coin_tile',
+                         coin: coin,
+                         name: 'setting[embed_coins][]',
+                         checked: @setting.embed_coins.include?(coin.to_s) %>
+            </div>
+          <% end %>
+        </div>
+
+        <%= f.hint :embed_coins, class: 'text-xs text-base-content/70' %>
+      </fieldset>
+
+      <div>
+        <% %i[embed_gesture_handling embed_fit_bounds embed_clusters embed_attribution].each do |attribute| %>
+          <%= render 'admin/shared/form_toggle', f: f, attribute: attribute %>
+        <% end %>
+      </div>
+    </div>
+  </section>
+
+  <section class="admin-section">
+    <%= render 'admin/shared/section_header',
+               title: t('.features_legend'),
+               hint: t('.features_hint') %>
+
+    <div>
+      <% Setting::FEATURES.each do |feature| %>
+        <%= render 'admin/shared/form_toggle',
+                   f: f,
+                   attribute: :"#{feature}_enabled" %>
+      <% end %>
+    </div>
+  </section>
+
+  <%= render 'admin/shared/form_footer', f: f, cancel_url: admin_root_path %>
+<% end %>

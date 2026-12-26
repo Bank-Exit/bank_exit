@@ -109,6 +109,15 @@
                      hotkey: 'u' %>
         <% end %>
 
+        <% if allowed_to?(:update?, Setting) %>
+          <%= render 'admin/shared/sidebar_link',
+                     url: edit_admin_setting_path,
+                     icon: 'settings',
+                     text: Setting.model_name.human(count: 2).capitalize,
+                     controller: 'admin/settings',
+                     hotkey: 'g' %>
+        <% end %>
+
         <% if allowed_to?(:index?, APIToken) %>
           <li class="menu-title mt-3"><%= t('.api') %></li>
 

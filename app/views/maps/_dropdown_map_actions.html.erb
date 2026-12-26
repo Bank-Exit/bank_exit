@@ -152,7 +152,9 @@
       details_html: {
         data: {
           controller: "map--options",
-          action: "beforetoggle->map--options#sync"
+          action: "beforetoggle->map--options#sync",
+          "map--options-default-view-value": default_map_view,
+          "map--options-gesture-handling-value": Setting.current.map_gesture_handling
         }
       },
       btn_style: "btn-sm btn-soft",

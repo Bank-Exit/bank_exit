@@ -24,24 +24,39 @@ module Maps
 
     private
 
-    def current_theme
-      params.fetch(:theme, Setting::MAP_DEFAULT_THEME)&.to_sym
+    # The options missing from the URL are the ones of the {Setting}.
+    def set_options
+      setting = Setting.current
+
+      @theme = Setting::EMBED_THEMES[params[:theme].presence || setting.embed_theme]
+
+      @latitude = params[:latitude].presence || setting.map_latitude
+      @longitude = params[:longitude].presence || setting.map_longitude
+      @zoom = params[:zoom].presence || setting.map_zoom
+
+      @gesture_handling = params[:gestureHandling].presence || setting.embed_gesture_handling
+      @fit_bounds = params[:fitBounds].presence || setting.embed_fit_bounds
+      @use_clusters = params[:clusters].presence || setting.embed_clusters
+      @show_attribution = params[:attribution].presence || setting.embed_attribution
+
+      @default_filters = default_filters(setting)
     end
 
-    def set_options
-      @theme = {
-        light: Setting::LIGHT_THEME_NAME,
-        dark: Setting::DARK_THEME_NAME
-      }[current_theme]
+    # The country and the continent go together: the default continent would
+    # hide the merchants of a country chosen elsewhere.
+    #
+    # @return [Hash] filters of the merchants to add to the ones of the URL
+    def default_filters(setting)
+      filters = {}
 
-      @latitude = params[:latitude]
-      @longitude = params[:longitude]
-      @zoom = params[:zoom]
+      if params[:country].blank? && params[:continent].blank?
+        filters[:country] = setting.embed_country
+        filters[:continent] = setting.embed_continent
+      end
 
-      @gesture_handling = params[:gestureHandling] != 'false'
-      @fit_bounds = params[:fitBounds] == 'true'
-      @use_clusters = params[:clusters] != 'false'
-      @show_attribution = params[:attribution] != 'false'
+      filters[:coins] = setting.embed_coins if params[:coins].blank?
+
+      filters.compact_blank
     end
 
     # Remove default Rails header to allow map embedding

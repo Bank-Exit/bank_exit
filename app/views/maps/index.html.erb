@@ -41,7 +41,9 @@
         <%= render 'maps/map', latitude: @latitude,
                                longitude: @longitude,
                                zoom: @zoom,
-                               fit_bounds: fit_map_to_location? %>
+                               fit_bounds: fit_map_to_location?,
+                               default_view: default_map_view,
+                               gesture_handling: Setting.current.map_gesture_handling %>
       </div>
 
       <%= render "maps/directory_friends", directory_friends: @directory_friends %>

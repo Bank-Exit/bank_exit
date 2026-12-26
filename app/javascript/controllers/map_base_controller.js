@@ -11,6 +11,7 @@ import {
   LatLngBounds,
 } from "leaflet";
 import "leaflet/gesture_handling";
+import { storedGestureHandling } from "controllers/helpers/map_view";
 
 // Longitudes added to the markers, for the world and its copy on each side.
 // `worldCopyJump` keeps the center of the view within one world of where it
@@ -56,6 +57,7 @@ export default class MapBaseController extends Controller {
     zoom: { type: Number, default: 5 },
     showAttribution: { type: Boolean, default: true },
     attributionHtml: String,
+    gestureHandling: Boolean,
     fetchMarkersUrl: String,
   };
 
@@ -124,15 +126,19 @@ export default class MapBaseController extends Controller {
     this.map.addControl(new ZoomControl({ position: "topright" }));
   }
 
-  // Disabled, unless chosen by the visitor in the options of the map.
+  // Chosen by the visitor in the options of the map.
   gestureHandlingEnabled() {
-    return localStorage.getItem("force-gesture-handling") === "true";
+    return storedGestureHandling(this.gestureHandlingValue);
   }
 
-  // Fetches the merchants to display, filtered by the query string of the
-  // page.
+  // Filters of the merchants: the query string of the page.
+  merchantsParams() {
+    return new URLSearchParams(window.location.search);
+  }
+
+  // Fetches the merchants to display.
   async fetchMerchants() {
-    const params = new URLSearchParams(window.location.search);
+    const params = this.merchantsParams();
     const response = await get(`${this.fetchMarkersUrlValue}?${params}`, {
       responseKind: "json",
     });

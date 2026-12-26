@@ -9,6 +9,26 @@ class MapsTest < ActionDispatch::IntegrationTest
     assert_select '#merchants_filter[action="/en/map/5/45.7831/3.0824"]'
   end
 
+  test 'should center the maps on the position of the settings' do
+    Setting.current.update!(map_zoom: 9, map_latitude: -12.5, map_longitude: 40.25)
+
+    get '/en/map'
+
+    assert_select '#map[data-map-zoom-value="9"][data-map-latitude-value="-12.5"][data-map-longitude-value="40.25"]'
+
+    get '/en/map/embed', params: { zoom: 3 }
+
+    assert_select '#map[data-map--embed-zoom-value="3"][data-map--embed-latitude-value="-12.5"]'
+  end
+
+  test 'should center on the merchants of the given country rather than on the visitor' do
+    Setting.current.update!(map_view: 'visitor')
+
+    get '/en/map', params: { country: 'IT' }
+
+    assert_select '#map[data-map-default-view-value="merchants"]'
+  end
+
   test 'should keep the filters on the short URL of the map' do
     get '/en/map', params: { coins: ['monero'] }
 

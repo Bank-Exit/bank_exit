@@ -100,15 +100,15 @@ class MerchantSync < ApplicationRecord
   end
 
   # Whether a new manual synchronization can follow this one: immediately
-  # after a failure, otherwise once `Setting::MERCHANTS_DELTA_SYNC_TIME`
-  # has elapsed since its end.
+  # after a failure, otherwise once the `merchants_sync_delay`
+  # of the {Setting} has elapsed since its end.
   #
   # @return [Boolean]
   def refreshable?
     return true if error?
     return false if pending?
 
-    ended_at.before?(Setting::MERCHANTS_DELTA_SYNC_TIME.ago)
+    ended_at.before?(Setting.current.merchants_sync_delay.minutes.ago)
   end
 
   # @param attributes [Hash] other attributes saved at the end of the sync

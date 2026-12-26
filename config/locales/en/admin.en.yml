@@ -58,7 +58,7 @@ en:
         all_ratings: ⭐ All ratings
         comments_disabled: Comments disabled ⚠️
         comments_disabled_body_html: |
-          The commenting feature is disabled by the <mark>FF_COMMENTS_ENABLED</mark> environment variable (Feature Flag).
+          The commenting feature is disabled in the admin settings.
 
           Users can no longer post comments or view existing ones as long as the feature remains disabled.
 
@@ -245,6 +245,7 @@ en:
       merchant_sync_stat:
         last_update: Last update
         there_is: There is %{time}
+        sync_disabled: Synchronization disabled
         assign_countries: Assign countries
         assign_countries_confirm_html: Are you sure you want to assign the missing countries to the merchants?
 
@@ -283,6 +284,7 @@ en:
       refreshes:
         create:
           alert: A synchronization is in progress or ended less than %{minutes} minutes ago. Please try again later.
+          disabled: The synchronization of the merchants is disabled in the settings.
           notice: The merchant list is currently being refreshed. Please wait, a message will inform you as soon as this is complete.
 
     merchant_sync_steps:
@@ -354,6 +356,23 @@ en:
       test_emails:
         create:
           notice: The test email is being sent to %{email}. Check that it is received.
+
+    settings:
+      edit:
+        title: Settings
+        merchants_legend: Merchants
+        merchants_hint: Update of the merchants from OpenStreetMap.
+        minutes: minutes
+        position_legend: Starting position of the maps
+        position_hint: Shared by the map of the website and the embedded maps.
+        map_legend: Map of the website (/map)
+        map_hint: Default behavior of the map page.
+        embed_legend: Maps embedded in other websites
+        embed_hint: Values used by the maps embedded in other websites, when their URL does not specify them.
+        features_legend: Features
+        features_hint: Enables or disables parts of the website, without a new deployment.
+      update:
+        notice: The settings were successfully saved
 
     shared:
       sidebar:

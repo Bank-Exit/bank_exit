@@ -31,6 +31,26 @@ class FetchMerchantsTest < ActiveSupport::TestCase
     stub_request(:get, /overpass-api.de/).with(query: hash_including(:data)).to_return_json(body: overpass_response)
   end
 
+  # Disabled synchronization
+
+  test 'should skip a scheduled sync when the synchronization is disabled' do
+    Setting.current.update!(merchants_sync_enabled: false)
+
+    assert_no_difference(-> { MerchantSync.count }) { sync }
+
+    assert_not_requested :get, /overpass-api.de/
+  end
+
+  test 'should finish the manual sync started before the synchronization was disabled' do
+    FactoryBot.create(:merchant_sync, :pending, instigator: :manual, started_at: 1.minute.ago, ended_at: nil)
+
+    Setting.current.update!(merchants_sync_enabled: false)
+
+    sync(instigator: :manual)
+
+    assert_predicate MerchantSync.last, :success?
+  end
+
   # Simultaneous syncs
 
   test 'should skip a scheduled sync during a manual one' do

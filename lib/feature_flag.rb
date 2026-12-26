@@ -1,9 +1,10 @@
+# Reads the features enabled in the admin, see {Setting::FEATURES}. Not
+# available while the application boots, as it needs the database.
 module FeatureFlag
   module_function
 
   def enabled?(key)
-    flag = Rails.configuration.x.features.dig(key.to_s, :enabled)
-    ActiveModel::Type::Boolean.new.cast(flag)
+    Setting.current.public_send(:"#{key}_enabled?")
   end
 
   def disabled?(key)

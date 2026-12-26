@@ -12,18 +12,25 @@ module Admin
 
         respond_to do |format|
           format.turbo_stream do
-            if MerchantSync.refreshable?
+            if (alert = refresh_alert)
+              flash.now[:alert] = alert
+              render :create, status: :unprocessable_content
+            else
               start_refresh
               flash.now[:notice] = t('.notice')
-            else
-              flash.now[:alert] = t('.alert', minutes: Setting::MERCHANTS_DELTA_SYNC_TIME.in_minutes.to_i)
-              render :create, status: :unprocessable_content
             end
           end
         end
       end
 
       private
+
+      # @return [String, nil] why the merchants cannot be refreshed now
+      def refresh_alert
+        return t('.disabled') if Setting.current.merchants_sync_disabled?
+
+        t('.alert', minutes: Setting.current.merchants_sync_delay) unless MerchantSync.refreshable?
+      end
 
       def start_refresh
         MerchantSync.create!(

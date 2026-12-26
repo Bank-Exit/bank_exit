@@ -1,4 +1,4 @@
-<%# locals: (latitude:, longitude:, zoom:, map_class: '', fit_bounds: false) %>
+<%# locals: (latitude:, longitude:, zoom:, map_class: '', fit_bounds: false, default_view: 'keep', gesture_handling: false) %>
 
 <div
   id="map"
@@ -6,6 +6,8 @@
   data-controller="map"
   data-map-zoom-value="<%= zoom %>"
   data-map-fit-bounds-value="<%= fit_bounds %>"
+  data-map-default-view-value="<%= default_view %>"
+  data-map-gesture-handling-value="<%= gesture_handling %>"
   data-map-latitude-value="<%= latitude %>"
   data-map-longitude-value="<%= longitude %>"
   data-map-fetch-markers-url-value="<%= map_fetch_markers_path %>"

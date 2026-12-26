@@ -8,6 +8,11 @@
 @utility admin-form {
     @apply max-w-6xl;
 
+    /* Not `first-child`: Rails adds hidden fields before the sections. */
+    > .admin-section:first-of-type {
+        @apply border-t-0;
+    }
+
     .fieldset {
         @apply p-0 text-sm;
     }

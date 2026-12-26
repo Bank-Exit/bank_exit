@@ -127,7 +127,7 @@ Rails.application.routes.draw do
       resource :dashboard, only: %i[show]
 
       mount MissionControl::Jobs::Engine, at: '/jobs'
-      mount ActiveAnalytics::Engine, at: '/analytics' if FeatureFlag.enabled?(:analytics)
+      mount ActiveAnalytics::Engine, at: '/analytics'
 
       resources :users, except: :show do
         post :impersonate, on: :member
@@ -135,6 +135,7 @@ Rails.application.routes.draw do
       end
 
       resource :profile, only: %i[edit update]
+      resource :setting, only: %i[edit update]
 
       resources :merchants, only: %i[index show edit update destroy] do
         scope module: :merchants do

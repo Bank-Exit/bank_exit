@@ -7,6 +7,7 @@ export default class MapEmbedController extends MapBaseController {
     gestureHandling: { type: Boolean, default: true },
     fitBounds: { type: Boolean, default: true },
     useClusters: { type: Boolean, default: true },
+    defaultFilters: String,
   };
 
   async connect() {
@@ -51,6 +52,11 @@ export default class MapEmbedController extends MapBaseController {
     } finally {
       this.hideLoader();
     }
+  }
+
+  // Adds the default filters missing from the URL of the embedding site.
+  merchantsParams() {
+    return `${super.merchantsParams()}&${this.defaultFiltersValue}`;
   }
 
   // Set by the embedding site. The `localStorage` is not read, as browsers may
