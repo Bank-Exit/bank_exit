@@ -1,5 +1,7 @@
 module Admin
   class CommentPolicy < ApplicationPolicy
+    pre_check :require_comments_enabled!
+
     def index?
       admins_or_moderator?
     end

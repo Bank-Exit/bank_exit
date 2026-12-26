@@ -56,11 +56,6 @@ es:
         comments_reported: Comentarios reportados
         all_comments: Todos los comentarios
         all_ratings: ⭐ Todas las notas
-        comments_disabled: Comentarios deshabilitados ⚠️
-        comments_disabled_body_html: |
-          La funcionalidad de comentarios está deshabilitada en los ajustes de la administración.
-
-          Los usuarios ya no pueden publicar comentarios ni ver los existentes mientras esta funcionalidad permanezca deshabilitada.
 
       update:
         notice: El comentario ha sido reactivado correctamente

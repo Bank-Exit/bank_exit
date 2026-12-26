@@ -56,11 +56,6 @@ en:
         comments_reported: Reported comments
         all_comments: All comments
         all_ratings: ⭐ All ratings
-        comments_disabled: Comments disabled ⚠️
-        comments_disabled_body_html: |
-          The commenting feature is disabled in the admin settings.
-
-          Users can no longer post comments or view existing ones as long as the feature remains disabled.
 
       update:
         notice: The comment was successfully reactivated

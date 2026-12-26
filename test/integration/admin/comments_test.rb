@@ -5,12 +5,12 @@ module Admin
     ALLOWED_ROLES = %i[super_admin admin moderator].freeze
     COMMENT_TRAITS = { 'a comment' => [], 'a flagged comment' => [:flagged] }.freeze
 
-    test 'should warn that the comments are disabled' do
+    test 'should not open the comments when they are disabled' do
       sign_in_with_role(:admin)
 
       with_feature(:comments, false) { get '/en/admin/comments' }
 
-      assert_select 'button[commandfor="comments_disabled_help"]'
+      assert_access_denied
     end
 
     test 'should link the flagged comments to the whole list' do

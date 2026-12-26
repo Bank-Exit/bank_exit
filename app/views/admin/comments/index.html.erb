@@ -5,26 +5,6 @@ dated_i18n = t('statistics.statistics_numbers.dated', date: today_i18n) %>
   <%= t('.title') %>
 <% end %>
 
-<% unless comments_enabled? %>
-  <% content_for :page_title_extra do %>
-    <button
-      class="btn btn-circle btn-ghost btn-sm text-warning-strong"
-      aria-label="<%= t('.comments_disabled') %>"
-      commandfor="comments_disabled_help"
-      command="show-modal"
-    >
-      <%= lucide_icon 'triangle-alert', class: 'size-4' %>
-    </button>
-
-    <%= render_modal id: :comments_disabled_help,
-                     modal_title: t('.comments_disabled'),
-                     modal_icon: 'triangle-alert',
-                     modal_icon_class: 'text-warning-strong' do %>
-      <%= simple_format t('admin.comments.index.comments_disabled_body_html') %>
-    <% end %>
-  <% end %>
-<% end %>
-
 <div class="admin-stats">
   <%= render 'admin/shared/stat',
              title: t('.comments_visibles'),

@@ -56,11 +56,6 @@ it:
         comments_reported: Commenti segnalati
         all_comments: Tutti i commenti
         all_ratings: ⭐ Tutte le valutazioni
-        comments_disabled: Commenti disabilitati ⚠️
-        comments_disabled_body_html: |
-          La funzione di commento è disabilitata nelle impostazioni dell'admin.
-
-          Gli utenti non possono più pubblicare commenti né vedere quelli esistenti finché la funzione rimane disabilitata.
 
       update:
         notice: Il commento è stato riattivato con successo

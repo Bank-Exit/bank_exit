@@ -56,11 +56,6 @@ fr:
         comments_reported: Commentaires signalés
         all_comments: Tous les commentaires
         all_ratings: ⭐ Toutes les notes
-        comments_disabled: Commentaires désactivés ⚠️
-        comments_disabled_body_html: |
-          La fonctionnalité des commentaires est désactivée dans les réglages de l'admin.
-
-          Les utilisateurs ne peuvent donc plus publier de commentaires ou voir ceux déjà présents tant que la fonctionnalité restera désactivée.
 
       update:
         notice: Le commentaire a bien été réactivé

@@ -214,6 +214,18 @@ module Admin
       assert_select '#admin_sidebar_expanded[checked]'
     end
 
+    test 'should only link to the comments in the sidebar when they are enabled' do
+      sign_in_with_role(:super_admin)
+
+      with_feature(:comments, true) { get '/en/admin/dashboard' }
+
+      assert_select '.admin-sidebar a[href="/en/admin/comments"]'
+
+      with_feature(:comments, false) { get '/en/admin/dashboard' }
+
+      assert_select '.admin-sidebar a[href="/en/admin/comments"]', count: 0
+    end
+
     test 'should show the environment ribbon in the back-office when the feature is enabled' do
       sign_in_with_role(:admin)
 

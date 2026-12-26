@@ -77,7 +77,8 @@
   </section>
 </div>
 
-<% if @merchant.comments_count.positive? %>
+<% if allowed_to?(:index?, Comment, with: CommentPolicy) &&
+      @merchant.comments_count.positive? %>
   <section class="space-y-4">
     <h2 class="text-lg font-semibold">
       <%= Comment.model_name.human(count: 2) %>

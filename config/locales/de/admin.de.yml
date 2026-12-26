@@ -56,11 +56,6 @@ de:
         comments_reported: Gemeldete Kommentare
         all_comments: Alle Kommentare
         all_ratings: ⭐ Alle Bewertungen
-        comments_disabled: Kommentare deaktiviert ⚠️
-        comments_disabled_body_html: |
-          Die Kommentarfunktion ist in den Einstellungen des Adminbereichs deaktiviert.
-
-          Benutzer können keine Kommentare mehr posten oder bestehende Kommentare sehen, solange die Funktion deaktiviert ist.
 
       update:
         notice: Der Kommentar wurde erfolgreich reaktiviert

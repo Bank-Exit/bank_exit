@@ -16,14 +16,4 @@ class CommentPolicy < ApplicationPolicy
   def report?
     !record.flagged?
   end
-
-  private
-
-  def require_comments_enabled!
-    deny! unless comments_enabled?
-  end
-
-  def comments_enabled?
-    FeatureFlag.enabled?(:comments)
-  end
 end

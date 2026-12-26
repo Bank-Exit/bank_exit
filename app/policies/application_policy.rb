@@ -11,6 +11,10 @@ class ApplicationPolicy < ActionPolicy::Base
     deny! unless user_role?(:super_admin, :admin)
   end
 
+  def require_comments_enabled!
+    deny! unless FeatureFlag.enabled?(:comments)
+  end
+
   def admins_or_moderator?
     user_role?(:super_admin, :admin, :moderator)
   end
