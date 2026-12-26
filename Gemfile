@@ -71,8 +71,10 @@ group :development do
 end
 
 group :test do
+  gem 'capybara'
   gem 'factory_bot_rails'
   gem 'openapi_first', '>= 4.5', require: false
+  gem 'selenium-webdriver'
   gem 'shoulda-matchers'
   gem 'simplecov', require: false
   gem 'webmock'
