@@ -1,0 +1,17 @@
+<%# locals: (nostr_event:) %>
+
+<tr>
+  <th class="whitespace-nowrap"><%= l(nostr_event.published_on) %></th>
+
+  <td>
+    <%= render 'admin/shared/dot',
+               text: NostrEvent.human_enum_name(:status, nostr_event.status),
+               status: nostr_event_status_class(nostr_event) %>
+  </td>
+
+  <td><%= nostr_event.payload_error['message'] || '-' %></td>
+
+  <td>
+    <%= render 'admin/nostr_events/actions', nostr_event: nostr_event %>
+  </td>
+</tr>

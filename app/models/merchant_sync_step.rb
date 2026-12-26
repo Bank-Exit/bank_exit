@@ -12,7 +12,7 @@ class MerchantSyncStep < ApplicationRecord
     assign_country: 7,
     diff_change: 8,
     purge_old_attachments: 9,
-    publish_to_nostr: 10,
+    publish_to_nostr: 10, # Only in the history, see {NostrPublisher}.
     end_of_sync: 11,
 
     init_clear: 12,
@@ -51,9 +51,8 @@ class MerchantSyncStep < ApplicationRecord
     merchant_sync.mark_as_success! if recovered && merchant_sync.merchant_sync_steps.all?(&:success?)
   end
 
-  # Non critical steps of {FetchMerchants} which can run again alone, besides
-  # `publish_to_nostr`. Not `diff_change`, which compares with the merchants
-  # before the sync.
+  # Non critical steps of {FetchMerchants} which can run again alone. Not
+  # `diff_change`, which compares with the merchants before the sync.
   #
   # They work on the current merchants, so they only run again for the last
   # sync, and `purge_old_attachments` keeps the JSON of its own sync only.
@@ -69,8 +68,6 @@ class MerchantSyncStep < ApplicationRecord
 
   def rerunnable?
     return false unless error? && !merchant_sync.pending?
-    # Publishes the added merchants of its own sync: runs again for any sync.
-    return FeatureFlag.enabled?(:nostr) if publish_to_nostr?
     return false unless LAST_SYNC_RERUNNABLE_STEPS.include?(step) && merchant_sync == MerchantSync.sync.last
 
     GEOJSON_RERUNNABLE_STEPS.exclude?(step) || merchant_sync.raw_json.attached?

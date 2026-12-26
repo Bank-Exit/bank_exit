@@ -315,10 +315,6 @@ fr:
             other: "%{count} étapes échouées ont été relancées en arrière-plan"
       merchant_syncs:
         empty_results: Il n'y a pas d'historique à afficher
-      actions:
-        see_on_nostr: Voir sur Nostr
-        publish_on_nostr: Publier sur Nostr
-        create_confirm: Voulez-vous publier les nouveaux commerçants sur Nostr ?
 
     profiles:
       edit:
@@ -356,6 +352,12 @@ fr:
       test_emails:
         create:
           notice: L'email de test est en cours d'envoi à %{email}. Vérifiez sa réception.
+
+    nostr_events:
+      actions:
+        see_on_nostr: Voir sur Nostr
+      nostr_events:
+        empty_results: Aucune publication Nostr pour le moment
 
     settings:
       edit:
@@ -419,8 +421,3 @@ fr:
       monero_ecosystem: Ecosystème Monero
 
       comments_disabled: Commentaires signalés
-
-    nostr_events:
-      create:
-        notice: La note a bien été publiée sur Nostr
-        alert: La publication de la note sur Nostr a échoué

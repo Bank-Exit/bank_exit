@@ -50,6 +50,7 @@ module Admin
                       :embed_theme, :embed_country, :embed_continent,
                       :embed_gesture_handling, :embed_fit_bounds, :embed_clusters, :embed_attribution,
                       *Setting::FEATURES.map { :"#{it}_enabled" },
+                      :nostr_relays, :nostr_base_url,
                       { embed_coins: [] }
                     ])
     end

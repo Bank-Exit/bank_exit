@@ -66,6 +66,15 @@
                      hotkey: 'h' %>
         <% end %>
 
+        <% if allowed_to?(:index?, NostrEvent) %>
+          <%= render 'admin/shared/sidebar_link',
+                     url: admin_nostr_events_path,
+                     icon: 'radio',
+                     text: NostrEvent.model_name.human(count: 2),
+                     controller: 'admin/nostr_events',
+                     hotkey: 'n' %>
+        <% end %>
+
         <%= render 'admin/shared/sidebar_link',
                    url: admin_directories_path,
                    icon: 'notebook',

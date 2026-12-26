@@ -12,8 +12,8 @@ Rails.application.routes.draw do
   draw :legacy
   draw :shortcuts
 
-  direct :njump do |identifier|
-    "#{ENV.fetch('NOSTR_BASE_URL', 'https://njump.to')}/#{identifier}"
+  direct :nostr_event do |nostr_event|
+    "#{Setting.current.nostr_base_url}/#{nostr_event.event_identifier}"
   end
 
   direct :github_organization do
@@ -153,13 +153,7 @@ Rails.application.routes.draw do
         end
       end
 
-      concern :nostr_eventable do
-        resources :nostr_events, only: %i[create]
-      end
-
-      resources :merchant_syncs,
-                only: %i[index show edit update destroy],
-                concerns: :nostr_eventable do
+      resources :merchant_syncs, only: %i[index show edit update destroy] do
         scope module: :merchant_syncs do
           resource :failed_steps_rerun, only: :create
         end
@@ -171,6 +165,7 @@ Rails.application.routes.draw do
         end
       end
 
+      resources :nostr_events, only: %i[index show]
       resources :comments, only: %i[index update destroy]
       resources :directories, path: 'directory', except: :show do
         member do

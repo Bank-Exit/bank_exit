@@ -228,7 +228,9 @@ it:
         comments_enabled: Visualizzazione e pubblicazione dei commenti sui commercianti e sulla directory.
         analytics_enabled: Registra le pagine viste e dà accesso alle loro statistiche nell'admin.
         snowflakes_enabled: Atmosfera natalizia sul sito, dal 10 dicembre al 10 gennaio.
-        nostr_enabled: Pubblica i nuovi commercianti su Nostr dopo una sincronizzazione.
+        nostr_enabled: Pubblica i nuovi commercianti su Nostr ogni giorno alle 21:30 (ora di Parigi).
+        nostr_relays: Un relay per riga, ad esempio wss://relay.example.org. Ne serve almeno uno quando Nostr è attivato.
+        nostr_base_url: Sito che mostra le pubblicazioni nel browser. Il loro identificativo viene aggiunto alla fine.
         github_enabled: Apre issue sul repository GitHub dai moduli pubblici e dalla sincronizzazione.
         ribbon_enabled: Mostra un nastro sul sito e nell'admin, per distinguere un ambiente di test.
 

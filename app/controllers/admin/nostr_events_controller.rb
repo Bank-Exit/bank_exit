@@ -1,39 +1,29 @@
 module Admin
   class NostrEventsController < BaseController
-    before_action :set_nostr_eventable
+    add_breadcrumb :i18n_resource_name, :admin_nostr_events_path
 
-    # @route POST /fr/admin/merchant_syncs/:merchant_sync_id/nostr_events {locale: "fr"} (admin_merchant_sync_nostr_events_fr)
-    # @route POST /es/admin/merchant_syncs/:merchant_sync_id/nostr_events {locale: "es"} (admin_merchant_sync_nostr_events_es)
-    # @route POST /de/admin/merchant_syncs/:merchant_sync_id/nostr_events {locale: "de"} (admin_merchant_sync_nostr_events_de)
-    # @route POST /it/admin/merchant_syncs/:merchant_sync_id/nostr_events {locale: "it"} (admin_merchant_sync_nostr_events_it)
-    # @route POST /en/admin/merchant_syncs/:merchant_sync_id/nostr_events {locale: "en"} (admin_merchant_sync_nostr_events_en)
-    # @route POST /admin/merchant_syncs/:merchant_sync_id/nostr_events
-    def create
-      authorize! @nostr_eventable, with: NostrEventPolicy
+    # @route GET /fr/admin/nostr_events {locale: "fr"} (admin_nostr_events_fr)
+    # @route GET /es/admin/nostr_events {locale: "es"} (admin_nostr_events_es)
+    # @route GET /de/admin/nostr_events {locale: "de"} (admin_nostr_events_de)
+    # @route GET /it/admin/nostr_events {locale: "it"} (admin_nostr_events_it)
+    # @route GET /en/admin/nostr_events {locale: "en"} (admin_nostr_events_en)
+    # @route GET /admin/nostr_events
+    def index
+      authorize!
 
-      @nostr_step = @nostr_eventable.merchant_sync_steps.find_or_create_by!(step: :publish_to_nostr)
-
-      NostrPublisher.call(@nostr_eventable, identifier: SecureRandom.uuid)
-      @nostr_step.mark_as_success!
-
-      flash[:notice] = t('.notice')
-      redirect_to admin_merchant_syncs_path
-    rescue StandardError => e
-      @nostr_step.mark_as_fail(e)
-      @exception = e
-
-      respond_to do |format|
-        # The backtrace is too large for the session cookie: the error is
-        # rendered right away, and stays displayed until the admin closes it.
-        format.turbo_stream { render status: :unprocessable_content }
-        format.html { redirect_to admin_merchant_syncs_path, alert: t('.alert') }
-      end
+      @pagy, @nostr_events = pagy(NostrEvent.order(published_on: :desc, id: :desc))
     end
 
-    private
+    # @route GET /fr/admin/nostr_events/:id {locale: "fr"} (admin_nostr_event_fr)
+    # @route GET /es/admin/nostr_events/:id {locale: "es"} (admin_nostr_event_es)
+    # @route GET /de/admin/nostr_events/:id {locale: "de"} (admin_nostr_event_de)
+    # @route GET /it/admin/nostr_events/:id {locale: "it"} (admin_nostr_event_it)
+    # @route GET /en/admin/nostr_events/:id {locale: "en"} (admin_nostr_event_en)
+    # @route GET /admin/nostr_events/:id
+    def show
+      authorize!
 
-    def set_nostr_eventable
-      @nostr_eventable = MerchantSync.find(params.expect(:merchant_sync_id))
+      @nostr_event = NostrEvent.find(params.expect(:id))
     end
   end
 end

@@ -6,7 +6,6 @@ it:
 
     nostr_errors:
       missing_private_key: Una chiave privata deve essere configurata nella variabile d'ambiente `NOSTR_PRIVATE_KEY` per pubblicare su Nostr.
-      missing_relay_url: Un URL di relay deve essere configurato nella variabile d'ambiente `NOSTR_RELAY_URL` per pubblicare su Nostr.
       publication_error: La nota non è stata pubblicata su nessun relay Nostr.
 
     merchant:

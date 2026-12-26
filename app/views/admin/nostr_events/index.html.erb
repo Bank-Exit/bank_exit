@@ -1,0 +1,7 @@
+<% content_for :page_title do %>
+  <%= NostrEvent.model_name.human(count: 2) %>
+<% end %>
+
+<%= render 'admin/nostr_events/nostr_events',
+           nostr_events: @nostr_events,
+           pagy: @pagy %>

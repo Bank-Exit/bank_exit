@@ -315,10 +315,6 @@ en:
             other: "%{count} failed steps run again in the background"
       merchant_syncs:
         empty_results: There is no history to display
-      actions:
-        see_on_nostr: See on Nostr
-        publish_on_nostr: Publish on Nostr
-        create_confirm: Do you confirm to publish new merchants on Nostr ?
 
     profiles:
       edit:
@@ -356,6 +352,12 @@ en:
       test_emails:
         create:
           notice: The test email is being sent to %{email}. Check that it is received.
+
+    nostr_events:
+      actions:
+        see_on_nostr: See on Nostr
+      nostr_events:
+        empty_results: No Nostr publication yet
 
     settings:
       edit:
@@ -419,8 +421,3 @@ en:
       monero_ecosystem: Monero ecosystem
 
       comments_disabled: Disabled comments
-
-    nostr_events:
-      create:
-        notice: Note has been published to Nostr successfully
-        alert: Publishing the note to Nostr failed

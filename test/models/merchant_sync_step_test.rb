@@ -81,7 +81,7 @@ class MerchantSyncStepTest < ActiveSupport::TestCase
     assert_not_predicate step, :rerunnable?
   end
 
-  %i[save_data diff_change].each do |step_name|
+  %i[save_data diff_change publish_to_nostr].each do |step_name|
     test "should not run again the #{step_name} step" do
       step = FactoryBot.create(:merchant_sync_step, step_name, :error, merchant_sync: last_sync)
 
@@ -94,19 +94,6 @@ class MerchantSyncStepTest < ActiveSupport::TestCase
     FactoryBot.create(:merchant_sync, :success, mode: :sync)
 
     assert_not_predicate step, :rerunnable?
-  end
-
-  test 'should run again the failed Nostr publication of an older sync' do
-    step = FactoryBot.create(:merchant_sync_step, :publish_to_nostr, :error, merchant_sync: last_sync)
-    FactoryBot.create(:merchant_sync, :success, mode: :sync)
-
-    with_feature(:nostr, true) { assert_predicate step, :rerunnable? }
-  end
-
-  test 'should not run again the failed Nostr publication when Nostr is disabled' do
-    step = FactoryBot.create(:merchant_sync_step, :publish_to_nostr, :error, merchant_sync: last_sync)
-
-    with_feature(:nostr, false) { assert_not_predicate step, :rerunnable? }
   end
 
   test 'should not run again a step while its sync is running' do

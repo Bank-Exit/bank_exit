@@ -107,6 +107,9 @@ en:
         one: Ecosystem item
         other: Ecosystem items
       merchant_sync: Merchant Sync
+      nostr_event:
+        one: Nostr publication
+        other: Nostr publications
       setting:
         one: setting
         other: settings
@@ -240,6 +243,8 @@ en:
         analytics_enabled: Visit statistics
         snowflakes_enabled: Snowflakes
         nostr_enabled: Nostr
+        nostr_relays: Relays
+        nostr_base_url: Nostr viewer address
         github_enabled: GitHub
         ribbon_enabled: Ribbon
 
@@ -285,6 +290,16 @@ en:
           admin: Administrator
           publisher: Publisher
           moderator: Moderator
+
+      nostr_event:
+        published_on: Day
+        payload_event: Sent content
+        payload_response: Relay response
+        payload_error: Error
+        statuses:
+          pending: Pending
+          success: Published
+          error: Failed
 
       merchant_sync:
         started_at: Started at

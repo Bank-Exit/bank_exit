@@ -37,19 +37,6 @@ module MerchantSyncSteps
       assert_predicate @merchant_sync.reload, :success_with_error?
     end
 
-    test 'should publish the sync on Nostr again' do
-      calls = []
-
-      stub_method(NostrPublisher, :call, ->(_original, *args, **kwargs) { calls << [args, kwargs] }) do
-        Rerun.call(rerun_step(:publish_to_nostr))
-      end
-
-      (merchant_sync, *), options = calls.sole
-
-      assert_equal @merchant_sync, merchant_sync
-      assert_instance_of String, options[:identifier]
-    end
-
     test 'should reactivate the merchants fetched again by the sync' do
       merchant = FactoryBot.create(:merchant, deleted_at: 1.day.ago)
       attach_geojson(merchant)

@@ -14,14 +14,21 @@ refresh_sitemap: &refresh_sitemap
     args: "sitemap:refresh:no_ping"
     schedule: every day at 7pm
 
+publish_to_nostr: &publish_to_nostr
+  periodic_publish_to_nostr:
+    command: "NostrPublisher.call"
+    schedule: every day at 9:30pm # See NostrPublisher::END_OF_DAY
+
 staging:
   <<:
     - *fetch_merchants
     - *clear_merchants
+    - *publish_to_nostr
     - *refresh_sitemap
 
 production:
   <<:
     - *fetch_merchants
     - *clear_merchants
+    - *publish_to_nostr
     - *refresh_sitemap

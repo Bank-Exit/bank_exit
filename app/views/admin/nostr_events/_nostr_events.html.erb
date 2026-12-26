@@ -1,0 +1,33 @@
+<%# locals: (nostr_events:, pagy:) %>
+
+<section class="space-y-3">
+  <div class="table-wrapper">
+    <table class="table admin-table">
+      <thead>
+        <tr>
+          <th scope="col">
+            <%= NostrEvent.human_attribute_name(:published_on) %>
+          </th>
+
+          <th scope="col"><%= t('status') %></th>
+
+          <th scope="col">
+            <%= NostrEvent.human_attribute_name(:payload_error) %>
+          </th>
+
+          <th scope="col"><%= t('actions') %></th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <%= render nostr_events %>
+
+        <% if nostr_events.blank? %>
+          <%= render 'admin/shared/empty_row', text: t('.empty_results') %>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+
+  <%= render 'application/pagination', pagy: pagy %>
+</section>

@@ -17,16 +17,6 @@ module Admin
       assert_equal({ 'foo' => 'bar' }, @merchant_sync.reload.payload_added_merchants)
     end
 
-    test 'should not update a sync with an invalid JSON Nostr payload' do
-      nostr_event = FactoryBot.create(:nostr_event, nostr_eventable: @merchant_sync)
-      sign_in_with_role(:super_admin)
-
-      patch "/admin/merchant_syncs/#{@merchant_sync.id}",
-            params: { merchant_sync: { nostr_event_attributes: { id: nostr_event.id, payload_event: '{' } } }
-
-      assert_response :unprocessable_content
-    end
-
     test 'should list the syncs to a super_admin' do
       FactoryBot.create(:merchant_sync, :pending)
       FactoryBot.create(:merchant_sync, :error)
@@ -44,17 +34,6 @@ module Admin
       get '/admin/merchant_syncs'
 
       assert_includes response.parsed_body.text, 'Synced by hand'
-    end
-
-    test 'should link to the Nostr event of a published sync' do
-      FactoryBot.create(:merchant_sync_step, :publish_to_nostr, :success, merchant_sync: @merchant_sync)
-      FactoryBot.create(:nostr_event, nostr_eventable: @merchant_sync, event_identifier: 'note1abc',
-                                      payload_event: { kind: 1 })
-      sign_in_with_role(:super_admin)
-
-      get '/admin/merchant_syncs'
-
-      assert_select 'a[href$="/note1abc"]'
     end
 
     test 'should list only the syncs matching the query' do
@@ -132,17 +111,6 @@ module Admin
       end
     end
 
-    test 'should display the Nostr payloads of a published sync' do
-      FactoryBot.create(:merchant_sync_step, :publish_to_nostr, :success, merchant_sync: @merchant_sync)
-      FactoryBot.create(:nostr_event, nostr_eventable: @merchant_sync, payload_event: { kind: 1 },
-                                      payload_response: { ok: true })
-      sign_in_with_role(:super_admin)
-
-      get "/admin/merchant_syncs/#{@merchant_sync.id}", as: :turbo_stream
-
-      assert_includes response.body, 'Nostr payload'
-    end
-
     test 'should display the steps of a failed sync and their errors' do
       merchant_sync = FactoryBot.create(:merchant_sync, :error)
       FactoryBot.create(:merchant_sync_step, :init, :success, merchant_sync: merchant_sync)
@@ -187,14 +155,12 @@ module Admin
       assert_response :ok
     end
 
-    test 'should let a super_admin update a sync and its Nostr event' do
-      nostr_event = FactoryBot.create(:nostr_event, nostr_eventable: @merchant_sync, payload_event: { foo: 'bar' },
-                                                    payload_response: { foo: 'baz' })
+    test 'should let a super_admin update a sync' do
       sign_in_with_role(:super_admin)
 
-      update_sync(nostr_event)
+      update_sync
 
-      assert_equal({ 'foo' => 'bar edit' }, nostr_event.reload.payload_response)
+      assert_equal({ 'foo' => 'bar edit' }, @merchant_sync.reload.payload_countries)
       assert_redirected_to admin_merchant_syncs_path
       assert_equal I18n.t('admin.merchant_syncs.update.notice'), flash[:notice]
     end
@@ -221,7 +187,7 @@ module Admin
     end
 
     test_access_restricted_to ALLOWED_ROLES, 'update a sync' do
-      update_sync(FactoryBot.create(:nostr_event, nostr_eventable: @merchant_sync))
+      update_sync
     end
 
     test_access_restricted_to ALLOWED_ROLES, 'delete a sync' do
@@ -230,12 +196,11 @@ module Admin
 
     private
 
-    def update_sync(nostr_event)
+    def update_sync
       patch "/admin/merchant_syncs/#{@merchant_sync.id}", params: {
         merchant_sync: {
           added_merchants_count: 9999,
-          payload_countries: { foo: 'bar edit' }.to_json,
-          nostr_event_attributes: { id: nostr_event.id, payload_response: { foo: 'bar edit' }.to_json }
+          payload_countries: { foo: 'bar edit' }.to_json
         }
       }
     end

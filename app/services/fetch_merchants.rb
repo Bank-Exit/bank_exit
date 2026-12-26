@@ -59,11 +59,6 @@ class FetchMerchants < ApplicationService
     attach_json_step(geojson)
     rerunnable_step(:purge_old_attachments)
 
-    if FeatureFlag.enabled?(:nostr) &&
-       @merchant_sync.added_merchants_count.positive?
-      rerunnable_step(:publish_to_nostr)
-    end
-
     @merchant_sync.merchant_sync_steps.create!(step: :end_of_sync, status: :success)
 
     status = @merchant_sync.merchant_sync_steps.any?(&:error?) ? :success_with_error : :success

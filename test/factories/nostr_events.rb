@@ -1,7 +1,8 @@
 FactoryBot.define do
   factory :nostr_event do
     identifier { SecureRandom.uuid }
+    published_on { Date.current }
 
-    association :nostr_eventable, factory: :merchant_sync
+    traits_for_enum :status
   end
 end

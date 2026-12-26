@@ -4,7 +4,7 @@
 
 <%= simple_form_for @setting,
                     url: admin_setting_path,
-                    html: { class: 'admin-form' } do |f| %>
+                    html: { class: 'admin-form group' } do |f| %>
   <%= render 'application/form_errors', record: @setting, html_class: 'mb-8' %>
 
   <section class="admin-section">
@@ -113,6 +113,25 @@
                    f: f,
                    attribute: :"#{feature}_enabled" %>
       <% end %>
+    </div>
+  </section>
+
+  <%# Shown as soon as Nostr is checked: enabling it requires a relay. %>
+  <section
+    class="
+      admin-section group-not-has-[[name*=nostr]:checked]:hidden
+    "
+  >
+    <%= render 'admin/shared/section_header', title: 'Nostr' %>
+
+    <div class="space-y-5">
+      <%= f.input :nostr_relays,
+                  as: :text,
+                  input_html: {
+                    rows: 4,
+                    value: @setting.nostr_relays.join("\n")
+                  } %>
+      <%= f.input :nostr_base_url, as: :url %>
     </div>
   </section>
 

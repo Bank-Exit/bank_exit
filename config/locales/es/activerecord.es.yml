@@ -107,6 +107,9 @@ es:
         one: Elemento del ecosistema
         other: Elementos del ecosistema
       merchant_sync: Sincronización de comerciantes
+      nostr_event:
+        one: Publicación en Nostr
+        other: Publicaciones en Nostr
       setting:
         one: ajuste
         other: ajustes
@@ -240,6 +243,8 @@ es:
         analytics_enabled: Estadísticas de visitas
         snowflakes_enabled: Copos de nieve
         nostr_enabled: Nostr
+        nostr_relays: Relés
+        nostr_base_url: Dirección del lector Nostr
         github_enabled: GitHub
         ribbon_enabled: Cinta
 
@@ -285,6 +290,16 @@ es:
           admin: Administrador
           publisher: Editor
           moderator: Moderador
+
+      nostr_event:
+        published_on: Día
+        payload_event: Contenido enviado
+        payload_response: Respuesta del relé
+        payload_error: Error
+        statuses:
+          pending: En curso
+          success: Publicada
+          error: Fallida
 
       merchant_sync:
         started_at: Iniciado el

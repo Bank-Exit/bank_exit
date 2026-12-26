@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_26_100000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_26_100200) do
   create_table "active_analytics_browsers_per_days", force: :cascade do |t|
     t.string "site", null: false
     t.string "name", null: false
@@ -319,13 +319,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_26_100000) do
     t.string "event_identifier"
     t.json "payload_event", default: {}, null: false
     t.json "payload_response", default: {}, null: false
-    t.string "nostr_eventable_type", null: false
-    t.integer "nostr_eventable_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.date "published_on", null: false
+    t.integer "status", default: 0, null: false
+    t.json "payload_error", default: {}, null: false
     t.index ["event_identifier"], name: "index_nostr_events_on_event_identifier", unique: true
     t.index ["identifier"], name: "index_nostr_events_on_identifier", unique: true
-    t.index ["nostr_eventable_type", "nostr_eventable_id"], name: "index_nostr_events_on_nostr_eventable"
+    t.index ["published_on"], name: "index_nostr_events_on_published_on"
   end
 
   create_table "sessions", force: :cascade do |t|
@@ -361,6 +362,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_26_100000) do
     t.boolean "ribbon_enabled", default: false, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.json "nostr_relays", default: [], null: false
+    t.string "nostr_base_url", default: "https://njump.to", null: false
   end
 
   create_table "users", force: :cascade do |t|

@@ -1,0 +1,21 @@
+<%# locals: (nostr_event:) %>
+
+<% content_for :dropdown_menu, flush: true do %>
+  <li>
+    <%= row_action_link admin_nostr_event_path(nostr_event),
+                        t('details'),
+                        icon: 'eye',
+                        data: { turbo_stream: true } %>
+  </li>
+
+  <% if nostr_event.success? %>
+    <li>
+      <%= row_action_link nostr_event_url(nostr_event),
+                          t('.see_on_nostr'),
+                          icon: 'radio',
+                          target: :_blank %>
+    </li>
+  <% end %>
+<% end %>
+
+<%= render 'admin/shared/row_actions', item: nostr_event %>

@@ -50,29 +50,6 @@
     </div>
   </section>
 
-  <% if f.object.nostr_event %>
-    <section class="admin-section">
-      <%= render 'admin/shared/section_header', title: 'Nostr' %>
-
-      <div class="space-y-5">
-        <%= f.simple_fields_for :nostr_event do |ff| %>
-          <%= ff.input :identifier, disabled: true %>
-          <%= ff.input :event_identifier %>
-
-          <% %i[payload_response payload_event].each do |payload| %>
-            <%= ff.input payload,
-                         as: :text,
-                         input_html: {
-                           rows: 18,
-                           value: JSON.pretty_generate(ff.object.public_send(payload)),
-                           class: 'font-mono max-h-96'
-                         } %>
-          <% end %>
-        <% end %>
-      </div>
-    </section>
-  <% end %>
-
   <%= render 'admin/shared/form_footer',
              f: f,
              cancel_url: admin_merchant_syncs_path %>

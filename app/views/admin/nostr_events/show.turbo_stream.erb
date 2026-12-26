@@ -1,0 +1,24 @@
+<%= turbo_stream.update :modal do %>
+  <% subtitle = capture do %>
+    <%= render "admin/shared/dot",
+               text: NostrEvent.human_enum_name(:status, @nostr_event.status),
+               status: nostr_event_status_class(@nostr_event) %>
+  <% end %>
+
+  <%= render_modal modal_title: "#{NostrEvent.model_name.human} (#{l(@nostr_event.published_on)})",
+                   modal_subtitle: subtitle,
+                   modal_icon: "radio",
+                   modal_icon_class: "text-primary",
+                   modal_size: "max-w-3xl",
+                   auto_open: true do %>
+    <% %i[payload_event payload_response payload_error].each do |payload| %>
+      <% next if @nostr_event.public_send(payload).blank? %>
+
+      <%= render "admin/merchant_syncs/payload_details",
+                 status: payload == :payload_error ? "status-error" : "status-info",
+                 title: NostrEvent.human_attribute_name(payload) do %>
+        <pre class="collapse-content json-colorized"><%= json_highlight(@nostr_event.public_send(payload)) %></pre>
+      <% end %>
+    <% end %>
+  <% end %>
+<% end %>

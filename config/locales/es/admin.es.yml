@@ -315,10 +315,6 @@ es:
             other: "%{count} pasos fallidos se vuelven a ejecutar en segundo plano"
       merchant_syncs:
         empty_results: No hay historial para mostrar
-      actions:
-        see_on_nostr: Ver en Nostr
-        publish_on_nostr: Publicar en Nostr
-        create_confirm: ¿Desea publicar los nuevos comerciantes en Nostr?
 
     profiles:
       edit:
@@ -356,6 +352,12 @@ es:
       test_emails:
         create:
           notice: El correo de prueba se está enviando a %{email}. Compruebe su recepción.
+
+    nostr_events:
+      actions:
+        see_on_nostr: Ver en Nostr
+      nostr_events:
+        empty_results: Todavía no hay publicaciones en Nostr
 
     settings:
       edit:
@@ -419,8 +421,3 @@ es:
       monero_ecosystem: Ecosistema Monero
 
       comments_disabled: Comentarios reportados
-
-    nostr_events:
-      create:
-        notice: La nota se ha publicado correctamente en Nostr
-        alert: La publicación de la nota en Nostr ha fallado

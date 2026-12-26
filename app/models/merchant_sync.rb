@@ -17,11 +17,8 @@ class MerchantSync < ApplicationRecord
     manual: 1
   }, default: :task
 
-  has_one :nostr_event, as: :nostr_eventable, dependent: :destroy
   has_many :merchant_sync_steps, dependent: :destroy
   has_one_attached :raw_json
-
-  accepts_nested_attributes_for :nostr_event
 
   validate :parse_json_strings, on: :update
 
@@ -192,11 +189,6 @@ class MerchantSync < ApplicationRecord
     after.map { before_by_id[it['id']] }
   end
 
-  def nostr_event?
-    merchant_sync_steps.publish_to_nostr.first&.success? &&
-      nostr_event&.payload_event.present?
-  end
-
   private
 
   def features?(payload)
@@ -215,33 +207,21 @@ class MerchantSync < ApplicationRecord
     )
   end
 
-  # Parses the JSON payloads edited by hand. The errors of the Nostr event
-  # are added to the sync: its own errors are cleared by its validation.
+  # Parses the JSON payloads edited by hand.
   def parse_json_strings
-    sync_fields = %i[
+    %i[
       payload_added_merchants
       payload_updated_merchants
       payload_soft_deleted_merchants
       payload_countries
-    ]
-    parse_json_fields(self, sync_fields)
-
-    return if nostr_event.blank?
-
-    parse_json_fields(nostr_event, %i[payload_event payload_response], error_prefix: 'nostr_event.')
-  end
-
-  # @param error_prefix [String] prefix of the error attributes, e.g.
-  #   `nostr_event.` for `nostr_event.payload_event`
-  def parse_json_fields(record, fields, error_prefix: '')
-    fields.each do |field|
-      value = record.public_send(field)
+    ].each do |field|
+      value = public_send(field)
       next unless value.is_a?(String)
 
       begin
-        record.public_send("#{field}=", JSON.parse(value))
+        public_send("#{field}=", JSON.parse(value))
       rescue JSON::ParserError
-        errors.add(:"#{error_prefix}#{field}", 'is not a valid JSON')
+        errors.add(field, 'is not a valid JSON')
       end
     end
   end

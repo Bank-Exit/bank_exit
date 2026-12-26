@@ -2,132 +2,49 @@ require 'test_helper'
 
 module Admin
   class NostrEventsTest < ActionDispatch::IntegrationTest
-    setup do
-      @merchant_sync = FactoryBot.create(:merchant_sync, mode: :sync, added_merchants_count: 3)
-    end
+    ALLOWED_ROLES = %i[super_admin].freeze
 
-    test 'should let a super_admin publish a sync on Nostr once' do
+    test 'should list the publications, the most recent first' do
+      Setting.current.update!(nostr_base_url: 'https://nostr.example.org/')
+      FactoryBot.create(:nostr_event, :success, published_on: '2026-12-24', event_identifier: 'note1abc')
+      FactoryBot.create(:nostr_event, :error, published_on: '2026-12-25', payload_error: { message: 'Relay timeout' })
       sign_in_with_role(:super_admin)
 
-      assert_equal 1, publish
-      assert_redirected_to admin_merchant_syncs_path
-      assert_equal I18n.t('admin.nostr_events.create.notice'), flash[:notice]
+      get '/en/admin/nostr_events'
+
+      failed, published = css_select('.admin-table tbody tr').to_a
+
+      assert_includes failed.text, 'Relay timeout'
+      assert_equal 'https://nostr.example.org/note1abc', published.at_css('a[target=_blank]')['href']
     end
 
-    test 'should add the Nostr step to the sync' do
+    test 'should display the content sent to Nostr' do
+      nostr_event = FactoryBot.create(:nostr_event, :success, payload_event: { content: 'Foo merchant' })
       sign_in_with_role(:super_admin)
 
-      assert_difference(-> { @merchant_sync.merchant_sync_steps.count }, 1) { publish }
+      get "/admin/nostr_events/#{nostr_event.id}", as: :turbo_stream
+
+      assert_includes response.body, 'Foo merchant'
     end
 
-    { 'with' => true, 'without' => false }.each do |description, with_nostr_event|
-      test "should succeed the failed Nostr step of a sync #{description} Nostr event" do
-        nostr_step = FactoryBot.create(:merchant_sync_step, merchant_sync: @merchant_sync, step: :publish_to_nostr,
-                                                            status: :error)
-        FactoryBot.create(:nostr_event, nostr_eventable: @merchant_sync) if with_nostr_event
-        sign_in_with_role(:super_admin)
-
-        publish
-
-        assert_equal 'success', nostr_step.reload.status
-      end
-    end
-
-    test 'should fail the Nostr step when the publication fails' do
+    test 'should hide the publications when Nostr is disabled' do
       sign_in_with_role(:super_admin)
 
-      fail_publication
+      with_feature(:nostr, true) { get '/en/admin/dashboard' }
 
-      assert_equal 'error', @merchant_sync.merchant_sync_steps.publish_to_nostr.first.status
-      assert_redirected_to admin_merchant_syncs_path
-      assert_equal I18n.t('admin.nostr_events.create.alert'), flash[:alert]
+      assert_select '.admin-sidebar a[href="/en/admin/nostr_events"]'
+
+      with_feature(:nostr, false) { get '/en/admin/dashboard' }
+
+      assert_select '.admin-sidebar a[href="/en/admin/nostr_events"]', count: 0
     end
 
-    test 'should show the publication error until it is closed, with the focus' do
-      sign_in_with_role(:super_admin)
-
-      fail_publication(format: :turbo_stream)
-
-      assert_response :unprocessable_content
-      assert_includes response.body, I18n.t('admin.nostr_events.create.alert')
-      assert_includes response.body, 'removals#forceRemove'
-      assert_includes response.body, 'data-removals-focus-value="true"'
+    test_access_restricted_to ALLOWED_ROLES, 'list the Nostr publications' do
+      get '/admin/nostr_events'
     end
 
-    test 'should show the escaped publication error with its backtrace' do
-      sign_in_with_role(:super_admin)
-
-      fail_publication(format: :turbo_stream)
-
-      assert_includes response.body, 'StandardError: Crash &lt;b&gt;Test&lt;/b&gt;'
-      assert_includes response.body, 'nostr_events_test.rb'
-      assert_includes response.body, '<details'
-    end
-
-    {
-      'a clear sync' => { mode: :clear },
-      'a sync without added merchant' => { added_merchants_count: 0 }
-    }.each do |description, attributes|
-      test "should not let a super_admin publish #{description} on Nostr" do
-        @merchant_sync.update!(attributes)
-        sign_in_with_role(:super_admin)
-
-        publish
-
-        assert_access_denied
-      end
-    end
-
-    test 'should not let a super_admin publish on Nostr when it is disabled' do
-      sign_in_with_role(:super_admin)
-
-      with_feature(:nostr, false) do
-        post "/admin/merchant_syncs/#{@merchant_sync.id}/nostr_events"
-      end
-
-      assert_access_denied
-    end
-
-    { true => 1, false => 0 }.each do |enabled, count|
-      test "should offer to publish on Nostr #{count} time when it is #{enabled ? 'enabled' : 'disabled'}" do
-        # The actions of a running sync are not displayed.
-        @merchant_sync.success!
-        sign_in_with_role(:super_admin)
-
-        with_feature(:nostr, enabled) { get '/en/admin/merchant_syncs' }
-
-        assert_select %(a[href="/en/admin/merchant_syncs/#{@merchant_sync.id}/nostr_events"]), count: count
-      end
-    end
-
-    test_access_restricted_to %i[super_admin], 'publish a sync on Nostr' do
-      publish
-    end
-
-    private
-
-    # @return [Integer] the number of publications
-    def publish
-      publications = 0
-
-      with_feature(:nostr, true) do
-        stub_method(NostrPublisher, :call, ->(*) { publications += 1 }) do
-          post "/admin/merchant_syncs/#{@merchant_sync.id}/nostr_events"
-        end
-      end
-
-      publications
-    end
-
-    # @param format [Symbol] :html, or :turbo_stream as Turbo submits the link
-    def fail_publication(format: :html)
-      headers = format == :turbo_stream ? { 'Accept' => "#{Mime[:turbo_stream]}, text/html" } : {}
-
-      with_feature(:nostr, true) do
-        stub_method(NostrPublisher, :call, ->(*) { raise StandardError, 'Crash <b>Test</b>' }) do
-          post "/admin/merchant_syncs/#{@merchant_sync.id}/nostr_events", headers: headers
-        end
-      end
+    test_access_restricted_to ALLOWED_ROLES, 'display a Nostr publication' do
+      get "/admin/nostr_events/#{FactoryBot.create(:nostr_event).id}", as: :turbo_stream
     end
   end
 end

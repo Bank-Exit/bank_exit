@@ -315,10 +315,6 @@ de:
             other: "%{count} fehlgeschlagene Schritte werden im Hintergrund erneut ausgeführt"
       merchant_syncs:
         empty_results: Es gibt keinen Verlauf anzuzeigen
-      actions:
-        see_on_nostr: Auf Nostr ansehen
-        publish_on_nostr: Auf Nostr veröffentlichen
-        create_confirm: Möchten Sie die neuen Händler auf Nostr veröffentlichen?
 
     profiles:
       edit:
@@ -356,6 +352,12 @@ de:
       test_emails:
         create:
           notice: Die Test-E-Mail wird an %{email} gesendet. Überprüfen Sie den Empfang.
+
+    nostr_events:
+      actions:
+        see_on_nostr: Auf Nostr ansehen
+      nostr_events:
+        empty_results: Noch keine Veröffentlichung auf Nostr
 
     settings:
       edit:
@@ -419,8 +421,3 @@ de:
       monero_ecosystem: Monero-Ökosystem
 
       comments_disabled: Deaktivierte Kommentare
-
-    nostr_events:
-      create:
-        notice: Die Notiz wurde erfolgreich auf Nostr veröffentlicht
-        alert: Die Veröffentlichung der Notiz auf Nostr ist fehlgeschlagen

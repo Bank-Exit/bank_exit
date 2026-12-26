@@ -1,4 +1,15 @@
+# Publishes on Nostr the merchants added during a day, which ends at
+# {END_OF_DAY}: the merchants added later are published the next day.
+#
+# @example Publish the last ended day, as the recurring task does
+#   NostrPublisher.call
+#
+# @example Publish a given day, e.g. after a failure
+#   NostrPublisher.call(Date.new(2026, 12, 26))
 class NostrPublisher < ApplicationService
+  # Same time as the recurring task, see `config/recurring.yml`.
+  END_OF_DAY = { hour: 21, min: 30 }.freeze
+
   # Topic tags of the event => coins of the merchants adding them.
   COIN_TOPICS = [
     [%w[XBT Bitcoin], %w[bitcoin lightning lightning_contactless]],
@@ -10,64 +21,92 @@ class NostrPublisher < ApplicationService
   # Long-form content event, see NIP-23.
   LONG_FORM_CONTENT_KIND = 30_023
 
-  attr_reader :merchant_sync, :identifier
+  attr_reader :published_on
 
-  def initialize(merchant_sync, identifier:, relays: [])
-    @merchant_sync = merchant_sync
-    @identifier = identifier
-    @relays = relays
+  # @return [Time] end of the day published on this date
+  def self.end_of_day(date)
+    date.in_time_zone.change(END_OF_DAY)
+  end
 
-    @responses = Set.new
+  # @return [Date] the last ended day, even when the task runs late
+  def self.last_ended_day
+    today = Date.current
+
+    end_of_day(today).future? ? today.yesterday : today
+  end
+
+  # @param published_on [Date]
+  def initialize(published_on = self.class.last_ended_day)
+    @published_on = published_on
+
+    @responses = []
     @errors = []
   end
 
-  def prepare
-    validate!
-  end
-
+  # @return [NostrEvent, nil] nil when there is nothing to publish
+  # @raise [NostrErrors] when no relay accepted the event
   def call
-    return unless merchants_count.positive?
+    return unless settings.nostr_enabled?
     return if merchants.empty?
 
-    @nostr_event = merchant_sync.nostr_event || merchant_sync.create_nostr_event!(identifier: identifier)
-
-    relays.each do |relay|
-      client = Nostr::Client.new(
-        private_key: private_key,
-        relay: relay
-      )
-
-      # Built and signed once, before connecting, so that every relay
-      # receives the same event, whose identifier matches the stored
-      # `payload_event`. Signing only relies on the private key.
-      @event ||= client.sign(build_event(client.public_key))
-
-      client.connect
-      response = client.publish_and_wait(@event, close_on_finish: true)
-
-      @responses << accepted_response!(relay, response)
-    rescue StandardError => e
-      Rails.logger.tagged('NostrPublisher') do
-        Rails.logger.error { e.message }
-      end
-
-      @errors << e.message
+    @nostr_event = NostrEvent.find_or_create_by!(identifier: identifier) do |nostr_event|
+      nostr_event.published_on = published_on
     end
+    return @nostr_event if @nostr_event.success?
 
-    raise NostrErrors::PublicationError, @errors.join(' | ') if @responses.blank?
+    # The note is written in the default locale, whatever the one of the admin.
+    I18n.with_locale(I18n.default_locale) { publish }
+
+    @nostr_event
+  rescue StandardError => e
+    @nostr_event&.mark_as_fail!(e)
+    raise
+  end
+
+  private
+
+  def publish
+    raise NostrErrors::MissingPrivateKey unless private_key
+
+    settings.nostr_relays.each { publish_on(it) }
+    # Also saved when no relay accepts it. Missing when it can not be signed.
+    @nostr_event.payload_event = @event if @event
+
+    raise NostrErrors::PublicationError, @errors.join(' | ') if @responses.empty?
 
     response = @responses.first
 
     @nostr_event.update!(
+      status: :success,
       event_identifier: response.event_id,
-      payload_event: @event,
-      payload_response: response
+      payload_response: response,
+      # The other relays may have refused the event.
+      payload_error: @errors.any? ? { message: @errors.join(' | ') } : {}
     )
-
-    response
   end
 
-  private
+  def publish_on(relay)
+    client = Nostr::Client.new(
+      private_key: private_key,
+      relay: relay
+    )
+
+    # Built and signed once, before connecting, so that every relay
+    # receives the same event, whose identifier matches the stored
+    # `payload_event`. Signing only relies on the private key.
+    @event ||= client.sign(build_event(client.public_key))
+
+    client.connect
+    response = client.publish_and_wait(@event, close_on_finish: true)
+
+    @responses << accepted_response!(relay, response)
+  rescue StandardError => e
+    Rails.logger.tagged('NostrPublisher') do
+      Rails.logger.error { e.message }
+    end
+
+    @errors << e.message
+  end
 
   # `publish_and_wait` returns `false` or `nil` when the event could
   # not be sent or acknowledged, and relays may reject it with an
@@ -82,9 +121,10 @@ class NostrPublisher < ApplicationService
     raise "Relay #{relay} did not accept the event: #{reason}"
   end
 
-  def validate!
-    raise NostrErrors::MissingPrivateKey unless private_key
-    raise NostrErrors::MissingRelayUrl if relays.blank?
+  # Always the same for a day: publishing it again replaces the note instead
+  # of adding another one, see NIP-23.
+  def identifier
+    "new-merchants-#{published_on.iso8601}"
   end
 
   def build_event(pubkey)
@@ -117,23 +157,23 @@ class NostrPublisher < ApplicationService
   end
 
   def coins_list
-    @coins_list ||= Set.new(merchants.pluck(:coins).flatten.compact)
+    @coins_list ||= merchants.flat_map(&:coins).compact.to_set
   end
 
   def title
-    @title ||= "New Bank-Exit merchants (#{I18n.l(merchant_sync.started_at)})"
+    "New Bank-Exit merchants (#{published_on.iso8601})"
   end
 
   def summary
-    @summary ||= 'A list of merchants that accept Bitcoin, Monero, or June, ' \
-                 'mapped on the bank-exit.org website during the latest synchronization.'
+    'A list of merchants that accept Bitcoin, Monero, or June, ' \
+      'mapped on the bank-exit.org website during the last day.'
   end
 
   def content
-    @content ||= ApplicationController.render(
+    ApplicationController.render(
       partial: 'nostr/merchants/list',
       locals: {
-        merchants_count: merchants_count,
+        merchants_count: merchants.size,
         merchants_by_country: merchants.group_by(&:country),
         coins_list: coins_list
       }
@@ -141,24 +181,28 @@ class NostrPublisher < ApplicationService
   end
 
   def published_at
-    @published_at ||= Time.current.to_i.to_s
+    Time.current.to_i.to_s
   end
 
   def merchants
-    @merchants ||= merchant_sync.added_merchants.where.not(country: nil).decorated
+    @merchants ||= Merchant.available
+                           .where(created_at: published_period)
+                           .where.not(country: nil)
+                           .decorated
   end
 
-  def merchants_count
-    merchant_sync.added_merchants_count
+  def published_period
+    end_of_day = self.class.end_of_day(published_on)
+
+    end_of_day.yesterday...end_of_day
+  end
+
+  def settings
+    @settings ||= Setting.current
   end
 
   def private_key
     ENV.fetch('NOSTR_PRIVATE_KEY', nil)
-  end
-
-  def relays
-    @relays.presence ||
-      ENV.fetch('NOSTR_RELAYS_URLS', nil)&.split(';')
   end
 
   def original_bank_exit_pubkey

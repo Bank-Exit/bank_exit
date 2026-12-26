@@ -4,6 +4,7 @@ FactoryBot.define do
     analytics_enabled { true }
     snowflakes_enabled { true }
     nostr_enabled { true }
+    nostr_relays { ['wss://example.com'] }
     github_enabled { true }
   end
 end

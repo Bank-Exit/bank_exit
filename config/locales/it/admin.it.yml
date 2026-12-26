@@ -315,10 +315,6 @@ it:
             other: "%{count} passaggi falliti vengono rieseguiti in background"
       merchant_syncs:
         empty_results: Non c'è nessuna cronologia da visualizzare
-      actions:
-        see_on_nostr: Vedi su Nostr
-        publish_on_nostr: Pubblica su Nostr
-        create_confirm: Vuoi pubblicare i nuovi commercianti su Nostr?
 
     profiles:
       edit:
@@ -356,6 +352,12 @@ it:
       test_emails:
         create:
           notice: L'email di prova è in fase di invio a %{email}. Verifica la ricezione.
+
+    nostr_events:
+      actions:
+        see_on_nostr: Vedi su Nostr
+      nostr_events:
+        empty_results: Ancora nessuna pubblicazione su Nostr
 
     settings:
       edit:
@@ -419,8 +421,3 @@ it:
       monero_ecosystem: Ecosistema Monero
 
       comments_disabled: Commenti disabilitati
-
-    nostr_events:
-      create:
-        notice: La nota è stata pubblicata con successo su Nostr
-        alert: La pubblicazione della nota su Nostr non è riuscita

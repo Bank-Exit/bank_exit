@@ -20,6 +20,9 @@ class Setting < ApplicationRecord
 
   normalizes :embed_country, :embed_continent, with: -> { it.presence }
   normalizes :embed_coins, with: -> { it.compact_blank }
+  # One relay per line in the form.
+  normalizes :nostr_relays, with: -> { Array(it).flat_map(&:split).uniq }
+  normalizes :nostr_base_url, with: -> { it.strip.chomp('/') }
 
   validates :merchants_sync_delay, numericality: { only_integer: true, greater_than_or_equal_to: 0 }
   validates :map_zoom, numericality: { only_integer: true, in: 2..18 }
@@ -29,6 +32,12 @@ class Setting < ApplicationRecord
   validates :embed_theme, inclusion: { in: EMBED_THEMES.keys }
   validates :embed_coins, inclusion: { in: MERCHANTS_FILTER_COINS.map(&:to_s) }
 
+  with_options if: :nostr_enabled? do
+    validates :nostr_relays, presence: true
+    validates :nostr_base_url, presence: true, url: true
+    validate :nostr_relays_must_be_websocket_urls
+  end
+
   # The only row, created by the migration of the table.
   def self.current
     sole
@@ -36,6 +45,12 @@ class Setting < ApplicationRecord
 
   def merchants_sync_disabled?
     !merchants_sync_enabled?
+  end
+
+  private
+
+  def nostr_relays_must_be_websocket_urls
+    errors.add(:nostr_relays, :invalid_url) unless nostr_relays.all?(%r{\Awss?://\S+\z})
   end
 end
 
@@ -68,4 +83,6 @@ end
 #  ribbon_enabled         :boolean          default(FALSE), not null
 #  created_at             :datetime         not null
 #  updated_at             :datetime         not null
+#  nostr_relays           :json             not null
+#  nostr_base_url         :string           default("https://njump.to"), not null
 #

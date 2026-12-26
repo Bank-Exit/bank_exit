@@ -17,26 +17,6 @@
     </li>
   <% end %>
 
-  <% if merchant_sync.nostr_event? %>
-    <li>
-      <%= row_action_link njump_url(merchant_sync.nostr_event.event_identifier),
-                          t('.see_on_nostr'),
-                          icon: 'radio',
-                          target: :_blank %>
-    </li>
-  <% elsif allowed_to?(:create?, merchant_sync, with: Admin::NostrEventPolicy) %>
-    <li>
-      <%= row_action_link admin_merchant_sync_nostr_events_path(merchant_sync),
-                          t('.publish_on_nostr'),
-                          icon: 'radio',
-                          level: :sensitive,
-                          data: {
-                            turbo_method: :post,
-                            turbo_confirm: t('.create_confirm')
-                          } %>
-    </li>
-  <% end %>
-
   <% if allowed_to?(:destroy?, merchant_sync, namespace: Admin) %>
     <li></li>
 

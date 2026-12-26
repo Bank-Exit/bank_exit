@@ -34,6 +34,32 @@ module Admin
       assert_equal 5, Setting.current.map_zoom
     end
 
+    test 'should save the Nostr relays, one per line' do
+      sign_in_with_role(:super_admin)
+
+      patch '/admin/setting', params: { setting: { nostr_relays: "wss://example.org\r\nwss://example.net\r\n" } }
+
+      assert_equal ['wss://example.org', 'wss://example.net'], Setting.current.nostr_relays
+
+      patch '/admin/setting', params: { setting: { nostr_relays: 'https://example.org' } }
+
+      assert_response :unprocessable_content
+    end
+
+    test 'should only require the Nostr options when Nostr is enabled' do
+      sign_in_with_role(:super_admin)
+      options = { nostr_relays: '', nostr_base_url: '' }
+
+      patch '/admin/setting', params: { setting: { nostr_enabled: '1', **options } }
+
+      assert_response :unprocessable_content
+
+      patch '/admin/setting', params: { setting: { nostr_enabled: '0', **options } }
+
+      assert_not_predicate Setting.current, :nostr_enabled?
+      assert_empty Setting.current.nostr_relays
+    end
+
     test_access_restricted_to ALLOWED_ROLES, 'display the settings' do
       get '/admin/setting/edit'
     end

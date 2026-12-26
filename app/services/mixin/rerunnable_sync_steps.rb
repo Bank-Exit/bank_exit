@@ -5,8 +5,8 @@ module Mixin
   module RerunnableSyncSteps
     private
 
-    # The issue and the note are written in the default locale, whatever the
-    # one of the admin who starts the sync.
+    # The issue is written in the default locale, whatever the one of the
+    # admin who starts the sync.
     #
     # @param step [Symbol, String] a {MerchantSyncStep} step
     # @param merchant_sync [MerchantSync]
@@ -22,10 +22,6 @@ module Mixin
       when :assign_opening_slots then Merchants::AssignOpeningSlots.call
       when :assign_time_zone then Merchants::AssignTimeZone.call
       when :purge_old_attachments then merchant_sync.purge_all_attachments_not_self
-      when :publish_to_nostr
-        I18n.with_locale(I18n.default_locale) do
-          NostrPublisher.call(merchant_sync, identifier: SecureRandom.uuid)
-        end
       else raise ArgumentError, "The #{step} step can not run again"
       end
     end

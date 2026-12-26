@@ -9,8 +9,7 @@ class FetchMerchantsTest < ActiveSupport::TestCase
     Merchants::AssignCountry,
     Merchants::AssignOpeningSlots,
     Merchants::AssignTimeZone,
-    Merchants::CheckAndReactivate,
-    NostrPublisher
+    Merchants::CheckAndReactivate
   ].freeze
 
   # Non critical steps: the sync goes on when they fail.
@@ -301,40 +300,6 @@ class FetchMerchantsTest < ActiveSupport::TestCase
     assert_empty @calls[Merchants::AssignCountry]
   end
 
-  # Nostr
-
-  test 'should publish the new merchants on Nostr when the feature is enabled' do
-    sync(nostr: true)
-
-    (merchant_sync, *), options = @calls[NostrPublisher].sole
-
-    assert_instance_of MerchantSync, merchant_sync
-    assert_instance_of String, options[:identifier]
-    assert_statuses 'success', publish_to_nostr: 'success'
-  end
-
-  test 'should not publish on Nostr without new merchants' do
-    stub_request(:get, /overpass-api.de/).with(query: hash_including(:data)).to_return_json(body: {})
-
-    sync(nostr: true)
-
-    assert_empty @calls[NostrPublisher]
-  end
-
-  test 'should not publish on Nostr when the feature is disabled' do
-    sync(nostr: false)
-
-    assert_empty @calls[NostrPublisher]
-  end
-
-  test 'should go on with the sync when the Nostr publication fails' do
-    missing_key = ->(*) { raise NostrErrors::MissingPrivateKey }
-
-    sync(nostr: true, replacing: { [NostrPublisher, :call] => missing_key })
-
-    assert_statuses 'success_with_error', publish_to_nostr: 'error'
-  end
-
   # Cache
 
   test 'should expire the cache of the merchants after a sync' do
@@ -357,7 +322,7 @@ class FetchMerchantsTest < ActiveSupport::TestCase
   # waiting between the retries, and with the replaced methods.
   #
   # @param replacing [Hash{Array(Object, Symbol) => Proc}] implementations by object and method
-  def sync(instigator: :task, skip_countries: false, nostr: false, replacing: {})
+  def sync(instigator: :task, skip_countries: false, replacing: {})
     stubs = SIDE_SERVICES.to_h { |service| [[service, :call], recorder(service)] }
     stubs[[Retry, :on]] = lambda do |original, *errors, **options, &block|
       original.call(*errors, **options, waiting_time: 0, &block)
@@ -367,9 +332,7 @@ class FetchMerchantsTest < ActiveSupport::TestCase
       original.call(type, *args, **kwargs)
     end
 
-    with_feature(:nostr, nostr) do
-      with_stubs(stubs.merge(replacing)) { FetchMerchants.call(instigator, skip_countries: skip_countries) }
-    end
+    with_stubs(stubs.merge(replacing)) { FetchMerchants.call(instigator, skip_countries: skip_countries) }
   end
 
   def recorder(service)
