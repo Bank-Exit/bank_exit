@@ -6,7 +6,7 @@ module Admin
       end
 
       def destroy?
-        admins_or_publisher?
+        admins_or_moderator?
       end
     end
   end

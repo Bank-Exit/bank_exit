@@ -7,7 +7,7 @@ module Admin
         @merchants = FactoryBot.create_list(:merchant, 2, :deleted)
       end
 
-      %i[super_admin admin publisher].each do |role|
+      %i[super_admin admin moderator].each do |role|
         test "should let a #{role} reactivate merchants" do
           sign_in_with_role(role)
 
@@ -36,11 +36,11 @@ module Admin
         end
       end
 
-      test_access_restricted_to %i[super_admin admin publisher], 'reactivate merchants' do
+      test_access_restricted_to %i[super_admin admin moderator], 'reactivate merchants' do
         patch '/admin/merchants/batch_actions', params: batch_params
       end
 
-      test_access_restricted_to %i[super_admin admin publisher], 'delete merchants' do
+      test_access_restricted_to %i[super_admin admin moderator], 'delete merchants' do
         delete '/admin/merchants/batch_actions', params: batch_params
       end
 
