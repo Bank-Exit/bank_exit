@@ -10,14 +10,22 @@ export default class extends Controller {
     minChars: { type: Number, default: 3 },
   };
 
+  #request;
+
   connect() {
     useDebounce(this, { wait: 250 });
+  }
+
+  disconnect() {
+    this.#request?.abort();
   }
 
   search() {
     const query = this.inputTarget.value.trim();
 
     if (query.length < this.minCharsValue) {
+      this.#request?.abort();
+      this.#request = null;
       this.clearSuggestions();
       return;
     }
@@ -26,15 +34,33 @@ export default class extends Controller {
   }
 
   async fetchResults(query) {
-    const response = await get(this.searchUrlValue, {
-      responseKind: "json",
-      query: { q: query },
-    });
+    this.#request?.abort();
 
-    if (!response.ok) return;
+    const request = new AbortController();
+    this.#request = request;
 
-    const results = await response.json;
-    this.renderSuggestions(results);
+    try {
+      const response = await get(this.searchUrlValue, {
+        responseKind: "json",
+        query: { q: query },
+        signal: request.signal,
+      });
+
+      if (!response.ok) return;
+
+      const results = await response.json;
+
+      // A slower previous response would replace the latest suggestions.
+      if (this.#request !== request) return;
+
+      this.renderSuggestions(results);
+    } catch (error) {
+      if (error.name === "AbortError") return;
+
+      throw error;
+    } finally {
+      if (this.#request === request) this.#request = null;
+    }
   }
 
   renderSuggestions(results) {
