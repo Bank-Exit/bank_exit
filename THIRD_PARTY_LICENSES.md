@@ -18,6 +18,7 @@ See the [LICENSE](LICENSE) file for the full text of the license.
 | [vendor/javascript/leaflet/locate_control.js](vendor/javascript/leaflet/locate_control.js) | [leaflet-locatecontrol](https://github.com/domoritz/leaflet-locatecontrol) | Copyright (c) 2016 Dominik Moritz |
 | [vendor/javascript/leaflet/polyline_encoded.js](vendor/javascript/leaflet/polyline_encoded.js) | [Leaflet.encoded](https://github.com/jieter/Leaflet.encoded) | Copyright (c) 2016 Jan Pieter Waagmeester |
 | [lib/osrm_text_instructions.rb](lib/osrm_text_instructions.rb) | `osrm_text_instructions` gem | Copyright (c) 2016 Felipe Zavan |
+| [lib/nostr/](lib/nostr/) | [nostr_ruby](https://github.com/dtonon/nostr-ruby) | Copyright (c) 2023 Daniele Tonon |
 | [app/controllers/concerns/impersonation.rb](app/controllers/concerns/impersonation.rb) | [pretender](https://github.com/ankane/pretender) | Copyright (c) 2013 Andrew Kane |
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:

@@ -30,7 +30,6 @@ gem 'image_processing', '~> 1.2'
 gem 'meta-tags'
 gem 'mission_control-jobs'
 gem 'mobility'
-gem 'nostr_ruby'
 gem 'pagy'
 gem 'positioning'
 gem 'puma', '>= 5.0'
@@ -39,6 +38,11 @@ gem 'route_translator'
 gem 'rqrcode'
 gem 'simple_form'
 gem 'sitemap_generator'
+
+# Cryptography (Nostr related)
+gem 'bip-schnorr'
+gem 'ecdsa'
+gem 'websocket-driver'
 
 # Deployment and drivers
 gem 'bootsnap', require: false

@@ -8,8 +8,8 @@ class NostrPublisherTest < ActiveSupport::TestCase
 
   PUBLISHED_ON = Date.new(2025, 11, 20)
 
-  ACCEPTED = ParsedData.new(type: 'OK', event_id: '1234567890', success: true, message: '')
-  REJECTED = ParsedData.new(type: 'OK', event_id: '1234567890', success: false, message: 'blocked: spam')
+  ACCEPTED = Nostr::ParsedData.new(type: 'OK', event_id: '1234567890', success: true, message: '')
+  REJECTED = Nostr::ParsedData.new(type: 'OK', event_id: '1234567890', success: false, message: 'blocked: spam')
 
   FOOTER = '_Merchants are based on free and open data from OpenStreetMap. Information may change over time ' \
            'and could differ from what is shown here, with some links potentially no longer existing._'.freeze
