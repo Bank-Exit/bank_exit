@@ -19,12 +19,18 @@ publish_to_nostr: &publish_to_nostr
     command: "NostrPublisher.call"
     schedule: every day at 9:30pm # See NostrPublisher::END_OF_DAY
 
+clear_finished_jobs: &clear_finished_jobs
+  periodic_clear_finished_jobs:
+    command: "SolidQueue::Job.clear_finished_in_batches(sleep_between_batches: 0.3)"
+    schedule: every week on sunday at 4am
+
 staging:
   <<:
     - *fetch_merchants
     - *clear_merchants
     - *publish_to_nostr
     - *refresh_sitemap
+    - *clear_finished_jobs
 
 production:
   <<:
@@ -32,3 +38,4 @@ production:
     - *clear_merchants
     - *publish_to_nostr
     - *refresh_sitemap
+    - *clear_finished_jobs
