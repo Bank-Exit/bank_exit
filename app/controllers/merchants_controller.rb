@@ -50,6 +50,7 @@ class MerchantsController < PublicController
   end
 
   def debug_mode?
-    params[:debug] == 'true'
+    params[:debug] == 'true' &&
+      allowed_to?(:debug?, @merchant, with: Admin::MerchantPolicy)
   end
 end

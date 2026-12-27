@@ -16,7 +16,7 @@ module Commentable
   # @raise [ActiveRecord::RecordNotFound]
   def find_commentable
     if params.key?(:merchant_id)
-      Merchant.find_by_param!(params.expect(:merchant_id))
+      Merchant.available.find_by_param!(params.expect(:merchant_id))
     else
       Directory.enabled.find(params.expect(:directory_id))
     end

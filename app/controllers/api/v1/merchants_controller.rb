@@ -47,7 +47,7 @@ module API
       end
 
       def set_merchant
-        @merchant = Merchant.find_by!(identifier: merchant_id)
+        @merchant = Merchant.available.find_by!(identifier: merchant_id)
       end
 
       def merchant_id

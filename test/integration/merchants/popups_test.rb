@@ -95,6 +95,14 @@ module Merchants
       assert_select '.rating', count: 0
     end
 
+    test 'should not find the popup of a deleted merchant' do
+      merchant = FactoryBot.create(:merchant, :deleted)
+
+      get "/en/merchants/#{merchant.identifier}/popup"
+
+      assert_response :not_found
+    end
+
     test 'should not find the popup of an unknown merchant' do
       get '/en/merchants/unknown/popup'
 

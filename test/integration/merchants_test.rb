@@ -26,16 +26,36 @@ class MerchantsTest < ActionDispatch::IntegrationTest
     assert_redirected_to maps_en_path
   end
 
-  test 'should display a deleted merchant in debug mode' do
-    @merchant.update!(deleted_at: 1.hour.ago)
+  %i[super_admin admin].each do |role|
+    test "should display a deleted merchant in debug mode to a #{role}" do
+      @merchant.update!(deleted_at: 1.hour.ago)
+      sign_in_with_role(role)
 
-    get "/merchants/#{@merchant.identifier}", params: { debug: 'true' }
+      get "/merchants/#{@merchant.identifier}", params: { debug: 'true' }
 
-    assert_redirected_to merchant_en_path(@merchant.identifier, debug: true)
+      assert_redirected_to merchant_en_path(@merchant.identifier, debug: true)
 
-    follow_redirect!
+      follow_redirect!
 
-    assert_response :ok
+      assert_response :ok
+    end
+  end
+
+  [
+    ['an anonymous visitor', nil],
+    ['a publisher', :publisher],
+    ['a moderator', :moderator]
+  ].each do |description, role|
+    test "should not display a deleted merchant in debug mode to #{description}" do
+      @merchant.update!(deleted_at: 1.hour.ago)
+      sign_in_with_role(role) if role
+
+      get "/en/merchants/#{@merchant.identifier}", params: { debug: 'true' }
+
+      assert_response :found
+      assert_redirected_to maps_en_path
+      assert_equal I18n.t('merchants.show.alert', locale: :en), flash[:alert]
+    end
   end
 
   test 'should redirect a deleted merchant to the map' do
@@ -56,6 +76,7 @@ class MerchantsTest < ActionDispatch::IntegrationTest
     test "should warn about a deleted and outdated merchant #{layout}" do
       merchant = FactoryBot.create(:merchant, *traits, deleted_at: Time.zone.local(2026, 1, 15, 12),
                                                        last_survey_on: Date.new(2015, 3, 1))
+      sign_in_with_role(:admin)
 
       get "/en/merchants/#{merchant.identifier}", params: { debug: 'true' }
 
@@ -150,7 +171,7 @@ class MerchantsTest < ActionDispatch::IntegrationTest
 
   {
     admin: %w[edit reactivate destroy],
-    publisher: %w[edit]
+    super_admin: %w[edit reactivate destroy]
   }.each do |role, actions|
     test "should offer the actions allowed to a #{role} on a deleted merchant" do
       @merchant.update!(deleted_at: 1.hour.ago)

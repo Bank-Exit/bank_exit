@@ -50,7 +50,7 @@ module Merchants
     end
 
     def set_merchant
-      @merchant = Merchant.find_by_param!(params.expect(:merchant_id)).decorate
+      @merchant = Merchant.available.find_by_param!(params.expect(:merchant_id)).decorate
     end
 
     def description

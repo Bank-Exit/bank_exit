@@ -8,6 +8,10 @@ module Admin
       true
     end
 
+    def debug?
+      user_role?(:super_admin, :admin)
+    end
+
     def edit?
       update?
     end

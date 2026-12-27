@@ -153,6 +153,19 @@ module Merchants
       end
     end
 
+    test 'should neither display nor compute the itinerary of a deleted merchant' do
+      @merchant.update!(deleted_at: 1.hour.ago)
+      stub_osrm_success
+
+      get "/en/merchants/#{@merchant.identifier}/itinerary/new"
+
+      assert_response :not_found
+
+      post_itinerary(my_address: 'Paris')
+
+      assert_response :not_found
+    end
+
     test 'should display the routing in debug mode' do
       stub_osrm_success
 

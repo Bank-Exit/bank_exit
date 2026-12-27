@@ -12,6 +12,18 @@ module Merchants
       assert_response :not_found
     end
 
+    test 'should neither display nor report a deleted merchant' do
+      @merchant.update!(deleted_at: 1.hour.ago)
+
+      get "/en/merchants/#{@merchant.identifier}/report/new", as: :turbo_stream
+
+      assert_response :not_found
+
+      post_report(description: '')
+
+      assert_response :not_found
+    end
+
     test 'should redirect the HTML report form to the merchant' do
       get "/en/merchants/#{@merchant.identifier}/report/new"
 

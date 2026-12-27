@@ -125,6 +125,16 @@ module API
         assert_equal 1, json.dig('data', 'attributes', 'comments').size
       end
 
+      test 'should not return a soft deleted merchant' do
+        @merchant.update!(deleted_at: 1.hour.ago)
+
+        api_get @show_path
+
+        assert_api_conform status: 404
+        assert_api_error status: 404, title: 'Not Found',
+                         detail: I18n.t('exceptions.merchant.not_found', locale: :en)
+      end
+
       test 'should return an error when the merchant does not exist' do
         api_get "#{INDEX_PATH}/unknown"
 
