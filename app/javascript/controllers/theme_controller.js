@@ -4,8 +4,8 @@ import { isDisabledCharacterKey, isTyping } from "controllers/helpers/hotkeys";
 export default class extends Controller {
   static targets = ["lightButton", "darkButton", "autoButton"];
   static values = {
-    light: { type: String, default: "bumblebee" },
-    dark: { type: String, default: "nord-night" },
+    light: String,
+    dark: String,
   };
 
   connect() {

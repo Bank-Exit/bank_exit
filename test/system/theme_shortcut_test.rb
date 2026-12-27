@@ -23,4 +23,19 @@ class ThemeShortcutTest < ApplicationSystemTestCase
 
     assert_selector light_theme
   end
+
+  test 'should cycle from light to dark to auto' do
+    dark_theme = %(html[data-theme="#{Setting::DARK_THEME_NAME}"])
+
+    visit_with_stimulus '/en/countries'
+    press [:shift, 'h']
+    press 't'
+    press 't'
+
+    assert_selector dark_theme
+
+    press 't'
+
+    assert_no_selector 'html[data-theme]'
+  end
 end

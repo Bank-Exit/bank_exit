@@ -1,6 +1,10 @@
 @import "tailwindcss";
 @source not "./daisyui{,*}.mjs";
-/* Dark theme chosen by the user, or followed from the system ("auto" removes `data-theme`). */
+/*
+ * Theme names mirror `Setting::LIGHT_THEME_NAME` and `Setting::DARK_THEME_NAME`.
+ * CSS selectors and daisyUI declarations are static.
+ * Dark theme chosen by the user, or followed from the system ("auto" removes `data-theme`).
+ */
 @custom-variant dark {
     &:where([data-theme="nord-night"], [data-theme="nord-night"] *) {
         @slot;
