@@ -39,9 +39,11 @@ module Directories
     def searched_location
       case filter_mode
       when 'continent'
-        { continent: filter_value }
+        continent_code = filter_value.upcase
+        { continent: continent_code } if COUNTRY_TO_CONTINENT.value?(continent_code)
       when 'country'
-        { country: filter_value, continent: COUNTRY_TO_CONTINENT[filter_value] }
+        country_code = filter_value.upcase
+        { country: country_code, continent: COUNTRY_TO_CONTINENT[country_code] } if ISO3166::Country[country_code]
       else
         geocoded_location
       end

@@ -25,7 +25,11 @@ module Directories
     {
       { world: '1' } => %i[world],
       { continent: 'AS' } => %i[world continent_asia],
+      { continent: 'as' } => %i[world continent_asia],
       { country: 'FR' } => %i[world country_france],
+      { country: 'fr' } => %i[world country_france],
+      { continent: 'XX' } => [],
+      { country: 'XX' } => [],
       { region: 'FR-IDF' } => %i[world country_france region_ile_de_france],
       { department: 'FR-75' } => %i[world country_france region_ile_de_france department_paris],
       { city: 'Paris' } => %i[world country_france region_ile_de_france department_paris city_paris],
