@@ -4,7 +4,6 @@ class WelcomeController < PublicController
   # Number of merchants featured next to the map.
   MERCHANTS_SAMPLE_SIZE = 3
 
-  before_action :resume_session
   before_action :set_statistics, only: :index
 
   # Fetched in the background by the service worker, not visited.

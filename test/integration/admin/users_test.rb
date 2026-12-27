@@ -128,6 +128,46 @@ module Admin
       assert_redirected_to admin_dashboard_path
     end
 
+    test 'should not let a super_admin impersonate a disabled user' do
+      sign_in_with_role(:super_admin)
+      @user.update!(enabled: false)
+
+      post "/admin/users/#{@user.id}/impersonate"
+
+      assert_access_denied
+      assert_nil session[:impersonated_user_id]
+    end
+
+    test 'should stop impersonating when the impersonated user is disabled' do
+      super_admin = sign_in_with_role(:super_admin)
+      impersonated_user = FactoryBot.create(:user, role: :publisher)
+
+      post "/admin/users/#{impersonated_user.id}/impersonate"
+      impersonated_user.update!(enabled: false)
+      get '/en'
+
+      assert_nil session[:impersonated_user_id]
+      assert_includes response.body, super_admin.email_address
+      assert_not_includes response.body, back_to_true_account
+    end
+
+    test 'should stop impersonating when the true user is no longer a super_admin' do
+      true_user = sign_in_with_role(:super_admin)
+      impersonated_user = FactoryBot.create(:user, role: :publisher)
+
+      post "/admin/users/#{impersonated_user.id}/impersonate"
+      true_user.update!(role: :admin)
+      get '/en'
+
+      assert_nil session[:impersonated_user_id]
+      assert_includes response.body, true_user.email_address
+      assert_not_includes response.body, back_to_true_account
+
+      get '/admin/users'
+
+      assert_access_denied
+    end
+
     test 'should browse as the impersonated user' do
       super_admin = sign_in_with_role(:super_admin)
       impersonated_user = FactoryBot.create(:user, role: :publisher)
@@ -138,6 +178,18 @@ module Admin
       assert_equal impersonated_user.id, session[:impersonated_user_id]
       assert_includes response.body, back_to_true_account
       assert_includes response.body, super_admin.email_address
+    end
+
+    test 'should keep impersonating on a public page that authorizes' do
+      sign_in_with_role(:super_admin)
+      impersonated_user = FactoryBot.create(:user, role: :publisher)
+      merchant = FactoryBot.create(:merchant)
+
+      post "/admin/users/#{impersonated_user.id}/impersonate"
+      get "/en/merchants/#{merchant.identifier}/comments"
+
+      assert_equal impersonated_user.id, session[:impersonated_user_id]
+      assert_includes response.body, back_to_true_account
     end
 
     test 'should warn about the impersonation in the back-office' do

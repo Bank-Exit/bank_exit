@@ -31,7 +31,7 @@ module Admin
     end
 
     def impersonate?
-      user.id != record.id
+      user.id != record.id && record.enabled?
     end
 
     # Only the main administrator receives the test emails.

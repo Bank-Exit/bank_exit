@@ -36,12 +36,15 @@ module Impersonation
     return @impersonated_user if @impersonated_user
     return unless session[SESSION_KEY]
 
-    # The session of the logged in user expired during the impersonation.
-    unless true_user
+    # The logged in user must still exist and be allowed to impersonate.
+    unless true_user&.super_admin?
       stop_impersonating_user
       return
     end
 
-    @impersonated_user = User.find_by(id: session[SESSION_KEY])
+    # The impersonated user may have been disabled or deleted meanwhile.
+    @impersonated_user = User.enabled.find_by(id: session[SESSION_KEY])
+    stop_impersonating_user unless @impersonated_user
+    @impersonated_user
   end
 end

@@ -2,6 +2,7 @@ module Authentication
   extend ActiveSupport::Concern
 
   included do
+    before_action :resume_session
     before_action :require_authentication
     helper_method :authenticated?, :current_user
   end
@@ -19,7 +20,7 @@ module Authentication
   end
 
   def require_authentication
-    resume_session || request_authentication
+    Current.session || request_authentication
   end
 
   def resume_session
