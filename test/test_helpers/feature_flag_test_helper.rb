@@ -13,6 +13,11 @@ ActiveSupport.on_load(:active_support_test_case) do
   include FeatureFlagTestHelper
 
   # Created by the migration in the other environments: the test database is
-  # loaded from the schema.
-  setup { FactoryBot.create(:setting) }
+  # loaded from the schema. The memoized row is reset around each test.
+  setup do
+    Current.setting_record = nil
+    FactoryBot.create(:setting)
+  end
+
+  teardown { Current.setting_record = nil }
 end

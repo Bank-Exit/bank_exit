@@ -40,7 +40,7 @@ class Setting < ApplicationRecord
 
   # The only row, created by the migration of the table.
   def self.current
-    sole
+    Current.setting_record ||= sole
   end
 
   def merchants_sync_disabled?
