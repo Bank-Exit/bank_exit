@@ -8,6 +8,10 @@ export default class extends Controller {
   };
   static classes = ["success"];
 
+  connect() {
+    this.originalLabel = this.element.innerHTML;
+  }
+
   disconnect() {
     clearTimeout(this.resetTimeout);
   }
@@ -17,7 +21,7 @@ export default class extends Controller {
 
     navigator.clipboard.writeText(text).then(
       () => {
-        const currentLabel = this.element.innerHTML;
+        clearTimeout(this.resetTimeout);
 
         this.element.classList.add(...this.successClasses);
 
@@ -25,7 +29,7 @@ export default class extends Controller {
         this.resetTimeout = setTimeout(() => {
           this.element.classList.remove(...this.successClasses);
 
-          this.element.innerHTML = currentLabel;
+          this.element.innerHTML = this.originalLabel;
         }, 2000);
       },
       (error) => {

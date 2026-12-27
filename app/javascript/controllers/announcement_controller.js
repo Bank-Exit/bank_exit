@@ -25,10 +25,10 @@ export default class extends Controller {
       localStorage.setItem(this.localKey, true);
     }
 
-    if (e.target.hasAttribute("target")) {
-      window.open(e.target.href, "_blank");
+    if (e.currentTarget.hasAttribute("target")) {
+      window.open(e.currentTarget.href, "_blank", "noopener,noreferrer");
     } else {
-      Turbo.visit(e.target.href);
+      Turbo.visit(e.currentTarget.href);
     }
   }
 

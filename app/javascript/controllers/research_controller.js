@@ -107,7 +107,7 @@ export default class extends Controller {
   }
 
   loaded() {
-    if (this.initialContent) return;
+    if (this.initialContent !== undefined) return;
 
     this.initialContent = this.frameTarget.innerHTML;
   }
@@ -148,7 +148,7 @@ export default class extends Controller {
     this.#request = null;
 
     if (query.length < 3) {
-      if (this.hasFrameTarget) {
+      if (this.hasFrameTarget && this.initialContent !== undefined) {
         this.frameTarget.innerHTML = this.initialContent;
       }
 

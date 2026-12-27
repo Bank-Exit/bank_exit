@@ -124,7 +124,9 @@ export default class extends Controller {
     this.element.closest("dialog")?.close();
   }
 
-  #handleSubmitEnd() {
+  #handleSubmitEnd(event) {
+    if (!event.detail.success) return;
+
     this.#updateBrowserUrl();
     this.dispatch("mapCollapsed");
   }
