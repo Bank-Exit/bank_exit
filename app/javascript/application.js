@@ -2,6 +2,28 @@
 import "@hotwired/turbo-rails";
 import "controllers";
 
+// `allow_browser versions: :modern` in ApplicationController includes browsers
+// without Invoker Commands: keep the show-modal buttons working there.
+const invokerCommandsSupported =
+  "command" in HTMLButtonElement.prototype &&
+  "commandForElement" in HTMLButtonElement.prototype;
+
+if (!invokerCommandsSupported) {
+  document.addEventListener("click", (event) => {
+    const button = event.target.closest?.(
+      "button[command='show-modal'][commandfor]",
+    );
+    if (!button) return;
+
+    event.preventDefault();
+
+    const dialog = document.getElementById(
+      button.getAttribute("commandfor"),
+    );
+    dialog?.showModal?.();
+  });
+}
+
 // @see https://gorails.com/episodes/custom-hotwire-turbo-confirm-modals
 Turbo.config.forms.confirm = (message, _element) => {
   const dialog = document.getElementById("turbo-confirm");
