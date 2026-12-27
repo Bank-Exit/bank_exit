@@ -57,4 +57,17 @@ class AnnouncementTest < ActiveSupport::TestCase
   test 'should be online without publication dates' do
     assert_equal :online, FactoryBot.build(:announcement).status
   end
+
+  test 'should allow only safe link schemes in every locale' do
+    announcement = FactoryBot.build(:announcement)
+
+    I18n.available_locales.each do |locale|
+      attribute = :"link_to_visit_#{Mobility.normalize_locale(locale)}"
+
+      assert_matches allow_values(nil, '', 'https://example.com', '/fr/maps').for(attribute), announcement
+      assert_not_matches allow_values('javascript:alert(1)', "java\tscript:alert(1)",
+                                      'data:text/html,<script>alert(1)</script>')
+        .for(attribute).with_message(:invalid_url), announcement
+    end
+  end
 end

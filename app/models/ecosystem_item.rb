@@ -12,6 +12,7 @@ class EcosystemItem < ApplicationRecord
 
   removable_attachments :picture
 
+  validates :url, safe_link: true
   validates :name_en, presence: true
   validates :description_en, presence: true
   validates :picture,

@@ -50,12 +50,7 @@ class ContactWay < ApplicationRecord
   #
   # @return [Boolean]
   def safe_link?
-    # Browsers ignore leading control characters and spaces, and tabs or
-    # new lines anywhere, when parsing an URL (e.g. "java\tscript:").
-    url = value.to_s.gsub(/[\t\n\r]/, '').sub(/\A[\x00-\x20]+/, '')
-    scheme = url[/\A([a-z][a-z\d+.-]*):/i, 1]
-
-    scheme.nil? || scheme.downcase.in?(SAFE_SCHEMES)
+    SafeLinkValidator.safe?(value, schemes: SAFE_SCHEMES)
   end
 
   private

@@ -19,6 +19,17 @@ module Admin
       assert_response :unprocessable_content
     end
 
+    test 'should not create an ecosystem item with an unsafe URL' do
+      sign_in_with_role(:super_admin)
+
+      assert_no_difference(-> { EcosystemItem.count }) do
+        post '/admin/ecosystem_items',
+             params: { ecosystem_item: FactoryBot.attributes_for(:ecosystem_item, url: 'javascript:alert(1)') }
+      end
+
+      assert_response :unprocessable_content
+    end
+
     test 'should list and edit the details of a disabled ecosystem item' do
       @ecosystem_item.update!(enabled: false, url: 'https://example.com',
                               picture: Rack::Test::UploadedFile.new(file_fixture('1x1.png'), 'image/png'))

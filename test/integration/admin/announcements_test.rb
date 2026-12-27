@@ -27,6 +27,16 @@ module Admin
       assert_predicate @announcement.reload.title_en, :present?
     end
 
+    test 'should not update an announcement with an unsafe link in any locale' do
+      sign_in_with_role(:super_admin)
+
+      patch "/admin/announcements/#{@announcement.id}",
+            params: { announcement: { link_to_visit_fr: 'javascript:alert(1)' } }
+
+      assert_response :unprocessable_content
+      assert_nil @announcement.reload.link_to_visit_fr
+    end
+
     test 'should list the announcements of every mode to a super_admin' do
       %i[default success info warning error].each { FactoryBot.create(:announcement, it) }
       sign_in_with_role(:super_admin)

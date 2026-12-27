@@ -20,6 +20,8 @@ class Announcement < ApplicationRecord
 
   validates :title_en, presence: true
   validates :description_en, presence: true
+  validates(*I18n.available_locales.map { :"link_to_visit_#{Mobility.normalize_locale(it)}" },
+            safe_link: true)
   validates :picture,
             content_type: {
               in: ['image/png', 'image/jpeg'],
