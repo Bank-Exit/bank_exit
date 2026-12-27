@@ -19,8 +19,11 @@ jobs:
           ruby-version: .ruby-version
           bundler-cache: true
 
+      - name: Scan for vulnerable gem versions
+        run: bin/bundler-audit
+
       - name: Scan for common Rails security vulnerabilities using static analysis
-        run: bin/brakeman --no-pager --ignore-model-output
+        run: bin/brakeman --quiet --no-pager --exit-on-warn --exit-on-error
 
   scan_js:
     runs-on: ubuntu-latest
@@ -52,6 +55,9 @@ jobs:
 
       - name: Lint code for consistent style
         run: bin/rubocop -f github
+
+      - name: Lint ERB views
+        run: bundle exec herb lint
 
   test:
     runs-on: ubuntu-latest
@@ -89,6 +95,14 @@ jobs:
           RAILS_ENCRYPTION_KEY_DERIVATION_SALT: ${{ secrets.RAILS_ENCRYPTION_KEY_DERIVATION_SALT }}
           # REDIS_URL: redis://localhost:6379/0
         run: bin/rails test
+
+      - name: Run seeds
+        env:
+          RAILS_ENV: test
+          RAILS_ENCRYPTION_PRIMARY_KEY: ${{ secrets.RAILS_ENCRYPTION_PRIMARY_KEY }}
+          RAILS_ENCRYPTION_DETERMINISTIC_KEY: ${{ secrets.RAILS_ENCRYPTION_DETERMINISTIC_KEY }}
+          RAILS_ENCRYPTION_KEY_DERIVATION_SALT: ${{ secrets.RAILS_ENCRYPTION_KEY_DERIVATION_SALT }}
+        run: bin/rails db:seed:replant
 
   system_test:
     runs-on: ubuntu-latest
