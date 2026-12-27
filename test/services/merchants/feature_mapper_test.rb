@@ -99,6 +99,15 @@ module Merchants
       end
     end
 
+    %w[silver gold].each do |coin|
+      test "should map payment:#{coin} as a standalone coin" do
+        attributes = map_feature({ 'name' => 'Foobar', "payment:#{coin}" => 'yes' })
+
+        assert_equal [coin], attributes[:coins]
+        assert attributes[coin.to_sym]
+      end
+    end
+
     test 'should read the delivery zone from delivery:zone' do
       assert_equal 'Paris', delivery_zone('delivery:zone' => 'Paris')
     end

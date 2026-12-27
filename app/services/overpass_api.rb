@@ -14,7 +14,7 @@ class OverpassAPI
   default_timeout 360
   raise_on [429, '5[0-9]*']
 
-  # API call that returns XBT, lightning, XMR and XG1 results.
+  # API call that returns the merchants accepting every supported coin.
   # Ways come with their `center`, so their nodes are not needed.
   #
   # @raise [IncompleteResponse]
@@ -28,16 +28,22 @@ class OverpassAPI
           // Nodes
           node["currency:XBT"="yes"];
           node["payment:lightning"="yes"];
+          node["payment:lightning_contactless"="yes"];
           node["currency:XMR"="yes"];
           node["currency:XG1"="yes"];
           node["currency:June"="yes"];
+          node["payment:silver"="yes"];
+          node["payment:gold"="yes"];
 
           // Ways
           way["currency:XBT"="yes"];
           way["payment:lightning"="yes"];
+          way["payment:lightning_contactless"="yes"];
           way["currency:XMR"="yes"];
           way["currency:XG1"="yes"];
           way["currency:June"="yes"];
+          way["payment:silver"="yes"];
+          way["payment:gold"="yes"];
         );
 
         out center;
