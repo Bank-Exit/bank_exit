@@ -183,6 +183,20 @@ module Merchants
       assert_response :ok
     end
 
+    test 'should display no result when OSRM returns NoRoute' do
+      stub_request(:get, %r{router\.project-osrm\.org/route/v1/driving}).to_return_json(
+        status: 200,
+        body: { code: 'NoRoute', message: 'Route not found', routes: [], waypoints: nil }
+      )
+
+      post_itinerary(use_my_position: '1', latitude: '48.8566', longitude: '2.3522')
+
+      assert_response :ok
+      assert_select '.alert-warning', text: I18n.t('merchants.itineraries.details.no_results', locale: :en)
+      assert_select 'turbo-stream[action="replace"][target="map"]', count: 0
+      assert_select 'turbo-stream[target="itinerary_position_status"]', count: 0
+    end
+
     test 'should display no result when OSRM does not answer' do
       stub_request(:get, %r{router\.project-osrm\.org/route/v1/driving}).to_timeout
 

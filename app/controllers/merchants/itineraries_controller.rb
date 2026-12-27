@@ -68,7 +68,7 @@ module Merchants
         detailed_steps: @detailed_steps
       )
 
-      if @routing.success?
+      if @routing.success? && @routing['code'] == 'Ok'
         @route = @routing['routes'].first
         @start_address = @routing['waypoints'].first['name']
       else
