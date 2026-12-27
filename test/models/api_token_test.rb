@@ -11,6 +11,15 @@ class APITokenTest < ActiveSupport::TestCase
     assert_matches validate_uniqueness_of(:token), FactoryBot.create(:api_token)
   end
 
+  test 'should encrypt the token and find it by its clear value' do
+    api_token = FactoryBot.create(:api_token)
+    clear_token = api_token.token
+    encrypted_token = api_token.reload.read_attribute_before_type_cast(:token)
+
+    assert_not_equal clear_token, encrypted_token
+    assert_equal api_token, APIToken.find_by(token: clear_token)
+  end
+
   { 'in the future' => 2.months.from_now, 'missing' => nil }.each do |description, expired_at|
     test "should be live when enabled and its expiration date is #{description}" do
       assert_predicate FactoryBot.create(:api_token, enabled: true, expired_at: expired_at), :live?

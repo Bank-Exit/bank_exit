@@ -83,6 +83,7 @@ module Admin
       get "/admin/api_tokens/#{@api_token.id}", as: :turbo_stream
 
       assert_response :ok
+      assert_includes response.body, @api_token.token
     end
 
     test 'should display the form of an API token to a super_admin' do
