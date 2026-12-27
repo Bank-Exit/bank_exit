@@ -194,7 +194,21 @@ class StatisticsTest < ActionDispatch::IntegrationTest
     post '/statistics/toggle_atms', params: { include_atms: 'true' }
 
     assert_response :ok
-    assert_equal 'true', session[:include_atms]
+    assert_same true, session[:include_atms]
+  end
+
+  test 'should cast a false ATM preference before storing it' do
+    post '/statistics/toggle_atms', params: { include_atms: '0' }
+
+    assert_response :ok
+    assert_same false, session[:include_atms]
+  end
+
+  test 'should cast an oversized ATM preference before storing it' do
+    post '/statistics/toggle_atms', params: { include_atms: '1' * 5000 }
+
+    assert_response :ok
+    assert_same true, session[:include_atms]
   end
 
   private

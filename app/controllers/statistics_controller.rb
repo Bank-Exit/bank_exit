@@ -44,7 +44,7 @@ class StatisticsController < PublicController
 
   # @route POST /statistics/toggle_atms (statistics_toggle_atms)
   def toggle_atms
-    session[:include_atms] = params[:include_atms]
+    session[:include_atms] = ActiveModel::Type::Boolean.new.cast(params[:include_atms])
 
     head :ok
   end
