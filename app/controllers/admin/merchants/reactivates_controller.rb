@@ -13,6 +13,7 @@ module Admin
         authorize! @merchant, to: :reactivate?
 
         @merchant.undelete!
+        Merchant.expire_cache!
 
         flash[:notice] = t('.notice')
 

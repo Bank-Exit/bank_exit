@@ -19,6 +19,7 @@ module Admin
         authorize! with: Admin::Merchants::BatchActionPolicy
 
         @merchants.update_all(deleted_at: nil)
+        Merchant.expire_cache!
 
         flash[:notice] = t('.notice')
 
@@ -35,6 +36,7 @@ module Admin
         authorize! with: Admin::Merchants::BatchActionPolicy
 
         @merchants.destroy_all
+        Merchant.expire_cache!
 
         flash[:notice] = t('.notice')
 

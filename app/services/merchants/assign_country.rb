@@ -49,6 +49,11 @@ module Merchants
       payload_countries
     end
 
+    # A parent synchronization may expire the cache again in its own `finish`.
+    def finish
+      Merchant.expire_cache!
+    end
+
     private
 
     # @return [Hash, nil] id, country and continent of the merchant, nil when

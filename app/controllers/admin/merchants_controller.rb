@@ -94,6 +94,8 @@ module Admin
       authorize! @merchant
 
       if @merchant.update(merchant_update_params)
+        Merchant.expire_cache!
+
         flash[:notice] = t('.notice')
 
         redirect_to merchants_list_url
@@ -112,6 +114,7 @@ module Admin
       authorize! @merchant
 
       @merchant.destroy
+      Merchant.expire_cache!
 
       flash[:notice] = t('.notice')
 

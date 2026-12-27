@@ -40,6 +40,12 @@ module Merchants
       @merchant_sync.mark_as_fail!
     end
 
+    # The cache is always expired, as merchants may have been destroyed
+    # before a failure.
+    def finish
+      Merchant.expire_cache!
+    end
+
     private
 
     def outdated_merchants

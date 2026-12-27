@@ -11,8 +11,11 @@ module Admin
         test "should let a #{role} reactivate merchants" do
           sign_in_with_role(role)
 
-          patch '/admin/merchants/batch_actions', params: batch_params
+          cache_expiration_count = count_calls(Merchant, :expire_cache!) do
+            patch '/admin/merchants/batch_actions', params: batch_params
+          end
 
+          assert_equal 1, cache_expiration_count
           assert_equal([nil, nil], @merchants.map { it.reload.deleted_at })
           assert_redirected_to admin_merchants_path(show_deleted: true)
           assert_equal I18n.t('admin.merchants.batch_actions.update.notice'), flash[:notice]
@@ -21,8 +24,13 @@ module Admin
         test "should let a #{role} delete merchants" do
           sign_in_with_role(role)
 
-          assert_difference(-> { Merchant.count }, -2) { delete '/admin/merchants/batch_actions', params: batch_params }
+          cache_expiration_count = count_calls(Merchant, :expire_cache!) do
+            assert_difference(-> { Merchant.count }, -2) do
+              delete '/admin/merchants/batch_actions', params: batch_params
+            end
+          end
 
+          assert_equal 1, cache_expiration_count
           assert_redirected_to admin_merchants_path(show_deleted: true)
           assert_equal I18n.t('admin.merchants.batch_actions.destroy.notice'), flash[:notice]
         end

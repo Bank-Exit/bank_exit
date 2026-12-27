@@ -148,8 +148,11 @@ module Admin
     test 'should not save an unknown time zone' do
       sign_in_with_role(:admin)
 
-      patch "/admin/merchants/#{@merchant.to_param}", params: { merchant: { time_zone: 'Europe/Atlantis' } }
+      cache_expiration_count = count_calls(Merchant, :expire_cache!) do
+        patch "/admin/merchants/#{@merchant.to_param}", params: { merchant: { time_zone: 'Europe/Atlantis' } }
+      end
 
+      assert_equal 0, cache_expiration_count
       assert_response :unprocessable_content
     end
 
@@ -209,8 +212,11 @@ module Admin
       test "should let a #{role} update a merchant" do
         sign_in_with_role(role)
 
-        patch "/admin/merchants/#{@merchant.to_param}", params: { merchant: { remove_logo: '1' } }
+        cache_expiration_count = count_calls(Merchant, :expire_cache!) do
+          patch "/admin/merchants/#{@merchant.to_param}", params: { merchant: { remove_logo: '1' } }
+        end
 
+        assert_equal 1, cache_expiration_count
         assert_redirected_to admin_merchants_path
         assert_equal I18n.t('admin.merchants.update.notice'), flash[:notice]
       end
@@ -229,8 +235,11 @@ module Admin
         merchant = FactoryBot.create(:merchant, :deleted)
         sign_in_with_role(role)
 
-        assert_difference(-> { Merchant.count }, -1) { delete "/admin/merchants/#{merchant.to_param}" }
+        cache_expiration_count = count_calls(Merchant, :expire_cache!) do
+          assert_difference(-> { Merchant.count }, -1) { delete "/admin/merchants/#{merchant.to_param}" }
+        end
 
+        assert_equal 1, cache_expiration_count
         assert_redirected_to admin_merchants_path(show_deleted: true)
         assert_equal I18n.t('admin.merchants.destroy.notice'), flash[:notice]
       end

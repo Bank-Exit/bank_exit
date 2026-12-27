@@ -30,14 +30,14 @@ module AssertionsTestHelper
   #
   # @return [Integer]
   def count_calls(object, method_name, &)
-    calls = 0
+    method_call_count = 0
     spy = lambda do |original, *args, **kwargs, &block|
-      calls += 1
+      method_call_count += 1
       original.call(*args, **kwargs, &block)
     end
     stub_method(object, method_name, spy, &)
 
-    calls
+    method_call_count
   end
 
   private

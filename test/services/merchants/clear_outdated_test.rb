@@ -11,8 +11,11 @@ module Merchants
     end
 
     test 'should destroy the Bitcoin merchants deleted long ago' do
-      assert_difference(-> { Merchant.count }, -1) { ClearOutdated.call }
+      cache_expiration_count = count_calls(Merchant, :expire_cache!) do
+        assert_difference(-> { Merchant.count }, -1) { ClearOutdated.call }
+      end
 
+      assert_equal 1, cache_expiration_count
       assert_not Merchant.exists?(@deleted_long_ago[:bitcoin].id)
     end
 
@@ -41,7 +44,11 @@ module Merchants
       end
 
       stub_method(ClearOutdated, :new, failing_service) do
-        assert_no_difference(-> { Merchant.count }) { ClearOutdated.call }
+        cache_expiration_count = count_calls(Merchant, :expire_cache!) do
+          assert_no_difference(-> { Merchant.count }) { ClearOutdated.call }
+        end
+
+        assert_equal 1, cache_expiration_count
       end
 
       assert_equal %w[error success error], sync_statuses

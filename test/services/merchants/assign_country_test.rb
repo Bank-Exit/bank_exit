@@ -51,6 +51,14 @@ module Merchants
       assert_nil merchant.reload.country
     end
 
+    test 'should expire the merchants cache after a standalone assignment' do
+      create_merchant_without_country(:with_latlon)
+
+      cache_expiration_count = count_calls(Merchant, :expire_cache!) { AssignCountry.call }
+
+      assert_equal 1, cache_expiration_count
+    end
+
     test 'should wait after a lookup giving no country' do
       create_merchant_without_country(:atlantic_ocean)
       AssignCountry.lookup_delay = 1
