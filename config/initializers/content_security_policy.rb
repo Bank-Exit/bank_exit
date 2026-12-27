@@ -7,6 +7,11 @@
 Rails.application.configure do
   config.content_security_policy do |policy|
     policy.frame_ancestors :self
+    policy.frame_src :self,
+                     'https://monero-map.org',
+                     'https://youtube.com',
+                     'https://www.youtube.com',
+                     'https://umap.openstreetmap.fr'
     # policy.default_src :self, :https
     # policy.font_src    :self, :https, :data
     # policy.img_src     :self, :https, :data

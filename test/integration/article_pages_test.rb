@@ -54,6 +54,17 @@ class ArticlePagesTest < ActionDispatch::IntegrationTest
     assert_empty titles.grep(/ :/)
   end
 
+  test 'should allow the expected iframe sources' do
+    get '/en/blogs/bank-exit-assembly-2025'
+
+    policy = response.headers['Content-Security-Policy']
+
+    assert_response :ok
+    assert_includes policy, "frame-ancestors 'self'"
+    assert_includes policy, "frame-src 'self' https://monero-map.org https://youtube.com " \
+                            'https://www.youtube.com https://umap.openstreetmap.fr'
+  end
+
   private
 
   def articles(model)

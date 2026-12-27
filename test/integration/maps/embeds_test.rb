@@ -19,5 +19,13 @@ module Maps
       assert_select '#map[data-map--embed-fit-bounds-value="false"]'
       assert_select '#map[data-map--embed-default-filters-value=""]'
     end
+
+    test 'should allow the map to be embedded by external sites' do
+      get '/en/map/embed'
+
+      assert_response :ok
+      assert_includes response.headers['Content-Security-Policy'], 'frame-ancestors *'
+      assert_nil response.headers['X-Frame-Options']
+    end
   end
 end
