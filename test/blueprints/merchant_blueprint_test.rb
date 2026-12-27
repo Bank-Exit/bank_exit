@@ -31,6 +31,15 @@ class MerchantBlueprintTest < ActiveSupport::TestCase
     assert_equal expected, MerchantBlueprint.render_as_hash(merchant)
   end
 
+  test 'should expose the public identifier of a non-node merchant' do
+    merchant = FactoryBot.create(:merchant, identifier: '123', original_identifier: 'way/123')
+
+    json = MerchantBlueprint.render_as_hash(merchant)
+
+    assert_equal '123~', json[:id]
+    assert_includes json[:merchant_url], '/123~-'
+  end
+
   test 'should render the URL of the logo and of the banner' do
     json = MerchantBlueprint.render_as_hash(FactoryBot.create(:merchant, :with_logo, :with_banner))
 

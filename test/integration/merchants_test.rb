@@ -26,6 +26,25 @@ class MerchantsTest < ActionDispatch::IntegrationTest
     assert_redirected_to maps_en_path
   end
 
+  test 'should redirect a legacy way identifier to its canonical URL' do
+    merchant = FactoryBot.create(
+      :merchant, identifier: '123', original_identifier: 'way/123', slug: 'way-shop'
+    )
+
+    get '/en/merchants/123-way-shop', params: { utm_source: 'newsletter' }
+
+    assert_response :moved_permanently
+    assert_redirected_to merchant_en_path(merchant, utm_source: 'newsletter')
+  end
+
+  test 'should not redirect a node with an old slug' do
+    @merchant.update!(slug: 'current-shop')
+
+    get "/en/merchants/#{@merchant.identifier}-old-shop"
+
+    assert_response :ok
+  end
+
   %i[super_admin admin].each do |role|
     test "should display a deleted merchant in debug mode to a #{role}" do
       @merchant.update!(deleted_at: 1.hour.ago)

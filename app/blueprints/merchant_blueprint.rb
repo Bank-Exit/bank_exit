@@ -1,5 +1,5 @@
 class MerchantBlueprint < Blueprinter::Base
-  identifier :identifier, name: :id
+  identifier :public_identifier, name: :id
 
   field :name
   field :description

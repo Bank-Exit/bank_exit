@@ -85,7 +85,7 @@ module Merchants
     def merchants_list
       @merchants_list ||= monero_june_merchants.map do |merchant|
         <<~MARKDOWN
-          - [ ] **#{merchant.name}** [##{merchant.identifier}] #{merchant.formatted_country}
+          - [ ] **#{merchant.name}** [##{merchant.public_identifier}] #{merchant.formatted_country}
             - Date: #{I18n.l(merchant.deleted_at)}
             - Coins: #{merchant.coins.map(&:capitalize).join(', ')}
             - [On Bank-Exit](#{merchant_url(merchant, debug: 'true')})

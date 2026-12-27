@@ -90,6 +90,23 @@ class SEOMetaTagsTest < ActionDispatch::IntegrationTest
                  css_select('meta[name="description"]').sole['content']
   end
 
+  test 'should set the canonical and social URLs of a merchant' do
+    merchant = FactoryBot.create(
+      :merchant, identifier: '123', original_identifier: 'way/123', slug: 'way-shop'
+    )
+    canonical = merchant_en_url(merchant, host: 'www.example.com')
+
+    get merchant_en_path(merchant)
+
+    assert_equal canonical, css_select('link[rel="canonical"]').sole['href']
+    assert_equal merchant_fr_url(merchant, host: 'www.example.com'),
+                 css_select('head link[rel="alternate"][hreflang="fr"]').sole['href']
+    assert_equal canonical,
+                 css_select('head link[rel="alternate"][hreflang="x-default"]').sole['href']
+    assert_equal canonical, css_select('meta[property="og:url"]').sole['content']
+    assert_equal canonical, css_select('meta[name="twitter:url"]').sole['content']
+  end
+
   test 'should share the pages without image with the localized PWA screenshot' do
     merchant = FactoryBot.create(:merchant, :monero)
     # The translations do not fall back to English in the test environment.

@@ -44,7 +44,7 @@ module Merchandable
       # Markers order does not matter, skip the useless `ORDER BY`.
       merchants = filtered_merchants
                   .unscope(:order)
-                  .select(:identifier, :icon, :latitude, :longitude, :coins)
+                  .select(:identifier, :original_identifier, :icon, :latitude, :longitude, :coins)
 
       merchants.decorated.map(&:to_osm_map)
     end

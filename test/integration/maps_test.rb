@@ -37,7 +37,9 @@ class MapsTest < ActionDispatch::IntegrationTest
   end
 
   test 'should serve the markers of the filtered merchants' do
-    merchant = FactoryBot.create(:merchant, :monero, latitude: 1.5, longitude: 2.5)
+    merchant = FactoryBot.create(
+      :merchant, :monero, identifier: '123', original_identifier: 'way/123', latitude: 1.5, longitude: 2.5
+    )
     FactoryBot.create(:merchant, :bitcoin)
 
     get '/en/map/fetch_markers', params: { coins: ['monero'] }
@@ -48,7 +50,7 @@ class MapsTest < ActionDispatch::IntegrationTest
       'latitude' => 1.5,
       'longitude' => 2.5,
       'coins' => ['monero'],
-      'popup_path' => "/en/merchants/#{merchant.identifier}/popup"
+      'popup_path' => '/en/merchants/123~/popup'
     }], response.parsed_body
   end
 

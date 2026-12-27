@@ -95,6 +95,29 @@ module API
         assert_includes json['links'], 'self'
       end
 
+      test 'should return a way merchant by its public identifier' do
+        FactoryBot.create(:merchant, identifier: '123', original_identifier: 'way/123')
+
+        api_get "#{INDEX_PATH}/123~"
+
+        assert_api_conform status: 200
+        assert_equal '123~', json.dig('data', 'id')
+        assert_equal '123~', json.dig('data', 'attributes', 'id')
+      end
+
+      test 'should return the node for an ambiguous legacy identifier' do
+        %w[node way].each do |type|
+          FactoryBot.create(
+            :merchant, identifier: '123', original_identifier: "#{type}/123", name: "#{type} shop"
+          )
+        end
+
+        api_get "#{INDEX_PATH}/123"
+
+        assert_api_conform status: 200
+        assert_equal 'node shop', json.dig('data', 'attributes', 'name')
+      end
+
       test 'should only include the filled social contacts' do
         contacts = { 'signal' => '+33612345678', 'odysee' => 'https://odysee.com/@foobar' }
         @merchant.update!(contacts.transform_keys { "contact_#{it}" })

@@ -1,7 +1,7 @@
 Bonjour,
 
 <% if @comment.commentable_type == "Merchant" %>
-Un commentaire a été signalé sur le commerçant **<%= @commentable.name %>** (ID: #<%= @commentable.identifier %>).
+Un commentaire a été signalé sur le commerçant **<%= @commentable.name %>** (ID: #<%= @commentable.public_identifier %>).
 <% else %>
 Un commentaire a été signalé sur la fiche d'annuaire **<%= @commentable.name %>** (ID: #<%= @commentable.id %>).
 <% end %>

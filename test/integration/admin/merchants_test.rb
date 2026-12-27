@@ -61,6 +61,17 @@ module Admin
       assert_select '.tab[href="/en/admin/merchants?query=Searched&show_deleted=true"]', text: /Disabled\s+2/
     end
 
+    test 'should display and search a non-node merchant by its identifier' do
+      FactoryBot.create(:merchant, identifier: '123', original_identifier: 'way/123')
+      sign_in_with_role(:admin)
+
+      get '/en/admin/merchants', params: { query: '123' }
+
+      assert_response :ok
+      assert_select 'tbody tr', count: 1
+      assert_select 'tbody tr', text: /#123~/
+    end
+
     test 'should display the banner and the comments of a merchant' do
       merchant = FactoryBot.create(:merchant, :with_banner)
       FactoryBot.create_list(:comment, 2, commentable: merchant)

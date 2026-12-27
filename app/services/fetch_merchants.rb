@@ -191,7 +191,7 @@ class FetchMerchants < ApplicationService
   def upsert_merchants_to_database(geojson)
     data = geojson['features'].map { Merchants::FeatureMapper.new(it).to_h }
 
-    Merchant.upsert_all(data, unique_by: :identifier)
+    Merchant.upsert_all(data, unique_by: :original_identifier)
   end
 
   def skip_countries?

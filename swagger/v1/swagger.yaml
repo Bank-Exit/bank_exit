@@ -176,6 +176,9 @@ components:
       properties:
         id:
           type: string
+          description: >-
+            Public identifier: historical identifier for nodes, <id><suffix>
+            for ways (e.g. 123~).
           example: '1234567890'
         type:
           type: string
@@ -190,6 +193,9 @@ components:
           properties:
             id:
               type: string
+              description: >-
+                Public identifier: historical identifier for nodes, <id><suffix>
+                for ways (e.g. 123~).
               example: '1234567890'
             name:
               type: string
@@ -799,6 +805,9 @@ paths:
       - name: id
         in: path
         required: true
+        description: >-
+          Public identifier: historical identifier for nodes, <id><suffix>
+          for ways (e.g. 123~).
         schema:
           type: string
       - "$ref": "#/components/parameters/with_comments"

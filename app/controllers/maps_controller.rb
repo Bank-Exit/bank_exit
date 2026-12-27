@@ -9,7 +9,7 @@ class MapsController < PublicController
 
   # Columns read by the GPX export, which skips the heavy JSON columns.
   GPX_COLUMNS = [
-    :id, :identifier, :slug, :name, :category, :latitude, :longitude,
+    :id, :identifier, :original_identifier, :slug, :name, :category, :latitude, :longitude,
     :house_number, :street, :postcode, :city, :opening_hours,
     :phone, :email, :website,
     :bitcoin, :lightning, :contact_less, :monero, :june,

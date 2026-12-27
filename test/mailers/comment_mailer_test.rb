@@ -17,6 +17,17 @@ class CommentMailerTest < ActionMailer::TestCase
     assert_includes @mail.body.encoded, I18n.t('activerecord.attributes.comment.flag_reasons.spam')
   end
 
+  test 'should display the public identifier of a reported merchant' do
+    merchant = FactoryBot.create(:merchant, identifier: '123', original_identifier: 'way/123')
+    comment = FactoryBot.create(:comment, commentable: merchant, flag_reason: :spam)
+
+    mail = CommentMailer.with(comment: comment, description: 'Lorem ipsum spam').send_report_comment
+
+    [mail.html_part, mail.text_part].each do |part|
+      assert_includes part.decoded, '#123~'
+    end
+  end
+
   test 'should link to the directory of the reported comment' do
     directory = FactoryBot.create(:directory)
     comment = FactoryBot.create(:comment, commentable: directory, flag_reason: :spam)

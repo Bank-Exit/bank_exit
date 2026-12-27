@@ -96,6 +96,32 @@ class FetchMerchantsTest < ActiveSupport::TestCase
     assert_statuses 'success', overpass_api: 'success'
   end
 
+  test 'should save merchants with the same numeric identifier but different OSM types' do
+    features = %w[node way].map do |type|
+      {
+        'type' => 'Feature',
+        'id' => "#{type}/123",
+        'properties' => { 'name' => "#{type} merchant", 'currency:XBT' => 'yes' },
+        'geometry' => { 'type' => 'Point', 'coordinates' => [2.0, 48.0] }
+      }
+    end
+    geojson = { 'features' => features }
+    converter = ->(*) { geojson }
+
+    assert_difference(-> { Merchant.count }, 2) do
+      sync(replacing: { [JSONToGeoJSON, :call] => converter })
+    end
+
+    assert_equal [
+      ['node/123', '123'],
+      ['way/123', '123']
+    ], Merchant.order(:original_identifier).pluck(:original_identifier, :identifier)
+
+    assert_no_difference(-> { Merchant.count }) do
+      sync(replacing: { [JSONToGeoJSON, :call] => converter })
+    end
+  end
+
   test 'should retry Overpass when it is at capacity' do
     stub_request(:get, /overpass-api.de/).to_return(status: 502).then.to_return_json(body: overpass_response)
 

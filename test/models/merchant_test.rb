@@ -256,7 +256,70 @@ class MerchantTest < ActiveSupport::TestCase
     end
   end
 
+  test 'should keep the public identifier of a node' do
+    merchant = FactoryBot.build_stubbed(
+      :merchant, identifier: '123', original_identifier: 'node/123', slug: 'my-shop'
+    )
+
+    assert_equal '123', merchant.public_identifier
+    assert_equal '123-my-shop', merchant.to_param
+  end
+
+  test 'should suffix the public identifier of a way' do
+    merchant = FactoryBot.build_stubbed(
+      :merchant, identifier: '123', original_identifier: 'way/123', slug: 'my-shop'
+    )
+
+    assert_equal '123~', merchant.public_identifier
+    assert_equal '123~-my-shop', merchant.to_param
+  end
+
+  test 'should keep the identifier of legacy records without a typed OSM identifier' do
+    [nil, '', 'legacy'].each do |original_identifier|
+      merchant = FactoryBot.build_stubbed(
+        :merchant, identifier: '123', original_identifier: original_identifier
+      )
+
+      assert_equal '123', merchant.public_identifier
+    end
+  end
+
+  test 'should find a way by its public identifier' do
+    merchant = create_osm_merchant('way', slug: 'my-shop')
+
+    assert_equal merchant, Merchant.find_by_param!('123~-my-shop')
+    assert_equal merchant, Merchant.find_by_param!('123~')
+  end
+
+  test 'should find a legacy non-node merchant by its numeric identifier with an old slug' do
+    merchant = create_osm_merchant('way', slug: 'current-shop')
+
+    assert_equal merchant, Merchant.find_by_param!('123-old-shop')
+  end
+
+  test 'should disambiguate legacy identifiers by slug and prefer nodes on conflict' do
+    node = create_osm_merchant('node', slug: 'shared')
+    way = create_osm_merchant('way', slug: 'way-shop')
+
+    assert_equal way, Merchant.find_by_param!('123-way-shop')
+    assert_raises(ActiveRecord::RecordNotFound) { Merchant.find_by_param!('123-unknown') }
+    assert_equal node, Merchant.find_by_param!('123')
+    assert_equal node, Merchant.find_by_param!('123-shared')
+  end
+
+  test 'should search merchants by identifier, including duplicates' do
+    merchants = %w[node way].map { create_osm_merchant(it) }
+
+    assert_contains_exactly merchants, Merchant.by_query('123')
+  end
+
   private
+
+  def create_osm_merchant(type, slug: nil)
+    FactoryBot.create(
+      :merchant, identifier: '123', original_identifier: "#{type}/123", slug: slug
+    )
+  end
 
   # The test environment uses a null store, which caches nothing.
   def with_memory_cache

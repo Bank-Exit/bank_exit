@@ -118,7 +118,7 @@ class MerchantDecorator < ProfessionalDecorator
       latitude: latitude,
       longitude: longitude,
       coins: coins,
-      popup_path: merchant_popup_path(identifier)
+      popup_path: merchant_popup_path(public_identifier)
     }
   end
 

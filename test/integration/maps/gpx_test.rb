@@ -3,7 +3,8 @@ require 'test_helper'
 module Maps
   class GPXTest < ActionDispatch::IntegrationTest
     setup do
-      FactoryBot.create(:merchant, :with_latlon, name: 'Merchant One', category: 'restaurant', country: 'FR',
+      FactoryBot.create(:merchant, :with_latlon, identifier: '123', original_identifier: 'way/123',
+                                                 name: 'Merchant One', category: 'restaurant', country: 'FR',
                                                  coins: %i[monero bitcoin])
       FactoryBot.create(:merchant, :with_latlon, name: 'Merchant Two', category: 'restaurant', country: 'FR',
                                                  coins: %i[monero])
@@ -36,6 +37,7 @@ module Maps
       assert_equal 2, response.body.scan('<wpt').size
       assert_includes response.body, 'Merchant One'
       assert_includes response.body, 'Merchant Two'
+      assert_includes response.body, '123~-merchant-one'
     end
   end
 end

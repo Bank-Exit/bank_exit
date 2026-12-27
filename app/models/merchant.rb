@@ -11,6 +11,7 @@ class Merchant < ApplicationRecord
            inverse_of: :commentable, dependent: nil
 
   SEARCHABLE_COLUMNS = %i[name description full_address category].freeze
+  WAY_IDENTIFIER_SUFFIX = '~'.freeze
 
   RECENTLY_ADDED_PERIOD = 14.days
   COUNTRY_PAGE_MIN_MERCHANTS = 3
@@ -137,12 +138,27 @@ class Merchant < ApplicationRecord
     countries_count.keys
   end
 
-  # Finds a merchant from a {#to_param} value (`<identifier>-<slug>`).
+  # Finds a merchant from a {#to_param} value (`<public_identifier>-<slug>`).
   #
-  # @param param [String] e.g. "node12345-my-shop"
+  # @param param [String] e.g. "123-my-shop" or "123~-my-shop"
   # @raise [ActiveRecord::RecordNotFound]
   def self.find_by_param!(param)
-    find_by!(identifier: param.to_s.split('-').first)
+    identifier, slug = param.to_s.split('-', 2)
+    identifier = identifier.to_s
+
+    if (match = identifier.match(/\A(.+)#{WAY_IDENTIFIER_SUFFIX}\z/o))
+      return find_by!(original_identifier: "way/#{match[1]}")
+    end
+
+    # Legacy numeric links are disambiguated by slug, with nodes winning conflicts.
+    merchants = where(identifier: identifier).to_a
+    merchants = merchants.select { it.slug == slug } if slug && merchants.many?
+    return merchants.first if merchants.one?
+
+    node = merchants.find { it.original_identifier&.start_with?('node/') }
+    return node if node
+
+    raise ActiveRecord::RecordNotFound.new("Couldn't find #{name}", name)
   end
 
   # Merchants open at the given time, in their own time zone, from their
@@ -164,8 +180,16 @@ class Merchant < ApplicationRecord
     where(conditions.join(' OR '))
   end
 
+  # Nodes and legacy records keep their historical identifier. Ways add
+  # a suffix so their public URLs and API ids stay distinct.
+  def public_identifier
+    return identifier unless original_identifier&.start_with?('way/')
+
+    "#{identifier}#{WAY_IDENTIFIER_SUFFIX}"
+  end
+
   def to_param
-    [identifier, slug].compact_blank.join('-')
+    [public_identifier, slug].compact_blank.join('-')
   end
 
   def atm?
@@ -316,7 +340,7 @@ end
 #  index_merchants_on_deleted_at           (deleted_at)
 #  index_merchants_on_description          (description)
 #  index_merchants_on_full_address         (full_address)
-#  index_merchants_on_identifier           (identifier) UNIQUE
+#  index_merchants_on_identifier           (identifier)
 #  index_merchants_on_june                 (june)
 #  index_merchants_on_last_survey_on       (last_survey_on)
 #  index_merchants_on_lightning            (lightning)
