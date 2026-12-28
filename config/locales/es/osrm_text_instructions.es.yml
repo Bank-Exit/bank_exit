@@ -55,6 +55,8 @@ es:
       straight: Ha llegado a su destino, justo delante
     continue:
       default: Continúe %{modifier}[ por %{way_name}]
+      slight_left: Continúe ligeramente a la izquierda[ por %{way_name}]
+      slight_right: Continúe ligeramente a la derecha[ por %{way_name}]
       uturn: Haga un cambio de sentido[ por %{way_name}]
     depart:
       default: Diríjase hacia %{direction}[ por %{way_name}]
@@ -73,11 +75,17 @@ es:
       uturn: Haga un cambio de sentido[ hacia %{way_name}]
     merge:
       default: Incorpórese %{modifier}[ a %{way_name}]
+      slight_left: Incorpórese ligeramente a la izquierda[ a %{way_name}]
+      slight_right: Incorpórese ligeramente a la derecha[ a %{way_name}]
+      sharp_left: Incorpórese cerrado a la izquierda[ a %{way_name}]
+      sharp_right: Incorpórese cerrado a la derecha[ a %{way_name}]
       uturn: Haga un cambio de sentido[ hacia %{way_name}]
     new_name:
       default: Continúe %{modifier}[ por %{way_name}]
       sharp_left: Gire cerrado a la izquierda[ hacia %{way_name}]
       sharp_right: Gire cerrado a la derecha[ hacia %{way_name}]
+      slight_left: Continúe ligeramente a la izquierda[ por %{way_name}]
+      slight_right: Continúe ligeramente a la derecha[ por %{way_name}]
       uturn: Haga un cambio de sentido[ hacia %{way_name}]
     notification:
       default: Continúe %{modifier}[ por %{way_name}]
@@ -108,12 +116,16 @@ es:
       exit: En la rotonda, tome la %{exit} salida[ hacia %{way_name}]
     roundabout_turn:
       default: En la rotonda, gire %{modifier}[ hacia %{way_name}]
+      left: En la rotonda, gire a la izquierda[ hacia %{way_name}]
+      right: En la rotonda, gire a la derecha[ hacia %{way_name}]
       straight: En la rotonda, continúe recto[ por %{way_name}]
       uturn: En la rotonda, haga un cambio de sentido[ hacia %{way_name}]
     train:
       default: Tome el tren[ - %{way_name}]
     turn:
       default: Gire %{modifier}[ hacia %{way_name}]
+      left: Gire a la izquierda[ hacia %{way_name}]
+      right: Gire a la derecha[ hacia %{way_name}]
       straight: Siga recto[ por %{way_name}]
       uturn: Haga un cambio de sentido[ hacia %{way_name}]
     use_lane:

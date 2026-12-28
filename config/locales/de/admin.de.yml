@@ -47,7 +47,7 @@ de:
       api_tokens:
         empty_results: Es gibt keine API-Schlüssel anzuzeigen
       actions:
-        destroy_confirm: Möchten Sie diesen API-Schlüssel löschen? <br /> ⚠️ Diese Aktion verhindert die zukünftige Nutzung dieses Tokens für API-Aufrufe.
+        destroy_confirm_html: Möchten Sie diesen API-Schlüssel löschen? <br /> ⚠️ Diese Aktion verhindert die zukünftige Nutzung dieses Tokens für API-Aufrufe.
 
     comments:
       index:
@@ -242,7 +242,7 @@ de:
         there_is: Es gibt %{time}
         sync_disabled: Synchronisierung deaktiviert
         assign_countries: Länder zuweisen
-        assign_countries_confirm_html: Sind Sie sicher, dass Sie den Händlern die fehlenden Länder zuweisen möchten?
+        assign_countries_confirm: Sind Sie sicher, dass Sie den Händlern die fehlenden Länder zuweisen möchten?
 
       actions:
         merchant_admin_page: Admin-Profil
@@ -251,7 +251,7 @@ de:
         convert_to_directory: Ins Verzeichnis kopieren
         convert_to_directory_confirm_html: Möchten Sie diesen Händler umwandeln und zum Verzeichnis hinzufügen?<br />(Der Händler auf der Karte wird nicht geändert)
         reactivate_confirm: Möchten Sie diesen Händler reaktivieren, um ihn wieder auf der Karte zu referenzieren?
-        destroy_confirm_html: Möchten Sie diesen Händler löschen?<br /> ⚠️ Er wird nicht mehr auf der Karte aufgeführt.
+        destroy_confirm_html: Möchten Sie diesen Händler löschen?<br /> Er wird nicht mehr auf der Karte aufgeführt.
 
       assign_countries:
         create:

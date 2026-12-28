@@ -295,7 +295,7 @@ it:
         one: "%{count} filtro attivo"
         other: "%{count} filtri attivi"
       export_as_gpx: Scarica i commercianti
-      export_as_gpx_confirm: "Vuoi esportare i commercianti della ricerca? <br /> <span class='text-sm'>(<strong>Nota</strong>: con molti risultati, la generazione del file può richiedere fino a 30 secondi, ti preghiamo di pazientare)</span>"
+      export_as_gpx_confirm_html: "Vuoi esportare i commercianti della ricerca? <br /> <span class='text-sm'>(<strong>Nota</strong>: con molti risultati, la generazione del file può richiedere fino a 30 secondi, ti preghiamo di pazientare)</span>"
 
     merchants_filters_form:
       clear_search_query: Cancella ricerca
@@ -376,7 +376,7 @@ it:
   merchant_proposals:
     new:
       title: Proposta per un nuovo commerciante
-      introduction_html: Puoi suggerire un nuovo commerciante compilando il modulo seguente. Verrà quindi aperta una issue su Github affinché il Collettivo possa verificarla e aggiungere il commerciante su OpenStreetMap.
+      introduction: Puoi suggerire un nuovo commerciante compilando il modulo seguente. Verrà quindi aperta una issue su Github affinché il Collettivo possa verificarla e aggiungere il commerciante su OpenStreetMap.
 
     create:
       notice: Grazie, la tua richiesta di aggiungere un commerciante è stata inviata e sarà elaborata dal Collettivo al più presto!
@@ -460,7 +460,7 @@ it:
         notice: La segnalazione dell’anomalia è stata inviata al Collettivo
 
       modal:
-        introduction_html: Indica per favore le anomalie che hai riscontrato nel profilo del commerciante. Verrà aperta una issue su Github affinché il Collettivo possa analizzare la richiesta.
+        introduction: Indica per favore le anomalie che hai riscontrato nel profilo del commerciante. Verrà aperta una issue su Github affinché il Collettivo possa analizzare la richiesta.
         submit: Segnala anomalie
 
   comments:
@@ -528,7 +528,7 @@ it:
 
     new:
       title: Suggerisci una voce per la directory
-      introduction_html: Puoi suggerire un nuovo commerciante da aggiungere alla directory compilando il modulo seguente. Un membro del Collettivo esaminerà la richiesta. Il tuo suggerimento resterà invisibile fino a quando non sarà approvato dal Collettivo.
+      introduction: Puoi suggerire un nuovo commerciante da aggiungere alla directory compilando il modulo seguente. Un membro del Collettivo esaminerà la richiesta. Il tuo suggerimento resterà invisibile fino a quando non sarà approvato dal Collettivo.
 
     form:
       new_delivery_zone: Nuova zona di consegna o azione

@@ -47,7 +47,7 @@ es:
       api_tokens:
         empty_results: No hay claves API para mostrar
       actions:
-        destroy_confirm: ¿Deseas eliminar esta clave API? <br /> ⚠️ Esta acción impedirá el uso futuro de este token para realizar llamadas a la API.
+        destroy_confirm_html: ¿Deseas eliminar esta clave API? <br /> Esta acción impedirá el uso futuro de este token para realizar llamadas a la API.
 
     comments:
       index:
@@ -242,7 +242,7 @@ es:
         there_is: Hace %{time}
         sync_disabled: Sincronización desactivada
         assign_countries: Asignar los países
-        assign_countries_confirm_html: ¿Está seguro de que desea asignar los países faltantes a los comerciantes?
+        assign_countries_confirm: ¿Está seguro de que desea asignar los países faltantes a los comerciantes?
 
       actions:
         merchant_admin_page: Ficha admin
@@ -251,7 +251,7 @@ es:
         convert_to_directory: Copiar en el directorio
         convert_to_directory_confirm_html: ¿Desea convertir este comerciante e integrarlo en el directorio?<br />(el comerciante del mapa no será modificado)
         reactivate_confirm: ¿Desea reactivar este comerciante para volver a referenciarlo en el mapa?
-        destroy_confirm_html: ¿Desea eliminar este comerciante?<br /> ⚠️ Ya no aparecerá en el mapa.
+        destroy_confirm_html: ¿Desea eliminar este comerciante?<br /> Ya no aparecerá en el mapa.
 
       assign_countries:
         create:

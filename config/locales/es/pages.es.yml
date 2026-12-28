@@ -295,7 +295,7 @@ es:
         one: "%{count} filtro activo"
         other: "%{count} filtros activos"
       export_as_gpx: Descargar los comerciantes
-      export_as_gpx_confirm: "¿Desea exportar los comerciantes de la búsqueda? <br /> <span class='text-sm'>(<strong>Nota</strong>: con muchos resultados, la generación del archivo puede tardar hasta 30 segundos, tenga paciencia)</span>"
+      export_as_gpx_confirm_html: "¿Desea exportar los comerciantes de la búsqueda? <br /> <span class='text-sm'>(<strong>Nota</strong>: con muchos resultados, la generación del archivo puede tardar hasta 30 segundos, tenga paciencia)</span>"
 
     merchants_filters_form:
       clear_search_query: Borrar búsqueda
@@ -376,7 +376,7 @@ es:
   merchant_proposals:
     new:
       title: Propuesta de un nuevo comerciante
-      introduction_html: Puedes sugerir un nuevo comerciante rellenando el siguiente formulario. Luego se abrirá un issue en Github para que el Colectivo pueda verificarlo y agregar al comerciante a OpenStreetMap.
+      introduction: Puedes sugerir un nuevo comerciante rellenando el siguiente formulario. Luego se abrirá un issue en Github para que el Colectivo pueda verificarlo y agregar al comerciante a OpenStreetMap.
 
     create:
       notice: ¡Gracias, su solicitud para agregar un comerciante ha sido enviada y será procesada por el Colectivo muy rápidamente!
@@ -460,7 +460,7 @@ es:
         notice: El informe de anomalía se ha enviado correctamente al Colectivo
 
       modal:
-        introduction_html: Por favor indique las anomalías que ha identificado en el perfil del comerciante. Se abrirá un issue en Github para que el Colectivo pueda analizar la solicitud.
+        introduction: Por favor indique las anomalías que ha identificado en el perfil del comerciante. Se abrirá un issue en Github para que el Colectivo pueda analizar la solicitud.
         submit: Reportar la anomalía
 
   comments:
@@ -528,7 +528,7 @@ es:
 
     new:
       title: Propuesta de una entrada en el directorio
-      introduction_html: Puede sugerir un nuevo comerciante para añadirlo al directorio completando el siguiente formulario. Un miembro del Colectivo revisará la solicitud. Su sugerencia permanecerá oculta hasta que el Colectivo la apruebe.
+      introduction: Puede sugerir un nuevo comerciante para añadirlo al directorio completando el siguiente formulario. Un miembro del Colectivo revisará la solicitud. Su sugerencia permanecerá oculta hasta que el Colectivo la apruebe.
 
     form:
       new_delivery_zone: Nueva zona de entrega o acción

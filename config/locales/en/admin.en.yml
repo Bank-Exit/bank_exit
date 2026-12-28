@@ -47,7 +47,7 @@ en:
       api_tokens:
         empty_results: There are no API keys to display
       actions:
-        destroy_confirm: Do you want to delete this API key? <br /> ⚠️ This action will prevent any future use of this token to make API calls.
+        destroy_confirm_html: Do you want to delete this API key? <br /> This action will prevent any future use of this token to make API calls.
 
     comments:
       index:
@@ -242,7 +242,7 @@ en:
         there_is: There is %{time}
         sync_disabled: Synchronization disabled
         assign_countries: Assign countries
-        assign_countries_confirm_html: Are you sure you want to assign the missing countries to the merchants?
+        assign_countries_confirm: Are you sure you want to assign the missing countries to the merchants?
 
       actions:
         merchant_admin_page: Admin profile
@@ -251,7 +251,7 @@ en:
         convert_to_directory: Copy to the directory
         convert_to_directory_confirm_html: Do you want to convert this merchant and add it to the directory?<br />(the merchant on the map will not be modified)
         reactivate_confirm: Do you want to reactivate this merchant to reference them again on the map?
-        destroy_confirm_html: Do you want to delete this merchant?<br /> ⚠️ They will no longer be listed on the map.
+        destroy_confirm_html: Do you want to delete this merchant?<br /> They will no longer be listed on the map.
 
       assign_countries:
         create:

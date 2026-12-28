@@ -47,7 +47,7 @@ fr:
       api_tokens:
         empty_results: Il n'y a aucune clé d'API à afficher
       actions:
-        destroy_confirm: Voulez-vous supprimer cette clé d'API ? <br /> ⚠️ Cette action empêchera toute utilisation future de ce token pour effectuer des appels à l'API.
+        destroy_confirm_html: Voulez-vous supprimer cette clé d'API ? <br /> Cette action empêchera toute utilisation future de ce token pour effectuer des appels à l'API.
 
     comments:
       index:
@@ -242,7 +242,7 @@ fr:
         there_is: Il y a %{time}
         sync_disabled: Synchronisation désactivée
         assign_countries: Assigner les pays
-        assign_countries_confirm_html: Êtes-vous sûr de vouloir assigner les pays manquants aux commerçants ?
+        assign_countries_confirm: Êtes-vous sûr de vouloir assigner les pays manquants aux commerçants ?
 
       actions:
         merchant_admin_page: Fiche admin
@@ -251,7 +251,7 @@ fr:
         convert_to_directory: Copier dans l'annuaire
         convert_to_directory_confirm_html: Voulez-vous convertir ce commerçant et l'intégrer dans l'annuaire ?<br />(le commerçant de la carte ne sera pas modifié)
         reactivate_confirm: Voulez-vous réactiver ce commerçant pour le référencer à nouveau sur la carte ?
-        destroy_confirm_html: Voulez-vous supprimer ce commerçant ? <br /> ⚠️ Il ne sera plus référencé sur la carte.
+        destroy_confirm_html: Voulez-vous supprimer ce commerçant ? <br /> Il ne sera plus référencé sur la carte.
 
       assign_countries:
         create:

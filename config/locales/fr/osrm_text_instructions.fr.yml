@@ -55,6 +55,8 @@ fr:
       straight: Vous êtes arrivé à destination, droit devant
     continue:
       default: Continuez %{modifier}[ sur %{way_name}]
+      slight_left: Continuez légèrement à gauche[ sur %{way_name}]
+      slight_right: Continuez légèrement à droite[ sur %{way_name}]
       uturn: Faites demi-tour[ sur %{way_name}]
     depart:
       default: Dirigez-vous vers %{direction}[ sur %{way_name}]
@@ -73,11 +75,17 @@ fr:
       uturn: Faites demi-tour[ sur %{way_name}]
     merge:
       default: Insérez-vous %{modifier}[ sur %{way_name}]
+      slight_left: Insérez-vous légèrement à gauche[ sur %{way_name}]
+      slight_right: Insérez-vous légèrement à droite[ sur %{way_name}]
+      sharp_left: Insérez-vous franchement à gauche[ sur %{way_name}]
+      sharp_right: Insérez-vous franchement à droite[ sur %{way_name}]
       uturn: Faites demi-tour[ sur %{way_name}]
     new_name:
       default: Continuez %{modifier}[ sur %{way_name}]
       sharp_left: Tournez franchement à gauche[ sur %{way_name}]
       sharp_right: Tournez franchement à droite[ sur %{way_name}]
+      slight_left: Continuez légèrement à gauche[ sur %{way_name}]
+      slight_right: Continuez légèrement à droite[ sur %{way_name}]
       uturn: Faites demi-tour[ sur %{way_name}]
     notification:
       default: Continuez %{modifier}[ sur %{way_name}]
@@ -108,12 +116,16 @@ fr:
       exit: Au rond-point, prenez la %{exit} sortie[ sur %{way_name}]
     roundabout_turn:
       default: Au rond-point, tournez %{modifier}[ sur %{way_name}]
+      left: Au rond-point, tournez à gauche[ sur %{way_name}]
+      right: Au rond-point, tournez à droite[ sur %{way_name}]
       straight: Au rond-point, continuez tout droit[ sur %{way_name}]
       uturn: Au rond-point, faites demi-tour[ sur %{way_name}]
     train:
       default: Prenez le train[ - %{way_name}]
     turn:
       default: Tournez %{modifier}[ sur %{way_name}]
+      left: Tournez à gauche[ sur %{way_name}]
+      right: Tournez à droite[ sur %{way_name}]
       straight: Allez tout droit[ sur %{way_name}]
       uturn: Faites demi-tour[ sur %{way_name}]
     use_lane:

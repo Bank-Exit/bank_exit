@@ -295,7 +295,7 @@ de:
         one: "%{count} aktiver Filter"
         other: "%{count} aktive Filter"
       export_as_gpx: Händler herunterladen
-      export_as_gpx_confirm: "Möchtest du die Händler aus der Suche exportieren? <br /> <span class='text-sm'>(<strong>Hinweis</strong>: Bei vielen Ergebnissen kann die Erstellung der Datei bis zu 30 Sekunden dauern, bitte hab etwas Geduld)</span>"
+      export_as_gpx_confirm_html: "Möchtest du die Händler aus der Suche exportieren? <br /> <span class='text-sm'>(<strong>Hinweis</strong>: Bei vielen Ergebnissen kann die Erstellung der Datei bis zu 30 Sekunden dauern, bitte hab etwas Geduld)</span>"
 
     merchants_filters_form:
       clear_search_query: Suchbegriff löschen
@@ -376,7 +376,7 @@ de:
   merchant_proposals:
     new:
       title: Vorschlag für einen neuen Händler
-      introduction_html: Du kannst einen neuen Händler vorschlagen, indem du das folgende Formular ausfüllst. Ein Issue wird dann auf Github erstellt, damit das Kollektiv den Vorschlag prüfen und den Händler zu OpenStreetMap hinzufügen kann.
+      introduction: Du kannst einen neuen Händler vorschlagen, indem du das folgende Formular ausfüllst. Ein Issue wird dann auf Github erstellt, damit das Kollektiv den Vorschlag prüfen und den Händler zu OpenStreetMap hinzufügen kann.
 
     create:
       notice: Danke! Deine Anfrage wurde an das Kollektiv gesendet und wird so bald wie möglich bearbeitet.
@@ -460,7 +460,7 @@ de:
         notice: Der Fehlerbericht wurde an das Kollektiv gesendet
 
       modal:
-        introduction_html: Bitte gib die Anomalien an, die du im Profil des Händlers gefunden hast. Ein Issue wird auf Github erstellt, damit das Kollektiv die Anfrage analysieren kann.
+        introduction: Bitte gib die Anomalien an, die du im Profil des Händlers gefunden hast. Ein Issue wird auf Github erstellt, damit das Kollektiv die Anfrage analysieren kann.
         submit: Anomalien melden
 
   comments:
@@ -528,7 +528,7 @@ de:
 
     new:
       title: Verzeichniseintrag vorschlagen
-      introduction_html: Du kannst einen neuen Händler vorschlagen, indem du das folgende Formular ausfüllst. Ein Mitglied des Kollektivs wird die Anfrage prüfen. Dein Vorschlag bleibt unsichtbar, bis er vom Kollektiv bestätigt wurde.
+      introduction: Du kannst einen neuen Händler vorschlagen, indem du das folgende Formular ausfüllst. Ein Mitglied des Kollektivs wird die Anfrage prüfen. Dein Vorschlag bleibt unsichtbar, bis er vom Kollektiv bestätigt wurde.
 
     form:
       new_delivery_zone: Neues Liefer- oder Einsatzgebiet

@@ -55,6 +55,8 @@ de:
       straight: Sie haben Ihr Ziel erreicht, es befindet sich geradeaus
     continue:
       default: "%{modifier} weiterfahren[ auf %{way_name}]"
+      slight_left: Leicht links weiterfahren[ auf %{way_name}]
+      slight_right: Leicht rechts weiterfahren[ auf %{way_name}]
       uturn: Wenden[ auf %{way_name}]
     depart:
       default: Nach %{direction} fahren[ auf %{way_name}]
@@ -73,11 +75,17 @@ de:
       uturn: Wenden[ auf %{way_name}]
     merge:
       default: "%{modifier} einfädeln[ auf %{way_name}]"
+      slight_left: Leicht links einfädeln[ auf %{way_name}]
+      slight_right: Leicht rechts einfädeln[ auf %{way_name}]
+      sharp_left: Scharf links einfädeln[ auf %{way_name}]
+      sharp_right: Scharf rechts einfädeln[ auf %{way_name}]
       uturn: Wenden[ auf %{way_name}]
     new_name:
       default: "%{modifier} weiterfahren[ auf %{way_name}]"
       sharp_left: Scharf links abbiegen[ auf %{way_name}]
       sharp_right: Scharf rechts abbiegen[ auf %{way_name}]
+      slight_left: Leicht links weiterfahren[ auf %{way_name}]
+      slight_right: Leicht rechts weiterfahren[ auf %{way_name}]
       uturn: Wenden[ auf %{way_name}]
     notification:
       default: "%{modifier} weiterfahren[ auf %{way_name}]"
@@ -108,12 +116,16 @@ de:
       exit: Im Kreisverkehr die %{exit} Ausfahrt nehmen[ auf %{way_name}]
     roundabout_turn:
       default: Im Kreisverkehr %{modifier} abbiegen[ auf %{way_name}]
+      left: Im Kreisverkehr links abbiegen[ auf %{way_name}]
+      right: Im Kreisverkehr rechts abbiegen[ auf %{way_name}]
       straight: Im Kreisverkehr geradeaus weiterfahren[ auf %{way_name}]
       uturn: Im Kreisverkehr wenden[ auf %{way_name}]
     train:
       default: Zug nehmen[ - %{way_name}]
     turn:
       default: "%{modifier} abbiegen[ auf %{way_name}]"
+      left: Links abbiegen[ auf %{way_name}]
+      right: Rechts abbiegen[ auf %{way_name}]
       straight: Geradeaus weiterfahren[ auf %{way_name}]
       uturn: Wenden[ auf %{way_name}]
     use_lane:

@@ -79,6 +79,7 @@ en:
       slight_right: Merge slightly right[ onto %{way_name}]
       sharp_left: Merge sharply left[ onto %{way_name}]
       sharp_right: Merge sharply right[ onto %{way_name}]
+      uturn: Make a U-turn[ onto %{way_name}]
     new_name:
       default: Continue %{modifier}[ onto %{way_name}]
       sharp_left: Take a sharp left[ onto %{way_name}]

@@ -47,7 +47,7 @@ it:
       api_tokens:
         empty_results: Nessuna chiave API da mostrare
       actions:
-        destroy_confirm: Vuoi eliminare questa chiave API? <br /> ⚠️ Questa azione impedirà l'utilizzo futuro di questo token per effettuare chiamate all'API.
+        destroy_confirm_html: Vuoi eliminare questa chiave API? <br /> Questa azione impedirà l'utilizzo futuro di questo token per effettuare chiamate all'API.
 
     comments:
       index:
@@ -242,7 +242,7 @@ it:
         there_is: Ci sono %{time}
         sync_disabled: Sincronizzazione disattivata
         assign_countries: Assegna i paesi
-        assign_countries_confirm_html: Sei sicuro di voler assegnare i paesi mancanti ai commercianti?
+        assign_countries_confirm: Sei sicuro di voler assegnare i paesi mancanti ai commercianti?
 
       actions:
         merchant_admin_page: Profilo admin
@@ -251,7 +251,7 @@ it:
         convert_to_directory: Copia nella directory
         convert_to_directory_confirm_html: Vuoi convertire questo commerciante e aggiungerlo alla directory?<br />(il commerciante sulla mappa non sarà modificato)
         reactivate_confirm: Vuoi riattivare questo commerciante per referenziarlo di nuovo sulla mappa?
-        destroy_confirm_html: Vuoi eliminare questo commerciante?<br /> ⚠️ Non sarà più elencato sulla mappa.
+        destroy_confirm_html: Vuoi eliminare questo commerciante?<br /> Non sarà più elencato sulla mappa.
 
       assign_countries:
         create:

@@ -55,6 +55,8 @@ it:
       straight: Sei arrivato a destinazione, davanti a te
     continue:
       default: Prosegui %{modifier}[ su %{way_name}]
+      slight_left: Prosegui leggermente a sinistra[ su %{way_name}]
+      slight_right: Prosegui leggermente a destra[ su %{way_name}]
       uturn: Fai un'inversione a U[ su %{way_name}]
     depart:
       default: Dirigiti verso %{direction}[ su %{way_name}]
@@ -73,11 +75,17 @@ it:
       uturn: Fai un'inversione a U[ su %{way_name}]
     merge:
       default: Immettiti %{modifier}[ su %{way_name}]
+      slight_left: Immettiti leggermente a sinistra[ su %{way_name}]
+      slight_right: Immettiti leggermente a destra[ su %{way_name}]
+      sharp_left: Immettiti nettamente a sinistra[ su %{way_name}]
+      sharp_right: Immettiti nettamente a destra[ su %{way_name}]
       uturn: Fai un'inversione a U[ su %{way_name}]
     new_name:
       default: Prosegui %{modifier}[ su %{way_name}]
       sharp_left: Gira nettamente a sinistra[ su %{way_name}]
       sharp_right: Gira nettamente a destra[ su %{way_name}]
+      slight_left: Prosegui leggermente a sinistra[ su %{way_name}]
+      slight_right: Prosegui leggermente a destra[ su %{way_name}]
       uturn: Fai un'inversione a U[ su %{way_name}]
     notification:
       default: Prosegui %{modifier}[ su %{way_name}]
@@ -108,12 +116,16 @@ it:
       exit: Alla rotatoria, prendi la %{exit} uscita[ su %{way_name}]
     roundabout_turn:
       default: Alla rotatoria, gira %{modifier}[ su %{way_name}]
+      left: Alla rotatoria, gira a sinistra[ su %{way_name}]
+      right: Alla rotatoria, gira a destra[ su %{way_name}]
       straight: Alla rotatoria, prosegui dritto[ su %{way_name}]
       uturn: Alla rotatoria, fai un'inversione a U[ su %{way_name}]
     train:
       default: Prendi il treno[ - %{way_name}]
     turn:
       default: Gira %{modifier}[ su %{way_name}]
+      left: Gira a sinistra[ su %{way_name}]
+      right: Gira a destra[ su %{way_name}]
       straight: Prosegui dritto[ su %{way_name}]
       uturn: Fai un'inversione a U[ su %{way_name}]
     use_lane:

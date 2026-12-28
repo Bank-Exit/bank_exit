@@ -295,7 +295,7 @@ en:
         one: "%{count} active filter"
         other: "%{count} active filters"
       export_as_gpx: Download merchants
-      export_as_gpx_confirm: "Do you want to export the merchants from the search? <br /> <span class='text-sm'>(<strong>Note</strong>: with many results, generating the file can take up to 30 seconds, please be patient)</span>"
+      export_as_gpx_confirm_html: "Do you want to export the merchants from the search? <br /> <span class='text-sm'>(<strong>Note</strong>: with many results, generating the file can take up to 30 seconds, please be patient)</span>"
 
     merchants_filters_form:
       clear_search_query: Clear search query
@@ -376,7 +376,7 @@ en:
   merchant_proposals:
     new:
       title: Proposal for a new merchant
-      introduction_html: You can suggest a new merchant by filling in the following form. An issue will be then opened at Github so the Collective could check it and add the merchant to OpenStreetMap.
+      introduction: You can suggest a new merchant by filling in the following form. An issue will be then opened at Github so the Collective could check it and add the merchant to OpenStreetMap.
 
     create:
       notice: Thank you, your request to add a merchant has been sent and will be processed by the Collectif as soon as possible!
@@ -460,7 +460,7 @@ en:
         notice: The report of the anomaly has been sent to the Collectif
 
       modal:
-        introduction_html: Please indicate the anomalies you have identified on the merchant's profile. An issue will be opened on Github so the Collective can analyze the request.
+        introduction: Please indicate the anomalies you have identified on the merchant's profile. An issue will be opened on Github so the Collective can analyze the request.
         submit: Report anomalies
 
   comments:
@@ -528,7 +528,7 @@ en:
 
     new:
       title: Suggest a directory entry
-      introduction_html: You can suggest a new merchant to add to the directory by completing the following form. A member of the Collective will review the request. Your suggestion will remain invisible until it has been approved by the Collective.
+      introduction: You can suggest a new merchant to add to the directory by completing the following form. A member of the Collective will review the request. Your suggestion will remain invisible until it has been approved by the Collective.
 
     form:
       new_delivery_zone: New delivery or action zone
