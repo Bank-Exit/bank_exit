@@ -1,0 +1,14 @@
+<%# locals: (levels:) %>
+
+<%= simple_form_for :questions,
+                    url: results_questions_path,
+                    method: :get,
+                    html: {
+                      class: "grid items-end gap-4 md:grid-cols-[1fr_1fr_auto]"
+                    } do |f| %>
+  <%= render "questions/level_input", f: f, levels: levels %>
+
+  <%= render "questions/service_input", f: f, services: [] %>
+
+  <%= f.button :submit, t("search"), class: "btn btn-primary" %>
+<% end %>

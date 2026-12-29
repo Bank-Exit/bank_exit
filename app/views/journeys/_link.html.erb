@@ -1,0 +1,60 @@
+<%# locals: (link:) %>
+
+<%= link_to journey_link_url(link),
+      class: "group flex items-center gap-3 rounded-box p-2 hover:bg-base-200" do %>
+  <% if link[:record]&.logo? %>
+    <%= themed_image_tag link[:record].logo,
+          alt: "",
+          width: 40,
+          height: 40,
+          loading: :lazy,
+          class: "size-10 shrink-0 rounded-lg object-cover" %>
+  <% else %>
+    <span
+      class="
+        grid size-10 shrink-0 place-items-center rounded-lg bg-base-200
+        text-base-content/70
+      "
+    >
+      <%= lucide_icon journey_link_icon(link),
+            class: "size-5",
+            "aria-hidden": true %>
+    </span>
+  <% end %>
+
+  <span class="min-w-0 flex-1">
+    <span class="flex flex-wrap items-center gap-x-2 gap-y-1">
+      <% if link[:record] %>
+        <span
+          class="
+            badge badge-sm badge-soft
+            <%= article_type_badge_class(link[:record]) %>
+          "
+        >
+          <%= link[:record].model_name.human.capitalize %>
+        </span>
+      <% end %>
+
+      <% if link[:coin] %>
+        <span
+          class="
+            badge badge-xs
+            <%= journey_coin_badge_class(link[:coin]) %>
+          "
+        >
+          <%= link[:coin].capitalize %>
+        </span>
+      <% end %>
+
+      <span class="font-medium group-hover:underline">
+        <%= journey_link_title(link) %>
+      </span>
+    </span>
+
+    <% if link[:hint] && link[:record] %>
+      <span class="block text-sm opacity-70">
+        <%= t("journeys.show.hints.#{link[:hint]}") %>
+      </span>
+    <% end %>
+  </span>
+<% end %>

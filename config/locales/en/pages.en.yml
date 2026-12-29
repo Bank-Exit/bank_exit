@@ -618,3 +618,82 @@ en:
     terms:
       show:
         see_in_glossary: See in the glossary
+
+  journeys:
+    hint:
+      text: "New to cryptocurrencies, as an individual or a professional? Follow a guided journey, step by step."
+      cta: See the journeys
+    show:
+      title: Guided journeys
+      nav:
+        aria_label: Audiences
+        individual: Individual
+        professional: Professional
+        association: Association
+      headline: "Choose your profile, then your goal: each journey guides you step by step to the content of the collective. The same content can serve several journeys, with a link to the section that concerns you."
+      description: "Guided journeys by profile and goal: steps and content of the collective to pay, accept payments or receive donations in cryptocurrencies."
+      audiences:
+        individual: I am an individual
+        professional: I am a professional
+        association: I am an association or a creator
+      objectives:
+        pay: I want to pay with cryptocurrencies
+        digital_life: I want to protect my digital life
+        tech: I want to dig into the technology
+        in_store: I want to accept payments in my store
+        online: I want to accept payments online
+        visibility: I want to manage my visibility and my accounting
+        donations: I want to receive donations
+        vote: I want to organize a vote
+      steps:
+        wallet: Create your wallet
+        get_coins: Get a small amount
+        spend: Spend it
+        after_first_payment: After the first payment
+        hygiene: Adopt the right reflexes
+        degafamisation: De-GAFAMize your tools
+        workshop: Practice with the #KipInTouche workshop
+        communicate: Choose your communication tool
+        node: Run your own Monero node
+        qubic: Understand the Qubic debate
+        wallet_prereq: Learn the wallet basics
+        setup: Set up payment acceptance
+        inform_customers: Inform your customers
+        be_found: Be found by customers
+        accounting: Manage the accounting
+        tools: Go further
+        choose_solution: Choose your payment solution
+        embed_map: Embed the map on your site
+        distribute: Hand out printed materials
+        funding: Create your fundraiser
+        banner: Display a donation banner
+        voxpopuli: Organize an anonymous vote
+      badges:
+        prerequisite: Prerequisite
+        optional: Optional
+        choice: your choice
+        or: and/or
+      hints:
+        receive_cheque: Receive Monero, Bitcoin or June from someone, with a printable check
+        buy_no_kyc: Buy some without identity verification
+        track_savings: Track your savings, without an account or tracking
+        offline_merchants: Take the merchants offline, into CoMaps
+        find_merchant: Find a business that accepts your coins
+        place_order: Order from the online grocery
+        crash_course_sections: The wallet and payment parts of the course
+        go_further: "To go further: a phone without Google"
+        sticker: The merchant sticker and its payment QR code
+        merchant_section: The section dedicated to merchants
+        propose_merchant: Suggest your business on the map
+        directory: The online businesses directory
+        propose_directory: Submit your online shop to the directory
+        flyer_supports: The Monero and Bitcoin recap to share with friends or local merchants
+        online_shop: Detect the payments of your online shop
+        marketplace: Sell on the marketplace
+        donation_banner: The donation banner, with its QR code
+      common:
+        title: Common resources
+        context: Understand the collective and its context
+        news: News and analyses
+      home_pitch: "Individual, professional or association: follow a guided journey, step by step, to the content that matches you."
+      home_cta: Discover the journeys

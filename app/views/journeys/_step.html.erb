@@ -1,0 +1,59 @@
+<%# locals: (step:) %>
+
+<li class="step step-primary">
+  <div class="w-full space-y-2 py-2 text-left">
+    <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+      <p class="font-semibold">
+        <%= t("journeys.show.steps.#{step[:key]}") %>
+      </p>
+
+      <% if step[:prerequisite] %>
+        <span class="badge badge-sm badge-soft badge-info">
+          <%= t("journeys.show.badges.prerequisite") %>
+        </span>
+      <% end %>
+
+      <% if step[:optional] %>
+        <span class="badge badge-ghost badge-sm">
+          <%= t("journeys.show.badges.optional") %>
+        </span>
+      <% end %>
+
+      <% if step[:choice] %>
+        <span class="badge badge-outline badge-sm">
+          <%= t("journeys.show.badges.choice") %>
+        </span>
+      <% end %>
+    </div>
+
+    <div class="flex flex-col">
+      <% step[:alternatives].each_with_index do |alternative, index| %>
+        <% if step[:choice] && index.positive? %>
+          <div class="flex items-center gap-3 py-2">
+            <span class="h-px flex-1 bg-base-content/30"></span>
+
+            <span class="badge badge-sm badge-soft font-semibold">
+              <%= t("journeys.show.badges.or") %>
+            </span>
+
+            <span class="h-px flex-1 bg-base-content/30"></span>
+          </div>
+        <% end %>
+
+        <div class="flex flex-col justify-center">
+          <% alternative.each_with_index do |link, link_index| %>
+            <% if link_index.positive? %>
+              <div class="flex justify-center py-1 opacity-40">
+                <%= lucide_icon "arrow-down",
+                      class: "size-4",
+                      "aria-hidden": true %>
+              </div>
+            <% end %>
+
+            <%= render "journeys/link", link: link %>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</li>

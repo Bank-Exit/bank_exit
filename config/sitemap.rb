@@ -22,6 +22,7 @@ SitemapGenerator::Sitemap.create(**options) do
       group(filename: "sitemap.#{locale}") do
         add root_path, priority: 1, alternates: alternates.call(:root)
         add maps_path, changefreq: 'daily', priority: 1, alternates: alternates.call(:maps)
+        add journey_path, priority: 1, alternates: alternates.call(:journey)
         add faq_path, alternates: alternates.call(:faq)
         add risks_path, alternates: alternates.call(:risks)
         add media_path, alternates: alternates.call(:media)

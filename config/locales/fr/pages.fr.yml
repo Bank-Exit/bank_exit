@@ -620,3 +620,82 @@ fr:
     terms:
       show:
         see_in_glossary: Voir dans le glossaire
+
+  journeys:
+    hint:
+      text: "Particulier ou professionnel, vous débutez dans les cryptomonnaies ? Suivez un parcours guidé, étape par étape."
+      cta: Voir les parcours
+    show:
+      title: Les parcours
+      nav:
+        aria_label: Les publics
+        individual: Particulier
+        professional: Professionnel
+        association: Association
+      headline: "Choisissez votre profil, puis votre objectif : chaque parcours vous guide étape par étape vers les contenus du collectif. Un même contenu peut servir plusieurs parcours, avec un lien vers la section qui vous concerne."
+      description: "Parcours guidés par profil et objectif : les étapes et contenus du collectif pour payer, encaisser ou recevoir des dons en cryptomonnaies."
+      audiences:
+        individual: Je suis un particulier
+        professional: Je suis un professionnel
+        association: Je suis une association ou un créateur
+      objectives:
+        pay: Je veux payer en cryptomonnaies
+        digital_life: Je veux protéger ma vie numérique
+        tech: Je veux approfondir la technique
+        in_store: Je veux encaisser en magasin
+        online: Je veux encaisser en ligne
+        visibility: Je veux gérer ma visibilité et ma comptabilité
+        donations: Je veux recevoir des dons
+        vote: Je veux organiser un vote
+      steps:
+        wallet: Créer son portefeuille
+        get_coins: Obtenir une petite somme
+        spend: Dépenser
+        after_first_payment: Après le premier paiement
+        hygiene: Adopter les bons réflexes
+        degafamisation: Dégafamiser ses outils
+        workshop: Pratiquer avec l'atelier #KipInTouche
+        communicate: Choisir son outil pour communiquer
+        node: Faire tourner son propre nœud Monero
+        qubic: Comprendre le débat autour de Qubic
+        wallet_prereq: Acquérir les bases du portefeuille
+        setup: Mettre en place l'encaissement
+        inform_customers: Informer les clients
+        be_found: Être trouvé par les clients
+        accounting: Gérer la comptabilité
+        tools: Aller plus loin
+        choose_solution: Choisir sa solution d'encaissement
+        embed_map: Intégrer la carte à son site
+        distribute: Distribuer des supports papier
+        funding: Créer sa cagnotte
+        banner: Afficher une bannière de don
+        voxpopuli: Organiser un vote anonyme
+      badges:
+        prerequisite: Prérequis
+        optional: Facultatif
+        choice: au choix
+        or: et/ou
+      hints:
+        receive_cheque: Recevoir des Monero, Bitcoin ou June de quelqu'un, par chèque imprimable
+        buy_no_kyc: En acheter sans vérification d'identité
+        track_savings: Suivre son épargne, sans compte ni pistage
+        offline_merchants: Emporter les commerçants hors ligne, dans CoMaps
+        find_merchant: Trouver un commerce qui accepte vos monnaies
+        place_order: Commander sur l'épicerie en ligne
+        crash_course_sections: Les parties portefeuilles et paiements de la formation
+        go_further: "Pour aller plus loin : un téléphone sans Google"
+        sticker: L'autocollant commerçant et son QR code de paiement
+        merchant_section: La section dédiée aux commerçants
+        propose_merchant: Proposer son commerce sur la carte
+        directory: L'annuaire des commerces en ligne
+        propose_directory: Proposer sa boutique en ligne dans l'annuaire
+        flyer_supports: Le récapitulatif Monero et Bitcoin à partager avec ses amis ou commerçants de quartier
+        online_shop: Détecter les paiements de sa boutique en ligne
+        marketplace: Vendre sur la place de marché
+        donation_banner: La bannière de don, avec son QR code
+      common:
+        title: Ressources communes
+        context: Comprendre le collectif et le contexte
+        news: Actualités et analyses
+      home_pitch: "Particulier, professionnel ou association : suivez un parcours guidé, étape par étape, vers les contenus qui vous correspondent."
+      home_cta: Découvrir les parcours

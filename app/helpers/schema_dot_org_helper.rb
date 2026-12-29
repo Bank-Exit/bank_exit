@@ -113,7 +113,69 @@ module SchemaDotOrgHelper
     }
   end
 
+  # Schema.org data of the guided journeys page: each objective is a HowTo
+  # whose steps are the actions of the parcours and whose tools are the
+  # articles of the collective to read.
+  #
+  # @param audiences [Array<Hash>] the structure built by {JourneyPresenter}
+  def schema_dot_org_journeys(audiences)
+    {
+      '@context': 'https://schema.org',
+      '@graph': audiences.flat_map { |audience| schema_dot_org_howtos(audience) }
+    }
+  end
+
   private
+
+  def schema_dot_org_howtos(audience)
+    audience[:objectives].map do |objective|
+      name = I18n.t("journeys.show.objectives.#{objective[:key]}")
+      schema_dot_org_howto(name, objective[:steps])
+    end
+  end
+
+  def schema_dot_org_howto(name, steps)
+    {
+      '@type': 'HowTo',
+      name: name,
+      inLanguage: I18n.locale,
+      step: steps.map { |step| schema_dot_org_howto_step(step) },
+      tool: schema_dot_org_howto_tools(steps)
+    }
+  end
+
+  # A step links to its article when it targets exactly one article.
+  def schema_dot_org_howto_step(step)
+    json = {
+      '@type': 'HowToStep',
+      name: I18n.t("journeys.show.steps.#{step[:key]}")
+    }
+
+    links = step[:alternatives].flatten.select { |link| link[:record] }
+    json[:url] = schema_dot_org_journey_url(links.first) if links.one?
+
+    json
+  end
+
+  # The distinct articles read during the HowTo, with the absolute URL of
+  # their section when the parcours targets one.
+  def schema_dot_org_howto_tools(steps)
+    steps.flat_map { |step| step[:alternatives].flatten }
+         .select { |link| link[:record] }
+         .uniq { |link| link[:record].identifier }
+         .map do |link|
+           {
+             '@type': 'HowToTool',
+             name: link[:record].title,
+             url: schema_dot_org_journey_url(link)
+           }
+         end
+  end
+
+  # Absolute URL of a link of the journeys, with the anchor of its section.
+  def schema_dot_org_journey_url(link)
+    polymorphic_url(link[:record], anchor: journey_anchor(link))
+  end
 
   # @param glossary [Glossary]
   def schema_dot_org_defined_term(glossary)

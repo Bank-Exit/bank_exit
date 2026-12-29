@@ -101,6 +101,7 @@ Rails.application.routes.draw do
     end
 
     resource :faq, only: %i[show]
+    resource :journey, only: %i[show]
     resources :risks, only: %i[index]
     resources :media, only: %i[index]
     resources :contacts, only: %i[show]

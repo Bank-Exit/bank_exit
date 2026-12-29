@@ -619,3 +619,82 @@ es:
     terms:
       show:
         see_in_glossary: Ver en el glosario
+
+  journeys:
+    hint:
+      text: "¿Eres particular o profesional y estás empezando con las criptomonedas? Sigue un recorrido guiado, paso a paso."
+      cta: Ver los recorridos
+    show:
+      title: Recorridos guiados
+      nav:
+        aria_label: Públicos
+        individual: Particular
+        professional: Profesional
+        association: Asociación
+      headline: "Elija su perfil y luego su objetivo: cada recorrido le guía paso a paso hacia los contenidos del colectivo. Un mismo contenido puede servir a varios recorridos, con un enlace a la sección que le concierne."
+      description: "Recorridos guiados por perfil y objetivo: los pasos y contenidos del colectivo para pagar, cobrar o recibir donaciones en criptomonedas."
+      audiences:
+        individual: Soy un particular
+        professional: Soy un profesional
+        association: Soy una asociación o un creador
+      objectives:
+        pay: Quiero pagar con criptomonedas
+        digital_life: Quiero proteger mi vida digital
+        tech: Quiero profundizar en la técnica
+        in_store: Quiero cobrar en mi comercio
+        online: Quiero cobrar en línea
+        visibility: Quiero gestionar mi visibilidad y mi contabilidad
+        donations: Quiero recibir donaciones
+        vote: Quiero organizar una votación
+      steps:
+        wallet: Crear su monedero
+        get_coins: Obtener una pequeña cantidad
+        spend: Gastar
+        after_first_payment: Después del primer pago
+        hygiene: Adoptar los buenos reflejos
+        degafamisation: Desgafamizar sus herramientas
+        workshop: Practicar con el taller #KipInTouche
+        communicate: Elegir su herramienta de comunicación
+        node: Hacer funcionar su propio nodo Monero
+        qubic: Entender el debate sobre Qubic
+        wallet_prereq: Adquirir las bases del monedero
+        setup: Poner en marcha el cobro
+        inform_customers: Informar a los clientes
+        be_found: Ser encontrado por los clientes
+        accounting: Gestionar la contabilidad
+        tools: Ir más lejos
+        choose_solution: Elegir su solución de cobro
+        embed_map: Integrar el mapa en su sitio
+        distribute: Distribuir material impreso
+        funding: Crear su colecta
+        banner: Mostrar un banner de donación
+        voxpopuli: Organizar una votación anónima
+      badges:
+        prerequisite: Requisito previo
+        optional: Opcional
+        choice: a elegir
+        or: y/o
+      hints:
+        receive_cheque: Recibir Monero, Bitcoin o June de alguien, con un cheque imprimible
+        buy_no_kyc: Comprarlos sin verificación de identidad
+        track_savings: Seguir tus ahorros, sin cuenta ni rastreo
+        offline_merchants: Llevar los comercios sin conexión, a CoMaps
+        find_merchant: Encontrar un comercio que acepte sus monedas
+        place_order: Pedir en la tienda en línea
+        crash_course_sections: Las partes de monederos y pagos de la formación
+        go_further: "Para ir más lejos: un teléfono sin Google"
+        sticker: El adhesivo para comercios y su código QR de pago
+        merchant_section: La sección dedicada a los comercios
+        propose_merchant: Proponer su comercio en el mapa
+        directory: El directorio de comercios en línea
+        propose_directory: Proponer su tienda en línea en el directorio
+        flyer_supports: El resumen de Monero y Bitcoin para compartir con amigos o comercios del barrio
+        online_shop: Detectar los pagos de su tienda en línea
+        marketplace: Vender en la plaza de mercado
+        donation_banner: El banner de donación, con su código QR
+      common:
+        title: Recursos comunes
+        context: Comprender el colectivo y su contexto
+        news: Actualidad y análisis
+      home_pitch: "Particular, profesional o asociación: siga un recorrido guiado, paso a paso, hacia los contenidos que le corresponden."
+      home_cta: Descubrir los recorridos

@@ -96,3 +96,61 @@
         @apply group-has-hover:menu-active group-has-hover:text-neutral-content;
     }
 }
+
+/*
+ * Vertical steps: align each marker with the title of its step and draw a
+ * continuous line from the first marker to the last one. DaisyUI centers
+ * the markers on rows of equal height, which gives an irregular rhythm as
+ * soon as the contents differ.
+ *
+ * The markers are grid items: `top` has no effect on them, their vertical
+ * placement comes from `align-self`. The 1.25rem offsets assume the content
+ * of a step starts with a py-2 title of line-height 1.5rem, so that the
+ * center of the marker (0.25rem margin + 1rem radius) meets the center of
+ * the title. Markers and line take the primary color from the `step-primary`
+ * class; the first segment needs it explicitly, as DaisyUI only colors the
+ * line of a `step-primary` that follows another `step-primary`.
+ */
+@utility steps {
+    &.steps-vertical {
+        /*
+         * DaisyUI clips the steps to scroll the horizontal ones. Here the
+         * links fill the width of their column: their keyboard focus ring
+         * (2px outline + 2px offset) would be cut on the right.
+         */
+        overflow: visible;
+        grid-auto-rows: auto;
+
+        .step {
+            &::after {
+                align-self: start;
+                margin-top: 0.25rem;
+            }
+
+            &::before {
+                width: 2px;
+                height: 100%;
+                border: 0;
+                translate: -50% 0;
+            }
+
+            /* From the center of the first marker to the bottom of the row. */
+            &:first-child::before {
+                content: "";
+                align-self: end;
+                height: calc(100% - 1.25rem);
+                background-color: var(--color-primary);
+            }
+
+            /* From the top of the row to the center of the last marker. */
+            &:last-child::before {
+                align-self: start;
+                height: 1.25rem;
+            }
+
+            &:only-child::before {
+                content: none;
+            }
+        }
+    }
+}

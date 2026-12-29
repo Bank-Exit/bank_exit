@@ -1,0 +1,112 @@
+<article>
+  <%= render "application/page_header",
+        image: "pages/journey/illustration.webp",
+        title: t(".title"),
+        headline: t(".headline") do %>
+    <nav
+      aria-label="<%= t("journeys.show.nav.aria_label") %>"
+      class="flex flex-wrap gap-2"
+    >
+      <% @journey.audiences.each do |audience| %>
+        <%= link_to url_for(anchor: audience[:key]),
+              class: "btn btn-primary",
+              data: { turbo: false } do %>
+          <%= lucide_icon audience[:icon],
+                class: "size-5",
+                "aria-hidden": true %>
+          <%= t("journeys.show.nav.#{audience[:key]}") %>
+        <% end %>
+      <% end %>
+    </nav>
+  <% end %>
+
+  <div class="article-body max-w-6xl">
+    <%= render "application/breadcrumb" %>
+
+    <div class="space-y-16">
+      <% @journey.audiences.each do |audience| %>
+        <section id="<%= audience[:key] %>" class="scroll-mt-20 space-y-6">
+          <h2 class="flex items-center gap-3 text-2xl font-bold">
+            <span
+              class="
+                grid size-11 shrink-0 place-items-center rounded-box
+                bg-primary/10 text-primary
+              "
+            >
+              <%= lucide_icon audience[:icon],
+                    class: "size-6",
+                    "aria-hidden": true %>
+            </span>
+
+            <%= t("journeys.show.audiences.#{audience[:key]}") %>
+          </h2>
+
+          <div class="grid items-start gap-8 xl:grid-cols-2">
+            <%= render partial: "journeys/objective",
+                      collection: audience[:objectives] %>
+          </div>
+        </section>
+      <% end %>
+
+      <section class="space-y-6">
+        <h2 class="text-2xl font-bold"><%= t(".common.title") %></h2>
+
+        <div class="grid items-start gap-8 md:grid-cols-2">
+          <% @journey.resource_groups.each do |group| %>
+            <div class="card border border-base-content/10 bg-base-100">
+              <h3
+                class="
+                  card-title rounded-t-box border-b border-base-content/10
+                  bg-base-200/60 px-6 py-4 text-xl
+                "
+              >
+                <%= t(".common.#{group[:key]}") %>
+              </h3>
+
+              <div class="card-body gap-4">
+                <ul class="space-y-3">
+                  <% group[:links].each do |link| %>
+                    <li><%= render "journeys/link", link: link %></li>
+                  <% end %>
+                </ul>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      </section>
+
+      <section class="space-y-6">
+        <div class="space-y-2">
+          <h2 class="text-2xl font-bold">
+            <%= t("welcome.questions_form.title") %>
+          </h2>
+
+          <p class="opacity-70">
+            <%= t("welcome.questions_form.subtitle") %>
+          </p>
+        </div>
+
+        <div class="card border border-base-content/10 bg-base-100">
+          <div class="card-body">
+            <%= render "journeys/questions_form", levels: @levels %>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</article>
+
+<script type="application/ld+json">
+  <%= json_escape(
+        schema_dot_org_breadcrumb(
+          [t("application.header.home"), root_url],
+          [t("journeys.show.title"), journey_url]
+        ).to_json
+      ).html_safe %>
+</script>
+
+<script type="application/ld+json">
+  <%= json_escape(
+        schema_dot_org_journeys(@journey.audiences).to_json
+      ).html_safe %>
+</script>

@@ -618,3 +618,82 @@ de:
     terms:
       show:
         see_in_glossary: Im Glossar ansehen
+
+  journeys:
+    hint:
+      text: "Privatperson oder Gewerbetreibender, neu bei Kryptowährungen? Folge einem geführten Weg, Schritt für Schritt."
+      cta: Wege ansehen
+    show:
+      title: Geführte Wege
+      nav:
+        aria_label: Zielgruppen
+        individual: Privatperson
+        professional: Profi
+        association: Verein
+      headline: "Wählen Sie Ihr Profil und dann Ihr Ziel: Jeder Weg führt Sie Schritt für Schritt zu den Inhalten des Kollektivs. Derselbe Inhalt kann mehreren Wegen dienen, mit einem Link zum Abschnitt, der Sie betrifft."
+      description: "Geführte Wege nach Profil und Ziel: Schritte und Inhalte des Kollektivs zum Bezahlen, Einnehmen oder Spenden mit Kryptowährungen."
+      audiences:
+        individual: Ich bin eine Privatperson
+        professional: Ich bin ein Profi
+        association: Ich bin ein Verein oder ein Creator
+      objectives:
+        pay: Ich möchte mit Kryptowährungen bezahlen
+        digital_life: Ich möchte mein digitales Leben schützen
+        tech: Ich möchte die Technik vertiefen
+        in_store: Ich möchte im Geschäft Zahlungen annehmen
+        online: Ich möchte online Zahlungen annehmen
+        visibility: Ich möchte meine Sichtbarkeit und meine Buchhaltung verwalten
+        donations: Ich möchte Spenden empfangen
+        vote: Ich möchte eine Abstimmung organisieren
+      steps:
+        wallet: Wallet einrichten
+        get_coins: Einen kleinen Betrag erhalten
+        spend: Ausgeben
+        after_first_payment: Nach der ersten Zahlung
+        hygiene: Die richtigen Reflexe annehmen
+        degafamisation: Werkzeuge entgafamisieren
+        workshop: Mit dem #KipInTouche-Workshop üben
+        communicate: Kommunikationswerkzeug wählen
+        node: Den eigenen Monero-Knoten betreiben
+        qubic: Die Qubic-Debatte verstehen
+        wallet_prereq: Die Grundlagen der Wallet erwerben
+        setup: Zahlungsannahme einrichten
+        inform_customers: Kunden informieren
+        be_found: Von Kunden gefunden werden
+        accounting: Buchhaltung verwalten
+        tools: Weiter gehen
+        choose_solution: Zahlungslösung wählen
+        embed_map: Karte in die Website einbinden
+        distribute: Druckmaterial verteilen
+        funding: Spendenaktion erstellen
+        banner: Spendenbanner anzeigen
+        voxpopuli: Anonyme Abstimmung organisieren
+      badges:
+        prerequisite: Voraussetzung
+        optional: Optional
+        choice: zur Auswahl
+        or: und/oder
+      hints:
+        receive_cheque: Monero, Bitcoin oder June von jemandem erhalten, mit einem druckbaren Scheck
+        buy_no_kyc: Ohne Identitätsprüfung kaufen
+        track_savings: Seine Ersparnisse verfolgen, ohne Konto und Tracking
+        offline_merchants: Die Händler offline mitnehmen, nach CoMaps
+        find_merchant: Ein Geschäft finden, das Ihre Münzen akzeptiert
+        place_order: Im Online-Lebensmittelladen bestellen
+        crash_course_sections: Die Wallet- und Zahlungsteile des Kurses
+        go_further: "Weiter gehen: ein Telefon ohne Google"
+        sticker: Der Händler-Aufkleber mit seinem Zahlungs-QR-Code
+        merchant_section: Der Abschnitt für Händler
+        propose_merchant: Das eigene Geschäft auf der Karte vorschlagen
+        directory: Das Verzeichnis der Online-Geschäfte
+        propose_directory: Den eigenen Online-Shop im Verzeichnis vorschlagen
+        flyer_supports: Die Zusammenfassung zu Monero und Bitcoin für Freunde oder Händler aus dem Viertel
+        online_shop: Die Zahlungen des eigenen Online-Shops erkennen
+        marketplace: Auf dem Marktplatz verkaufen
+        donation_banner: Das Spendenbanner mit seinem QR-Code
+      common:
+        title: Gemeinsame Ressourcen
+        context: Das Kollektiv und seinen Kontext verstehen
+        news: Nachrichten und Analysen
+      home_pitch: "Privatperson, Profi oder Verein: folgen Sie einem geführten Weg, Schritt für Schritt, zu den Inhalten, die zu Ihnen passen."
+      home_cta: Wege entdecken

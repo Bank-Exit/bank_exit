@@ -618,3 +618,82 @@ it:
     terms:
       show:
         see_in_glossary: Vedi nel glossario
+
+  journeys:
+    hint:
+      text: "Privato o professionista, sei alle prime armi con le criptomonete? Segui un percorso guidato, passo dopo passo."
+      cta: Vedi i percorsi
+    show:
+      title: Percorsi guidati
+      nav:
+        aria_label: Pubblici
+        individual: Privato
+        professional: Professionista
+        association: Associazione
+      headline: "Scegli il tuo profilo, poi il tuo obiettivo: ogni percorso ti guida passo dopo passo verso i contenuti del collettivo. Uno stesso contenuto può servire più percorsi, con un link alla sezione che ti riguarda."
+      description: "Percorsi guidati per profilo e obiettivo: i passi e i contenuti del collettivo per pagare, incassare o ricevere donazioni in criptovalute."
+      audiences:
+        individual: Sono un privato
+        professional: Sono un professionista
+        association: Sono un'associazione o un creator
+      objectives:
+        pay: Voglio pagare in criptovalute
+        digital_life: Voglio proteggere la mia vita digitale
+        tech: Voglio approfondire la tecnica
+        in_store: Voglio incassare nel mio negozio
+        online: Voglio incassare online
+        visibility: Voglio gestire la mia visibilità e la mia contabilità
+        donations: Voglio ricevere donazioni
+        vote: Voglio organizzare una votazione
+      steps:
+        wallet: Creare il proprio portafoglio
+        get_coins: Ottenere una piccola somma
+        spend: Spendere
+        after_first_payment: Dopo il primo pagamento
+        hygiene: Adottare i buoni riflessi
+        degafamisation: Degafamizzare i propri strumenti
+        workshop: Praticare con il workshop #KipInTouche
+        communicate: Scegliere il proprio strumento di comunicazione
+        node: Far girare il proprio nodo Monero
+        qubic: Capire il dibattito su Qubic
+        wallet_prereq: Acquisire le basi del portafoglio
+        setup: Mettere in piedi l'incasso
+        inform_customers: Informare i clienti
+        be_found: Essere trovati dai clienti
+        accounting: Gestire la contabilità
+        tools: Andare oltre
+        choose_solution: Scegliere la propria soluzione di incasso
+        embed_map: Integrare la mappa nel proprio sito
+        distribute: Distribuire materiale stampato
+        funding: Creare la propria colletta
+        banner: Mostrare un banner di donazione
+        voxpopuli: Organizzare una votazione anonima
+      badges:
+        prerequisite: Prerequisito
+        optional: Facoltativo
+        choice: a scelta
+        or: e/o
+      hints:
+        receive_cheque: Ricevere Monero, Bitcoin o June da qualcuno, con un assegno stampabile
+        buy_no_kyc: Comprarli senza verifica dell'identità
+        track_savings: Seguire i propri risparmi, senza conto né tracciamento
+        offline_merchants: Portare i commercianti offline, in CoMaps
+        find_merchant: Trovare un esercizio che accetti le vostre monete
+        place_order: Ordinare nell'emporio online
+        crash_course_sections: Le parti portafogli e pagamenti della formazione
+        go_further: "Per andare oltre: un telefono senza Google"
+        sticker: L'adesivo per gli esercenti e il suo QR code di pagamento
+        merchant_section: La sezione dedicata agli esercenti
+        propose_merchant: Proporre la propria attività sulla mappa
+        directory: L'elenco delle attività online
+        propose_directory: Proporre il proprio negozio online nell'elenco
+        flyer_supports: Il riepilogo di Monero e Bitcoin da condividere con amici o commercianti del quartiere
+        online_shop: Rilevare i pagamenti del proprio negozio online
+        marketplace: Vendere sulla piazza del mercato
+        donation_banner: Il banner di donazione, con il suo QR code
+      common:
+        title: Risorse comuni
+        context: Capire il collettivo e il suo contesto
+        news: Attualità e analisi
+      home_pitch: "Privato, professionista o associazione: segui un percorso guidato, passo dopo passo, verso i contenuti che ti corrispondono."
+      home_cta: Scoprire i percorsi
