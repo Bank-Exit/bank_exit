@@ -1,0 +1,20 @@
+<%# Hint for visitors lost in the content: start with the guided journeys. %>
+<aside
+  class="
+    flex flex-wrap items-center gap-x-4 gap-y-3 rounded-box border
+    border-base-content/10 bg-base-200/60 px-5 py-4
+  "
+>
+  <%= lucide_icon "route",
+        class: "size-6 shrink-0 text-primary",
+        "aria-hidden": true %>
+
+  <p class="min-w-52 flex-1 text-sm">
+    <%= t("journeys.hint.text") %>
+  </p>
+
+  <%= link_to journey_path, class: "btn btn-sm btn-primary" do %>
+    <%= t("journeys.hint.cta") %>
+    <%= lucide_icon "arrow-right", class: "size-4", "aria-hidden": true %>
+  <% end %>
+</aside>

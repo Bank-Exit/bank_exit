@@ -17,8 +17,6 @@ class WelcomeController < PublicController
   # @route GET / (root)
   def index
     @coins = Coin.all
-    @profiles = Questions::BuildProfiles.call
-    @levels = Questions::BuildLevels.call
 
     @projects = layout_projects.first(8)
     @bitcoin_tutorial = layout_tutorials.find(&:bitcoin_nokyc?)

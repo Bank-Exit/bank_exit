@@ -5,7 +5,7 @@ bitcoin_tutorial = tutorials.find(&:bitcoin_nokyc?)
 business_guide_tutorial = tutorials.find(&:cryptopayment_for_business?)
 accounting_tutorial = tutorials.find(&:accounting?)
 
-active_guides = controller_name.in?(%w[blogs tutorials ecosystems]) && params[:id] != 'flyer' %>
+active_guides = controller_name.in?(%w[blogs tutorials ecosystems journeys]) && params[:id] != 'flyer' %>
 
 <%= render "application/header/menu",
       id: "d3",
@@ -60,6 +60,18 @@ active_guides = controller_name.in?(%w[blogs tutorials ecosystems]) && params[:i
   </section>
 
   <section class="flex-1 space-y-5 lg:border-l lg:border-base-300 lg:pl-8">
+    <%= raw_link_to journey_path,
+          class: class_names(
+            "flex flex-wrap items-center gap-x-2 gap-y-1 whitespace-nowrap",
+            "text-lg font-bold [&>.shortcut-hint]:ml-auto",
+            "hover:text-primary",
+            "text-primary": controller_name == "journeys"
+          ),
+          size: "xs" do %>
+      <%= lucide_icon "route", class: "size-5" %>
+      <%= t("journeys.show.title") %>
+    <% end %>
+
     <div class="space-y-1">
       <p class="text-xs font-semibold uppercase opacity-60">
         <%= t("application.header.articles") %>
