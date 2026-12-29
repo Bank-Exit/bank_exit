@@ -4,29 +4,21 @@
 <% if coins.any? %>
   <section
     class="
-      overflow-hidden rounded-box border border-base-content/10 bg-base-100
-      shadow-sm
+      rounded-box border border-base-content/10 bg-base-100 shadow-sm
     "
     id="first_payment"
   >
     <div
       class="
-        relative overflow-hidden bg-linear-to-br from-primary/15 to-primary/5
-        p-5
+        rounded-t-box bg-linear-to-br from-secondary/15 to-secondary/5 p-5
       "
     >
-      <%= lucide_icon "graduation-cap",
-            class: "
-              absolute -right-4 -bottom-6 size-28 -rotate-12 text-primary/10
-            ",
-            "aria-hidden": true %>
-
-      <div class="relative space-y-3">
-        <h2 class="flex items-center gap-3 font-bold text-primary uppercase">
+      <div class="space-y-3">
+        <h2 class="flex items-center gap-3 font-bold text-secondary uppercase">
           <span
             class="
               flex size-9 shrink-0 items-center justify-center rounded-full
-              bg-primary text-primary-content
+              bg-secondary text-secondary-content
             "
           >
             <%= lucide_icon "graduation-cap",
@@ -41,7 +33,7 @@
           <%= t(".intro") %>
         </p>
 
-        <%= link_to journey_path, class: "btn btn-primary" do %>
+        <%= link_to journey_path(anchor: "pay"), class: "btn btn-secondary" do %>
           <%= lucide_icon "route", class: "size-5", "aria-hidden": true %>
           <%= t(".cta") %>
         <% end %>

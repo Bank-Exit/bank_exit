@@ -308,7 +308,7 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
   test 'should guide the first payment of a directory' do
     get "/en/directory/#{@directory.id}"
 
-    assert_select '#first_payment a[href="/en/journey"]'
+    assert_select '#first_payment a[href="/en/journey#pay"]'
   end
 
   test 'should not guide the first payment of a directory without coin' do
