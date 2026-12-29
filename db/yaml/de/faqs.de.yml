@@ -46,6 +46,20 @@
   category: merchant
   identifier: merchant_not_visible
 
+- question: "Klassisches Lightning oder mit eigener App: Was ist der Unterschied?"
+  content:
+    - answer: "Beim klassischen Lightning zeigt dir der Händler eine Rechnung oder einen QR-Code: Jede kompatible Lightning-Wallet kann ihn bezahlen, auch deine, ohne ein Konto zu erstellen."
+    - answer: "Bei einer eigenen App (einer „Companion App“) nimmt der Händler Lightning nur über seine eigene App an, zum Beispiel MoneyBadger. Auf {{maps#index|der Karte}} und auf seiner Seite hat sein Lightning-Logo die Form eines Telefons."
+    - answer: "Das bringt mehrere Einschränkungen für dich mit sich:"
+    - answer:
+        - "Du kannst nicht mit deiner gewohnten Wallet bezahlen: Du musst die vom Händler vorgegebene App installieren."
+        - "Diese App kann ein Konto verlangen, sogar eine Identitätsprüfung (KYC), und die Kontrolle über deine Gelder behalten."
+        - "Du bist von einem Vermittler abhängig, der eine Zahlung ablehnen oder dein Konto schließen kann."
+    - mode: info
+      answer: "Öffne vor dem Losfahren die Seite des Händlers: Wird dort klassisches Lightning akzeptiert, reicht deine gewohnte Wallet."
+  category: merchant
+  identifier: lightning_companion_app
+
 - question: Wie kann ich die Karte auf meiner Website einbetten?
   content:
     - answer: Die Anleitung „{{tutorials#show->documentation-embed-map}}“ erzeugt den Code, den du kopieren kannst. Du kannst die Karte auf ein Land oder eine Kryptowährung beschränken und sie dann über ein <mark>iframe</mark> oder einen einfachen Link auf deiner Website anzeigen.

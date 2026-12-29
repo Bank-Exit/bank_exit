@@ -1,5 +1,7 @@
 class MerchantsController < PublicController
-  FAQ_IDENTIFIERS = %w[remove_from_map merchants_reliability geolocation kyc_definition].freeze
+  FAQ_IDENTIFIERS = %w[
+    remove_from_map merchants_reliability geolocation kyc_definition lightning_companion_app
+  ].freeze
 
   before_action :set_merchant, only: :show
   before_action :redirect_legacy_merchant_identifier, only: :show

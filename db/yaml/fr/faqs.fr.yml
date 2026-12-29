@@ -46,6 +46,20 @@
   category: merchant
   identifier: merchant_not_visible
 
+- question: "Lightning classique ou avec application dédiée : quelle différence ?"
+  content:
+    - answer: "Avec le Lightning classique, le commerçant vous présente une facture ou un QR code : n'importe quel portefeuille Lightning compatible peut la payer, y compris le vôtre, sans créer de compte."
+    - answer: "Avec une application dédiée (une « companion app »), le commerçant n'accepte Lightning qu'à travers son application à lui, par exemple MoneyBadger. Sur {{maps#index|la carte}} et sur sa fiche, son logo Lightning prend la forme d'un téléphone pour le signaler."
+    - answer: "Cela engendre plusieurs contraintes pour vous :"
+    - answer:
+        - "Vous ne pouvez pas payer avec votre portefeuille habituel : vous devez installer l'application imposée par le commerçant."
+        - "Cette application peut exiger un compte, voire une vérification d'identité (KYC), et garder la main sur vos fonds."
+        - "Vous dépendez d'un intermédiaire qui peut refuser un paiement ou fermer votre compte."
+    - mode: info
+      answer: "Avant de vous déplacer, ouvrez la fiche du commerçant : si le Lightning classique y est accepté, votre portefeuille habituel suffira."
+  category: merchant
+  identifier: lightning_companion_app
+
 - question: Je souhaite intégrer la carte sur mon site, comment faire ?
   content:
     - answer: Le tutoriel « {{tutorials#show->documentation-embed-map}} » génère pour vous le code à copier. Vous pouvez limiter la carte à un pays ou à une cryptomonnaie, puis l'afficher sur votre site avec une <mark>iframe</mark> ou un simple lien.

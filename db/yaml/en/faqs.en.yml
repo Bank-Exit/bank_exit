@@ -46,6 +46,20 @@
   category: merchant
   identifier: merchant_not_visible
 
+- question: "Classic Lightning or with a dedicated app: what's the difference?"
+  content:
+    - answer: "With classic Lightning, the merchant shows you an invoice or a QR code: any compatible Lightning wallet can pay it, including yours, with no account to create."
+    - answer: "With a dedicated app (a \"companion app\"), the merchant only accepts Lightning through their own app, for example MoneyBadger. On {{maps#index|the map}} and on their page, their Lightning logo takes the shape of a phone to flag it."
+    - answer: "This comes with several constraints for you:"
+    - answer:
+        - "You cannot pay with your usual wallet: you must install the app imposed by the merchant."
+        - "This app may require an account, or even an identity check (KYC), and keep control of your funds."
+        - "You depend on an intermediary who can refuse a payment or close your account."
+    - mode: info
+      answer: "Before travelling, open the merchant's page: if classic Lightning is accepted there, your usual wallet will be enough."
+  category: merchant
+  identifier: lightning_companion_app
+
 - question: I want to embed the map on my website. How do I do this?
   content:
     - answer: The tutorial "{{tutorials#show->documentation-embed-map}}" generates the code to copy. You can limit the map to a country or a cryptocurrency, then display it on your website with an <mark>iframe</mark> or a simple link.

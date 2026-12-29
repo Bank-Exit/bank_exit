@@ -188,6 +188,13 @@ class MerchantsTest < ActionDispatch::IntegrationTest
     assert_includes lightning_logos.sole, 'logo-lightning_companion_app'
   end
 
+  test 'should answer the Lightning companion app question on the merchant page' do
+    get "/en/merchants/#{@merchant.identifier}"
+
+    assert_select '#lightning_companion_app summary h3',
+                  text: "Classic Lightning or with a dedicated app: what's the difference?"
+  end
+
   test 'should link a merchant to the page of its country' do
     merchant, = FactoryBot.create_list(:merchant, Merchant::COUNTRY_PAGE_MIN_MERCHANTS, country: 'FR')
 

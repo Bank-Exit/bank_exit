@@ -46,6 +46,20 @@
   category: merchant
   identifier: merchant_not_visible
 
+- question: "Lightning classico o con app dedicata: qual è la differenza?"
+  content:
+    - answer: "Con Lightning classico, il commerciante ti mostra una fattura o un QR code: qualsiasi portafoglio Lightning compatibile può pagarla, incluso il tuo, senza creare alcun account."
+    - answer: "Con un'app dedicata (una «companion app»), il commerciante accetta Lightning solo tramite la propria app, ad esempio MoneyBadger. Sulla {{maps#index|mappa}} e sulla sua pagina, il suo logo Lightning ha la forma di un telefono per segnalarlo."
+    - answer: "Questo comporta diversi vincoli per te:"
+    - answer:
+        - "Non puoi pagare con il tuo portafoglio abituale: devi installare l'app imposta dal commerciante."
+        - "Questa app può richiedere un account, persino una verifica dell'identità (KYC), e mantenere il controllo dei tuoi fondi."
+        - "Dipendi da un intermediario che può rifiutare un pagamento o chiudere il tuo account."
+    - mode: info
+      answer: "Prima di spostarti, apri la pagina del commerciante: se lì è accettato Lightning classico, ti basterà il tuo portafoglio abituale."
+  category: merchant
+  identifier: lightning_companion_app
+
 - question: Voglio incorporare la mappa sul mio sito web. Come si fa?
   content:
     - answer: Il tutorial «{{tutorials#show->documentation-embed-map}}» genera il codice da copiare. Puoi limitare la mappa a un paese o a una criptovaluta, poi mostrarla sul tuo sito con un <mark>iframe</mark> o un semplice link.
