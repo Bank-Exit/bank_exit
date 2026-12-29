@@ -4,6 +4,7 @@ class OverpassAPITest < ActiveSupport::TestCase
   COIN_TAGS = %w[
     currency:XBT
     payment:lightning
+    payment:lightning:requires_companion_app
     payment:lightning_contactless
     currency:XMR
     currency:XG1

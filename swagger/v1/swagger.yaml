@@ -213,7 +213,7 @@ components:
               type: array
               items:
                 type: string
-                enum: [bitcoin, lightning, lightning_contactless, monero, june, silver, gold]
+                enum: [bitcoin, lightning, lightning_companion_app, lightning_contactless, monero, june, silver, gold]
               example: [monero, bitcoin, lightning]
             ask_kyc:
               type: boolean

@@ -28,6 +28,7 @@ class OverpassAPI
           // Nodes
           node["currency:XBT"="yes"];
           node["payment:lightning"="yes"];
+          node["payment:lightning:requires_companion_app"="yes"];
           node["payment:lightning_contactless"="yes"];
           node["currency:XMR"="yes"];
           node["currency:XG1"="yes"];
@@ -38,6 +39,7 @@ class OverpassAPI
           // Ways
           way["currency:XBT"="yes"];
           way["payment:lightning"="yes"];
+          way["payment:lightning:requires_companion_app"="yes"];
           way["payment:lightning_contactless"="yes"];
           way["currency:XMR"="yes"];
           way["currency:XG1"="yes"];

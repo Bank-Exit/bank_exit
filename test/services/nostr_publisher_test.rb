@@ -198,6 +198,7 @@ class NostrPublisherTest < ActiveSupport::TestCase
   {
     %i[bitcoin] => [%w[XBT Bitcoin], 'Bitcoin (₿)'],
     %i[lightning] => [%w[XBT Bitcoin LightningNetwork], 'Bitcoin Lightning (⚡)'],
+    %i[lightning_companion_app] => [%w[XBT Bitcoin LightningNetwork], 'Bitcoin Lightning (⚡)'],
     %i[lightning_contactless] => [%w[XBT Bitcoin LightningNetwork], 'Bitcoin Lightning (⚡)'],
     %i[monero] => [%w[XMR Monero], 'Monero (🔒)'],
     %i[june] => [%w[XG1 June], 'June (🟡)'],

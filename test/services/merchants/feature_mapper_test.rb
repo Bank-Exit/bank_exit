@@ -86,10 +86,14 @@ module Merchants
       ['yes', { 'payment:onchain' => 'yes' }, { coins: %w[bitcoin], bitcoin: true }],
       ['yes', { 'payment:onchain' => 'no' }, { coins: [], bitcoin: false }],
       ['yes', { 'payment:lightning' => 'yes' }, { coins: %w[bitcoin lightning], bitcoin: true, lightning: true }],
+      ['yes', { 'payment:lightning:requires_companion_app' => 'yes' },
+       { coins: %w[bitcoin lightning lightning_companion_app], bitcoin: true, lightning: true }],
       ['yes', { 'payment:lightning_contactless' => 'yes' },
        { coins: %w[bitcoin lightning_contactless], bitcoin: true, contact_less: true }],
       ['no', { 'payment:onchain' => 'yes' }, { coins: %w[bitcoin], bitcoin: true }],
       ['no', { 'payment:lightning' => 'yes' }, { coins: %w[lightning], lightning: true }],
+      ['no', { 'payment:lightning:requires_companion_app' => 'yes' },
+       { coins: %w[lightning lightning_companion_app], lightning: true }],
       ['no', { 'payment:lightning_contactless' => 'yes' }, { coins: %w[lightning_contactless], contact_less: true }]
     ].each do |currency, payments, expected|
       test "should map the coins of currency:XBT=#{currency} with #{payments}" do

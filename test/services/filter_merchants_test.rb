@@ -19,16 +19,17 @@ class FilterMerchantsTest < ActiveSupport::TestCase
   # Coins, onchain only => kinds of the listed merchants
   [
     [[], true, %i[onchain june]],
-    [[], false, %i[onchain lightning contactless june]],
+    [[], false, %i[onchain lightning companion contactless june]],
     [['bitcoin'], true, %i[onchain]],
-    [['bitcoin'], false, %i[onchain lightning contactless]],
-    [['lightning'], false, %i[onchain lightning contactless]],
+    [['bitcoin'], false, %i[onchain lightning companion contactless]],
+    [['lightning'], false, %i[onchain lightning companion contactless]],
     [['lightning'], true, %i[onchain]]
   ].each do |coins, onchain_only, kinds|
     test "should list the #{kinds.to_sentence} merchants for #{coins} with onchain only at #{onchain_only}" do
       merchants = {
         onchain: FactoryBot.create(:merchant, :bitcoin, :lightning, :monero),
         lightning: FactoryBot.create(:merchant, :lightning),
+        companion: FactoryBot.create(:merchant, :lightning_companion_app),
         contactless: FactoryBot.create(:merchant, :lightning_contactless),
         june: FactoryBot.create(:merchant, :june)
       }

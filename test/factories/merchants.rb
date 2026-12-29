@@ -14,6 +14,11 @@ FactoryBot.define do
       lightning { true }
     end
 
+    trait :lightning_companion_app do
+      lightning { true }
+      coins { %w[lightning lightning_companion_app] }
+    end
+
     trait :lightning_contactless do
       contact_less { true }
     end
@@ -28,7 +33,7 @@ FactoryBot.define do
 
     after(:build) do |merchant|
       merchant.coins << :bitcoin if merchant.bitcoin?
-      merchant.coins << :lightning if merchant.lightning?
+      merchant.coins << :lightning if merchant.lightning? && merchant.coins.exclude?('lightning')
       merchant.coins << :lightning_contactless if merchant.contact_less?
       merchant.coins << :monero if merchant.monero?
       merchant.coins << :june if merchant.june?

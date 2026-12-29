@@ -7,6 +7,7 @@ module Merchants
     COIN_PREDICATES = {
       'bitcoin' => :bitcoin?,
       'lightning' => :lightning?,
+      'lightning_companion_app' => :lightning_companion_app?,
       'lightning_contactless' => :contact_less?,
       'monero' => :monero?,
       'june' => :june?,
@@ -203,8 +204,15 @@ module Merchants
       properties['currency:XBT'] == 'yes' || properties['payment:onchain'] == 'yes'
     end
 
+    # Lightning is also accepted when it requires a companion app: the
+    # merchant is handled as a classic Lightning one, the condition is
+    # only displayed from the `lightning_companion_app` coin name.
     def lightning?
-      properties['payment:lightning'] == 'yes'
+      properties['payment:lightning'] == 'yes' || lightning_companion_app?
+    end
+
+    def lightning_companion_app?
+      properties['payment:lightning:requires_companion_app'] == 'yes'
     end
 
     def contact_less?
