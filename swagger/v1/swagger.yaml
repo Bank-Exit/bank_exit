@@ -204,6 +204,7 @@ components:
             description:
               type: string
               nullable: true
+              description: In the locale of the request, falling back on the English one.
               example: A nice café located downtown.
             category:
               type: string

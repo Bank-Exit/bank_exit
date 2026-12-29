@@ -1,4 +1,6 @@
 class Merchant < ApplicationRecord
+  extend Mobility
+
   include Deletable
   include WithLogoAndBanner
   include WithRating
@@ -10,7 +12,17 @@ class Merchant < ApplicationRecord
            as: :commentable, class_name: 'Comment',
            inverse_of: :commentable, dependent: nil
 
-  SEARCHABLE_COLUMNS = %i[name description full_address category].freeze
+  # The description is localized through Mobility (backend :column): one
+  # `description_<locale>` column per locale, filled with the matching OSM
+  # `description:<locale>` key only. Columns without their own key stay nil
+  # and fall back on the English column at read time (I18n fallbacks); the
+  # English column also holds the default texts, resolved at synchronization
+  # time by {Merchants::FeatureMapper}.
+  translates :description, backend: :column
+
+  # Columns searched by `by_query`, besides the description column of the
+  # current locale.
+  SEARCHABLE_COLUMNS = %i[name full_address category].freeze
   WAY_IDENTIFIER_SUFFIX = '~'.freeze
 
   RECENTLY_ADDED_PERIOD = 14.days
@@ -36,7 +48,13 @@ class Merchant < ApplicationRecord
     # A blank query matches every merchant (e.g. `/search` without params).
     pattern = "%#{sanitize_sql_like(query.to_s)}%"
 
-    SEARCHABLE_COLUMNS
+    # The description lives in one column per locale: the column of the
+    # current locale is searched, plus the English one when different, as
+    # English texts are displayed as fallback.
+    columns = [*SEARCHABLE_COLUMNS, :"description_#{I18n.locale}"]
+    columns << :description_en unless I18n.locale == I18n.default_locale
+
+    columns
       .map { |column| where(arel_table[column].matches(pattern, '\\')) }
       .reduce(where(identifier: query), :or)
   }
@@ -234,9 +252,9 @@ class Merchant < ApplicationRecord
   def to_directory!
     directory = build_directory(
       name_en: name,
-      description_en: description,
+      description_en: description(locale: :en),
       name_fr: name,
-      description_fr: description,
+      description_fr: description(locale: :fr),
       enabled: false
     )
 
@@ -295,7 +313,6 @@ end
 #  original_identifier   :string
 #  name                  :string
 #  slug                  :string
-#  description           :text
 #  house_number          :string
 #  street                :string
 #  postcode              :string
@@ -347,6 +364,11 @@ end
 #  gold                  :boolean          default(FALSE), not null
 #  time_zone             :string
 #  opening_slots         :json
+#  description_en        :text
+#  description_fr        :text
+#  description_es        :text
+#  description_de        :text
+#  description_it        :text
 #
 # Indexes
 #
@@ -356,7 +378,6 @@ end
 #  index_merchants_on_country              (country)
 #  index_merchants_on_created_at           (created_at)
 #  index_merchants_on_deleted_at           (deleted_at)
-#  index_merchants_on_description          (description)
 #  index_merchants_on_full_address         (full_address)
 #  index_merchants_on_identifier           (identifier)
 #  index_merchants_on_june                 (june)

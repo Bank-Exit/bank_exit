@@ -210,6 +210,46 @@ class MerchantTest < ActiveSupport::TestCase
     end
   end
 
+  test 'should search the description of the current locale and its English fallback' do
+    french = I18n.with_locale(:fr) do
+      FactoryBot.create(:merchant, description: 'Boulangerie')
+    end
+    english = FactoryBot.create(:merchant, description: 'Dentist bakery')
+
+    I18n.with_locale(:fr) do
+      assert_contains_exactly [french], Merchant.by_query('boulangerie')
+      assert_contains_exactly [english], Merchant.by_query('dentist')
+    end
+  end
+
+  test 'should give the description of the current locale' do
+    merchant = FactoryBot.create(
+      :merchant, description_en: 'Fresh bread', description_fr: 'Pain frais'
+    )
+
+    I18n.with_locale(:fr) { assert_equal 'Pain frais', merchant.description }
+    I18n.with_locale(:en) { assert_equal 'Fresh bread', merchant.description }
+  end
+
+  test 'should write the description of the current locale column' do
+    merchant = I18n.with_locale(:fr) do
+      FactoryBot.create(:merchant, description: 'Pain frais')
+    end
+
+    assert_equal 'Pain frais', merchant.reload.description_fr
+    assert_nil merchant.description_en
+  end
+
+  test 'should read no description from a new merchant' do
+    assert_nil Merchant.new.description
+  end
+
+  test 'should fall back on the English column' do
+    merchant = FactoryBot.create(:merchant, description_en: 'Fresh bread')
+
+    I18n.with_locale(:fr) { assert_equal 'Fresh bread', merchant.description }
+  end
+
   test 'should search the merchants by exact identifier' do
     merchant = FactoryBot.create(:merchant, identifier: 'dentist')
     FactoryBot.create(:merchant, identifier: 'dent')

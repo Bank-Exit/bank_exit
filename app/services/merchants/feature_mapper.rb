@@ -35,7 +35,7 @@ module Merchants
         original_identifier: original_id,
         name: name,
         slug: slug,
-        description: description,
+        **descriptions,
 
         house_number: house_number,
         street: street,
@@ -100,8 +100,41 @@ module Merchants
       name.parameterize
     end
 
-    def description
-      properties['description'] || properties['note']
+    # One `description_<locale>` column per available locale, filled with the
+    # `description:<locale>` key of the same locale only: a column without
+    # its own key stays nil and falls back on the English column at read
+    # time (I18n fallbacks). The English column additionally holds the plain
+    # `description` key, then the first present `description:<locale>` value
+    # — a present but untranslated text is preferred to none — then `note`,
+    # so every reader finds a text whenever a description key exists.
+    #
+    # @return [Hash{Symbol => String, nil}] column name => description
+    def descriptions
+      I18n.available_locales.to_h do |locale|
+        [:"description_#{locale}", description_for(locale)]
+      end
+    end
+
+    def description_for(locale)
+      own = properties["description:#{locale}"].presence
+      return own if own || locale != I18n.default_locale
+
+      english_description
+    end
+
+    # Text of the English column when it has no own `description:en` key.
+    def english_description
+      properties['description'].presence ||
+        first_localized_description ||
+        properties['note'].presence
+    end
+
+    # First present `description:<locale>` value, in the available locales
+    # order, else nil.
+    def first_localized_description
+      I18n.available_locales.map(&:to_s).filter_map do |locale|
+        properties["description:#{locale}"].presence
+      end.first
     end
 
     # Address

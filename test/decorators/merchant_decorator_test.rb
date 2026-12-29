@@ -168,6 +168,25 @@ class MerchantDecoratorTest < ActiveSupport::TestCase
     assert_equal 'geo:1.1,2.2?q=1.1,2.2(Caf%C3%A9%20%26%20Co)', merchant.geo_uri
   end
 
+  test 'should give the description of the current locale' do
+    merchant = FactoryBot.build(
+      :merchant, description_en: 'Fresh bread', description_fr: 'Pain frais'
+    )
+    decorator = merchant.decorate
+
+    I18n.with_locale(:fr) do
+      assert_equal 'Pain frais', decorator.description
+      assert_predicate decorator, :description?
+    end
+  end
+
+  test 'should have no description without any' do
+    decorator = FactoryBot.build(:merchant).decorate
+
+    assert_nil decorator.description
+    assert_not_predicate decorator, :description?
+  end
+
   private
 
   def decorate(**)

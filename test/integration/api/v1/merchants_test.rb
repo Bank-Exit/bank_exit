@@ -95,6 +95,29 @@ module API
         assert_includes json['links'], 'self'
       end
 
+      test 'should return the description in the locale of the request' do
+        @merchant.update!(description_en: 'Fresh bread', description_fr: 'Pain frais')
+
+        api_get @show_path
+
+        assert_api_conform status: 200
+        assert_equal 'Fresh bread', json.dig('data', 'attributes', 'description')
+
+        api_get @show_path.sub('/en/', '/fr/')
+
+        assert_api_conform status: 200
+        assert_equal 'Pain frais', json.dig('data', 'attributes', 'description')
+      end
+
+      test 'should fall back on the English description' do
+        @merchant.update!(description_en: 'Fresh bread')
+
+        api_get @show_path.sub('/en/', '/fr/')
+
+        assert_api_conform status: 200
+        assert_equal 'Fresh bread', json.dig('data', 'attributes', 'description')
+      end
+
       test 'should return a way merchant by its public identifier' do
         FactoryBot.create(:merchant, identifier: '123', original_identifier: 'way/123')
 

@@ -70,6 +70,82 @@ module Merchants
       end
     end
 
+    test 'should map the plain description to the English column only' do
+      attributes = map_feature({ 'description' => 'Fresh bread' })
+
+      assert_equal 'Fresh bread', attributes[:description_en]
+      assert_nil attributes[:description_fr]
+    end
+
+    test 'should prefer the localized description keys' do
+      properties = {
+        'description' => 'Fresh bread',
+        'description:en' => 'Fresh bread in English',
+        'description:fr' => 'Pain frais'
+      }
+      attributes = map_feature(properties)
+
+      assert_equal 'Fresh bread in English', attributes[:description_en]
+      assert_equal 'Pain frais', attributes[:description_fr]
+    end
+
+    test 'should leave the columns without their own key nil' do
+      properties = { 'description:en' => 'Fresh bread', 'description:fr' => 'Pain frais' }
+      attributes = map_feature(properties)
+
+      assert_nil attributes[:description_es]
+      assert_nil attributes[:description_de]
+      assert_nil attributes[:description_it]
+    end
+
+    test 'should promote a lone localized description to the English column' do
+      attributes = map_feature({ 'description:fr' => 'Pain frais' })
+
+      assert_equal 'Pain frais', attributes[:description_fr]
+      assert_equal 'Pain frais', attributes[:description_en]
+      assert_nil attributes[:description_es]
+    end
+
+    test 'should map the note to the English column only' do
+      attributes = map_feature({ 'note' => 'Some note' })
+
+      assert_equal 'Some note', attributes[:description_en]
+      assert_nil attributes[:description_fr]
+    end
+
+    test 'should prefer the description to the note' do
+      attributes = map_feature({ 'description' => 'Fresh bread', 'note' => 'Some note' })
+
+      assert_equal 'Fresh bread', attributes[:description_en]
+    end
+
+    test 'should prefer a localized description to the note' do
+      attributes = map_feature({ 'note' => 'Some note', 'description:fr' => 'Pain frais' })
+
+      assert_equal 'Pain frais', attributes[:description_en]
+    end
+
+    test 'should prefer the plain description to another locale one' do
+      attributes = map_feature({ 'description' => 'Fresh bread', 'description:fr' => 'Pain frais' })
+
+      assert_equal 'Fresh bread', attributes[:description_en]
+      assert_equal 'Pain frais', attributes[:description_fr]
+    end
+
+    test 'should keep a blank localized description nil' do
+      attributes = map_feature({ 'description:en' => 'Fresh bread', 'description:fr' => '' })
+
+      assert_equal 'Fresh bread', attributes[:description_en]
+      assert_nil attributes[:description_fr]
+    end
+
+    test 'should map no description without any key' do
+      attributes = map_feature({})
+
+      assert_nil attributes[:description_en]
+      assert_nil attributes[:description_fr]
+    end
+
     %w[addr:country contact:country].each do |key|
       test "should not map the country from #{key}" do
         assert_not_includes map_feature(PROPERTIES.merge(key => 'France')).keys, :country
