@@ -1,7 +1,7 @@
 <%# locals: (merchant:) %>
 
 <% if merchant.opening_hours.present? %>
-  <%= render "application/section",
+  <%= render "application/section_card",
         title: Merchant.human_attribute_name(:opening_hours),
         icon: "clock" do %>
     <%= render "merchants/opening_hours", merchant: merchant %>

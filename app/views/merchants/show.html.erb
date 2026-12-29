@@ -147,7 +147,7 @@
             merchant: @merchant %>
 
       <% if @merchant.all_contacts.any? %>
-        <%= render "application/section", title: t("contact"), icon: "contact" do %>
+        <%= render "application/section_card", title: t("contact"), icon: "contact" do %>
           <%= render "merchants/contacts", merchant: @merchant %>
         <% end %>
       <% end %>

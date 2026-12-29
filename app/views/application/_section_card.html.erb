@@ -1,0 +1,31 @@
+<%# locals: (title:, icon:, invalid: false) %>
+
+<section
+  class="<%= class_names(
+    "rounded-box border border-base-content/10 bg-base-100 shadow-sm",
+    "border-error": invalid
+  ) %>"
+>
+  <div
+    class="
+      rounded-t-box bg-linear-to-br from-primary/15 to-primary/5 px-5 py-4
+    "
+  >
+    <h2 class="flex items-center gap-3 font-bold text-primary uppercase">
+      <span
+        class="
+          flex size-9 shrink-0 items-center justify-center rounded-full
+          bg-primary text-primary-content
+        "
+      >
+        <%= lucide_icon icon, class: "size-5", "aria-hidden": true %>
+      </span>
+
+      <%= title %>
+    </h2>
+  </div>
+
+  <div class="space-y-3 p-5">
+    <%= yield %>
+  </div>
+</section>
