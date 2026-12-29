@@ -16,7 +16,7 @@
 
 - identifier: cheque
   title: Los cheques
-  overview: Generar cheques imprimibles para regalar o entregar Monero.
+  overview: Generar cheques imprimibles para regalar o entregar Monero, Bitcoin o June.
   content_origin: ai_assisted
 
 - identifier: cryptobox

@@ -16,7 +16,7 @@
 
 - identifier: cheque
   title: Assegni
-  overview: Genera assegni stampabili per regalare o trasferire Monero.
+  overview: Genera assegni stampabili per regalare o trasferire Monero, Bitcoin o June.
   content_origin: ai_assisted
 
 - identifier: cryptobox

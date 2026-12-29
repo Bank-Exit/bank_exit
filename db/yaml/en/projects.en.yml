@@ -16,7 +16,7 @@
 
 - identifier: cheque
   title: Cheques
-  overview: Generate printable cheques to give or pass on Monero.
+  overview: Generate printable cheques to give or pass on Monero, Bitcoin or June.
   content_origin: ai_assisted
 
 - identifier: cryptobox

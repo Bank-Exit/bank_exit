@@ -16,7 +16,7 @@
 
 - identifier: cheque
   title: Les chèques
-  overview: Générer des chèques imprimables pour offrir ou transmettre du Monero.
+  overview: Générer des chèques imprimables pour offrir ou transmettre du Monero, du Bitcoin ou de la June.
   content_origin: ai_assisted
 
 - identifier: cryptobox
