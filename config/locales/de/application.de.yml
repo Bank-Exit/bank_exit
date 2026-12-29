@@ -3,6 +3,11 @@ de:
     nav:
       admin_area: Adminbereich
 
+    first_payment:
+      title: Erste Zahlung
+      intro: "Noch nie mit Krypto bezahlt? Unsere geführten Wege führen dich Schritt für Schritt."
+      cta: Wege entdecken
+
     flash:
       error_details: "Fehlerdetails"
       backtrace: "Aufrufstapel"

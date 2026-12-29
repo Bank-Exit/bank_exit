@@ -141,7 +141,7 @@ class MerchantsTest < ActionDispatch::IntegrationTest
 
       get "/en/merchants/#{merchant.identifier}"
 
-      assert_select '#first_payment a[href="/en/tutorials/cakewallet-monero"]'
+      assert_select '#first_payment a[href="/en/journey"]'
     end
 
     KYC_BADGES.each do |ask_kyc, badge|

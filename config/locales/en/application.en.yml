@@ -3,6 +3,11 @@ en:
     nav:
       admin_area: Admin area
 
+    first_payment:
+      title: First payment
+      intro: "Never paid in crypto? Our guided journeys walk you through it step by step."
+      cta: Discover the journeys
+
     flash:
       error_details: "Error details"
       backtrace: "Backtrace"

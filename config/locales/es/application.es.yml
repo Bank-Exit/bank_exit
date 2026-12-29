@@ -3,6 +3,11 @@ es:
     nav:
       admin_area: Área de administración
 
+    first_payment:
+      title: Primer pago
+      intro: "¿Nunca ha pagado en cripto? Nuestros recorridos guiados le acompañan paso a paso."
+      cta: Descubrir los recorridos
+
     flash:
       error_details: "Detalles del error"
       backtrace: "Pila de llamadas"

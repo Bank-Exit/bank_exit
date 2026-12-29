@@ -305,6 +305,20 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
     assert_equal 'grid', session[:directories_display]
   end
 
+  test 'should guide the first payment of a directory' do
+    get "/en/directory/#{@directory.id}"
+
+    assert_select '#first_payment a[href="/en/journey"]'
+  end
+
+  test 'should not guide the first payment of a directory without coin' do
+    directory = FactoryBot.create(:directory)
+
+    get "/en/directory/#{directory.id}"
+
+    assert_select '#first_payment', count: 0
+  end
+
   test 'should keep the remembered display mode when the given one is unknown' do
     get '/en/directory', params: { display: 'table' }
     get '/en/directory', params: { display: 'unknown' }

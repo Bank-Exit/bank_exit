@@ -1,0 +1,51 @@
+<%# locals: (coins:) %>
+
+<%# Not an `application/section`: this block is our content, not the record's data. %>
+<% if coins.any? %>
+  <section
+    class="
+      overflow-hidden rounded-box border border-base-content/10 bg-base-100
+      shadow-sm
+    "
+    id="first_payment"
+  >
+    <div
+      class="
+        relative overflow-hidden bg-linear-to-br from-primary/15 to-primary/5
+        p-5
+      "
+    >
+      <%= lucide_icon "graduation-cap",
+            class: "
+              absolute -right-4 -bottom-6 size-28 -rotate-12 text-primary/10
+            ",
+            "aria-hidden": true %>
+
+      <div class="relative space-y-3">
+        <h2 class="flex items-center gap-3 font-bold text-primary uppercase">
+          <span
+            class="
+              flex size-9 shrink-0 items-center justify-center rounded-full
+              bg-primary text-primary-content
+            "
+          >
+            <%= lucide_icon "graduation-cap",
+                  class: "size-5",
+                  "aria-hidden": true %>
+          </span>
+
+          <%= t(".title") %>
+        </h2>
+
+        <p class="text-sm text-base-content/80">
+          <%= t(".intro") %>
+        </p>
+
+        <%= link_to journey_path, class: "btn btn-primary" do %>
+          <%= lucide_icon "route", class: "size-5", "aria-hidden": true %>
+          <%= t(".cta") %>
+        <% end %>
+      </div>
+    </div>
+  </section>
+<% end %>

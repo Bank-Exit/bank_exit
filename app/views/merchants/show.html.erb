@@ -152,7 +152,7 @@
         <% end %>
       <% end %>
 
-      <%= render "merchants/view_sections/first_payment", merchant: @merchant %>
+      <%= render "application/first_payment", coins: @merchant.pretty_coins %>
 
       <%= render "merchants/last_survey_on", merchant: @merchant %>
     </aside>

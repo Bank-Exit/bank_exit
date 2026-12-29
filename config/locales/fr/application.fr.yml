@@ -3,6 +3,11 @@ fr:
     nav:
       admin_area: Espace admin
 
+    first_payment:
+      title: Premier paiement
+      intro: "Jamais payé en crypto ? Nos parcours guidés vous accompagnent pas à pas."
+      cta: Découvrir les parcours
+
     flash:
       error_details: "Détails de l'erreur"
       backtrace: "Pile d'appels"

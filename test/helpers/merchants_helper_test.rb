@@ -58,27 +58,7 @@ class MerchantsHelperTest < ActionView::TestCase
     assert_equal 'Last check date not specified', view.last_survey_label(merchant)
   end
 
-  {
-    monero: %w[crash-course cakewallet-monero monero-nokyc cheque],
-    lightning: %w[crash-course bitcoin-nokyc cheque],
-    june: %w[cheque]
-  }.each do |coin, identifiers|
-    test "should offer the first payment guides of #{coin}" do
-      guides = view.first_payment_guides(decorate_merchant(coin))
-
-      assert_equal identifiers, guides.pluck(:identifier)
-    end
-  end
-
-  test 'should offer no first payment guide without coin' do
-    assert_empty view.first_payment_guides(MerchantDecorator.new(FactoryBot.build(:merchant)))
-  end
-
   private
-
-  def decorate_merchant(coin)
-    MerchantDecorator.new(FactoryBot.build(:merchant, coin))
-  end
 
   def render_badge(attributes, **)
     merchant = MerchantDecorator.new(FactoryBot.build(:merchant, **attributes))
