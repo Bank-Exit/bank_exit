@@ -313,6 +313,14 @@ class MerchantTest < ActiveSupport::TestCase
     assert_contains_exactly merchants, Merchant.by_query('123')
   end
 
+  test 'should export only the wallet coins to the directory' do
+    merchant = FactoryBot.create(:merchant, coins: %i[bitcoin lightning_contactless])
+
+    directory = merchant.to_directory!
+
+    assert_equal %w[bitcoin], directory.coin_wallets.map(&:coin)
+  end
+
   private
 
   def create_osm_merchant(type, slug: nil)

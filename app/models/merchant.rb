@@ -226,7 +226,9 @@ class Merchant < ApplicationRecord
 
     directory.build_address(label: full_address) if full_address.present?
 
-    Array(coins).each do |coin|
+    # Only the coins handled by a wallet: the Lightning variants
+    # (contactless, companion app) are not wallets of their own.
+    (Array(coins).map(&:to_s) & CoinWallet.coins.keys).each do |coin|
       directory.coin_wallets.new(coin: coin)
     end
 
