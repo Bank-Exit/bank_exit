@@ -68,7 +68,7 @@
             -space-x-3 max-md:px-3 lg:shrink-0
           "
         >
-          <% coins = @merchant.pretty_coins %>
+          <% coins = @merchant.displayed_coins %>
           <%= render coins, group: true, among: coins.map(&:identifier) %>
 
           <% unless @merchant.ask_kyc.nil? %>

@@ -49,6 +49,14 @@ class CoinsTest < ActionDispatch::IntegrationTest
     assert_select 'a[href=?]', coin_en_path(id: 'monero', among: %w[monero bitcoin])
   end
 
+  test 'should render the Lightning companion app coin in its modal' do
+    get '/en/coins/bitcoin-lightning-network-companion-app', as: :turbo_stream
+
+    assert_response :ok
+    assert_includes response.body, 'logo-lightning_companion_app'
+    assert_includes response.body, 'companion app'
+  end
+
   private
 
   def assert_browse_link(selector, coin, among)

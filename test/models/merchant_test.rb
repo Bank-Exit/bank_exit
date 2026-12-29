@@ -21,6 +21,20 @@ class MerchantTest < ActiveSupport::TestCase
     assert_not_predicate FactoryBot.build(:merchant, created_at: 15.days.ago), :recently_added?
   end
 
+  test 'should detect the Lightning companion app condition from the coins' do
+    assert_predicate FactoryBot.build(:merchant, :lightning_companion_app), :lightning_companion_app?
+    assert_not_predicate FactoryBot.build(:merchant, :lightning), :lightning_companion_app?
+    assert_not_predicate FactoryBot.build(:merchant), :lightning_companion_app?
+  end
+
+  test 'should replace the classic Lightning name with the companion app variant in the displayed coins' do
+    companion = FactoryBot.build(:merchant, :bitcoin, :lightning_companion_app)
+    classic = FactoryBot.build(:merchant, :lightning)
+
+    assert_equal %w[lightning_companion_app bitcoin], companion.displayed_coin_names
+    assert_equal %w[lightning], classic.displayed_coin_names
+  end
+
   test 'should count the available merchants of each valid country' do
     FactoryBot.create_list(:merchant, 2, country: 'FR')
     FactoryBot.create(:merchant, country: 'FR', deleted_at: Time.current)

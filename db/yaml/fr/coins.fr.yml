@@ -47,6 +47,16 @@
   links:
     - https://planb.academy/fr/courses/theorie-du-lightning-network-34bd43ef-6683-4a5c-b239-7cb1e40a4aeb
 
+- identifier: bitcoin-lightning-network-companion-app
+  name: Bitcoin Lightning Network
+  short_name: Bitcoin LN
+  ticker: LN
+  description:
+    - Cette variante du Lightning Network ne peut être payée qu’avec l’application dédiée choisie par le commerçant, une « companion app » comme MoneyBadger. Votre portefeuille Lightning habituel n’y fonctionne pas.
+    - Sur la carte et sur la fiche du commerçant, son logo Lightning prend la forme d’un téléphone pour signaler cette condition. Vérifiez la fiche avant de vous déplacer. Si le Lightning classique y est accepté, votre portefeuille habituel suffira.
+  usage: Paiements instantanés avec application dédiée
+  links: []
+
 - identifier: bitcoin-lightning-network-contactless
   name: Bitcoin Lightning Network
   short_name: Bitcoin LN

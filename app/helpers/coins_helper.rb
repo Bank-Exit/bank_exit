@@ -3,12 +3,20 @@ module CoinsHelper
   # the same logo.
   COIN_LOGO_ALIASES = {
     'bitcoin-lightning-network' => 'lightning',
+    'bitcoin-lightning-network-companion-app' => 'lightning_companion_app',
     'bitcoin-lightning-network-contactless' => 'lightning_contactless',
     'contact_less' => 'lightning_contactless'
   }.freeze
 
   def icon_by_coin(coin)
     "coins/logo-#{COIN_LOGO_ALIASES.fetch(coin.to_s, coin)}.svg"
+  end
+
+  # Label of a coin variant, e.g. "LN sans contact" for the contactless
+  # Lightning, from the merchant attribute translations.
+  def coin_variant_label(coin)
+    name = COIN_LOGO_ALIASES.fetch(coin.identifier, coin.identifier)
+    Merchant.human_attribute_name(name, default: coin.display_name)
   end
 
   # Logos of the coins suggested by the header search. Not in the cached
@@ -25,7 +33,7 @@ module CoinsHelper
   def map_path_for_coin(coin)
     case COIN_LOGO_ALIASES.fetch(coin.to_s, coin.to_s)
     when 'bitcoin' then maps_path(coins: ['bitcoin'], onchain_only: '1')
-    when 'lightning', 'lightning_contactless' then maps_path(coins: ['bitcoin'])
+    when 'lightning', 'lightning_companion_app', 'lightning_contactless' then maps_path(coins: ['bitcoin'])
     else maps_path(coins: [coin])
     end
   end
@@ -33,7 +41,7 @@ module CoinsHelper
   # @param html_options [Hash] extra HTML attributes, `class:` is merged
   def group_coins_list(coins, with_logo: true, size: 'w-12', **html_options, &)
     items = coins.map do |coin|
-      name = coin.to_s.capitalize
+      name = Merchant.human_attribute_name(coin.to_s, default: coin.to_s.capitalize)
 
       tag.div(class: 'avatar', title: name) do
         tag.div(class: size) do

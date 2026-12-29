@@ -3,7 +3,7 @@ class StatisticsPresenter < ApplicationPresenter
   NORTH_AMERICA_COUNTRIES = %w[CA US MX CU SV AU NZ].freeze
   SOUTH_AMERICA_COUNTRIES = %w[BR AR BO PY UY CL].freeze
   AFRICA_COUNTRIES = %w[ZA KE ZM RE].freeze
-  BITCOIN_COINS = %w[bitcoin lightning lightning_contactless].freeze
+  BITCOIN_COINS = %w[bitcoin lightning lightning_companion_app lightning_contactless].freeze
   MAIN_COUNTRIES_LIMIT = 12
   MAIN_CATEGORIES = %w[bar cafe restaurant grocery farm].freeze
   PODIUM_SIZE = 3

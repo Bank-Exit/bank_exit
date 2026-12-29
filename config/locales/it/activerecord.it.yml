@@ -19,6 +19,7 @@ merchant_attributes: &merchant_attributes
   june: June
   contact_less: LN senza contatto
   lightning_contactless: LN senza contatto
+  lightning_companion_app: LN con app dedicata
   gold: Oro
   silver: Argento
   coins: Monete

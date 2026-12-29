@@ -1,7 +1,9 @@
 class MerchantDecorator < ProfessionalDecorator
   include Rails.application.routes.url_helpers
 
-  # Stored coin name => ticker.
+  # Stored coin name => ticker. The companion app name is omitted:
+  # `Merchants::FeatureMapper` always records the `lightning` name next
+  # to it, which already gives the BTC-LN ticker.
   TICKERS = {
     bitcoin: 'BTC',
     monero: 'XMR',
@@ -12,15 +14,16 @@ class MerchantDecorator < ProfessionalDecorator
     gold: 'XAU'
   }.freeze
 
-  # Merchant predicate => `Coin` identifier.
-  COIN_IDENTIFIERS = {
-    monero?: 'monero',
-    june?: 'june',
-    bitcoin?: 'bitcoin',
-    lightning?: 'bitcoin-lightning-network',
-    contact_less?: 'bitcoin-lightning-network-contactless',
-    silver?: 'silver',
-    gold?: 'gold'
+  # Coin name of the `coins` column => `Coin` identifier.
+  COIN_NAME_IDENTIFIERS = {
+    'bitcoin' => 'bitcoin',
+    'lightning' => 'bitcoin-lightning-network',
+    'lightning_companion_app' => 'bitcoin-lightning-network-companion-app',
+    'lightning_contactless' => 'bitcoin-lightning-network-contactless',
+    'monero' => 'monero',
+    'june' => 'june',
+    'silver' => 'silver',
+    'gold' => 'gold'
   }.freeze
 
   # @param category [String, nil]
@@ -122,10 +125,15 @@ class MerchantDecorator < ProfessionalDecorator
     }
   end
 
+  # Every accepted coin, e.g. for the meta description.
   def pretty_coins
-    identifiers = COIN_IDENTIFIERS.filter_map { |predicate, identifier| identifier if public_send(predicate) }
+    coins_for(coins)
+  end
 
-    Coin.find_all(identifiers)
+  # The coins displayed on the merchant page, selected by the model from
+  # the coin names.
+  def displayed_coins
+    coins_for(displayed_coin_names)
   end
 
   # Description for the search engines: a sentence built from the coins,
@@ -139,6 +147,12 @@ class MerchantDecorator < ProfessionalDecorator
   end
 
   private
+
+  # @param names [Array<String>] coin names of the `coins` column
+  # @return [Array<Coin>] the coins of these names, in the YAML file order
+  def coins_for(names)
+    Coin.find_all(names.map(&:to_s).filter_map { COIN_NAME_IDENTIFIERS[it] })
+  end
 
   def accepted_coins_sentence
     coin_names = pretty_coins.map { it.bitcoin_ln? ? 'Bitcoin Lightning' : it.name }.uniq

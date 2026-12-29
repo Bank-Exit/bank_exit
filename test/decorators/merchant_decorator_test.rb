@@ -135,12 +135,24 @@ class MerchantDecoratorTest < ActiveSupport::TestCase
   {
     %w[bitcoin monero] => %w[BTC XMR],
     %w[lightning lightning_contactless] => %w[BTC-LN],
+    %w[lightning lightning_companion_app] => %w[BTC-LN],
     %w[silver gold] => %w[XAG XAU],
     %w[june foobar] => %w[G1]
   }.each do |coins, tickers|
     test "should list the tickers of #{coins.to_sentence}" do
       assert_equal tickers, decorate(coins: coins).ticker_coins
     end
+  end
+
+  test 'should display the companion app variant instead of the classic Lightning coin' do
+    companion = FactoryBot.build(:merchant, :bitcoin, :lightning_companion_app).decorate
+    classic = FactoryBot.build(:merchant, :lightning).decorate
+
+    assert_equal %w[bitcoin bitcoin-lightning-network-companion-app],
+                 companion.displayed_coins.map(&:identifier)
+    assert_equal %w[bitcoin bitcoin-lightning-network bitcoin-lightning-network-companion-app],
+                 companion.pretty_coins.map(&:identifier)
+    assert_equal classic.pretty_coins.map(&:identifier), classic.displayed_coins.map(&:identifier)
   end
 
   test 'should consider a Nostr contact as a social network' do

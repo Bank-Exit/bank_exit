@@ -110,6 +110,7 @@ class StatisticsTest < ActionDispatch::IntegrationTest
   test 'should group the Bitcoin payments in the coins of the world' do
     FactoryBot.create(:merchant, :bitcoin, :lightning, :lightning_contactless)
     FactoryBot.create(:merchant, :lightning)
+    FactoryBot.create(:merchant, :lightning_companion_app)
 
     get '/en/stats'
 
@@ -118,9 +119,10 @@ class StatisticsTest < ActionDispatch::IntegrationTest
 
     assert_equal 'Bitcoin & LN', bitcoin.at_css('.chart-label a').text.squish
     assert_equal maps_en_path(coins: ['bitcoin']), bitcoin.at_css('.chart-label a')['href']
-    assert_equal '2', bitcoin.at_css('.chart-bar').text.squish
+    assert_equal '3', bitcoin.at_css('.chart-bar').text.squish
     assert_nil details['open']
-    assert_equal ['Bitcoin onchain 1', 'Lightning Network 2', 'LN contactless 1'], texts(details.css('li'))
+    assert_equal ['Bitcoin onchain 1', 'Lightning Network 3', 'LN companion app 1', 'LN contactless 1'],
+                 texts(details.css('li'))
   end
 
   test 'should group the Bitcoin payments in the coins of France' do

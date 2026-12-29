@@ -196,6 +196,22 @@ class Merchant < ApplicationRecord
     category == 'atm'
   end
 
+  # Whether Lightning requires a companion app, recorded in the `coins`
+  # column by the synchronization next to the `lightning` name: the
+  # merchant is otherwise handled as a classic Lightning one.
+  def lightning_companion_app?
+    coins.map(&:to_s).include?('lightning_companion_app')
+  end
+
+  # Coin names displayed on the site: the companion app variant replaces
+  # the classic Lightning one.
+  def displayed_coin_names
+    names = coins.map(&:to_s)
+    return names unless lightning_companion_app?
+
+    names.reject { it == 'lightning' }
+  end
+
   def recently_added?
     created_at >= RECENTLY_ADDED_PERIOD.ago
   end

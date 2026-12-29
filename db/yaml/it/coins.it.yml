@@ -46,6 +46,16 @@
   usage: Pagamenti istantanei
   links: []
 
+- identifier: bitcoin-lightning-network-companion-app
+  name: Bitcoin Lightning Network
+  short_name: Bitcoin LN
+  ticker: LN
+  description:
+    - Questa variante di Lightning Network può essere pagata solo con l'app dedicata scelta dal commerciante, una companion app come MoneyBadger. Il tuo portafoglio Lightning abituale non funziona lì.
+    - Sulla mappa e sulla pagina del commerciante, il suo logo Lightning ha la forma di un telefono per segnalare questa condizione. Controlla la pagina prima di spostarti. Se accetta Lightning classico, ti basterà il tuo portafoglio abituale.
+  usage: Pagamenti istantanei con app dedicata
+  links: []
+
 - identifier: bitcoin-lightning-network-contactless
   name: Bitcoin Lightning Network
   short_name: Bitcoin LN

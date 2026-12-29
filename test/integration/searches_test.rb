@@ -63,6 +63,17 @@ class SearchesTest < ActionDispatch::IntegrationTest
     assert_contains_exactly ['Berlin XMR', 'Berlin BTC'], merchant_names
   end
 
+  test 'should show the companion app logo only in the results of a companion app merchant' do
+    FactoryBot.create(:merchant, :lightning_companion_app, name: 'Berlin LN')
+
+    get '/en/search', params: { query: 'Berlin LN' }
+
+    logos = css_select('a[href^="/en/merchants/"] img').pluck('src').grep(/logo-lightning/)
+
+    assert_equal 1, logos.size
+    assert_includes logos.sole, 'logo-lightning_companion_app'
+  end
+
   test 'should list no merchant without a known coin' do
     FactoryBot.create(:merchant, :monero)
 

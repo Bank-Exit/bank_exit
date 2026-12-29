@@ -153,6 +153,39 @@ class MerchantsTest < ActionDispatch::IntegrationTest
         assert_select ".kyc-badge-xl.#{badge}", count: 1
       end
     end
+
+    test "should show the companion app logo instead of the classic Lightning one #{layout}" do
+      merchant = FactoryBot.create(:merchant, :lightning_companion_app, *traits)
+
+      get "/en/merchants/#{merchant.identifier}"
+
+      lightning_logos = css_select('img').pluck('src').grep(/logo-lightning/)
+
+      assert_equal 1, lightning_logos.size
+      assert_includes lightning_logos.sole, 'logo-lightning_companion_app'
+    end
+
+    test "should show the classic Lightning logo without the companion app variant #{layout}" do
+      merchant = FactoryBot.create(:merchant, :lightning, *traits)
+
+      get "/en/merchants/#{merchant.identifier}"
+
+      lightning_logos = css_select('img').pluck('src').grep(/logo-lightning/)
+
+      assert_equal 1, lightning_logos.size
+      assert_not_includes lightning_logos.sole, 'companion_app'
+    end
+  end
+
+  test 'should show the companion app logo only in the popup of a companion app merchant' do
+    merchant = FactoryBot.create(:merchant, :lightning_companion_app)
+
+    get "/en/merchants/#{merchant.identifier}/popup"
+
+    lightning_logos = css_select('img').pluck('src').grep(/logo-lightning/)
+
+    assert_equal 1, lightning_logos.size
+    assert_includes lightning_logos.sole, 'logo-lightning_companion_app'
   end
 
   test 'should link a merchant to the page of its country' do
