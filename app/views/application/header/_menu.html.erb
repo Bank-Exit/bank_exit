@@ -4,7 +4,10 @@
 
 <button
   popovertarget="<%= id %>"
-  class="<%= class_names("lg:bg-base-300 lg:rounded-md": active) %>"
+  class="<%= class_names(
+    "max-lg:hidden",
+    "lg:bg-base-300 lg:rounded-md": active
+  ) %>"
 >
   <%= name %>
 </button>
