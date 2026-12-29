@@ -1,6 +1,15 @@
 require 'test_helper'
 
 class WelcomeTest < ActionDispatch::IntegrationTest
+  test 'should group the three Lightning variants in one avatar group' do
+    get '/en'
+
+    assert_select '#ln-variants.avatar-group img', count: 3
+    assert_select '#ln-variants img[src*="logo-lightning"]', count: 3
+    assert_select '#ln-variants img[src*="logo-lightning_companion_app"]', count: 1
+    assert_select '#ln-variants img[src*="logo-lightning_contactless"]', count: 1
+  end
+
   test 'should present a sample of the Monero merchants without KYC in France' do
     merchant = FactoryBot.create(:merchant, :monero, country: 'FR', ask_kyc: false, description: 'Fresh bread')
     FactoryBot.create(:merchant, :monero, country: 'FR', ask_kyc: true, name: 'KYC shop')

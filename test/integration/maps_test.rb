@@ -9,6 +9,14 @@ class MapsTest < ActionDispatch::IntegrationTest
     assert_select '#merchants_filter[action="/en/map/5/45.7831/3.0824"]'
   end
 
+  test 'should display the same coins grid as the home page' do
+    get '/en/map'
+
+    assert_select 'img[src*="logo-monero"]', minimum: 1
+    assert_select '#ln-variants.avatar-group img', count: 3
+    assert_select '#ln-variants img[src*="logo-lightning_companion_app"]', count: 1
+  end
+
   test 'should center the maps on the position of the settings' do
     Setting.current.update!(map_zoom: 9, map_latitude: -12.5, map_longitude: 40.25)
 

@@ -1,6 +1,6 @@
 <%# locals: (coins:) %>
 
-<%# Same content as `welcome/coins`, in the narrower column of the map page. %>
+<%# Same coins grid as the home page, below the map. %>
 <section
   aria-labelledby="coins-title"
   class="space-y-6 border-t-2 border-base-content/15 pt-10"
@@ -15,13 +15,5 @@
     </p>
   </div>
 
-  <%# The seven coins fit on one row on a wide screen. %>
-  <div
-    class="
-      grid grid-cols-2 items-start gap-x-4 gap-y-6 md:grid-cols-4
-      xl:grid-cols-7
-    "
-  >
-    <%= render coins %>
-  </div>
+  <%= render 'coins/grid', coins: coins %>
 </section>

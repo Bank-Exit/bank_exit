@@ -1,0 +1,46 @@
+<%# locals: (coins:) %>
+
+<%# The Lightning variants (classic, companion app, contactless) share one
+    cell: their logos overlap as a daisyUI avatar group, each linking to its
+    own coin modal. `overflow-visible` lets the hover ring and the focus
+    outline escape the clipping of the avatar group. %>
+
+<% among = coins.map(&:identifier) %>
+
+<div class="flex flex-col items-center justify-center gap-3">
+  <div
+    id="ln-variants"
+    class="avatar-group overflow-visible -space-x-4 xl:-space-x-6"
+  >
+    <% coins.each do |coin| %>
+      <div
+        class="avatar overflow-visible"
+        title="<%= coin_variant_label(coin) %>"
+      >
+        <%= link_to coin_path(id: coin.identifier, among: among),
+                    data: { turbo_stream: true } do %>
+          <div
+            class="
+              w-16 xl:w-24 rounded-full bg-white ring-2 ring-base-100
+              hover:ring-primary motion-safe:transition-colors
+            "
+          >
+            <%= image_tag icon_by_coin(coin.identifier),
+                          alt: "Logo for #{coin.name}",
+                          loading: :lazy %>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="text-center">
+    <h3 class="font-semibold text-lg">
+      <%= coins.first.display_name %>
+    </h3>
+
+    <p class="opacity-70">
+      <%= coins.map { coin_variant_label(it) }.join(' · ') %>
+    </p>
+  </div>
+</div>

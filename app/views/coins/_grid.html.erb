@@ -1,0 +1,13 @@
+<%# locals: (coins:) %>
+
+<%# Shared by the home page and the map page. The three Lightning variants
+    share one cell, right after Bitcoin. %>
+<% ln_coins, other_coins = coins.partition(&:bitcoin_ln?) %>
+<% split = other_coins.index { it.identifier == 'bitcoin' }&.next || 0 %>
+
+<%# Six cells: two rows of three on medium screens, one row on wide ones. %>
+<div class="grid grid-cols-2 items-start gap-6 md:grid-cols-3 xl:grid-cols-6">
+  <%= render other_coins.first(split) %>
+  <%= render 'coins/ln_group', coins: ln_coins if ln_coins.any? %>
+  <%= render other_coins.drop(split) %>
+</div>
