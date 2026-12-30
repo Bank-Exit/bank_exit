@@ -232,6 +232,11 @@ class StatisticsPresenter < ApplicationPresenter
   def merchants_bitcoin_coins
     counts = merchants_coins.to_h { |_, count, coin| [coin, count] }
 
+    # A companion app merchant is stored with both the `lightning` and
+    # `lightning_companion_app` names: the classic Lightning row excludes
+    # them, as {Merchant#displayed_coin_names} does on the merchant pages.
+    counts['lightning'] = counts.fetch('lightning', 0) - counts.fetch('lightning_companion_app', 0)
+
     BITCOIN_COINS.map do |coin|
       name = coin == 'bitcoin' ? 'Bitcoin onchain' : Merchant.human_attribute_name(coin)
 

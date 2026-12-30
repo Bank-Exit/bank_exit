@@ -121,7 +121,7 @@ class StatisticsTest < ActionDispatch::IntegrationTest
     assert_equal maps_en_path(coins: ['bitcoin']), bitcoin.at_css('.chart-label a')['href']
     assert_equal '3', bitcoin.at_css('.chart-bar').text.squish
     assert_nil details['open']
-    assert_equal ['Bitcoin onchain 1', 'Lightning Network 3', 'LN companion app 1', 'LN contactless 1'],
+    assert_equal ['Bitcoin onchain 1', 'Lightning Network 2', 'LN companion app 1', 'LN contactless 1'],
                  texts(details.css('li'))
   end
 

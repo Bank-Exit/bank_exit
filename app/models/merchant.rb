@@ -62,13 +62,15 @@ class Merchant < ApplicationRecord
   scope :by_category, ->(category) { where(category: category) }
   scope :by_country, ->(country) { where(country: country) }
   scope :by_continent, ->(continent) { where(continent_code: continent) }
+  # Implicit receivers only in these scopes: an explicit `Merchant.`
+  # receiver would lose the conditions of the relation they are chained on.
   scope :bitcoin_onchain, -> { where(bitcoin: true) }
   scope :lightning, -> { where(lightning: true).or(where(contact_less: true)) }
-  scope :bitcoin, -> { bitcoin_onchain.or(Merchant.lightning) }
+  scope :bitcoin, -> { bitcoin_onchain.or(lightning) }
   scope :monero, -> { where(monero: true) }
   scope :june, -> { where(june: true) }
   scope :bitcoin_only, -> { where(monero: false, june: false) }
-  scope :onchain_only, -> { bitcoin_onchain.or(Merchant.monero).or(Merchant.june) }
+  scope :onchain_only, -> { bitcoin_onchain.or(monero).or(june) }
   scope :silver, -> { where(silver: true) }
   scope :gold, -> { where(gold: true) }
 
