@@ -10,7 +10,8 @@ actions = class_names(
   extra_action
 ) %>
 
-<%= tag.div class: css_classes,
+<%= tag.button type: "button",
+  class: css_classes,
   title: attr_title.presence || t("copy_to_clipboard"),
   data: {
     controller: "clipboard",

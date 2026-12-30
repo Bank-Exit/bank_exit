@@ -47,32 +47,34 @@
       <div class="alert alert-info alert-outline italic">
         <div><%= t('.pgp_tooltip_html') %></div>
       </div>
-      <details class="collapse collapse-arrow bg-base-200">
-        <summary class="collapse-title font-bold flex items-center gap-3">
-          <%= render 'application/copy_to_clipboard',
-                    clipboard_value: contact.pgp_key,
-                    clipboard_success_text_value: nil,
-                    extra_class: 'btn-neutral' %>
+      <div class="flex items-start gap-3">
+        <%= render 'application/copy_to_clipboard',
+                   clipboard_value: contact.pgp_key,
+                   clipboard_success_text_value: nil,
+                   extra_class: 'btn-neutral mt-3' %>
+        <details class="collapse collapse-arrow bg-base-200 min-w-0 flex-1">
+          <summary class="collapse-title font-bold">
+            <%= t('.pgp_key') %>
+          </summary>
 
-          <%= t('.pgp_key') %>
-        </summary>
-
-        <pre class="collapse-content break-all text-pretty"><%= contact.pgp_key %></pre>
-      </details>
+          <pre class="collapse-content break-all text-pretty"><%= contact.pgp_key %></pre>
+        </details>
+      </div>
     <% end %>
     <% if contact.pgp_key_fingerprint? %>
-      <details class="collapse collapse-arrow bg-base-200">
-        <summary class="collapse-title font-bold flex items-center gap-3">
-          <%= render 'application/copy_to_clipboard',
-                    clipboard_value: contact.pgp_key_fingerprint,
-                    clipboard_success_text_value: nil,
-                    extra_class: 'btn-neutral' %>
+      <div class="flex items-start gap-3">
+        <%= render 'application/copy_to_clipboard',
+                   clipboard_value: contact.pgp_key_fingerprint,
+                   clipboard_success_text_value: nil,
+                   extra_class: 'btn-neutral mt-3' %>
+        <details class="collapse collapse-arrow bg-base-200 min-w-0 flex-1">
+          <summary class="collapse-title font-bold">
+            <%= t('.pgp_fingerprint') %>
+          </summary>
 
-          <%= t('.pgp_fingerprint') %>
-        </summary>
-
-        <pre class="collapse-content break-all text-pretty"><%= contact.pgp_key_fingerprint %></pre>
-      </details>
+          <pre class="collapse-content break-all text-pretty"><%= contact.pgp_key_fingerprint %></pre>
+        </details>
+      </div>
     <% end %>
   <% end %>
 <% end %>
