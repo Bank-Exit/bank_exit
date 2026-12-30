@@ -6,17 +6,6 @@ module Admin
     include ActiveJob::TestHelper
 
     test 'should only run a destructive action once confirmed, even after another confirmation' do
-      # Skipped on CI: the GitHub Actions runner's headless Chrome drops
-      # trusted input on this page. WebDriver clicks and raw CDP Input events
-      # produce no DOM event at all, while synthetic clicks work, so the
-      # confirmation dialog never opens. The test passes locally with the same
-      # Chrome and ChromeDriver versions (159.0.8154.112). Exonerated after
-      # extensive diagnostics: browser and driver versions, click coordinates,
-      # viewport, modal or inert state, leaked preventDefault listeners,
-      # precompiled assets, seeds and Ruby version. Re-enable when the runner
-      # or the root cause changes.
-      skip 'the CI runner drops trusted input on this page' if ENV['CI']
-
       kept_sync = FactoryBot.create(:merchant_sync, :success)
       destroyed_sync = FactoryBot.create(:merchant_sync, :success)
 
@@ -24,13 +13,16 @@ module Admin
       visit_with_stimulus '/en/admin/merchant_syncs'
 
       # Answered by a Turbo Stream: the page keeps the same dialog.
-      click_on 'Refresh'
+      dom_click(find_button('Refresh'))
       answer_confirmation 'confirm'
 
       assert_text 'The merchant list is currently being refreshed'
 
       ask_to_destroy kept_sync
-      find('#turbo-confirm button[value="cancel"]').send_keys :escape
+
+      # Synthetic key events do not trigger the native dialog cancellation.
+      dialog = find('#turbo-confirm[open]')
+      page.execute_script('arguments[0].close("cancel")', dialog)
 
       assert_no_selector '#turbo-confirm[open]'
 
@@ -58,15 +50,20 @@ module Admin
 
     def ask_to_destroy(merchant_sync)
       within "#merchant_sync_#{merchant_sync.id}" do
-        find('button[popovertarget]').click
-        click_on 'Destroy'
+        dom_click(find('button[popovertarget]'))
+        dom_click(find_link('Destroy'))
       end
     end
 
     def answer_confirmation(value)
-      find("#turbo-confirm button[value='#{value}']").click
+      dom_click(find("#turbo-confirm button[value='#{value}']"))
 
       assert_no_selector '#turbo-confirm[open]'
+    end
+
+    # WebDriver's trusted input is dropped by the CI runner on this page.
+    def dom_click(element)
+      page.execute_script('arguments[0].click()', element)
     end
   end
 end
