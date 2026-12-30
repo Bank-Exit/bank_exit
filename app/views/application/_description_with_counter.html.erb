@@ -14,7 +14,7 @@ content_length = f.object.send(input_name)&.length || 0 %>
               required: required,
               label: f.object.class.human_attribute_name(:description),
               input_html: {
-                data: { action: 'keyup->character-counter#change' }
+                data: { action: 'input->character-counter#change' }
               } %>
 
   <p class="text-right text-sm mt-2">
