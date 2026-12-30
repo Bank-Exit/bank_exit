@@ -26,6 +26,6 @@ module Statisticable
   end
 
   def include_atms?
-    session[:include_atms]
+    params[:include_atms] == '1' || session[:include_atms]
   end
 end

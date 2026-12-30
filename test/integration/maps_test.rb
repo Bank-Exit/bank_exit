@@ -188,6 +188,17 @@ class MapsTest < ActionDispatch::IntegrationTest
     assert_select '#coins_filter input[type="hidden"][name="include_atms"][value="1"]'
   end
 
+  test 'should show and keep the ATMs on the initial HTML request' do
+    atm = FactoryBot.create(:merchant, category: 'atm')
+
+    get '/en/map', params: { include_atms: '1' }
+
+    assert_response :ok
+    assert_select '#merchants_filter input[name="include_atms"][checked]'
+    assert_select '#coins_filter input[type="hidden"][name="include_atms"][value="1"]'
+    assert_select "#map_results a[href=\"/en/merchants/#{atm.to_param}\"]"
+  end
+
   test 'should link to the Monero merchants of each country' do
     FactoryBot.create(:merchant, :monero, country: 'IT')
     FactoryBot.create_list(:merchant, 2, :monero, country: 'FR')

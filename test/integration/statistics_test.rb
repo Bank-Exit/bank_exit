@@ -192,6 +192,15 @@ class StatisticsTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test 'should include the ATMs from the initial HTML parameter' do
+    FactoryBot.create(:merchant, category: 'atm')
+
+    get '/en/stats', params: { include_atms: '1' }
+
+    assert_select '#atm_input[checked]'
+    assert_equal '6', hero.at_css('strong').text.squish
+  end
+
   test 'should remember whether to include the ATMs' do
     post '/statistics/toggle_atms', params: { include_atms: 'true' }
 

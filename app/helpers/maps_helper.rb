@@ -65,7 +65,7 @@ module MapsHelper
   end
 
   def include_atms?
-    session[:include_atms]
+    params[:include_atms] == '1' || session[:include_atms]
   end
 
   # @return [Array<String>] known coins the map is filtered by
