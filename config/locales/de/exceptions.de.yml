@@ -1,5 +1,6 @@
 de:
   exceptions:
+    rate_limited: Zu viele Anfragen. Bitte versuchen Sie es später erneut.
     authenticable_errors:
       unauthorized_token: Ungültiges oder fehlendes Authentifizierungstoken.
       forbidden_token: Zugriff für dieses Token verboten.

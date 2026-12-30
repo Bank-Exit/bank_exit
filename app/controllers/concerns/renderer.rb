@@ -31,6 +31,18 @@ module Renderer
     }, status: :forbidden
   end
 
+  def render_rate_limited
+    render json: {
+      errors: [
+        {
+          status: 429,
+          title: 'Too Many Requests',
+          detail: I18n.t('exceptions.rate_limited')
+        }
+      ]
+    }, status: :too_many_requests
+  end
+
   def render_not_found(exception)
     locale = find_locale
     message =

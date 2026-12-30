@@ -1,5 +1,6 @@
 module API
   class BaseController < ActionController::API
+    include RateLimitable
     include Localizable
     include TokenAuthenticable
     include Renderer
@@ -9,10 +10,20 @@ module API
 
     rescue_from ActiveRecord::RecordNotFound, with: :render_not_found
 
+    rate_limit to: 100, within: 1.minute, name: 'api_v1',
+               by: -> { api_rate_limit_key }, with: :render_rate_limited
+
     before_action :authenticate
     after_action :increment_requests_count
 
     private
+
+    def api_rate_limit_key
+      token = current_api_token
+      return "ip:#{hashed_ip}" unless token&.live?
+
+      "token:#{token.id}"
+    end
 
     def increment_requests_count
       @current_api_token.increment!(:requests_count)

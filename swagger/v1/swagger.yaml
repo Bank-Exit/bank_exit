@@ -1018,6 +1018,17 @@ components:
               - status: 404
                 title: Not Found
                 detail: The requested resource does not exist
+    too_many_requests:
+      description: Too many requests. Retry later.
+      content:
+        application/json:
+          schema:
+            "$ref": "#/components/schemas/error_response"
+          example:
+            errors:
+              - status: 429
+                title: Too Many Requests
+                detail: Too many requests. Please try again later.
 paths:
   "/{locale}/api/v1/directory":
     get:
@@ -1096,6 +1107,8 @@ paths:
           "$ref": "#/components/responses/unauthorized"
         "403":
           "$ref": "#/components/responses/forbidden"
+        "429":
+          "$ref": "#/components/responses/too_many_requests"
   "/{locale}/api/v1/directory/{id}":
     get:
       summary: Show a directory entry
@@ -1128,6 +1141,8 @@ paths:
           "$ref": "#/components/responses/forbidden"
         "404":
           "$ref": "#/components/responses/not_found"
+        "429":
+          "$ref": "#/components/responses/too_many_requests"
   "/{locale}/api/v1/merchants":
     get:
       summary: List merchants
@@ -1192,6 +1207,8 @@ paths:
           "$ref": "#/components/responses/unauthorized"
         "403":
           "$ref": "#/components/responses/forbidden"
+        "429":
+          "$ref": "#/components/responses/too_many_requests"
   "/{locale}/api/v1/merchants/{id}":
     get:
       summary: Show a merchant
@@ -1227,6 +1244,8 @@ paths:
           "$ref": "#/components/responses/forbidden"
         "404":
           "$ref": "#/components/responses/not_found"
+        "429":
+          "$ref": "#/components/responses/too_many_requests"
   "/{locale}/api/v1/statistics":
     get:
       summary: Fetch statistics
@@ -1257,3 +1276,5 @@ paths:
           "$ref": "#/components/responses/unauthorized"
         "403":
           "$ref": "#/components/responses/forbidden"
+        "429":
+          "$ref": "#/components/responses/too_many_requests"
