@@ -12,7 +12,7 @@ En réunion, l'organisateur projette la question sur un écran. Les participants
 
 Nous l'avons pensé pour les associations, les copropriétés, les communes, les coopératives, les syndicats et les écoles, mais rien n'empêche de s'en servir pour choisir un restaurant.
 
-<%= image_tag @record.cover, alt: "Une tablette affiche les résultats d'un vote en direct, entourée de deux téléphones de participants" %>
+<%= image_tag @record.figure, alt: "Une tablette affiche les résultats d'un vote en direct, entourée de deux téléphones de participants" %>
 
 ## Organiser un vote
 

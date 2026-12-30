@@ -3,16 +3,13 @@ class Project < Article
 
   attribute :image, :string
 
-  def cover?
-    Rails.root.join("app/assets/images/#{cover}").exist?
+  # Content image embedded in the article body, distinct from the banner
+  # shown behind the title.
+  def figure
+    "projects/#{identifier}/figure.jpg"
   end
 
-  def cover
-    "projects/#{identifier}/cover.jpg"
-  end
-
-  # The cover replaces the banner of a project which has none yet.
-  def share_image
-    illustration? ? illustration : cover
+  def figure?
+    Rails.root.join("app/assets/images/#{figure}").exist?
   end
 end

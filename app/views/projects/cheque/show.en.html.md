@@ -11,7 +11,7 @@ The word "cheque" describes the object well, but not how it works. A bank cheque
 The QR code printed on the right contains this wallet's [[Seed|recovery phrase]]. The words are also written underneath, in case the code becomes unreadable. On the left are the amount, the creation date and a "used on" line to fill in. The text on the cheque is in French.
 
 <figure>
-  <%= image_tag @record.cover, alt: "Three paper cheques on a table: Monero, Bitcoin and June" %>
+  <%= image_tag @record.figure, alt: "Three paper cheques on a table: Monero, Bitcoin and June" %>
 
   <figcaption class="text-xs text-center italic mt-2">
     Illustration with dummy codes.

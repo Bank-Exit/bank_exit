@@ -10,7 +10,7 @@ CryptoBox produit deux types de visuels. Le premier est un autocollant pour les 
 
 Dans les deux cas, vous choisissez entre Monero, Bitcoin et la [[G1|June]]. Une bannière correspond à une seule monnaie. Si vous en acceptez plusieurs, créez-en une pour chacune.
 
-[![Trois autocollants CryptoBox pour Monero, Bitcoin et June](<%= image_path(@record.cover) %>)](https://monero-map.org/crypto_box)
+[![Trois autocollants CryptoBox pour Monero, Bitcoin et June](<%= image_path(@record.figure) %>)](https://monero-map.org/crypto_box)
 
 ## Créer la vôtre
 

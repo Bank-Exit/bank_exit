@@ -10,7 +10,7 @@ A Monero wallet can create as many receiving addresses as you like. They are cal
 
 LibreMonero assigns one to each order. If Alice and Bruno buy the same item at the same time, each sees a different address at checkout. When a payment reaches Alice's address, there is no doubt: her order is the one that has been paid.
 
-<%= image_tag @record.cover, alt: "A tablet lists three orders, each with its own address and payment status" %>
+<%= image_tag @record.figure, alt: "A tablet lists three orders, each with its own address and payment status" %>
 
 ## It sees the payments, but cannot spend them
 

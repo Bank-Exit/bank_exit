@@ -8,7 +8,7 @@
 
   <header class="mt-4">
     <div class="relative">
-      <%= render "application/cover",
+      <%= render "application/banner",
             model: @directory,
             height: "h-44 md:h-72 rounded-box shadow-xl",
             loading: :eager %>
@@ -50,7 +50,7 @@
       </div>
     </div>
 
-    <%# The logo straddles the bottom edge of the cover. %>
+    <%# The logo straddles the bottom edge of the banner. %>
     <div
       class="
         flex flex-col items-center gap-4 text-center md:flex-row md:items-start

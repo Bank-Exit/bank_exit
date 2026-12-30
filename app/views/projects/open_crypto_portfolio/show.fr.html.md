@@ -10,7 +10,7 @@ Un suivi d'épargne paraît anodin. C'est pourtant l'un des documents les plus s
 
 Open Crypto Portfolio règle la question à la source : la liste n'est jamais envoyée. Vos transactions, vos montants et vos notes sont enregistrés dans votre navigateur ou votre téléphone, et c'est là que se font tous les calculs. L'application n'utilise Internet que pour demander des informations publiques, comme les cours du marché ou les actualités, sans rien dire de ce que vous possédez.
 
-<%= image_tag @record.cover, alt: "Une tablette affiche la valeur d'une épargne en Monero, Bitcoin, or et argent, à côté d'un téléphone verrouillé par un code" %>
+<%= image_tag @record.figure, alt: "Une tablette affiche la valeur d'une épargne en Monero, Bitcoin, or et argent, à côté d'un téléphone verrouillé par un code" %>
 
 ## Ce qui le distingue de CoinGecko ou CoinMarketCap
 

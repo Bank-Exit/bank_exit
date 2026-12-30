@@ -44,8 +44,9 @@ class Article < StaticContent
     Rails.root.join("app/assets/images/#{share_image}").exist?
   end
 
-  # Wide image shown behind the title of the page, instead of the banner.
-  def illustration?
+  # Whether the article has a wide banner shown behind its title.
+  # Overridden by `Illustrated` for articles with a `banner.jpg` file.
+  def banner?
     false
   end
 

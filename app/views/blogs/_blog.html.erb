@@ -3,8 +3,8 @@
 <%= link_to blog_path(blog.identifier),
       class: "group card card-highlight h-full overflow-hidden" do %>
   <figure class="relative aspect-40/21 bg-base-300">
-    <% if blog.illustration? %>
-      <%= themed_image_tag blog.illustration,
+    <% if blog.banner? %>
+      <%= themed_image_tag blog.banner,
             alt: "",
             width: 1200,
             height: 630,

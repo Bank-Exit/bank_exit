@@ -5,7 +5,7 @@ class BlogTest < ActiveSupport::TestCase
     blogs = Blog.all
 
     blogs.each do |blog|
-      assert_predicate blog, :illustration?, blog.identifier
+      assert_predicate blog, :banner?, blog.identifier
       assert_equal "blogs/#{blog.identifier}/logo.jpg", blog.logo
       assert_equal "blogs/#{blog.identifier}/banner.jpg", blog.share_image
     end

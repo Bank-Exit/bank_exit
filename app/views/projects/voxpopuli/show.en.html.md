@@ -12,7 +12,7 @@ From a distance, a link is enough. Everyone votes when they can, until the vote 
 
 We designed it for associations, co-owned buildings, local councils, cooperatives, unions and schools, but nothing stops you from using it to pick a restaurant.
 
-<%= image_tag @record.cover, alt: "A tablet shows the live results of a vote, next to the phones of two participants" %>
+<%= image_tag @record.figure, alt: "A tablet shows the live results of a vote, next to the phones of two participants" %>
 
 ## Organizing a vote
 

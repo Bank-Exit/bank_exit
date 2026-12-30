@@ -4,8 +4,8 @@
       class: "group card card-highlight h-full " \
              "overflow-hidden" do %>
   <figure class="relative aspect-40/21 bg-base-300">
-    <% if tutorial.illustration? %>
-      <%= themed_image_tag tutorial.illustration,
+    <% if tutorial.banner? %>
+      <%= themed_image_tag tutorial.banner,
             alt: "",
             width: 1200,
             height: 630,

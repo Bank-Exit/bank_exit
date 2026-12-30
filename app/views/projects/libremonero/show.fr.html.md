@@ -10,7 +10,7 @@ Un portefeuille Monero peut créer autant d'adresses de réception qu'on le souh
 
 LibreMonero en attribue une à chaque commande. Si Alice et Bruno achètent le même article au même moment, chacun voit une adresse différente au moment de payer. Quand un paiement arrive sur celle d'Alice, il n'y a aucun doute : c'est sa commande qui est réglée.
 
-<%= image_tag @record.cover, alt: "Une tablette liste trois commandes, chacune avec son adresse et l'état de son paiement" %>
+<%= image_tag @record.figure, alt: "Une tablette liste trois commandes, chacune avec son adresse et l'état de son paiement" %>
 
 ## Il voit les paiements, mais ne peut pas les dépenser
 

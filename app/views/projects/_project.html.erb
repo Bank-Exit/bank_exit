@@ -2,9 +2,9 @@
 
 <%= link_to project_path(project),
       class: "group card card-highlight overflow-hidden" do %>
-  <% if project.illustration? %>
+  <% if project.banner? %>
     <figure class="h-60 bg-base-300">
-      <%= themed_image_tag project.illustration,
+      <%= themed_image_tag project.banner,
             alt: "Logo for #{project.title}",
             loading: :lazy,
             class: "

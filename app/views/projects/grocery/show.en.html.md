@@ -8,7 +8,7 @@ Honey, coffee, cured sausage or a handmade balm, paid for in Monero or Bitcoin a
 
 Food takes up a good share of the shelves: honey, cured meats, coffee, wine or mushrooms. There are also balms and other handmade products, objects and digital goods. In December 2026, we had 45 shops. What is on offer depends entirely on the sellers, and changes with them.
 
-<%= image_tag @record.cover, alt: "A parcel of local products and a phone confirming the payment in Monero" %>
+<%= image_tag @record.figure, alt: "A parcel of local products and a phone confirming the payment in Monero" %>
 
 ## Placing an order
 

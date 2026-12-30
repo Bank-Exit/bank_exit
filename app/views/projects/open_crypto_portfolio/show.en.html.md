@@ -10,7 +10,7 @@ Tracking your savings seems harmless. Yet it is one of the most sensitive docume
 
 Open Crypto Portfolio solves the problem at the source: the list is never sent. Your transactions, amounts and notes are stored in your browser or on your phone, and all the calculations happen there. The app only uses the internet to request public information, such as market prices or news, without revealing anything about what you own.
 
-<%= image_tag @record.cover, alt: "A tablet shows the value of savings in Monero, Bitcoin, gold and silver, next to a phone locked with a code" %>
+<%= image_tag @record.figure, alt: "A tablet shows the value of savings in Monero, Bitcoin, gold and silver, next to a phone locked with a code" %>
 
 ## How it differs from CoinGecko or CoinMarketCap
 

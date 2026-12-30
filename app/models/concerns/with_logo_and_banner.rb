@@ -24,7 +24,7 @@ module WithLogoAndBanner
   end
 
   # Deterministic color derived from a stable identifier, used for the
-  # initials placeholder background and the cover fallback. Unlike the name,
+  # initials placeholder background and the banner fallback. Unlike the name,
   # the identifier does not change with the locale or edits, so the color
   # stays consistent across languages and name updates.
   #

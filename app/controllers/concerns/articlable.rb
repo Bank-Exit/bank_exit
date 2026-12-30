@@ -28,9 +28,9 @@ module Articlable
     @previous_article, @next_article = article.object.class.neighbors(article).map { it&.decorate }
   end
 
-  # Large card for a wide illustration, small one for a square logo.
+  # Large card for a wide banner, small one for a square logo.
   def add_article_image(article)
-    card = article.illustration? ? 'summary_large_image' : 'summary'
+    card = article.banner? ? 'summary_large_image' : 'summary'
 
     set_meta_tags helpers.share_image_tags(helpers.image_url(article.share_image), card: card)
   end

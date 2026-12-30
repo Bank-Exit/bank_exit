@@ -8,19 +8,19 @@
   <header class="max-w-6xl mx-auto px-5 xl:px-0 pt-5 space-y-4">
     <%= render "application/breadcrumb" %>
 
-    <% illustration = article.illustration? %>
+    <% banner = article.banner? %>
 
     <div
       class="
         <%= class_names(
         "relative flex min-h-[30svh] md:min-h-[65svh] items-end overflow-hidden rounded-box",
         "bg-cover bg-center shadow-xl print:min-h-0 print:bg-none",
-        "bg-banner-default": !illustration
+        "bg-banner-default": !banner
         ) %>
       "
     >
-      <% if illustration %>
-        <%= themed_image_tag article.illustration,
+      <% if banner %>
+        <%= themed_image_tag article.banner,
               alt: "",
               width: 1200,
               height: 630,

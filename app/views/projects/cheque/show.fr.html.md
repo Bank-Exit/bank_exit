@@ -11,7 +11,7 @@ Le mot « chèque » décrit bien l'objet, mais pas son fonctionnement. Un chèq
 Le code QR imprimé à droite contient la [[Seed|phrase de récupération]] de ce portefeuille. Les mots sont aussi écrits en dessous, au cas où le code deviendrait illisible. À gauche figurent le montant, la date de création et une ligne « Utilisé le » à remplir.
 
 <figure>
-  <%= image_tag @record.cover, alt: "Trois chèques en papier posés sur une table : Monero, Bitcoin et June" %>
+  <%= image_tag @record.figure, alt: "Trois chèques en papier posés sur une table : Monero, Bitcoin et June" %>
 
   <figcaption class="text-xs text-center italic mt-2">
     Illustration avec des codes factices.

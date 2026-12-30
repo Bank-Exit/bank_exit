@@ -8,7 +8,7 @@ Du miel, du café, du saucisson ou un baume artisanal, réglés en Monero ou en 
 
 L'alimentation occupe une bonne place : miel, charcuterie, café, vin ou champignons. On y croise aussi des baumes et d'autres produits artisanaux, des objets et des produits numériques. En décembre 2026, nous comptions 45 boutiques. L'offre dépend entièrement des vendeurs, et change donc avec eux.
 
-<%= image_tag @record.cover, alt: "Un colis de produits artisanaux et un téléphone confirmant le paiement en Monero" %>
+<%= image_tag @record.figure, alt: "Un colis de produits artisanaux et un téléphone confirmant le paiement en Monero" %>
 
 ## Passer une commande
 

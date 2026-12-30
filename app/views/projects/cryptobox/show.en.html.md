@@ -10,7 +10,7 @@ CryptoBox makes two kinds of visuals. The first is a sticker for merchants, to p
 
 In both cases, you choose between Monero, Bitcoin and [[G1|June]]. Each banner covers a single currency. If you accept several, create one for each.
 
-[![Three CryptoBox stickers for Monero, Bitcoin and June](<%= image_path(@record.cover) %>)](https://monero-map.org/crypto_box)
+[![Three CryptoBox stickers for Monero, Bitcoin and June](<%= image_path(@record.figure) %>)](https://monero-map.org/crypto_box)
 
 ## Creating yours
 

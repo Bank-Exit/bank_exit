@@ -18,7 +18,7 @@ The higher the score, the more the currency is used relative to its price. A sma
 
 Businesses are counted using [[OSM|OpenStreetMap]], the free map on which [our own map](<%= maps_path %>) is also built. [[ATM|Cash machines]] are left out, because they are used to buy or sell cryptocurrency, not to pay for a purchase. Market capitalizations come from CoinMarketCap.
 
-<%= image_tag @record.cover, alt: "Example calculation: 500 businesses divided by 10 billion dollars give a score of 50" %>
+<%= image_tag @record.figure, alt: "Example calculation: 500 businesses divided by 10 billion dollars give a score of 50" %>
 
 ## What the table shows
 

@@ -3,8 +3,7 @@
 module Illustrated
   extend ActiveSupport::Concern
 
-  # Square illustration of the article, or its former logo when it has none
-  # yet.
+  # Square logo of the article.
   def logo
     square = image_path_for('logo.jpg')
 
@@ -13,16 +12,16 @@ module Illustrated
 
   # Banner shown behind the title of the article and shared on the social
   # networks.
-  def illustration
+  def banner
     image_path_for('banner.jpg')
   end
 
-  def illustration?
-    image?(illustration)
+  def banner?
+    image?(banner)
   end
 
   def share_image
-    illustration? ? illustration : logo
+    banner? ? banner : logo
   end
 
   private

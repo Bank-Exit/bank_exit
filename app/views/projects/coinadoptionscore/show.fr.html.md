@@ -18,7 +18,7 @@ Plus le score est élevé, plus la monnaie est utilisée au regard de son prix. 
 
 Les commerces sont comptés à partir d'[[OSM|OpenStreetMap]], la carte libre sur laquelle repose aussi [notre carte](<%= maps_path %>). Les [[ATM|distributeurs automatiques]] sont exclus, car ils servent à acheter ou à vendre des cryptomonnaies, pas à payer un achat. Les capitalisations viennent de CoinMarketCap.
 
-<%= image_tag @record.cover, alt: "Exemple de calcul : 500 commerces divisés par 10 milliards de dollars donnent un score de 50" %>
+<%= image_tag @record.figure, alt: "Exemple de calcul : 500 commerces divisés par 10 milliards de dollars donnent un score de 50" %>
 
 ## Ce que montre le tableau
 
