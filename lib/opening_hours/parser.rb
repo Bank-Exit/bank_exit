@@ -85,6 +85,7 @@ module OpeningHours
 
     def cleaned_opening_hours
       @opening_hours
+        .gsub(/\A\s*PH off\s*[;,]?\s*/, '')
         .gsub(/[;,]\s*PH off/, '')
         .gsub(/PH,\s*/, '')
         .gsub(/,\s+/, ',')

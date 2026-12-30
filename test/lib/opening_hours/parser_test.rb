@@ -25,6 +25,10 @@ module OpeningHours
       assert_equal [[%w[Mo Fr]]], Parser.call('PH,Mo-Fr 10:00-14:00; PH off').map(&:days)
     end
 
+    test 'should ignore a leading public holidays closure' do
+      assert_equal [[%w[Mo Fr]]], Parser.call('PH off; Mo-Fr 09:00-18:00').map(&:days)
+    end
+
     test 'should parse the hours without a known end' do
       rules = Parser.call('Tu-Fr 11:00+; Sa 10:00-12:00, 14:00+')
 

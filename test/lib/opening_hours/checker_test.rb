@@ -25,6 +25,8 @@ module OpeningHours
       ['Mo-Su 09:00-18:00; We off', '2026-12-10 11:00', 0],
       # Always open
       ['24/7', '2026-12-13 03:00', 0],
+      # Public holidays closure before the opening rules
+      ['PH off; Mo-Fr 09:00-18:00', '2026-12-07 11:00', 0],
       # Additional rules
       ['Mo-Fr 09:00-12:00, Sa 14:00-16:00', '2026-12-07 10:00', 0],
       ['Mo-Fr 09:00-12:00, Sa 14:00-16:00', '2026-12-12 15:00', 1],
