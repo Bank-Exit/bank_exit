@@ -34,7 +34,7 @@ class SessionsController < PublicController
     else
       redirect_to new_session_path, alert: t('.alert')
     end
-  rescue ArgumentError
+  rescue ArgumentError, ActionController::ParameterMissing
     redirect_to new_session_path, alert: t('.alert')
   end
 

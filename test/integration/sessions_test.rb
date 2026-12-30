@@ -45,6 +45,13 @@ class SessionsTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test 'should not log in without session params' do
+    post '/en/session'
+
+    assert_response :redirect
+    assert_equal I18n.t('sessions.create.alert', locale: :en), flash[:alert]
+  end
+
   test 'should refuse the logins beyond the limit with a translated message' do
     # The test cache store is a null store, so the count is stubbed.
     stub_method(Rails.cache, :increment, ->(*) { 11 }) do
