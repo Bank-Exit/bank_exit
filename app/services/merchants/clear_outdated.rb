@@ -52,7 +52,7 @@ module Merchants
       @outdated_merchants ||=
         Merchant
         .deleted
-        .bitcoin_only
+        .without_monero_or_june
         .where(Merchant.arel_table[:deleted_at].lteq(DELTA_TIME.ago))
     end
   end

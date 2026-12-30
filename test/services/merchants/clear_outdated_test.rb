@@ -10,19 +10,36 @@ module Merchants
       @available_merchant = FactoryBot.create(:merchant, :monero, deleted_at: nil)
     end
 
-    test 'should destroy the Bitcoin merchants deleted long ago' do
+    test 'should destroy every merchant without Monero or June deleted long ago' do
+      destroyed = [
+        @deleted_long_ago[:bitcoin],
+        FactoryBot.create(:merchant, :lightning, deleted_at: 1.month.ago),
+        FactoryBot.create(:merchant, :lightning_contactless, deleted_at: 1.month.ago),
+        FactoryBot.create(:merchant, silver: true, coins: %w[silver], deleted_at: 1.month.ago),
+        FactoryBot.create(:merchant, gold: true, coins: %w[gold], deleted_at: 1.month.ago),
+        FactoryBot.create(:merchant, coins: [], deleted_at: 1.month.ago),
+        FactoryBot.create(:merchant, :bitcoin, silver: true, coins: %w[silver], deleted_at: 1.month.ago)
+      ]
+
       cache_expiration_count = count_calls(Merchant, :expire_cache!) do
-        assert_difference(-> { Merchant.count }, -1) { ClearOutdated.call }
+        assert_difference(-> { Merchant.count }, -destroyed.size) { ClearOutdated.call }
       end
 
       assert_equal 1, cache_expiration_count
-      assert_not Merchant.exists?(@deleted_long_ago[:bitcoin].id)
+      destroyed.each { |merchant| assert_not Merchant.exists?(merchant.id) }
     end
 
-    test 'should keep the other merchants' do
-      ClearOutdated.call
+    test 'should keep the recent, available, Monero and June merchants' do
+      kept = [
+        *@recently_deleted,
+        @deleted_long_ago[:monero],
+        @deleted_long_ago[:june],
+        @available_merchant,
+        FactoryBot.create(:merchant, :bitcoin, :monero, deleted_at: 1.month.ago),
+        FactoryBot.create(:merchant, :lightning, :june, deleted_at: 1.month.ago)
+      ]
 
-      kept = [*@recently_deleted, @deleted_long_ago[:monero], @deleted_long_ago[:june], @available_merchant]
+      ClearOutdated.call
 
       assert_equal kept.map(&:id).sort, Merchant.ids.sort
     end

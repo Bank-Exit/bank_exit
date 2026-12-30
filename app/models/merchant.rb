@@ -73,7 +73,7 @@ class Merchant < ApplicationRecord
   scope :bitcoin, -> { bitcoin_onchain.or(lightning) }
   scope :monero, -> { where(monero: true) }
   scope :june, -> { where(june: true) }
-  scope :bitcoin_only, -> { where(monero: false, june: false) }
+  scope :without_monero_or_june, -> { where(monero: false, june: false) }
   scope :onchain_only, -> { bitcoin_onchain.or(monero).or(june) }
   scope :silver, -> { where(silver: true) }
   scope :gold, -> { where(gold: true) }
