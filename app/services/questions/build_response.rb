@@ -16,7 +16,7 @@ module Questions
     attr_reader :profile, :level, :service
 
     def initialize(profile, level, service)
-      @profile = profile.to_sym
+      @profile = profile&.to_sym
       @level = level&.to_sym
       @service = service&.to_sym
     end

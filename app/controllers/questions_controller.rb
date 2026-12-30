@@ -46,7 +46,7 @@ class QuestionsController < PublicController
   private
 
   def questions_params
-    params.expect(questions: %i[profile level service])
+    params.permit(questions: %i[profile level service]).fetch(:questions, {})
   end
 
   def profile

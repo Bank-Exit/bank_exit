@@ -15,5 +15,9 @@ module Questions
         assert_equal({ redirect: :root }, BuildResponse.call('company', level, service))
       end
     end
+
+    test 'should redirect to the home page without profile' do
+      assert_equal({ redirect: :root }, BuildResponse.call(nil, 'intermediate', 'buy_btc'))
+    end
   end
 end

@@ -7,6 +7,12 @@ class QuestionsTest < ActionDispatch::IntegrationTest
     assert_response :ok
   end
 
+  test 'should redirect to the home page without questions params' do
+    get '/en/questions/results'
+
+    assert_redirected_to root_en_path
+  end
+
   {
     'accounting' => 'accounting',
     'messaging' => 'session-messaging',
