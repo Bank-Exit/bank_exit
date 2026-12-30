@@ -13,7 +13,7 @@ info:
 
     **Important:** to authenticate, paste your token in the "Authentication" section. It is sent in the `Authorization: Bearer YOUR_TOKEN_HERE` header.
 security:
-- bearer_auth: []
+  - bearer_auth: []
 components:
   securitySchemes:
     bearer_auth:
@@ -74,41 +74,383 @@ components:
       enum: [EU, AF, NA, SA, AS, OC, AN]
     country_code:
       type: string
-      enum: [
-        AD, AE, AF, AG, AI, AL, AM, AO, AQ, AR, AS, AT, AU, AW, AX, AZ,
-        BA, BB, BD, BE, BF, BG, BH, BI, BJ, BL, BM, BN, BO, BQ, BR, BS, BT, BV, BW, BY, BZ,
-        CA, CC, CD, CF, CG, CH, CI, CK, CL, CM, CN, CO, CR, CU, CV, CW, CX, CY, CZ,
-        DE, DJ, DK, DM, DO, DZ, EC, EE, EG, EH, ER, ES, ET, FI, FJ, FK, FM, FO, FR,
-        GA, GB, GD, GE, GF, GG, GH, GI, GL, GM, GN, GP, GQ, GR, GS, GT, GU, GW, GY,
-        HK, HM, HN, HR, HT, HU, ID, IE, IL, IM, IN, IO, IQ, IR, IS, IT, JE, JM, JO, JP,
-        KE, KG, KH, KI, KM, KN, KP, KR, KW, KY, KZ, LA, LB, LC, LI, LK, LR, LS, LT, LU, LV, LY,
-        MA, MC, MD, ME, MF, MG, MH, MK, ML, MM, MN, MO, MP, MQ, MR, MS, MT, MU, MV, MW, MX, MY, MZ,
-        NA, NC, NE, NF, NG, NI, NL, 'NO', NP, NR, NU, NZ, OM,
-        PA, PE, PF, PG, PH, PK, PL, PM, PN, PR, PS, PT, PW, PY, QA, RE, RO, RS, RU, RW,
-        SA, SB, SC, SD, SE, SG, SH, SI, SJ, SK, SL, SM, SN, SO, SR, SS, ST, SV, SX, SY, SZ,
-        TC, TD, TF, TG, TH, TJ, TK, TL, TM, TN, TO, TR, TT, TV, TW, TZ,
-        UA, UG, UM, US, UY, UZ, VA, VC, VE, VG, VI, VN, VU, WF, WS, XK, YE, YT, ZA, ZM, ZW
-      ]
+      enum:
+        [
+          AD,
+          AE,
+          AF,
+          AG,
+          AI,
+          AL,
+          AM,
+          AO,
+          AQ,
+          AR,
+          AS,
+          AT,
+          AU,
+          AW,
+          AX,
+          AZ,
+          BA,
+          BB,
+          BD,
+          BE,
+          BF,
+          BG,
+          BH,
+          BI,
+          BJ,
+          BL,
+          BM,
+          BN,
+          BO,
+          BQ,
+          BR,
+          BS,
+          BT,
+          BV,
+          BW,
+          BY,
+          BZ,
+          CA,
+          CC,
+          CD,
+          CF,
+          CG,
+          CH,
+          CI,
+          CK,
+          CL,
+          CM,
+          CN,
+          CO,
+          CR,
+          CU,
+          CV,
+          CW,
+          CX,
+          CY,
+          CZ,
+          DE,
+          DJ,
+          DK,
+          DM,
+          DO,
+          DZ,
+          EC,
+          EE,
+          EG,
+          EH,
+          ER,
+          ES,
+          ET,
+          FI,
+          FJ,
+          FK,
+          FM,
+          FO,
+          FR,
+          GA,
+          GB,
+          GD,
+          GE,
+          GF,
+          GG,
+          GH,
+          GI,
+          GL,
+          GM,
+          GN,
+          GP,
+          GQ,
+          GR,
+          GS,
+          GT,
+          GU,
+          GW,
+          GY,
+          HK,
+          HM,
+          HN,
+          HR,
+          HT,
+          HU,
+          ID,
+          IE,
+          IL,
+          IM,
+          IN,
+          IO,
+          IQ,
+          IR,
+          IS,
+          IT,
+          JE,
+          JM,
+          JO,
+          JP,
+          KE,
+          KG,
+          KH,
+          KI,
+          KM,
+          KN,
+          KP,
+          KR,
+          KW,
+          KY,
+          KZ,
+          LA,
+          LB,
+          LC,
+          LI,
+          LK,
+          LR,
+          LS,
+          LT,
+          LU,
+          LV,
+          LY,
+          MA,
+          MC,
+          MD,
+          ME,
+          MF,
+          MG,
+          MH,
+          MK,
+          ML,
+          MM,
+          MN,
+          MO,
+          MP,
+          MQ,
+          MR,
+          MS,
+          MT,
+          MU,
+          MV,
+          MW,
+          MX,
+          MY,
+          MZ,
+          NA,
+          NC,
+          NE,
+          NF,
+          NG,
+          NI,
+          NL,
+          "NO",
+          NP,
+          NR,
+          NU,
+          NZ,
+          OM,
+          PA,
+          PE,
+          PF,
+          PG,
+          PH,
+          PK,
+          PL,
+          PM,
+          PN,
+          PR,
+          PS,
+          PT,
+          PW,
+          PY,
+          QA,
+          RE,
+          RO,
+          RS,
+          RU,
+          RW,
+          SA,
+          SB,
+          SC,
+          SD,
+          SE,
+          SG,
+          SH,
+          SI,
+          SJ,
+          SK,
+          SL,
+          SM,
+          SN,
+          SO,
+          SR,
+          SS,
+          ST,
+          SV,
+          SX,
+          SY,
+          SZ,
+          TC,
+          TD,
+          TF,
+          TG,
+          TH,
+          TJ,
+          TK,
+          TL,
+          TM,
+          TN,
+          TO,
+          TR,
+          TT,
+          TV,
+          TW,
+          TZ,
+          UA,
+          UG,
+          UM,
+          US,
+          UY,
+          UZ,
+          VA,
+          VC,
+          VE,
+          VG,
+          VI,
+          VN,
+          VU,
+          WF,
+          WS,
+          XK,
+          YE,
+          YT,
+          ZA,
+          ZM,
+          ZW,
+        ]
     department_code:
       type: string
-      enum: [
-        FR-01, FR-02, FR-03, FR-04, FR-05, FR-06, FR-07, FR-08, FR-09, FR-10,
-        FR-11, FR-12, FR-13, FR-14, FR-15, FR-16, FR-17, FR-18, FR-19, FR-2A, FR-2B, FR-21,
-        FR-22, FR-23, FR-24, FR-25, FR-26, FR-27, FR-28, FR-29, FR-30, FR-31,
-        FR-32, FR-33, FR-34, FR-35, FR-36, FR-37, FR-38, FR-39, FR-40, FR-41,
-        FR-42, FR-43, FR-44, FR-45, FR-46, FR-47, FR-48, FR-49, FR-50, FR-51,
-        FR-52, FR-53, FR-54, FR-55, FR-56, FR-57, FR-58, FR-59, FR-60, FR-61,
-        FR-62, FR-63, FR-64, FR-65, FR-66, FR-67, FR-68, FR-69, FR-70, FR-71,
-        FR-72, FR-73, FR-74, FR-75, FR-76, FR-77, FR-78, FR-79, FR-80, FR-81,
-        FR-82, FR-83, FR-84, FR-85, FR-86, FR-87, FR-88, FR-89, FR-90, FR-91,
-        FR-92, FR-93, FR-94, FR-95
-      ]
+      enum:
+        [
+          FR-01,
+          FR-02,
+          FR-03,
+          FR-04,
+          FR-05,
+          FR-06,
+          FR-07,
+          FR-08,
+          FR-09,
+          FR-10,
+          FR-11,
+          FR-12,
+          FR-13,
+          FR-14,
+          FR-15,
+          FR-16,
+          FR-17,
+          FR-18,
+          FR-19,
+          FR-2A,
+          FR-2B,
+          FR-21,
+          FR-22,
+          FR-23,
+          FR-24,
+          FR-25,
+          FR-26,
+          FR-27,
+          FR-28,
+          FR-29,
+          FR-30,
+          FR-31,
+          FR-32,
+          FR-33,
+          FR-34,
+          FR-35,
+          FR-36,
+          FR-37,
+          FR-38,
+          FR-39,
+          FR-40,
+          FR-41,
+          FR-42,
+          FR-43,
+          FR-44,
+          FR-45,
+          FR-46,
+          FR-47,
+          FR-48,
+          FR-49,
+          FR-50,
+          FR-51,
+          FR-52,
+          FR-53,
+          FR-54,
+          FR-55,
+          FR-56,
+          FR-57,
+          FR-58,
+          FR-59,
+          FR-60,
+          FR-61,
+          FR-62,
+          FR-63,
+          FR-64,
+          FR-65,
+          FR-66,
+          FR-67,
+          FR-68,
+          FR-69,
+          FR-70,
+          FR-71,
+          FR-72,
+          FR-73,
+          FR-74,
+          FR-75,
+          FR-76,
+          FR-77,
+          FR-78,
+          FR-79,
+          FR-80,
+          FR-81,
+          FR-82,
+          FR-83,
+          FR-84,
+          FR-85,
+          FR-86,
+          FR-87,
+          FR-88,
+          FR-89,
+          FR-90,
+          FR-91,
+          FR-92,
+          FR-93,
+          FR-94,
+          FR-95,
+        ]
     region_code:
       type: string
-      enum: [
-        FR-ARA, FR-BFC, FR-BRE, FR-CVL, FR-COR, FR-GES, FR-HDF, FR-IDF, FR-NOR,
-        FR-NAQ, FR-OCC, FR-PDL, FR-PAC, FR-971, FR-973, FR-972, FR-974, FR-976
-      ]
+      enum:
+        [
+          FR-ARA,
+          FR-BFC,
+          FR-BRE,
+          FR-CVL,
+          FR-COR,
+          FR-GES,
+          FR-HDF,
+          FR-IDF,
+          FR-NOR,
+          FR-NAQ,
+          FR-OCC,
+          FR-PDL,
+          FR-PAC,
+          FR-971,
+          FR-973,
+          FR-972,
+          FR-974,
+          FR-976,
+        ]
     pagination_meta:
       type: object
       required: [current_page, total_pages, per_page, items_count]
@@ -179,24 +521,36 @@ components:
           description: >-
             Public identifier: historical identifier for nodes, <id><suffix>
             for ways (e.g. 123~).
-          example: '1234567890'
+          example: "1234567890"
         type:
           type: string
           enum: [merchants]
         attributes:
           type: object
-          required: [
-            id, name, description, category, coins, ask_kyc, opening_hours,
-            website, email, phone, merchant_url, last_survey_on, address,
-            social_contacts
-          ]
+          required:
+            [
+              id,
+              name,
+              description,
+              category,
+              coins,
+              ask_kyc,
+              opening_hours,
+              website,
+              email,
+              phone,
+              merchant_url,
+              last_survey_on,
+              address,
+              social_contacts,
+            ]
           properties:
             id:
               type: string
               description: >-
                 Public identifier: historical identifier for nodes, <id><suffix>
                 for ways (e.g. 123~).
-              example: '1234567890'
+              example: "1234567890"
             name:
               type: string
               nullable: true
@@ -214,7 +568,17 @@ components:
               type: array
               items:
                 type: string
-                enum: [bitcoin, lightning, lightning_companion_app, lightning_contactless, monero, june, silver, gold]
+                enum:
+                  [
+                    bitcoin,
+                    lightning,
+                    lightning_companion_app,
+                    lightning_contactless,
+                    monero,
+                    june,
+                    silver,
+                    gold,
+                  ]
               example: [monero, bitcoin, lightning]
             ask_kyc:
               type: boolean
@@ -245,7 +609,7 @@ components:
               type: string
               pattern: '^(\d{4}-\d{2}-\d{2})?$'
               description: ISO 8601 date, empty when the merchant was never surveyed
-              example: '2025-10-01'
+              example: "2025-10-01"
             logo_url:
               type: string
               format: uri
@@ -263,7 +627,7 @@ components:
                 house_number:
                   type: string
                   nullable: true
-                  example: '42'
+                  example: "42"
                 street:
                   type: string
                   nullable: true
@@ -271,7 +635,7 @@ components:
                 postcode:
                   type: string
                   nullable: true
-                  example: '12345'
+                  example: "12345"
                 city:
                   type: string
                   nullable: true
@@ -365,10 +729,18 @@ components:
           enum: [directory]
         attributes:
           type: object
-          required: [
-            id, name, description, category, directory_url, last_survey_on,
-            coins, contacts, delivery_zones
-          ]
+          required:
+            [
+              id,
+              name,
+              description,
+              category,
+              directory_url,
+              last_survey_on,
+              coins,
+              contacts,
+              delivery_zones,
+            ]
           properties:
             id:
               type: integer
@@ -390,7 +762,7 @@ components:
             last_survey_on:
               type: string
               format: date-time
-              example: '2025-10-03T14:27:39Z'
+              example: "2025-10-03T14:27:39Z"
             logo_url:
               type: string
               format: uri
@@ -422,12 +794,30 @@ components:
                 properties:
                   name:
                     type: string
-                    enum: [
-                      email, phone, website, twitter, facebook, instagram, tiktok,
-                      youtube, odysee, crowdbunker, francelibretv, session, signal,
-                      telegram, substack, matrix, jabber, linkedin, tripadvisor,
-                      simplex, nostr
-                    ]
+                    enum:
+                      [
+                        email,
+                        phone,
+                        website,
+                        twitter,
+                        facebook,
+                        instagram,
+                        tiktok,
+                        youtube,
+                        odysee,
+                        crowdbunker,
+                        francelibretv,
+                        session,
+                        signal,
+                        telegram,
+                        substack,
+                        matrix,
+                        jabber,
+                        linkedin,
+                        tripadvisor,
+                        simplex,
+                        nostr,
+                      ]
                   value:
                     type: string
                     example: contact@example.org
@@ -435,10 +825,16 @@ components:
               type: array
               items:
                 type: object
-                required: [
-                  name, value, city_name, department_code, region_code,
-                  country_code, continent_code
-                ]
+                required:
+                  [
+                    name,
+                    value,
+                    city_name,
+                    department_code,
+                    region_code,
+                    country_code,
+                    continent_code,
+                  ]
                 properties:
                   name:
                     type: string
@@ -528,7 +924,7 @@ components:
               type: string
               nullable: true
               format: date-time
-              example: '2025-11-10T09:29:27+01:00'
+              example: "2025-11-10T09:29:27+01:00"
             categories:
               type: object
               required: [top]
@@ -597,9 +993,9 @@ components:
             "$ref": "#/components/schemas/error_response"
           example:
             errors:
-            - status: 401
-              title: Unauthorized
-              detail: Invalid or missing authentication token.
+              - status: 401
+                title: Unauthorized
+                detail: Invalid or missing authentication token.
     forbidden:
       description: Disabled or expired token. The token exists, but it does not give access to the API.
       content:
@@ -608,9 +1004,9 @@ components:
             "$ref": "#/components/schemas/error_response"
           example:
             errors:
-            - status: 403
-              title: Forbidden
-              detail: Access forbidden for this token.
+              - status: 403
+                title: Forbidden
+                detail: Access forbidden for this token.
     not_found:
       description: No resource with this `id`. The error detail is translated into the requested locale.
       content:
@@ -619,68 +1015,68 @@ components:
             "$ref": "#/components/schemas/error_response"
           example:
             errors:
-            - status: 404
-              title: Not Found
-              detail: The requested resource does not exist
+              - status: 404
+                title: Not Found
+                detail: The requested resource does not exist
 paths:
   "/{locale}/api/v1/directory":
     get:
       summary: List directory entries
       tags:
-      - Directory entries
+        - Directory entries
       parameters:
-      - "$ref": "#/components/parameters/locale"
-      - name: query
-        in: query
-        schema:
-          type: string
-        description: Filters results by name or description
-      - "$ref": "#/components/parameters/coins"
-      - "$ref": "#/components/parameters/category"
-      - name: city
-        in: query
-        schema:
-          type: string
-        description: Filters results by delivery zone city
-      - name: department
-        in: query
-        schema:
-          "$ref": "#/components/schemas/department_code"
-        description: Filters results by delivery zone French departments
-        allowEmptyValue: true
-        example: ''
-      - name: region
-        in: query
-        schema:
-          "$ref": "#/components/schemas/region_code"
-        description: Filters results by delivery zone French regions
-        allowEmptyValue: true
-        example: ''
-      - name: country
-        in: query
-        schema:
-          "$ref": "#/components/schemas/country_code"
-        description: Filters results by delivery zone country (ISO 3166-1 alpha-2 code)
-        allowEmptyValue: true
-        example: ''
-      - name: continent
-        in: query
-        schema:
-          "$ref": "#/components/schemas/continent_code"
-        description: Filters results by delivery zone continent
-        allowEmptyValue: true
-        example: ''
-      - name: world
-        in: query
-        schema:
-          type: boolean
-          default: false
-        description: Only include results delivering worldwide, wins over the other delivery zone filters
-      - "$ref": "#/components/parameters/with_comments"
-      - "$ref": "#/components/parameters/page"
-      - "$ref": "#/components/parameters/per"
+        - "$ref": "#/components/parameters/locale"
+        - name: query
+          in: query
+          schema:
+            type: string
+          description: Filters results by name or description
+        - "$ref": "#/components/parameters/coins"
+        - "$ref": "#/components/parameters/category"
+        - name: city
+          in: query
+          schema:
+            type: string
+          description: Filters results by delivery zone city
+        - name: department
+          in: query
+          schema:
+            "$ref": "#/components/schemas/department_code"
+          description: Filters results by delivery zone French departments
+          allowEmptyValue: true
+          example: ""
+        - name: region
+          in: query
+          schema:
+            "$ref": "#/components/schemas/region_code"
+          description: Filters results by delivery zone French regions
+          allowEmptyValue: true
+          example: ""
+        - name: country
+          in: query
+          schema:
+            "$ref": "#/components/schemas/country_code"
+          description: Filters results by delivery zone country (ISO 3166-1 alpha-2 code)
+          allowEmptyValue: true
+          example: ""
+        - name: continent
+          in: query
+          schema:
+            "$ref": "#/components/schemas/continent_code"
+          description: Filters results by delivery zone continent
+          allowEmptyValue: true
+          example: ""
+        - name: world
+          in: query
+          schema:
+            type: boolean
+            default: false
+          description: Only include results delivering worldwide, wins over the other delivery zone filters
+        - "$ref": "#/components/parameters/with_comments"
+        - "$ref": "#/components/parameters/page"
+        - "$ref": "#/components/parameters/per"
       responses:
-        '200':
+        "200":
           description: Page of directory entries matching the filters. `data` is empty when nothing matches.
           content:
             application/json:
@@ -696,25 +1092,25 @@ paths:
                     "$ref": "#/components/schemas/pagination_meta"
                   links:
                     "$ref": "#/components/schemas/pagination_links"
-        '401':
+        "401":
           "$ref": "#/components/responses/unauthorized"
-        '403':
+        "403":
           "$ref": "#/components/responses/forbidden"
   "/{locale}/api/v1/directory/{id}":
     get:
       summary: Show a directory entry
       tags:
-      - Directory entries
+        - Directory entries
       parameters:
-      - "$ref": "#/components/parameters/locale"
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
-      - "$ref": "#/components/parameters/with_comments"
+        - "$ref": "#/components/parameters/locale"
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+        - "$ref": "#/components/parameters/with_comments"
       responses:
-        '200':
+        "200":
           description: Details of the directory entry, with its accepted coins, contacts and delivery zones.
           content:
             application/json:
@@ -726,57 +1122,57 @@ paths:
                     "$ref": "#/components/schemas/directory"
                   links:
                     "$ref": "#/components/schemas/resource_links"
-        '401':
+        "401":
           "$ref": "#/components/responses/unauthorized"
-        '403':
+        "403":
           "$ref": "#/components/responses/forbidden"
-        '404':
+        "404":
           "$ref": "#/components/responses/not_found"
   "/{locale}/api/v1/merchants":
     get:
       summary: List merchants
       tags:
-      - Merchants
+        - Merchants
       parameters:
-      - "$ref": "#/components/parameters/locale"
-      - name: query
-        in: query
-        schema:
-          type: string
-        description: Filters results by name, description, address or category
-      - "$ref": "#/components/parameters/coins"
-      - "$ref": "#/components/parameters/category"
-      - name: country
-        in: query
-        schema:
-          "$ref": "#/components/schemas/country_code"
-        description: Filters results by country (ISO 3166-1 alpha-2 code)
-        allowEmptyValue: true
-        example: ''
-      - name: continent
-        in: query
-        schema:
-          "$ref": "#/components/schemas/continent_code"
-        description: Filters results by continent, wins over the country
-        allowEmptyValue: true
-        example: ''
-      - name: no_kyc
-        in: query
-        schema:
-          type: boolean
-          default: false
-        description: Only include merchants which do not ask for KYC
-      - name: with_atms
-        in: query
-        schema:
-          type: boolean
-          default: false
-        description: Include the ATMs
-      - "$ref": "#/components/parameters/with_comments"
-      - "$ref": "#/components/parameters/page"
-      - "$ref": "#/components/parameters/per"
+        - "$ref": "#/components/parameters/locale"
+        - name: query
+          in: query
+          schema:
+            type: string
+          description: Filters results by name, description, address or category
+        - "$ref": "#/components/parameters/coins"
+        - "$ref": "#/components/parameters/category"
+        - name: country
+          in: query
+          schema:
+            "$ref": "#/components/schemas/country_code"
+          description: Filters results by country (ISO 3166-1 alpha-2 code)
+          allowEmptyValue: true
+          example: ""
+        - name: continent
+          in: query
+          schema:
+            "$ref": "#/components/schemas/continent_code"
+          description: Filters results by continent, wins over the country
+          allowEmptyValue: true
+          example: ""
+        - name: no_kyc
+          in: query
+          schema:
+            type: boolean
+            default: false
+          description: Only include merchants which do not ask for KYC
+        - name: with_atms
+          in: query
+          schema:
+            type: boolean
+            default: false
+          description: Include the ATMs
+        - "$ref": "#/components/parameters/with_comments"
+        - "$ref": "#/components/parameters/page"
+        - "$ref": "#/components/parameters/per"
       responses:
-        '200':
+        "200":
           description: Page of merchants matching the filters. `data` is empty when nothing matches.
           content:
             application/json:
@@ -792,28 +1188,28 @@ paths:
                     "$ref": "#/components/schemas/pagination_meta"
                   links:
                     "$ref": "#/components/schemas/pagination_links"
-        '401':
+        "401":
           "$ref": "#/components/responses/unauthorized"
-        '403':
+        "403":
           "$ref": "#/components/responses/forbidden"
   "/{locale}/api/v1/merchants/{id}":
     get:
       summary: Show a merchant
       tags:
-      - Merchants
+        - Merchants
       parameters:
-      - "$ref": "#/components/parameters/locale"
-      - name: id
-        in: path
-        required: true
-        description: >-
-          Public identifier: historical identifier for nodes, <id><suffix>
-          for ways (e.g. 123~).
-        schema:
-          type: string
-      - "$ref": "#/components/parameters/with_comments"
+        - "$ref": "#/components/parameters/locale"
+        - name: id
+          in: path
+          required: true
+          description: >-
+            Public identifier: historical identifier for nodes, <id><suffix>
+            for ways (e.g. 123~).
+          schema:
+            type: string
+        - "$ref": "#/components/parameters/with_comments"
       responses:
-        '200':
+        "200":
           description: Details of the merchant, with its accepted coins, address and contacts.
           content:
             application/json:
@@ -825,27 +1221,27 @@ paths:
                     "$ref": "#/components/schemas/merchant"
                   links:
                     "$ref": "#/components/schemas/resource_links"
-        '401':
+        "401":
           "$ref": "#/components/responses/unauthorized"
-        '403':
+        "403":
           "$ref": "#/components/responses/forbidden"
-        '404':
+        "404":
           "$ref": "#/components/responses/not_found"
   "/{locale}/api/v1/statistics":
     get:
       summary: Fetch statistics
       tags:
-      - Statistics
+        - Statistics
       parameters:
-      - "$ref": "#/components/parameters/locale"
-      - in: query
-        name: atms
-        schema:
-          type: boolean
-          default: false
-        description: Include ATMs in statistics
+        - "$ref": "#/components/parameters/locale"
+        - in: query
+          name: atms
+          schema:
+            type: boolean
+            default: false
+          description: Include ATMs in statistics
       responses:
-        '200':
+        "200":
           description: Merchant and directory statistics. Includes the merchants by coin, the new merchants, the top 3 categories, and the Monero and June merchants by country.
           content:
             application/json:
@@ -857,7 +1253,7 @@ paths:
                     "$ref": "#/components/schemas/statistics"
                   links:
                     "$ref": "#/components/schemas/resource_links"
-        '401':
+        "401":
           "$ref": "#/components/responses/unauthorized"
-        '403':
+        "403":
           "$ref": "#/components/responses/forbidden"
