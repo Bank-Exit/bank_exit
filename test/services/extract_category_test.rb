@@ -1,12 +1,6 @@
 require 'test_helper'
 
 class ExtractCategoryTest < ActiveSupport::TestCase
-  # Keys holding the category, by priority.
-  KEYS = %w[
-    healthcare:speciality healthcare amenity amenity_1 amenity_2 craft office sport shop tourism leisure aeroway
-    attraction residential education
-  ].freeze
-
   ALIASES = {
     'doctors' => 'doctor',
     'general' => 'doctor',
@@ -124,9 +118,9 @@ class ExtractCategoryTest < ActiveSupport::TestCase
     'occupational' => 'occupational_therapist'
   }.freeze
 
-  KEYS.each_with_index do |key, index|
+  ExtractCategory::CATEGORY_KEYS.each_with_index do |key, index|
     test "should read the category from #{key} before the next keys" do
-      properties = KEYS.drop(index).index_with { "#{it}_category" }
+      properties = ExtractCategory::CATEGORY_KEYS.drop(index).index_with { "#{it}_category" }
 
       assert_equal "#{key}_category", ExtractCategory.call(properties)
     end
@@ -138,6 +132,10 @@ class ExtractCategoryTest < ActiveSupport::TestCase
 
   test 'should keep the first of several categories' do
     assert_equal 'foo', ExtractCategory.call({ 'amenity' => 'foo;bar,baz' })
+  end
+
+  test 'should strip whitespace around the first category before merging aliases' do
+    assert_equal 'cafe', ExtractCategory.call({ 'amenity' => ' coffee ;bakery' })
   end
 
   test 'should read the next key instead of a free text' do
@@ -155,6 +153,16 @@ class ExtractCategoryTest < ActiveSupport::TestCase
 
   test 'should read the next key instead of an empty first category' do
     assert_equal 'bakery', ExtractCategory.call({ 'amenity' => ';foo', 'shop' => 'bakery' })
+  end
+
+  test 'should read the category from category when the previous keys hold no category' do
+    properties = {
+      'healthcare:speciality' => '• examens de routine.',
+      'amenity' => '',
+      'category' => 'bakery'
+    }
+
+    assert_equal 'bakery', ExtractCategory.call(properties)
   end
 
   test 'should keep a category with accents and spaces' do

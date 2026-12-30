@@ -9,7 +9,7 @@ class ExtractCategory < ApplicationService
   # OpenStreetMap keys holding the category, by priority.
   CATEGORY_KEYS = %w[
     healthcare:speciality healthcare amenity amenity_1 amenity_2 craft office sport shop tourism leisure aeroway
-    attraction residential education
+    attraction residential education category
   ].freeze
 
   # Characters of a category, such as `fast_food` or `clínica médica`. A free
@@ -35,7 +35,7 @@ class ExtractCategory < ApplicationService
   # Some merchants have multiple categories: only keep the first one, merged
   # with the categories sharing the same meaning.
   def first_category(value)
-    category = value.split(';').first.to_s.split(',').first
+    category = value.split(';').first.to_s.split(',').first.to_s.strip
 
     CATEGORIES_BY_ALIAS.fetch(category, category)
   end
