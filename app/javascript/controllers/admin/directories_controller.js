@@ -4,11 +4,15 @@ import { patch } from "@rails/request.js";
 
 export default class extends Controller {
   connect() {
-    new Sortable(this.element, {
+    this.sortable = new Sortable(this.element, {
       animation: 150,
       handle: ".handle",
       onEnd: this.#updatePosition.bind(this),
     });
+  }
+
+  disconnect() {
+    this.sortable.destroy();
   }
 
   #updatePosition(e) {
