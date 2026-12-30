@@ -1,5 +1,6 @@
 class ApplicationController < ActionController::Base
   include HttpAuthConcern if Rails.env.staging?
+  include RateLimitable
   include Authentication
   include Impersonation
   prepend ActionPolicy::SimpleDelegator
@@ -41,14 +42,6 @@ class ApplicationController < ActionController::Base
     message = t("#{policy_name}.#{exception.rule}", scope: 'authorization', default: :default)
 
     redirect_to main_url_helpers.root_path, alert: message
-  end
-
-  # Hashes the IP with a secret key: a plain hash could be reversed by
-  # hashing every IPv4 address.
-  def hashed_ip
-    key = Rails.application.key_generator.generate_key('hashed_ip')
-
-    OpenSSL::HMAC.hexdigest('SHA256', key, request.remote_ip)
   end
 
   # HACK: We must use `Rails.application.routes.url_helpers.root_path` explicitly here
