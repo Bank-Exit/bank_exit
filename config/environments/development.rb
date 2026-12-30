@@ -1,7 +1,10 @@
 require 'active_support/core_ext/integer/time'
 
-port = ENV.fetch('PORT', 3000)
-host = ENV.fetch('HOST', 'localhost')
+url_options = {
+  host: ENV.fetch('HOST', 'localhost'),
+  port: ENV.fetch('PORT', 3000),
+  protocol: 'http'
+}
 
 Rails.application.configure do
   # Settings specified here will take precedence over those in config/application.rb.
@@ -46,10 +49,9 @@ Rails.application.configure do
   # Make template changes take effect immediately.
   config.action_mailer.perform_caching = false
 
-  # Set localhost to be used by links generated in mailer templates.
-  config.action_mailer.default_url_options = {
-    host: host, port: port
-  }
+  # Set the local origin for URL generation.
+  config.action_controller.default_url_options = url_options.dup
+  config.action_mailer.default_url_options = url_options.dup
   config.action_mailer.delivery_method = :letter_opener_web
   config.action_mailer.perform_deliveries = true
   config.action_mailer.preview_paths << Rails.root.join('test/mailers/previews')
@@ -103,4 +105,4 @@ Rails.application.configure do
   config.hosts << %w[bank-exit.localhost bank-exit.local]
 end
 
-Rails.application.routes.default_url_options[:host] = "#{host}:#{port}"
+Rails.application.routes.default_url_options.merge!(url_options)

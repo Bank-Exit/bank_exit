@@ -3,7 +3,7 @@
 # your test database is "scratch space" for the test suite and is wiped
 # and recreated between test runs. Don't rely on the data there!
 
-host = 'example.test'
+url_options = { host: 'example.test', protocol: 'http' }
 
 Rails.application.configure do
   # Settings specified here will take precedence over those in config/application.rb.
@@ -56,4 +56,4 @@ Rails.application.configure do
   config.action_controller.raise_on_missing_callback_actions = true
 end
 
-Rails.application.routes.default_url_options[:host] = host
+Rails.application.routes.default_url_options.merge!(url_options)

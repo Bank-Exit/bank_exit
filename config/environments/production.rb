@@ -1,6 +1,6 @@
 require 'active_support/core_ext/integer/time'
 
-host = 'bank-exit.org'
+url_options = { host: 'bank-exit.org', protocol: 'https' }
 
 Rails.application.configure do
   # Settings specified here will take precedence over those in config/application.rb.
@@ -17,7 +17,7 @@ Rails.application.configure do
   # Turn on fragment caching in view templates.
   config.action_controller.perform_caching = true
 
-  config.action_controller.default_url_options = { host: host }
+  config.action_controller.default_url_options = url_options.dup
 
   # Cache assets for far-future expiry since they are all digest stamped.
   config.public_file_server.headers = { 'cache-control' => "public, max-age=#{1.year.to_i}" }
@@ -62,7 +62,7 @@ Rails.application.configure do
   # config.action_mailer.raise_delivery_errors = false
 
   # Set host to be used by links generated in mailer templates.
-  config.action_mailer.default_url_options = { host: host }
+  config.action_mailer.default_url_options = url_options.dup
 
   # Specify outgoing SMTP server. Remember to add smtp/* credentials via rails credentials:edit.
   config.action_mailer.delivery_method = :smtp
@@ -95,4 +95,4 @@ Rails.application.configure do
   # config.host_authorization = { exclude: ->(request) { request.path == "/up" } }
 end
 
-Rails.application.routes.default_url_options[:host] = host
+Rails.application.routes.default_url_options.merge!(url_options)

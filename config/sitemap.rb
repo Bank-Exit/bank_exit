@@ -1,5 +1,12 @@
+url_options = Rails.application.routes.default_url_options
+protocol = url_options[:protocol] ||
+           (Rails.application.config.force_ssl ? 'https' : 'http')
+url_options = url_options.merge(protocol: protocol)
+host = url_options[:host]
+host = "#{host}:#{url_options[:port]}" if url_options[:port]
+
 options = {
-  default_host: 'https://bank-exit.org',
+  default_host: "#{protocol}://#{host}",
   include_root: false
 }
 
@@ -11,7 +18,7 @@ SitemapGenerator::Sitemap.create(**options) do
     locales.map do |alternate_locale|
       url = I18n.with_locale(alternate_locale) do
         public_send(
-          "#{route}_url", *route_args, locale: alternate_locale.to_s, host: options[:default_host]
+          "#{route}_url", *route_args, locale: alternate_locale.to_s, **url_options
         )
       end
 
@@ -85,5 +92,5 @@ SitemapGenerator::Sitemap.create(**options) do
     end
   end
 
-  add license_url
+  add license_path
 end
