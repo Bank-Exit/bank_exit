@@ -10,9 +10,9 @@ class AutoLinkerTest < ActiveSupport::TestCase
       '<span class="json-string">"https://example.com/a?b=1&amp;c=2"</span>',
       '<span class="json-string">"<a href="https://example.com/a?b=1&amp;c=2">https://example.com/a?b=1&amp;c=2</a>"</span>'
     ],
-    'link a www URL' => [
+    'link a www URL with HTTPS' => [
       'Visit www.example.com',
-      'Visit <a href="http://www.example.com">www.example.com</a>'
+      'Visit <a href="https://www.example.com">www.example.com</a>'
     ],
     'link URLs followed by a punctuation' => [
       'Visit https://example.com. Or (https://example.org), or https://en.wikipedia.org/wiki/Foo_(bar).',
@@ -24,7 +24,7 @@ class AutoLinkerTest < ActiveSupport::TestCase
       '"https://example.com/;http://example.org;www.example.net"',
       '"<a href="https://example.com/">https://example.com/</a>;' \
       '<a href="http://example.org">http://example.org</a>;' \
-      '<a href="http://www.example.net">www.example.net</a>"'
+      '<a href="https://www.example.net">www.example.net</a>"'
     ],
     'link a URL containing a semicolon' => [
       'https://example.com/shop;lang=fr?page=1',

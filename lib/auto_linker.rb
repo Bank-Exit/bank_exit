@@ -89,7 +89,7 @@ class AutoLinker
   def href(url)
     case url
     when %r{\Ahttps?://}i then url
-    when /\Awww\./i then "http://#{url}"
+    when /\Awww\./i then "https://#{url}"
     else "mailto:#{url}"
     end
   end
