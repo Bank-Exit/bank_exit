@@ -46,7 +46,7 @@ class CountriesController < PublicController
     raise ActiveRecord::RecordNotFound if merchants.none?
 
     @coins_count = coins_count(merchants)
-    @pagy, page_merchants = pagy(:offset, merchants.order(:name), limit: MERCHANTS_PER_PAGE)
+    @pagy, page_merchants = pagy(:offset, merchants.order(:"name_#{I18n.locale}"), limit: MERCHANTS_PER_PAGE)
     @merchants = page_merchants.decorated
 
     @neighbor_countries = neighbor_countries

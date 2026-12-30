@@ -105,7 +105,7 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
       FactoryBot.create_list(:comment, 3, commentable: merchant)
       FactoryBot.create(:comment, :flagged)
 
-      get "/#{locale}/merchants/#{merchant.identifier}"
+      get "/#{locale}/merchants/#{merchant.to_param}"
 
       assert_response :ok
     end
@@ -113,7 +113,7 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
     test "should display the popup of a merchant in #{locale}" do
       merchant = FactoryBot.create(:comment).commentable
 
-      get "/#{locale}/merchants/#{merchant.identifier}/popup"
+      get "/#{locale}/merchants/#{merchant.to_param}/popup"
 
       assert_response :ok
     end
@@ -121,7 +121,7 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
     test "should display the itinerary form of a merchant in #{locale}" do
       merchant = FactoryBot.create(:merchant, :with_geometry_point)
 
-      get "/#{locale}/merchants/#{merchant.identifier}/itinerary/new"
+      get "/#{locale}/merchants/#{merchant.to_param}/itinerary/new"
 
       assert_response :ok
     end
@@ -130,8 +130,8 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
       stub_osrm_success
       merchant = FactoryBot.create(:merchant, :with_geometry_point)
 
-      post "/#{locale}/merchants/#{merchant.identifier}/itinerary", params: { itinerary: { my_address: 'Paris' } },
-                                                                    as: :turbo_stream
+      post "/#{locale}/merchants/#{merchant.to_param}/itinerary",
+           params: { itinerary: { my_address: 'Paris' } }, as: :turbo_stream
 
       assert_response :ok
     end
@@ -139,7 +139,7 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
     test "should display the report form of a merchant in #{locale}" do
       merchant = FactoryBot.create(:merchant)
 
-      get "/#{locale}/merchants/#{merchant.identifier}/report/new", as: :turbo_stream
+      get "/#{locale}/merchants/#{merchant.to_param}/report/new", as: :turbo_stream
 
       assert_response :ok
     end
@@ -171,7 +171,7 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
     end
 
     {
-      merchant: ->(merchant) { "/merchants/#{merchant.identifier}" },
+      merchant: ->(merchant) { "/merchants/#{merchant.to_param}" },
       directory: ->(directory) { "/directory/#{directory.id}" }
     }.each do |factory, commentable_path|
       test "should display the comments of a #{factory} in #{locale}" do

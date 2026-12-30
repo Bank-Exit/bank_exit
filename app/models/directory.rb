@@ -1,5 +1,6 @@
 class Directory < ApplicationRecord
   extend Mobility
+  include Sluggable
   include WithCaptcha
   include WithLogoAndBanner
   include WithRating
@@ -91,10 +92,6 @@ class Directory < ApplicationRecord
 
   def to_param
     [id, slug].join('-')
-  end
-
-  def slug
-    name.to_s.parameterize
   end
 end
 

@@ -92,7 +92,7 @@ class SEOMetaTagsTest < ActionDispatch::IntegrationTest
 
   test 'should set the canonical and social URLs of a merchant' do
     merchant = FactoryBot.create(
-      :merchant, identifier: '123', original_identifier: 'way/123', slug: 'way-shop'
+      :merchant, identifier: '123', original_identifier: 'way/123', name: 'Way Shop'
     )
     canonical = merchant_en_url(merchant, host: 'www.example.com')
 

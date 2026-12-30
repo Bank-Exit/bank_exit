@@ -33,8 +33,7 @@ module Merchants
       {
         identifier: identifier,
         original_identifier: original_id,
-        name: name,
-        slug: slug,
+        **names,
         **descriptions,
 
         house_number: house_number,
@@ -89,15 +88,43 @@ module Merchants
       original_id.split('/').last
     end
 
-    def name
+    # One `name_<locale>` column per available locale, filled with the
+    # `name:<locale>` key of the same locale only: a column without its own
+    # key stays nil and falls back on the English column at read time (I18n
+    # fallbacks). The English column additionally holds the plain `name` key,
+    # then `brand`, then the first present `name:<locale>` value — a present
+    # but untranslated text is preferred to none — then the identifier, so
+    # every reader finds a name whenever a name key exists. The original OSM
+    # `name` key remains available in `raw_feature`.
+    #
+    # @return [Hash{Symbol => String, nil}] column name => name
+    def names
+      I18n.available_locales.to_h do |locale|
+        [:"name_#{locale}", name_for(locale)]
+      end
+    end
+
+    def name_for(locale)
+      own = properties["name:#{locale}"].presence
+      return own if own || locale != I18n.default_locale
+
+      english_name
+    end
+
+    # Text of the English column when it has no own `name:en` key.
+    def english_name
       properties['name'].presence ||
-        properties['name:en'].presence ||
-        properties['brand'] ||
+        properties['brand'].presence ||
+        first_localized_name ||
         original_id
     end
 
-    def slug
-      name.parameterize
+    # First present `name:<locale>` value, in the available locales order,
+    # else nil.
+    def first_localized_name
+      I18n.available_locales.map(&:to_s).filter_map do |locale|
+        properties["name:#{locale}"].presence
+      end.first
     end
 
     # One `description_<locale>` column per available locale, filled with the

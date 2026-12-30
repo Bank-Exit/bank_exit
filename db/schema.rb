@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_29_135200) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_30_132013) do
   create_table "active_analytics_browsers_per_days", force: :cascade do |t|
     t.string "site", null: false
     t.string "name", null: false
@@ -216,8 +216,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_135200) do
   create_table "merchants", force: :cascade do |t|
     t.string "identifier"
     t.string "original_identifier"
-    t.string "name"
-    t.string "slug"
     t.string "house_number"
     t.string "street"
     t.string "postcode"
@@ -274,6 +272,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_135200) do
     t.text "description_es"
     t.text "description_de"
     t.text "description_it"
+    t.string "name_en"
+    t.string "name_fr"
+    t.string "name_es"
+    t.string "name_de"
+    t.string "name_it"
     t.index ["bitcoin"], name: "index_merchants_on_bitcoin"
     t.index ["category"], name: "index_merchants_on_category"
     t.index ["continent_code"], name: "index_merchants_on_continent_code"
@@ -286,7 +289,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_135200) do
     t.index ["last_survey_on"], name: "index_merchants_on_last_survey_on"
     t.index ["lightning"], name: "index_merchants_on_lightning"
     t.index ["monero"], name: "index_merchants_on_monero"
-    t.index ["name"], name: "index_merchants_on_name"
+    t.index ["name_en"], name: "index_merchants_on_name_en"
     t.index ["original_identifier"], name: "index_merchants_on_original_identifier", unique: true
     t.index ["time_zone"], name: "index_merchants_on_time_zone"
     t.index ["updated_at"], name: "index_merchants_on_updated_at"

@@ -8,8 +8,9 @@ class MapsController < PublicController
   ].freeze
 
   # Columns read by the GPX export, which skips the heavy JSON columns.
+  # The localized name column is added at query time, see {#merchants_gpx}.
   GPX_COLUMNS = [
-    :id, :identifier, :original_identifier, :slug, :name, :category, :latitude, :longitude,
+    :id, :identifier, :original_identifier, :category, :latitude, :longitude,
     :house_number, :street, :postcode, :city, :opening_hours,
     :phone, :email, :website,
     :bitcoin, :lightning, :contact_less, :monero, :june,
@@ -148,7 +149,8 @@ class MapsController < PublicController
       version: Merchant.cache_version
     ) do
       # Waypoints order does not matter, skip the useless `ORDER BY`.
-      @merchants = filtered_merchants.unscope(:order).select(GPX_COLUMNS)
+      columns = [*GPX_COLUMNS, :"name_#{I18n.locale}"]
+      @merchants = filtered_merchants.unscope(:order).select(columns)
 
       render_to_string(layout: false)
     end

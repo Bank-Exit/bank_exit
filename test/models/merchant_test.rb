@@ -112,7 +112,7 @@ class MerchantTest < ActiveSupport::TestCase
     monero = FactoryBot.create(:merchant, :monero, country: 'FR', opening_hours: '24/7')
     FactoryBot.create(:merchant, :bitcoin, country: 'FR', opening_hours: '24/7')
 
-    assert_equal [monero], Merchant.monero.order(:name).open_at(time)
+    assert_equal [monero], Merchant.monero.order(:name_en).open_at(time)
   end
 
   test 'should find no merchant open without time zone' do
@@ -250,6 +250,46 @@ class MerchantTest < ActiveSupport::TestCase
     I18n.with_locale(:fr) { assert_equal 'Fresh bread', merchant.description }
   end
 
+  test 'should search the name of the current locale and its English fallback' do
+    french = I18n.with_locale(:fr) do
+      FactoryBot.create(:merchant, name: 'Boulangerie')
+    end
+    english = FactoryBot.create(:merchant, name: 'Dentist bakery')
+
+    I18n.with_locale(:fr) do
+      assert_contains_exactly [french], Merchant.by_query('boulangerie')
+      assert_contains_exactly [english], Merchant.by_query('dentist')
+    end
+  end
+
+  test 'should give the name of the current locale' do
+    merchant = FactoryBot.create(
+      :merchant, name_en: 'Fresh bread', name_fr: 'Pain frais'
+    )
+
+    I18n.with_locale(:fr) { assert_equal 'Pain frais', merchant.name }
+    I18n.with_locale(:en) { assert_equal 'Fresh bread', merchant.name }
+  end
+
+  test 'should write the name of the current locale column' do
+    merchant = I18n.with_locale(:fr) do
+      FactoryBot.create(:merchant, name: 'Pain frais')
+    end
+
+    assert_equal 'Pain frais', merchant.reload.name_fr
+    assert_nil merchant.name_en
+  end
+
+  test 'should read no name from a new merchant' do
+    assert_nil Merchant.new.name
+  end
+
+  test 'should fall back on the English name column' do
+    merchant = FactoryBot.create(:merchant, name_en: 'Fresh bread')
+
+    I18n.with_locale(:fr) { assert_equal 'Fresh bread', merchant.name }
+  end
+
   test 'should search the merchants by exact identifier' do
     merchant = FactoryBot.create(:merchant, identifier: 'dentist')
     FactoryBot.create(:merchant, identifier: 'dent')
@@ -327,7 +367,7 @@ class MerchantTest < ActiveSupport::TestCase
 
   test 'should keep the public identifier of a node' do
     merchant = FactoryBot.build_stubbed(
-      :merchant, identifier: '123', original_identifier: 'node/123', slug: 'my-shop'
+      :merchant, identifier: '123', original_identifier: 'node/123', name: 'My Shop'
     )
 
     assert_equal '123', merchant.public_identifier
@@ -336,7 +376,7 @@ class MerchantTest < ActiveSupport::TestCase
 
   test 'should suffix the public identifier of a way' do
     merchant = FactoryBot.build_stubbed(
-      :merchant, identifier: '123', original_identifier: 'way/123', slug: 'my-shop'
+      :merchant, identifier: '123', original_identifier: 'way/123', name: 'My Shop'
     )
 
     assert_equal '123~', merchant.public_identifier
@@ -354,21 +394,21 @@ class MerchantTest < ActiveSupport::TestCase
   end
 
   test 'should find a way by its public identifier' do
-    merchant = create_osm_merchant('way', slug: 'my-shop')
+    merchant = create_osm_merchant('way', name: 'My Shop')
 
     assert_equal merchant, Merchant.find_by_param!('123~-my-shop')
     assert_equal merchant, Merchant.find_by_param!('123~')
   end
 
   test 'should find a legacy non-node merchant by its numeric identifier with an old slug' do
-    merchant = create_osm_merchant('way', slug: 'current-shop')
+    merchant = create_osm_merchant('way', name: 'Current Shop')
 
     assert_equal merchant, Merchant.find_by_param!('123-old-shop')
   end
 
   test 'should disambiguate legacy identifiers by slug and prefer nodes on conflict' do
-    node = create_osm_merchant('node', slug: 'shared')
-    way = create_osm_merchant('way', slug: 'way-shop')
+    node = create_osm_merchant('node', name: 'Shared')
+    way = create_osm_merchant('way', name: 'Way Shop')
 
     assert_equal way, Merchant.find_by_param!('123-way-shop')
     assert_raises(ActiveRecord::RecordNotFound) { Merchant.find_by_param!('123-unknown') }
@@ -392,9 +432,9 @@ class MerchantTest < ActiveSupport::TestCase
 
   private
 
-  def create_osm_merchant(type, slug: nil)
+  def create_osm_merchant(type, name: nil)
     FactoryBot.create(
-      :merchant, identifier: '123', original_identifier: "#{type}/123", slug: slug
+      :merchant, identifier: '123', original_identifier: "#{type}/123", name: name
     )
   end
 

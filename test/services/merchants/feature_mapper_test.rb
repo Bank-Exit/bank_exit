@@ -26,10 +26,10 @@ module Merchants
 
     # Changes of the properties => expected attributes
     {
-      'the name' => [{ 'name' => 'John Doe' }, { name: 'John Doe' }],
-      'the English name without name' => [{ 'name' => nil, 'name:en' => 'Name English' }, { name: 'Name English' }],
-      'the brand without name' => [{ 'name' => nil, 'brand' => 'MYBRAND' }, { name: 'MYBRAND' }],
-      'the identifier without name nor brand' => [{ 'name' => nil }, { name: 'node/123456789' }],
+      'the name' => [{ 'name' => 'John Doe' }, { name_en: 'John Doe' }],
+      'the English name without name' => [{ 'name' => nil, 'name:en' => 'Name English' }, { name_en: 'Name English' }],
+      'the brand without name' => [{ 'name' => nil, 'brand' => 'MYBRAND' }, { name_en: 'MYBRAND' }],
+      'the identifier without name nor brand' => [{ 'name' => nil }, { name_en: 'node/123456789' }],
       'the street' => [{ 'addr:street' => 'Liberty Street' }, { street: 'Liberty Street' }],
       'the contact street' => [{ 'contact:street' => 'Liberty Street' }, { street: 'Liberty Street' }],
       'the place as street' => [{ 'addr:place' => 'Liberty Street' }, { street: 'Liberty Street' }],
@@ -144,6 +144,62 @@ module Merchants
 
       assert_nil attributes[:description_en]
       assert_nil attributes[:description_fr]
+    end
+
+    test 'should map the plain name to the English column only' do
+      attributes = map_feature({ 'name' => 'Foobar' })
+
+      assert_equal 'Foobar', attributes[:name_en]
+      assert_nil attributes[:name_fr]
+    end
+
+    test 'should prefer the localized name keys' do
+      properties = {
+        'name' => 'Foobar',
+        'name:en' => 'Foobar in English',
+        'name:fr' => 'Foobar en français'
+      }
+      attributes = map_feature(properties)
+
+      assert_equal 'Foobar in English', attributes[:name_en]
+      assert_equal 'Foobar en français', attributes[:name_fr]
+    end
+
+    test 'should leave the name columns without their own key nil' do
+      properties = { 'name:en' => 'Foobar', 'name:fr' => 'Foobar FR' }
+      attributes = map_feature(properties)
+
+      assert_nil attributes[:name_es]
+      assert_nil attributes[:name_de]
+      assert_nil attributes[:name_it]
+    end
+
+    test 'should promote a lone localized name to the English column' do
+      attributes = map_feature({ 'name:fr' => 'Foobar FR' })
+
+      assert_equal 'Foobar FR', attributes[:name_fr]
+      assert_equal 'Foobar FR', attributes[:name_en]
+      assert_nil attributes[:name_es]
+    end
+
+    test 'should prefer the plain name to the brand for the English column' do
+      attributes = map_feature({ 'name' => 'Foobar', 'brand' => 'MYBRAND' })
+
+      assert_equal 'Foobar', attributes[:name_en]
+    end
+
+    test 'should prefer the brand to a localized name for the English column' do
+      attributes = map_feature({ 'brand' => 'MYBRAND', 'name:fr' => 'Foobar FR' })
+
+      assert_equal 'MYBRAND', attributes[:name_en]
+      assert_equal 'Foobar FR', attributes[:name_fr]
+    end
+
+    test 'should keep a blank localized name nil' do
+      attributes = map_feature({ 'name:en' => 'Foobar', 'name:fr' => '' })
+
+      assert_equal 'Foobar', attributes[:name_en]
+      assert_nil attributes[:name_fr]
     end
 
     %w[addr:country contact:country].each do |key|

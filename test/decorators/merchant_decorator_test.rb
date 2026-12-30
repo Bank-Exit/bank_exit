@@ -193,6 +193,22 @@ class MerchantDecoratorTest < ActiveSupport::TestCase
     assert_not_predicate decorator, :description?
   end
 
+  test 'should give the name of the current locale' do
+    merchant = FactoryBot.build(
+      :merchant, name_en: 'Fresh bread', name_fr: 'Pain frais'
+    )
+    decorator = merchant.decorate
+
+    I18n.with_locale(:fr) { assert_equal 'Pain frais', decorator.name }
+    I18n.with_locale(:en) { assert_equal 'Fresh bread', decorator.name }
+  end
+
+  test 'should fall back on the English name' do
+    decorator = FactoryBot.build(:merchant, name_en: 'Fresh bread').decorate
+
+    I18n.with_locale(:fr) { assert_equal 'Fresh bread', decorator.name }
+  end
+
   private
 
   def decorate(**)

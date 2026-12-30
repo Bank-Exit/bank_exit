@@ -70,12 +70,12 @@ class ProfessionalDecorator < ApplicationDecorator
   #   user.name = ""
   #   user.initials # => ""
   def initials
-    words = name.split.map { |word| word.gsub(/[^[:alnum:]]/, '') }
+    words = name.to_s.split.map { |word| word.gsub(/[^[:alnum:]]/, '') }
     words = words.compact_blank
 
     initials = case words.size
                when 0
-                 name.strip.first(2)
+                 name.to_s.strip.first(2)
                when 1
                  words.first.first(2).upcase
                else

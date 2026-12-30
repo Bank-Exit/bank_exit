@@ -6,7 +6,7 @@ class DecoratableTest < ActiveSupport::TestCase
     FactoryBot.create(:merchant, name: 'Butcher', country: 'FR')
     FactoryBot.create(:merchant, name: 'Brewery', country: 'DE')
 
-    merchants = Merchant.where(country: 'FR').order(name: :desc).decorated
+    merchants = Merchant.where(country: 'FR').order(name_en: :desc).decorated
 
     assert_equal [MerchantDecorator], merchants.map(&:class).uniq
     assert_equal %w[Butcher Bakery], merchants.map(&:name)

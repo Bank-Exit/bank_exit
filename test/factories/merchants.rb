@@ -3,7 +3,6 @@ FactoryBot.define do
     identifier { SecureRandom.hex(10) }
     original_identifier { "node/#{identifier}" }
     sequence(:name) { |n| "Merchant ##{n}" }
-    slug { name.parameterize }
     category { 'bakery' }
 
     trait :bitcoin do

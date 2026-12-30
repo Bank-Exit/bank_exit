@@ -554,6 +554,7 @@ components:
             name:
               type: string
               nullable: true
+              description: In the locale of the request, falling back on the English one.
               example: Example Merchant
             description:
               type: string

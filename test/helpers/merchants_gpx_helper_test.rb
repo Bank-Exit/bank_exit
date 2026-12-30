@@ -26,7 +26,7 @@ class MerchantsGPXHelperTest < ActionView::TestCase
 
   test 'should build the URL of a merchant page' do
     merchant = FactoryBot.build(
-      :merchant, identifier: '123', original_identifier: 'way/123', slug: 'my-shop'
+      :merchant, identifier: '123', original_identifier: 'way/123', name: 'My Shop'
     )
 
     assert_equal merchant_url('123~-my-shop'), merchant_page_url_builder.call(merchant)

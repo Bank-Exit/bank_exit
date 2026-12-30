@@ -2,6 +2,7 @@ class Merchant < ApplicationRecord
   extend Mobility
 
   include Deletable
+  include Sluggable
   include WithLogoAndBanner
   include WithRating
 
@@ -12,17 +13,17 @@ class Merchant < ApplicationRecord
            as: :commentable, class_name: 'Comment',
            inverse_of: :commentable, dependent: nil
 
-  # The description is localized through Mobility (backend :column): one
-  # `description_<locale>` column per locale, filled with the matching OSM
-  # `description:<locale>` key only. Columns without their own key stay nil
+  # The name and description are localized through Mobility (backend :column):
+  # one `<attribute>_<locale>` column per locale, filled with the matching OSM
+  # `<attribute>:<locale>` key only. Columns without their own key stay nil
   # and fall back on the English column at read time (I18n fallbacks); the
   # English column also holds the default texts, resolved at synchronization
   # time by {Merchants::FeatureMapper}.
-  translates :description, backend: :column
+  translates :name, :description, backend: :column
 
-  # Columns searched by `by_query`, besides the description column of the
-  # current locale.
-  SEARCHABLE_COLUMNS = %i[name full_address category].freeze
+  # Columns searched by `by_query`, besides the name and description columns
+  # of the current locale.
+  SEARCHABLE_COLUMNS = %i[full_address category].freeze
   WAY_IDENTIFIER_SUFFIX = '~'.freeze
 
   RECENTLY_ADDED_PERIOD = 14.days
@@ -48,11 +49,14 @@ class Merchant < ApplicationRecord
     # A blank query matches every merchant (e.g. `/search` without params).
     pattern = "%#{sanitize_sql_like(query.to_s)}%"
 
-    # The description lives in one column per locale: the column of the
-    # current locale is searched, plus the English one when different, as
-    # English texts are displayed as fallback.
-    columns = [*SEARCHABLE_COLUMNS, :"description_#{I18n.locale}"]
-    columns << :description_en unless I18n.locale == I18n.default_locale
+    # The name and description live in one column per locale: the columns of
+    # the current locale are searched, plus the English ones when different,
+    # as English texts are displayed as fallback.
+    columns = [*SEARCHABLE_COLUMNS]
+    %i[name description].each do |attribute|
+      columns << :"#{attribute}_#{I18n.locale}"
+      columns << :"#{attribute}_en" unless I18n.locale == I18n.default_locale
+    end
 
     columns
       .map { |column| where(arel_table[column].matches(pattern, '\\')) }
@@ -171,8 +175,16 @@ class Merchant < ApplicationRecord
     end
 
     # Legacy numeric links are disambiguated by slug, with nodes winning conflicts.
+    # The slug is compared against every locale, as URLs may hold a slug
+    # generated from a name in any locale.
     merchants = where(identifier: identifier).to_a
-    merchants = merchants.select { it.slug == slug } if slug && merchants.many?
+    if slug && merchants.many?
+      merchants = merchants.select do |merchant|
+        I18n.available_locales.any? do |locale|
+          slugify(merchant.name(locale: locale)) == slug
+        end
+      end
+    end
     return merchants.first if merchants.one?
 
     node = merchants.find { it.original_identifier&.start_with?('node/') }
@@ -253,9 +265,9 @@ class Merchant < ApplicationRecord
 
   def to_directory!
     directory = build_directory(
-      name_en: name,
+      name_en: name(locale: :en),
       description_en: description(locale: :en),
-      name_fr: name,
+      name_fr: name(locale: :fr),
       description_fr: description(locale: :fr),
       enabled: false
     )
@@ -313,8 +325,6 @@ end
 #  id                    :integer          not null, primary key
 #  identifier            :string
 #  original_identifier   :string
-#  name                  :string
-#  slug                  :string
 #  house_number          :string
 #  street                :string
 #  postcode              :string
@@ -371,6 +381,11 @@ end
 #  description_es        :text
 #  description_de        :text
 #  description_it        :text
+#  name_en               :string
+#  name_fr               :string
+#  name_es               :string
+#  name_de               :string
+#  name_it               :string
 #
 # Indexes
 #
@@ -386,7 +401,7 @@ end
 #  index_merchants_on_last_survey_on       (last_survey_on)
 #  index_merchants_on_lightning            (lightning)
 #  index_merchants_on_monero               (monero)
-#  index_merchants_on_name                 (name)
+#  index_merchants_on_name_en              (name_en)
 #  index_merchants_on_original_identifier  (original_identifier) UNIQUE
 #  index_merchants_on_time_zone            (time_zone)
 #  index_merchants_on_updated_at           (updated_at)
