@@ -95,6 +95,7 @@ jobs:
       - name: Run tests
         env:
           RAILS_ENV: test
+          COVERAGE: 'true'
           RAILS_ENCRYPTION_PRIMARY_KEY: ${{ secrets.RAILS_ENCRYPTION_PRIMARY_KEY }}
           RAILS_ENCRYPTION_DETERMINISTIC_KEY: ${{ secrets.RAILS_ENCRYPTION_DETERMINISTIC_KEY }}
           RAILS_ENCRYPTION_KEY_DERIVATION_SALT: ${{ secrets.RAILS_ENCRYPTION_KEY_DERIVATION_SALT }}
@@ -126,6 +127,7 @@ jobs:
       - name: Run system tests
         env:
           RAILS_ENV: test
+          COVERAGE: 'true'
           RAILS_ENCRYPTION_PRIMARY_KEY: ${{ secrets.RAILS_ENCRYPTION_PRIMARY_KEY }}
           RAILS_ENCRYPTION_DETERMINISTIC_KEY: ${{ secrets.RAILS_ENCRYPTION_DETERMINISTIC_KEY }}
           RAILS_ENCRYPTION_KEY_DERIVATION_SALT: ${{ secrets.RAILS_ENCRYPTION_KEY_DERIVATION_SALT }}
