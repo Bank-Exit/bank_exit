@@ -17,7 +17,7 @@
       <% end %>
 
       <%= time_tag record.created_at,
-                   l(record.created_at.to_date, format: :short),
+                   relative_time_in_words(record.created_at),
                    class: 'shrink-0 text-xs text-base-content/70',
                    title: l(record.created_at) %>
     </div>

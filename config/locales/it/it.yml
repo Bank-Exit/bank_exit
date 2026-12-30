@@ -114,6 +114,11 @@ it:
     formats:
       short: "%d/%m/%Y"
 
+  datetime:
+    relative:
+      future: "tra %{time}"
+      past: "%{time} fa"
+
   time:
     am: am
     formats:

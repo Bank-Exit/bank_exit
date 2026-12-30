@@ -133,6 +133,27 @@ module Admin
       assert_match(/Title en .*Added to the directory/, activities.third)
     end
 
+    test 'should show the relative time of an activity with the absolute date on hover' do
+      travel_to Time.zone.local(2026, 12, 24, 12)
+      directory = FactoryBot.create(:directory, created_at: 5.minutes.ago)
+      sign_in_with_role(:admin)
+
+      get '/en/admin/dashboard'
+
+      time = css_select('#activities time').first
+
+      assert_equal '5 minutes ago', time.text.squish
+      assert_equal I18n.l(directory.created_at, locale: :en), time['title']
+
+      get '/fr/admin/dashboard'
+
+      assert_equal 'il y a 5 minutes', css_select('#activities time').first.text.squish
+
+      get '/it/admin/dashboard'
+
+      assert_equal '5 minuti fa', css_select('#activities time').first.text.squish
+    end
+
     { super_admin: '/en/admin/directory/%s/edit', moderator: '/en/directory/%s' }.each do |role, path|
       test "should link the comment of a directory to a page opened to a #{role}" do
         directory = FactoryBot.create(:directory)
