@@ -107,7 +107,7 @@ class MerchantsTest < ActionDispatch::IntegrationTest
 
       get "/en/merchants/#{merchant.to_param}", params: { debug: 'true' }
 
-      assert_select '.alert-error', text: /#{I18n.l(Date.new(2026, 1, 15))}/
+      assert_select '.admonition-error', text: /#{I18n.l(Date.new(2026, 1, 15))}/
       assert_select %(#merchant_outdated_warning span[title="#{I18n.l(Date.new(2015, 3, 1))}"])
     end
 

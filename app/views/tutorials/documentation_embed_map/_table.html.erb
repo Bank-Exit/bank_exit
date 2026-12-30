@@ -1,3 +1,7 @@
+<%# Full keys: in the block of a partial, the relative ones are those of the
+    partial. %>
+<% scope = "tutorials.documentation_embed_map.table.description" %>
+
 <table class="table table-zebra">
   <thead>
     <tr>
@@ -127,9 +131,9 @@
       <td>
         <p><%= t('.description.country_html') %></p>
 
-        <p class="alert alert-info mt-2">
-          <span><%= t('.description.country_info_html') %></span>
-        </p>
+        <%= render_admonition type: :info, klass: 'mt-2' do %>
+          <p><%= t("country_info_html", scope: scope) %></p>
+        <% end %>
       </td>
     </tr>
 
@@ -160,9 +164,9 @@
       <td>
         <p><%= t('.description.continent_html') %></p>
 
-        <p class="alert alert-warning mt-2">
-          <span><%= t('.description.continent_info_html') %></span>
-        </p>
+        <%= render_admonition type: :warning, klass: 'mt-2' do %>
+          <p><%= t("continent_info_html", scope: scope) %></p>
+        <% end %>
       </td>
     </tr>
 
@@ -236,9 +240,9 @@
       <td>
         <p><%= t('.description.fit_bounds') %></p>
 
-        <p class="alert alert-warning mt-2">
-          <span><%= t('.description.fit_bounds_warning') %></span>
-        </p>
+        <%= render_admonition type: :warning, klass: 'mt-2' do %>
+          <p><%= t("fit_bounds_warning", scope: scope) %></p>
+        <% end %>
       </td>
     </tr>
 
@@ -264,9 +268,9 @@
       <td>
         <p><%= t('.description.clusters') %></p>
 
-        <p class="alert alert-warning mt-2">
-          <span><%= t('.description.clusters_warning') %></span>
-        </p>
+        <%= render_admonition type: :warning, klass: 'mt-2' do %>
+          <p><%= t("clusters_warning", scope: scope) %></p>
+        <% end %>
       </td>
     </tr>
 

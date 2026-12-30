@@ -10,18 +10,15 @@
 
 <section class="space-y-5">
   <% unless @directory.enabled? %>
-    <div class="alert alert-error alert-outline max-w-6xl">
-      <p>
-        <%= lucide_icon 'triangle-alert', class: 'inline-flex w-4 mr-1' %>
-        <%= t('.entry_disabled') %>
-      </p>
-    </div>
+    <%= render_admonition type: :error, klass: 'max-w-6xl' do %>
+      <p><%= t('admin.directories.edit.entry_disabled') %></p>
+    <% end %>
   <% end %>
 
   <% if @directory.merchant %>
-    <div class="alert alert-warning alert-outline max-w-6xl">
+    <%= render_admonition type: :warning, klass: 'max-w-6xl' do %>
       <p>
-        <%= t('.entry_associated_to_merchant_html',
+        <%= t('admin.directories.edit.entry_associated_to_merchant_html',
               merchant_link: link_to(
                 @directory.merchant.name,
                 @directory.merchant,
@@ -30,7 +27,7 @@
               )
         ) %>
       </p>
-    </div>
+    <% end %>
   <% end %>
 
   <%= render 'admin/directories/form', directory: @directory %>

@@ -7,11 +7,9 @@
 <% end %>
 
 <%= render_modal auto_open: true do %>
-  <div class="alert alert-info alert-soft">
-    <p class="text-sm">
-      <%= t("introduction", scope: i18n_scope) %>
-    </p>
-  </div>
+  <%= render_admonition type: :info do %>
+    <p><%= t("introduction", scope: i18n_scope) %></p>
+  <% end %>
 
   <%= simple_form_for merchant_report,
         url: merchant_report_path(merchant),

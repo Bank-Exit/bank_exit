@@ -19,6 +19,16 @@ module Markdown
     # Elements whose text is code.
     BOUND_PUNCTUATION_EXCLUDED_ANCESTORS = 'code, pre, script, style'.freeze
 
+    # GitHub alert kind of `> [!KIND]` to the type of the admonition
+    # rendered by `application/_admonition`.
+    ADMONITION_TYPES = {
+      'note' => 'info',
+      'tip' => 'success',
+      'important' => 'info',
+      'warning' => 'warning',
+      'caution' => 'error'
+    }.freeze
+
     # Table of contents asked by `{{toc}}`, removed from the fragment to be
     # shown beside it. Nil until {#call}, or without `{{toc}}`.
     #
@@ -158,12 +168,28 @@ module Markdown
       @site_host ||= URI.parse("//#{Rails.application.routes.default_url_options[:host]}").host
     end
 
+    # Turns the alerts of Commonmarker (`> [!WARNING]`) into the admonitions
+    # of the site, like `application/_admonition`: the classes of the type,
+    # its Lucide icon and its ARIA role. The English title of Commonmarker
+    # is removed, the icon and the color giving the type.
     def admonitions
       fragment.css('aside.admonition').each do |aside|
-        aside['class'] = [
-          aside['class'],
-          'not-prose'
-        ].compact.join(' ')
+        kind = aside['class'].split.find { ADMONITION_TYPES.key?(it) }
+        type = ADMONITION_TYPES.fetch(kind, 'info')
+
+        aside.at_css('.admonition-title')&.unlink
+
+        content = node('div', { 'class' => 'min-w-0 flex-1 space-y-1' })
+        aside.children.each { content.add_child(it) }
+
+        icon = Nokogiri::XML::DocumentFragment.parse(
+          helpers.lucide_icon(helpers.admonition_icon(type), 'aria-hidden': true)
+        )
+
+        aside['class'] = "#{helpers.admonition_classes(type)} not-prose"
+        aside['role'] = helpers.admonition_role(type)
+        aside.add_child(icon)
+        aside.add_child(content)
       end
     end
 
@@ -184,10 +210,12 @@ module Markdown
     end
 
     def mermaid_noscript
-      icon = Nokogiri::XML::DocumentFragment.parse(helpers.lucide_icon('triangle-alert'))
+      icon = Nokogiri::XML::DocumentFragment.parse(
+        helpers.lucide_icon(helpers.admonition_icon('error'), 'aria-hidden': true)
+      )
 
       node('noscript', {}, [
-             node('div', { 'class' => 'alert alert-error not-prose' }, [
+             node('div', { 'class' => "#{helpers.admonition_classes('error')} not-prose" }, [
                     icon,
                     node('span', text: 'JavaScript is required to load Mermaid graph')
                   ])

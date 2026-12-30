@@ -68,7 +68,7 @@ module Merchants
     test 'should not compute the itinerary without the position of the browser' do
       post_itinerary(use_my_position: '1', my_address: 'Paris')
 
-      assert_select '.alert-warning', text: I18n.t('merchants.itineraries.details.no_results', locale: :en)
+      assert_select '.admonition-warning', text: I18n.t('merchants.itineraries.details.no_results', locale: :en)
       assert_not_requested :get, %r{/route/v1/driving/}
     end
 
@@ -192,7 +192,7 @@ module Merchants
       post_itinerary(use_my_position: '1', latitude: '48.8566', longitude: '2.3522')
 
       assert_response :ok
-      assert_select '.alert-warning', text: I18n.t('merchants.itineraries.details.no_results', locale: :en)
+      assert_select '.admonition-warning', text: I18n.t('merchants.itineraries.details.no_results', locale: :en)
       assert_select 'turbo-stream[action="replace"][target="map"]', count: 0
       assert_select 'turbo-stream[target="itinerary_position_status"]', count: 0
     end
@@ -203,7 +203,7 @@ module Merchants
       post_itinerary(my_address: 'Paris')
 
       assert_response :ok
-      assert_select '.alert-warning', text: I18n.t('merchants.itineraries.details.no_results', locale: :en)
+      assert_select '.admonition-warning', text: I18n.t('merchants.itineraries.details.no_results', locale: :en)
     end
 
     test 'should display no result when Nominatim does not answer' do
@@ -212,7 +212,7 @@ module Merchants
       end
 
       assert_response :ok
-      assert_select '.alert-warning', text: I18n.t('merchants.itineraries.details.no_results', locale: :en)
+      assert_select '.admonition-warning', text: I18n.t('merchants.itineraries.details.no_results', locale: :en)
     end
 
     test 'should compute the itinerary until the rate limit' do

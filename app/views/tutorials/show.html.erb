@@ -19,10 +19,11 @@
 
 <% content_for :outdated_content do %>
   <% if @tutorial.might_be_outdated? %>
-    <p class="article-notice">
-      <%= lucide_icon "triangle-alert", class: "size-4 shrink-0" %>
-      <%= t('.tutorial_might_be_outdated') %>
-    </p>
+    <%= render_admonition type: :warning do %>
+      <%# Full key: in the block of a partial, the relative ones are those
+          of the partial. %>
+      <p><%= t('tutorials.show.tutorial_might_be_outdated') %></p>
+    <% end %>
   <% end %>
 <% end %>
 

@@ -3,18 +3,13 @@
                 class: 'map-loader object-cover w-full h-full',
                 alt: "Map placeholder" %>
 
-  <div
-    class="
-      alert alert-error absolute top-1/2 left-1/2 transform -translate-x-1/2
-      -translate-y-1/2
-    "
-  >
-    <p>
-      JavaScript is required to display the map
-    </p>
+  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+    <%= render_admonition type: :error do %>
+      <p>JavaScript is required to display the map</p>
+    <% end %>
   </div>
 </noscript>
 
-<div class="flex flex-col items-center justify-center h-full gap-6">
+<div class="js-only flex h-full flex-col items-center justify-center gap-6">
   <div class="loading loading-spinner loading-3xl text-primary"></div>
 </div>

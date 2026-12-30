@@ -16,11 +16,9 @@
                       url: polymorphic_path([article, :report]),
                       method: :post,
                       html: { class: 'space-y-2 px-1' } do |f| %>
-    <div class="alert alert-info alert-soft">
-      <p>
-        <%= t('introduction', scope: i18n_scope) %>
-      </p>
-    </div>
+    <%= render_admonition type: :info do %>
+      <p><%= t('introduction', scope: i18n_scope) %></p>
+    <% end %>
 
     <%= f.input :title %>
     <%= f.input :description, as: :text %>

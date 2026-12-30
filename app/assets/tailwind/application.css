@@ -43,6 +43,7 @@
 @import "./components/kyc-badges.css";
 @import "./components/coins.css";
 @import "./components/daisyui-overrides.css";
+@import "./components/admonition.css" layer(components);
 @import "./components/article.css" layer(components);
 @import "./components/page-header.css" layer(components);
 @import "./components/charts.css" layer(utilities);

@@ -87,13 +87,12 @@
 
   <div class="mt-6 space-y-3">
     <% if @merchant.deleted? %>
-      <p class="alert alert-error">
-        <%= lucide_icon "info", class: "inline-flex size-4" %>
-
-        <span>
-          <%= t(".soft_deleted_warning", date: l(@merchant.deleted_at.to_date)) %>
-        </span>
-      </p>
+      <%= render_admonition type: :error do %>
+        <p>
+          <%= t("merchants.show.soft_deleted_warning",
+                date: l(@merchant.deleted_at.to_date)) %>
+        </p>
+      <% end %>
     <% end %>
 
     <%= render "merchants/outdated_warning", merchant: @merchant %>

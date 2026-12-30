@@ -1,41 +1,33 @@
 <%# locals: (bell_counter:) %>
 
+<%# Full keys: in the block of a partial, the relative ones are those of the
+    partial. %>
 <% items = [
   {
     count: bell_counter[:flagged_comments],
-    key: '.flagged_comments_html',
+    key: 'admin.dashboards.to_do.flagged_comments_html',
     icon: 'flag',
     url: admin_comments_path(show_flagged: true)
   },
   {
     count: bell_counter[:deleted_monero_merchants],
-    key: '.disabled_monero_merchants_html',
+    key: 'admin.dashboards.to_do.disabled_monero_merchants_html',
     icon: 'store',
     url: admin_merchants_path(show_deleted: true, coins: ['monero'])
   },
   {
     count: bell_counter[:disabled_directories],
-    key: '.disabled_directories_html',
+    key: 'admin.dashboards.to_do.disabled_directories_html',
     icon: 'notebook',
     url: admin_directories_path(show_disabled: 1)
   }
 ].select { it[:count] } %>
 
 <% if items.any? %>
-  <section
-    id="to_do"
-    class="
-      alert alert-warning alert-soft items-start rounded-l-none border-0
-      border-l-4 border-warning text-base-content
-    "
-  >
-    <%= lucide_icon 'triangle-alert',
-                    class: 'size-6 text-warning-strong',
-                    'aria-hidden': true %>
-
+  <%= render_admonition type: :warning, id: 'to_do' do %>
     <div class="space-y-2">
       <h2 class="text-base font-semibold text-warning-strong">
-        <%= t('.title') %>
+        <%= t('admin.dashboards.to_do.title') %>
       </h2>
 
       <ul class="space-y-1.5">
@@ -56,18 +48,9 @@
         <% end %>
       </ul>
     </div>
-  </section>
+  <% end %>
 <% else %>
-  <p
-    id="to_do"
-    class="
-      alert alert-success alert-soft rounded-l-none border-0 border-l-4
-      border-success text-base-content
-    "
-  >
-    <%= lucide_icon 'circle-check',
-                    class: 'size-6 text-success-strong',
-                    'aria-hidden': true %>
-    <%= t('admin.shared.notifications.empty') %>
-  </p>
+  <%= render_admonition type: :success, id: 'to_do' do %>
+    <p><%= t('admin.shared.notifications.empty') %></p>
+  <% end %>
 <% end %>

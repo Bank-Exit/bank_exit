@@ -183,8 +183,8 @@ module Admin
 
       get "/en/admin/directory/#{@directory.id}/edit", params: { debug: 'true' }
 
-      assert_select '.alert-error', count: 1
-      assert_select '.alert-warning a', text: 'Linked shop'
+      assert_select '.admonition-error', count: 1
+      assert_select '.admonition-warning a', text: 'Linked shop'
       assert_select 'input[name="directory[position]"]'
     end
 

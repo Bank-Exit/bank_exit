@@ -4,8 +4,8 @@
   <div class="js-only loading loading-spinner loading-3xl text-primary"></div>
 
   <noscript>
-    <p class="alert alert-error">
-      <%= message_noscript %>
-    </p>
+    <%= render_admonition type: :error do %>
+      <p><%= message_noscript %></p>
+    <% end %>
   </noscript>
 </div>

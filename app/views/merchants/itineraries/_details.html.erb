@@ -1,10 +1,9 @@
 <%# locals: (no_results:, detailed_steps:, route:, routing:, start_address:) %>
 
 <% if no_results %>
-  <div class="alert alert-warning alert-soft">
-    <%= lucide_icon 'triangle-alert', class: 'size-5', 'aria-hidden': true %>
-    <p><%= t('.no_results') %></p>
-  </div>
+  <%= render_admonition type: :warning do %>
+    <p><%= t("merchants.itineraries.details.no_results") %></p>
+  <% end %>
 <% elsif route.present? %>
   <dl class="grid grid-cols-2 gap-3 rounded-box bg-base-200 p-4">
     <div>

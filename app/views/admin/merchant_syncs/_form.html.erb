@@ -6,10 +6,9 @@
              record: merchant_sync,
              html_class: 'mb-8' %>
 
-  <div class="alert alert-error alert-outline mb-8">
-    <%= lucide_icon 'triangle-alert' %>
+  <%= render_admonition type: :error, klass: 'mb-8' do %>
     <p>Only use this form if you know what you are doing!</p>
-  </div>
+  <% end %>
 
   <section class="admin-section">
     <%= render 'admin/shared/section_header',

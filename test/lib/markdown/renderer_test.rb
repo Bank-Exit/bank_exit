@@ -31,6 +31,32 @@ class MarkdownRendererTest < ActiveSupport::TestCase
     assert_nil html.at_css('.overflow-x-auto')
   end
 
+  {
+    'NOTE' => %w[info note],
+    'TIP' => %w[success note],
+    'IMPORTANT' => %w[info note],
+    'WARNING' => %w[warning alert],
+    'CAUTION' => %w[error alert]
+  }.each do |kind, (type, role)|
+    test "should turn a #{kind} alert into an admonition of the site" do
+      aside = render_html("> [!#{kind}]\n> Content here\n").at_css('.prose > aside.admonition')
+
+      expected = "admonition admonition-#{type} not-prose"
+
+      assert_equal expected, aside['class']
+      assert_equal role, aside['role']
+      assert aside.at_css('> svg')
+      assert_equal 'Content here', aside.at_css('> div > p').text.squish
+      assert_nil aside.at_css('.admonition-title')
+    end
+  end
+
+  test 'should hide the icon of an admonition from screen readers' do
+    aside = render_html("> [!NOTE]\n> Content here\n").at_css('aside.admonition')
+
+    assert_equal 'true', aside.at_css('> svg')['aria-hidden']
+  end
+
   private
 
   def render_html(markdown, partial: false)

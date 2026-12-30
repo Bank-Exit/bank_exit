@@ -42,6 +42,24 @@ class ArticlePagesTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test 'should display an admonition when the content is missing for the locale' do
+    blog = I18n.with_locale(:es) { Blog.decorated }.find(&:missing_content_for_locale?)
+
+    get "/es/blogs/#{blog.identifier}"
+
+    assert_response :ok
+    assert_select 'div.admonition.admonition-info', count: 1
+  end
+
+  test 'should display an admonition when a tutorial might be outdated' do
+    tutorial = I18n.with_locale(:en) { Tutorial.decorated }.find(&:might_be_outdated?)
+
+    get "/en/tutorials/#{tutorial.identifier}"
+
+    assert_response :ok
+    assert_select 'div.admonition.admonition-warning', count: 1
+  end
+
   test 'should bind the punctuation in the title of the previous article' do
     blogs = I18n.with_locale(:fr) { Blog.all }
     previous_blog, blog = blogs.each_cons(2).find { |previous, _| previous.title.include?(' :') }

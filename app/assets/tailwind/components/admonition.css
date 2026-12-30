@@ -1,0 +1,46 @@
+/*
+ * Admonition: a discreet note attached to a content (outdated tutorial,
+ * missing translation, unverified merchant, ...). The look is the soft
+ * alert of the admin dashboard: a tinted background, a colored left edge
+ * kept straight while the box keeps its rounding on the right, and the
+ * icon of the type in its strong color.
+ *
+ * The type class only gives the colors, everything else is deduced from
+ * them: `admonition-info`, `admonition-success`, `admonition-warning` or
+ * `admonition-error`.
+ */
+.admonition {
+    --admonition-color: var(--color-base-content);
+    --admonition-icon-color: var(--color-base-content);
+
+    @apply flex items-start gap-4 rounded-box rounded-l-none border-0 border-l-4;
+    @apply px-4 py-3 text-sm text-base-content;
+
+    border-color: var(--admonition-color);
+    background: color-mix(in oklab, var(--admonition-color) 8%, var(--color-base-100));
+
+    > svg {
+        @apply size-6 shrink-0;
+        color: var(--admonition-icon-color);
+    }
+}
+
+.admonition-info {
+    --admonition-color: var(--color-info);
+    --admonition-icon-color: var(--color-info-strong);
+}
+
+.admonition-success {
+    --admonition-color: var(--color-success);
+    --admonition-icon-color: var(--color-success-strong);
+}
+
+.admonition-warning {
+    --admonition-color: var(--color-warning);
+    --admonition-icon-color: var(--color-warning-strong);
+}
+
+.admonition-error {
+    --admonition-color: var(--color-error);
+    --admonition-icon-color: var(--color-error-strong);
+}

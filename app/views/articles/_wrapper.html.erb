@@ -148,10 +148,9 @@
         <%= outdated_content %>
 
         <% if article.missing_content_for_locale? %>
-          <p class="article-notice">
-            <%= lucide_icon "languages", class: "size-4 shrink-0" %>
-            <%= t("missing_content_for_locale") %>
-          </p>
+          <%= render_admonition type: :info, icon: 'languages' do %>
+            <p><%= t("missing_content_for_locale") %></p>
+          <% end %>
         <% end %>
       </div>
     <% end %>

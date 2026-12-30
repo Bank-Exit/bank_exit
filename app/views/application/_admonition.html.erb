@@ -1,0 +1,14 @@
+<%# locals: (type:, icon: nil, id: nil, klass: nil, data: nil) %>
+
+<%# Block: the content of the note. `type` is :info, :success, :warning or
+    :error; `icon` overrides the default icon of the type. %>
+<%= tag.div id: id,
+            class: class_names(admonition_classes(type), klass),
+            role: admonition_role(type),
+            data: data do %>
+  <%= lucide_icon(icon || admonition_icon(type), 'aria-hidden': true) %>
+
+  <div class="min-w-0 flex-1 space-y-1">
+    <%= yield %>
+  </div>
+<% end %>

@@ -73,44 +73,18 @@
         @apply opacity-100;
     }
 
+    /*
+     * Admonition of an article (`> [!WARNING]`), turned into the admonition
+     * of the site by `Markdown::PostProcessor` with the classes of
+     * `AdmonitionHelper#admonition_classes`, styled by
+     * `components/admonition.css`.
+     */
     .prose aside.admonition {
-        @apply alert alert-soft alert-vertical mb-6 text-base;
+        @apply my-6;
 
         a {
             text-decoration: underline;
         }
-    }
-
-    .prose .admonition-title {
-        @apply font-semibold uppercase;
-    }
-
-    .prose aside.note {
-        @apply alert-info;
-        --admonition-icon: "💡 ";
-    }
-
-    .prose aside.tip {
-        @apply alert-success;
-        --admonition-icon: "✅ ";
-    }
-
-    .prose aside.warning {
-        @apply alert-warning;
-        --admonition-icon: "⚠️ ";
-    }
-
-    .prose aside.caution {
-        @apply alert-error;
-        --admonition-icon: "🚨 ";
-    }
-
-    .prose aside.important {
-        --admonition-icon: "📌 ";
-    }
-
-    .prose .admonition-title::before {
-        content: var(--admonition-icon, "");
     }
 
     /* Term of the glossary, whose definition opens on hover or focus. */
