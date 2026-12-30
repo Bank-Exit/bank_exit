@@ -41,9 +41,11 @@ class MerchantBlueprintTest < ActiveSupport::TestCase
   end
 
   test 'should render the URL of the logo and of the banner' do
-    json = MerchantBlueprint.render_as_hash(FactoryBot.create(:merchant, :with_logo, :with_banner))
+    merchant = FactoryBot.create(:merchant, :with_logo, :with_banner)
+    json = MerchantBlueprint.render_as_hash(merchant)
+    url_helpers = Rails.application.routes.url_helpers
 
-    assert_includes json.keys, :logo_url
-    assert_includes json.keys, :banner_url
+    assert_equal url_helpers.rails_blob_url(merchant.logo), json[:logo_url]
+    assert_equal url_helpers.rails_blob_url(merchant.banner), json[:banner_url]
   end
 end

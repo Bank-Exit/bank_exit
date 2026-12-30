@@ -25,22 +25,26 @@ class DirectoryBlueprintTest < ActiveSupport::TestCase
   end
 
   test 'should render the URL of the logo and of the banner' do
-    json = render(FactoryBot.create(:directory, :with_logo, :with_banner))
+    directory = FactoryBot.create(:directory, :with_logo, :with_banner)
+    json = render(directory)
+    url_helpers = Rails.application.routes.url_helpers
 
-    assert_includes json.keys, :logo_url
-    assert_includes json.keys, :banner_url
+    assert_equal url_helpers.rails_blob_url(directory.logo), json[:logo_url]
+    assert_equal url_helpers.rails_blob_url(directory.banner), json[:banner_url]
   end
 
   test 'should render the enabled coin wallets of the directory' do
-    FactoryBot.create(:coin_wallet, :bitcoin, walletable: @directory)
-    FactoryBot.create(:coin_wallet, :monero, walletable: @directory)
+    bitcoin = FactoryBot.create(:coin_wallet, :bitcoin, walletable: @directory)
+    monero = FactoryBot.create(:coin_wallet, :monero, walletable: @directory)
     FactoryBot.create(:coin_wallet, :june, walletable: @directory, enabled: false)
     FactoryBot.create(:coin_wallet, :lightning)
 
-    coins = render(@directory)[:coins]
+    expected = [
+      { name: 'bitcoin', public_address: bitcoin.public_address },
+      { name: 'monero', public_address: monero.public_address }
+    ]
 
-    assert_equal %w[bitcoin monero], coins.pluck(:name)
-    assert_equal [String, String], coins.pluck(:public_address).map(&:class)
+    assert_equal expected, render(@directory)[:coins]
   end
 
   test 'should render the enabled contacts of the directory' do
