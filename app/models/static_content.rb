@@ -20,7 +20,8 @@ class StaticContent
   end
 
   def render_template
-    @render_template ||= ApplicationController.renderer.render(
+    @render_templates ||= {}
+    @render_templates[I18n.locale] ||= ApplicationController.renderer.render(
       template: template,
       formats: [:html],
       layout: false,
@@ -29,7 +30,7 @@ class StaticContent
       }
     )
 
-    @render_template
+    @render_templates[I18n.locale]
   end
 
   # Locales whose content is really translated: the other ones display the
