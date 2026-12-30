@@ -28,15 +28,7 @@
                 class: "btn btn-sm btn-soft btn-primary" %>
   </div>
 
-  <%# Every closed question is as tall as a two-line one, to align the rows. %>
-  <div
-    id="faq"
-    class="
-      grid items-start gap-3 lg:grid-cols-2
-      lg:[&_summary]:flex lg:[&_summary]:min-h-20
-      lg:[&_summary]:items-center
-    "
-  >
+  <div id="faq" class="grid items-start gap-3">
     <%= render faqs %>
   </div>
 
