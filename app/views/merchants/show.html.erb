@@ -13,7 +13,19 @@
             ),
             loading: :eager %>
 
-      <div class="absolute top-3 right-3 print:hidden">
+      <div class="absolute top-3 right-3 flex gap-2 print:hidden">
+        <% if params[:debug] == "true" %>
+          <button
+            type="button"
+            class="btn btn-square btn-md"
+            commandfor="modal_merchant_debug"
+            command="show-modal"
+            aria-label="Debug"
+          >
+            <%= lucide_icon "square-terminal", class: "w-6" %>
+          </button>
+        <% end %>
+
         <%= render "merchants/view_sections/dropdown_actions",
               merchant: @merchant,
               btn_klass: "btn-md" %>
@@ -166,15 +178,15 @@
                 message_noscript: "JavaScript is required to display comments" %>
         <% end %>
       <% end %>
-
-      <% if params[:debug] == "true" %>
-        <%= render "merchants/view_sections/debug", merchant: @merchant %>
-      <% end %>
     </div>
   </div>
 
   <div class="mt-16"><%= render "faqs/block", faqs: @faqs %></div>
 </article>
+
+<% if params[:debug] == "true" %>
+  <%= render "merchants/view_sections/debug", merchant: @merchant %>
+<% end %>
 
 <script type="application/ld+json">
   <%= json_escape(schema_dot_org_merchant(@merchant).to_json).html_safe %>
