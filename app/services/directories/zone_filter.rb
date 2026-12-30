@@ -4,7 +4,7 @@ module Directories
 
     def initialize(relation, **params)
       super(relation)
-      extract_filter_from(params)
+      extract_filter_from(params.with_indifferent_access)
     end
 
     def call

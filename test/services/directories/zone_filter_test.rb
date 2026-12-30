@@ -45,5 +45,12 @@ module Directories
         assert_contains_exactly @directories.values_at(*zones), ZoneFilter.call(Directory.enabled, **filter)
       end
     end
+
+    test 'should accept string keys' do
+      filter = { 'country' => 'FR' }
+
+      assert_contains_exactly @directories.values_at(:world, :country_france),
+                              ZoneFilter.call(Directory.enabled, **filter)
+    end
   end
 end

@@ -31,6 +31,10 @@ module Directories
       assert_equal [@food], filter(category: 'food')
     end
 
+    test 'should filter the directories by string keys' do
+      assert_equal [@japan], filter(**{ 'country' => 'JP' })
+    end
+
     test 'should filter the directories by coin' do
       FactoryBot.create(:coin_wallet, walletable: @without_delivery_zone, coin: 'bitcoin')
 

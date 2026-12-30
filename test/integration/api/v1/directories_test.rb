@@ -48,6 +48,16 @@ module API
         assert_api_conform status: 200
       end
 
+      test 'should filter the directories by the requested country' do
+        japan = FactoryBot.create(:directory)
+        FactoryBot.create(:delivery_zone, :country_japan, deliverable: japan)
+
+        api_get INDEX_PATH, country: 'JP'
+
+        assert_api_conform status: 200
+        assert_equal [japan.id], json['data'].pluck('id')
+      end
+
       test 'should require a live token to show a directory' do
         assert_api_unauthorized @show_path
         assert_api_forbidden @show_path

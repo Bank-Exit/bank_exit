@@ -162,6 +162,16 @@ class DirectoriesTest < ActionDispatch::IntegrationTest
     assert_select 'turbo-stream[target="geocoder_details"]', count: 0
   end
 
+  test 'should filter the directories by the country given in the URL' do
+    japan = FactoryBot.create(:directory, name_en: 'Japan directory')
+    FactoryBot.create(:delivery_zone, :country_japan, deliverable: japan)
+
+    get '/en/directory', params: { country: 'JP' }
+
+    assert_select '#directories a.card', count: 1
+    assert_select '#directories a.card h2', text: 'Japan directory'
+  end
+
   {
     '48.857,2.352' => ['.alert-success', 'Paris, Île-de-France, 🇫🇷 France, Europe'],
     '0.0,-30.0' => ['.alert-error', 'No place found for your position.']
