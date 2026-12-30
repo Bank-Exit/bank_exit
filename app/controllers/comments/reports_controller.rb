@@ -45,9 +45,7 @@ module Comments
       if spam?(comment_report_params[:nickname])
         flash.now[:notice] = t('.notice')
         head :ok
-      elsif @comment_report.valid?
-        @comment.update(flag_reason: @comment_report.flag_reason)
-
+      elsif @comment_report.valid? && @comment.update(flag_reason: @comment_report.flag_reason)
         CommentMailer
           .with(comment: @comment, description: description)
           .send_report_comment

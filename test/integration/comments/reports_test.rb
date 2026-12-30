@@ -91,6 +91,20 @@ module Comments
       end
     end
 
+    test 'should not send the report email when the comment cannot be flagged' do
+      comment = FactoryBot.create(:comment)
+      comment.update_column(:content, '')
+      path = "/en/merchants/#{comment.commentable.identifier}/comments/#{comment.id}/report"
+
+      assert_no_enqueued_mail(CommentMailer, :send_report_comment) do
+        post_report(path, VALID_REPORT)
+      end
+
+      assert_response :unprocessable_content
+      assert_nil comment.reload.flag_reason
+      assert_nil flash[:notice]
+    end
+
     private
 
     def post_report(path, report)

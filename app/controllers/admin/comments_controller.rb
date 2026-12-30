@@ -47,9 +47,11 @@ module Admin
     def update
       authorize! @comment
 
-      @comment.update(flag_reason: nil)
-
-      flash[:notice] = t('.notice')
+      if @comment.update(flag_reason: nil)
+        flash[:notice] = t('.notice')
+      else
+        flash[:alert] = @comment.errors.full_messages.to_sentence
+      end
 
       redirect_back_or_to admin_comments_path
     end

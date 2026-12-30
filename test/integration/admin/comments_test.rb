@@ -93,6 +93,19 @@ module Admin
       end
     end
 
+    test 'should not report success when unflagging fails' do
+      comment = FactoryBot.create(:comment, :flagged)
+      comment.update_column(:content, '')
+      sign_in_with_role(:admin)
+
+      patch "/admin/comments/#{comment.id}"
+
+      assert_equal 'spam', comment.reload.flag_reason
+      assert_redirected_to admin_comments_path
+      assert_nil flash[:notice]
+      assert_predicate flash[:alert], :present?
+    end
+
     test_access_restricted_to ALLOWED_ROLES, 'list the comments' do
       get '/admin/comments'
     end
