@@ -26,10 +26,6 @@ clear_finished_jobs: &clear_finished_jobs
 
 staging:
   <<:
-    - *fetch_merchants
-    - *clear_merchants
-    - *publish_to_nostr
-    - *refresh_sitemap
     - *clear_finished_jobs
 
 production:
