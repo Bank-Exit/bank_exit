@@ -19,21 +19,13 @@ export default class extends Controller {
       "(prefers-reduced-motion: reduce)",
     ).matches;
 
-    if (this.prefersReducedMotion) {
-      this.interval = setInterval(() => this.#update(), 5000);
-    } else {
-      this.#tick();
-    }
+    const delay = this.prefersReducedMotion ? 5000 : 1000;
+    this.#update();
+    this.interval = setInterval(() => this.#update(), delay);
   }
 
   disconnect() {
     clearInterval(this.interval);
-    cancelAnimationFrame(this.animationFrame);
-  }
-
-  #tick() {
-    this.#update();
-    this.animationFrame = requestAnimationFrame(() => this.#tick());
   }
 
   #update() {
