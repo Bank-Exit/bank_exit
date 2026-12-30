@@ -233,10 +233,14 @@ export default class MapBaseController extends Controller {
 
     const response = await get(merchant.popup_path);
 
+    if (this.disconnected) return;
+
     // Ignore the response when another marker was clicked meanwhile.
     if (response.ok && this.popupMerchant === merchant) {
       const template = document.createElement("template");
       template.innerHTML = (await response.html).trim();
+
+      if (this.disconnected) return;
 
       const content = template.content.firstElementChild;
       this.completePopup(content, sourceTarget.getLatLng());
