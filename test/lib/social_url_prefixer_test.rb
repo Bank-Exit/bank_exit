@@ -44,6 +44,8 @@ class SocialUrlPrefixerTest < ActiveSupport::TestCase
     [:twitter, 'https://twitter.com/osmfr?utm_source=foo', 'https://x.com/osmfr'],
     # YouTube videos
     ['youtube', 'youtube.com/watch?v=abc123&utm_source=twitter', 'https://youtube.com/watch?v=abc123'],
+    ['youtube', 'youtube.com/watch?v=abc%26utm_source%3Dfoo&utm_medium=email',
+     'https://youtube.com/watch?v=abc%26utm_source%3Dfoo'],
     ['youtube', 'youtu.be/abc123?utm_campaign=foo', 'https://youtu.be/abc123']
   ].each do |platform, value, cleaned|
     test "should clean the #{platform} value #{value}" do

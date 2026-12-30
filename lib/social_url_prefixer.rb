@@ -109,7 +109,7 @@ class SocialUrlPrefixer
 
       pairs = URI.decode_www_form(uri.query.to_s)
 
-      params.filter_map { |key| pairs.assoc(key)&.join('=') }.join('&')
+      URI.encode_www_form(params.filter_map { |key| pairs.assoc(key) })
     end
 
     def parse_uri(url)
