@@ -39,5 +39,14 @@ module Maps
       assert_includes response.body, 'Merchant Two'
       assert_includes response.body, '123~-merchant-one'
     end
+
+    test 'should use the English name fallback in a French export' do
+      get '/fr/map/merchants.gpx', params: { coins: ['Monero'], category: 'restaurant', country: 'FR' }
+
+      assert_response :ok
+      assert_includes response.body, 'Merchant One'
+      assert_includes response.body, 'Merchant Two'
+      assert_includes response.body, '/fr/merchants/123~-merchant-one'
+    end
   end
 end
