@@ -16,6 +16,7 @@ class User < ApplicationRecord
   has_many :sessions, dependent: :destroy
 
   validates :email_address, presence: true, uniqueness: true
+  validates :email_address, format: { with: URI::MailTo::EMAIL_REGEXP }
 
   with_options if: -> { new_record? || password.present? } do
     validates :password, length: { minimum: 8 }

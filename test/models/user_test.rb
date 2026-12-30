@@ -1,6 +1,13 @@
 require 'test_helper'
 
 class UserTest < ActiveSupport::TestCase
+  test 'should require a valid email address' do
+    user = FactoryBot.build(:user, email_address: 'invalid')
+
+    assert_not user.valid?
+    assert user.errors.of_kind?(:email_address, :invalid)
+  end
+
   test 'should require a password on creation' do
     user = FactoryBot.build(:user, password: nil)
 
