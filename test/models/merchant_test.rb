@@ -265,6 +265,21 @@ class MerchantTest < ActiveSupport::TestCase
     assert_equal [merchant], Merchant.by_category('handicraft')
   end
 
+  test 'should find the merchants with NULL or blank details' do
+    null_opening_hours = FactoryBot.create(:merchant, opening_hours: nil)
+    blank_opening_hours = FactoryBot.create(:merchant, opening_hours: '')
+    FactoryBot.create(:merchant, :with_opening_hours)
+
+    assert_contains_exactly [null_opening_hours, blank_opening_hours], Merchant.missing_detail('opening_hours')
+  end
+
+  test 'should require every contact column to be missing' do
+    without_contact = FactoryBot.create(:merchant, phone: nil, email: '')
+    FactoryBot.create(:merchant, phone: '+33123456789', email: nil)
+
+    assert_contains_exactly [without_contact], Merchant.missing_detail('contact')
+  end
+
   test 'should list the sorted countries of the available merchants' do
     FactoryBot.create_list(:merchant, 2, country: 'FR')
     FactoryBot.create(:merchant, country: 'CH')
