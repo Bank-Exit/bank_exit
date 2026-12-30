@@ -8,7 +8,14 @@ class DeliveryZonesTest < ActionDispatch::IntegrationTest
     test "should list the values of the #{mode} mode" do
       get '/en/delivery_zones/mode_values', params: { mode: mode, target: 'foo', name: 'bar' }, as: :turbo_stream
 
+      expected_values = I18n.t(mode.to_s.pluralize).keys.map do |code|
+        mode == :department ? "#{code} France" : code.to_s
+      end
+      values = css_select('select[name="bar"] option').pluck('value')
+
       assert_response :ok
+      assert_select 'turbo-stream[action="replace"][target="foo"]'
+      assert_equal expected_values, values
     end
   end
 

@@ -38,19 +38,34 @@ class QuestionsTest < ActionDispatch::IntegrationTest
     assert_redirected_to root_en_path
   end
 
-  [:fake, :zero_knowledge, :beginner, :intermediate, :expert, nil].each do |level|
+  beginner_services = %w[debank privacy anonymous inflation messaging social_network help accounting]
+  {
+    fake: [],
+    zero_knowledge: beginner_services,
+    beginner: beginner_services,
+    intermediate: %w[buy_btc buy_xmr convert spend kitty accounting],
+    expert: %w[buy_no_kyc node tor_ipfs],
+    nil => []
+  }.each do |level, expected_services|
     test "should fetch the services of the #{level.inspect} level" do
       post '/en/questions/fetch_services', params: { questions: { profile: 'company', level: level }.compact },
                                            as: :turbo_stream
 
+      values = css_select('select[name="questions[service]"] option').pluck('value').compact_blank
+
       assert_response :ok
+      assert_equal expected_services, values
+      assert_select 'select[name="questions[service]"][disabled]', count: expected_services.empty? ? 1 : 0
     end
   end
 
   test 'should fetch the levels of a profile' do
     post '/en/questions/fetch_levels', params: { questions: { profile: :company } }, as: :turbo_stream
 
+    values = css_select('select[name="questions[level]"] option').pluck('value').compact_blank
+
     assert_response :ok
+    assert_equal %w[zero_knowledge beginner intermediate expert], values
   end
 
   %w[fetch_levels fetch_services].each do |action|
