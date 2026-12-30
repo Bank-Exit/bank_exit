@@ -5,6 +5,9 @@ module Admin
     ALLOWED_ROLES = %i[super_admin].freeze
 
     setup do
+      @main_administrator = FactoryBot.create(
+        :user, :super_admin, id: Admin::UserPolicy::MAIN_ADMINISTRATOR_ID
+      )
       @user = FactoryBot.create(:user)
     end
 
@@ -72,13 +75,31 @@ module Admin
       assert_equal I18n.t('admin.users.update.notice'), flash[:notice]
     end
 
-    test 'should let a super_admin delete a user' do
+    test 'should let a super_admin delete another user' do
       sign_in_with_role(:super_admin)
 
       assert_difference(-> { User.count }, -1) { delete "/admin/users/#{@user.id}" }
 
       assert_redirected_to admin_users_path
       assert_equal I18n.t('admin.users.destroy.notice'), flash[:notice]
+    end
+
+    test 'should not let a super_admin delete itself' do
+      user = sign_in_with_role(:super_admin)
+
+      assert_no_difference(-> { User.count }) { delete "/admin/users/#{user.id}" }
+
+      assert_access_denied
+    end
+
+    test 'should not let a super_admin delete the main administrator' do
+      sign_in_with_role(:super_admin)
+
+      assert_no_difference(-> { User.count }) do
+        delete "/admin/users/#{@main_administrator.id}"
+      end
+
+      assert_access_denied
     end
 
     (AdminAccessTestHelper::ROLES - ALLOWED_ROLES).each do |role|

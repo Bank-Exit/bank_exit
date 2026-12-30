@@ -27,7 +27,7 @@ module Admin
     end
 
     def destroy?
-      true
+      user.id != record.id && record.id != MAIN_ADMINISTRATOR_ID
     end
 
     def impersonate?
