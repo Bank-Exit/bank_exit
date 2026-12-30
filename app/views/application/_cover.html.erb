@@ -6,7 +6,7 @@
 
 <figure
   class="<%= class_names('bg-identity w-full overflow-hidden', height) %>"
-  style="--identity-color: <%= model.name.to_rgb %>"
+  style="--identity-color: <%= model.identity_color %>"
 >
   <% if model.banner.attached? %>
     <%= image_tag url_for(model.banner.variant(:thumb)),

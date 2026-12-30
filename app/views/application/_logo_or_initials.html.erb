@@ -2,7 +2,7 @@
 <%#
   To use this partial, you must send `model` params and
   it must respond to `#logo` (active_storage attachment),
-  `#name` and `#initials`.
+  `#name`, `#initials` and `#identity_color`.
 
   `thumbnail` loads the 100px `:thumb` variant of the logo, lazily: for the
   long lists, up to the medium size, of a model with `WithLogoAndBanner`.
@@ -42,7 +42,7 @@ end %>
   <div class="avatar avatar-placeholder">
     <div
       class="<%= class_names(["rounded-full text-white", size]) %>"
-      style="background-color: <%= model.name.to_rgb %>"
+      style="background-color: <%= model.identity_color %>"
     >
       <span class="<%= font_size %>"><%= model.initials %></span>
     </div>

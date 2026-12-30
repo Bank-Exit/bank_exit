@@ -300,6 +300,12 @@ class Merchant < ApplicationRecord
 
   private
 
+  # The OSM reference (e.g. "node/123456") is stable across locales and name
+  # edits, unlike the name itself.
+  def identity_color_source
+    original_identifier.presence || super
+  end
+
   def assign_opening_slots
     self.opening_slots = opening_hours.present? ? OpeningHours::Slots.call(opening_hours) : nil
   end
