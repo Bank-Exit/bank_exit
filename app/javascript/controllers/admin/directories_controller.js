@@ -16,7 +16,7 @@ export default class extends Controller {
   }
 
   #updatePosition(e) {
-    if (e.newIndex == e.oldIndex) {
+    if (e.newIndex === e.oldIndex) {
       return;
     }
 

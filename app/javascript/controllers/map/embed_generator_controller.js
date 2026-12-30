@@ -4,8 +4,8 @@ export default class extends Controller {
   static targets = ["form", "queryRenderer", "iframe"];
 
   print(_e) {
-    let data = new FormData(this.formTarget);
-    let formParams = new URLSearchParams(data);
+    const data = new FormData(this.formTarget);
+    const formParams = new URLSearchParams(data);
     formParams.delete("authenticity_token");
 
     // Remove keys when using default values parameters
@@ -23,7 +23,7 @@ export default class extends Controller {
 
     const queryString = formParams.toString();
     const iframeUrl = new URL(this.iframeTarget.src);
-    const search = queryString.length == 0 ? "" : `?${queryString}`;
+    const search = queryString.length === 0 ? "" : `?${queryString}`;
 
     this.queryRendererTargets.forEach((item) => {
       item.innerText = decodeURIComponent(search);

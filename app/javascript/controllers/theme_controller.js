@@ -29,9 +29,9 @@ export default class extends Controller {
       e.preventDefault();
       e.stopPropagation();
 
-      if (this.#storedTheme == this.lightValue) {
+      if (this.#storedTheme === this.lightValue) {
         this.setDark();
-      } else if (this.#storedTheme == this.darkValue) {
+      } else if (this.#storedTheme === this.darkValue) {
         this.setAuto();
       } else {
         this.setLight();
@@ -44,7 +44,7 @@ export default class extends Controller {
       event.defaultPrevented ||
       isTyping(event) ||
       isDisabledCharacterKey(event) ||
-      (event.key == "Escape" &&
+      (event.key === "Escape" &&
         (document.querySelector("[popover]:popover-open") ||
           document.querySelector("dialog[open]")))
     );

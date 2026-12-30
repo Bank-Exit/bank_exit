@@ -44,16 +44,16 @@ export default class extends Controller {
   }
 
   addPageToURL(e) {
-    let current = new URL(window.location.href);
+    const current = new URL(window.location.href);
 
     let number = e.target.text;
 
-    if (number == "<" || number == ">") {
+    if (number === "<" || number === ">") {
       const currentNumber = document.querySelector(
         'a[role="link"][aria-current="page"]',
       ).text;
 
-      if (number == "<") {
+      if (number === "<") {
         number = parseInt(currentNumber) - 1;
       } else {
         number = parseInt(currentNumber) + 1;
@@ -72,7 +72,7 @@ export default class extends Controller {
   #prevPageHandler(_e) {
     const $nav = document.querySelector("nav.pagy");
 
-    if ($nav == null) {
+    if ($nav === null) {
       return;
     }
 
@@ -82,7 +82,7 @@ export default class extends Controller {
   #nextPageHandler(_e) {
     const $nav = document.querySelector("nav.pagy");
 
-    if ($nav == null) {
+    if ($nav === null) {
       return;
     }
 

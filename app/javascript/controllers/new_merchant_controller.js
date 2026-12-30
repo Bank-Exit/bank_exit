@@ -4,7 +4,7 @@ export default class extends Controller {
   static targets = ["otherCategoryWrapper", "otherCategoryInput"];
 
   displayOrHideOtherCategory(e) {
-    if (e.currentTarget.value == "other") {
+    if (e.currentTarget.value === "other") {
       this.otherCategoryWrapperTarget.classList.remove("hidden");
       this.otherCategoryInputTarget.focus();
     } else {
