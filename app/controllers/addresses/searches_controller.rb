@@ -4,6 +4,12 @@ module Addresses
 
     before_action :set_lookup
 
+    # Nominatim allows about one request per second. Keep a dedicated counter
+    # so this proxy does not share the global page-view limit.
+    rate_limit to: 1, within: 1.second, only: :show, name: 'nominatim',
+               by: -> { hashed_ip },
+               if: -> { @lookup == :nominatim }
+
     # @route GET /addresses/search (addresses_search)
     def show
       results = SafeGeocoder.search(params[:q], lookup: @lookup)

@@ -59,6 +59,24 @@ module Addresses
       end
     end
 
+    { 1 => :ok, 2 => :too_many_requests }.each do |count, status|
+      test "should answer #{status} to Nominatim request #{count} within a second" do
+        stub_method(Rails.cache, :increment, ->(*) { count }) do
+          search_addresses(lookup: 'nominatim', results: [])
+        end
+
+        assert_response status
+      end
+    end
+
+    test 'should not apply the Nominatim limit to the BAN' do
+      stub_method(Rails.cache, :increment, ->(*) { 2 }) do
+        search_addresses(lookup: 'ban_data_gouv_fr', results: [])
+      end
+
+      assert_response :ok
+    end
+
     private
 
     # @return [Array<Array>] the arguments of the Geocoder searches
