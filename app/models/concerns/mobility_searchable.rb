@@ -13,8 +13,6 @@ module MobilitySearchable
 
   class_methods do
     def searchable_by(attributes_with_types)
-      self.searchable_mobility_attributes ||= {}
-
       attributes_with_types.each do |attr, type|
         unless mobility_attributes.include?(attr.to_s)
           raise ArgumentError,
@@ -26,7 +24,9 @@ module MobilitySearchable
                 "Unsupported Mobility type #{type.inspect} for #{attr}"
         end
 
-        searchable_mobility_attributes[attr.to_sym] = type
+        self.searchable_mobility_attributes = searchable_mobility_attributes.merge(
+          attr.to_sym => type
+        )
       end
     end
   end
