@@ -46,7 +46,7 @@ module Admin
       private
 
       def merchant_params
-        params.expect(batch_actions: :directory_ids)
+        params.expect(batch_actions: :merchant_ids)
       end
 
       def set_merchants
@@ -54,7 +54,7 @@ module Admin
       end
 
       def merchant_ids
-        merchant_params[:directory_ids].split(',')
+        merchant_params[:merchant_ids].to_s.split(',')
       end
     end
   end

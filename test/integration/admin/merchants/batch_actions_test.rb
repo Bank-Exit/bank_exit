@@ -36,6 +36,18 @@ module Admin
         end
       end
 
+      test 'should accept a scalar merchant id' do
+        sign_in_with_role(:admin)
+
+        patch '/admin/merchants/batch_actions', params: {
+          batch_actions: { merchant_ids: @merchants.first.id }
+        }
+
+        assert_nil @merchants.first.reload.deleted_at
+        assert_predicate @merchants.second.reload.deleted_at, :present?
+        assert_redirected_to admin_merchants_path(show_deleted: true)
+      end
+
       test_access_restricted_to %i[super_admin admin moderator], 'reactivate merchants' do
         patch '/admin/merchants/batch_actions', params: batch_params
       end
@@ -47,7 +59,7 @@ module Admin
       private
 
       def batch_params
-        { batch_actions: { directory_ids: Merchant.ids.join(',') } }
+        { batch_actions: { merchant_ids: Merchant.ids.join(',') } }
       end
     end
   end
