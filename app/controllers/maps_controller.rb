@@ -195,15 +195,21 @@ class MapsController < PublicController
   end
 
   def set_zoom
-    @zoom = map_params[:zoom].presence || Setting.current.map_zoom
+    @zoom = bounded_map_value(map_params[:zoom], Setting.current.map_zoom, 2..18, integer: true)
   end
 
   def set_latitude
-    @latitude = map_params[:lat].presence || Setting.current.map_latitude
+    @latitude = bounded_map_value(map_params[:lat], Setting.current.map_latitude, -90..90)
   end
 
   def set_longitude
-    @longitude = map_params[:lon].presence || Setting.current.map_longitude
+    @longitude = bounded_map_value(map_params[:lon], Setting.current.map_longitude, -180..180)
+  end
+
+  def bounded_map_value(value, default, range, integer: false)
+    number = integer ? Integer(value, exception: false) : Float(value, exception: false)
+
+    number&.between?(range.begin, range.end) ? value : default
   end
 
   # The same map is served for any coordinates and filters: only its short

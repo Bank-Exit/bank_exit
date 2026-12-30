@@ -380,9 +380,9 @@ class MapsTest < ActionDispatch::IntegrationTest
 
   {
     '/map/8' => { zoom: 8, lat: 45.7831, lon: 3.0824 },
-    '/map/8/1234' => { zoom: 8, lat: 1234, lon: 3.0824 },
+    '/map/8/1234' => { zoom: 8, lat: 45.7831, lon: 3.0824 },
     '/en/map/8' => { zoom: 8, lat: 45.7831, lon: 3.0824 },
-    '/en/map/8/1234' => { zoom: 8, lat: 1234, lon: 3.0824 }
+    '/en/map/8/1234' => { zoom: 8, lat: 45.7831, lon: 3.0824 }
   }.each do |path, position|
     test "should complete the position of #{path} with the default one" do
       get path
@@ -392,17 +392,26 @@ class MapsTest < ActionDispatch::IntegrationTest
   end
 
   test 'should display the map at a position without locale' do
-    get '/map/6/123.45/-678.90'
+    get '/map/6/23.45/-78.90'
 
     assert_response :ok
   end
 
+  test 'should replace out-of-range coordinates with the settings' do
+    Setting.current.update!(map_zoom: 9, map_latitude: 45.5, map_longitude: 3.5)
+
+    get '/en/map/1/91/181'
+
+    assert_response :ok
+    assert_select '#map[data-map-zoom-value="9"][data-map-latitude-value="45.5"][data-map-longitude-value="3.5"]'
+  end
+
   {
-    'a one-digit zoom' => '/map/5/123.456/654.321',
-    'a two-digit zoom' => '/map/15/123.456/654.321',
-    'a negative latitude' => '/map/17/-123.456/654.321',
-    'a negative latitude and longitude' => '/map/17/-123.456/-654.321',
-    'an integer latitude and longitude' => '/map/17/-123/-654'
+    'a one-digit zoom' => '/map/5/23.456/54.321',
+    'a two-digit zoom' => '/map/15/23.456/54.321',
+    'a negative latitude' => '/map/17/-23.456/54.321',
+    'a negative latitude and longitude' => '/map/17/-23.456/-54.321',
+    'an integer latitude and longitude' => '/map/17/-23/-54'
   }.each do |format, path|
     test "should display the map at a position with #{format}" do
       get path
@@ -412,7 +421,7 @@ class MapsTest < ActionDispatch::IntegrationTest
   end
 
   test 'should display the map with search options' do
-    get '/en/map/6/123.45/-678.90', params: { map: { search: 'bar', category: 'fast_food', coins: %w[bitcoin monero] } }
+    get '/en/map/6/23.45/-78.90', params: { map: { search: 'bar', category: 'fast_food', coins: %w[bitcoin monero] } }
 
     assert_response :ok
   end
@@ -426,7 +435,7 @@ class MapsTest < ActionDispatch::IntegrationTest
     test "should display the card of a merchant with #{description}" do
       FactoryBot.create(:merchant, :monero, *traits)
 
-      get '/en/map/6/123.45/-678.90', params: { display: :grid }
+      get '/en/map/6/23.45/-78.90', params: { display: :grid }
 
       assert_select 'a.card', count: 1 do
         assert_select 'figure img', count: traits.include?(:with_banner) ? 1 : 0
@@ -441,7 +450,7 @@ class MapsTest < ActionDispatch::IntegrationTest
     'any format' => { 'Accept' => '*/*' }
   }.each do |description, headers|
     test "should load the layout data when requesting #{description}" do
-      calls = count_calls(Contact, :all) { get '/en/map/6/123.45/-678.90', headers: headers }
+      calls = count_calls(Contact, :all) { get '/en/map/6/23.45/-78.90', headers: headers }
 
       assert_response :ok
       assert_operator calls, :>, 0
@@ -453,19 +462,19 @@ class MapsTest < ActionDispatch::IntegrationTest
     'a Turbo Frame' => { 'Accept' => 'text/html', 'Turbo-Frame' => 'merchants' }
   }.each do |description, headers|
     test "should not load the layout data when requesting #{description}" do
-      assert_equal 0, count_calls(Contact, :all) { get '/en/map/6/123.45/-678.90', headers: headers }
+      assert_equal 0, count_calls(Contact, :all) { get '/en/map/6/23.45/-78.90', headers: headers }
     end
   end
 
   test 'should remember the map URL without its blank params' do
-    get '/en/map/6/123.45/-678.90?search=&country=IT'
+    get '/en/map/6/23.45/-78.90?search=&country=IT'
 
-    assert session[:map_referer_url].end_with?('/en/map/6/123.45/-678.90?country=IT')
+    assert session[:map_referer_url].end_with?('/en/map/6/23.45/-78.90?country=IT')
   end
 
   test 'should forget the map URL when it is too long for the session cookie' do
-    get '/en/map/6/123.45/-678.90?country=IT'
-    get '/en/map/6/123.45/-678.90', params: { search: 'a' * 4000 }
+    get '/en/map/6/23.45/-78.90?country=IT'
+    get '/en/map/6/23.45/-78.90', params: { search: 'a' * 4000 }
 
     assert_response :ok
     assert_nil session[:map_referer_url]
