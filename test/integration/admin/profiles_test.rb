@@ -74,6 +74,24 @@ module Admin
       end
     end
 
+    test 'should update the true user profile while impersonating' do
+      true_user = sign_in_with_role(:super_admin)
+      impersonated_user = FactoryBot.create(:user, role: :publisher)
+
+      post "/admin/users/#{impersonated_user.id}/impersonate"
+      patch '/admin/profile', params: {
+        user: { email_address: 'newemail@example.com', password_challenge: 'password' }
+      }
+
+      assert_equal 'newemail@example.com', true_user.reload.email_address
+      assert_not_equal 'newemail@example.com', impersonated_user.reload.email_address
+      assert_redirected_to admin_root_path
+
+      get '/admin/profile/edit'
+
+      assert_select "input[name='user[email_address]'][value='newemail@example.com']"
+    end
+
     private
 
     def change_password

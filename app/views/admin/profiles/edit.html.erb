@@ -2,7 +2,7 @@
   <%= t('.title') %>
 <% end %>
 
-<%= simple_form_for current_user,
+<%= simple_form_for true_user,
                     url: admin_profile_path,
                     html: { class: 'admin-form' } do |f| %>
   <section class="admin-section">

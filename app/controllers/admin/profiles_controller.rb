@@ -7,7 +7,7 @@ module Admin
     # @route GET /en/admin/profile/edit {locale: "en"} (edit_admin_profile_en)
     # @route GET /admin/profile/edit
     def edit
-      authorize! current_user, with: ProfilePolicy
+      authorize! true_user, with: ProfilePolicy, context: { user: true_user }
 
       add_breadcrumb t('.title'), nil
     end
@@ -25,9 +25,9 @@ module Admin
     # @route PUT /en/admin/profile {locale: "en"} (admin_profile_en)
     # @route PUT /admin/profile
     def update
-      authorize! current_user, with: ProfilePolicy
+      authorize! true_user, with: ProfilePolicy, context: { user: true_user }
 
-      if current_user.update(user_params)
+      if true_user.update(user_params)
         redirect_to admin_root_path, notice: t('.notice')
       else
         render :edit, status: :unprocessable_content
