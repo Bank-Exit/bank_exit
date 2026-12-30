@@ -13,9 +13,9 @@ module YamlLoadable
     # @param path [String] e.g. "db/yaml/contacts.yml"
     # @return [Object] a copy of the parsed data, safe to mutate
     def load_yaml(path)
-      return YAML.load_file(path) if Rails.application.config.enable_reloading
+      return YAML.load_file(path, permitted_classes: [Date]) if Rails.application.config.enable_reloading
 
-      CACHE.compute_if_absent(path) { YAML.load_file(path).freeze }.deep_dup
+      CACHE.compute_if_absent(path) { YAML.load_file(path, permitted_classes: [Date]).freeze }.deep_dup
     end
   end
 end
