@@ -1,12 +1,8 @@
 module Mixin
-  # This concern is useful when you need to create a service.
+  # This concern adds class methods to execute a service immediately or later.
   #
-  # It gives you 2 class methods : +.call+ and +.call_later+.
-  #
-  # By sending +.call+, the service is executed and give you a return value.
-  #
-  # When sending +.call_later+, the service is queued in a {CallableJob}
-  # and you can not have a return value. The queue can be change with +.queue+.
+  # +.call+ returns the service result. +.call_later+ enqueues it in a
+  # {CallableJob} without returning this result. +.queue+ changes the queue.
   #
   # @example Call a service
   #   class MyService
