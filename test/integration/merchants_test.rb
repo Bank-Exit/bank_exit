@@ -236,10 +236,7 @@ class MerchantsTest < ActionDispatch::IntegrationTest
     assert_select %(a[href="/en/merchants/#{merchant.to_param}/itinerary/new"])
   end
 
-  {
-    admin: %w[edit reactivate destroy],
-    super_admin: %w[edit reactivate destroy]
-  }.each do |role, actions|
+  %i[super_admin admin].each do |role|
     test "should offer the actions allowed to a #{role} on a deleted merchant" do
       @merchant.update!(deleted_at: 1.hour.ago)
       sign_in_with_role(role)
@@ -253,7 +250,7 @@ class MerchantsTest < ActionDispatch::IntegrationTest
       }
 
       links.each do |action, href|
-        assert_select %(a[href="#{href}"]), count: action.in?(actions) ? 1 : 0, message: action
+        assert_select %(a[href="#{href}"]), count: 1, message: action
       end
     end
   end
