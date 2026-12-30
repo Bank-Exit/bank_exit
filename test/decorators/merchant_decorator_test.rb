@@ -15,6 +15,12 @@ class MerchantDecoratorTest < ActiveSupport::TestCase
     'Éclair Ça' => 'ÉÇ',
     'École' => 'ÉC',
     'Кафе Москва' => 'КМ',
+    '居酒屋 ハイ スピリッツ' => '居',
+    '居酒屋' => '居',
+    '𠮷野家' => '𠮷',
+    '鳳凰單叢有機茶園' => '鳳',
+    '시고로' => '시',
+    'เจริญเฟรชมาร์ท เบตง' => 'เเ',
     '!!!' => '!!'
   }.each do |name, initials|
     test "should give #{initials.inspect} as initials of #{name.inspect}" do
