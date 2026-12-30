@@ -377,7 +377,7 @@
         @apply absolute inset-y-0 -translate-x-1/2;
         content: "";
         left: var(--x);
-        width: calc(100% / (var(--size) - 1));
+        width: calc(100% / max(1, var(--size) - 1));
     }
 
     li::after {
