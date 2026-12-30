@@ -47,4 +47,23 @@ class AutocompleteTest < ApplicationSystemTestCase
     assert_equal ['New'], result['suggestions']
     assert result['aborted']
   end
+
+  test 'should connect the address autocomplete controller' do
+    visit_with_stimulus '/en/directory/new'
+
+    assert page.evaluate_script(<<~JS)
+      (() => {
+        const element = document.querySelector(
+          '[data-controller="admin--address"]',
+        );
+        const controller = window.Stimulus.getControllerForElementAndIdentifier(
+          element,
+          "admin--address",
+        );
+
+        return controller?.inputTarget === element.querySelector("input") &&
+          typeof controller?.fetchResults === "function";
+      })()
+    JS
+  end
 end
