@@ -50,7 +50,7 @@ module Admin
     end
 
     def recent_comments
-      Comment.available.includes(:commentable).limit(ACTIVITIES_LIMIT)
+      Comment.available.includes(:commentable).by_recency.limit(ACTIVITIES_LIMIT)
     end
   end
 end

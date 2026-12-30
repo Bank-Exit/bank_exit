@@ -33,6 +33,18 @@ class CommentsTest < ActionDispatch::IntegrationTest
       assert_select 'turbo-stream[action="replace"][target="comments"]'
     end
 
+    test "should list the comments of a #{factory} by recency" do
+      commentable = FactoryBot.create(factory)
+      FactoryBot.create(:comment, commentable: commentable, content: 'Older comment', created_at: 2.days.ago)
+      FactoryBot.create(:comment, commentable: commentable, content: 'Recent comment', created_at: 1.day.ago)
+
+      get "/en#{commentable_path.call(commentable)}/comments"
+
+      contents = css_select('.chat-bubble').map { it.text.squish }
+
+      assert_equal ['Recent comment', 'Older comment'], contents
+    end
+
     test "should redirect the comment form of a #{factory} without locale" do
       get "#{commentable_path.call(FactoryBot.create(factory))}/comments/new", as: :turbo_stream
 

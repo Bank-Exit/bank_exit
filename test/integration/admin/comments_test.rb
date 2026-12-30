@@ -33,6 +33,18 @@ module Admin
       assert_select "tbody a[href='/en/admin/directory/#{directory.to_param}/edit']", count: 1
     end
 
+    test 'should list the comments by recency' do
+      FactoryBot.create(:comment, content: 'Older comment', created_at: 2.days.ago)
+      FactoryBot.create(:comment, content: 'Recent comment', created_at: 1.day.ago)
+      sign_in_with_role(:admin)
+
+      get '/en/admin/comments'
+
+      contents = css_select('tbody .chat-bubble').map { it.text.squish }
+
+      assert_equal ['Recent comment', 'Older comment'], contents
+    end
+
     test 'should filter the comments by rating in both tabs' do
       FactoryBot.create(:comment, rating: 2)
       FactoryBot.create(:comment, :flagged, rating: 2)

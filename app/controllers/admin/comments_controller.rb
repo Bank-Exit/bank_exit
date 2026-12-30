@@ -29,7 +29,7 @@ module Admin
 
       comments = comments.flagged if show_flagged?
 
-      @pagy, @comments = pagy(:offset, comments)
+      @pagy, @comments = pagy(:offset, comments.by_recency)
     end
 
     # @route PATCH /fr/admin/comments/:id {locale: "fr"} (admin_comment_fr)

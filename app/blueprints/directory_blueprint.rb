@@ -39,6 +39,8 @@ class DirectoryBlueprint < Blueprinter::Base
 
   view :with_comments do
     association :comments,
-                blueprint: CommentBlueprint, &:available_comments
+                blueprint: CommentBlueprint do |record|
+      record.available_comments.sort_by(&:created_at).reverse
+    end
   end
 end

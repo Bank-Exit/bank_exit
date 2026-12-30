@@ -58,7 +58,7 @@ module Admin
     def show
       authorize! @merchant
 
-      @pagy, @comments = pagy(:offset, @merchant.comments)
+      @pagy, @comments = pagy(:offset, @merchant.comments.by_recency)
 
       add_breadcrumb @merchant.name, :admin_merchant_path
 

@@ -20,7 +20,7 @@ class CommentsController < PublicController
   def index
     authorize! Comment
 
-    @pagy, @comments = pagy(:offset, @commentable.comments, limit: 5)
+    @pagy, @comments = pagy(:offset, @commentable.comments.by_recency, limit: 5)
   end
 
   # @route GET /fr/merchants/:merchant_id/comments/new {locale: "fr"} (new_merchant_comment_fr)

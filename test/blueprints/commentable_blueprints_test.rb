@@ -9,16 +9,23 @@ class CommentableBlueprintsTest < ActiveSupport::TestCase
       assert_empty json[:comments]
     end
 
-    test "should render only the visible comments of the #{factory}" do
+    test "should render only the visible comments of the #{factory}, by recency" do
       record = FactoryBot.create(factory)
-      FactoryBot.create(:comment, content: 'This is a test comment for validation.', rating: 2, language: 'en',
-                                  commentable: record)
+      FactoryBot.create(:comment, content: 'Older comment', rating: 2, language: 'en',
+                                  created_at: 2.days.ago, commentable: record)
+      FactoryBot.create(:comment, content: 'Recent comment', rating: 4, language: 'en',
+                                  created_at: 1.day.ago, commentable: record)
       FactoryBot.create(:comment, :flagged, commentable: record)
       FactoryBot.create(:comment)
 
       json = blueprint.render_as_hash(record, view: :with_comments)
 
-      assert_equal [{ content: 'This is a test comment for validation.', language: 'en', rating: 2 }], json[:comments]
+      expected = [
+        { content: 'Recent comment', language: 'en', rating: 4 },
+        { content: 'Older comment', language: 'en', rating: 2 }
+      ]
+
+      assert_equal expected, json[:comments]
     end
   end
 end

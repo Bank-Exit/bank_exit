@@ -14,12 +14,9 @@ class Comment < ApplicationRecord
 
   belongs_to :commentable, polymorphic: true, counter_cache: true
 
-  default_scope -> { order(created_at: :desc) }
-
+  scope :by_recency, -> { order(created_at: :desc) }
   scope :flagged, -> { where.not(flag_reason: nil) }
   scope :available, -> { where(flag_reason: nil) }
-
-  validates :flag_reason, allow_nil: true, inclusion: { in: flag_reasons.keys }
   validates :content, presence: true
   validates :rating, presence: true
   validates :language, presence: true
