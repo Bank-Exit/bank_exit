@@ -27,7 +27,7 @@ module Merchandable
   # @return [Array<Integer>]
   def merchant_ids
     @merchant_ids ||= Rails.cache.fetch(
-      "#{search_criteria.cache_key}:ids",
+      "#{I18n.locale}:#{search_criteria.cache_key}:ids",
       expires_in: Merchant::CACHE_EXPIRES_IN,
       version: Merchant.cache_version
     ) do

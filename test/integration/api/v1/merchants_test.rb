@@ -188,6 +188,31 @@ module API
         assert_api_error status: 404, title: 'Not Found',
                          detail: I18n.t('exceptions.merchant.not_found', locale: :en)
       end
+
+      test 'should cache the filtered ids separately for each locale' do
+        with_memory_cache do
+          french = FactoryBot.create(:merchant, description_fr: 'boulangerie', description_en: 'bread')
+          english = FactoryBot.create(:merchant, description_fr: 'pain', description_en: 'boulangerie')
+
+          api_get INDEX_PATH.sub('/en/', '/fr/'), query: 'boulangerie'
+
+          assert_equal [french.identifier, english.identifier].sort, json['data'].pluck('id').sort
+
+          api_get INDEX_PATH, query: 'boulangerie'
+
+          assert_equal [english.identifier], json['data'].pluck('id')
+        end
+      end
+
+      private
+
+      def with_memory_cache
+        original_cache = Rails.cache
+        Rails.cache = ActiveSupport::Cache::MemoryStore.new
+        yield
+      ensure
+        Rails.cache = original_cache
+      end
     end
   end
 end
