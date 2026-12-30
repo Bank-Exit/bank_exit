@@ -40,10 +40,7 @@
       <% next if locale == I18n.locale %>
 
       <li>
-        <%= link_to url_for(
-                      locale: locale.to_s,
-                      params: request.query_parameters
-                    ),
+        <%= link_to language_switcher_url(locale),
                     class: "flex items-center gap-3",
                     role: :menuitem,
                     hreflang: locale.to_s,

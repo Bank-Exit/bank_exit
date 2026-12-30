@@ -37,12 +37,20 @@ class MerchantsTest < ActionDispatch::IntegrationTest
     assert_redirected_to merchant_en_path(merchant, utm_source: 'newsletter')
   end
 
-  test 'should not redirect a node with an old slug' do
+  test 'should redirect a node with an old slug to its canonical URL' do
     @merchant.update!(name: 'Current Shop')
 
     get "/en/merchants/#{@merchant.identifier}-old-shop"
 
-    assert_response :ok
+    assert_response :moved_permanently
+    assert_redirected_to merchant_en_path(@merchant)
+  end
+
+  test 'should redirect a node with a wrong slug to its canonical URL' do
+    get "/en/merchants/#{@merchant.identifier}-farfelu"
+
+    assert_response :moved_permanently
+    assert_redirected_to merchant_en_path(@merchant)
   end
 
   %i[super_admin admin].each do |role|

@@ -53,17 +53,23 @@ class MerchantsController < PublicController
     redirect_to maps_path, status: :moved_permanently
   end
 
-  # Ways can share their numeric identifier with nodes.
-  # Redirect only when the identifier changes, not for a missing or old slug.
+  # Ways can share their numeric identifier with nodes. Redirects to the
+  # canonical URL (301) when the identifier or the slug doesn't match the
+  # current locale, so search engines index a single URL per locale. This
+  # covers: missing slug, wrong slug, old slug, and slug from another locale.
   def redirect_legacy_merchant_identifier
-    requested_identifier = params.expect(:id).split('-', 2).first
-    return if requested_identifier == @merchant.public_identifier
+    requested_identifier, requested_slug = params.expect(:id).split('-', 2)
+
+    return if requested_identifier == @merchant.public_identifier &&
+              requested_slug.to_s == @merchant.slug
 
     redirect_to merchant_path(@merchant, params: request.query_parameters), status: :moved_permanently
   end
 
   def add_seo_merchant_urls
-    urls = helpers.alternate_urls { |locale| merchant_url(@merchant, locale: locale) }
+    urls = helpers.alternate_urls do |locale|
+      I18n.with_locale(locale) { merchant_url(@merchant, locale: locale) }
+    end
     canonical = urls[I18n.locale]
 
     set_meta_tags canonical: canonical,

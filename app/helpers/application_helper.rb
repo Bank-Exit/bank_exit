@@ -97,6 +97,31 @@ module ApplicationHelper
     end
   end
 
+  # URL of the current page in another locale, for the language switcher.
+  #
+  # On a merchant or directory page, the URL holds a slug computed from the
+  # localized name: it must be regenerated in the target locale, not reused
+  # as-is. Other pages have locale-independent URL parameters.
+  #
+  # @param locale [Symbol, String] target locale
+  # @return [String]
+  def language_switcher_url(locale)
+    case params[:controller]
+    when 'merchants'
+      return url_for(locale: locale.to_s, params: request.query_parameters) unless params[:action] == 'show'
+
+      merchant = controller.instance_variable_get(:@merchant)
+      I18n.with_locale(locale) { merchant_path(merchant, locale: locale.to_s, params: request.query_parameters) }
+    when 'directories'
+      return url_for(locale: locale.to_s, params: request.query_parameters) unless params[:action] == 'show'
+
+      directory = controller.instance_variable_get(:@directory)
+      I18n.with_locale(locale) { directory_path(directory, locale: locale.to_s, params: request.query_parameters) }
+    else
+      url_for(locale: locale.to_s, params: request.query_parameters)
+    end
+  end
+
   # Rails' built-in `video_tag` helper does not support a `track` option for adding subtitles or captions.
   # This helper manually builds the <track> tags and appends them inside the generated <video> element.
   def video_with_tracks_tag(source, tracks = [], **)

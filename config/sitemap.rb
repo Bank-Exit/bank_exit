@@ -9,9 +9,11 @@ SitemapGenerator::Sitemap.create(**options) do
   # for an article only translated in some locales.
   alternates = lambda do |route, *route_args, locales: I18n.available_locales|
     locales.map do |alternate_locale|
-      url = public_send(
-        "#{route}_url", *route_args, locale: alternate_locale.to_s, host: options[:default_host]
-      )
+      url = I18n.with_locale(alternate_locale) do
+        public_send(
+          "#{route}_url", *route_args, locale: alternate_locale.to_s, host: options[:default_host]
+        )
+      end
 
       { href: url, lang: alternate_locale.to_s }
     end
