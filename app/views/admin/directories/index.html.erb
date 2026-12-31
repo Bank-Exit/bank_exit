@@ -8,9 +8,7 @@
 <% content_for :page_actions do %>
   <% if allowed_to?(:create?, Directory, namespace: Admin) %>
     <li>
-      <%= add_link_to new_admin_directory_path,
-                      class: 'btn btn-sm btn-primary',
-                      hotkey: 'a' %>
+      <%= add_link_to new_admin_directory_path, hotkey: 'a' %>
     </li>
   <% end %>
 

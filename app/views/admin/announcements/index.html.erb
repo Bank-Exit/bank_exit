@@ -5,9 +5,7 @@
 <% content_for :page_actions do %>
   <% if allowed_to?(:create?, Announcement, namespace: Admin) %>
     <li>
-      <%= add_link_to new_admin_announcement_path,
-                      class: 'btn btn-sm btn-primary',
-                      hotkey: 'a' %>
+      <%= add_link_to new_admin_announcement_path, hotkey: 'a' %>
     </li>
   <% end %>
 <% end %>
