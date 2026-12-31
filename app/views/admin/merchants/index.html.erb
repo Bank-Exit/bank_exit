@@ -9,8 +9,8 @@
 <% content_for :page_illustration,
                'pages/merchant_proposal/illustration.webp' %>
 
-<% if allowed_to?(:index?, with: Admin::MerchantSyncPolicy) %>
-  <% content_for :page_actions do %>
+<% content_for :page_actions do %>
+  <% if allowed_to?(:index?, with: Admin::MerchantSyncPolicy) %>
     <li>
       <%= raw_link_to admin_merchant_syncs_path,
                       class: 'btn btn-sm btn-soft btn-info text-info-strong',
@@ -20,6 +20,8 @@
       <% end %>
     </li>
   <% end %>
+
+  <%= render 'admin/merchants/export' %>
 <% end %>
 
 <%= render 'admin/merchants/stats',

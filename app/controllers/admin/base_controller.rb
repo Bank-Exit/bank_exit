@@ -5,7 +5,7 @@ module Admin
 
     layout 'admin'
 
-    before_action :render_whole_page, if: -> { request.get? && flash.any? }
+    before_action :render_whole_page, if: :render_whole_page?
     before_action :set_bell_counter
 
     add_breadcrumb proc { I18n.t('admin.dashboards.show.title') }, :admin_dashboard_path
@@ -14,7 +14,13 @@ module Admin
 
     # Turbo follows the redirect of a form by asking for a Turbo Stream: a list
     # would only answer with its filtered results, and the form would stay
-    # displayed without the flash message.
+    # displayed without the flash message. The downloaded formats keep theirs:
+    # rewriting them as HTML would make the export actions answer with an
+    # unknown format.
+    def render_whole_page?
+      request.get? && flash.any? && (request.format.html? || request.format.turbo_stream?)
+    end
+
     def render_whole_page
       request.format = :html
     end

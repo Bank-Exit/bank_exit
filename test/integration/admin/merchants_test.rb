@@ -1,3 +1,4 @@
+require 'csv'
 require 'test_helper'
 
 module Admin
@@ -258,6 +259,118 @@ module Admin
 
     test_access_restricted_to %i[super_admin admin moderator], 'delete a merchant' do
       delete "/admin/merchants/#{FactoryBot.create(:merchant, :deleted).to_param}"
+    end
+
+    test 'should export the merchants as CSV' do
+      sign_in_with_role(:admin)
+
+      get '/admin/merchants/export.csv'
+
+      assert_response :ok
+      assert_equal 'text/csv', response.media_type
+
+      csv = CSV.parse(response.body, headers: true)
+
+      assert_equal 1, csv.size
+      assert_includes csv['identifier'], @merchant.identifier
+    end
+
+    test 'should export the merchants as JSON' do
+      sign_in_with_role(:admin)
+
+      get '/admin/merchants/export.json'
+
+      assert_response :ok
+      assert_equal 'application/json', response.media_type
+
+      exported = response.parsed_body
+
+      assert_equal 1, exported.size
+      assert_equal @merchant.identifier, exported.first['identifier']
+      assert_equal @merchant.name, exported.first['name']
+    end
+
+    test 'should export the merchants even with a flash in session' do
+      sign_in_with_role(:admin)
+
+      patch "/admin/merchants/#{@merchant.to_param}", params: { merchant: { remove_logo: '1' } }
+
+      assert_equal I18n.t('admin.merchants.update.notice'), flash[:notice]
+
+      get '/admin/merchants/export.csv'
+
+      assert_response :ok
+      assert_equal 'text/csv', response.media_type
+    end
+
+    test 'should export only the merchants matching the search and the filters' do
+      FactoryBot.create(:merchant, name: 'Searched shop')
+      FactoryBot.create(:merchant, :monero, name: 'Monero shop')
+      sign_in_with_role(:admin)
+
+      get '/admin/merchants/export.csv', params: { query: 'Searched', coins: ['monero'] }
+
+      csv = CSV.parse(response.body, headers: true)
+
+      assert_equal 0, csv.size
+
+      get '/admin/merchants/export.csv', params: { query: 'Searched' }
+
+      csv = CSV.parse(response.body, headers: true)
+
+      assert_equal 1, csv.size
+      assert_equal 'Searched shop', csv['name'].first
+    end
+
+    {
+      'the available merchants by default' => [{}, 'Available shop', 'Deleted shop'],
+      'the deleted merchants on demand' => [{ show_deleted: true }, 'Deleted shop', 'Available shop']
+    }.each do |description, (params, exported_name, hidden_name)|
+      test "should export #{description}" do
+        FactoryBot.create(:merchant, name: 'Available shop')
+        FactoryBot.create(:merchant, :deleted, name: 'Deleted shop')
+        sign_in_with_role(:admin)
+
+        get '/admin/merchants/export.csv', params: params
+
+        csv = CSV.parse(response.body, headers: true)
+
+        assert_includes csv['name'], exported_name
+        assert_not_includes csv['name'], hidden_name
+      end
+    end
+
+    test 'should display the export links with the current filters' do
+      sign_in_with_role(:admin)
+
+      get '/en/admin/merchants', params: { query: 'Searched' }
+
+      assert_select '#merchants_export a', count: 2
+      assert_select '#merchants_export a[href*="query=Searched"]', count: 2
+    end
+
+    test 'should remove the blank params from the export links' do
+      sign_in_with_role(:admin)
+
+      get '/en/admin/merchants', params: { query: '', category: '', coins: ['monero', ''] }
+
+      hrefs = css_select('#merchants_export a').pluck('href')
+
+      assert_equal 2, hrefs.size
+      assert(hrefs.all? { |href| href.include?('coins%5B%5D=monero') })
+      assert(hrefs.none? { |href| href.match?(/query=|category=/) })
+    end
+
+    test 'should refresh the export links as a Turbo Stream' do
+      sign_in_with_role(:admin)
+
+      get '/admin/merchants', params: { query: 'Searched' }, as: :turbo_stream
+
+      assert_select 'turbo-stream[action="replace"][target="merchants_export"]', count: 1
+    end
+
+    test_access_restricted_to AdminAccessTestHelper::ROLES, 'export the merchants' do
+      get '/admin/merchants/export.csv'
     end
   end
 end

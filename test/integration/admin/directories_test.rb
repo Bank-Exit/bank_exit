@@ -1,3 +1,4 @@
+require 'csv'
 require 'test_helper'
 
 module Admin
@@ -353,6 +354,101 @@ module Admin
 
     test_access_restricted_to ALLOWED_ROLES, 'move a directory' do
       update_position
+    end
+
+    test 'should export the directories as CSV' do
+      FactoryBot.create(:coin_wallet, :june, walletable: @directory)
+      sign_in_with_role(:super_admin)
+
+      get '/admin/directory/export.csv'
+
+      assert_response :ok
+      assert_equal 'text/csv', response.media_type
+
+      csv = CSV.parse(response.body, headers: true)
+
+      assert_equal 1, csv.size
+      assert_equal @directory.category, csv['category'].first
+      assert_equal 'june', csv['coins'].first
+    end
+
+    test 'should export the directories as JSON' do
+      sign_in_with_role(:super_admin)
+
+      get '/admin/directory/export.json'
+
+      assert_response :ok
+      assert_equal 'application/json', response.media_type
+
+      exported = response.parsed_body
+
+      assert_equal 1, exported.size
+      assert_equal @directory.category, exported.first['category']
+      assert_equal @directory.name, exported.first['name']
+    end
+
+    test 'should export only the directories matching the search and the filters' do
+      FactoryBot.create(:directory, name_en: 'Searched shop')
+      sign_in_with_role(:super_admin)
+
+      get '/en/admin/directory/export.csv', params: { query: 'Searched' }
+
+      csv = CSV.parse(response.body, headers: true)
+
+      assert_equal 1, csv.size
+      assert_equal 'Searched shop', csv['name'].first
+    end
+
+    test 'should export the directories of the current tab' do
+      FactoryBot.create(:directory, name_en: 'Pending shop', enabled: false)
+      sign_in_with_role(:super_admin)
+
+      get '/en/admin/directory/export.csv'
+
+      csv = CSV.parse(response.body, headers: true)
+
+      assert_equal 1, csv.size
+      assert_not_includes csv['name'], 'Pending shop'
+
+      get '/en/admin/directory/export.csv', params: { show_disabled: '1' }
+
+      csv = CSV.parse(response.body, headers: true)
+
+      assert_equal 1, csv.size
+      assert_includes csv['name'], 'Pending shop'
+    end
+
+    test 'should display the export links with the current filters' do
+      sign_in_with_role(:super_admin)
+
+      get '/en/admin/directory', params: { query: 'Searched' }
+
+      assert_select '#directories_export a', count: 2
+      assert_select '#directories_export a[href*="query=Searched"]', count: 2
+    end
+
+    test 'should remove the blank params from the export links' do
+      sign_in_with_role(:super_admin)
+
+      get '/en/admin/directory', params: { query: '', spotlight: '', coins: ['june', ''] }
+
+      hrefs = css_select('#directories_export a').pluck('href')
+
+      assert_equal 2, hrefs.size
+      assert(hrefs.all? { |href| href.include?('coins%5B%5D=june') })
+      assert(hrefs.none? { |href| href.match?(/query=|spotlight=/) })
+    end
+
+    test 'should refresh the export links as a Turbo Stream' do
+      sign_in_with_role(:super_admin)
+
+      get '/admin/directory', params: { query: 'Searched' }, as: :turbo_stream
+
+      assert_select 'turbo-stream[action="replace"][target="directories_export"]', count: 1
+    end
+
+    test_access_restricted_to AdminAccessTestHelper::ROLES, 'export the directories' do
+      get '/admin/directory/export.csv'
     end
 
     private

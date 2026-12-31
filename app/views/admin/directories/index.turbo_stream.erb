@@ -11,3 +11,7 @@
 <%= turbo_stream.replace :directories_tabs do %>
   <%= render 'admin/directories/tabs', counts: @tab_counts %>
 <% end %>
+
+<%= turbo_stream.replace :directories_export do %>
+  <%= render 'admin/directories/export' %>
+<% end %>

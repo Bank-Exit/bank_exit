@@ -1,5 +1,17 @@
 module Admin
   class DirectoriesController < BaseController
+    include Exportable
+
+    # The columns of the CSV and the keys of the JSON export, in order.
+    # The name and the description are read in the current locale, with the
+    # English fallback. The associations are flattened in one cell each:
+    # the enabled coins, contact ways and delivery zones, and the weblinks.
+    EXPORT_ATTRIBUTES = %i[
+      name description category spotlight enabled position merchant_id
+      address coins contacts weblinks delivery_zones
+      created_at updated_at
+    ].freeze
+
     before_action :set_directory, only: %i[
       edit update destroy update_position
     ]
@@ -27,6 +39,27 @@ module Admin
       }
 
       @directories = current_tab(directories)
+    end
+
+    # @route GET /fr/admin/directory/export {locale: "fr"} (export_admin_directories_fr)
+    # @route GET /es/admin/directory/export {locale: "es"} (export_admin_directories_es)
+    # @route GET /de/admin/directory/export {locale: "de"} (export_admin_directories_de)
+    # @route GET /it/admin/directory/export {locale: "it"} (export_admin_directories_it)
+    # @route GET /en/admin/directory/export {locale: "en"} (export_admin_directories_en)
+    # @route GET /admin/directory/export
+    def export
+      authorize!
+
+      directories = current_tab_scope(filter_directories(Directory.all))
+                    .includes(:address, :enabled_coin_wallets, :enabled_contact_ways,
+                              :enabled_delivery_zones, :weblinks)
+      rows = directories.map { |directory| export_attributes(directory) }
+
+      respond_to_export(
+        rows,
+        headers: EXPORT_ATTRIBUTES,
+        filename: "directories-#{Date.current}"
+      )
     end
 
     # @route GET /fr/admin/directory/new {locale: "fr"} (new_admin_directory_fr)
@@ -183,11 +216,39 @@ module Admin
       directories
     end
 
-    def current_tab(directories)
+    # The directories of the current tab, ordered by position, without the
+    # preloads and the decoration of the list.
+    def current_tab_scope(directories)
       directories = show_disabled? ? directories.disabled : directories.enabled
 
-      directories.includes(:address, :coin_wallets, :contact_ways, :logo_attachment)
-                 .by_position.decorated
+      directories.by_position
+    end
+
+    def current_tab(directories)
+      current_tab_scope(directories)
+        .includes(:address, :coin_wallets, :contact_ways, :logo_attachment)
+        .decorated
+    end
+
+    def export_attributes(directory)
+      {
+        name: directory.name,
+        description: directory.description,
+        category: directory.category,
+        spotlight: directory.spotlight,
+        enabled: directory.enabled,
+        position: directory.position,
+        merchant_id: directory.merchant_id,
+        address: directory.address&.label,
+        coins: directory.enabled_coin_wallets.map(&:coin).join(', '),
+        contacts: directory.enabled_contact_ways.map do |contact_way|
+          "#{contact_way.role}: #{contact_way.value}"
+        end.join(', '),
+        weblinks: directory.weblinks.map(&:url).join(', '),
+        delivery_zones: directory.enabled_delivery_zones.map(&:value).join(', '),
+        created_at: directory.created_at,
+        updated_at: directory.updated_at
+      }
     end
 
     # Tab and filters in use, without the blank ones (`coins[]=` included).

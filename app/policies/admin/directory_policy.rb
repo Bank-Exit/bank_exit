@@ -4,6 +4,11 @@ module Admin
       true
     end
 
+    # Read-only, like the list it exports.
+    def export?
+      index?
+    end
+
     def new?
       create?
     end

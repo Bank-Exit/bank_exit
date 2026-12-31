@@ -8,6 +8,11 @@ module Admin
       true
     end
 
+    # Read-only, like the list it exports.
+    def export?
+      index?
+    end
+
     def debug?
       user_role?(:super_admin, :admin)
     end

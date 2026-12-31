@@ -1,0 +1,28 @@
+<%# locals: () %>
+
+<%# The export links hold the search and the filters of the current URL,
+    tab included, without the blank params. They are replaced by the Turbo
+    Stream of the list, so that they stay fresh when the filters change
+    without a reload. %>
+
+<% if allowed_to?(:export?, Merchant, namespace: Admin) %>
+  <% query = request.query_parameters %>
+  <% csv_path = export_admin_merchants_path(format: :csv, **query) %>
+  <% json_path = export_admin_merchants_path(format: :json, **query) %>
+
+  <li id="merchants_export" class="flex items-center gap-2">
+    <%= raw_link_to url_without_blank_params(csv_path),
+                    class: 'btn btn-sm btn-primary',
+                    data: { turbo: false } do %>
+      <%= lucide_icon 'download', class: 'size-4' %>
+      <span class="truncate">CSV</span>
+    <% end %>
+
+    <%= raw_link_to url_without_blank_params(json_path),
+                    class: 'btn btn-sm btn-primary',
+                    data: { turbo: false } do %>
+      <%= lucide_icon 'download', class: 'size-4' %>
+      <span class="truncate">JSON</span>
+    <% end %>
+  </li>
+<% end %>

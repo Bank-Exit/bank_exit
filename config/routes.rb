@@ -139,6 +139,8 @@ Rails.application.routes.draw do
       resource :setting, only: %i[edit update]
 
       resources :merchants, only: %i[index show edit update destroy] do
+        get :export, on: :collection
+
         scope module: :merchants do
           resource :reactivate, only: :create
 
@@ -169,6 +171,8 @@ Rails.application.routes.draw do
       resources :nostr_events, only: %i[index show]
       resources :comments, only: %i[index update destroy]
       resources :directories, path: 'directory', except: :show do
+        get :export, on: :collection
+
         member do
           patch :update_position
         end

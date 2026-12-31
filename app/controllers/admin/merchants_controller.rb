@@ -1,5 +1,22 @@
 module Admin
   class MerchantsController < BaseController
+    include Exportable
+
+    # The columns of the CSV and the keys of the JSON export, in order.
+    # The name and the description are read in the current locale, with the
+    # English fallback. The heavy JSON columns (coins, geometry, raw feature,
+    # opening slots) are skipped.
+    EXPORT_ATTRIBUTES = (
+      %i[
+        name description identifier original_identifier category
+        house_number street postcode city country continent_code full_address
+        latitude longitude website email phone opening_hours
+        bitcoin lightning contact_less monero june silver gold
+        delivery delivery_zone ask_kyc time_zone last_survey_on
+        comments_count created_at updated_at deleted_at
+      ] + Merchant::SOCIAL_NETWORKS.map { :"contact_#{it}" }
+    ).freeze
+
     before_action :set_merchant, only: %i[
       show edit update destroy
     ]
@@ -21,32 +38,36 @@ module Admin
 
       @dashboard_presenter = Admin::DashboardPresenter.new
 
-      merchants = FilterMerchants.call(
-        Merchant.all,
-        query: query,
-        category: category,
-        country: country,
-        coins: coins,
-        with_atms: true
-      )
-      # Rely on the counter cache to avoid a `JOIN` (and its `DISTINCT`).
-      merchants = merchants.where(comments_count: 1..) if with_comments?
+      merchants = filtered_merchants
 
       @tab_counts = {
         enabled: merchants.available.count(:all),
         disabled: merchants.deleted.count(:all)
       }
 
-      merchants = if show_deleted?
-                    merchants.deleted.reorder(deleted_at: :desc)
-                  else
-                    merchants.available.reorder(updated_at: :desc)
-                  end
-
       @merchant_sync = MerchantSync.sync.last
 
-      @pagy, merchants = pagy(:offset, merchants.with_attached_logo)
+      @pagy, merchants = pagy(:offset, current_tab(merchants).with_attached_logo)
       @merchants = merchants.decorated
+    end
+
+    # @route GET /fr/admin/merchants/export {locale: "fr"} (export_admin_merchants_fr)
+    # @route GET /es/admin/merchants/export {locale: "es"} (export_admin_merchants_es)
+    # @route GET /de/admin/merchants/export {locale: "de"} (export_admin_merchants_de)
+    # @route GET /it/admin/merchants/export {locale: "it"} (export_admin_merchants_it)
+    # @route GET /en/admin/merchants/export {locale: "en"} (export_admin_merchants_en)
+    # @route GET /admin/merchants/export
+    def export
+      authorize!
+
+      merchants = current_tab(filtered_merchants)
+      rows = merchants.map { |merchant| export_attributes(merchant) }
+
+      respond_to_export(
+        rows,
+        headers: EXPORT_ATTRIBUTES,
+        filename: "merchants-#{Date.current}"
+      )
     end
 
     # @route GET /fr/admin/merchants/:id {locale: "fr"} (admin_merchant_fr)
@@ -126,6 +147,35 @@ module Admin
     # The list as it was left, with its filters and its page.
     def merchants_list_url
       session[:admin_merchant_referer_url].presence || admin_merchants_path
+    end
+
+    # The merchants matching the search and the filters, before the tab.
+    def filtered_merchants
+      merchants = FilterMerchants.call(
+        Merchant.all,
+        query: query,
+        category: category,
+        country: country,
+        coins: coins,
+        with_atms: true
+      )
+      # Rely on the counter cache to avoid a `JOIN` (and its `DISTINCT`).
+      merchants = merchants.where(comments_count: 1..) if with_comments?
+
+      merchants
+    end
+
+    # The merchants of the current tab.
+    def current_tab(merchants)
+      if show_deleted?
+        merchants.deleted.reorder(deleted_at: :desc)
+      else
+        merchants.available.reorder(updated_at: :desc)
+      end
+    end
+
+    def export_attributes(merchant)
+      EXPORT_ATTRIBUTES.index_with { |attribute| merchant.public_send(attribute) }
     end
 
     def merchant_params
