@@ -1,5 +1,5 @@
 class CountriesController < PublicController
-  MERCHANTS_PER_PAGE = 32
+  MERCHANTS_PER_PAGE = 100
   NEIGHBOR_COUNTRIES_COUNT = 12
 
   # Coins counted on a country page, with their `Merchant` scope.
