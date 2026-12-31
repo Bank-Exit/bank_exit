@@ -68,6 +68,25 @@ class MerchantsTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test 'should load the comments of an available merchant' do
+    with_feature(:comments, true) { get "/en/merchants/#{@merchant.to_param}" }
+
+    assert_response :ok
+    assert_select %(turbo-frame#comments_wrapper[src$="/merchants/#{@merchant.to_param}/comments"])
+  end
+
+  test 'should not load the comments of a deleted merchant in debug mode' do
+    @merchant.update!(deleted_at: 1.hour.ago)
+    sign_in_with_role(:admin)
+
+    with_feature(:comments, true) do
+      get "/en/merchants/#{@merchant.to_param}", params: { debug: 'true' }
+    end
+
+    assert_response :ok
+    assert_select 'turbo-frame#comments_wrapper', count: 0
+  end
+
   [
     ['an anonymous visitor', nil],
     ['a publisher', :publisher],

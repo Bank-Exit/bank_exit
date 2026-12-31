@@ -169,7 +169,7 @@
     </aside>
 
     <div class="min-w-0 space-y-8 lg:col-span-2">
-      <% if allowed_to?(:index?, Comment) %>
+      <% if allowed_to?(:index?, Comment) && @merchant.available? %>
         <%= turbo_frame_tag :comments_wrapper,
               src: merchant_comments_path(@merchant),
               loading: :lazy,
