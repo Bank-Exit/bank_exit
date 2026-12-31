@@ -13,7 +13,7 @@ class ApplicationController < ActionController::Base
 
   rescue_from ActionPolicy::Unauthorized, with: :unauthorized_access
 
-  helper_method :comments_enabled?
+  helper_method :comments_enabled?, :url_without_blank_params
 
   # Only allow modern browsers supporting webp images, web push, badges, import maps, CSS nesting, and CSS :has.
   allow_browser versions: :modern
@@ -25,6 +25,16 @@ class ApplicationController < ActionController::Base
 
   def comments_enabled?
     FeatureFlag.enabled?(:comments)
+  end
+
+  # The URL without the blank params of its query, nor the blank entries
+  # of their arrays (a `coins[]=` submitted by a form without JavaScript).
+  def url_without_blank_params(url)
+    uri = URI.parse(url)
+    query = Rack::Utils.parse_nested_query(uri.query)
+    query = query.transform_values { |value| value.is_a?(Array) ? value.compact_blank : value }
+    uri.query = query.compact_blank.to_query.presence
+    uri.to_s
   end
 
   # Remembers a URL in session, or forgets the previous one when it is too long:

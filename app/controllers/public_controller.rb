@@ -25,11 +25,4 @@ class PublicController < ApplicationController
   def layout_tutorials
     @layout_tutorials ||= Tutorial.decorated
   end
-
-  def url_without_blank_params(url)
-    uri = URI.parse(url)
-    query = Rack::Utils.parse_nested_query(uri.query).compact_blank
-    uri.query = query.to_query.presence
-    uri.to_s
-  end
 end
