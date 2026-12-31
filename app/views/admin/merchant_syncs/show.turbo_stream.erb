@@ -2,7 +2,7 @@
   <% footer = capture do %>
     <% if @merchant_sync.raw_json.attached? %>
       <%= link_to rails_blob_path(@merchant_sync.raw_json, disposition: "attachment"),
-                  class: "btn btn-sm btn-soft btn-info text-info-strong" do %>
+                  class: "btn btn-sm btn-info" do %>
         <%= lucide_icon "file-braces-corner", class: "size-4" %>
         <%= t(".download_json") %>
       <% end %>

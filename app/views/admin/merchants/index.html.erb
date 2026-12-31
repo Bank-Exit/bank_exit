@@ -13,7 +13,7 @@
   <% if allowed_to?(:index?, with: Admin::MerchantSyncPolicy) %>
     <li>
       <%= raw_link_to admin_merchant_syncs_path,
-                      class: 'btn btn-sm btn-soft btn-info text-info-strong',
+                      class: 'btn btn-sm btn-info',
                       hotkey: 'h' do %>
         <%= lucide_icon 'history', class: 'size-4' %>
         <span class="truncate"><%= t('.history') %></span>
