@@ -13,32 +13,38 @@ class JourneyPresenter < ApplicationPresenter
   MAP_CONSUMERS_ANCHORS = {
     fr: 'trouver-un-commerce',
     en: 'finding-a-business',
-    es: 'encontrar-un-comercio'
+    es: 'encontrar-un-comercio',
+    de: 'ein-unternehmen-finden'
   }.freeze
   MAP_MERCHANTS_ANCHORS = {
     fr: 'vous-êtes-commerçant',
     en: 'if-you-run-a-business',
-    es: 'si-tienes-un-comercio'
+    es: 'si-tienes-un-comercio',
+    de: 'wenn-du-ein-unternehmen-führst'
   }.freeze
   GROCERY_ORDER_ANCHORS = {
     fr: 'passer-une-commande',
     en: 'placing-an-order',
-    es: 'realizando-un-pedido'
+    es: 'realizando-un-pedido',
+    de: 'eine-bestellung-aufgeben'
   }.freeze
   GROCERY_SHOP_ANCHORS = {
     fr: 'ouvrir-sa-boutique',
     en: 'opening-your-own-shop',
-    es: 'abriendo-tu-propia-tienda'
+    es: 'abriendo-tu-propia-tienda',
+    de: 'eröffne-deinen-eigenen-laden'
   }.freeze
   CRYPTOBOX_ANCHORS = {
     fr: 'autocollant-ou-bannière-de-don',
     en: 'sticker-or-donation-banner',
-    es: 'sticker-o-banner-de-donación'
+    es: 'sticker-o-banner-de-donación',
+    de: 'aufkleber-oder-spendenbanner'
   }.freeze
   CRASH_COURSE_ANCHORS = {
     fr: 'créer-vos-portefeuilles',
     en: 'create-your-wallets',
-    es: 'crea-tus-wallets'
+    es: 'crea-tus-wallets',
+    de: 'erstelle-deine-wallets'
   }.freeze
 
   # @return [Array<Hash>] the audiences, with their article references

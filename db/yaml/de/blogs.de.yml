@@ -1,0 +1,63 @@
+---
+- title: "Digitale Hygiene: gute Gewohnheiten zum Schutz deiner Privatsphäre"
+  identifier: digital-hygiene
+  created_at: "2026-12-24"
+  overview: "E-Mail-Aliase, vergessene Konten, KYC, Paketshops, Telefonberechtigungen: einfache Schritte, um weniger Spuren online zu hinterlassen."
+  content_origin: ai_generated
+
+- title: "GrapheneOS: ein privates und sicheres Android-Telefon ohne Google"
+  identifier: grapheneos-private-phone
+  created_at: "2026-12-21"
+  overview: "Berechtigungen, Profile, Banking-Apps und die Wahl des Pixels: was GrapheneOS auf deinem Telefon verändert, wie man es installiert und seine Grenzen."
+  content_origin: ai_generated
+
+- title: "De-GAFAMisierung deines digitalen Lebens: Souveränität zurückgewinnen"
+  identifier: degafamisation
+  created_at: "2026-12-18"
+  overview: "Gmail, Google Drive oder Android durch Tuta, Nextcloud oder GrapheneOS ersetzen: die Alternativen zu den GAFAM, um die Kontrolle über deine Daten zurückzugewinnen."
+  content_origin: ai_generated
+
+- title: Bank-Exit-Versammlung 2026
+  identifier: bank-exit-assembly-2026
+  created_at: "2026-08-24"
+  overview: Rückblick auf die zweite Bank-Exit-Versammlung, die am 10. und 11. Oktober 2026 in der Bretagne stattfand, um gemeinsam über den Ausstieg aus der Bank nachzudenken.
+  content_origin: ai_assisted
+
+- title: "#KipInTouche-Workshop: ohne Zensur kommunizieren mit Session, Matrix, Nostr und Mastodon"
+  identifier: workshop-kipintouche
+  created_at: "2026-07-25"
+  overview: "Verschlüsselte Messenger und dezentralisierte soziale Netzwerke: die Tools, die auf dem #KipInTouche-Workshop vorgestellt wurden, um ohne Zensurangst zu kommunizieren."
+  content_origin: ai_assisted
+
+- title: "Nostr, ein offenes Protokoll zum Veröffentlichen ohne Plattform"
+  identifier: nostr-protocol
+  created_at: "2026-07-17"
+  overview: Wie Nostr funktioniert, das dezentralisierte Protokoll, das das Veröffentlichen ohne zentrale Plattform ermöglicht, was es bringt und seine aktuellen Grenzen.
+  content_origin: ai_generated
+
+- title: Die Staatsverschuldung Frankreichs in Echtzeit
+  identifier: france-debt
+  created_at: "2026-01-01"
+  overview: Verfolge die Staatsverschuldung Frankreichs in Echtzeit, die um mehr als 5.000 € pro Sekunde steigt, und ihre Entwicklung seit 1974.
+
+- title: "Qubic gegen Monero: Should man sich wegen KI-Mining Sorgen machen?"
+  identifier: qubic-vs-monero-08-2025
+  created_at: "2025-08-21"
+  overview: "Zusammenfassung der Diskussion vom 20. August 2025 über Qubic, sein hybrides Mining mit Monero und KI, und die tatsächlichen Risiken für das Netzwerk."
+  content_origin: ai_assisted
+
+- title: Bank-Exit-Versammlung 2025
+  identifier: bank-exit-assembly-2025
+  created_at: "2025-08-01"
+  overview: Erste Bank-Exit-Versammlung 2025 mit von Experten geleiteten ehrenamtlichen Workshops.
+
+- title: Vorstellung des Bank-Exit-Kollektivs
+  identifier: presentation-bank-exit
+  created_at: "2025-01-31"
+  overview: Entdecke das Bank-Exit-Kollektiv, seine Ziele, seine Aktionen und die Lösungen, die es bietet, um die finanzielle Unabhängigkeit wiederzuerlangen.
+
+- title: "Der digitale Euro und seine Gefahren"
+  identifier: cbdc-digital-euro
+  created_at: "2025-04-15"
+  overview: Was das Digital-Euro-Projekt der EZB vorsieht, wo sein Zeitplan steht und welche Risiken er für Privatsphäre und Freiheiten birgt.
+  content_origin: ai_assisted

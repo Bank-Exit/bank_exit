@@ -69,10 +69,12 @@ class SchemaDotOrgArticlesHelperTest < ActionView::TestCase
   end
 
   test 'should give the default language to an article not translated in the current locale' do
-    I18n.with_locale(:de) do
-      tutorial = Tutorial.find('accounting').decorate
+    stub_untranslated(Tutorial, 'accounting', :de) do
+      I18n.with_locale(:de) do
+        tutorial = Tutorial.find('accounting').decorate
 
-      assert_equal I18n.default_locale, schema_dot_org_tutorial(tutorial)[:inLanguage]
+        assert_equal I18n.default_locale, schema_dot_org_tutorial(tutorial)[:inLanguage]
+      end
     end
   end
 

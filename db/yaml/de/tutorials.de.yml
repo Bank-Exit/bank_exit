@@ -1,0 +1,103 @@
+---
+- title: Händler in CoMaps importieren
+  identifier: import-merchants-in-comaps
+  level: 0
+  time: 10
+  created_at: "2025-08-24"
+  overview: Exportiere die Händler von der Karte und importiere sie in CoMaps, um sie offline zu finden, auf Reisen wie ohne Netz.
+  content_origin: ai_assisted
+
+- title: Cake Wallet mit Monero installieren und verwenden
+  identifier: cakewallet-monero
+  level: 0
+  time: 15
+  created_at: "2024-05-12"
+  highlight: true
+  overview: Installiere Cake Wallet, erstelle deine Monero-Wallet und lerne, XMR ohne Zwischenhändler zu empfangen, zu senden, zu kaufen und auszugeben.
+  coins: ["monero"]
+  content_origin: ai_assisted
+
+- title: Die vollständige Bitcoin- und Monero-Schulung verfolgen
+  identifier: crash-course
+  level: 0
+  time: 90
+  created_at: "2024-01-30"
+  overview: "Sieh dir die anderthalbstündige Schulung des Kollektivs noch einmal an: wirtschaftlicher Kontext, Bitcoin und Monero, Wallet-Einrichtung, Zahlungen und Sicherheit."
+  coins: ["bitcoin", "monero"]
+  content_origin: ai_assisted
+
+- title: Mit Snort auf Nostr einsteigen
+  identifier: nostr-social-network
+  level: 0
+  time: 10
+  created_at: "2024-08-17"
+  overview: Erstelle dein Nostr-Konto auf Snort, sichere deinen privaten Schlüssel und veröffentliche deine erste Notiz in diesem dezentralisierten sozialen Netzwerk.
+  content_origin: ai_assisted
+
+- title: Bitcoin ohne KYC kaufen
+  identifier: bitcoin-nokyc
+  level: 2
+  time: 10
+  created_at: "2026-07-31"
+  overview: Vergleiche P2P-Plattformen und zentralisierte Dienste, um Bitcoin ohne Identitätsprüfung zu kaufen und deine Privatsphäre zu schützen.
+  coins: ["bitcoin"]
+  content_origin: ai_assisted
+
+- title: Monero ohne KYC kaufen
+  identifier: monero-nokyc
+  level: 2
+  time: 10
+  created_at: "2026-07-11"
+  highlight: true
+  overview: Kaufe deine ersten Monero per Banküberweisung auf BIM Exchange, ohne Ausweisdokument, und erhalte sie direkt in deiner Wallet.
+  coins: ["monero"]
+  content_origin: ai_assisted
+
+- title: Privat mit Session kommunizieren
+  identifier: session-messaging
+  level: 0
+  time: 10
+  created_at: "2024-08-28"
+  highlight: true
+  overview: Installiere den verschlüsselten Messenger Session, erstelle ein Konto ohne Telefonnummer und sende deine erste Nachricht.
+  content_origin: ai_assisted
+
+- title: Eine Monero-Spendenaktion erstellen
+  identifier: funding-monero
+  level: 0
+  time: 10
+  created_at: "2024-08-07"
+  coins: ["monero"]
+  overview: Erstelle eine Monero-Spendenaktion mit Kuno, um Spenden zu erhalten, die niemand blockieren kann, ohne deine Gelder jemals einem Zwischenhändler anzuvertrauen.
+  content_origin: ai_assisted
+
+- title: Einen Monero-Knoten mit EasyMonerod betreiben
+  identifier: monero-node-easymonerod
+  highlight: true
+  level: 0
+  time: 10
+  author: Kerlann
+  created_at: "2025-02-24"
+  coins: ["monero"]
+  overview: Installiere und konfiguriere deinen eigenen vollständigen Monero-Knoten mit EasyMonerod, um deine Wallet ohne Abhängigkeit von Dritten zu synchronisieren.
+
+- title: Die Händlerkarte in deine Website einbetten
+  identifier: documentation-embed-map
+  level: 0
+  created_at: "2026-02-15"
+  overview: Generiere den Einbettungscode der Händlerkarte, gefiltert nach Land oder Kryptowährung, und füge ihn deiner Website hinzu.
+
+- title: Die Buchhaltung deiner Kryptowährungszahlungen führen
+  identifier: accounting
+  level: 0
+  created_at: "2025-12-06"
+  overview: Berechne Umsatz, Gewinne und Bestände deiner Monero-Zahlungen mit einer kostenlosen Tabellenkalkulation, die von einem Wirtschaftsprüfer überprüft wurde.
+  content_origin: ai_assisted
+
+- title: Monero und Bitcoin in deinem Geschäft akzeptieren
+  short_title: Vollständiger Leitfaden für dein Geschäft
+  identifier: cryptopayment-for-business
+  level: 0
+  created_at: "2025-12-06"
+  coins: ["bitcoin", "monero"]
+  overview: Von der Wallet bis zum Bitrequest-Zahlungsterminal, richte Monero- und Bitcoin-Zahlungen in deinem Geschäft ein, einschließlich Buchhaltung.
