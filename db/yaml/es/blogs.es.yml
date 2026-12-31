@@ -1,4 +1,61 @@
 ---
+- title: "Higiene digital: buenos hábitos para proteger tu privacidad"
+  identifier: digital-hygiene
+  created_at: "2026-12-24"
+  overview: "Alias de correo, cuentas olvidadas, KYC, puntos de recogida, permisos del teléfono: gestos sencillos para dejar menos rastros en línea."
+  content_origin: ai_generated
+
+- title: "GrapheneOS: un teléfono Android privado y seguro sin Google"
+  identifier: grapheneos-private-phone
+  created_at: "2026-12-21"
+  overview: "Permisos, perfiles, aplicaciones bancarias y elección del Pixel: lo que GrapheneOS cambia en tu teléfono, cómo instalarlo y sus límites."
+  content_origin: ai_generated
+
+- title: "DesGAFAMiza tu vida digital: recupera tu soberanía"
+  identifier: degafamisation
+  created_at: "2026-12-18"
+  overview: "Sustituye Gmail, Google Drive o Android por Tuta, Nextcloud o GrapheneOS: las alternativas a los GAFAM para recuperar el control de tus datos."
+  content_origin: ai_generated
+
+- title: Asamblea Bank-Exit 2026
+  identifier: bank-exit-assembly-2026
+  created_at: "2026-08-24"
+  overview: Un vistazo a la segunda Asamblea Bank-Exit, celebrada los días 10 y 11 de octubre de 2026 en Bretaña para reflexionar juntos sobre la salida de la banca.
+  content_origin: ai_assisted
+
+- title: "Taller #KipInTouche: comunicare sin censura con Session, Matrix, Nostr y Mastodon"
+  identifier: workshop-kipintouche
+  created_at: "2026-07-25"
+  overview: "Mensajería cifrada y redes sociales descentralizadas: las herramientas presentadas en el taller #KipInTouche para comunicar sin miedo a la censura."
+  content_origin: ai_assisted
+
+- title: "Nostr, un protocolo abierto para publicar sin plataforma"
+  identifier: nostr-protocol
+  created_at: "2026-07-17"
+  overview: Cómo funciona Nostr, el protocolo descentralizado que permite publicar sin una plataforma central, qué aporta y sus límites actuales.
+  content_origin: ai_generated
+
+- title: La deuda pública de Francia en tiempo real
+  identifier: france-debt
+  created_at: "2026-01-01"
+  overview: Sigue en tiempo real la deuda pública de Francia, que aumenta en más de 5.000 € por segundo, y su evolución desde 1974.
+
+- title: "Qubic contra Monero: ¿deberíamos preocuparnos por la minería con IA?"
+  identifier: qubic-vs-monero-08-2025
+  created_at: "2025-08-21"
+  overview: "Resumen del debate del 20 de agosto de 2025 sobre Qubic, su minería híbrida que combina Monero e IA, y los riesgos reales que supone para la red."
+  content_origin: ai_assisted
+
+- title: Asamblea Bank-Exit 2025
+  identifier: bank-exit-assembly-2025
+  created_at: "2025-08-01"
+  overview: La primera Asamblea Bank-Exit en 2025, con talleres dirigidos por voluntarios y impartidos por expertos.
+
+- title: Presentación del colectivo Bank-Exit
+  identifier: presentation-bank-exit
+  created_at: "2025-01-31"
+  overview: Descubre el colectivo Bank-Exit, sus objetivos, sus acciones y las soluciones que ofrece para recuperar la independencia financiera.
+
 - title: El euro digital y sus peligros
   identifier: cbdc-digital-euro
   created_at: "2025-04-15"

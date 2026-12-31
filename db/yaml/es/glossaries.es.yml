@@ -6,6 +6,19 @@
         - "Leyes que obligan a bancos y plataformas a verificar la identidad de sus clientes (KYC), vigilar sus transacciones y denunciar las operaciones consideradas sospechosas."
         - "En la Unión Europea, a partir de julio de 2027, el reglamento AMLR prohibirá a las plataformas reguladas ofrecer cuentas anónimas y criptomonedas privadas como Monero."
 
+    - acronym: API
+      original_full_title: Application Programming Interface
+      translated_full_title: Interfaz de programación
+      description:
+        - "Interfaz que permite a un programa pedir datos o un servicio a otro."
+        - "Una aplicación puede usarla por ejemplo para mostrar el curso de una criptomoneda, y una tienda en línea para saber si un pago ha llegado."
+
+    - acronym: APK
+      original_full_title: Android Package
+      description:
+        - "Archivo de instalación de una aplicación Android, que se puede descargar directamente, sin pasar por Google Play."
+        - "Hay que obtenerlo del sitio oficial de la aplicación y, si es posible, comparar su huella (hash) con la que publican sus desarrolladores."
+
     - acronym: ATM
       original_full_title: Automated Teller Machine
       translated_full_title: Cajero automático
@@ -27,6 +40,12 @@
         - "Miles de nodos guardan una copia de este registro, sin ninguna autoridad central."
         - "En la blockchain de Bitcoin, todas las transacciones son visibles para todos; la de Monero oculta los importes y los participantes."
 
+    - acronym: Bootloader
+      translated_full_title: Cargador de arranque
+      description:
+        - "Pequeño programa que inicia el sistema operativo al encender un teléfono u ordenador."
+        - "Bloqueado, verifica en cada arranque que el sistema no ha sido modificado. Se desbloquea para instalar otro sistema como GrapheneOS y se vuelve a bloquear para recuperar esa protección."
+
     - acronym: BTC
       original_full_title: Bitcoin
       description:
@@ -41,6 +60,19 @@
       description:
         - "Forma digital de una moneda nacional, emitida y controlada directamente por un banco central, como el proyecto de euro digital del BCE."
         - "A diferencia del efectivo, cada pago puede quedar registrado, lo que genera temores de vigilancia y de restricciones sobre el uso del dinero."
+
+    - acronym: Cloud
+      translated_full_title: Computación en la nube
+      description:
+        - "Servicios en línea que almacenan archivos o ejecutan aplicaciones en los servidores de una empresa, como Google Drive o iCloud."
+        - "Los datos no están «en la nube», sino en el ordenador de otra persona, que fija las reglas y puede acceder a ellos."
+
+    - acronym: CSV
+      original_full_title: Comma-Separated Values
+      translated_full_title: Valores separados por comas
+      description:
+        - "Archivo de texto que contiene una tabla, legible por hojas de cálculo como LibreOffice Calc o Excel."
+        - "Suele servir para pasar datos de un programa a otro, por ejemplo un historial de transacciones."
 
 - D:
     - acronym: DEX
@@ -120,6 +152,13 @@
       description:
         - "Sistema para identificar y localizar los dispositivos conectados a Internet."
         - "Cada conexión usa una dirección IP, como una dirección postal, que revela el proveedor de Internet y la ubicación aproximada. Una VPN o Tor permiten ocultarla."
+
+- J:
+    - acronym: JSON
+      original_full_title: JavaScript Object Notation
+      description:
+        - "Formato de texto que organiza datos en nombres y valores, legible tanto por humanos como por programas."
+        - "Suele utilizarse para el intercambio entre sitios y aplicaciones, por ejemplo en las respuestas de una API."
 
 - K:
     - acronym: KYC
@@ -202,6 +241,19 @@
         - "Cada persona tiene una clave pública, que comparte para recibir mensajes cifrados, y una clave privada, que guarda en secreto para descifrarlos y firmar."
         - "Muy útil para enviar correos confidenciales o demostrar que un archivo proviene realmente de su autor."
 
+    - acronym: Plug-and-play
+      translated_full_title: Conectar y usar
+      description:
+        - "Se dice de un aparato o programa que funciona en cuanto se conecta o instala, sin configuración técnica."
+        - "Es el caso, por ejemplo, de un servidor doméstico vendido listo para usar: basta con enchufarlo a la corriente y a la caja de internet."
+
+    - acronym: Portfolio
+      translated_full_title: Seguimiento de cartera
+      description:
+        - "Herramienta que sigue el valor de lo que se posee, a partir de las compras y ventas que se anotan en ella."
+        - "No debe confundirse con una cartera (wallet): no guarda ni claves ni fondos."
+        - "La lista de los propios activos es una información sensible: mejor una herramienta que la guarde en el propio dispositivo en lugar de en los servidores de una empresa."
+
     - acronym: PoS
       original_full_title: Proof of Stake
       translated_full_title: Prueba de participación
@@ -216,6 +268,12 @@
         - "Método de validación utilizado por Bitcoin y Monero, en el que los mineros deben resolver un cálculo difícil para añadir un bloque a la blockchain."
         - "Consume mucha energía, pero hace muy costoso cualquier intento de falsificar el historial de transacciones."
 
+    - acronym: Pruning
+      translated_full_title: Poda
+      description:
+        - "Modo de un nodo que elimina los bloques antiguos una vez verificados y solo conserva los más recientes."
+        - "El nodo podado verifica las transacciones igual de bien que un nodo completo, pero ocupa mucho menos espacio en disco. En cambio, no puede proporcionar el historial completo a otras aplicaciones."
+
 - R:
     - acronym: Relay
       translated_full_title: Relé
@@ -225,6 +283,12 @@
         - "Un relé nunca conoce la clave privada: puede rechazar un mensaje, pero no falsificarlo, porque cada mensaje está firmado."
 
 - S:
+    - acronym: Sandbox
+      translated_full_title: Caja de arena
+      description:
+        - "Entorno aislado en el que una aplicación se ejecuta sin poder acceder al resto del sistema ni a los datos de otras aplicaciones."
+        - "En GrapheneOS, incluso los servicios de Google funcionan en una caja de arena, como una aplicación ordinaria, sin ningún privilegio."
+
     - acronym: Sats
       original_full_title: Satoshis
       description:
@@ -243,6 +307,12 @@
         - "Protocolo que transporta los correos electrónicos de un servidor de correo a otro."
         - "Gracias a él, una dirección de Gmail puede escribir a una dirección de Proton o Tuta: todos los proveedores hablan el mismo idioma."
         - "No cifra los mensajes de extremo a extremo: el proveedor puede leer su contenido, salvo que el remitente lo cifre por sí mismo, con PGP por ejemplo."
+
+    - acronym: Self-hosting
+      translated_full_title: Autoalojamiento
+      description:
+        - "Hacer funcionar uno mismo, en un ordenador propio, servicios que normalmente ofrecen empresas: almacenamiento de archivos, fotos, contraseñas, nodo de criptomoneda."
+        - "Los datos se quedan en casa, pero uno se responsabiliza de las actualizaciones y de las copias de seguridad. Sistemas como Start9 hacen accesible el enfoque."
 
 - T:
     - acronym: Tor

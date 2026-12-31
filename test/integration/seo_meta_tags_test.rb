@@ -243,17 +243,22 @@ class SEOMetaTagsTest < ActionDispatch::IntegrationTest
   end
 
   test 'should only declare the available translations of an article' do
-    # Neither its title nor its text is translated in German.
-    get '/de/blogs/cbdc-digital-euro'
+    # Simulate an article not translated in German: its row comes from the
+    # default locale.
+    stub_untranslated(Blog, 'cbdc-digital-euro', :de) do
+      get '/de/blogs/cbdc-digital-euro'
 
-    assert_equal blog_en_url('cbdc-digital-euro'), css_select('link[rel="canonical"]').sole['href']
-    assert_equal %w[en es fr x-default], css_select('head link[rel="alternate"][hreflang]').pluck('hreflang').sort
+      assert_equal blog_en_url('cbdc-digital-euro'), css_select('link[rel="canonical"]').sole['href']
+      assert_equal %w[en es fr x-default],
+                   css_select('head link[rel="alternate"][hreflang]').pluck('hreflang').sort
+    end
 
-    # Only its title is translated in German.
-    get '/de/projects/cheque'
+    # Translated in Spanish: its own URL is canonical and declared.
+    get '/es/blogs/cbdc-digital-euro'
 
-    assert_equal project_en_url('cheque'), css_select('link[rel="canonical"]').sole['href']
-    assert_equal %w[en fr x-default], css_select('head link[rel="alternate"][hreflang]').pluck('hreflang').sort
+    assert_equal blog_es_url('cbdc-digital-euro'), css_select('link[rel="canonical"]').sole['href']
+    assert_equal %w[en es fr x-default],
+                 css_select('head link[rel="alternate"][hreflang]').pluck('hreflang').sort
   end
 
   test 'should keep a translated article as canonical' do

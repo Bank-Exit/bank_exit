@@ -22,19 +22,23 @@ class JourneyPresenter < ApplicationPresenter
   }.freeze
   GROCERY_ORDER_ANCHORS = {
     fr: 'passer-une-commande',
-    en: 'placing-an-order'
+    en: 'placing-an-order',
+    es: 'realizando-un-pedido'
   }.freeze
   GROCERY_SHOP_ANCHORS = {
     fr: 'ouvrir-sa-boutique',
-    en: 'opening-your-own-shop'
+    en: 'opening-your-own-shop',
+    es: 'abriendo-tu-propia-tienda'
   }.freeze
   CRYPTOBOX_ANCHORS = {
     fr: 'autocollant-ou-bannière-de-don',
-    en: 'sticker-or-donation-banner'
+    en: 'sticker-or-donation-banner',
+    es: 'sticker-o-banner-de-donación'
   }.freeze
   CRASH_COURSE_ANCHORS = {
     fr: 'créer-vos-portefeuilles',
-    en: 'create-your-wallets'
+    en: 'create-your-wallets',
+    es: 'crea-tus-wallets'
   }.freeze
 
   # @return [Array<Hash>] the audiences, with their article references

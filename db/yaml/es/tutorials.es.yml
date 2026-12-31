@@ -1,4 +1,86 @@
 ---
+- title: Importar los comercios en CoMaps
+  identifier: import-merchants-in-comaps
+  level: 0
+  time: 10
+  created_at: "2025-08-24"
+  overview: Exporta los comercios del mapa e impórtalos en CoMaps para encontrarlos sin conexión, de viaje o sin red.
+  content_origin: ai_assisted
+
+- title: Instalar y usar Cake Wallet con Monero
+  identifier: cakewallet-monero
+  level: 0
+  time: 15
+  created_at: "2024-05-12"
+  highlight: true
+  overview: Instala Cake Wallet, crea tu monedero Monero y aprende a recibir, enviar, comprar y gastar tus XMR sin intermediarios.
+  coins: ["monero"]
+  content_origin: ai_assisted
+
+- title: Seguir la formación completa de Bitcoin y Monero
+  identifier: crash-course
+  level: 0
+  time: 90
+  created_at: "2024-01-30"
+  overview: "Revive la formación de hora y media del colectivo: contexto económico, Bitcoin y Monero, creación de monederos, pagos y seguridad."
+  coins: ["bitcoin", "monero"]
+  content_origin: ai_assisted
+
+- title: Empezar en Nostr con Snort
+  identifier: nostr-social-network
+  level: 0
+  time: 10
+  created_at: "2024-08-17"
+  overview: Crea tu cuenta Nostr en Snort, guarda tu clave privada y publica tu primera nota en esta red social descentralizada.
+  content_origin: ai_assisted
+
+- title: Comprar Bitcoin sin KYC
+  identifier: bitcoin-nokyc
+  level: 2
+  time: 10
+  created_at: "2026-07-31"
+  overview: Compara las plataformas P2P y los servicios centralizados para comprar Bitcoin sin verificación de identidad y proteger tu privacidad.
+  coins: ["bitcoin"]
+  content_origin: ai_assisted
+
+- title: Comprar Monero sin KYC
+  identifier: monero-nokyc
+  level: 2
+  time: 10
+  created_at: "2026-07-11"
+  highlight: true
+  overview: Compra tus primeros Monero por transferencia bancaria en BIM Exchange, sin documento de identidad, y recíbelos directamente en tu monedero.
+  coins: ["monero"]
+  content_origin: ai_assisted
+
+- title: Comunicarte en privado con Session
+  identifier: session-messaging
+  level: 0
+  time: 10
+  created_at: "2024-08-28"
+  highlight: true
+  overview: Instala la aplicación de mensajería cifrada Session, crea una cuenta sin número de teléfono y envía tu primer mensaje.
+  content_origin: ai_assisted
+
+- title: Crear una colecta en Monero
+  identifier: funding-monero
+  level: 0
+  time: 10
+  created_at: "2024-08-07"
+  coins: ["monero"]
+  overview: Crea una colecta Monero con Kuno para recibir donaciones que nadie puede bloquear, sin confiar nunca tus fondos a un intermediario.
+  content_origin: ai_assisted
+
+- title: Hacer funcionar un nodo Monero con EasyMonerod
+  identifier: monero-node-easymonerod
+  highlight: true
+  level: 0
+  time: 10
+  author: Kerlann
+  created_at: "2025-02-24"
+  coins: ["monero"]
+  overview: Instala y configura tu propio nodo Monero completo con EasyMonerod, para sincronizar tu monedero sin depender de un tercero.
+
 - title: Integrar el mapa de comercios en tu sitio
   identifier: documentation-embed-map
   level: 0
@@ -11,3 +93,11 @@
   created_at: "2025-12-06"
   overview: Calcula la cifra de negocios, las plusvalías y las existencias de tus pagos en Monero con una hoja de cálculo gratuita revisada por un contable.
   content_origin: ai_assisted
+
+- title: Aceptar Monero y Bitcoin en tu comercio
+  short_title: Guía completa para tu comercio
+  identifier: cryptopayment-for-business
+  level: 0
+  created_at: "2025-12-06"
+  coins: ["bitcoin", "monero"]
+  overview: Del monedero al terminal de pago Bitrequest, configura los pagos Monero y Bitcoin en tu comercio, contabilidad incluida.

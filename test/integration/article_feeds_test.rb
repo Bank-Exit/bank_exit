@@ -49,13 +49,17 @@ class ArticleFeedsTest < ActionDispatch::IntegrationTest
     end
 
     test "should only list the #{folder} translated in the locale of the feed" do
-      # Partly translated in Spanish.
-      translated = articles(model, :es).reject(&:missing_content_for_locale)
+      # Simulate an article not translated in Spanish.
+      untranslated = articles(model, :en).first
 
-      get "/es/#{folder}.atom"
+      stub_untranslated(model, untranslated.identifier, :es) do
+        get "/es/#{folder}.atom"
 
-      assert_operator translated.size, :<, articles(model, :en).size
-      assert_equal translated.map(&:title).sort, feed_entries.map { it.at('title').text }.sort
+        translated = articles(model, :es).reject(&:missing_content_for_locale)
+
+        assert_operator translated.size, :<, articles(model, :en).size
+        assert_equal translated.map(&:title).sort, feed_entries.map { it.at('title').text }.sort
+      end
     end
 
     test "should link to the feed of the #{folder} from their page" do

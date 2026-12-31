@@ -40,6 +40,24 @@ module AssertionsTestHelper
     method_call_count
   end
 
+  # Simulates an article not translated in a locale while the block runs:
+  # its row comes from the default locale, as `Findable` does for the
+  # locales whose YAML file misses it.
+  #
+  # @param model [Class] an `Article` subclass, e.g. `Blog`
+  # @param identifier [String] the article to simulate as untranslated
+  # @param locale [Symbol] the locale missing the translation
+  def stub_untranslated(model, identifier, locale, &)
+    stub_method(model, :rows_for, lambda { |original, requested|
+      rows = original.call(requested)
+      next rows unless requested.to_sym == locale
+
+      rows.map do |row|
+        row['identifier'] == identifier ? row.merge('missing_content_for_locale' => true) : row
+      end
+    }, &)
+  end
+
   private
 
   def prepended?(object, mod)

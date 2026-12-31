@@ -43,9 +43,11 @@ class ArticlePagesTest < ActionDispatch::IntegrationTest
   end
 
   test 'should display an admonition when the content is missing for the locale' do
-    blog = I18n.with_locale(:es) { Blog.decorated }.find(&:missing_content_for_locale?)
+    blog = I18n.with_locale(:es) { Blog.decorated }.first
 
-    get "/es/blogs/#{blog.identifier}"
+    stub_untranslated(Blog, blog.identifier, :es) do
+      get "/es/blogs/#{blog.identifier}"
+    end
 
     assert_response :ok
     assert_select 'div.admonition.admonition-info', count: 1
