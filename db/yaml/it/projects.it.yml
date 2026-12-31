@@ -33,3 +33,13 @@
   title: VoxPopuli
   overview: Organizza una votazione online o un sondaggio in diretta, anonimo e senza account per i partecipanti.
   content_origin: ai_assisted
+
+- identifier: libremonero
+  title: LibreMonero
+  overview: Rileva i pagamenti in Monero di un negozio online e abbinali all'ordine corretto, senza affidare i tuoi fondi.
+  content_origin: ai_assisted
+
+- identifier: open-crypto-portfolio
+  title: Open Crypto Portfolio
+  overview: Segui il valore dei tuoi risparmi in Monero, Bitcoin, oro e argento, senza account né tracciamento, con dati che restano sul tuo dispositivo.
+  content_origin: ai_assisted
