@@ -1,0 +1,89 @@
+---
+- identifier: monero
+  name: Monero
+  ticker: XMR
+  description:
+    - Meio de troca focado na confidencialidade total, garante transações impossíveis de rastrear como dinheiro digital. Protegido por Prova de Trabalho (PoW) com um computador comum, o fisco americano ofereceram 620.000$ a quem conseguisse quebrar a sua encriptação, sem sucesso.
+    - A sua força reside no seu anonimato completo, ao contrário do euro digital, que será ultra vigiado. Apesar de os sistemas bancários e estatais o denegrirem porque o temem, os ataques contra o Monero reforçaram-no muito.
+    - O seu preço tem sido relativamente estável de 2022 a 2025 comparado com a subida do Bitcoin.
+  usage: Meio de pagamento
+  links:
+    - https://getmonero.org
+    - https://monero.eco
+    - https://www.abcbourse.com/graphes/eod/XMRUSDu/lc9
+
+- identifier: june
+  name: June
+  ticker: Ğ1
+  description:
+    - Criptomoeda inventada em França e baseada na Teoria Relativa da Moeda (TRM), assegura uma criação monetária equitativa entre os seus membros. A sua vantagem é o seu modelo descentralizado e humano graças à Teia de Confiança (WoT) única no mundo.
+    - Mesmo sendo altamente rastreável, a June não tem um preço expresso em euros e é portanto muito independente e resiliente do sistema financeiro, e muito enraizada na ligação local com os G-mercados regulares.
+  usage: Identidade cidadã
+  links:
+    - https://monnaie-libre.fr
+    - https://forum.monnaie-libre.fr/c/rencontres/21
+    - https://carte.monnaie-libre.fr/?lat=46.240651955001695&lng=2.1972656250000004&zoom=5
+
+- identifier: bitcoin
+  name: Bitcoin
+  ticker: BTC
+  description:
+    - Primeira cripto descentralizada, protegida por prova de trabalho (PoW), o Bitcoin é visto como o ouro digital e os seus 15 anos de existência provaram a sua capacidade de reserva de valor mundial. Apesar de altamente rastreável, a sua raridade e independência dos bancos tornam-no resistente à inflação e à espoliação.
+    - À medida que as Finanças tradicionais se despejam neste criptoativo revolucionário, a sua volatilidade tende a reduzir com o tempo. O preço do Bitcoin provou historicamente um crescimento impressionante de cerca de +90%/ano em média, cada ano durante 10 anos.
+  usage: Reserva de valor
+  links:
+    - https://bitcoin.org/pt
+    - https://bitcoin.org/files/bitcoin-paper/bitcoin_pt.pdf
+    - https://www.blockchaincenter.net/en/bitcoin-rainbow-chart/
+
+- identifier: bitcoin-lightning-network
+  name: Bitcoin Lightning Network
+  short_name: Bitcoin LN
+  ticker: LN
+  description:
+    - Rede de pagamento de segunda camada do Bitcoin, a Lightning Network permite efetuar transações quase instantâneas com taxas extrêmement baixas, apoiando-se na segurança da blockchain Bitcoin. É particularmente adaptada a pagamentos do quotidiano e a micropagamentos.
+    - Os pagamentos são encaminhados através de uma rede descentralizada de canais de pagamento, sem necessitar do registo imediato de cada transação na blockchain. Esta abordagem melhora consideravelmente a capacidade do Bitcoin para gerir um grande volume de transações.
+  usage: Pagamentos instantâneos
+  links:
+    - https://planb.academy/fr/courses/theorie-du-lightning-network-34bd43ef-6683-4a5c-b239-7cb1e40a4aeb
+
+- identifier: bitcoin-lightning-network-companion-app
+  name: Bitcoin Lightning Network
+  short_name: Bitcoin LN (app dedicada)
+  ticker: LN
+  description:
+    - Esta variante da Lightning Network só pode ser paga com a aplicação dedicada escolhida pelo comerciante, uma "companion app" como a MoneyBadger. A sua carteira Lightning habitual não funciona lá.
+    - No mapa e na ficha do comerciante, o seu logótipo Lightning toma a forma de um telefone para assinalar esta condição. Verifique a ficha antes de se deslocar. Se o Lightning clássico lá for aceite, a sua carteira habitual bastará.
+  usage: Pagamentos instantâneos com aplicação dedicada
+  links: []
+
+- identifier: bitcoin-lightning-network-contactless
+  name: Bitcoin Lightning Network
+  short_name: Bitcoin LN (sem contacto)
+  ticker: LN
+  description:
+    - A Lightning Network sem contacto permite pagar um pagamento Bitcoin simplesmente aproximando um smartphone ou um cartão compatível de um terminal NFC. A experiência de utilizador torna-se comparável à de um pagamento bancário sem contacto, mantendo as vantagens da Lightning.
+    - Esta tecnologia facilita a adoção do Bitcoin no ponto de venda graças a pagamentos rápidos, de baixas taxas e sem intermediário bancário. Apoia-se na Lightning Network e em standards NFC compatíveis com as carteiras e terminais adequados.
+  usage: Pagamentos instantâneos sem contacto
+  links:
+    - https://planb.academy/fr/courses/theorie-du-lightning-network-34bd43ef-6683-4a5c-b239-7cb1e40a4aeb
+
+- identifier: gold
+  name: Ouro
+  ticker: XAU
+  description:
+    - Valor refúgio ancestral, o ouro protegeu historicamente contra a inflação e as crises. Ao contrário de outras reservas de valor, é físico e reconhecido mundialmente sem depender de um sistema informático, mas é pouco viável na prática para trocas regulares entre cidadãos exceto em caso de rutura de normalidade considerável.
+  usage: Reserva de valor
+  links:
+    - https://www.bitgild.com
+    - https://celticgold.eu
+
+- identifier: silver
+  name: Prata
+  ticker: XAG
+  description:
+    - Meio de troca de crise, mais fácil de considerar para trocas e compras regulares em caso de crise pela sua menor densidade de valor que o ouro. Alía uso industrial e impossibilidade de rastreio, o que o euro digital não pode oferecer.
+  usage: Meio de pagamento crítico
+  links:
+    - https://www.bitgild.com
+    - https://celticgold.eu

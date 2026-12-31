@@ -128,6 +128,12 @@ const TRANSLATIONS = {
     scroll: "Verwenden Sie Strg + Scrollen zum Zoomen",
     scrollMac: "Verwenden Sie ⌘ + Scrollen zum Zoomen",
   },
+
+  pt: {
+    touch: "Utilize dois dedos para mover o mapa",
+    scroll: "Utilize Ctrl + deslocamento para ampliar o mapa",
+    scrollMac: "Utilize ⌘ + deslocamento para ampliar o mapa",
+  },
 };
 
 // --------------------------------------------------

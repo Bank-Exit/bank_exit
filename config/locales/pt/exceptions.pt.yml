@@ -1,0 +1,15 @@
+pt:
+  exceptions:
+    rate_limited: Demasiados pedidos. Por favor, tente novamente mais tarde.
+    authenticable_errors:
+      unauthorized_token: Token de autenticação inválido ou em falta.
+      forbidden_token: Acesso proibido para este token.
+
+    nostr_errors:
+      missing_private_key: Uma chave privada deve ser configurada na variável de ambiente `NOSTR_PRIVATE_KEY` para publicar no Nostr.
+      publication_error: A nota não pôde ser publicada em nenhum relé Nostr.
+
+    merchant:
+      not_found: O comerciante pedido não existe
+    directory:
+      not_found: A entrada de diretório pedida não existe

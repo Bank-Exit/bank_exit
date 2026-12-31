@@ -249,16 +249,16 @@ class SEOMetaTagsTest < ActionDispatch::IntegrationTest
       get '/de/blogs/cbdc-digital-euro'
 
       assert_equal blog_en_url('cbdc-digital-euro'), css_select('link[rel="canonical"]').sole['href']
-      assert_equal %w[en es fr it x-default],
+      assert_equal %w[en es fr it pt x-default],
                    css_select('head link[rel="alternate"][hreflang]').pluck('hreflang').sort
     end
 
     # Translated in Spanish: its own URL is canonical and declared, along with
-    # the German and Italian translations.
+    # the German, Italian and Portuguese translations.
     get '/es/blogs/cbdc-digital-euro'
 
     assert_equal blog_es_url('cbdc-digital-euro'), css_select('link[rel="canonical"]').sole['href']
-    assert_equal %w[de en es fr it x-default],
+    assert_equal %w[de en es fr it pt x-default],
                  css_select('head link[rel="alternate"][hreflang]').pluck('hreflang').sort
   end
 

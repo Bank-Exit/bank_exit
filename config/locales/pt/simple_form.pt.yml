@@ -1,0 +1,257 @@
+pt:
+  simple_form:
+    "yes": "Sim"
+    "no": "Não"
+    required:
+      text: "obrigatório"
+      mark: "*"
+    error_notification:
+      default_message: "Por favor, verifique os seguintes problemas:"
+
+    options:
+      setting:
+        map_view:
+          merchants: Centrar nos comerciantes
+          visitor: Centrar na posição do visitante
+          keep: Não fazer nada
+        embed_theme:
+          light: Claro
+          dark: Escuro
+
+    labels:
+      defaults:
+        theme: Tema
+        latitude: Latitude
+        longitude: Longitude
+        zoom: Zoom
+        gestureHandling: Bloqueia o mapa (gestureHandling)
+        fitBounds: Centra o mapa (fitBounds)
+        attribution: Menções (attribution)
+        with_comments: Com comentários
+
+        query: Pesquisa
+        category: Categoria
+        around_me: Entrega à volta da minha posição
+        city: Cidade
+        postcode: código postal
+        department: Departamento 🇫🇷
+        region: Região 🇫🇷
+        country: País
+        continent: Continente
+        world: Mundo
+
+      questions:
+        profile: Eu sou
+        level: O meu nível
+        service: Eu quero
+      map:
+        onchain_only_html: Apenas onchain
+        delivery: Com entrega ao domicílio
+        open_now: Aberto atualmente
+        recently_added: Adicionados recentemente
+        no_kyc_html: <span>Não pede <abbr title="Know Your Customer">KYC</abbr></span>
+        with_atms_html: Incluir os <abbr title="Automated Teller Machine (multibancos)">ATMs</abbr>?
+        order_by_survey: Ordenar por data de verificação
+        category:
+          all: Todas as categorias de comércio
+          craft: Artesanato
+          catering: Restauração
+          store: Lojas
+          aesthetic: Higiene e estética
+          health: Saúde
+          financial: Serviços financeiros
+          other: Outros
+
+      itinerary:
+        my_address: A minha morada
+        use_my_position: Utilizar a minha posição
+        detailed_steps: Exibir o detalhe das etapas do trajecto?
+
+      category:
+        other: Outra categoria (especificar)
+
+      article_report:
+        title: Título
+        description: Descrição
+
+      merchant:
+        remove_logo: Suprimir o logótipo
+        remove_banner: Suprimir o banner
+
+      comment_report:
+        flag_reason: Motivo da comunicação
+        description: Descrição
+
+      merchant_report:
+        description: Descrição
+
+      comment:
+        affidavit: Declaro ter tido a experiência indicada com este comerciante
+
+      announcement:
+        remove_picture: Suprimir a imagem?
+
+      ecosystem_item:
+        remove_picture: Suprimir a imagem?
+
+      session:
+        email_address: Endereço de email
+        password: Palavra-passe
+
+    placeholders:
+      defaults:
+        latitude: Latitude por defeito
+        longitude: Longitude por defeito
+        query: Pesquisar por nome ou descrição
+        city: Paris ou 75000
+        phone: 01 02 03 04 05
+        opening_hours: Segunda a Sexta das 09h00 às 18h00
+        email: johndoe@example.com
+        website: "https://omeusite.com"
+
+      map:
+        search: nome, morada ou descrição
+      research:
+        search: "Comerciante, tutorial, diretório… ou filtro coins:xmr"
+
+      itinerary:
+        my_address: 1 rue de l'Eglise, Paris
+
+      merchant_proposal:
+        contact_session: O seu identificador ou URL público Session
+        contact_signal: O seu identificador ou URL público Signal
+        contact_matrix: O seu identificador ou URL público Matrix
+        contact_jabber: O seu identificador ou URL público Jabber
+        contact_telegram: O seu identificador ou URL público Telegram
+        contact_facebook: O seu identificador ou URL público Facebook
+        contact_instagram: O seu identificador ou URL público Instagram
+        contact_twitter: O seu identificador ou URL público Twitter/X
+        contact_youtube: O seu identificador ou URL público Youtube
+        contact_tiktok: O seu identificador ou URL público Tiktok
+        contact_linkedin: O seu identificador ou URL público Linkedin
+        contact_tripadvisor: O seu identificador ou URL público Tripadvisor
+        contact_odysee: O seu identificador ou URL público Odysee
+        contact_crowdbunker: O seu identificador ou URL público Crowdbunker
+        contact_francelibretv: O seu identificador ou URL público FranceLibre.tv
+        contact_nostr: A sua chave pública Nostr (npub) ou URL público
+        delivery_zone: FR, Lyon, 75000, EU, Mundo
+        proposition_from: johndoe@example.com
+
+        street: 1 rue de la Liberté
+        postcode: 75000
+        city: Paris
+
+        latitude: "46.232192999999995"
+        longitude: "2.209666999999996"
+
+      article_report:
+        title: Título claro e conciso da anomalia
+        description: Descreva claramente a ou as anomalias que encontrou ao ler o artigo.
+
+      merchant_report:
+        description: Descrição da anomalia
+
+      comment:
+        content: O seu comentário
+        pseudonym: O seu pseudónimo (facultativo)
+
+      comment_report:
+        description: Por favor, explique porque assinala este comentário
+
+      address:
+        label: Morada, departamento, região, ...
+
+      weblinks:
+        url: "https://website.com/a/minha/super/pagina"
+        title: O título da minha página
+
+      merchant_sync:
+        query: Pesquisar por palavras-chave ou ID OSM
+
+    prompts:
+      questions:
+        profile: Escolha o seu perfil
+        level: Escolha o seu nível
+        service: Selecione um serviço
+
+      merchant_proposal:
+        category: Selecione uma categoria de comércio
+        country: Selecione um país
+
+      comment:
+        rating: Selecione a sua nota
+
+      comment_report:
+        flag_reason: Selecione o motivo da comunicação
+
+      directory:
+        category: Selecionar uma categoria
+
+    hints:
+      defaults:
+        around_me: Resultados determinados a partir da posição fornecida pelo seu browser
+
+      merchant_proposal:
+        email: Email público visível por toda a gente
+        proposition_from: Indique um email privado ou anónimo se quiser ser informado da adição deste comerciante. O seu email não será utilizado para outros fins.
+
+        latitude: Indique a latitude se a conhecer
+        longitude: Indique a longitude se a conhecer
+
+      itinerary:
+        my_address: A sua localização não é registada no servidor
+        use_my_position: O seu browser pede autorização para partilhar a sua posição
+        detailed_steps: Se selecionado, as etapas para chegar ao seu ponto de destino serão exibidas
+
+      directory:
+        banner: Banner de fundo
+        spotlight: Se selecionado, esta entrada será destacada no topo da página do diretório
+        address:
+          label: Deixar vazio ou indicar uma morada aproximativa para proteger o anonimato do comerciante.<br /> Esta informação é utilizada pela funcionalidade "À volta de mim" e influencia a pertinência dos resultados geolocalizados que se baseiam na latitude e longitude.
+        proposition_from: Indique um email privado ou anónimo se quiser ser informado da adição desta entrada de diretório. O seu email não será utilizado para outros fins.
+
+      weblinks:
+        title: Deixar vazio para exibir o URL ou especificar um título adaptado a humanos
+
+      setting:
+        merchants_sync_enabled: Se desativada, nem a sincronização programada nem a sincronização manual podem começar. A que estiver em curso termina.
+        merchants_sync_delay: Espera mínima antes de relançar uma sincronização manual, exceto após uma falha.
+        map_zoom: De 2 (mundo) a 18 (rua).
+        map_view: Aplica-se enquanto o visitante não tiver escolhido outra vista nas opções do mapa. A sua posição necessita da sua autorização. Uma ligação com coordenadas guarda a sua posição.
+        map_gesture_handling: Evita ficar preso no mapa ao fazer scroll na página, especialmente no telemóvel. O visitante pode mudar esta escolha nas opções do mapa.
+        embed_coins: Nenhuma seleção exibe todas as moedas.
+        embed_gesture_handling: Evita mover o mapa ao fazer scroll na página, e ficar preso dentro dele no telemóvel.
+        embed_fit_bounds: Adapta a vista aos comerciantes exibidos, em vez da posição por defeito.
+        embed_clusters: Agrupa os comerciantes próximos num único marcador.
+        embed_attribution: Exibe a ligação para o site Sortie de Banque e o número de comerciantes.
+        comments_enabled: Exibição e publicação de comentários nos comerciantes e no diretório.
+        analytics_enabled: Regista as páginas vistas e dá acesso às suas estatísticas na administração.
+        snowflakes_enabled: Ambiente de Natal no site, de 10 de dezembro a 10 de janeiro.
+        nostr_enabled: Publica os novos comerciantes no Nostr todos os dias às 21h30.
+        nostr_relays: Um relé por linha, por exemplo wss://relay.example.org. Pelo menos um é necessário quando o Nostr está ativado.
+        nostr_base_url: Site que exibe as publicações no browser. O seu identificador é adicionado no fim.
+        github_enabled: Abre tickets no repositório GitHub a partir dos formulários públicos e da sincronização.
+        ribbon_enabled: Exibe uma fita no site e na administração, para distinguir um ambiente de teste.
+
+      announcement:
+        description: Conteúdo do anúncio. Pode incluir tags HTML.
+        picture: Imagem de ilustração do anúncio (formato quadrado privilegiado). <b>⚠️ JPEG ou PNG inferior a 1MB</b>
+        locale: A administração ainda não está internacionalizada, deve selecionar o idioma no qual o anúncio aparecerá. Lembre-se portanto de criar o anúncio para cada um dos locales necessários, não há fallback para o locale por defeito por enquanto.
+        mode: Selecione o modo do anúncio para definir o estilo visual (cor do tema por defeito, verde para sucesso, azul para info, laranja para aviso e vermelho para alerta).
+        link_to_visit: Especifique a ligação do botão "Ver" do anúncio. Pode ser uma ligação externa ou interna, relativa ou absoluta.
+        published_at: Data e hora a partir da qual o anúncio será visível no site. Deixar vazio para que apareça imediatamente
+        unpublished_at: Data e hora a partir da qual o anúncio será escondido do site. Deixar este campo vazio significa que terá de o desativar manualmente.
+
+    include_blanks:
+      defaults:
+        continent: Todos os continentes
+        country: Todos os países
+        region: Todas as regiões
+        department: Todos os departamentos
+        category: 🔹 Todas as categorias
+        zoom: Zoom por defeito
+        theme: Tema por defeito
+        gestureHandling: Valor por defeito
+        fitBounds: Valor por defeito
+        clusters: Valor por defeito
+        attribution: Valor por defeito

@@ -1,0 +1,56 @@
+---
+- started_on: 2023-10-01
+  title: 4.º trimestre de 2023
+  description:
+    - Implementação da fase preparatória
+    - Publicação do parecer jurídico do BCE
+
+- started_on: 2024-01-01
+  title: 1.º trimestre de 2024
+  description:
+    - Análise do regulamento pelos DGR (Diretor-Geral Regional)
+    - Publicação do aviso de candidatura (CfA)
+    - Definição dos requisitos relativos ao aprovisionamento
+
+- started_on: 2024-04-01
+  title: 2.º trimestre de 2024
+  description:
+    - Lançamento das discussões com o mercado sobre o máximo de detenção de "Cash+" autorizado
+
+- started_on: 2024-07-01
+  title: 3.º trimestre de 2024
+  description:
+    - Envio da documentação relativa às ofertas de compra aos concorrentes
+    - Lançamento da pesquisa de utilizadores
+
+- started_on: 2024-10-01
+  title: 4.º trimestre de 2024
+  description:
+    - Avaliação e negociação das ofertas de aprovisionamento [em 'Cash+']
+
+- started_on: 2025-01-01
+  title: 1.º trimestre de 2025
+  description:
+    - Negociação das ofertas de compra
+    - Lançar as atividades para o segundo ciclo de procedimentos de compra
+    - Lançar a planificação da fase seguinte
+
+- started_on: 2025-04-01
+  title: 2.º trimestre de 2025
+  description:
+    - Seleção dos fornecedores
+    - Finalização da arquitetura
+    - Avaliação do impacto na proteção de dados
+    - Plano de posicionamento e sensibilização
+    - Detalhe da abordagem em matéria de pilotagem e de implementação
+
+- started_on: 2025-07-01
+  title: 3.º trimestre de 2025
+  description:
+    - O projeto de regulamento está pronto
+    - Preparação da decisão do Conselho do Governo
+
+- started_on: 2025-10-01
+  title: Outubro de 2025 ⚠️
+  description:
+    - Decisão do Conselho do Governo sobre o possível lançamento da fase seguinte

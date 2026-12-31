@@ -1,0 +1,108 @@
+pt:
+  application:
+    nav:
+      admin_area: Área de administração
+
+    first_payment:
+      title: Primeiro pagamento
+      intro: "Nunca pagou em cripto? Os nossos percursos guiados acompanham-no passo a passo."
+      cta: Descobrir os percursos
+
+    flash:
+      error_details: "Detalhes do erro"
+      backtrace: "Pilha de chamadas"
+
+    header:
+      collectif: Coletivo
+      bank_exit: Sortie De Banque
+      subtitle: Estratégias de desbancarização
+      home: Início
+      map: O mapa
+      merchants: Comerciantes
+      directories: O diretório online
+      projects: Projetos
+      guides: Guias
+      articles: Artigos
+      tutorials: Tutoriais
+      blogs: Blogue
+      faq: Perguntas Frequentes (FAQ)
+      contact: Contacto
+      pros: Professionals
+      access_map: Aceder ao mapa
+      map_description: Os comerciantes que aceitam criptomoedas perto de si.
+      directories_description: Os serviços e atores online que aceitam criptomoedas.
+      by_coin: Por moeda
+      by_country: Por país
+      skip_to_content: Ir para o conteúdo
+      main_navigation: Navegação principal
+      menu: Menu
+
+    search:
+      to_navigate: para navegar,
+      to_close_modal: para fechar
+      filters_hint: "Filtrar os comerciantes:"
+      filters_suggestions: Sugestões de filtros
+      to_open_map: para o mapa filtrado,
+      add_filter: "Adicionar o filtro %{filter}"
+
+    theme_switcher:
+      title: Tema
+      switch_to_light: Mudar para o tema claro
+      switch_to_dark: Mudar para o tema escuro
+      switch_to_auto: Mudar para o tema do sistema
+
+    breadcrumb:
+      label: Caminho de navegação
+
+    language_switcher:
+      label: "Idioma: %{language}"
+
+    contacts:
+      title: Redes e contactos
+
+    footer:
+      navigation: Navegação
+      projects: Os projetos
+      license: Licença de utilização
+      copyright_html: Copyright &copy; Sortie de Banque 2022 - %{year} &bullet; Conteúdos sob licença CC BY-NC-SA 4.0
+      developed_by_html: Desenvolvido com %{heart} pelo Coletivo Sortie de Banque
+
+    modal_help:
+      global_shortcut: Atalho global
+      local_shortcut: Atalho local
+      description: Descrição
+      open_help_modal: Abrir a modal de ajuda
+      open_global_search: Abrir a pesquisa global
+      open_global_search_subtitle: (comerciantes, diretório, blogues, tutoriais, projetos)
+      open_language_dropdown: Abrir o seletor de idiomas
+      switch_theme: Mudar de tema
+      switch_theme_subtitle: (claro, escuro ou sistema)
+      open_about_modal: Exibir modal "Sobre"
+      access_prev_page: Aceder à página anterior
+      access_next_page: Aceder à página seguinte
+      access_page_subtitle: (quando uma paginação está presente)
+      change_coin: Mudar de moeda
+      change_coin_subtitle: (quando a apresentação de uma moeda está aberta)
+
+      toggle_keyboard_nav: Ativar/Desativar os atalhos de teclado de uma tecla
+      go_to_home: Aceder ao início
+      go_to_map: Aceder ao mapa
+      go_to_directory: Aceder ao diretório
+      go_to_projects: Aceder aos projetos
+      go_to_blogs: Aceder aos artigos do blogue
+      go_to_tutorials: Aceder aos tutoriais
+      go_to_suggest_a_merchant: Aceder à página de proposta de comerciante
+      go_to_suggest_a_merchant_subtitle: (a partir do mapa)
+      go_to_suggest_a_directory: Aceder à página de proposta de diretório
+      go_to_suggest_a_directory_subtitle: (a partir da página do diretório)
+      go_to_directory_local: Aceder ao diretório
+      go_to_directory_local_subtitle: (a partir do mapa)
+
+      table_view: Exibir os dados sob a forma de tabela
+      table_view_subtitle: (na página do mapa e do diretório)
+      grid_view: Exibir os dados sob a forma de grelha
+      grid_view_subtitle: (na página do mapa e do diretório)
+
+    snowflakes:
+      enable_snowflakes: Ativar a neve
+      disable_snowflakes: Desativar a neve

@@ -1,0 +1,20 @@
+pt:
+  regions:
+    FR-ARA: "Auvergne-Rhône-Alpes"
+    FR-BFC: "Borgonha-Franco-Condado"
+    FR-BRE: "Bretanha"
+    FR-CVL: "Centro-Vale do Loire"
+    FR-COR: "Córsega" # FR-20R => legacy
+    FR-GES: "Grande Leste"
+    FR-HDF: "Altos de França"
+    FR-IDF: "Ilha de França"
+    FR-NOR: "Normandia"
+    FR-NAQ: "Nova Aquitânia"
+    FR-OCC: "Occitânia"
+    FR-PDL: "País do Loire"
+    FR-PAC: "Provença-Alpes-Costa Azul"
+    FR-971: "Guadalupe"
+    FR-973: "Guiana"
+    FR-972: "Martinica"
+    FR-974: "Reunião"
+    FR-976: "Maiote"

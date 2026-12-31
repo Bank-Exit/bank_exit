@@ -15,42 +15,48 @@ class JourneyPresenter < ApplicationPresenter
     en: 'finding-a-business',
     es: 'encontrar-un-comercio',
     de: 'ein-unternehmen-finden',
-    it: 'trovare-un-attività'
+    it: 'trovare-un-attività',
+    pt: 'encontrar-uma-empresa'
   }.freeze
   MAP_MERCHANTS_ANCHORS = {
     fr: 'vous-êtes-commerçant',
     en: 'if-you-run-a-business',
     es: 'si-tienes-un-comercio',
     de: 'wenn-du-ein-unternehmen-führst',
-    it: 'se-gestisci-un-attività'
+    it: 'se-gestisci-un-attività',
+    pt: 'se-gere-uma-empresa'
   }.freeze
   GROCERY_ORDER_ANCHORS = {
     fr: 'passer-une-commande',
     en: 'placing-an-order',
     es: 'realizando-un-pedido',
     de: 'eine-bestellung-aufgeben',
-    it: 'effettuare-un-ordine'
+    it: 'effettuare-un-ordine',
+    pt: 'fazer-uma-encomenda'
   }.freeze
   GROCERY_SHOP_ANCHORS = {
     fr: 'ouvrir-sa-boutique',
     en: 'opening-your-own-shop',
     es: 'abriendo-tu-propia-tienda',
     de: 'eröffne-deinen-eigenen-laden',
-    it: 'aprire-il-tuo-negozio'
+    it: 'aprire-il-tuo-negozio',
+    pt: 'abrir-a-sua-própria-loja'
   }.freeze
   CRYPTOBOX_ANCHORS = {
     fr: 'autocollant-ou-bannière-de-don',
     en: 'sticker-or-donation-banner',
     es: 'sticker-o-banner-de-donación',
     de: 'aufkleber-oder-spendenbanner',
-    it: 'adesivo-o-banner-di-donazione'
+    it: 'adesivo-o-banner-di-donazione',
+    pt: 'autocolante-ou-banner-de-doação'
   }.freeze
   CRASH_COURSE_ANCHORS = {
     fr: 'créer-vos-portefeuilles',
     en: 'create-your-wallets',
     es: 'crea-tus-wallets',
     de: 'erstelle-deine-wallets',
-    it: 'crea-i-tuoi-wallet'
+    it: 'crea-i-tuoi-wallet',
+    pt: 'crie-as-suas-carteiras'
   }.freeze
 
   # @return [Array<Hash>] the audiences, with their article references

@@ -1,0 +1,139 @@
+# Instructions of the OSRM route steps, see `OSRMTextInstructions`.
+# The part between brackets is replaced by the destination, shows the way
+# name, or is removed when the step has neither.
+pt:
+  osrm_text_instructions:
+    destination: " em direção a %{destination}"
+    rotary_name: a rotunda
+    directions:
+      north: o norte
+      northeast: o nordeste
+      east: o leste
+      southeast: o sudeste
+      south: o sul
+      southwest: o sudoeste
+      west: o oeste
+      northwest: o noroeste
+    modifiers:
+      left: à esquerda
+      right: à direita
+      sharp_left: fortemente à esquerda
+      sharp_right: fortemente à direita
+      slight_left: ligeiramente à esquerda
+      slight_right: ligeiramente à direita
+      straight: em frente
+      uturn: meia-volta
+    ordinals:
+      "1": primeira
+      "2": segunda
+      "3": terceira
+      "4": quarta
+      "5": quinta
+      "6": sexta
+      "7": sétima
+      "8": oitava
+      "9": nona
+      "10": décima
+      other: "%{number}.ª"
+    lanes:
+      xo: Mantenha-se à direita
+      ox: Mantenha-se à esquerda
+      oox: Mantenha-se à esquerda
+      xoo: Mantenha-se à direita
+      xxo: Mantenha-se à direita
+      oxx: Mantenha-se à esquerda
+      xox: Utilize a via do meio
+      oxo: Utilize a via da esquerda ou da direita
+    arrive:
+      default: Chegou ao destino
+      left: Chegou ao destino, à esquerda
+      right: Chegou ao destino, à direita
+      sharp_left: Chegou ao destino, à esquerda
+      sharp_right: Chegou ao destino, à direita
+      slight_left: Chegou ao destino, à esquerda
+      slight_right: Chegou ao destino, à direita
+      straight: Chegou ao destino, em frente
+    continue:
+      default: Continue %{modifier}[ em %{way_name}]
+      slight_left: Continue ligeiramente à esquerda[ em %{way_name}]
+      slight_right: Continue ligeiramente à direita[ em %{way_name}]
+      uturn: Faça meia-volta[ em %{way_name}]
+    depart:
+      default: Dirija-se para %{direction}[ em %{way_name}]
+    end_of_road:
+      default: No fim da estrada, vire %{modifier}[ em %{way_name}]
+      straight: No fim da estrada, continue em frente[ em %{way_name}]
+      uturn: No fim da estrada, faça meia-volta[ em %{way_name}]
+    ferry:
+      default: Apanhe a balsa[ - %{way_name}]
+    fork:
+      default: Na bifurcação, tome %{modifier}[ em %{way_name}]
+      slight_left: Na bifurcação, tome à esquerda[ em %{way_name}]
+      slight_right: Na bifurcação, tome à direita[ em %{way_name}]
+      sharp_left: Na bifurcação, vire fortemente à esquerda[ em %{way_name}]
+      sharp_right: Na bifurcação, vire fortemente à direita[ em %{way_name}]
+      uturn: Faça meia-volta[ em %{way_name}]
+    merge:
+      default: Insera-se %{modifier}[ em %{way_name}]
+      slight_left: Insera-se ligeiramente à esquerda[ em %{way_name}]
+      slight_right: Insera-se ligeiramente à direita[ em %{way_name}]
+      sharp_left: Insera-se fortemente à esquerda[ em %{way_name}]
+      sharp_right: Insera-se fortemente à direita[ em %{way_name}]
+      uturn: Faça meia-volta[ em %{way_name}]
+    new_name:
+      default: Continue %{modifier}[ em %{way_name}]
+      sharp_left: Vire fortemente à esquerda[ em %{way_name}]
+      sharp_right: Vire fortemente à direita[ em %{way_name}]
+      slight_left: Continue ligeiramente à esquerda[ em %{way_name}]
+      slight_right: Continue ligeiramente à direita[ em %{way_name}]
+      uturn: Faça meia-volta[ em %{way_name}]
+    notification:
+      default: Continue %{modifier}[ em %{way_name}]
+      uturn: Faça meia-volta[ em %{way_name}]
+    off_ramp:
+      default: Tome a saída[ para %{way_name}]
+      left: Tome a saída à esquerda[ para %{way_name}]
+      right: Tome a saída à direita[ para %{way_name}]
+      sharp_left: Tome a saída à esquerda[ para %{way_name}]
+      sharp_right: Tome a saída à direita[ para %{way_name}]
+      slight_left: Tome a saída à esquerda[ para %{way_name}]
+      slight_right: Tome a saída à direita[ para %{way_name}]
+    on_ramp:
+      default: Tome a via de acesso[ para %{way_name}]
+      left: Tome a via de acesso à esquerda[ para %{way_name}]
+      right: Tome a via de acesso à direita[ para %{way_name}]
+      sharp_left: Tome a via de acesso à esquerda[ para %{way_name}]
+      sharp_right: Tome a via de acesso à direita[ para %{way_name}]
+      slight_left: Tome a via de acesso à esquerda[ para %{way_name}]
+      slight_right: Tome a via de acesso à direita[ para %{way_name}]
+    pushing_bike:
+      default: Desça da bicicleta e empurre-a[ em %{way_name}]
+    rotary:
+      default: Entre na %{rotary_name}[ e saia em %{way_name}]
+      exit: Entre na %{rotary_name} e tome a %{exit} saída[ em %{way_name}]
+    roundabout:
+      default: Entre na rotunda[ e saia em %{way_name}]
+      exit: Na rotunda, tome a %{exit} saída[ em %{way_name}]
+    roundabout_turn:
+      default: Na rotunda, vire %{modifier}[ em %{way_name}]
+      left: Na rotunda, vire à esquerda[ em %{way_name}]
+      right: Na rotunda, vire à direita[ em %{way_name}]
+      straight: Na rotunda, continue em frente[ em %{way_name}]
+      uturn: Na rotunda, faça meia-volta[ em %{way_name}]
+    train:
+      default: Apanhe o comboio[ - %{way_name}]
+    turn:
+      default: Vire %{modifier}[ em %{way_name}]
+      left: Vire à esquerda[ em %{way_name}]
+      right: Vire à direita[ em %{way_name}]
+      straight: Siga em frente[ em %{way_name}]
+      uturn: Faça meia-volta[ em %{way_name}]
+    use_lane:
+      default: Continue em frente[ em %{way_name}]
+      left: "%{lane_instruction} para virar à esquerda[ em %{way_name}]"
+      right: "%{lane_instruction} para virar à direita[ em %{way_name}]"
+      sharp_left: "%{lane_instruction} para virar fortemente à esquerda[ em %{way_name}]"
+      sharp_right: "%{lane_instruction} para virar fortemente à direita[ em %{way_name}]"
+      slight_left: "%{lane_instruction} para virar ligeiramente à esquerda[ em %{way_name}]"
+      slight_right: "%{lane_instruction} para virar ligeiramente à direita[ em %{way_name}]"
+      uturn: "%{lane_instruction} para fazer meia-volta[ em %{way_name}]"

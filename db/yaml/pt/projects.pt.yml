@@ -1,0 +1,45 @@
+---
+- identifier: map
+  title: Mapa
+  overview: Consulte um mapa de empresas que aceitam Bitcoin e Monero.
+  content_origin: ai_assisted
+
+- identifier: flyer
+  title: Folheto
+  overview: Descubra uma introdução ao Bitcoin e Monero para particulares e empresas.
+  content_origin: ai_assisted
+
+- identifier: grocery
+  title: Mercearia da Liberdade
+  overview: Compre produtos utilizando Monero ou Bitcoin como meio de pagamento.
+  content_origin: ai_assisted
+
+- identifier: cheque
+  title: Cheques
+  overview: Gere cheques imprimíveis para oferecer ou transmitir Monero, Bitcoin ou June.
+  content_origin: ai_assisted
+
+- identifier: cryptobox
+  title: CryptoBox
+  overview: Gere banners com um endereço de pagamento ou doação em Bitcoin e Monero.
+  content_origin: ai_assisted
+
+- identifier: coinadoptionscore
+  title: CoinAdoptionScore®
+  overview: Consulte um indicador da adoção das criptomoedas baseado na sua aceitação pelos comerciantes.
+  content_origin: ai_assisted
+
+- identifier: voxpopuli
+  title: VoxPopuli
+  overview: Organize uma votação online ou um sonda em direto, anónimo e sem conta para os participantes.
+  content_origin: ai_assisted
+
+- identifier: libremonero
+  title: LibreMonero
+  overview: Detete os pagamentos em Monero de uma loja online e associe-os à encomenda certa, sem entregar os seus fundos.
+  content_origin: ai_assisted
+
+- identifier: open-crypto-portfolio
+  title: Open Crypto Portfolio
+  overview: Acompanhe o valor das suas poupanças em Monero, Bitcoin, ouro e prata, sem conta nem rastreamento, com dados que ficam no seu dispositivo.
+  content_origin: ai_assisted

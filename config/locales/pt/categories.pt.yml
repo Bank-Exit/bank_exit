@@ -1,0 +1,762 @@
+pt:
+  categories:
+    # Food
+    restaurant: Restaurante
+    bar: Bar
+    pub: Pub
+    cafe: Café
+    pastry: Pastelaria
+    bakery: Padaria
+    confectionery: Confeitaria
+    beverages: Bebidas
+
+    # Health
+    dentist: Dentista
+    doctor: Médico generalista
+    midwife: Parteira
+    nurse: Enfermeiro
+    ophthalmology: Oftalmologista
+    osteopathy: Osteopata
+    optician: Ótico
+    pharmacy: Farmácia
+    psychiatry: Psicólogo
+    orthopaedics: Ortopedia
+    sophrologist: Sofrologista
+    traditional_chinese_medicine: Medicina tradicional chinesa
+    naturopathy: Naturopatia
+    magnetizer: Magnetizador
+
+    # Jobs
+    jewelry: Ourivesaria
+    hairdresser: Cabeleireiro
+    florist: Florista
+    clothes: Vestuário
+    beauty: Salão de beleza
+    veterinary: Veterinário
+    window_tinting: Carpintaria
+    car_repair: Mecânico
+    tattoo: Tatuagem
+    massage: Massagem
+    electrician: Eletricista
+    electronics: Eletrónica
+    greengrocer: Vendedor de legumes
+    bicycle_repair_station: Reparação de bicicletas
+    copyshop: Impressor
+    printing: Impressor
+    garden_centre: Jardim
+    pet_grooming: Tosquia de animais
+    car_rental: Aluguer de automóveis
+    dojo: Dojo
+
+    # Drugs
+    alcohol: Álcool
+    wine: Vinho
+    e-cigarette: Cigarro eletrónico
+    cannabis: Canábis
+
+    # Food stores
+    supermarket: Supermercado
+    grocery: Mercearia
+    deli: Mercearia fina
+    farm: Quinta
+    fast_food: Restauração rápida
+
+    # Informatique
+    it: Informática
+    hardware: Material informático
+    telecommunication: Telecomunicação
+    mobile_phone: Telemóvel
+    photo: Fotografia
+    video_games: Jogos vídeo
+    camera: Câmara
+    computer: Computador
+    hifi: Hi-fi
+
+    # Financial
+    atm: Multibanco ATM
+    bank: Banco
+    exchange: Câmbio
+    payment_terminal: Terminal de pagamento
+    money_transfer: Transferência de dinheiro
+
+    # Accommodation
+    hotel: Hotel
+    guest_house: Casa de hóspedes
+    bed and breakfast: Quarto de hóspedes
+    apartment: Apartamento
+    motel: Motel
+    chalet: Chalé
+    camp_site: Parque de campismo
+
+    # By hand
+    handicraft: Artesanato local
+    doityourself: Trabalhos manuais
+    artwork: Criação
+
+    # Kids
+    toys: Brinquedo
+    games: Jogos
+    kindergarten: Escola maternal
+    model: Modelismo
+    theme_park: Parque de diversões
+
+    # Culture
+    books: Literatura
+    dancing_school: Escola de dança
+    gallery: Galeria
+    tourism: Posto de turismo
+    concept store: Arte conceptual
+
+    # Misc
+    motorcycle: Mota
+    car_parts: Peças de automóvel
+    repair: Reparação
+    appliance: Eletrodomésticos
+    bag: Mala
+    anime: Anime
+    candles: Velas
+    tool_hire: Aluguer de equipamento
+    pest_control: Antiparasitário
+    medical_supply: Fornecimentos médicos
+
+    ### To categorised later
+    advertising_agency: Agência de pubblicità
+    architect: Arquiteto
+    beekeeper: Apicultor
+    cleaning: Limpeza
+    company: Empresa
+    construction_company: Empresa de construção
+    consulting: Consultor
+    electronics_repair: Reparação eletrónica
+    estate_agent: Agente imobiliário
+    financial_advisor: Consultor financeiro
+    gardener: Jardineiro
+    glassblower: Soprador de vidro
+    glaziery: Vidraçaria
+    hvac: Aquecimento Ventilação Ar condicionado
+    lawyer: Advogado
+    notary: Notário
+    plumber: Canalizador
+    photographer: Fotógrafo
+    sculptor: Escultor
+    studio: Estúdio
+    therapist: Terapeuta
+    tutoring: Tutoria
+    watchmaker: Relogioeiro
+    winery: Estabelecimento vinícola
+    archery: Tiro com arco
+    fitness: Fitness
+    free_flying: Voo livre
+
+    # New batch 20/04/25
+    Hospitality Supplies: Fornecimentos médicos
+    accountant: Contabilista
+    agency: Agência
+    agrarian: Agrário
+    agricultural_engines: Motores agrícolas
+    alpine_hut: Refúgio alpino
+    alternative: Alternativa
+    animal_boarding: Pensão para animais
+    animal_breeding: Criação de animais
+    animal_protraits: Retratos de animais
+    antiques: Antiguidades
+    art: Arte
+    arts_centre: Centro de artes
+    association: Associação
+    atelier: Atelier
+    balloon: Balão
+    barber: Barbeiro
+    bathroom_furnishing: Mobiliário de casa de banho
+    bed: Cama
+    behavior: Comportamento
+    bicycle: Bicicleta
+    bicycle_rental: Aluguer de bicicletas
+    biergarten: Jardim de cerveja
+    billiards: Bilhar
+    bioresonanz: Biorressonância
+    bitcoin: Bitcoin
+    blacksmith: Ferreiro
+    boat_rental: Aluguer de barcos
+    bowling: Bowling
+    boxing: Boxe
+    brewery: Cervejaria
+    builder: Construtor
+    business_headquarters: Sede social
+    butcher: Talho
+    canoe: Canoa
+    capoeira: Capoeira
+    car: Automóvel
+    car_wash: Lavagem de automóveis
+    caravan: Caravana
+    carpenter: Carpinteiro
+    carpet: Tapete
+    cartridges: Cartucho
+    caterer: Serviço de catering
+    charging_station: Estação de carregamento
+    cheese: Queijaria
+    chemist: Químico
+    childcare: Guarda de crianças
+    chiropractic: Quiropraxia
+    chocolate: Chocolataria
+    clinic: Clínica
+    collector: Colecionador
+    college: Liceu
+    colonics: Lavagens intestinais
+    community_centre: Centro comunitário
+    conceptstore: Concept store
+    cosmetics: Produtos de beleza
+    coworking_space: Espaço de coworking
+    crystal: Cristal
+    curtain: Cortinas
+    dance: Dança
+    dental_oral_maxillo_facial_surgery: Cirurgia dentária
+    distillery: Destilaria
+    dive_centre: Centro de mergulho
+    doors: Portas
+    driving_school: Escola de condução
+    dry_cleaning: Lavagem a seco
+    earrings: Brincos
+    electric_scooters: Trotinetes elétricas
+    electrical: Elétrico
+    embroiderer: Bordado
+    energy: Energia
+    engineer: Engenharia
+    equestrian: Equestre
+    equipment_rental: Aluguer de material
+    erotic: Erótico
+    event_planner: Organizador de eventos
+    events_venue: Local de eventos
+    fireplace: Lareira
+    flight_school: Escola de pilotagem
+    food: Comida
+    football: Futebol
+    frame: Quadro
+    frozen_food: Alimentos congelados
+    fuel: Combustível
+    funeral_directors: Funerária
+    furniture: Mobilas
+    gas: Gás
+    general_trade: Comércio geral
+    gift: Presentes
+    gold_buyer: Comprador de ouro
+    golf: Golfe
+    growshop: Loja de cultura
+    guide: Guia
+    gynaecology: Ginecologia
+    health_food: Comida saudável
+    herbalist: Ervanário
+    hobby: Passatempo
+    hochbeete: Canteiros elevados
+    honey: Apicultor
+    houseware: Artigos domésticos
+    humanistic: Humanista
+    hypnosis: Hipnose
+    ice_cream: Gelado
+    incense: Incenso
+    industrial_supplies: Fornecimentos industriais
+    insurance: Seguro
+    interior_decoration: Decoração de interior
+    key_cutter: Corta-chaves
+    kiosk: Quiosque
+    kitchen: Cozinha
+    language_school: Escola de idiomas
+    laundry: Lavandaria
+    leather: Couro
+    lighting: Iluminação
+    locksmith: Serralheiro
+    luthier: Luthier
+    marcha_nórdica: Marcha nórdica
+    marketing: Marketing
+    metal_construction: Construção metálica
+    motorcycle_rental: Aluguer de motas
+    moving_company: Empresa de mudanças
+    multi: Multi
+    music: Música
+    music_school: Escola de música
+    natural_health_advice: Conselhos de saúde natural
+    newsagent: Vendedor de jornais
+    newspaper: Jornal
+    ngo: Organização não governamental
+    nightclub: Discoteca
+    nutrition_counselling: Nutricionista
+    nutrition_supplements: Suplementos nutricionais
+    occupational_safety: Segurança no trabalho
+    occupational_therapist: Terapeuta ocupacional
+    office: Escritório
+    online_store: Loja online
+    orthodontics: Ortodontia
+    outpost: Posto avançado
+    painter: Pintor
+    parachuting: Paraquedismo
+    parking: Estacionamento
+    parquet_layer: Aplicador de soalho
+    party: Festa
+    pasta: Massas
+    pawnbroker: Prestamista
+    payment_centre: Centro de pagamento
+    perfumery: Perfumaria
+    pet: Animais
+    photographic_laboratory: Laboratório fotográfico
+    physiotherapy: Fisioterapia
+    pilates: Pilates
+    plasterer: Estucador
+    plastic_surgery: Cirurgia plástica
+    post_office: Correios
+    pottery: Olaria
+    precious_metals: Metais preciosos
+    private_investigator: Detetive privado
+    protesi: Prótese
+    psychotherapist: Psicoterapeuta
+    radiotechnics: Radiotecnia
+    reflexology: Reflexologia
+    rehabilitation: Reabilitação
+    reiki: Reiki
+    relationship_therapist: Terapeuta relational
+    rental: Aluguer
+    reseller: Revendedor
+    roofer: Telhadista
+    running: Corrida
+    saddler: Selaria
+    safety_equipment: Equipamento de segurança
+    school: Escola
+    seafood: Marisco
+    second_hand: Segunda mão
+    security: Segurança
+    shoes: Sapatos
+    shooting: Filmagem
+    signmaker: Fabricante de letreiros
+    skate_shop: Loja de skateboard
+    skiing: Ski
+    solar_panels: Painéis solares
+    speech_therapist: Terapeuta da fala
+    spices: Especiarias
+    sports: Desportos
+    stationery: Papelaria
+    stomatology: Estomatologia
+    stonemason: Cantador
+    street_workout: Treino de rua
+    studio_tecnico: Estudo técnico
+    substance_analysis_kits: Kits de análise de substâncias
+    surf: Surf
+    surf_school: Escola de surf
+    surgery: Cirurgião
+    surveyor: Topógrafo
+    swimming_pool: Piscina
+    systemic: Sistémico
+    tailor: Alfaiate
+    tax_advisor: Consultor fiscal
+    taxi: Táxi
+    tea: Chá
+    tennis: Ténis
+    textile_manufacturer: Fabricante de têxteis
+    theatre: Teatro
+    ticket: Bilheteira
+    tiler: Azulejador
+    tobacco: Tabaco
+    trade: Comércio
+    translator: Tradutor
+    travel_agency: Agência de viagens
+    tyres: Pneus
+    university: Universidade
+    variety_store: Loja de variedades
+    vending_machine: Máquina de venda automática
+    vine: Vinha
+    watches: Relógios
+    water_filter: Filtro de água
+    water_sports: Desportos aquáticos
+    web_design: Webdesigner
+    wedding_planner: Organizador de casamentos
+    weightlifting: Levantamento de pesos
+    window_construction: Carpinteiro
+    workshop: Oficina
+    writer: Escritor
+    "yes": Categoria desconhecida
+    yoga: Yoga
+    dressmaker: Costureiro
+
+    # New batch 30/11/26
+    3D_printing_materials: Material de impressão 3D
+    3d_printing: Impressão 3D
+    IT Security Services: Segurança informática
+    Wall Paper: Papel de parede
+    aborist: Arborista
+    acupuncture: Acupunctura
+    adult_gaming_centre: Sala de jogos para adultos
+    adventure_park: Parque de aventura
+    aerodrome: Aeródromo
+    aerospace: Aeroespacial
+    aesthetician: Esteticista
+    air_filtration: Filtração do ar
+    amusement_arcade: Sala de arcade
+    amusement_ride: Carrossel
+    anaesthetics: Anestesia
+    animal: Serviços para animais
+    animal_shelter: Refúgio para animais
+    apothecary: Boticário
+    applied_kinesiology: Cinesiologia aplicada
+    aquarium: Aquário
+    arborist: Arborista
+    artist: Artista
+    audiologist: Audioprotesista
+    audiovisual_production: Produção audiovisual
+    axe_throwing: Lançamento de machados
+    ayurveda: Ayurveda
+    b12_injection: Injeção de vitamina B12
+    baby_goods: Artigos para bebé
+    bail_bond_agent: Agente de caução judicial
+    baseball: Basebol
+    beach_resort: Estância balnear
+    beachvolleyball: Voleibol de praia
+    beauty_supply: Fornecimentos de beleza
+    biology: Biologia
+    bitcoin_community_house: Casa comunitária Bitcoin
+    bitcoin_education: Formação Bitcoin
+    bitcoin_exchange: Troca de bitcoins
+    boat: Barcos
+    boat_repair: Reparação de barcos
+    boatbuilder: Construtor de barcos
+    body: Cuidados do corpo
+    body_therapy: Terapia corporal
+    bodybuilding: Musculação
+    boules: Pétanca
+    bowls: Bowls
+    brewing_supplies: Material de fermentação
+    bubble_soccer: Bubble foot
+    building_materials: Materiais de construção
+    bumper_car: Carrinhos de choque
+    bus_station: Estação de autocarros
+    business_center: Centro de negócios
+    cabinet_maker: Marceneiro
+    calisthenics: Calistenia
+    candlemaker: Fabricante de velas
+    canoe_hire: Aluguer de canoas
+    canyoning: Canyoning
+    car_alarm: Alarme de automóvel
+    car_pooling: Boleia
+    car_service: Manutenção automóvel
+    caravan_site: Área de autocaravanas
+    cardiology: Cardiologia
+    carousel: Carrossel
+    carpet_cleaner: Limpeza de tapetes
+    carpet_layer: Aplicador de carpetes
+    casino: Casino
+    catalogue: Venda por catálogo
+    ceramics: Cerâmica
+    charity: Loja solidária
+    chess: Xadrez
+    child_&_adolescent_therapy: Terapia da criança e do adolescente
+    chimney_sweeper: Desentupidor de chaminés
+    christmas: Loja de Natal
+    cider_mill: Sidraria
+    cinema: Cinema
+    cleaning_supplies: Produtos de limpeza
+    climbing: Escalada
+    climbing_adventure: Arvorismo
+    clinical_pathology: Biologia médica
+    clockmaker: Relogioeiro de pêndulo
+    clothes_mending: Arranjos
+    clínica_médica_de_exames: Clínica de exames médicos
+    coach: Coach
+    coaching: Coaching
+    comidas_da_regiao: Cozinha regional
+    computer_repair: Reparação informática
+    concrete polishing: Polimento de betão
+    contractor: Empreiteiro
+    corporate_cleaning: Limpeza de empresas
+    counselling: Aconselhamento psicológico
+    country_store: Loja de campo
+    courier: Estafeta
+    craft: Artesão
+    craniosacral_therapy: Terapia crânio-sacral
+    creative: Serviços criativos
+    crossfit: CrossFit
+    cyber: Cibersegurança
+    dairy: Laticínios
+    dark_therapy: Terapia pela escuridão
+    data_recovery: Recuperação de dados
+    dental_technician: Protésico dentário
+    department_store: Grande armazém
+    depth: Psicologia das profundezas
+    dermatology: Dermatologia
+    desenvolvimento_de_sistemas_e_soluções: Desenvolvimento de software
+    designer: Designer
+    dessert: Sobremesas
+    digital_dentistry: Dentisteria digital
+    disc_golf: Disc golfe
+    discount: Loja de descontos
+    dog: Serviços para cães
+    dog_park: Parque para cães
+    drinking_water: Água potável
+    drone_spares_sales_service: Venda e reparação de drones
+    duty_free: Duty free
+    e-foil_experience: Iniciação ao e-foil
+    eggs: Ovos
+    electrolysis: Depilação elétrica
+    employment_agency: Agência de emprego
+    endocrinology: Endocrinologia
+    endodontia: Endodontia
+    engraver: Gravador
+    escape_game: Escape game
+    esoteric: Esoterismo
+    especialista_em_dor: Especialista da dor
+    estetica_avanzada: Estética avançada
+    event_equipment: Material de eventos
+    excavation: Terraplenagem
+    exhibition_centre: Parque de exposições
+    fabric: Tecidos
+    fashion_accessories: Acessórios de moda
+    fence_maker: Vedações
+    fencing: Esgrima
+    fertility: Fertilidade
+    fishing: Pesca
+    fisioterapia_animal: Fisioterapia animal
+    floatation_therapy: Flutuação
+    floorer: Aplicador de pavimentos
+    flooring: Revestimentos de solo
+    food_court: Área de restauração
+    foundation: Fundação
+    fruit: Frutas
+    futsal: Futsal
+    garden: Jardim
+    garden_furniture: Mobiliário de jardim
+    garden_machinery: Motocultura
+    gastroenterology: Gastroenterologia
+    geodesist: Geodesista
+    geriatrics: Geriatria
+    ginnastica_posturale: Ginástica postural
+    goldsmith: Ourives
+    government: Administração pública
+    groundskeeping: Manutenção de espaços verdes
+    gun: Armaria
+    gymnastics: Ginástica
+    hackerspace: Hackerspace
+    haematology: Hematologia
+    hairdresser_supply: Fornecimentos de cabeleireiro
+    handyman: Homem dos sete ofícios
+    hangar: Hangar
+    haunted_house: Casa assombrada
+    headshop: Headshop
+    healer: Curandeiro
+    health_and_wellness: Saúde e bem-estar
+    healthy_movement: Movimento saúde
+    hearing_aids: Aparelhos auditivos
+    home_shop: Loja ao domicílio
+    homeopathy: Homeopatia
+    hookah_lounge: Bar de shisha
+    horse_riding: Passeio a cavalo
+    hospice: Cuidados paliativos
+    hospital: Hospital
+    household_linen: Roupa de casa
+    hunting: Caça
+    hydrotherapy: Hidroterapia
+    ice_hockey: Hóquei no gelo
+    implantology: Implantologia dentária
+    indoor_play: Área de jogos coberta
+    industrial_design: Design industrial
+    information: Informação
+    installation_service: Serviço de instalação
+    insulation: Isolamento
+    intensive: Cuidados intensivos
+    interior_designer: Arquiteto de interior
+    internal: Medicina interna
+    internet_cafe: Cybercafé
+    iridology: Iridologia
+    jiu-jitsu: Jiu-jitsu
+    joiner: Carpinteiro de mobiliário
+    karaoke_box: Karaoke
+    karate: Karaté
+    karting: Karting
+    kickboxing: Kickboxing
+    kinesitherapy: Cinesiterapia
+    laboratory: Laboratório
+    lapidary: Lapidador
+    laser_tag: Laser game
+    leadership_coaching: Coaching de liderança
+    library: Biblioteca
+    logistics: Logística
+    lottery: Lotaria
+    love_hotel: Love hotel
+    luggage_locker: Guarda-volumes
+    magic: Magia
+    magnetic_therapy: Magnetoterapia
+    mall: Centro comercial
+    manual_therapy: Terapia manual
+    marina: Marina
+    martial_arts: Artes marciais
+    medicina_estetica: Medicina estética
+    medicina_integrativa: Medicina integrativa
+    mentalcoach: Preparador mental
+    metal_works: Serralharia
+    military_surplus: Excedente militar
+    miller: Moleiro
+    miniature_golf: Minigolfe
+    mobile_phone_accessories: Acessórios de telemóvel
+    modelling: Agência de modelos
+    money_lender: Prestamista
+    motorcycle_parts: Peças de mota
+    motorcycle_repair: Reparação de motas
+    muay_thai: Muay-thai
+    museum: Museu
+    nail_salon: Salão de unhas
+    nature_reserve: Reserva natural
+    neurology: Neurologia
+    neuropsychotherapist: Neuropsicoterapeuta
+    neurosurgery: Neurocirurgia
+    nuts: Frutos secos
+    oil: Óleos
+    oil_mill: Lagares de azeite
+    oncology: Oncologia
+    optometry: Optometria
+    otolaryngology: ORL
+    outdoor: Equipamento outdoor
+    padel: Padel
+    paediatrics: Pediatria
+    paintball: Paintball
+    parcel_locker: Cacifos de encomendas
+    park: Parque
+    parkour: Parkour
+    personal_service: Serviços à pessoa
+    personal_trainer: Treinador pessoal
+    pet_training: Educação canina
+    pharmacology: Farmacologia
+    photo_booth: Photobooth
+    physiatry: Medicina física
+    physical_bitcion_private_keys: Chaves Bitcoin físicas
+    physician: Médico
+    piano_tuner: Afinador de pianos
+    pickleball: Pickleball
+    piercing: Piercing
+    place_of_worship: Local de culto
+    plano_de_saúde: Seguro de saúde
+    podiatry: Podologia
+    political_party: Partido político
+    pool_builder: Piscinista
+    pool_maintenance: Manutenção de piscinas
+    post_depot: Centro de triagem postal
+    prep_school: Classe preparatória
+    printmaker: Gravador de arte
+    proctology: Proctologia
+    produção_de_conteúdo_e_tecnologia: Produção de conteúdo
+    property_management: Gestão imobiliária
+    psychic: Vidente
+    psychology: Psicologia
+    publisher: Editor
+    pulmonology: Pneumologia
+    pyrography: Pirogravura
+    pyrotechnics: Fogo de artifício
+    radiology: Radiologia
+    rage_room: Sala de desfogo
+    rc_car: Carros radiocomandados
+    reception_desk: Receção
+    recycling: Reciclagem
+    religion: Religião
+    representenção_de_vendas_de_colchoẽs: Venda de colchões
+    research: Investigação
+    resort: Complexo hoteleiro
+    restoration: Restauro de objetos
+    retail: Comércio a retalho
+    rice: Arroz
+    rolfing: Rolfing
+    roller_skating: Patins
+    runway: Pista de aterragem
+    sailing: Vela
+    sailmaker: Vela
+    sanitation: Saneamento
+    sauna: Sauna
+    saw_sharpening: Afiação de serras
+    science_centre: Centro científico
+    scooter: Trotinetes
+    scrap_metal_art: Arte de recuperação metálica
+    scuba_diving: Mergulho subaquático
+    second_hand_cd_sales: CD de segunda mão
+    servicios: Serviços
+    sewing: Costura
+    sexology: Sexologia
+    sharpening: Afiação
+    shelter: Abrigo
+    shipping: Expedição
+    shoe_repair: Sapateiro
+    shoe_shine: Engraxador
+    shoemaker: Sapateiro
+    shop: Loja
+    shutter: Estores
+    signs: Letreiros
+    skydiving: Queda livre
+    snack: Snack
+    social_facility: Estabelecimento social
+    softball: Softbol
+    software_company: Editor de software
+    som_automotivo: Autoradio
+    spa: Spa
+    sport_school: Escola de desporto
+    sporting_goods_store: Artigos de desporto
+    sports_centre: Centro desportivo
+    sports_hall: Pavilhão desportivo
+    sports_medicine: Medicina desportiva
+    sports_rehabilitation: Reabilitação desportiva
+    squash: Squash
+    stairs: Escadas
+    storage_rental: Guarda-móveis
+    store: Loja
+    street_vendor: Vendedor ambulante
+    stripclub: Clube de striptease
+    student_accommodation: Alojamento estudantil
+    surfboards_shaper_and_repair: Fabricação e reparação de pranchas de surf
+    table_tennis: Ténis de mesa
+    tiles: Azulejos
+    tools: Ferramentas
+    tours: Visitas guiadas
+    towing: Reboque
+    track: Pista de atletismo
+    trailer_park: Parque de mobil-homes
+    training: Formação
+    trampoline_park: Parque de trampolins
+    transplant: Transplantação
+    transport: Transporte
+    tratamento_do_ronco: Tratamento do ronco
+    treecare_service: Cuidados de árvores
+    trophy: Troféus
+    ultrasound: Ecografia
+    urology: Urologia
+    vaccination: Vacinação
+    vacuum_cleaner: Aspiradores
+    vehicle_inspection: Inspeção técnica
+    veterinary_pharmacy: Farmácia veterinária
+    video: Vídeo
+    virtual_assistant_office: Assistente virtual
+    water: Água
+    water_park: Parque aquático
+    water_utility: Serviço de águas
+    water_well_drilling: Furação de poços
+    weapons: Armas
+    weight_loss: Perda de peso
+    welder: Soldador
+    wellness_centre: Centro de bem-estar
+    wholesale: Grossista
+    wigs: Perucas
+    window_blind: Estores
+    windsurfing: Windsurf
+    womens_health: Saúde das mulheres
+    wood: Madeira
+    woodworker: Trabalho da madeira
+    zoo: Zoo
+
+  directories_categories:
+    food: 🍎 Alimentação e bebidas
+    health: ⚕️ Higiene e saúde
+    clothing: 👕 Vestuário
+    computer: 💻 Internet - Computador
+    electronic: 🔌 Eletrónica e energia
+    building: 🛠 Construção/Reparação
+    services: 💼 Serviços profissionais
+    travel: ✈️ Serviços de viagem
+    handicraft: 🎨 Artesanato
+    media: 📰 Média e jornais alternativos
+    classified_ads: 📢 Pequenos anúncios / Mercado
+    association: 🤝 Associação
+    exchange: 🪙 Crypto - Troca
+    marketing: 📈 Dev - Marketing
+    real_estate: 🏠 Imobiliário / Aluguer
+    loan: 💼 Empréstimo / Investimento
+    anonymous: 🕶️ Anónimo
+    other: 🧩 Outro

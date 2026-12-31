@@ -1,0 +1,696 @@
+pt:
+  authorization:
+    default: Não tem permissão para aceder a esta página
+    not_authenticated: Deve estar autenticado para aceder a esta página
+
+  seo:
+    default:
+      title: Coletivo Bank-Exit
+      description: Um coletivo voluntário e apartidário cujo objetivo é oferecer ferramentas legais, pacíficas e soberanas ao maior número de cidadãos possível, para permitir a emancipação bancária e a resiliência contra a política governamental.
+
+  missing_content_for_locale: Este conteúdo ainda não foi traduzido. É exibido o conteúdo do idioma padrão.
+
+  sessions:
+    create:
+      alert: Falha no login
+      rate_limited: demasiadas tentativas. Tente novamente mais tarde.
+
+  welcome:
+    index:
+      title: Gaste Monero, Bitcoin e June perto de si
+      description: "Encontre lojas e serviços que aceitam Monero, Bitcoin e June: mapa de comerciantes, diretório online e guias do Coletivo Bank-Exit."
+      headline: Um coletivo voluntário e apartidário cujo objetivo é oferecer ferramentas legais, pacíficas e soberanas ao maior número de cidadãos possível, para permitir a emancipação bancária e a resiliência.
+      see_all_projects: Ver todos os projetos
+      video_caption: Testemunho de um produtor hortícola que usa Monero
+
+      headlines:
+        part1: Encontre
+        part2:
+          pros: profissionais
+        part3: e gaste em
+        subtitle: Descubra lojas físicas, lojas online e serviços que aceitam pagamentos em BTC, XMR e June.
+
+      map:
+        title: Mapa de Empresas
+        subtitle: Explore empresas perto de si
+        discover_all: Descubra todos os comerciantes
+
+    questions_form:
+      title: Procurar um conteúdo
+      subtitle: Aceda a conteúdo adaptado ao seu perfil e nível
+
+    coins:
+      title: Dinheiro e moedas
+      headline: O coletivo apresenta os seguintes meios de troca, cuyas características partilhadas incluem um certo grau de descentralização e, dependendo da sua natureza, resistência ao rastreamento.
+
+    statistics:
+      see_all_statistics: Ver todas as estatísticas
+
+  questions:
+    results:
+      title: Em construção!
+      headline: O Coletivo ainda não determinou a página mais adequada ao seu pedido. Volte em breve ou faça outro pedido.
+      try_another_request: Fazer outro pedido
+
+  articles:
+    wrapper:
+      beginner: Iniciante
+      intermediate: Intermédio
+      expert: Avançado
+
+      human: "Este artigo foi escrito inteiramente pelo Coletivo."
+      transcript: "Este artigo é uma transcrição fiel de conteúdo de áudio ou vídeo."
+      ai_assisted: "Este artigo foi gerado com assistência de IA a partir do plano ou script criado pelo Coletivo, depois revisto antes da publicação."
+      ai_generated: "Este artigo foi gerado inteiramente ou em grande parte por IA, depois revisto antes da publicação."
+
+      prev_article: Artigo anterior
+      next_article: Próximo artigo
+
+    reports:
+      report_me:
+        title: Reportar uma anomalia neste conteúdo
+
+      create:
+        notice: O reporte de anomalia foi enviado com sucesso ao Coletivo
+
+      modal:
+        introduction: Descreva quaisquer problemas ou anomalias que tenha identificado neste conteúdo. Uma issue do GitHub será criada automaticamente para que a nossa equipa possa rever e resolver, se necessário.
+        submit: Reportar a anomalia
+
+  countries:
+    index:
+      title: Comerciantes por país
+      headline: Encontre as lojas que aceitam Bitcoin, Monero ou June no seu país.
+      description: Encontre as lojas que aceitam Bitcoin, Monero ou June no seu país.
+      other_countries: Outros países
+    show:
+      heading: "%{country}: comerciantes que aceitam cripto"
+      headline:
+        one: "%{count} comerciante aceita Bitcoin, Monero ou June neste país."
+        other: "%{count} comerciantes aceitam Bitcoin, Monero ou June neste país."
+      meta_description:
+        one: "%{count} comerciante aceita Bitcoin, Monero ou June: %{country}."
+        other: "%{count} comerciantes aceitam Bitcoin, Monero ou June: %{country}."
+      neighbor_countries: Outros países do continente
+      show_on_map: Mostrar no mapa
+
+  blogs:
+    index:
+      title: Blog
+      headline: Notícias, eventos e análises do Coletivo sobre a saída dos bancos, criptomoedas soberanas e privacidade.
+      posts_count:
+        one: "%{count} publicação"
+        other: "%{count} publicações"
+    show:
+      subject: "[Bank-Exit] Blog %{title}"
+      body: "Descubra este artigo de blog na página web do coletivo Bank-Exit: %{link}"
+
+    france_debt:
+      show:
+        title: 🇫🇷 Dívida pública de França em tempo real
+        headline_html: A dívida pública aumenta <strong>5.136&nbsp;€</strong> por segundo (<strong>443,7&nbsp;milhões&nbsp;€</strong> por dia)
+        source_label: Fonte
+        source_link: https://horloge-de-la-dette-publique.com/en/debt-clock-france-national-debt-real-time
+        chart_debt_title: Dívida (em milhares de milhões)
+
+    cbdc_digital_euro:
+      countdown:
+        label: antes do fim da fase de preparação
+        source_html: fonte <abbr title="Banco Central Europeu">BCE</abbr>
+
+  tutorials:
+    index:
+      title: Tutoriais
+      description: Listagem dos vários tutoriais escritos pelo Coletivo sobre os temas da desbancarização e privacidade
+
+      features_tutorials_title: Tutoriais importantes
+      other_tutorials_title: Outros tutoriais
+
+    show:
+      subject: "[Bank-Exit] Tutorial %{title}"
+      body: "Descubra este tutorial na página web do coletivo Bank-Exit: %{link}"
+      tutorial_might_be_outdated: Este tutorial foi escrito há mais de dois anos. Como o mundo da tecnologia evolui rapidamente, algumas informações podem já não ser idênticas às novas versões do software ou aplicações apresentadas.
+
+    documentation_embed_map:
+      show:
+        integration_description_html: Para integrar o mapa de comerciantes que aceitam Bitcoin, Monero ou June no seu site, copie o seu %{url} ou o código %{iframe} abaixo.
+        parameters_description: Pode usar as seguintes configurações para ajustar a renderização do mapa.
+        iframe: <iframe>
+        url_to_embed: Copiar link URL de integração
+        iframe_to_embed: Copiar <iframe> de integração
+        parameters: parâmetros
+
+        generator:
+          title: Gerador automático
+          description: Use o formulário abaixo para criar a sua própria versão do mapa integrável.
+
+      table:
+        thead:
+          parameter: Parâmetro
+          type: Tipo
+          allowed_values: Valores permitidos
+          default_value: Valor padrão
+          description: Descrição
+        description:
+          theme: Tema do mapa
+          latitude: Latitude para centrar o mapa
+          longitude: Longitude para centrar o mapa
+          zoom: Nível de zoom do mapa
+          country_html: Filtrar por país para mostrar apenas resultados localizados (formato <strong>ISO 3166-1 alpha-2</strong>).
+          continent_html: Filtrar por continente para mostrar apenas resultados localizados (formato <strong>CC</strong>).
+          country_info_html: Os países listados são aqueles com pelo menos um comerciante listado.<br /> Qualquer país especificado no formato correto é válido.
+          continent_info_html: Este parâmetro ignora <b>country</b> se também for especificado
+          coins: Criptomoedas para filtrar para mostrar apenas resultados correspondentes
+          gesture_handling: Impede que os utilizadores fiquem presos no mapa ao fazer scroll de uma página longa
+          fit_bounds: Centra automaticamente o mapa para que todos os marcadores estejam visíveis no ecrã
+          fit_bounds_warning: Ignora os valores de latitude, longitude e zoom, se presentes
+          clusters: Agrupa marcadores próximos em clusters para reduzir o número de elementos exibidos
+          clusters_warning: Pode tornar o browser mais lento se houver muitos marcadores para exibir
+          attribution: Mostra as menções do Coletivo no canto inferior direito do mapa. O crédito OpenStreetMap é obrigatório e sempre exibido.
+
+    cryptopayment_for_business:
+      show:
+        intro: "Este guia do coletivo acompanha um comerciante do início ao fim: criar uma carteira Cake Wallet dedicada ao negócio, cobrar os primeiros pagamentos Monero e ser adicionado ao mapa, transformar uma caixa ou os telemóveis dos funcionários num terminal de pagamento com Bitrequest, depois manter a contabilidade e gerir a tesouraria. O guia está escrito em francês e foca-se no Monero; o princípio e as ferramentas são os mesmos para Bitcoin."
+        caption: Configuração completa de pagamentos Monero e Bitcoin para o seu negócio
+    monero_node_easymonerod:
+      show:
+        intro: "Um nó Monero mantém uma cópia completa da blockchain e verifica cada transação por si mesmo. Quando a sua carteira sincroniza com o seu próprio nó, já não precisa de confiar os seus endereços ou o seu endereço IP ao nó de outra pessoa, e reforça a descentralização da rede. O EasyMonerod, desenvolvido por Kerlann, simplifica a instalação e configuração de um nó completo: o vídeo abaixo percorre os passos."
+        image_caption: Interface do nó
+        video_caption: Tutorial em vídeo do EasyMonerod
+
+    accounting:
+      accounting_download:
+        download_document: Descarregar documento
+
+  coins:
+    details:
+      links_title: Saber mais
+      see_on_map: Mostrar os comerciantes no mapa
+
+    navigation:
+      title: Outras moedas
+      previous: "Moeda anterior: %{name}"
+      next: "Próxima moeda: %{name}"
+
+  faqs:
+    show:
+      title: Perguntas Frequentes (FAQ)
+      headline_html: "O mapa, o diretório, pagamentos em Monero e Bitcoin: aqui estão as respostas às perguntas mais comuns. Falta uma resposta? %{contact_link}."
+      contact_link: Contacte-nos
+      categories_nav: Tópicos de perguntas
+      categories:
+        general: Perguntas gerais
+        map: O mapa e o diretório
+        merchant: Comerciantes
+        kyc: Verificações de identidade (KYC)
+    block:
+      title: Perguntas frequentes sobre o site
+      headline: Para tirar mais partido do mapa e do diretório, e pagar com Monero ou Bitcoin.
+      see_all: Ver todas as perguntas
+    faq:
+      permalink: Link para esta pergunta
+
+  media:
+    index:
+      title: Entrevistas e media
+      headline: "As entrevistas dadas pelo Coletivo e os artigos de imprensa que falam dele."
+      interviews_title: Entrevistas
+      latest_interview: Última entrevista
+      newspapers_title: Falam do Coletivo
+      read_article: Ler o artigo
+
+  local_groups:
+    index:
+      title: Grupos locais
+      headline: "Aqui está uma lista de grupos locais no Telegram: junte-se ao mais próximo de si ou peça para criar o seu (no Session)!"
+      map_title: O mapa dos grupos
+      map_hint: Clique num marcador do mapa para mostrar o link atualizado do grupo.
+      map_fullscreen: Ver em ecrã inteiro
+      join: Juntar-se ao grupo
+      no_link_yet: Link em breve...
+
+  risks:
+    index:
+      title: Isenção de responsabilidade
+      body_html: |
+        <p>As informações publicadas neste site (mapa de comerciantes, diretório, artigos, tutoriais, projetos) são fornecidas tal como estão, apenas para fins informativos. Não constituem de forma alguma conselho de investimento, nem recomendação de compra ou venda.</p>
+
+        <p><strong>Estas informações podem estar incompletas ou tornar-se <u>obsoletas</u>.</strong> Os comerciantes do mapa vêm do OpenStreetMap e de contribuições da comunidade: verifique com uma loja se ainda aceita pagamentos em criptomoeda antes de se deslocar.</p>
+
+        <p>O Coletivo não está afiliado a nenhum dos comerciantes, serviços ou sites externos listados, e não garante nem a sua fiabilidade nem a qualidade dos seus serviços.</p>
+
+        <p>As criptomoedas e outros ativos (metais preciosos, etc.) são investimentos de risco, que podem resultar na perda de todo ou parte do capital. Faça a sua própria pesquisa antes de qualquer decisão, ou consulte um profissional financeiro para saber se se adequa à sua situação.</p>
+
+        <p><strong>O Coletivo não está qualificado para dar conselho de investimento</strong> e não aceita qualquer responsabilidade pelo uso feito das informações publicadas neste site, nas suas redes sociais e nos seus media.</p>
+
+  projects:
+    index:
+      title: Projetos
+      headline: O Coletivo apresenta vários projetos relacionados com o uso quotidiano e soberano do Bitcoin e Monero.
+    show:
+      subject: "[Bank-Exit] Projeto %{title}"
+      body: "Descubra este projeto na página web do coletivo Bank-Exit: %{link}"
+
+  maps:
+    index:
+      title: "Monero Map: mapa Monero e Bitcoin"
+      description: "Monero Map: mapa de comércios que aceitam XMR, Bitcoin e June. Encontre um comerciante perto de si graças aos dados livres do OpenStreetMap."
+
+      expand_map: Ampliar o mapa
+      collapse_map: Reduzir o mapa
+      nearby: "A %{distance} de si"
+
+    map:
+      locate: Mostrar a minha posição
+      # {distance} and {unit} are replaced by the map, not by Rails.
+      locate_popup: Está a menos de {distance} {unit} deste ponto
+      meters: metros
+      nearby_radius: "Raio de %{distance}"
+      locate_denied: O acesso à sua posição está bloqueado. Autorize-o nas definições do seu browser.
+      locate_unavailable: A sua posição não pôde ser encontrada. O seu browser talvez não tenha serviço de localização, ou uma VPN bloqueia-o.
+
+    export_merchants:
+      description: Pontos de venda que aceitam criptomoedas (exportação Sortie de Banque)
+      title: Novos comerciantes
+
+    merchants:
+      suggest: Propor
+      suggest_merchant: Propor um comerciante
+
+    page_header:
+      title: Monero Map
+      headline: Comércios que aceitam Monero, Bitcoin e June
+
+    about:
+      title: Onde gastar os seus Monero?
+      description: "A Monero Map lista os comércios, restaurantes e serviços que aceitam Monero (XMR) no mundo, assim como aqueles que aceitam Bitcoin e June. Escolha uma moeda, procure uma cidade ou uma categoria, e pague diretamente, sem banco."
+      free_open_data_html: Os dados exibidos no mapa são <strong>livres</strong>, <strong>open source</strong> e proviennent do <strong>OpenStreetMap</strong>.
+      countries_title: Comércio Monero por país
+
+    merchants_filters_coins:
+      legend: Filtrar por moeda
+
+    merchants_filters:
+      active_filters:
+        one: "%{count} filtro ativo"
+        other: "%{count} filtros ativos"
+      export_as_gpx: Descarregar os comerciantes
+      export_as_gpx_confirm_html: "Quer exportar os comerciantes da pesquisa? <br /> <span class='text-sm'>(<strong>Nota</strong>: com muitos resultados, a geração do ficheiro pode demorar até 30 segundos, agradecemos que aguarde)</span>"
+
+    merchants_filters_form:
+      clear_search_query: Limpar a pesquisa
+      popular_categories: Categorias populares
+      options: Opções
+
+    dropdown_map_actions:
+      options: Opções do mapa
+      display_title: Exibição
+      data_title: Dados
+      community_title: Comunidade
+      map_title: O mapa
+      last_updated_at: Atualizado a %{last_updated_at}
+      map_view_title: Vista do mapa no carregamento
+      map_view_merchants: Comércio
+      map_view_merchants_hint: Centrar o mapa no comércio no carregamento
+      map_view_visitor: A minha posição
+      map_view_visitor_hint: Centrar o mapa na minha posição no carregamento
+      map_view_keep: Fixo
+      map_view_keep_hint: Não mover nem fazer zoom no mapa no carregamento
+      map_gesture_handling: Bloquear ao scroll
+      help_embed: Documentação de integração
+
+      import_gpx_to_comaps: Importar no CoMaps
+      subscribe_to_merchants: "Subscrever os comerciantes"
+
+      refresh_confirm_html: Quer atualizar a lista de comerciantes? <br /> Seja paciente, pode demorar alguns minutos.
+      view_in_admin: Ver na administração
+
+    directory_friends:
+      other_directories_to_spend_title: Outros meios de gastar
+
+  proposals:
+    rate_limited: "Enviou este formulário demasiadas vezes seguidas. Aguarde %{minutes} minutos antes de tentar novamente: a sua entrada é conservada."
+    limits:
+      delivery_zones: "Pode indicar %{count} zonas de entrega no máximo."
+      weblinks: "Pode indicar %{count} fontes no máximo."
+    kind_switch:
+      label: "Tipo de comércio"
+      merchant:
+        title: "Loja física"
+        description: "Exibida no mapa"
+      directory:
+        title: "Online ou à distância"
+        description: "Exibida no diretório"
+    sections:
+      shop: "O comércio"
+      address: "A morada"
+      coordinates: "Precisar as coordenadas GPS"
+      payments: "Os pagamentos"
+      accepted_coins: "Moedas aceites (pelo menos uma)"
+      optional: "Complementos facultativos"
+      contact: "Meios de contacto"
+      opening_hours_and_delivery: "Horários e entrega"
+      verification: "Data de verificação"
+      approximate_address: "Morada aproximativa"
+      sources: "Ligações de origem"
+    kyc:
+      question: "É pedido um documento de identidade para pagar (KYC)?"
+      unknown: "Não sei"
+    address_format:
+      starts_with: "Começa por"
+      or: "ou"
+      bitcoin: "Entre 26 e 62 letras e números, a copiar com o botão «Receber» da carteira."
+      monero: "95 letras e números (às vezes 106), a copiar com o botão «Receber» da carteira."
+      june: "Chave pública da conta Ğ1: entre 42 e 55 letras e números, sem espaços nem pontuação."
+      lightning: "Fatura Lightning, a copiar a partir da carteira. Um endereço do tipo nome@dominio.com não é aceite."
+    contact_chips:
+      hint: "Escolha os meios de contacto a preencher."
+      others: "Outros meios de contacto"
+    aside:
+      title: "A sua proposta"
+      completed: "(completado)"
+      next_step:
+        merchant: "De seguida, o Coletivo verifica os dados e depois adiciona o comércio no OpenStreetMap."
+        directory: "De seguida, o Coletivo verifica os dados e depois publica a ficha no diretório."
+
+  merchant_proposals:
+    new:
+      title: Proposta de um novo comerciante
+      introduction: Pode sugerir um novo comerciante preenchendo o formulário seguinte. Uma issue será então aberta no Github para que o Coletivo possa verificar os dados e adicionar o comerciante no OpenStreetMap.
+
+    create:
+      notice: Obrigado, o seu pedido de adição de um comerciante foi enviado com sucesso e será tratado pelo Coletivo muito rapidamente!
+
+  merchants:
+    recently_added: Novo
+    added_flash:
+      see_merchants:
+        one: Ver 1 novo comerciante
+        other: Ver %{count} novos comerciantes
+    merchant:
+      home_delivery: Entrega ao domicílio
+
+    last_survey_on:
+      referenced_on: Referenciado há %{date}
+      last_survey_on: Última atualização há %{date}
+      last_survey_unknown: Data de verificação desconhecida
+
+    show:
+      home_delivery: Entrega ao domicílio
+      itinerary_title: Itinerário
+      meta_description: "%{name} aceita pagamentos em %{coins}."
+      last_survey_warning_html: Este comerciante não foi verificado desde <span title="%{raw_date}">%{date}</span>. As informações indicadas podem já não corresponder.
+      report_wrong_information: Assinalar uma info errada
+      view_on_osm: Abrir no OpenStreetMap
+      soft_deleted_warning: Este comerciante foi marcado como pré-suprimido a %{date}. Deixará de aparecer nos resultados de pesquisa enquanto não for reativado ou suprimido definitivamente.
+      alert: Este comerciante já não está acessível pois foi marcado como pré-suprimido.
+
+      share_by_email:
+        subject: "[Sortie de Banque] Comerciante %{name}"
+        body: "Venha descobrir este comerciante no site do Coletivo Sortie de Banque: %{link}"
+
+      report_a_fault:
+        title: Assinalar uma anomalia
+
+      itinerary:
+        calculate_my_itinerary: Calcular o meu itinerário de carro
+
+    itineraries:
+      new:
+        title: Calcular o meu itinerário
+        back_to_merchant: Voltar ao comerciante
+        start_address: Morada de partida
+        end_address: Morada de destino
+        open_in_my_gps: Abrir no meu GPS
+        on_the_site: No site
+        navigation_apps: "Aplicações externas"
+        navigation_apps_hint: "A aplicação calcula o trajecto desde a sua partida e guia-o."
+        open_in: "Abrir em %{app}"
+        locating: "Localização em curso…"
+        locate_error: "A sua posição não pôde ser obtida: introduza a sua morada."
+        located: "Posição obtida: será enviada no lançamento da pesquisa."
+        located_at: "Partida identificada: %{address}"
+        tooltip_my_position_html:
+          - <p>O seu browser pede-lhe autorização para transmitir a sua posição à Sortie de Banque, apenas no lançamento da pesquisa.</p>
+          - <p>Para calcular o trajecto, a Sortie de Banque transmite esta posição ao webservice externo <b>OSRM</b>. Com uma aplicação externa, é essa aplicação que a recebe.</p>
+          - <p>A sua posição não é conservada, nem no endereço da página, nem nos registos do servidor.</p>
+
+      details:
+        no_results: A morada não pôde ser encontrada.
+        start: Partida
+        distance: Distância
+        duration: Duração
+        routing_details: Detalhes do trajecto
+
+    refresh:
+      refresh_failure: A sincronização falhou.
+
+    popups:
+      show:
+        payment_methods: Meios de pagamento
+        notes_and_comments: Notas e comentários
+        home_delivery: Entrega ao domicílio
+
+    reports:
+      create:
+        notice: A comunicação da anomalia foi transmitida com sucesso ao Coletivo
+
+      modal:
+        introduction: Por favor, indique as anomalias que identificou na ficha do comerciante. Uma issue será aberta no Github para que o Coletivo possa analisar o pedido.
+        submit: Assinalar a anomalia
+
+  comments:
+    index:
+      no_comment_yet: Ainda não há comentários, seja o primeiro a testemunhar a sua experiência pessoal com este comerciante.
+      comment_as_testimony_only_html: Partilhe aqui <strong>a sua experiência com este comerciante</strong>. A sua ficha contém um erro&nbsp;? %{link}
+      report_an_anomaly: Assinalar uma anomalia
+      comments_no_moderation: O Coletivo não valida as opiniões deixadas pelos utilizadores.
+
+    create:
+      notice: O seu comentário foi publicado com sucesso
+
+    modal:
+      title_html: Comentário sobre <strong>%{name}</strong>
+
+    form:
+      introduction: Testemunhe apenas se teve uma experiência real com este comerciante. Obrigado por não assinalar erros nos dados do comerciante neste formulário.
+      submit: Publicar o comentário
+
+    flag_tag:
+      flagged_comment: Comentário sinalizado ao Coletivo
+
+    reports:
+      create:
+        notice: Obrigado, o comentário foi sinalizado com sucesso ao Coletivo
+
+  collectives:
+    show:
+      title: O Coletivo
+      subtitle: Quem somos nós?
+      description: |-
+        Somos um grupo de cidadãos resilientes que se formou por volta de maio de 2022, somos apaixonados pela liberdade e também especialistas no assunto das cryptos livres e resilientes (apenas 0,1% das 'cryptos').
+
+      groups_title: Ajuda mútua perto de casa
+      groups_html: |-
+        Estamos distribuídos em %{local_groups_link} e informais em França, onde toda a gente se pode encontrar e ajudar-se mutuamente nos temas de resiliência e mais particularmente <strong>Monero</strong> (XMR), <strong>Bitcoin</strong> (XBT/BTC) e a <strong>June</strong> (G1). Até à data, metade das pessoas do Coletivo tem mais de 50 anos.
+
+      goal_title: O nosso objetivo
+      goal_html: |-
+        O nosso objetivo é propor uma alternativa ao euro digital e proteger o nosso dinheiro e o do maior número de franceses possível. A prioridade é portanto <strong>preservar</strong> os nossos ativos dos diferentes riscos (bankruns, crises financeiras como em 2008, apreensões autoritárias, MNBC, ...),  <strong>conservando</strong> o nosso poder de compra.
+
+      local_groups_label: "%{count} pequenos grupos locais"
+      workshop_caption: Workshop prático Monero e Bitcoin animado por Pierre
+
+  ecosystems:
+    show:
+      title: O ecossistema Monero
+      description: Mergulhe no universo Monero e descubra os projetos que o tornam único. Das ferramentas do quotidiano às inovações maiores, explore um ecossistema dedicado à confidencialidade.
+
+  contacts:
+    contact:
+      pgp_key: Chave PGP
+      pgp_fingerprint: Impressão digital PGP
+      pgp_tooltip_html: |
+        <strong>Pretty Good Privacy</strong> (PGP) é um algoritmo criptográfico híbrido que permite entre outras coisas encriptar e assinar dados. <br /> Configure esta chave no seu cliente de email para contactar o Coletivo de forma privada.
+
+  directories:
+    index:
+      title: Diretório online Monero e Bitcoin
+      description: "Lojas online e profissionais sem espaço que aceitam Monero, Bitcoin e June. Pesquise por categoria, moeda ou local."
+      new_entry_title: Propor uma entrada
+      headline_directory_explanation: Para todas as vendas online, e para os comércios que não têm loja física ou local.
+      headline_directory_physical_merchants_html: Caso contrário, veja o mapa dos %{link}
+      physical_merchants: Comércios físicos
+
+    new:
+      title: Proposta de uma entrada do diretório
+      introduction: Pode sugerir um novo comerciante a adicionar ao diretório preenchendo o formulário seguinte. Um membro do Coletivo analisará o pedido. A sua proposta permanecerá invisível enquanto não for validada pelo Coletivo.
+
+    form:
+      new_delivery_zone: Nova zona de entrega ou de ação
+      new_weblink: Nova fonte
+
+      coin_wallet_description: Especificar as criptomoedas aceites pelo comerciante assim como o endereço de receção público associado se necessário (facultativo)
+      delivery_zone_description: Especificar a ou as zonas de entrega ou de ação deste comerciante (facultativo)
+      weblink_description: Especificar a ou as ligações de origem associadas a este comerciante (facultativo)
+
+    create:
+      notice: Obrigado, a sua proposta foi enviada com sucesso! Permanecerá invisível enquanto não for validada pelo Coletivo
+
+    show:
+      title: Diretório
+    filters:
+      tooltip_my_position_html:
+        - <p>O seu browser pede-lhe autorização para transmitir a sua posição, arredondada a uma centena de metros, à Sortie de Banque.</p>
+        - <p>Para dela deduzir a sua cidade, a sua região e o seu país, a Sortie de Banque recorre ao webservice externo <b>Nominatim</b> transmitindo-lhe esta posição.</p>
+        - <p>Para reduzir o número de chamadas externas, a resposta é depois armazenada em <b>cache encriptada</b> durante 10 minutos. A sua posição não é conservada no endereço da página.</p>
+      locating: "Localização em curso…"
+      locate_error: "A sua posição não pôde ser obtida."
+      unknown_location: "Nenhum local encontrado para a sua posição."
+
+  charts:
+    no_data: Nenhum dado
+    collapsed: "Menos de %{minimum} resultados (%{size})"
+
+  searches:
+    show:
+      title: Pesquisa
+    results:
+      no_filtered_merchant: Nenhum comerciante para estes filtros
+      remove_a_filter: Retire um para alargar a pesquisa.
+      results_label: Resultados da pesquisa
+      show_on_map: Ver estes comerciantes no mapa
+      # `formatted_count` is the count, formatted and highlighted.
+      results_count_html:
+        zero: Nenhum resultado
+        one: "%{formatted_count} resultado"
+        other: "%{formatted_count} resultados"
+
+  statistics:
+    show:
+      title: Estatísticas
+      description: "Descubra as estatísticas dos comerciantes que aceitam Monero (XMR), Bitcoin (BTC/LN), June (G1): distribuição geográfica e setores de atividade."
+      new_merchants_two_weeks_title: Novos comerciantes por dia nas últimas duas semanas
+      new_merchants_west_europe_title: Novos comerciantes na Europa Ocidental
+      new_merchants_north_america_oceania_title: Novos comerciantes na América do Norte e Oceania
+      new_merchants_south_america_title: Novos comerciantes na América do Sul
+      new_merchants_africa_title: Novos comerciantes em África
+
+      new_directories_title: Entradas do diretório
+      monero_by_country_title: Comerciantes Monero por país
+      june_by_country_title: Comerciantes June por país
+      merchants_by_categories_title: Comerciantes por categorias essenciais
+      merchants_and_coins_title: Moedas aceites no mundo
+      bitcoin_details_title: Detalhe de Bitcoin & LN (um comerciante pode aceitar várias)
+      merchants_and_coins_in_france_title: Moedas aceites em França
+      merchants_west_european_title: Comerciantes na Europa Ocidental
+
+    weekly_merchants_table:
+      merchants_added_on_title: Comerciantes adicionados a %{date}
+
+    categories_podium:
+      title: Categorias mais representadas
+
+    statistics_numbers:
+      new_merchants_title: Novos comerciantes
+      new_merchants: "+%{today} hoje, %{yesterday} ontem"
+      all_merchants_enabled_title: Comerciantes visíveis
+      bitcoin_world_title: Bitcoin mundo
+      monero_france_title: Monero 🇫🇷
+      monero_world_title: Monero mundo
+      june_world_title: June mundo
+      on_date: a %{date}
+      dated: em %{date}
+
+  glossaries:
+    articles:
+      mentioned_in: Citada em
+    show:
+      title: Glossário cripto e vida privada
+      short_title: Glossário
+      letters: Índice alfabético
+      permalink: Ligação para %{term}
+      headline: Os termos técnicos das criptomoedas, da vida privada e da saída do sistema bancário, explicados simplesmente.
+      description: "Bitcoin, Monero, Lightning, KYC, GPG, Tor, seed… Os termos das criptomoedas e da vida privada online, explicados simplesmente."
+    terms:
+      show:
+        see_in_glossary: Ver no glossário
+
+  journeys:
+    hint:
+      text: "Novo nas criptomoedas, como particular ou profissional? Siga um percurso guiado, passo a passo."
+      cta: Ver os percursos
+    show:
+      title: Percursos guiados
+      nav:
+        aria_label: Públicos
+        individual: Particular
+        professional: Profissional
+        association: Associação
+      headline: "Escolha o seu perfil, depois o seu objetivo: cada percurso guia-o passo a passo até ao conteúdo do coletivo. O mesmo conteúdo pode servir vários percursos, com um link para a secção que lhe diz respeito."
+      description: "Percursos guiados por perfil e objetivo: passos e conteúdo do coletivo para pagar, aceitar pagamentos ou receber doações em criptomoedas."
+      audiences:
+        individual: Sou um particular
+        professional: Sou um profissional
+        association: Sou uma associação ou um criador
+      objectives:
+        pay: Quero pagar com criptomoedas
+        digital_life: Quero proteger a minha vida digital
+        tech: Quero aprofundar a tecnologia
+        in_store: Quero aceitar pagamentos na minha loja
+        online: Quero aceitar pagamentos online
+        visibility: Quero gerir a minha visibilidade e a minha contabilidade
+        donations: Quero receber doações
+        vote: Quero organizar uma votação
+      steps:
+        wallet: Crie a sua carteira
+        get_coins: Obtenha uma pequena quantia
+        spend: Gaste-a
+        after_first_payment: Após o primeiro pagamento
+        hygiene: Adote os reflexos certos
+        degafamisation: Des-GAFAMize as suas ferramentas
+        workshop: Pratique com o workshop #KipInTouche
+        communicate: Escolha a sua ferramenta de comunicação
+        node: Execute o seu próprio nó Monero
+        qubic: Compreenda o debate Qubic
+        wallet_prereq: Aprenda os fundamentos da carteira
+        setup: Configure a aceitação de pagamentos
+        inform_customers: Informe os seus clientes
+        be_found: Seja encontrado pelos clientes
+        accounting: Gerir a contabilidade
+        tools: Ir mais longe
+        choose_solution: Escolha a sua solução de pagamento
+        embed_map: Integre o mapa no seu site
+        distribute: Distribua materiais impressos
+        funding: Crie a sua angariação de fundos
+        banner: Exiba um banner de doação
+        voxpopuli: Organize uma votação anónima
+      badges:
+        prerequisite: Pré-requisito
+        optional: Opcional
+        choice: a sua escolha
+        or: e/ou
+      hints:
+        receive_cheque: Receba Monero, Bitcoin ou June de alguém, com um cheque imprimível
+        buy_no_kyc: Compre alguns sem verificação de identidade
+        track_savings: Acompanhe as suas poupanças, sem conta nem rastreamento
+        offline_merchants: Leve os comerciantes offline, para o CoMaps
+        find_merchant: Encontre uma empresa que aceite as suas moedas
+        place_order: Encomende da mercearia online
+        crash_course_sections: As partes de carteira e pagamento do curso
+        go_further: "Para ir mais longe: um telemóvel sem Google"
+        sticker: O adesivo do comerciante e o seu código QR de pagamento
+        merchant_section: A secção dedicada aos comerciantes
+        propose_merchant: Sugira o seu negócio no mapa
+        directory: O diretório de empresas online
+        propose_directory: Submeta a sua loja online ao diretório
+        flyer_supports: O resumo Monero e Bitcoin para partilhar com amigos ou comerciantes locais
+        online_shop: Detete os pagamentos da sua loja online
+        marketplace: Venda no marketplace
+        donation_banner: O banner de doação, com o seu código QR
+      common:
+        title: Recursos comuns
+        context: Compreenda o coletivo e o seu contexto
+        news: Notícias e análises
+      home_pitch: "Particular, profissional ou associação: siga um percurso guiado, passo a passo, até ao conteúdo que lhe corresponde."
+      home_cta: Descubra os percursos

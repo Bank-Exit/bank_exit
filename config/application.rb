@@ -36,7 +36,7 @@ module BankExit
     config.time_zone = 'Europe/Paris'
     # config.eager_load_paths << Rails.root.join("extras")
 
-    config.i18n.available_locales = %i[en fr es de it]
+    config.i18n.available_locales = %i[en fr es de it pt]
     config.i18n.default_locale = :en
     config.i18n.fallbacks = true
 
@@ -45,7 +45,8 @@ module BankExit
       en: 'English',
       es: 'Español',
       de: 'Deutsch',
-      it: 'Italiano'
+      it: 'Italiano',
+      pt: 'Português'
     }.freeze
 
     config.active_record.encryption.primary_key = ENV.fetch('RAILS_ENCRYPTION_PRIMARY_KEY', nil)

@@ -1,0 +1,163 @@
+pt:
+  cancel: Anular
+  confirm: Confirmar
+  close: Fechar
+  search: Pesquisar
+  print: Imprimir
+  share: Partilhar
+  share_text: "Venha descobrir %{name} no site do Coletivo Sortie de Banque"
+  copied: Copiado!
+  address: Morada
+  description: Descrição
+  contact: Contacto
+  other: Outro
+  add: Adicionar
+  see: Ver
+  report: Assinalar
+  details: Detalhes
+  link: Ligação
+  spotlight: Em destaque
+  reset_search: Reinicializar a pesquisa
+  subscribe_to_feed: "Subscrever (feed Atom)"
+  status: Estado
+  filters: Filtros
+  edit: Modificar
+  create: Criar
+  destroy: Suprimir
+  logout: Sair
+  back: Voltar
+  reactivate: Reativar
+  preview: Pré-visualizar
+  actions: Ações
+  date_title: Data
+  display: Exibir
+  refresh: Atualizar
+  help: Ajuda
+  about: Sobre
+  learn_more: Saber mais
+  unknown: Desconhecido
+
+  table_of_contents: Sumário
+
+  display_grid: Grelha
+  display_table: Tabela
+
+  coin: Moeda
+
+  enabled: Ativado
+  disabled: Desativado
+  unspecified: Não especificado
+  no_kyc: Sem KYC
+  no_ln: Sem LN
+
+  added_on: Adicionado há %{date}
+  updated_on: Atualizado há %{date}
+
+  copy_to_clipboard: Copiar para a área de transferência
+
+  empty_results: Não há nenhum resultado
+
+  # Values of the `is:` filter of the header search, see `MerchantSearchQuery`.
+  merchant_states:
+    open: "Aberto atualmente"
+    new: "Adicionado recentemente"
+    delivery: "Entrega ao domicílio"
+    nokyc: "Sem KYC"
+    onchain: "Apenas onchain"
+
+  destroy_confirm: Tem a certeza de que quer suprimir este elemento?
+  create_confirm: Tem a certeza de que quer criar este elemento?
+
+  opening_hours:
+    by_appointment: Com marcação
+    closed: Fechado
+    closed_now: Fechado hoje
+    from: "A partir das %{hour}"
+    open_now: Aberto atualmente
+    open_now_disclaimer: "Informação indicativa, calculada a partir dos horários exibidos e da hora local do comércio. Pode não corresponder ou deixar de corresponder à realidade (dias feriados, férias, mudança de horários)."
+
+  x_results:
+    zero: "0 resultado"
+    one: "1 resultado"
+    other: "%{formatted_count} resultados"
+
+  to: a
+  by: por
+  or: ou
+
+  mo: segunda-feira
+  tu: terça-feira
+  we: quarta-feira
+  th: quinta-feira
+  fr: sexta-feira
+  sa: sábado
+  su: domingo
+
+  month: mês
+  day: dia(s)
+  hour: hora(s)
+  minute: minuto(s)
+  second: segundo(s)
+
+  distance:
+    centi:
+      one: "centímetro"
+      other: "centímetros"
+    unit:
+      one: "metro"
+      other: "metros"
+    thousand:
+      one: "quilómetro"
+      other: "quilómetros"
+
+  time:
+    am: am
+    formats:
+      default: "%d/%m/%Y às %Hh%M"
+      hms: "%H:%M:%S"
+
+  helpers:
+    submit:
+      questions:
+        submit: Pesquisar
+      merchant_proposal:
+        create: Propor este comerciante
+      comment_report:
+        create: Assinalar este comentário
+      directory:
+        suggest: Propor esta entrada
+        create: Criar a entrada no diretório
+        update: Modificar a entrada no diretório
+      session:
+        submit: Iniciar sessão
+
+  questions:
+    individual: Um particular
+    company: Uma empresa
+    association: Uma associação
+    politic: Um eleito ou político
+
+    zero_knowledge: Não conheço nada da desbancarização nem das cryptos
+    beginner: Conheço de nome
+    intermediate: Já tenho (iniciante)
+    expert: Já tenho (avançado)
+
+    fetch_services:
+      debank: Desbancarizar-me
+      privacy: Evitar o rastreio
+      anonymous: Ser anónimo
+      inflation: Limitar a inflação
+      messaging: Uma aplicação de mensagens anónima
+      social_network: Uma rede social não censurável
+      accounting: Simplificar a minha contabilidade
+      help: "Ajudar o Coletivo"
+
+      buy_btc: Comprar Bitcoin
+      buy_xmr: Comprar Monero
+      convert: Converter Bitcoin <> Monero
+      spend: Gastar em Monero! (Online e/ou Comércio local)
+      kitty: Criar uma vaquinha incensurável
+
+      buy_no_kyc: Comprar em P2P no-KYC
+      node: Lançar um nó em 3 cliques
+      tor_ipfs: Passar para Tor/IPFS

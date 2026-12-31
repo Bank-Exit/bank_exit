@@ -1,0 +1,326 @@
+merchant_attributes: &merchant_attributes
+  name: Nome da empresa
+  category: Categoria
+  logo: Logótipo
+  banner: Banner
+  street: Nome da rua
+  postcode: Código postal
+  city: Cidade
+  country: País
+  description: Descrição
+  email: Email
+  phone: Telefone
+  website: Site internet
+  opening_hours: Horários de abertura
+
+  bitcoin: Bitcoin
+  monero: Monero
+  lightning: Lightning Network
+  june: June
+  contact_less: LN sem contacto
+  lightning_contactless: LN sem contacto
+  lightning_companion_app: LN com app dedicada
+  gold: Ouro
+  silver: Prata
+  coins: Moedas
+  ask_kyc: Pede uma validação de identidade
+
+  contact_session: Contacto Session
+  contact_signal: Contacto Signal
+  contact_matrix: Contacto Matrix
+  contact_jabber: Contacto Jabber
+  contact_telegram: Contacto Telegram
+  contact_facebook: Contacto Facebook
+  contact_instagram: Contacto Instagram
+  contact_twitter: Contacto Twitter/X
+  contact_youtube: Contacto Youtube
+  contact_tiktok: Contacto Tiktok
+  contact_linkedin: Contacto Linkedin
+  contact_tripadvisor: Contacto Tripadvisor
+  contact_odysee: Contacto Odysee
+  contact_crowdbunker: Contacto Crowdbunker
+  contact_francelibretv: Contacto FranceLibre.tv
+  contact_nostr: Contacto Nostr
+
+  delivery: Entrega ao domicílio?
+  delivery_zone: Locais de entrega
+
+  last_survey_on: Data da última verificação dos dados
+
+  created_at: Data de adição
+  updated_at: Data de modificação
+
+pt:
+  errors:
+    messages:
+      invalid_url: não é um URL válido
+      too_many: "em número demasiado grande (máximo: %{count})"
+      invalid_crypto_address: não está no formato correto
+
+  activemodel:
+    models:
+      blog:
+        one: blogue
+        other: blogues
+      tutorial:
+        one: tutorial
+        other: tutoriais
+      project:
+        one: projeto
+        other: projetos
+
+    attributes:
+      merchant_proposal:
+        <<: *merchant_attributes
+        other_category: Outra categoria
+        proposition_from: Email de acompanhamento (facultativo)
+        latitude: Latitude
+        longitude: Longitude
+
+  activerecord:
+    models:
+      announcement:
+        one: anúncio
+        other: anúncios
+      api_token:
+        one: chave de API
+        other: chaves de API
+      comment:
+        zero: comentário
+        one: comentário
+        other: comentários
+      address: Morada
+      directory:
+        one: diretório
+        other: diretórios
+      delivery_zone: zona de entrega ou de ação
+      contact_way: meio de contacto
+      coin_wallet: carteira cripto
+      weblink: fonte
+      merchant:
+        zero: comerciante
+        one: comerciante
+        other: comerciantes
+      user:
+        one: utilizador
+        other: utilizadores
+      ecosystem_item:
+        one: Elemento do ecossistema
+        other: Elementos do ecossistema
+      merchant_sync: Sincronização de comerciantes
+      nostr_event:
+        one: Publicação Nostr
+        other: Publicações Nostr
+      setting:
+        one: configuração
+        other: configurações
+
+    attributes:
+      merchant:
+        <<: *merchant_attributes
+        full_address: Morada postal
+
+      comment:
+        content: Comentário
+        rating: Nota
+        created_at: Data de criação
+        updated_at: Data da comunicação
+        pseudonym: Pseudónimo
+
+        flag_reasons:
+          spam: Spam ou conteúdo enganoso
+          violent: Conteúdo violento ou abjecto
+          sexual: Conteúdo de caráter sexual
+          hate: Conteúdo abusivo ou que incita ao ódio
+          harassment: Assédio ou intimidação
+          terrorism: Incitação ao terrorismo
+          child_abuse: Maus-tratos a crianças
+          illegal: Conteúdo ilegal
+          other: Outro motivo
+
+      coin_wallet:
+        enabled: Ativado?
+        coin: Moeda
+        public_address: Endereço público
+        coins:
+          bitcoin: Bitcoin
+          monero: Monero
+          june: June
+          lightning: Bitcoin Lightning
+
+      contact_way:
+        enabled: Ativado?
+        role: Tipo
+        value: Valor
+        roles:
+          email: Email
+          phone: Telefone
+          website: Site internet
+          twitter: Twitter
+          facebook: Facebook
+          instagram: Instagram
+          tiktok: Tiktok
+          youtube: Youtube
+          odysee: Odysee
+          crowdbunker: Crowdbunker
+          francelibretv: FranceLibre.tv
+          session: Session
+          signal: Signal
+          telegram: Telegram
+          matrix: Matrix
+          jabber: Jabber
+          tripadvisor: Tripadvisor
+          linkedin: Linkedin
+          substack: Substack
+          simplex: SimpleX
+          nostr: Nostr
+
+      directory:
+        name: Nome
+        description: Descrição
+        name_en: Nome
+        description_en: Descrição
+        delivery_zone: Zona de entrega
+        enabled: Ativado?
+        spotlight: Em destaque?
+        category: Categoria
+        logo: Logótipo
+        remove_logo: Suprimir o logótipo
+        banner: Banner
+        remove_banner: Suprimir o banner
+        coins: Moedas
+        coin_wallets: "Carteiras cripto"
+        delivery_zones: "Zonas de entrega"
+        contact_ways: Meio de contacto
+        weblinks: Ligações web
+        proposition_from: Email de acompanhamento (facultativo)
+        position: Posição
+
+      directory/contact_ways:
+        value: Meio de contacto
+
+      directory/delivery_zones:
+        value: Zona de entrega
+
+      delivery_zone:
+        enabled: Ativado?
+        mode: Zona
+        value: Valor
+
+        modes:
+          city: Cidade
+          postcode: código postal
+          department: Departamento
+          region: Região
+          country: País
+          continent: Continente
+          world: Mundo
+
+      weblink:
+        url: Ligação
+        title: Título
+        enabled: Ativado?
+
+      address:
+        label: Morada aproximativa do "comerciante"
+
+      setting:
+        merchants_sync_enabled: Sincronização dos comerciantes
+        merchants_sync_delay: Intervalo entre duas sincronizações
+        map_zoom: Zoom
+        map_latitude: Latitude
+        map_longitude: Longitude
+        map_view: No carregamento do mapa
+        map_gesture_handling: Bloquear o mapa ao fazer scroll
+        embed_theme: Tema
+        embed_country: País exibido
+        embed_continent: Continente exibido
+        embed_coins: Moedas exibidas
+        embed_gesture_handling: Bloquear o mapa ao fazer scroll
+        embed_fit_bounds: Centrar nos comerciantes
+        embed_clusters: Agrupar os comerciantes próximos
+        embed_attribution: Exibir as menções
+        comments_enabled: Comentários
+        analytics_enabled: Estatísticas de visita
+        snowflakes_enabled: Flocos de neve
+        nostr_enabled: Nostr
+        nostr_relays: Relés
+        nostr_base_url: Endereço do leitor Nostr
+        github_enabled: GitHub
+        ribbon_enabled: Fita
+
+      announcement:
+        title: Título
+        picture: Imagem
+        published_at: Publicado em
+        unpublished_at: Despublicado em
+        link_to_visit: Ligação a visitar
+        enabled: Ativado?
+        mode: Modo
+        modes:
+          default: Predefinição
+          info: Informação
+          success: Sucesso
+          warning: Atenção
+          error: Alerta!
+
+      ecosystem_item:
+        name: Nome
+        description: Descrição
+        picture: Imagem
+        url: Ligação
+        enabled: Ativado?
+
+      api_token:
+        name: Nome
+        description: Descrição
+        token: Token
+        requests_count: Número de pedidos
+        enabled: Ativado?
+        expired_at: Expira em
+
+      user:
+        email_address: Endereço de email
+        password: Palavra-passe
+        password_confirmation: Confirmação da palavra-passe
+        password_challenge: Palavra-passe atual
+        enabled: Ativado?
+        role: Papel
+        roles:
+          super_admin: Super administrador
+          admin: Administrador
+          publisher: Editor
+          moderator: Moderador
+
+      nostr_event:
+        published_on: Dia
+        payload_event: Conteúdo enviado
+        payload_response: Resposta do relé
+        payload_error: Erro
+        statuses:
+          pending: Em curso
+          success: Publicada
+          error: Falhou
+
+      merchant_sync:
+        started_at: Iniciado em
+        ended_at: Terminado em
+        added_merchants_count: Adições
+        updated_merchants_count: Modificados
+        soft_deleted_merchants_count: Desativados
+        hard_deleted_merchants_count: Suprimidos
+        payload_countries: Payload dos países
+        mode: Modo
+        modes:
+          sync: Sincronização
+          clear: Limpeza periódica
+        status: Estado
+        statuses:
+          pending: Em curso
+          success: Sucesso
+          error: Erro
+          success_with_error: Sucesso (!)
+        instigator: Instigador
+        instigators:
+          manual: Manual
+          task: Tarefa

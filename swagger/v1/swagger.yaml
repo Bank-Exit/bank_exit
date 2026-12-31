@@ -28,7 +28,7 @@ components:
       schema:
         type: string
         default: en
-        enum: [en, fr, es, de, it]
+        enum: [en, fr, es, de, it, pt]
       description: Locale used for the response language, must be one of the supported locales.
     coins:
       name: coins[]

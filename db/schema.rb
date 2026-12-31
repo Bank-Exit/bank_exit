@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_30_132013) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_31_111534) do
   create_table "active_analytics_browsers_per_days", force: :cascade do |t|
     t.string "site", null: false
     t.string "name", null: false
@@ -277,6 +277,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_30_132013) do
     t.string "name_es"
     t.string "name_de"
     t.string "name_it"
+    t.string "name_pt"
+    t.text "description_pt"
     t.index ["bitcoin"], name: "index_merchants_on_bitcoin"
     t.index ["category"], name: "index_merchants_on_category"
     t.index ["continent_code"], name: "index_merchants_on_continent_code"

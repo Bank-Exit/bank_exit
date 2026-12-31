@@ -24,7 +24,7 @@
   <div class="grid gap-x-3 @md:grid-cols-2">
     <%= f.input :country,
         format: :with_flag,
-        priority: %w[GB FR DE ES IT],
+        priority: I18n.available_locales.map { |locale| country_by_locale(locale) },
         only: Merchant.available_countries,
         selected: params[:country],
         include_blank: :translate,

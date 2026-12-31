@@ -392,6 +392,8 @@ end
 #  name_es               :string
 #  name_de               :string
 #  name_it               :string
+#  name_pt               :string
+#  description_pt        :text
 #
 # Indexes
 #

@@ -1,0 +1,19 @@
+pt:
+  merchant_mailer:
+    send_new_merchant:
+      subject: "[Sortie de Banque] Proposta de adição de um novo comerciante no mapa"
+
+    send_report_merchant:
+      subject: "[Sortie de Banque] Comunicação de uma anomalia numa ficha de comerciante"
+
+  directory_mailer:
+    send_new_directory:
+      subject: "[Sortie de Banque] Proposta de adição de uma nova entrada de diretório no site"
+
+  comment_mailer:
+    send_report_comment:
+      subject: "[Sortie de Banque] Comunicação de um comentário"
+
+  admin_mailer:
+    send_test_email:
+      subject: "[Sortie de Banque] Email de teste"

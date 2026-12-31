@@ -1,0 +1,418 @@
+pt:
+  admin:
+    announcements:
+      index:
+        title: Os anúncios
+        enabled_tab: Ativados
+        expired_tab: Expirados
+        disabled_tab: Desativados
+      new:
+        title: Adicionar um anúncio
+      create:
+        notice: O anúncio foi criado com sucesso
+      edit:
+        title: Modificar um anúncio
+      update:
+        notice: O anúncio foi modificado com sucesso
+      destroy:
+        notice: O anúncio foi suprimido com sucesso
+
+      announcements:
+        empty_results: Não há nenhum anúncio a exibir
+      statuses:
+        online: Online
+        scheduled: Programado
+        expired: Expirado
+        disabled: Desativado
+      actions:
+        destroy_confirm: Quer suprimir este anúncio?
+
+    api_tokens:
+      index:
+        title: As chaves de API
+        enabled_tab: Ativadas
+        expired_tab: Expiradas
+        disabled_tab: Desativadas
+      new:
+        title: Adicionar uma chave de API
+      create:
+        notice: A chave de API foi criada com sucesso
+      edit:
+        title: Modificar uma chave de API
+      update:
+        notice: A chave de API foi modificada com sucesso
+      destroy:
+        notice: A chave de API foi suprimida com sucesso
+
+      api_tokens:
+        empty_results: Não há nenhuma chave de API a exibir
+      actions:
+        destroy_confirm_html: Quer suprimir esta chave de API? <br /> Esta ação impedirá qualquer utilização futura deste token para efetuar chamadas à API.
+
+    comments:
+      index:
+        title: Os comentários
+        comments_visibles: Comentários visíveis
+        comments_reported: Comentários sinalizados
+        all_comments: Todos os comentários
+        all_ratings: ⭐ Todas as notas
+
+      update:
+        notice: O comentário foi reativado com sucesso
+      destroy:
+        notice: O comentário foi suprimido com sucesso
+
+      comments:
+        resource: Recurso
+        report: Comunicação
+        empty_results: Não há nenhum comentário a exibir
+      actions:
+        view_merchant_public_page: Ver página pública
+        reactivate_confirm: Quer retirar a comunicação deste comentário?
+        destroy_confirm: Quer suprimir este comentário?
+
+    dashboards:
+      to_do:
+        title: A tratar
+        flagged_comments_html:
+          one: "<strong>%{number}</strong> comentário sinalizado, a guardar ou a suprimir"
+          other: "<strong>%{number}</strong> comentários sinalizados, a guardar ou a suprimir"
+        disabled_monero_merchants_html:
+          one: "<strong>%{number}</strong> comerciante Monero desativado, a verificar manualmente"
+          other: "<strong>%{number}</strong> comerciantes Monero desativados, a verificar manualmente"
+        disabled_directories_html:
+          one: "<strong>%{number}</strong> entrada de diretório desativada, a publicar ou a suprimir"
+          other: "<strong>%{number}</strong> entradas de diretório desativadas, a publicar ou a suprimir"
+      calendar:
+        title:
+          one: "%{number} comerciante adicionado num ano"
+          other: "%{number} comerciantes adicionados num ano"
+        title_of_year:
+          one: "%{number} comerciante adicionado em %{year}"
+          other: "%{number} comerciantes adicionados em %{year}"
+        year: Ano
+        last_twelve_months: 12 últimos meses
+        day:
+          zero: "Nenhuma adição em %{date}"
+          one: "%{count} adição em %{date}"
+          other: "%{count} adições em %{date}"
+        unknown_country: País desconhecido
+        other_countries:
+          one: "e %{count} outro país"
+          other: "e %{count} outros países"
+        less: Menos
+        more: Mais
+      trend:
+        added:
+          zero: "Nenhuma adição em %{days} dias"
+          one: "+%{number} em %{days} dias"
+          other: "+%{number} em %{days} dias"
+      activities:
+        title: "Atividade recente"
+        empty: "Nenhuma atividade por enquanto"
+        merchant_sync:
+          changes: "Adições: %{added}, modificados: %{updated}, desativados: %{disabled}"
+        comment:
+          title: "%{name}, nota %{rating}/%{maximum}"
+        directory:
+          added: "Adicionado ao diretório"
+      balance:
+        title: "Adições e desativações"
+        added: "Adições"
+        disabled: "Desativações"
+      quality:
+        title: "Completude dos dados OpenStreetMap"
+        details:
+          opening_hours: "Horários"
+          website: "Site web"
+          contact: "Meio de contacto"
+          address: "Morada"
+        missing:
+          one: "%{number} comerciante sem esta informação"
+          other: "%{number} comerciantes sem esta informação"
+      show:
+        title: Painel de controle
+        added_today: "Adicionados hoje"
+        monero_by_country: "Comerciantes Monero por país"
+        top_categories: "Top %{count} das categorias de comerciantes"
+
+    directories:
+      index:
+        title: O diretório
+        directory_entries: Entradas de diretório
+        directory_entries_disabled: Entradas desativadas
+        top_categories: Categorias mais representadas
+        enabled_tab: Ativadas
+        pending_tab: Em espera de revisão
+      new:
+        title: Adicionar uma entrada ao diretório
+      create:
+        notice: A entrada foi adicionada ao diretório com sucesso
+      edit:
+        title: Modificar uma entrada
+        entry_disabled: Esta entrada está atualmente desativada e portanto não está visível no site.
+        entry_associated_to_merchant_html: Esta entrada de diretório está associada ao comerciante %{merchant_link} no mapa.
+      update:
+        notice: A entrada do diretório foi modificada com sucesso
+      destroy:
+        notice: A entrada do diretório foi suprimida com sucesso
+
+      form:
+        address_body_help: |
+          Morada do comerciante: deixar vazio ou permanecer aproximativo para proteger o seu anonimato.
+
+          Nota: este campo não tem ligação com a zona de entrega ou de ação e é apenas exibido na ficha do diretório.
+
+        new_coin_wallet: Nova carteira cripto
+        coin_wallet_body_help: |
+          Selecione a ou as criptomoedas aceites por este comerciante.
+
+          Se o endereço público estiver preenchido, um QRCode será proposto aos utilizadores para que possam digitalizar e enviar diretamente dinheiro para ele. Caso contrário, apenas o ícone da criptomoeda será exibido.
+
+        new_delivery_zone: Nova zona de entrega ou de ação
+        delivery_zone_body_help: |
+          A API Nominatim será chamada para as entradas do tipo "cidade" ou "departamento" para obter as informações de geolocalização aplicáveis, o objetivo sendo poder filtrar em "bonecas russas". Por exemplo, uma zona de entrega com o país "França" deve ser compatível com uma pesquisa de utilizador na região "Córsega", no departamento "Cher" ou na cidade de "Estrasburgo". Os códigos ISO são utilizados para isso.
+
+          Nota: as entradas do tipo "região" estando forçadas em França atualmente, uma chamada Geocoder inútil é evitada forçando o valor.
+
+          Nota: o tratamento pode demorar alguns segundos a finalizar consoante o número de zonas a analisar.
+
+        new_contact_way: Novo contacto
+        new_weblink: Nova fonte
+
+      directories:
+        empty_results: O diretório está vazio
+      actions:
+        view_public_page: Ver página pública
+        publish: Publicar
+        publish_confirm: Quer publicar esta entrada do diretório? Ela será visível por todos os visitantes.
+        disable: Desativar
+        destroy_confirm: Quer suprimir esta entrada do diretório?
+
+    ecosystem_items:
+      create:
+        notice: O elemento do ecossistema foi criado com sucesso
+      update:
+        notice: O elemento do ecossistema foi modificado com sucesso
+      destroy:
+        notice: O elemento do ecossistema foi suprimido com sucesso
+
+      ecosystem_items:
+        empty_results: Não há nenhum elemento a exibir
+      actions:
+        destroy_confirm: Quer suprimir este elemento do ecossistema?
+
+    merchants:
+      index:
+        title: Os comerciantes
+        title_for_disabled: Os comerciantes desativados
+        enabled_tab: Ativados
+        disabled_tab: Desativados
+        history: Histórico
+
+      edit:
+        title: Modificar o comerciante
+      form:
+        time_zone: Fuso horário
+        time_zone_hint: "Calculado a partir do país e da posição do comerciante, pode estar errado perto da fronteira entre dois fusos. Escolha «Deteção automática» para o recalcular."
+        automatic_time_zone: Deteção automática
+        other_time_zones: Outros fusos horários
+      update:
+        notice: O comerciante foi modificado com sucesso
+      destroy:
+        notice: O comerciante foi suprimido com sucesso
+
+      merchants:
+        empty_results: Não há nenhum comerciante a exibir
+
+      stats:
+        merchants_visibles: Comerciantes visíveis
+        merchants_disabled: Comerciantes desativados
+        merchant_disabled_body_html: |
+          Os comerciantes etiquetados como <span class="badge badge-sm badge-error">Desativado</span> não foram retornados nos resultados durante a última atualização da API com Overpass. Isso pode significar que o comerciante cessou a sua atividade, já não aceita criptomoedas (Bitcoin, Monero ou June) ou que um troll fez vandalismo no OpenStreetMap.
+
+          Cabe portanto ao Coletivo estudar estas mudanças e confirmar se o comerciante deve ser suprimido do mapa ou reativado (por defeito o comerciante passa a "soft deleted" o que significa que permanece presente na base de dados mas torna-se invisível no mapa e na pesquisa).
+
+          Note-se que se o comerciante for confirmado como legítimo e reativado na Bank-Exit, voltará a ficar <span class="badge badge-sm badge-error">Desativado</span> a cada atualização dos dados enquanto a fonte não for corrigida no OSM pois o algoritmo considera que a "verdade" vem do OSM.
+        next_recurring_sync_at: Próxima sincronização
+        next_recurring_clean_at: Próxima limpeza
+
+      merchant_sync_stat:
+        last_update: Última atualização
+        there_is: Há %{time}
+        sync_disabled: Sincronização desativada
+        assign_countries: Atribuir os países
+        assign_countries_confirm: Tem a certeza de que quer atribuir os países em falta aos comerciantes?
+
+      actions:
+        merchant_admin_page: Ficha de administração
+        merchant_public_page: Ficha pública
+        merchant_on_osm: Ver no OpenStreetMap
+        convert_to_directory: Copiar para o diretório
+        convert_to_directory_confirm_html: Quer converter este comerciante e integrá-lo no diretório ?<br />(o comerciante do mapa não será modificado)
+        reactivate_confirm: Quer reativar este comerciante para o referenciar novamente no mapa?
+        destroy_confirm_html: Quer suprimir este comerciante? <br /> Deixará de ser referenciado no mapa.
+
+      assign_countries:
+        create:
+          notice: Os comerciantes estão em curso de tratamento para lhes atribuir um país
+
+      batch_actions:
+        update:
+          notice: Os comerciantes foram reativados com sucesso
+        destroy:
+          notice: Os comerciantes foram suprimidos com sucesso
+
+        reactivate_title: Reativar os selecionados
+        reactivate_confirm: Quer reativar estes comerciantes?
+        destroy_title: Suprimir os selecionados
+        destroy_confirm: Quer suprimir definitivamente estes comerciantes?
+
+      directory_converters:
+        create:
+          notice: A entrada do diretório foi criada com sucesso. Lembre-se de a reativar uma vez as modificações efetuadas
+
+      reactivates:
+        create:
+          notice: O comerciante foi reativado com sucesso
+
+      refreshes:
+        create:
+          alert: Uma sincronização está em curso ou terminou há menos de %{minutes} minutos. Por favor, tente novamente mais tarde.
+          disabled: A sincronização dos comerciantes está desativada nas configurações.
+          notice: A lista dos comerciantes está em curso de atualização. Por favor, aguarde, uma mensagem informá-lo-á assim que estiver terminada.
+
+    merchant_sync_steps:
+      reruns:
+        create:
+          notice: "A etapa « %{step} » foi relançada em segundo plano"
+
+    merchant_syncs:
+      edit:
+        title: Modificar Sincronização de comerciantes
+      update:
+        notice: MerchantSync foi modificado com sucesso
+      destroy:
+        notice: MerchantSync foi suprimido com sucesso
+      show:
+        download_json: Descarregar os dados OSM (JSON)
+        json_unavailable: "Dados OSM indisponíveis: apenas o ficheiro mais recente é conservado."
+        no_update: Nenhuma modificação a exibir
+        rerun_failed_steps: Relançar as etapas falhadas
+        rerun_failed_steps_confirm: "Quer relançar as etapas falhadas que o permitem ?"
+      too_much_data:
+        message: Há demasiados dados para os exibir aqui.
+        read_as_json: Abrir o JSON
+      failed_steps_reruns:
+        create:
+          notice:
+            one: "A etapa falhada foi relançada em segundo plano"
+            other: "%{count} etapas falhadas foram relançadas em segundo plano"
+      merchant_syncs:
+        empty_results: Não há histórico a exibir
+
+    profiles:
+      edit:
+        title: Modificar o meu perfil
+        new_password: Nova palavra-passe
+        new_password_confirmation: Confirmação da nova palavra-passe
+        account_legend: Conta
+        password_legend: Mudar de palavra-passe
+        new_password_hint: Deixe vazio para conservar a palavra-passe atual.
+        verification_legend: Verificação
+        password_challenge_hint: Obrigatório para guardar qualquer modificação, mesmo sem mudar de palavra-passe.
+      update:
+        notice: O seu perfil foi atualizado com sucesso
+
+    users:
+      index:
+        title: Os utilizadores
+      new:
+        title: Adicionar um utilizador
+      create:
+        notice: O utilizador foi criado com sucesso
+      edit:
+        title: Modificar um utilizador
+      update:
+        notice: O utilizador foi modificado com sucesso
+      destroy:
+        notice: O utilizador foi suprimido com sucesso
+
+      user:
+        logged_in_as: Ligado como
+        logged_in_as_confirm_html: Quer ligar-se como <strong>%{email}</strong>?
+        send_test_email: Enviar um email de teste
+        send_test_email_confirm_html: Quer enviar um email de teste para <strong>%{email}</strong>?
+
+      test_emails:
+        create:
+          notice: O email de teste está a ser enviado para %{email}. Verifique a sua receção.
+
+    nostr_events:
+      actions:
+        see_on_nostr: Ver no Nostr
+      nostr_events:
+        empty_results: Nenhuma publicação Nostr por enquanto
+
+    settings:
+      edit:
+        title: Configurações
+        merchants_legend: Comerciantes
+        merchants_hint: Atualização dos comerciantes a partir do OpenStreetMap.
+        minutes: minutos
+        position_legend: Posição de partida dos mapas
+        position_hint: Comum ao mapa do site e aos mapas integrados.
+        map_legend: Mapa do site (/map)
+        map_hint: Comportamento por defeito da página do mapa.
+        embed_legend: Mapas integrados noutros sites
+        embed_hint: Valores utilizados pelos mapas integrados noutros sites, quando o seu URL não os especifica.
+        features_legend: Funcionalidades
+        features_hint: Ativa ou desativa partes do site, sem reimplementação.
+      update:
+        notice: As configurações foram guardadas com sucesso
+
+    shared:
+      sidebar:
+        title: Sortie de Banque
+        subtitle: Admin
+        toggle: Desdobrar ou reduzir o menu
+
+        general: Geral
+        api: API
+        monitoring: Supervisão
+        public: Público
+
+        back_to_home: Voltar ao início
+        back_to_map: Voltar ao mapa
+      navbar:
+        edit_my_profile: Modificar o meu perfil
+        notifications: Notificações
+        open_menu: Abrir o menu
+      filters:
+        submit: Filtrar
+        reset: Reinicializar
+      form_footer:
+        submit: Guardar
+      form_sections:
+        content: Apresentação
+        content_hint: Textos exibidos no site, em cada idioma.
+        pictures: Visuais
+        pictures_hint: Imagens exibidas no site.
+        publication: Publicação
+        publication_hint: Visibilidade no site público.
+        activation: Ativação
+        activation_hint: Autoriza ou bloqueia a utilização.
+        information: Informações
+      notifications:
+        disabled_monero_merchants: Comerciantes Monero desativados
+        disabled_directories: Entradas de diretório desativadas
+        empty: Nada a tratar por enquanto
+
+    pretender_message:
+      logged_in_as_html: Está atualmente ligado como <strong>%{email}</strong> (%{role})
+      back_to_true_account: Voltar à minha conta verdadeira
+
+    sidebar:
+      monero_ecosystem: Ecossistema Monero
+
+      comments_disabled: Comentários sinalizados

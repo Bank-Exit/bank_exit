@@ -1,0 +1,29 @@
+pt:
+  merchant_sync_steps:
+    init: Início da sincronização
+    overpass_api: Chamada à API Overpass para obter os comerciantes
+    convert_to_geojson: Conversão do JSON em GeoJSON
+    save_data: Gravação dos dados na base
+    attach_json: Anexação do ficheiro GeoJSON
+    notify_github: Desativação (soft delete) dos comerciantes suprimidos do OSM e notificação à API GitHub
+    reactivate_disabled: Reativação dos comerciantes desativados (soft delete)
+    assign_country: Atribuição dos países aos comerciantes
+    assign_opening_slots: Cálculo dos períodos de abertura dos comerciantes
+    assign_time_zone: Atribuição dos fusos horários aos comerciantes
+    diff_change: Verificação das diferenças entre os antigos e os novos comerciantes
+    purge_old_attachments: Purga dos antigos ficheiros GeoJSON
+    publish_to_nostr: Publicação no Nostr como tipo 30023
+    end_of_sync: Fim da sincronização
+
+    init_clear: Início da limpeza
+    fetch_outdated: Obtenção dos comerciantes que ultrapassaram o período de graça
+    clear_outdated: Limpeza dos comerciantes
+    end_of_clear: Fim da limpeza
+
+    failed_attempts:
+      one: "%{count} tentativa falhada"
+      other: "%{count} tentativas falhadas"
+    next_retry_html: nova tentativa dentro de %{seconds} s
+    retry_running: nova tentativa em curso
+    rerun: Relançar a etapa
+    rerun_confirm: "Quer relançar a etapa « %{step} » ?"
