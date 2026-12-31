@@ -48,7 +48,7 @@
 
 - identifier: bitcoin-lightning-network-companion-app
   name: Bitcoin Lightning Network
-  short_name: Bitcoin LN
+  short_name: Bitcoin LN (app dedicada)
   ticker: LN
   description:
     - Esta variante de Lightning Network solo se puede pagar con la aplicación dedicada elegida por el comerciante, una companion app como MoneyBadger. Tu monedero Lightning habitual no funciona allí.
@@ -58,7 +58,7 @@
 
 - identifier: bitcoin-lightning-network-contactless
   name: Bitcoin Lightning Network
-  short_name: Bitcoin LN
+  short_name: Bitcoin LN (sin contacto)
   ticker: LN
   description:
     - Lightning Network sin contacto permite pagar con Bitcoin simplemente acercando un teléfono inteligente o una tarjeta compatible a un terminal NFC. La experiencia de usuario es comparable a la de un pago bancario sin contacto, manteniendo las ventajas de Lightning.

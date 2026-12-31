@@ -3,9 +3,8 @@
 <%# The Lightning variants (classic, companion app, contactless) share one
     cell: their logos overlap as a daisyUI avatar group, each linking to its
     own coin modal. `overflow-visible` lets the hover ring and the focus
-    outline escape the clipping of the avatar group. %>
-
-<% among = coins.map(&:identifier) %>
+    outline escape the clipping of the avatar group. No `among` is passed:
+    the modal navigation defaults to all coins, in display order. %>
 
 <div class="flex flex-col items-center justify-center gap-3">
   <div
@@ -17,7 +16,7 @@
         class="avatar overflow-visible"
         title="<%= coin_variant_label(coin) %>"
       >
-        <%= link_to coin_path(id: coin.identifier, among: among),
+        <%= link_to coin_path(id: coin.identifier),
                     data: { turbo_stream: true } do %>
           <div
             class="
